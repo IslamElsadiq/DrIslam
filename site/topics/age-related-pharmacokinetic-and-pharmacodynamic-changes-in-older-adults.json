@@ -1,0 +1,494 @@
+{
+  "title": "Age-related pharmacokinetic and pharmacodynamic changes in older adults",
+  "aliases": [
+    "Geriatric pharmacokinetics",
+    "Geriatric pharmacodynamics",
+    "ADME in older adults",
+    "Beers Criteria",
+    "STOPP/START",
+    "Prescribing cascade"
+  ],
+  "category": [
+    "Pharmacy",
+    "Geriatric pharmacy"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "Physiologic aging alters both [[pharmacokinetics|pharmacokinetics]] (drug absorption, distribution, metabolism, and excretion) and [[pharmacodynamics|pharmacodynamics]] (receptor sensitivity and homeostatic reserve), narrowing the therapeutic window of many medications {1}."
+        },
+        {
+          "p": "The most clinically consequential pharmacokinetic shifts are ==increased volume of distribution for lipophilic drugs==, ==decreased volume of distribution for hydrophilic drugs==, reduced hepatic [[phase I metabolism|phase1]] (CYP450) clearance with preserved [[phase II metabolism|phase2]] conjugation, and progressive decline in glomerular filtration rate (GFR) {1, 4}."
+        },
+        {
+          "p": "Pharmacodynamic vulnerability—especially heightened central nervous system sensitivity to benzodiazepines, anticholinergics, and opioids, alongside blunted baroreceptor and autonomic reflexes—frequently drives adverse drug events even at standard plasma concentrations {1, 2}."
+        },
+        {
+          "p": "Clinical pharmacists mitigate geriatric medication harm through accurate renal estimation, 'start low and go slow' titration, proactive screening with the ==AGS Beers Criteria== and ==STOPP/START v3==, and interrupting [[prescribing cascades|prescribing-cascade]] {2, 3, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "Geriatric PK & PD",
+            "nodes": [
+              {
+                "t": "Absorption & Dist.",
+                "s": "absorption-distribution",
+                "c": [
+                  "Fat ↑ → lipophilic Vd ↑",
+                  "Water ↓ → hydrophilic Vd ↓",
+                  "Albumin ↓ → free fraction ↑"
+                ]
+              },
+              {
+                "t": "Hepatic Metabolism",
+                "s": "metabolism",
+                "c": [
+                  "Hepatic blood flow ↓ 20–40%",
+                  "Phase I (CYP) ↓",
+                  "Phase II (LOT benzos) spared"
+                ]
+              },
+              {
+                "t": "Renal Elimination",
+                "s": "renal",
+                "c": [
+                  "GFR declines with age",
+                  "Low muscle masks high SCr",
+                  "CKD-EPI Cr-CysC improves eGFR"
+                ]
+              },
+              {
+                "t": "Pharmacodynamics",
+                "s": "pharmacodynamics",
+                "c": [
+                  "CNS sensitivity ↑↑",
+                  "Baroreceptor reflex blunted",
+                  "Beta-receptor response ↓"
+                ]
+              },
+              {
+                "t": "Screening Tools",
+                "s": "screening",
+                "c": [
+                  "2023 AGS Beers Criteria",
+                  "STOPP/START version 3",
+                  "Break prescribing cascades"
+                ]
+              },
+              {
+                "t": "Dosing Practice",
+                "s": "dosing-principles",
+                "c": [
+                  "Start low, go slow",
+                  "Adjust for renal clearance",
+                  "Monitor free drug levels"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "absorption-distribution",
+      "title": "Absorption and distribution changes",
+      "blocks": [
+        {
+          "h": "Absorption",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "ul": [
+            "**Overall clinical impact:** Passive gastrointestinal drug absorption is ==largely preserved== with healthy aging; clinically significant malabsorption usually reflects disease or drug interactions rather than age alone {1}.",
+            "**Gastric pH and motility:** Mildly reduced gastric acid secretion (especially with concomitant PPIs) decreases absorption of pH-dependent drugs (e.g., calcium carbonate, ketoconazole, iron); slowed gastric emptying delays time to peak concentration (Tmax) without reducing total area under the curve (AUC) {1}.",
+            "**First-pass metabolism:** Reduced splanchnic blood flow and lower enterocyte/hepatic CYP3A4 mass can ==increase oral bioavailability== of high-extraction drugs (e.g., propranolol, verapamil, labetalol, morphine) {1}."
+          ]
+        },
+        {
+          "h": "Distribution and body composition",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "ul": [
+            "**Body fat increases (by ~20–40%):** Increases the [[volume of distribution|vd]] of ==lipophilic drugs== (e.g., diazepam, amiodarone, lidocaine), which ==prolongs elimination half-life (t½)== and causes prolonged sedation or accumulation {1}.",
+            "**Total body water and lean body mass decrease (by ~10–15%):** Decreases the Vd of ==hydrophilic drugs== (e.g., digoxin, lithium, aminoglycosides, ethanol), resulting in ==higher peak plasma concentrations== from standard loading doses {1}.",
+            "**Plasma protein binding changes**",
+            [
+              "**Serum albumin (binds acidic drugs):** Mildly reduced in aging and markedly reduced in frailty, malnutrition, or chronic illness → ==increased unbound (free) fraction== of highly protein-bound acidic drugs (e.g., phenytoin, valproate, warfarin) {1}.",
+              "**Alpha-1-acid glycoprotein (binds basic drugs):** Often unchanged or mildly increased during acute inflammation → may slightly reduce free fraction of basic drugs (e.g., lidocaine, propranolol) {1}."
+            ]
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 220\" width=\"600\" role=\"img\" aria-label=\"Age-related ADME changes and clinical consequences in older adults\"><rect x=\"16\" y=\"18\" width=\"130\" height=\"140\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.10\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"81\" y=\"38\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Distribution</text><text x=\"81\" y=\"60\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">↑ Fat → ↑ Lipophilic Vd</text><text x=\"81\" y=\"76\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">(↑ t½: diazepam)</text><text x=\"81\" y=\"100\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">↓ Water → ↓ Hydrophilic Vd</text><text x=\"81\" y=\"116\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">(↑ Cmax: digoxin, Li)</text><text x=\"81\" y=\"142\" text-anchor=\"middle\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"600\">↓ Albumin → ↑ Free drug</text><rect x=\"160\" y=\"18\" width=\"134\" height=\"140\" rx=\"8\" fill=\"#7c3aed\" fill-opacity=\"0.10\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"227\" y=\"38\" text-anchor=\"middle\" fill=\"#7c3aed\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Metabolism</text><text x=\"227\" y=\"60\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">↓ Hepatic blood flow</text><text x=\"227\" y=\"76\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">(↑ bioavailability)</text><text x=\"227\" y=\"100\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"600\">↓ Phase I (CYP450)</text><text x=\"227\" y=\"116\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Oxidation / reduction</text><text x=\"227\" y=\"142\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"600\">Phase II spared (LOT)</text><rect x=\"308\" y=\"18\" width=\"134\" height=\"140\" rx=\"8\" fill=\"#0891b2\" fill-opacity=\"0.10\" stroke=\"#0891b2\" stroke-width=\"1.5\"/><text x=\"375\" y=\"38\" text-anchor=\"middle\" fill=\"#0891b2\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Excretion</text><text x=\"375\" y=\"60\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">↓ Renal mass &amp; RBF</text><text x=\"375\" y=\"76\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">↓ GFR &amp; tubular sec.</text><text x=\"375\" y=\"100\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"600\">Sarcopenia masks SCr</text><text x=\"375\" y=\"116\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Normal SCr ≠ normal GFR</text><text x=\"375\" y=\"142\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Use Cr-CysC if frail</text><rect x=\"456\" y=\"18\" width=\"128\" height=\"140\" rx=\"8\" fill=\"#dc2626\" fill-opacity=\"0.10\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"520\" y=\"38\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Pharmacodynamics</text><text x=\"520\" y=\"60\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">↑ CNS sensitivity</text><text x=\"520\" y=\"76\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">(BZDs, opioids, ACh)</text><text x=\"520\" y=\"100\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">↓ Baroreceptor reflex</text><text x=\"520\" y=\"116\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">(orthostasis / falls)</text><text x=\"520\" y=\"142\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">↓ Beta-receptor response</text><rect x=\"16\" y=\"174\" width=\"568\" height=\"32\" rx=\"6\" fill=\"#16a34a\" fill-opacity=\"0.12\" stroke=\"#16a34a\" stroke-width=\"1.2\"/><text x=\"300\" y=\"194\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"600\">Net Clinical Rule: Start low (25–50% lower), titrate slowly, dose by renal clearance, and screen with Beers / STOPP</text></svg>",
+            "caption": "Core age-related pharmacokinetic and pharmacodynamic shifts that narrow the therapeutic index in older adults {1, 4}.",
+            "credit": "Original DrKard diagram"
+          }
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Because t½ = (0.693 × Vd) / Cl, an expanded adipose compartment in older adults increases Vd for lipophilic drugs like diazepam, dramatically lengthening elimination half-life even if clearance were unchanged—making long-acting benzodiazepines accumulate for days {1}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "metabolism",
+      "title": "Hepatic metabolism",
+      "blocks": [
+        {
+          "ul": [
+            "**Hepatic volume and blood flow:** Liver mass decreases by ~20–30% and hepatic blood flow declines by ~20–40% between ages 25 and 80, reducing clearance of ==flow-limited (high hepatic extraction)== drugs (e.g., propranolol, verapamil, lidocaine, morphine, amitriptyline) {1}.",
+            "**[[Phase I metabolism|phase1]] (oxidation, reduction, hydrolysis via CYP450):** Generally declines with age and frailty, slowing clearance of drugs such as diazepam, chlordiazepoxide, theophylline, and certain calcium channel blockers {1}.",
+            "**[[Phase II metabolism|phase2]] (glucuronidation, sulfation, acetylation):** Largely preserved in healthy aging, explaining why ==lorazepam, oxazepam, and temazepam ('LOT')== do not accumulate active oxidative metabolites (though they still pose high pharmacodynamic fall/delirium risk) {1, 2}."
+          ]
+        },
+        {
+          "ul": [
+            "**Step 1 mechanism:** High-extraction drugs depend on hepatic blood flow (Cl ≈ Q) rather than intrinsic enzyme capacity, so aging-related splanchnic hypoperfusion lowers both first-pass extraction (raising oral bioavailability) and systemic clearance {1}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renal",
+      "title": "Renal elimination and GFR estimation",
+      "blocks": [
+        {
+          "ul": [
+            "**Physiologic renal decline:** Renal cortical mass, nephron count, renal plasma flow, glomerular filtration rate (GFR), and tubular secretion decline progressively with age (roughly 0.8–1 mL/min/1.73 m² per year after age 40, accelerated by hypertension, diabetes, and vascular disease) {1}.",
+            "**The sarcopenia trap:** Reduced skeletal muscle mass lowers daily creatinine generation, so a seemingly 'normal' serum creatinine (e.g., 0.9 mg/dL) in an 85-year-old frail woman often masks ==stage 3 CKD (CrCl 30–45 mL/min)== {1, 4}.",
+            "**Estimating renal function for drug dosing**",
+            [
+              "**Cockcroft-Gault (CrCl):** Historically used in FDA package inserts and drug-dosing tables; uses age, sex, weight (ideal or adjusted body weight in obesity), and SCr, though it may underestimate GFR in very old adults {1}.",
+              "**CKD-EPI 2021 (creatinine-cystatin C):** The race-free ==combined creatinine-cystatin C equation== is significantly more accurate than creatinine-only equations in older adults with sarcopenia, frailty, or extremes of muscle mass {4}."
+            ],
+            "**High-risk renally cleared drugs:** Digoxin, lithium, gabapentinoids, direct oral anticoagulants (dabigatran, rivaroxaban, apixaban), aminoglycosides, vancomycin, metformin, sulfonylureas (glyburide active metabolites), and allopurinol require proactive renal adjustment {1, 2}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Never interpret a 'normal' serum creatinine in a frail, sarcopenic older adult as normal kidney function—always calculate CrCl or check a combined creatinine-cystatin C eGFR before dosing renally cleared drugs like dabigatran, gabapentin, or vancomycin {1, 4}."
+          }
+        },
+        {
+          "ul": [
+            "**Intern order check:** Before signing orders for enoxaparin, DOACs, metformin, or gabapentin in patients ≥ 75 years, verify actual weight, height, and calculated CrCl (or non-indexed eGFR in mL/min for extremes of body size), and avoid empiric SCr 'rounding' to 1 mg/dL without checking local stewardship policy {1, 4}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacodynamics",
+      "title": "Pharmacodynamic changes and homeostatic reserve",
+      "blocks": [
+        {
+          "table": {
+            "title": "Major age-related pharmacodynamic alterations",
+            "label": "System / Drug Class",
+            "cols": [
+              "Physiologic Change",
+              "Clinical Consequence"
+            ],
+            "rows": [
+              {
+                "label": "CNS depressants (benzodiazepines, Z-drugs, opioids)",
+                "cells": [
+                  "Increased receptor/post-receptor sensitivity and altered blood-brain barrier permeability {1}",
+                  "Excessive sedation, delirium, psychomotor impairment, hip fractures at standard doses {1, 2}"
+                ]
+              },
+              {
+                "label": "Anticholinergics (TCAs, first-gen antihistamines, oxybutynin)",
+                "cells": [
+                  "Reduced central cholinergic reserve {1}",
+                  "Acute confusion, delirium, urinary retention, constipation, long-term cognitive decline {2}"
+                ]
+              },
+              {
+                "label": "Cardiovascular / antihypertensives (alpha-blockers, diuretics, vasodilators)",
+                "cells": [
+                  "Blunted baroreceptor reflex and reduced arterial compliance {1}",
+                  "Orthostatic hypotension, syncope, falls {1, 2}"
+                ]
+              },
+              {
+                "label": "Beta-adrenergic agonists and antagonists",
+                "cells": [
+                  "Decreased beta-receptor responsiveness (downregulated G-protein/cAMP signaling) {1}",
+                  "Blunted bronchodilation to beta-agonists and blunted heart rate response to beta-blockers {1}"
+                ]
+              },
+              {
+                "label": "Anticoagulants (warfarin, DOACs) and NSAIDs",
+                "cells": [
+                  "Increased vascular fragility, lower GI mucosal defense, reduced clotting factor synthesis {1}",
+                  "Higher major bleeding, GI ulceration, and acute kidney injury risk {1, 2}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call red flag: When an older inpatient develops sudden confusion, urinary retention, or a fall after a single 'low' PRN dose of diphenhydramine, zolpidem, or lorazepam, treat it as a pharmacodynamic adverse drug event—hold the offending agent immediately rather than adding an antipsychotic {1, 2}."
+          }
+        },
+        {
+          "ul": [
+            "**On-call 3 am rule:** Check the Medication Administration Record (MAR) for any newly given CNS-active or anticholinergic PRN medication before ordering sedatives or broad metabolic workups for acute agitation or orthostasis {2}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "screening",
+      "title": "Explicit screening tools and prescribing cascades",
+      "blocks": [
+        {
+          "ul": [
+            "**2023 AGS Beers Criteria:** Authoritative US consensus list of potentially inappropriate medications (PIMs) in adults ≥ 65 years, organized into medications to avoid in most older adults, drug-disease interactions, drugs to use with caution, clinically important drug-drug interactions, and renal-adjustment thresholds {2}.",
+            "**Key 2023 Beers updates:** Recommends avoiding ==rivaroxaban== for long-term VTE/AFib when safer DOACs (e.g., apixaban) are available due to higher GI bleeding risk, avoiding ==aspirin for primary prevention==, avoiding initiation of ==warfarin== over DOACs when eligible, and avoiding ==sulfonylureas== as first- or second-line therapy due to hypoglycemia {2}.",
+            "**STOPP/START Criteria version 3 (2023):** European physiological-system framework containing ==133 STOPP criteria== (potentially inappropriate prescribing) and ==57 START criteria== (potential prescribing omissions), addressing both overprescribing and undertreatment {3}.",
+            "**[[Prescribing cascade|prescribing-cascade]]:** Occurs when an unrecognized adverse drug reaction is misinterpreted as a new medical condition and treated with a second drug (e.g., amlodipine → ankle edema → furosemide → urinary urgency/hypokalemia → oxybutynin → delirium) {5}."
+          ]
+        },
+        {
+          "ul": [
+            "**Step 2 CK recognition:** Always suspect a prescribing cascade when a new symptom appears shortly after initiating or up-titrating a medication (e.g., cholinesterase inhibitor → urinary incontinence → antimuscarinic; NSAID → hypertension → antihypertensive; metoclopramide → parkinsonism → levodopa) {5}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident discharge reconciliation:** At every hospital discharge for adults ≥ 65 years, systematically apply STOPP/START v3 alongside a prescribing-cascade audit to stop newly added hospital-only drugs (e.g., stress-ulcer PPIs, PRN sleep aids, antipsychotics) before they become permanent outpatient therapy {3, 5}."
+          ],
+          "lv": [
+            "res"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dosing-principles",
+      "title": "Practical geriatric dosing principles",
+      "blocks": [
+        {
+          "ul": [
+            "**Start low, go slow—but do not under-treat:** Initiate CNS-active, antihypertensive, and narrow-therapeutic-index drugs at 25–50% of usual adult doses, titrating at intervals reflecting the prolonged geriatric half-life (4–5 half-lives to reach steady state) {1}.",
+            "**Therapeutic drug monitoring (TDM) of free levels:** For highly albumin-bound drugs with narrow therapeutic windows (especially ==phenytoin== and ==valproate==), measure ==free (unbound) concentrations== in hypoalbuminemic or uremic older adults rather than relying on total levels {1}.",
+            "**Avoid abrupt withdrawal of chronic medications:** Taper beta-blockers, clonidine, SSRIs, opioids, and benzodiazepines gradually to prevent rebound physiology or withdrawal delirium {2, 3}."
+          ]
+        },
+        {
+          "ul": [
+            "**Board exam nuance:** In hypoalbuminemia (e.g., albumin 2.4 g/dL), total phenytoin may appear low or therapeutic while free phenytoin is toxic; direct measurement of free phenytoin is preferred over the Winter-Tozer correction equation, which has poor accuracy in older, critically ill, and renally impaired patients {1}."
+          ],
+          "lv": [
+            "board"
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant perspective:** Both AGS Beers 2023 and STOPP/START v3 emphasize that explicit criteria are ==decision-support tools, not absolute prohibitions==—individualized prescribing must integrate life expectancy, frailty, time-to-benefit, and patient-centered goals of care {2, 3}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Lipophilic drug (e.g., diazepam) in older adults",
+                "↑ Body fat → ↑ Vd → prolonged t½ and prolonged sedation {1}"
+              ],
+              [
+                "Hydrophilic drug (e.g., digoxin, lithium) in older adults",
+                "↓ Total body water → ↓ Vd → higher peak concentration {1}"
+              ],
+              [
+                "Hepatic metabolism pathway spared in healthy aging",
+                "Phase II conjugation (glucuronidation: lorazepam, oxazepam, temazepam) {1}"
+              ],
+              [
+                "Frail 84-year-old woman with SCr 0.9 mg/dL",
+                "Sarcopenia masks low GFR; calculate CrCl or check Cr-CysC eGFR {1, 4}"
+              ],
+              [
+                "Amlodipine → ankle edema → furosemide → incontinence → oxybutynin",
+                "Classic prescribing cascade; address the root culprit drug {5}"
+              ],
+              [
+                "2023 AGS Beers Criteria update on rivaroxaban vs apixaban",
+                "Avoid rivaroxaban for long-term AFib/VTE when safer DOACs are available {2}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Aging increases Vd for lipophilic drugs (prolonging t½) and decreases Vd for hydrophilic drugs (raising Cmax)^^ {1}.",
+            "^^Phase I (CYP450) hepatic metabolism declines with age, whereas Phase II conjugation is largely preserved^^ {1}.",
+            "^^A normal serum creatinine does not exclude significant CKD in sarcopenic older adults^^; combined creatinine-cystatin C CKD-EPI improves GFR accuracy {1, 4}.",
+            "^^Blunted baroreceptor reflexes and heightened CNS sensitivity^^ drive orthostasis, falls, and delirium even at standard drug concentrations {1, 2}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "An 82-year-old man (weight 58 kg, albumin 2.6 g/dL, SCr 1 mg/dL) taking phenytoin 300 mg daily presents with ataxia and nystagmus. His total phenytoin level is 14 mcg/mL (reference 10–20 mcg/mL). Which age-related pharmacokinetic change best explains his toxicity?",
+            "options": [
+              "Increased gastric pH accelerating phenytoin dissolution",
+              "Reduced serum albumin increasing the unbound (free) phenytoin fraction",
+              "Increased hepatic Phase II glucuronidation producing toxic metabolites",
+              "Expanded total body water lowering the volume of distribution"
+            ],
+            "a": 1,
+            "why": "Phenytoin is ~90% bound to albumin. In hypoalbuminemic older adults, the unbound (pharmacologically active) fraction rises markedly, causing clinical neurotoxicity despite a 'normal' total serum concentration; check a free phenytoin level.",
+            "cite": [
+              1
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A 79-year-old woman is started on amlodipine 10 mg daily for hypertension. Four weeks later she develops bilateral pedal edema and is prescribed furosemide 20 mg daily, followed by oxybutynin 5 mg twice daily for new urinary urgency. She now presents with acute confusion. What is the most appropriate pharmacy intervention?",
+            "options": [
+              "Add donepezil 5 mg daily to counteract the cognitive decline",
+              "Switch oxybutynin to tolterodine and continue furosemide",
+              "Recognize the prescribing cascade, discontinue oxybutynin, reassess furosemide, and lower or switch amlodipine",
+              "Increase furosemide to 40 mg daily and add potassium chloride"
+            ],
+            "a": 2,
+            "why": "This is a classic prescribing cascade (amlodipine → vasodilatory edema → loop diuretic → urinary urgency → anticholinergic → delirium). Breaking the cascade requires stopping the downstream anticholinergic and addressing the root calcium channel blocker.",
+            "cite": [
+              2,
+              5
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In older adults with frailty or low muscle mass, the 2021 race-free CKD-EPI creatinine-cystatin C equation outperforms creatinine-only equations for estimating true GFR and preventing renally cleared drug toxicity {4}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Mangoni AA, Jackson SHD. Age-related changes in pharmacokinetics and pharmacodynamics: basic principles and practical applications. *Br J Clin Pharmacol*. 2004;57(1):6–14.",
+      "doi": "10.1046/j.1365-2125.2003.02007.x",
+      "title": "Age-Related Changes in Pharmacokinetics and Pharmacodynamics",
+      "source": "Br J Clin Pharmacol · 2004"
+    },
+    {
+      "text": "By the 2023 American Geriatrics Society Beers Criteria Update Expert Panel. American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults. *J Am Geriatr Soc*. 2023;71(7):2052–2081.",
+      "doi": "10.1111/jgs.18372",
+      "title": "2023 Updated AGS Beers Criteria",
+      "source": "J Am Geriatr Soc · 2023"
+    },
+    {
+      "text": "O'Mahony D, Cherubini A, Guiteras AR, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. *Eur Geriatr Med*. 2023;14(4):625–632.",
+      "doi": "10.1007/s41999-023-00777-y",
+      "title": "STOPP/START Criteria Version 3",
+      "source": "Eur Geriatr Med · 2023"
+    },
+    {
+      "text": "Inker LA, Eneanya ND, Coresh J, et al. New creatinine- and cystatin C-based equations to estimate GFR without race. *N Engl J Med*. 2021;385(19):1737–1749.",
+      "doi": "10.1056/NEJMoa2102953",
+      "title": "CKD-EPI Creatinine and Cystatin C GFR Equations",
+      "source": "NEJM · 2021"
+    },
+    {
+      "text": "Rochon PA, Gurwitz JH. The prescribing cascade revisited. *Lancet*. 2017;389(10081):1778–1780.",
+      "doi": "10.1016/S0140-6736(17)31188-1",
+      "title": "The Prescribing Cascade Revisited",
+      "source": "Lancet · 2017"
+    }
+  ],
+  "glossary": {
+    "pharmacokinetics": [
+      "Pharmacokinetics",
+      "The movement of a drug through the body, encompassing absorption, distribution, metabolism, and excretion (ADME).",
+      "Pharmacy › Clinical Pharmacology"
+    ],
+    "pharmacodynamics": [
+      "Pharmacodynamics",
+      "The biochemical and physiological effects of a drug on the body, including receptor sensitivity and homeostatic responses.",
+      "Pharmacy › Clinical Pharmacology"
+    ],
+    "vd": [
+      "Volume of distribution (Vd)",
+      "Apparent volume into which a drug distributes to achieve the measured plasma concentration; increases for lipophilic drugs and decreases for hydrophilic drugs with aging.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "phase1": [
+      "Phase I metabolism",
+      "Hepatic oxidation, reduction, or hydrolysis reactions (predominantly CYP450) that generally decline with aging and frailty.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "phase2": [
+      "Phase II metabolism",
+      "Hepatic conjugation reactions (glucuronidation, sulfation, acetylation) that remain largely preserved during healthy aging.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "prescribing-cascade": [
+      "Prescribing cascade",
+      "Clinical error in which an unrecognized adverse drug effect is misdiagnosed as a new medical condition and treated with another medication.",
+      "Pharmacy › Geriatric Pharmacy"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial geriatric pharmacy topic covering age-related ADME and pharmacodynamic shifts, renal estimation, prescribing cascades, and Beers/STOPP v3 screening."
+    }
+  ]
+}

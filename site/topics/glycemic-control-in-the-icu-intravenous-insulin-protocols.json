@@ -1,0 +1,457 @@
+{
+  "title": "Glycemic control in the ICU: intravenous insulin protocols",
+  "aliases": [
+    "ICU insulin infusion",
+    "Stress hyperglycemia ICU",
+    "NICE-SUGAR trial",
+    "SCCM 2024 glycemic control",
+    "IV regular insulin protocol"
+  ],
+  "category": [
+    "Pharmacy",
+    "Critical care and emergency pharmacy"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Stress hyperglycemia|stress-hyperglycemia]] is common in critically ill patients—even without preexisting diabetes—due to counter-regulatory hormone surges, inflammatory insulin resistance, corticosteroids, and nutritional support {1, 4}."
+        },
+        {
+          "p": "Following the landmark NICE-SUGAR trial, ==intensive tight glycemic control (80–110 mg/dL) is contraindicated== because it increases severe [[hypoglycemia|hypoglycemia]] and 90-day mortality; both ADA (2025) and SCCM (2024) recommend initiating intravenous [[regular insulin|regular-insulin]] for persistent blood glucose ≥ 180 mg/dL and avoiding intensive targets {1, 2, 4}."
+        },
+        {
+          "p": "Continuous IV regular insulin titrated via an ==explicit validated decision-support protocol== (with hourly blood glucose checks during titration) is preferred over subcutaneous sliding-scale insulin in hemodynamically unstable or edematous ICU patients {1, 4}."
+        },
+        {
+          "p": "Safe pharmacy stewardship centers on preventing iatrogenic hypoglycemia when enteral/parenteral nutrition is interrupted, monitoring serum potassium, and executing a structured ==IV-to-subcutaneous basal-bolus overlap== upon ICU transfer {1, 4}."
+        },
+        {
+          "mindmap": {
+            "root": "ICU Glycemic Control",
+            "nodes": [
+              {
+                "t": "Targets & trials",
+                "s": "targets",
+                "c": [
+                  "Start IV insulin ≥ 180 mg/dL",
+                  "ADA target: 140–180 mg/dL",
+                  "Avoid tight 80–110 target"
+                ]
+              },
+              {
+                "t": "IV insulin protocol",
+                "s": "protocols",
+                "c": [
+                  "Regular insulin 1 unit/mL",
+                  "Explicit titration protocol",
+                  "Check BG q1h while unstable"
+                ]
+              },
+              {
+                "t": "Hypoglycemia safety",
+                "s": "safety",
+                "c": [
+                  "BG < 70 mg/dL: stop & D50",
+                  "Nutrition stop = top cause",
+                  "Arterial > capillary POC"
+                ]
+              },
+              {
+                "t": "Electrolytes & PK",
+                "s": "physiology",
+                "c": [
+                  "IV t½ ~5–10 min",
+                  "Shifts K+ & PO4 into cells",
+                  "Renal failure slows decay"
+                ]
+              },
+              {
+                "t": "IV-to-SC transition",
+                "s": "transition",
+                "c": [
+                  "60–80% of 24h IV dose",
+                  "Give basal 2–4 h pre-stop",
+                  "Never stop IV cold turkey"
+                ]
+              },
+              {
+                "t": "Rapid & exam",
+                "s": "exam",
+                "c": [
+                  "NICE-SUGAR: ↑ death tight",
+                  "TGC-Fast 2023 neutral",
+                  "SCCM 2024: q1h & protocol"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "physiology",
+      "title": "Pathophysiology and intravenous insulin pharmacokinetics",
+      "blocks": [
+        {
+          "ul": [
+            "**Mechanisms of ICU [[stress hyperglycemia|stress-hyperglycemia]]:** Elevated catecholamines, cortisol, glucagon, and proinflammatory cytokines (TNF-α, IL-6) stimulate hepatic gluconeogenesis and glycogenolysis while impairing peripheral GLUT4 translocation, causing acute insulin resistance {1, 4}.",
+            "**Why IV [[regular insulin|regular-insulin]] is preferred in the ICU:** Vasopressors, shock, and peripheral edema render subcutaneous absorption erratic and unpredictable. IV regular insulin has immediate onset (~1–2 min) and a short plasma half-life (~5–10 min; biological effect ~30–60 min), enabling rapid hourly titration {1}.",
+            "**Renal clearance nuance:** The kidneys clear ~30–50% of exogenous insulin; acute kidney injury or ESKD markedly prolongs insulin half-life and increases severe hypoglycemia risk.",
+            "**Electrolyte shifts:** Insulin activates Na⁺/K⁺-ATPase, driving extracellular K⁺ and phosphate intracellularly; check serum K⁺ before starting IV insulin and hold infusion if K⁺ < 3.3 mEq/L (especially in DKA/HHS)."
+          ]
+        },
+        {
+          "ul": [
+            "**Tubing adsorption (Step 1 / Pharmaceutics):** Regular insulin adsorbs to polyvinyl chloride (PVC) IV tubing; standard ICU compounding primes the tubing with 20–50 mL of the standardized 1 unit/mL (100 units in 100 mL 0.9% NaCl) infusion solution before connecting to the patient so initial delivered doses are accurate."
+          ],
+          "lv": [
+            "s1"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "IV regular insulin is cleared in minutes (~5–10 min plasma t½), whereas subcutaneous insulin glargine takes 2–4 hours to reach steady-state basal activity—which is why stopping an IV insulin drip without a 2–4 hour basal overlap causes rapid rebound hyperglycemia or DKA {4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "targets",
+      "title": "Glycemic targets and landmark trial evidence",
+      "blocks": [
+        {
+          "h": "Guideline targets (SCCM 2024 & ADA 2025)",
+          "cite": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "table": {
+            "title": "Evolution of ICU glycemic control evidence and current targets",
+            "label": "Trial / Guideline",
+            "cols": [
+              "Target blood glucose",
+              "Key outcome & clinical takeaway"
+            ],
+            "rows": [
+              {
+                "label": "Leuven Surgical ICU (Van den Berghe, *NEJM* 2001)",
+                "cells": [
+                  "80–110 mg/dL vs 180–200 mg/dL",
+                  "Single-center surgical ICU with high early parenteral dextrose; showed lower mortality (4.6% vs 8%) but could not be replicated externally {5}"
+                ]
+              },
+              {
+                "label": "NICE-SUGAR (Finfer, *NEJM* 2009)",
+                "cells": [
+                  "81–108 mg/dL vs < 180 mg/dL",
+                  "6,104 multicenter ICU patients: tight control ==increased 90-day mortality (27.5% vs 24.9%, P = 0.02)== and severe hypoglycemia (6.8% vs 0.5%) {2}"
+                ]
+              },
+              {
+                "label": "TGC-Fast (Gunst, *NEJM* 2023)",
+                "cells": [
+                  "80–110 mg/dL (computer algorithm, no early PN) vs < 215 mg/dL",
+                  "9,230 ICU patients: ==no difference in ICU length of stay or 90-day mortality== (10.1% vs 10.5%); confirmed tight control adds no survival benefit even with low hypoglycemia (1% vs 0.7%) {3}"
+                ]
+              },
+              {
+                "label": "ADA Standards of Care (2025)",
+                "cells": [
+                  "Initiate ≥ 180 mg/dL; target ==140–180 mg/dL== (110–140 mg/dL acceptable in selected surgical/cardiac ICU if low hypoglycemia risk)",
+                  "Universal practical benchmark balancing hyperglycemia harm against hypoglycemia safety {4}"
+                ]
+              },
+              {
+                "label": "SCCM Glycemic Control Guideline (2024)",
+                "cells": [
+                  "Recommends ==AGAINST intensive control (80–139 mg/dL)== vs conventional (140–200 mg/dL); initiate at persistent ≥ 180 mg/dL",
+                  "Strongly endorses explicit clinical decision-support protocols, IV over SC insulin, and ≤ q1h monitoring during instability {1}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Board & Consultant synthesis:** TGC-Fast (2023) resolved the 20-year debate over whether Leuven's benefit was masked by hypoglycemia in NICE-SUGAR: even with computerized decision support keeping severe hypoglycemia at ~1% and withholding early parenteral nutrition, tight glucose control (80–110 mg/dL) did NOT reduce mortality or ICU stay {2, 3, 5}. SCCM 2024 therefore recommends targeting conventional ranges (typically 140–180 mg/dL, initiating ≥ 180 mg/dL) {1}."
+          ],
+          "lv": [
+            "board",
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protocols",
+      "title": "Intravenous insulin protocol design and monitoring",
+      "blocks": [
+        {
+          "ul": [
+            "**Standardized concentration:** ==Regular human insulin 100 units in 100 mL 0.9% NaCl (1 unit/mL)== via smart-pump guardrails (never compound non-standard strengths unless mandated by extreme fluid restriction) {1}.",
+            "**Explicit clinical decision-support protocols:** SCCM 2024 recommends using validated, nurse-driven or computerized titration algorithms (accounting for both current glucose AND rate of change, e.g., Yale or computerized EndoTool/Glucommander protocols) rather than ad-hoc physician orders {1}.",
+            "**Blood glucose sampling frequency and site:**",
+            [
+              "**Active titration / instability:** Check blood glucose ==every 1 hour (or more frequently)== until stable in target range for 3–4 consecutive checks, then space to every 2 hours {1}.",
+              "**Preferred sample source:** Use ==arterial or central venous blood gas/line samples== rather than capillary fingersticks in patients on vasopressors, with severe peripheral edema, or with poor perfusion (capillary POC glucometers overestimate or underestimate true glucose in shock) {1}."
+            ]
+          ]
+        },
+        {
+          "ul": [
+            "**Step 2 CK clinical judgment:** In a septic shock patient on norepinephrine with persistent blood glucose 240 mg/dL, start a ==continuous IV regular insulin infusion== targeting 140–180 mg/dL—do NOT rely on subcutaneous sliding-scale insulin alone (erratic absorption in shock and reactive glycemic swings) {1, 4}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        },
+        {
+          "ul": [
+            "**Intern order-entry checklist:** Order the institutional ICU IV insulin protocol (never free-text rate adjustments), include automatic ==PRN IV dextrose 50% (D50W)== rescue orders for BG < 70 mg/dL, verify arterial/venous sampling if on vasopressors, and link a nursing alert to notify the provider whenever enteral feeds or TPN are held {1, 4}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Hypoglycemia prevention and rescue",
+      "blocks": [
+        {
+          "ul": [
+            "**Definitions:** Level 1 hypoglycemia < 70 mg/dL; clinically significant (Level 2) < 54 mg/dL; severe (Level 3) < 40 mg/dL or altered mental status—each strongly associated with ICU mortality and arrhythmias {2, 4}.",
+            "**Top iatrogenic triggers in the ICU:**",
+            [
+              "Abrupt interruption of enteral nutrition, TPN, or dextrose-containing fluids (e.g., for procedures or extubation) without simultaneously reducing or stopping IV insulin.",
+              "Rapidly tapering corticosteroids or vasopressors (sudden drop in insulin resistance).",
+              "Worsening acute kidney injury or liver failure (impaired insulin clearance and gluconeogenesis)."
+            ],
+            "**Immediate rescue protocol (BG < 70 mg/dL):** ==Stop IV insulin immediately==, administer ==12.5–25 g IV dextrose== (25–50 mL of D50W, or 125–250 mL of D10W to avoid rebound hyperglycemia and venous irritation), and recheck blood glucose in ==15 minutes==; repeat dextrose until BG > 70–100 mg/dL {1, 4}."
+          ]
+        },
+        {
+          "ul": [
+            "**On-call 3 am hypoglycemia rule:** Whenever a nurse calls that tube feeds are being held for a morning procedure (or a patient's TPN bag ran out), IMMEDIATELY either start a matching maintenance dextrose infusion (e.g., D10W at the same mL/h as TPN or D5W) OR cut/hold the IV insulin infusion and mandate hourly glucose checks—never leave an unchanged insulin drip running without its carbohydrate source {1}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "Beware false-high point-of-care glucose readings from high-dose IV vitamin C or icodextrin dialysate (depending on meter enzyme), and false-low fingerstick readings in shock/vasoconstriction—confirm unexpected values with a lab/blood-gas arterial glucose before giving large insulin boluses {1}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "transition",
+      "title": "Transitioning from intravenous to subcutaneous insulin",
+      "blocks": [
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 215\" width=\"600\" role=\"img\" aria-label=\"Stepwise protocol for transitioning from IV insulin infusion to subcutaneous basal-bolus insulin in the ICU\"><rect x=\"20\" y=\"22\" width=\"165\" height=\"78\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.12\" stroke=\"#2563eb\" stroke-width=\"1.6\" data-tip=\"**Step 1:** Confirm stability—vasopressors off/low, BG in target on stable IV rate (≤ 2–4 units/h) for ≥ 4–6 h, nutrition stable.\"/><text x=\"102\" y=\"44\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">1. Calculate TDD</text><text x=\"102\" y=\"62\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Average last 6–8 h IV rate</text><text x=\"102\" y=\"77\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">× 24 h = 24-h IV total</text><text x=\"102\" y=\"92\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"9\" font-weight=\"700\">SC TDD = 60–80% of 24-h IV</text><path d=\"M 185 61 L 213 61\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"217,61 209,56 209,66\" fill=\"currentColor\"/><rect x=\"218\" y=\"22\" width=\"165\" height=\"78\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.12\" stroke=\"#16a34a\" stroke-width=\"1.6\" data-tip=\"**Step 2:** Split SC TDD into 50% basal (glargine/detemir) and 50% prandial (lispro/aspart) if eating, or ~70–80% basal if NPO/continuous feeds.\"/><text x=\"300\" y=\"44\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">2. Split Basal / Bolus</text><text x=\"300\" y=\"62\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Eating: 50% basal + 50% meal</text><text x=\"300\" y=\"77\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">NPO: 50–60% as basal only</text><text x=\"300\" y=\"92\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Add correction scale PRN</text><path d=\"M 383 61 L 411 61\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"415,61 407,56 407,66\" fill=\"currentColor\"/><rect x=\"416\" y=\"22\" width=\"165\" height=\"78\" rx=\"8\" fill=\"#ea580c\" fill-opacity=\"0.12\" stroke=\"#ea580c\" stroke-width=\"1.6\" data-tip=\"**Step 3 (Critical Overlap):** Give first SC basal dose 2–4 hours BEFORE stopping IV insulin to prevent rebound hyperglycemia or DKA.\"/><text x=\"498\" y=\"44\" text-anchor=\"middle\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">3. Mandatory Overlap</text><text x=\"498\" y=\"62\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Give SC basal dose FIRST</text><text x=\"498\" y=\"77\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Continue IV drip × 2–4 h</text><text x=\"498\" y=\"92\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9\" font-weight=\"700\">Then discontinue IV insulin</text><rect x=\"55\" y=\"128\" width=\"490\" height=\"68\" rx=\"8\" fill=\"#0891b2\" fill-opacity=\"0.10\" stroke=\"#0891b2\" stroke-width=\"1.5\"/><text x=\"300\" y=\"148\" text-anchor=\"middle\" fill=\"#0891b2\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Worked Example: Stable IV rate 2 units/h × 24 h = 48 units/day</text><text x=\"300\" y=\"166\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.3\">75% conversion → SC TDD = 36 units/day → 18 units glargine SC + 6 units lispro TID AC</text><text x=\"300\" y=\"183\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.3\">Administer 18 units glargine at 08:00 → Stop IV regular insulin at 10:00–12:00</text></svg>",
+            "caption": "Structured IV-to-subcutaneous insulin transition workflow to prevent rebound hyperglycemia and iatrogenic hypoglycemia upon ICU transfer {4}.",
+            "credit": "Original DrKard diagram",
+            "hint": "Hover or tap each step for transition criteria"
+          }
+        },
+        {
+          "ul": [
+            "**Resident transition checklist:**",
+            [
+              "**Eligibility:** Patient is hemodynamically stable (off vasopressors), peripheral edema resolving, and blood glucose stable in target on ≤ 2–4 units/h of IV insulin (or low-dose drip for ≥ 4–6 h) {4}.",
+              "**Dose calculation:** Extrapolate the average hourly IV rate over the last 6–8 stable hours to 24 hours, then take ==60–80% as the subcutaneous total daily dose ([[TDD|tdd]])== (use 50–60% in renal failure, elderly, or non-diabetic stress hyperglycemia) {4}.",
+              "**Critical overlap:** Administer the first subcutaneous [[basal insulin|basal-insulin]] dose ==2–4 hours before stopping the IV infusion== (or 1–2 hours if using NPH/regular) {4}.",
+              "**Patients without diabetes on minimal insulin (< 0.5–1 unit/h):** May not require scheduled basal insulin—monitor with q6h point-of-care checks and low-dose correction insulin."
+            ]
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "When calculating SC basal insulin from an IV drip, check if the patient is still receiving high-dose IV corticosteroids (e.g., dexamethasone for ARDS) or continuous tube feeds—if either is being stopped on transfer, reduce the calculated SC TDD further to avoid delayed hypoglycemia {4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Threshold to start IV insulin in ICU hyperglycemia",
+                "Persistent blood glucose ≥ 180 mg/dL (target 140–180 mg/dL per ADA) {1, 4}"
+              ],
+              [
+                "Intensive tight glucose target (80–110 mg/dL) in general ICU",
+                "Contraindicated; ↑ severe hypoglycemia & ↑ 90-day mortality (NICE-SUGAR) {1, 2}"
+              ],
+              [
+                "Preferred blood glucose sample in shock on vasopressors",
+                "Arterial or venous blood sample (avoid capillary fingersticks) {1}"
+              ],
+              [
+                "Acute ICU hypoglycemia (BG 52 mg/dL) on IV insulin",
+                "Stop IV insulin immediately, give 12.5–25 g IV dextrose, recheck BG in 15 min {1, 4}"
+              ],
+              [
+                "Transitioning from stable IV insulin (2 units/h) to SC basal-bolus",
+                "Give 60–80% of 24-h IV total as SC TDD; overlap basal insulin 2–4 h before stopping IV {4}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^NICE-SUGAR (NEJM 2009):^^ Intensive glucose control (81–108 mg/dL) increased 90-day mortality (27.5% vs 24.9%) and severe hypoglycemia (6.8% vs 0.5%) compared with < 180 mg/dL {2}.",
+            "^^TGC-Fast (NEJM 2023):^^ Even with computerized algorithms and no early parenteral nutrition, tight control (80–110 mg/dL) did NOT reduce mortality or ICU stay {3}.",
+            "^^SCCM (2024) recommends explicit titration protocols^^, continuous IV regular insulin over intermittent SC insulin, and ≤ q1h glucose monitoring during instability {1}.",
+            "^^Always overlap subcutaneous basal insulin by 2–4 hours^^ before discontinuing an IV regular insulin infusion {4}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A 61-year-old man with septic shock on norepinephrine is receiving continuous enteral nutrition and has two consecutive arterial blood glucose readings of 228 mg/dL and 242 mg/dL. According to SCCM (2024) and ADA (2025) guidelines, which intervention is most appropriate?",
+            "options": [
+              "Start IV regular insulin infusion via a validated protocol targeting 80–110 mg/dL",
+              "Start IV regular insulin infusion via a validated protocol targeting 140–180 mg/dL with hourly arterial/venous glucose checks",
+              "Order subcutaneous regular insulin sliding scale every 6 hours with capillary fingersticks",
+              "Withhold insulin until blood glucose exceeds 250 mg/dL to prevent hypoglycemia"
+            ],
+            "a": 1,
+            "why": "Persistent ICU hyperglycemia ≥ 180 mg/dL should be treated with a continuous IV regular insulin infusion using an explicit validated protocol targeting 140–180 mg/dL (avoiding intensive 80–110 mg/dL targets that increased mortality in NICE-SUGAR), with hourly arterial/venous sampling while on vasopressors.",
+            "cite": [
+              1,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A 57-year-old woman with type 2 diabetes recovering from septic shock is off vasopressors, tolerating an oral diabetic diet, and has maintained blood glucose 145–165 mg/dL on a stable IV regular insulin infusion of 2.5 units/hour for the past 8 hours. Which transition order is safest and most appropriate?",
+            "options": [
+              "Stop IV insulin now and give insulin glargine 60 units SC tonight",
+              "Give insulin glargine 22 units SC and lispro 7 units TID with meals, and stop IV insulin 2–4 hours after the glargine dose",
+              "Stop IV insulin now and order subcutaneous lispro sliding scale only",
+              "Give insulin glargine 45 units SC and stop IV insulin immediately"
+            ],
+            "a": 1,
+            "why": "2.5 units/h × 24 h = 60 units/day. Taking 60–80% gives an SC TDD of ~36–48 units/day (e.g., ~43 units/day split 50/50 into ~22 units basal glargine + ~7 units TID prandial lispro). Crucially, IV insulin must be overlapped for 2–4 hours after the first basal SC dose to prevent rebound hyperglycemia.",
+            "cite": [
+              4
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In NICE-SUGAR, severe hypoglycemia (≤ 40 mg/dL) occurred 13.6 times more often in the intensive arm (6.8% vs 0.5%) and was independently associated with cardiovascular and all-cause mortality {2}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Honarmand K, Sirimaturos M, Hirshberg EL, et al. Society of Critical Care Medicine Guidelines on Glycemic Control for Critically Ill Children and Adults 2024. *Crit Care Med*. 2024;52(4):e161–e181.",
+      "doi": "10.1097/CCM.0000000000006174",
+      "title": "SCCM 2024 Guidelines on Glycemic Control in Critical Illness",
+      "source": "Crit Care Med · 2024"
+    },
+    {
+      "text": "NICE-SUGAR Study Investigators; Finfer S, Chittock DR, Su SY, et al. Intensive versus conventional glucose control in critically ill patients. *N Engl J Med*. 2009;360(13):1283–1297.",
+      "doi": "10.1056/NEJMoa0810625",
+      "title": "NICE-SUGAR Trial: Intensive vs Conventional Glucose Control",
+      "source": "N Engl J Med · 2009"
+    },
+    {
+      "text": "Gunst J, Debaveye Y, Güiza F, et al. Tight Blood-Glucose Control without Early Parenteral Nutrition in the ICU. *N Engl J Med*. 2023;389(13):1180–1190.",
+      "doi": "10.1056/NEJMoa2304855",
+      "title": "TGC-Fast Trial: Tight Glucose Control Without Early PN",
+      "source": "N Engl J Med · 2023"
+    },
+    {
+      "text": "American Diabetes Association Professional Practice Committee. 16. Diabetes Care in the Hospital: Standards of Care in Diabetes—2025. *Diabetes Care*. 2025;48(Suppl 1):S321–S334.",
+      "doi": "10.2337/dc25-S016",
+      "title": "ADA 2025 Standards of Care: Diabetes Care in the Hospital",
+      "source": "Diabetes Care · 2025"
+    },
+    {
+      "text": "Van den Berghe G, Wouters P, Weekers F, et al. Intensive insulin therapy in critically ill patients. *N Engl J Med*. 2001;345(19):1359–1367.",
+      "doi": "10.1056/NEJMoa011300",
+      "title": "Leuven Surgical ICU Intensive Insulin Therapy Trial",
+      "source": "N Engl J Med · 2001"
+    }
+  ],
+  "glossary": {
+    "stress-hyperglycemia": [
+      "Stress hyperglycemia",
+      "Transient elevation of blood glucose during acute critical illness caused by counter-regulatory hormones and inflammatory insulin resistance.",
+      "Critical care › Endocrinology"
+    ],
+    "regular-insulin": [
+      "Regular human insulin",
+      "Short-acting recombinant insulin formulated at 1 unit/mL for continuous intravenous infusion in ICU glycemic protocols.",
+      "Pharmacy › Antidiabetics"
+    ],
+    "hypoglycemia": [
+      "Hypoglycemia",
+      "Blood glucose < 70 mg/dL (clinically significant < 54 mg/dL; severe < 40 mg/dL), the primary dose-limiting hazard of ICU insulin protocols.",
+      "Critical care › Endocrinology"
+    ],
+    "basal-insulin": [
+      "Basal insulin",
+      "Long-acting subcutaneous insulin analog (e.g., glargine, detemir, degludec) administered 2–4 hours before stopping IV insulin to maintain baseline glycemic control.",
+      "Pharmacy › Antidiabetics"
+    ],
+    "tdd": [
+      "Total daily dose (insulin)",
+      "Total units of basal plus prandial insulin required over 24 hours, estimated as 60–80% of the extrapolated 24-hour IV insulin requirement.",
+      "Pharmacy › Dosing calculations"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial critical care pharmacy article on ICU glycemic targets, IV regular insulin protocols, hypoglycemia safety, and IV-to-SC transition."
+    }
+  ]
+}

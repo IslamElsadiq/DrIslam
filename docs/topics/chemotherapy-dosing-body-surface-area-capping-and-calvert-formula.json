@@ -1,0 +1,458 @@
+{
+  "title": "Chemotherapy dosing: body surface area, capping, and Calvert formula",
+  "aliases": [
+    "Chemotherapy dosing",
+    "Body surface area",
+    "BSA",
+    "Calvert formula",
+    "Carboplatin AUC",
+    "Obesity chemotherapy dosing"
+  ],
+  "category": [
+    "Pharmacy",
+    "Oncology and hematology pharmacy"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "Accurate antineoplastic dose calculation is a core oncology pharmacy safety competency because cytotoxic drugs possess narrow therapeutic indices where modest underdosing compromises cure rates and overdosing causes fatal myelosuppression {1, 5}."
+        },
+        {
+          "p": "Most cytotoxic regimens are scaled to [[body surface area|bsa]] (most commonly via the [[Mosteller formula|mosteller]]), and the 2021 ASCO guideline firmly recommends ==full actual-body-weight dosing== without arbitrary BSA capping (e.g., at 2 m²) in obese adults {1, 4}."
+        },
+        {
+          "p": "Only a narrow set of agents carry evidence-based fixed dose caps — notably ==vincristine (2 mg)==, ==bleomycin (30 units)== in specific protocols, and ==carboplatin== when estimated GFR exceeds 125 mL/min {1, 2}."
+        },
+        {
+          "p": "Carboplatin is uniquely dosed by target [[area under the curve|auc]] using the ==[[Calvert formula|calvert-formula]]== (`Dose [mg] = AUC × [GFR + 25]`), where modern IDMS-standardized serum creatinine assays and oncology-validated GFR equations (such as CamGFR or BSA-adjusted CKD-EPI) prevent severe hematologic toxicity {2, 3}."
+        },
+        {
+          "mindmap": {
+            "root": "Chemotherapy Dosing",
+            "nodes": [
+              {
+                "t": "BSA Equations",
+                "s": "bsa",
+                "c": [
+                  "Mosteller: √(H×W / 3600)",
+                  "Use actual body weight",
+                  "Re-check if weight ±10%"
+                ]
+              },
+              {
+                "t": "Obesity & Capping",
+                "s": "obesity",
+                "c": [
+                  "ASCO: NO arbitrary 2 m² cap",
+                  "Full weight for cure & IO",
+                  "Capping lowers survival"
+                ]
+              },
+              {
+                "t": "True Fixed Caps",
+                "s": "caps",
+                "c": [
+                  "Vincristine: 2 mg max",
+                  "Carboplatin GFR cap: 125",
+                  "Fixed-dose mAbs & TKIs"
+                ]
+              },
+              {
+                "t": "Calvert Formula",
+                "s": "calvert",
+                "c": [
+                  "Dose = AUC × (GFR + 25)",
+                  "Cap GFR at 125 mL/min",
+                  "Target AUC 4–6 typical"
+                ]
+              },
+              {
+                "t": "GFR & IDMS SCr",
+                "s": "gfr-nuance",
+                "c": [
+                  "IDMS SCr 10–20% lower",
+                  "Low SCr inflates CG CrCl",
+                  "CKD-EPI / CamGFR accurate"
+                ]
+              },
+              {
+                "t": "Verification QA",
+                "s": "safety",
+                "c": [
+                  "Independent double-check",
+                  "Dose rounding ±5–10%",
+                  "Confirm height & weight"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bsa",
+      "title": "Body surface area calculation and limitations",
+      "blocks": [
+        {
+          "ul": [
+            "**Standard [[Mosteller formula|mosteller]] (metric):** `BSA (m²) = √([Height (cm) × Weight (kg)] / 3600)` — validated across adults and children, algebraically simpler than Du Bois–Du Bois, and recommended as the institutional standard to prevent formula-switching discrepancies {4}.",
+            "**Body weight selection:** Use **actual body weight (ABW)** for BSA calculation across all BMI categories (normal, overweight, and obese) unless a specific conditioning or transplant protocol mandates adjusted body weight {1}.",
+            "**Pharmacokinetic limitations of BSA:** While BSA standardizes dosing historically, it accounts for < 30% of interpatient clearance variability for many hepatically metabolized cytotoxics (where CYP/UGT polymorphisms, organ function, and drug interactions dominate) {5}.",
+            "**Weight-change recalculation trigger:** Recalculate BSA whenever actual body weight changes by **≥ 10%** from baseline (or per institutional threshold of 5–10%), excluding acute third-space fluid shifts (ascites, anasarca) where clinical judgment is required {1}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "The **Mosteller formula** (`√[Height(cm) × Weight(kg) / 3600]`) is easy to verify at the bedside: a 180 cm, 80 kg patient has `(180 × 80) / 3600 = 14400 / 3600 = 4`, so `√4 = 2 m²` {4}."
+          }
+        },
+        {
+          "ul": [
+            "**Physiologic rationale:** BSA originally scaled metabolic rate and cardiac output across species; for drugs cleared primarily by hepatic blood flow or glomerular filtration, BSA partially tracks organ size, whereas for monoclonal antibodies (fixed dosing) and carboplatin (GFR-based Calvert dosing), alternative scaling outperforms BSA {2, 5}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "obesity",
+      "title": "ASCO 2021 obesity dosing guideline (no arbitrary capping)",
+      "blocks": [
+        {
+          "ul": [
+            "**Core ASCO 2021 recommendation:** Use ==full, actual-body-weight-based cytotoxic chemotherapy doses== for obese adults (BMI ≥ 30 kg/m²), particularly when treatment intent is curative; **do not** arbitrarily cap BSA at 2 m² or substitute ideal body weight {1}.",
+            "**Why arbitrary capping harms patients:** Arbitrary dose reductions in obese patients reduce relative dose intensity (< 85%) and are associated with **worse disease-free and overall survival** in breast cancer, colon cancer, and lymphomas — without reducing serious toxicity {1}.",
+            "**Toxicity parity:** Large clinical trial analyses confirm that obese adults receiving full actual-weight doses do **not** experience higher rates of severe febrile neutropenia or hematologic toxicity compared with lean patients {1}.",
+            "**Expanded 2021 scope (immunotherapy & targeted agents):** Full FDA/EMA-approved doses of immune checkpoint inhibitors (fixed or weight-based) and oral targeted kinase inhibitors should likewise be administered to obese adults; manage treatment-related toxicities identically to non-obese patients {1}."
+          ]
+        },
+        {
+          "ul": [
+            "**Step 2 CK classic question:** A 52-year-old woman with stage II breast cancer (height 165 cm, weight 112 kg, BSA 2.26 m²) is starting adjuvant AC-T chemotherapy. The correct dosing approach is to calculate cyclophosphamide and doxorubicin using her **actual BSA of 2.26 m²** without capping at 2 m² {1}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caps",
+      "title": "Evidence-based drug-specific dose caps",
+      "blocks": [
+        {
+          "table": {
+            "title": "Exceptions where fixed dose capping IS clinically appropriate",
+            "label": "Agent",
+            "cols": [
+              "Standard dose cap",
+              "Clinical rationale"
+            ],
+            "rows": [
+              {
+                "label": "Vincristine",
+                "cells": [
+                  "==2 mg maximum single dose== (most adult regimens, e.g., R-CHOP)",
+                  "Prevents severe cumulative peripheral, autonomic (ileus), and cranial neuropathy; liposomal/specific pediatric or dose-adjusted EPOCH protocols may differ {1}"
+                ]
+              },
+              {
+                "label": "Carboplatin",
+                "cells": [
+                  "==GFR capped at 125 mL/min== (max dose = AUC × 150)",
+                  "FDA/GOG safeguard against overestimating GFR with IDMS creatinine and causing severe thrombocytopenia {1, 2}"
+                ]
+              },
+              {
+                "label": "Bleomycin",
+                "cells": [
+                  "Fixed 30 units/dose in BEP; lifetime cumulative ceiling ≤ 400 units",
+                  "Mitigates dose-dependent fatal bleomycin-induced pulmonary fibrosis {1}"
+                ]
+              },
+              {
+                "label": "Selected hematopoietic stem-cell conditioning regimens",
+                "cells": [
+                  "Adjusted body weight per transplant protocol (e.g., busulfan, cyclophosphamide)",
+                  "High-dose myeloablative regimens have narrow organ-toxicity ceilings (VOD/SOS, mucositis); follow protocol-specific PK/weight rules {1}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "**Remember the 'no cap except exceptions' rule:** Aside from **vincristine (2 mg)**, **carboplatin GFR (125 mL/min)**, and specific **transplant conditioning** protocols, arbitrary BSA capping at 2 m² is an outdated error that compromises oncologic cure rates {1}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "calvert",
+      "title": "Carboplatin dosing and the Calvert formula",
+      "blocks": [
+        {
+          "ul": [
+            "**Why carboplatin uses AUC instead of BSA:** Unlike cisplatin, carboplatin is cleared predominantly (> 70%) by unchanged glomerular filtration, and its dose-limiting toxicity (==thrombocytopenia==) correlates directly with systemic plasma ==[[area under the curve|auc]]== rather than BSA {2}.",
+            "**The [[Calvert formula|calvert-formula]] (1989):**",
+            [
+              "`Total Carboplatin Dose (mg) = Target AUC (mg/mL·min) × [GFR (mL/min) + 25]`",
+              "The constant **+ 25** represents non-renal (protein binding and tissue) clearance {2}.",
+              "**Critical output unit:** The Calvert formula yields the **total absolute dose in mg** — ==never multiply the result by BSA== {2}."
+            ],
+            "**FDA/GOG maximum GFR cap (125 mL/min):** To prevent overdosing when estimated GFR is inflated, cap GFR at ==125 mL/min==, yielding absolute maximum doses of: **AUC 4 → 600 mg**, **AUC 5 → 750 mg**, **AUC 6 → 900 mg**, **AUC 7 → 1050 mg** {1, 2}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 210\" width=\"600\" role=\"img\" aria-label=\"Calvert formula calculation workflow and GFR cap safety limits\"><rect x=\"20\" y=\"20\" width=\"560\" height=\"46\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.12\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"300\" y=\"40\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"12\" font-weight=\"700\">Calvert Formula: Total Dose (mg) = Target AUC × (GFR + 25)</text><text x=\"300\" y=\"57\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"600\">Output is TOTAL mg — NEVER multiply by BSA</text><rect x=\"20\" y=\"84\" width=\"172\" height=\"64\" rx=\"8\" fill=\"#0891b2\" fill-opacity=\"0.12\" stroke=\"#0891b2\" stroke-width=\"1.5\"/><text x=\"106\" y=\"104\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">1. Estimate GFR</text><text x=\"106\" y=\"120\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">BSA-adjusted CKD-EPI,</text><text x=\"106\" y=\"134\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">CamGFR, or adjusted CG</text><path d=\"M 192 116 L 210 116\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"214,116 206,111 206,121\" fill=\"currentColor\"/><g data-tip=\"**GFR cap = 125 mL/min:** Maximum single carboplatin doses are AUC 4 = 600 mg, AUC 5 = 750 mg, AUC 6 = 900 mg.\"><rect x=\"214\" y=\"84\" width=\"172\" height=\"64\" rx=\"8\" fill=\"#ea580c\" fill-opacity=\"0.14\" stroke=\"#ea580c\" stroke-width=\"1.8\"/><text x=\"300\" y=\"104\" text-anchor=\"middle\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">2. Apply GFR Cap</text><text x=\"300\" y=\"120\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">If GFR &gt; 125 mL/min,</text><text x=\"300\" y=\"134\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\" font-weight=\"700\">cap GFR at 125 mL/min</text></g><path d=\"M 386 116 L 404 116\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"408,116 400,111 400,121\" fill=\"currentColor\"/><rect x=\"408\" y=\"84\" width=\"172\" height=\"64\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.12\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"494\" y=\"104\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">3. Max Dose Check</text><text x=\"494\" y=\"120\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">AUC 5 max = 750 mg</text><text x=\"494\" y=\"134\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">AUC 6 max = 900 mg</text><text x=\"300\" y=\"174\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"600\">Example: GFR 75 mL/min, Target AUC 6 → 6 × (75 + 25) = 600 mg total IV</text><text x=\"300\" y=\"194\" text-anchor=\"middle\" fill=\"#7c3aed\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Always de-index CKD-EPI eGFR (multiply by BSA / 1.73) before entering into Calvert</text></svg>",
+            "caption": "Stepwise Calvert formula dosing workflow, GFR cap safety ceilings, and CKD-EPI de-indexing requirement {1, 2, 3}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap Step 2 for maximum carboplatin dose ceilings by target AUC"
+          }
+        },
+        {
+          "ul": [
+            "**Intern calculation check:** If a lab reports CKD-EPI eGFR as 80 mL/min/1.73 m² for an obese patient with BSA 2.25 m², you MUST **de-index** it to absolute mL/min (`80 × [2.25 / 1.73] = 104 mL/min`) before plugging into the Calvert formula — failing to de-index severely underdoses large patients {1, 3}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gfr-nuance",
+      "title": "IDMS creatinine, GFR estimation equations, and obesity",
+      "blocks": [
+        {
+          "ul": [
+            "**The [[IDMS|idms]] serum creatinine shift:** Modern clinical laboratories use isotope dilution mass spectrometry (IDMS)-standardized creatinine assays, which measure **10–20% lower** than historical non-IDMS Jaffe assays used when Cockcroft-Gault (1976) and Calvert (1989) were derived {2, 3}.",
+            "**Pitfall of Cockcroft-Gault in obesity and cachexia**",
+            [
+              "**Obese patients:** Plugging actual body weight into Cockcroft-Gault dramatically overestimates CrCl; if Cockcroft-Gault is used in obese patients (BMI ≥ 30 kg/m²), use **adjusted body weight** (`IBW + 0.4 × [ABW - IBW]`) and cap GFR at 125 mL/min {1}.",
+              "**Cachectic / sarcopenic patients (low SCr < 0.7 mg/dL):** Low muscle mass yields artificially low SCr and inflated CrCl; many institutions historically rounded SCr up to 0.7–0.8 mg/dL in Cockcroft-Gault, though modern guidelines increasingly favor **BSA-adjusted CKD-EPI** or **CamGFR** over arbitrary SCr rounding {3}."
+            ],
+            "**Oncology-validated GFR models (CamGFR, JCO 2017):** Developed specifically in > 2400 cancer patients with measured ⁵¹Cr-EDTA GFR, **CamGFR** (and BSA-adjusted CKD-EPI) outperforms Cockcroft-Gault in predicting true GFR and reducing carboplatin dosing errors > 20% {3}."
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant controversy — Cockcroft-Gault vs de-indexed CKD-EPI vs measured GFR:** Because Calvert originally validated his formula with **measured ⁵¹Cr-EDTA GFR**, international consensus increasingly endorses **de-indexed CKD-EPI (mL/min)** or **CamGFR** for routine carboplatin dosing, reserving direct measured GFR (iohexol or ⁵¹Cr-EDTA) for extremes of body habitus (BMI > 40 kg/m², amputees, severe sarcopenia, or paraplegia) {2, 3}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Medication safety, dose rounding, and verification",
+      "blocks": [
+        {
+          "ul": [
+            "**Independent pharmacist double-check:** Every chemotherapy order requires two independent verifications of height, weight, BSA, renal/hepatic function, cumulative lifetime dose, and protocol dose calculations before compounding {1, 5}.",
+            "**HOPA/ASCO dose rounding:** Rounding biological/monoclonal antibody doses within **±10%** and cytotoxic chemotherapy doses within **±5–10%** to the nearest whole vial size minimizes waste and preparation errors without compromising efficacy (avoid rounding upward in frail patients or pediatric protocols) {1}.",
+            "**Acute renal function changes between cycles:** Always re-verify serum creatinine and recalculate carboplatin AUC dosing before **every single cycle** — a modest SCr rise from 0.9 to 1.4 mg/dL drops GFR sharply and will cause severe thrombocytopenia if the prior cycle's mg dose is blindly repeated {2, 3}."
+          ]
+        },
+        {
+          "ul": [
+            "**Resident / board pearl — vincristine fatal route error:** Never dispense vincristine in a syringe; always dispense in a **minibag (25–50 mL NS)** with a clear 'FOR INTRAVENOUS USE ONLY — FATAL IF GIVEN BY OTHER ROUTES' warning to prevent catastrophic inadvertent intrathecal administration {1}."
+          ],
+          "lv": [
+            "res",
+            "board"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call overdose or calculation-discrepancy triage:** If an oncology patient is discovered to have received a carboplatin overdose (e.g., Calvert result multiplied by BSA) or uncapped vincristine (> 2 mg), immediately notify the attending oncologist and clinical toxicologist, initiate daily CBC/metabolic monitoring, prepare early G-CSF/platelet transfusion support, and consider emergent hemodialysis within 2–4 hours for massive carboplatin overdose (carboplatin is dialyzable before irreversible tissue binding) {2}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "If a massive **carboplatin overdose** (such as erroneously multiplying Calvert mg × BSA) is recognized early, **emergent hemodialysis within the first 2–4 hours** clears ~50–70% of unbound platinum before irreversible protein/DNA binding occurs {2}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Mosteller BSA equation (metric)",
+                "√([Height in cm × Weight in kg] / 3600) using actual body weight {4}"
+              ],
+              [
+                "ASCO 2021 guideline on BSA capping at 2 m² in obese adults",
+                "Do NOT cap BSA; use full actual-body-weight doses for cytotoxic, IO, and targeted therapy {1}"
+              ],
+              [
+                "Classic cytotoxic agent with a strict 2 mg single-dose cap",
+                "Vincristine (to prevent severe neurotoxicity) {1}"
+              ],
+              [
+                "Calvert formula for carboplatin",
+                "Total Dose (mg) = Target AUC × (GFR + 25); never multiply by BSA {2}"
+              ],
+              [
+                "Maximum carboplatin GFR cap and resulting AUC 5 / AUC 6 ceilings",
+                "Cap GFR at 125 mL/min → max 750 mg (AUC 5) and 900 mg (AUC 6) {1, 2}"
+              ],
+              [
+                "Required adjustment before entering CKD-EPI eGFR into Calvert",
+                "De-index to absolute mL/min: eGFR × (patient BSA / 1.73) {1, 3}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^ASCO 2021:^^ Use full actual-body-weight BSA dosing in obese adults; arbitrary capping at 2 m² lowers cure rates without reducing severe toxicity {1}.",
+            "^^Calvert formula (`AUC × [GFR + 25]`)^^ outputs total milligrams — never multiply by BSA, and cap GFR at ^^125 mL/min^^ {1, 2}.",
+            "^^De-index CKD-EPI eGFR (`× BSA / 1.73`)^^ before entering it into the Calvert formula to avoid underdosing obese patients or overdosing small patients {1, 3}.",
+            "^^Vincristine is capped at 2 mg^^ in standard adult regimens and must always be dispensed in a minibag (never a syringe) {1}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A 64-year-old man with non-small cell lung cancer (height 180 cm, weight 80 kg, BSA 2 m²) is prescribed carboplatin AUC 6 IV. His measured GFR is 140 mL/min. Using the Calvert formula with the standard maximum GFR cap, what is the correct total carboplatin dose?",
+            "options": [
+              "990 mg",
+              "900 mg",
+              "1800 mg",
+              "750 mg"
+            ],
+            "a": 1,
+            "why": "Per FDA/GOG safety guidelines, GFR in the Calvert formula is capped at 125 mL/min to prevent severe thrombocytopenia. Thus, Total Dose = 6 × (125 + 25) = 6 × 150 = 900 mg. The Calvert formula already yields the total dose in mg and is never multiplied by BSA.",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A 49-year-old obese woman (BMI 38 kg/m², BSA 2.34 m²) is initiating curative-intent R-CHOP (rituximab, cyclophosphamide, doxorubicin, vincristine, prednisone) for DLBCL. Which dosing strategy aligns with the 2021 ASCO obesity dosing guideline?",
+            "options": [
+              "Cap BSA at 2 m² for cyclophosphamide, doxorubicin, and rituximab, and cap vincristine at 2 mg",
+              "Use full actual BSA (2.34 m²) for cyclophosphamide, doxorubicin, and rituximab, while capping vincristine at 2 mg",
+              "Calculate BSA using ideal body weight for all drugs in the regimen",
+              "Give 75% of the calculated dose for Cycle 1 and escalate only if no neutropenia occurs"
+            ],
+            "a": 1,
+            "why": "The 2021 ASCO guideline recommends full actual-body-weight BSA dosing (2.34 m²) for cytotoxic chemotherapy and monoclonal antibodies in obese adults to preserve curative dose intensity. Vincristine is one of the few evidence-based exceptions that retains a 2 mg single-dose cap to prevent severe neuropathy.",
+            "cite": [
+              1
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In Janowitz et al. (*JCO* 2017), **BSA-adjusted CKD-EPI** and **CamGFR** had significantly lower rates of > 20% carboplatin dosing error than Cockcroft-Gault across 2471 cancer patients, especially at extremes of BMI and serum creatinine {3}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Griggs JJ, Bohlke K, Balaban EP, et al. Appropriate Systemic Therapy Dosing for Obese Adult Patients With Cancer: ASCO Guideline Update. *J Clin Oncol*. 2021;39(18):2037–2048.",
+      "doi": "10.1200/JCO.21.00471",
+      "title": "ASCO 2021 Systemic Therapy Dosing for Obese Adults With Cancer",
+      "source": "J Clin Oncol · 2021"
+    },
+    {
+      "text": "Calvert AH, Newell DR, Gumbrell LA, et al. Carboplatin dosage: prospective evaluation of a simple formula based on renal function. *J Clin Oncol*. 1989;7(11):1748–1756.",
+      "doi": "10.1200/JCO.1989.7.11.1748",
+      "title": "Calvert Formula: Prospective Carboplatin Dosing by Renal Function",
+      "source": "J Clin Oncol · 1989"
+    },
+    {
+      "text": "Janowitz T, Williams EH, Marshall A, et al. New Model for Estimating Glomerular Filtration Rate in Patients With Cancer. *J Clin Oncol*. 2017;35(24):2798–2805.",
+      "doi": "10.1200/JCO.2017.72.7578",
+      "title": "CamGFR: New Model for Estimating GFR in Patients With Cancer",
+      "source": "J Clin Oncol · 2017"
+    },
+    {
+      "text": "Mosteller RD. Simplified calculation of body-surface area. *N Engl J Med*. 1987;317(17):1098.",
+      "doi": "10.1056/NEJM198710223171717",
+      "title": "Simplified Calculation of Body-Surface Area (Mosteller Formula)",
+      "source": "N Engl J Med · 1987"
+    },
+    {
+      "text": "Gurney H. How to calculate the dose of chemotherapy. *Br J Cancer*. 2002;86(8):1297–1302.",
+      "doi": "10.1038/sj.bjc.6600139",
+      "title": "How to Calculate the Dose of Chemotherapy",
+      "source": "Br J Cancer · 2002"
+    }
+  ],
+  "glossary": {
+    "bsa": [
+      "Body surface area",
+      "Estimated external surface area of the human body (m²) calculated from height and actual body weight, widely used to scale cytotoxic chemotherapy doses.",
+      "Oncology Pharmacy › Dosing"
+    ],
+    "mosteller": [
+      "Mosteller formula",
+      "Standard simplified equation for body surface area: √([Height in cm × Weight in kg] / 3600).",
+      "Oncology Pharmacy › Dosing"
+    ],
+    "calvert-formula": [
+      "Calvert formula",
+      "Renal-function-based equation for total carboplatin dosing in milligrams: Dose (mg) = Target AUC × (GFR + 25), with GFR capped at 125 mL/min.",
+      "Oncology Pharmacy › Dosing"
+    ],
+    "auc": [
+      "Area under the curve",
+      "Measure of total systemic drug exposure over time (mg/mL·min); directly correlates with carboplatin antitumor efficacy and thrombocytopenia.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "idms": [
+      "Isotope dilution mass spectrometry",
+      "Reference standardization method for modern serum creatinine assays that yields 10–20% lower creatinine values than older Jaffe assays.",
+      "Laboratory Medicine › Renal"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial oncology pharmacy monograph covering BSA calculations, ASCO 2021 obesity dosing without arbitrary capping, evidence-based dose caps, and the Calvert carboplatin formula."
+    }
+  ]
+}

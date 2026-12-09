@@ -1,0 +1,1278 @@
+{
+ "title": "Plasma protein binding and free drug levels",
+ "category": [
+  "Pharmacy",
+  "Pharmacokinetics and TDM"
+ ],
+ "updated": "2026-12-09",
+ "aliases": [
+  "protein binding",
+  "free drug",
+  "unbound drug",
+  "fu",
+  "free phenytoin",
+  "albumin binding"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Many drugs travel in plasma bound to proteins, mainly albumin and alpha-1-acid glycoprotein. Only the unbound (free) drug crosses membranes, reaches receptors and is cleared. Bound drug is a reservoir."
+    },
+    {
+     "p": "Most drug assays measure total concentration (bound plus free). When binding changes, total and free concentrations drift apart. Low albumin, kidney failure, pregnancy, critical illness and displacing drugs all raise the free fraction (fu)."
+    },
+    {
+     "p": "For a low-extraction drug at steady state, the free concentration does not change when binding falls; the total concentration falls. Treating the low total level with a higher dose can cause toxicity. Phenytoin and valproate are the classic examples. Binding matters most for highly bound, narrow-therapeutic-index drugs, and for highly bound antimicrobials in critical illness."
+    },
+    {
+     "p": "Pharmacist focus: know when a total level misleads, correct or request a free level, and do not chase a low total concentration in hypoalbuminemia without checking the clinical picture."
+    },
+    {
+     "mindmap": {
+      "root": "Protein binding",
+      "nodes": [
+       {
+        "t": "Principles",
+        "s": "principles",
+        "c": [
+         "Free drug is active",
+         "Albumin, AAG, lipoproteins"
+        ]
+       },
+       {
+        "t": "Equations",
+        "s": "equations",
+        "c": [
+         "fu = free ÷ total",
+         "Vd and clearance"
+        ]
+       },
+       {
+        "t": "When it matters",
+        "s": "matters",
+        "c": [
+         "Low extraction, narrow index",
+         "High extraction IV drugs"
+        ]
+       },
+       {
+        "t": "Measurement",
+        "s": "measure",
+        "c": [
+         "Equilibrium dialysis",
+         "Total vs free assays"
+        ]
+       },
+       {
+        "t": "Key drugs",
+        "s": "examples",
+        "c": [
+         "Phenytoin, valproate",
+         "Ceftriaxone, ertapenem, MPA"
+        ]
+       },
+       {
+        "t": "Worked examples",
+        "s": "worked",
+        "c": [
+         "Sheiner-Tozer",
+         "Free fraction"
+        ]
+       },
+       {
+        "t": "Displacement",
+        "s": "displacement",
+        "c": [
+         "Competition for sites",
+         "Often overrated"
+        ]
+       },
+       {
+        "t": "Pitfalls and 3 am",
+        "s": "pitfalls",
+        "c": [
+         "Do not chase low totals",
+         "Order free level"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Benet and Hoener",
+         "Consensus TDM"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "principles",
+   "title": "Principles",
+   "blocks": [
+    {
+     "h": "Bound and free drug",
+     "cite": [
+      1,
+      2,
+      8
+     ]
+    },
+    {
+     "ul": [
+      "**Total concentration** = bound + free",
+      "**Free (unbound) concentration** drives effect and clearance",
+      "**Free fraction** (fu) = free ÷ total",
+      [
+       "Phenytoin fu is about 0.1 in normal albumin",
+       "Warfarin fu is about 0.01"
+      ],
+      "**Binding is reversible and rapid**",
+      "**Binding follows mass action:** drug + protein ⇌ complex",
+      [
+       "Saturable at high concentration: fu rises with dose",
+       "Examples: valproate, ceftriaxone, ertapenem"
+      ],
+      "**Only free drug**",
+      [
+       "Crosses membranes into tissue",
+       "Binds receptors and targets",
+       "Is filtered at the glomerulus",
+       "Is metabolized by hepatocytes (restrictive clearance)",
+       "Is removed by dialysis"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Binding proteins",
+     "cite": [
+      1,
+      2
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Typical drugs",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "Albumin",
+        "cells": [
+         "Acidic and neutral drugs: warfarin, phenytoin, valproate, NSAIDs, ceftriaxone, ertapenem, mycophenolic acid",
+         "Low in critical illness, cirrhosis, nephrotic syndrome, malnutrition; high-capacity, low-affinity"
+        ]
+       },
+       {
+        "label": "Alpha-1-acid glycoprotein",
+        "cells": [
+         "Basic drugs: lidocaine, propranolol, quinidine, methadone, disopyramide",
+         "Acute-phase protein: rises with inflammation, surgery, infarction; low capacity"
+        ]
+       },
+       {
+        "label": "Lipoproteins",
+        "cells": [
+         "Lipophilic drugs such as cyclosporine",
+         "Varies with lipid levels"
+        ]
+       },
+       {
+        "label": "Sex-hormone, cortisol and thyroid-binding globulins",
+        "cells": [
+         "Their own hormones",
+         "Altered by estrogens, pregnancy"
+        ]
+       }
+      ],
+      "label": "Protein",
+      "cite": [
+       2,
+       3,
+       9
+      ]
+     }
+    },
+    {
+     "h": "What changes binding",
+     "cite": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "ul": [
+      "**Lower albumin** → higher fu of acidic drugs",
+      [
+       "Critical illness, sepsis, burns",
+       "Cirrhosis and malnutrition",
+       "Nephrotic syndrome, protein-losing states",
+       "Pregnancy (dilution)"
+      ],
+      "**Uremia** → higher fu (accumulated toxins displace drug)",
+      [
+       "Phenytoin in kidney failure"
+      ],
+      "**Higher AAG** → lower fu of basic drugs",
+      [
+       "Inflammation, trauma, surgery, cancer"
+      ],
+      "**Competing drugs or endogenous compounds**",
+      [
+       "Free fatty acids, bilirubin, other drugs"
+      ],
+      "**Drug concentration:** saturation raises fu",
+      "**pH and temperature** alter binding in the sample"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Only ==free drug== acts. A lab reports ==total== drug. If albumin is low, a ==low total== level may still hide a normal free level."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "equations",
+   "title": "Equations and kinetic consequences",
+   "blocks": [
+    {
+     "ul": [
+      "**Free fraction:** fu = Cu ÷ Ctotal",
+      "**Volume of distribution:** Vd = Vp + Vt × (fu ÷ fut) {2, 3}",
+      [
+       "Vp is plasma volume; Vt is tissue volume",
+       "fut is the free fraction in tissue",
+       "Higher fu in plasma → larger Vd for a drug that distributes widely"
+      ],
+      "**Clearance, restrictive (low extraction) drug:** CL = fu × CLint",
+      [
+       "Total clearance rises when fu rises",
+       "Free clearance (CLint) does not change",
+       "Steady-state free concentration = dose rate ÷ CLint: unchanged {2}"
+      ],
+      "**Clearance, high extraction drug:** CL ≈ hepatic blood flow Q",
+      [
+       "Insensitive to binding for total clearance",
+       "After IV doses, free concentration rises when binding falls {2}"
+      ],
+      "**Half-life:** t½ = 0.693 × Vd ÷ CL",
+      [
+       "If Vd and CL both rise, t½ may barely change"
+      ],
+      "**Consequence for TDM**",
+      [
+       "Low-extraction drug at steady state: total falls, free same",
+       "A lower total level does not mean underdosing"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Binding falls: total concentration",
+       "Binding falls: free concentration (steady state)"
+      ],
+      "rows": [
+       {
+        "label": "Low extraction (phenytoin, valproate, warfarin)",
+        "cells": [
+         "Falls",
+         "Unchanged"
+        ]
+       },
+       {
+        "label": "High extraction, IV (lidocaine, propofol)",
+        "cells": [
+         "Falls",
+         "Rises"
+        ]
+       },
+       {
+        "label": "High extraction, oral",
+        "cells": [
+         "Falls",
+         "Unchanged (first-pass changes)"
+        ]
+       }
+      ],
+      "label": "Drug type",
+      "cite": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "flow": {
+      "title": "Does a binding change matter?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Binding may be altered"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Narrow therapeutic index?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "Usually no dose change",
+        "items": [
+         "Treat by response"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Highly bound, low extraction or IV high extraction?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "ok",
+        "t": "Little clinical effect"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Use free level or correction",
+        "items": [
+         "Phenytoin, valproate, MPA",
+         "Antimicrobial free exposure"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       2,
+       3
+      ],
+      "caption": "Benet and Hoener: most binding changes are not clinically important; the exceptions are specific."
+     }
+    }
+   ]
+  },
+  {
+   "id": "matters",
+   "title": "When it matters clinically",
+   "blocks": [
+    {
+     "ul": [
+      "**Matters most when all apply** {2, 3}",
+      [
+       "Drug is highly bound (above about 90%)",
+       "Narrow therapeutic index",
+       "Total concentration is used to dose",
+       "Binding changes are large or unpredictable"
+      ],
+      "**Usually matters little**",
+      [
+       "Weakly bound drugs",
+       "Wide therapeutic index",
+       "Dosed by clinical effect (e.g., INR for warfarin)"
+      ],
+      "**Therapeutic ranges are for total concentrations** in normal binding",
+      [
+       "Phenytoin total 10 to 20 mg/L corresponds to free about 1 to 2 mg/L {7}",
+       "Valproate free range is commonly cited as about 5 to 15 mg/L {7}"
+      ],
+      "**Display of risk:** toxicity at a \"therapeutic\" total level means high free fraction"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Direction of total level",
+       "Action"
+      ],
+      "rows": [
+       {
+        "label": "Phenytoin, albumin below about 3 g/dL or kidney failure",
+        "cells": [
+         "Total level underestimates free",
+         "Estimate free or measure free level {12, 13}"
+        ]
+       },
+       {
+        "label": "Valproate, low albumin",
+        "cells": [
+         "Total underestimates free",
+         "Measure unbound valproate {6}"
+        ]
+       },
+       {
+        "label": "Mycophenolic acid, low albumin or kidney failure",
+        "cells": [
+         "Free MPA higher",
+         "Interpret total MPA with caution {11}"
+        ]
+       },
+       {
+        "label": "Highly bound antibiotic, low albumin",
+        "cells": [
+         "Total low, free fraction high, clearance higher",
+         "Consider higher exposure targets, extended infusion {4, 5}"
+        ]
+       },
+       {
+        "label": "Lidocaine IV with high AAG (post-MI)",
+        "cells": [
+         "Total high, free normal",
+         "Do not reduce dose by total level alone"
+        ]
+       },
+       {
+        "label": "Warfarin",
+        "cells": [
+         "Binding shifts transient",
+         "Dose by INR, not by level"
+        ]
+       }
+      ],
+      "label": "Situation",
+      "cite": [
+       4,
+       5,
+       6,
+       7,
+       11,
+       12,
+       13
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "measure",
+   "title": "Measurement of free drug",
+   "blocks": [
+    {
+     "ul": [
+      "**Equilibrium dialysis:** reference method, slow, expensive",
+      "**Ultrafiltration:** common in clinical labs; faster",
+      [
+       "Temperature and pH must be controlled",
+       "Adsorption to the filter can bias results"
+      ],
+      "**Sample handling**",
+      [
+       "Heparin and tubes can alter binding (free fatty acids released by heparin)",
+       "Process at body temperature and pH 7.4 where specified by the lab",
+       "Follow the lab protocol and collection time"
+      ],
+      "**Free levels are not available everywhere**",
+      [
+       "Turnaround is longer; cost is higher",
+       "Use when the answer changes management {9}"
+      ],
+      "**Estimation equations** (phenytoin) are an alternative at the bedside",
+      [
+       "Predictions are poor in critical illness {12}"
+      ],
+      "**Other assays:** mass spectrometry may measure free levels in selected drugs"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "examples",
+   "title": "Key drugs",
+   "blocks": [
+    {
+     "h": "Phenytoin",
+     "cite": [
+      7,
+      12,
+      13
+     ]
+    },
+    {
+     "ul": [
+      "**Binding:** about 90% to albumin; low extraction; saturable metabolism",
+      "**Low albumin or kidney failure** → total falls, free fraction rises",
+      "**Risk:** raising dose for a low total level can cause toxicity {13}",
+      "**Reference range:** total 10 to 20 mg/L; free about 1 to 2 mg/L {7}",
+      "**Equation:** see worked examples"
+     ]
+    },
+    {
+     "h": "Valproate",
+     "cite": [
+      6,
+      7
+     ]
+    },
+    {
+     "ul": [
+      "**Binding:** high but saturable; fu rises at higher concentrations",
+      "**Low albumin** → unbound level can be high with normal total {6}",
+      "**Free fatty acids and other drugs** can displace it",
+      "**Practice:** measure unbound level when albumin is low or toxicity is suspected"
+     ]
+    },
+    {
+     "h": "Highly bound antimicrobials",
+     "cite": [
+      4,
+      5,
+      10
+     ]
+    },
+    {
+     "ul": [
+      "**Ceftriaxone, ertapenem, teicoplanin, flucloxacillin, daptomycin** are highly bound",
+      "**Low albumin in critical illness**",
+      [
+       "Free fraction rises",
+       "More drug is cleared by the kidney",
+       "Total concentration is low while free target attainment may fall"
+      ],
+      "**PK/PD uses free concentrations** against the MIC {5}",
+      "**Binding can be saturable** (ertapenem, ceftriaxone) {5, 10}",
+      "**Practice:** use extended infusion, higher doses or TDM per local protocol"
+     ]
+    },
+    {
+     "h": "Mycophenolic acid",
+     "cite": [
+      11
+     ]
+    },
+    {
+     "ul": [
+      "**Binding:** about 97% to albumin",
+      "**Low albumin or kidney failure** → higher free MPA fraction",
+      "**Free MPA** may correlate better with leukopenia than total",
+      "**Practice:** total MPA AUC remains the usual TDM marker; interpret with albumin and renal function {11}"
+     ]
+    },
+    {
+     "h": "Other drugs",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "ul": [
+      "**Warfarin:** dose by INR",
+      "**Lidocaine, propranolol:** AAG-bound; levels higher in inflammation",
+      "**Digoxin:** low binding; not an issue",
+      "**Hormones:** binding globulins change with estrogens"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "For ==phenytoin==, a total level of 8 mg/L with albumin 2 g/dL is not a reason to raise the dose. Correct it or send a ==free level== first."
+     },
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worked",
+   "title": "Worked examples",
+   "blocks": [
+    {
+     "h": "Phenytoin: Sheiner-Tozer estimate",
+     "cite": [
+      12,
+      13
+     ]
+    },
+    {
+     "ul": [
+      "**Estimated normalized total concentration** = Cobserved ÷ (0.2 × albumin + 0.1)",
+      [
+       "Albumin in g/dL; CrCl above 10 mL/min",
+       "If CrCl is 10 mL/min or lower: use (0.1 × albumin + 0.1)"
+      ],
+      "**Limitations:** imprecise in critical illness {12}",
+      [
+       "Use a free level to confirm if the result changes management"
+      ]
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Albumin (g/dL)",
+       "Denominator",
+       "Estimated total"
+      ],
+      "rows": [
+       {
+        "label": "Total 8 mg/L",
+        "cells": [
+         "2.0",
+         "0.5",
+         "16 mg/L"
+        ]
+       },
+       {
+        "label": "Total 12 mg/L",
+        "cells": [
+         "3.0",
+         "0.7",
+         "17 mg/L"
+        ]
+       },
+       {
+        "label": "Total 15 mg/L",
+        "cells": [
+         "2.5",
+         "0.6",
+         "25 mg/L (supratherapeutic)"
+        ]
+       },
+       {
+        "label": "Total 8 mg/L, CrCl under 10",
+        "cells": [
+         "2.0",
+         "0.3",
+         "27 mg/L (supratherapeutic)"
+        ]
+       }
+      ],
+      "label": "Observed level",
+      "cite": [
+       12,
+       13
+      ]
+     }
+    },
+    {
+     "h": "Free fraction",
+     "cite": [
+      2
+     ]
+    },
+    {
+     "ul": [
+      "Total 20 mg/L, free 3.0 mg/L → fu = 3.0 ÷ 20 = 0.15 (15%)",
+      "Normal fu about 0.10 → binding is reduced; free level 3.0 is above the usual 1 to 2 mg/L",
+      "Total 10 mg/L, free 2.5 mg/L → fu 25%: toxicity possible at a total level inside the usual range"
+     ]
+    },
+    {
+     "h": "Steady state free concentration",
+     "cite": [
+      2
+     ]
+    },
+    {
+     "ul": [
+      "Dose rate 300 mg/day, free CLint unchanged",
+      "If fu doubles, total clearance doubles",
+      "Total steady-state concentration roughly halves; free concentration is unchanged {2}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "displacement",
+   "title": "Displacement interactions",
+   "blocks": [
+    {
+     "ul": [
+      "**Concept:** one drug displaces another from albumin",
+      "**Immediate effect:** free fraction rises",
+      "**Later:** clearance rises and the new steady state restores free concentration (for low-extraction drugs) {2, 3}",
+      "**Clinically important mainly when**",
+      [
+       "The displaced drug has a narrow index",
+       "The displacing drug also inhibits metabolism (valproate with phenytoin)",
+       "Conditions combine: low albumin plus displacement"
+      ],
+      "**Examples reported**",
+      [
+       "Valproate and phenytoin",
+       "Sulfonamides or NSAIDs and warfarin",
+       "Salicylate and valproate"
+      ],
+      "**Most displacement alone is minor**; metabolic inhibition usually explains the effect {2, 3}"
+     ],
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls and at 3 am",
+   "blocks": [
+    {
+     "ul": [
+      "**Chasing a low total level** with a dose increase",
+      "**Mixing units:** total versus free reference ranges",
+      "**Applying a correction equation** to a drug it was not validated for",
+      "**Assuming dialysis removes bound drug** (highly bound drugs are poorly dialyzed)",
+      "**Ignoring albumin** when interpreting a level",
+      "**Sampling:** drawing at the wrong time or in a heparinized tube",
+      "**Not repeating the free level** after clinical change"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "At 3 am: a low phenytoin level in a seizing ICU patient",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "ul": [
+      "Check albumin and renal function",
+      "Treat the seizure per protocol; give a load if needed",
+      "Send a free phenytoin level; estimate with the equation as a stop-gap",
+      "Do not give a large load based only on a low total level",
+      "Review interacting drugs (valproate, enteral feeds)",
+      "Call the neurology or toxicology service if unsure"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Low total level with low albumin",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Total level low, albumin low"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Narrow-index, highly bound drug?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "Use clinical response"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Free level available soon?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Measure free level",
+        "items": [
+         "Dose from free level"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Estimate with equation",
+        "items": [
+         "Phenytoin: Sheiner-Tozer",
+         "Reassess clinically"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "cite": [
+       12,
+       13
+      ],
+      "caption": "Equations are a bridge; confirm with a free level when decisions are significant."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Before increasing an anticonvulsant dose for a ==low total level==, check ==albumin==, renal function and the ==free level==. Dose to the free concentration and the patient."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "**Benet and Hoener:** protein-binding changes are rarely clinically relevant {2}",
+      [
+       "Exceptions: narrow-index drugs and specific conditions",
+       "Total and free change in opposite ways for low-extraction drugs"
+      ],
+      "**Smith, Di and Kerns:** binding is not a measure of efficacy; free drug matters {1}",
+      "**ILAE TDM position paper:** free level is useful for highly bound antiseizure drugs in altered binding {7}",
+      "**Hypoalbuminemia and antibiotics:** altered PK for highly bound agents in critical illness {4, 5, 10}",
+      "**Clinical relevance review:** binding changes matter for highly bound drugs in sick patients {3}",
+      "**Controversies:** value of free-level monitoring outside epilepsy; reliability of estimation equations {12}; targets for free antibiotic exposure"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Phenytoin total 8 mg/L, albumin 2 g/dL, normal kidneys",
+        "Estimated 16 mg/L: do not escalate; check free level"
+       ],
+       [
+        "Phenytoin toxicity at total 12 mg/L, albumin 2.5",
+        "High free fraction; send free level"
+       ],
+       [
+        "Valproate low albumin, sedated, total level normal",
+        "Measure unbound valproate"
+       ],
+       [
+        "Low-extraction drug, albumin falls",
+        "Total falls; free steady state unchanged"
+       ],
+       [
+        "Lidocaine infusion post-MI, high AAG",
+        "Total high; free may be normal"
+       ],
+       [
+        "Highly bound antibiotic in septic shock, albumin 1.8",
+        "Free fraction and clearance rise; consider extended infusion and TDM"
+       ],
+       [
+        "Warfarin and displacing drug",
+        "Dose by INR"
+       ],
+       [
+        "Free phenytoin reference",
+        "About 1 to 2 mg/L"
+       ],
+       [
+        "Total MPA low, albumin low",
+        "Free MPA fraction raised; interpret cautiously"
+       ],
+       [
+        "Highly bound drug in overdose",
+        "Hemodialysis removes little; consult toxicology"
+       ],
+       [
+        "Equation Sheiner-Tozer",
+        "Cobs ÷ (0.2 × albumin + 0.1); (0.1 × albumin + 0.1) if CrCl ≤ 10"
+       ],
+       [
+        "Reference method for free drug",
+        "Equilibrium dialysis"
+       ]
+      ],
+      "cite": [
+       2,
+       3,
+       6,
+       7,
+       12,
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Only unbound drug is pharmacologically active and cleared (for restrictive drugs) {1, 3}",
+      "fu = free ÷ total; albumin binds acidic drugs; AAG binds basic drugs {2}",
+      "Low-extraction drug: total concentration falls, free steady state unchanged {2}",
+      "High-extraction IV drug: free concentration rises when binding falls {2}",
+      "Phenytoin: Cadj = Cobs ÷ (0.2 × albumin + 0.1) {12, 13}",
+      "Phenytoin free range about 1 to 2 mg/L {7}",
+      "Uremia and hypoalbuminemia raise free fraction of phenytoin {13}",
+      "Valproate binding is saturable; unbound level in hypoalbuminemia {6}",
+      "Free antibiotic concentration relates to efficacy; hypoalbuminemia lowers exposure of highly bound agents {4, 5}",
+      "Displacement interactions are often overrated; check metabolism {2}",
+      "AAG is an acute-phase reactant",
+      "Equilibrium dialysis is the reference method for unbound drug {8}"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 62-year-old ICU patient with albumin 2.0 g/dL and CrCl 60 mL/min has a total phenytoin level of 8 mg/L. He is seizure-free. What is the best recommendation?",
+      "options": [
+       "Increase the dose by 50%",
+       "Estimate the normalized level (about 16 mg/L) or send a free level; no dose increase",
+       "Discontinue phenytoin",
+       "Give an immediate 20 mg/kg load",
+       "Switch to valproate"
+      ],
+      "a": 1,
+      "why": "Total level is low because fewer binding sites are available. Cobs ÷ (0.2 × 2.0 + 0.1) = 16 mg/L, in range. Raising the dose could produce toxicity.",
+      "cite": [
+       12,
+       13
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Which situation most clearly warrants a free (unbound) drug level?",
+      "options": [
+       "Digoxin, albumin 2.5 g/dL",
+       "Valproate in a patient with albumin 1.9 g/dL and sedation",
+       "Vancomycin trough",
+       "Gentamicin peak",
+       "Lithium level"
+      ],
+      "a": 1,
+      "why": "Valproate is highly and saturably bound and has a narrow index; hypoalbuminemia raises the unbound fraction, so total levels underestimate exposure.",
+      "cite": [
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "In a patient with low albumin at steady state on a low-extraction, highly bound drug, which is true?",
+      "options": [
+       "Free concentration rises and total concentration rises",
+       "Total concentration falls; free concentration is unchanged",
+       "Free concentration falls",
+       "Neither changes",
+       "Clearance of total drug falls"
+      ],
+      "a": 1,
+      "why": "For restrictive low-extraction drugs, CL = fu × CLint. Higher fu raises total clearance, lowering total level, while free concentration is set by dose rate ÷ CLint.",
+      "cite": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A septic patient with albumin 1.8 g/dL receives a highly protein-bound beta-lactam. What is the most likely PK change?",
+      "options": [
+       "Higher free fraction and faster clearance, risking low exposure",
+       "Lower free fraction",
+       "No change in clearance",
+       "Reduced Vd",
+       "Reduced renal clearance"
+      ],
+      "a": 0,
+      "why": "Hypoalbuminemia increases fu, enlarges Vd and raises clearance of highly bound antibiotics, which can lower free exposure.",
+      "cite": [
+       4,
+       5
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Smith DA, Di L, Kerns EH. The effect of plasma protein binding on in vivo efficacy: misconceptions in drug discovery. *Nature Reviews Drug Discovery*. 2010;9(12):929-939.",
+   "doi": "10.1038/nrd3287",
+   "title": "Effect of plasma protein binding on in vivo efficacy",
+   "source": "Nat Rev Drug Discov · 2010"
+  },
+  {
+   "text": "Benet LZ, Hoener B. Changes in plasma protein binding have little clinical relevance. *Clinical Pharmacology & Therapeutics*. 2002;71(3):115-121.",
+   "doi": "10.1067/mcp.2002.121829",
+   "title": "Changes in plasma protein binding have little clinical relevance",
+   "source": "Clin Pharmacol Ther · 2002"
+  },
+  {
+   "text": "Roberts JA, Pea F, Lipman J. The Clinical Relevance of Plasma Protein Binding Changes. *Clinical Pharmacokinetics*. 2012;52(1):1-8.",
+   "doi": "10.1007/s40262-012-0018-5",
+   "title": "Clinical relevance of plasma protein binding changes",
+   "source": "Clin Pharmacokinet · 2013"
+  },
+  {
+   "text": "Ulldemolins M, Roberts JA, Rello J, et al. The Effects of Hypoalbuminaemia on Optimizing Antibacterial Dosing in Critically Ill Patients. *Clinical Pharmacokinetics*. 2011;50(2):99-110.",
+   "doi": "10.2165/11539220-000000000-00000",
+   "title": "Hypoalbuminaemia and antibacterial dosing in critical illness",
+   "source": "Clin Pharmacokinet · 2011"
+  },
+  {
+   "text": "Zeitlinger MA, Derendorf H, Mouton JW, et al. Protein Binding: Do We Ever Learn?. *Antimicrobial Agents and Chemotherapy*. 2011;55(7):3067-3074.",
+   "doi": "10.1128/AAC.01433-10",
+   "title": "Protein binding: do we ever learn?",
+   "source": "Antimicrob Agents Chemother · 2011"
+  },
+  {
+   "text": "Doré M, San Juan AE, Frenette AJ, et al. Clinical Importance of Monitoring Unbound Valproic Acid Concentration in Patients with Hypoalbuminemia. *Pharmacotherapy: The Journal of Human Pharmacology and Drug Therapy*. 2017;37(8):900-907.",
+   "doi": "10.1002/phar.1965",
+   "title": "Unbound valproic acid in hypoalbuminemia",
+   "source": "Pharmacotherapy · 2017"
+  },
+  {
+   "text": "Patsalos PN, Berry DJ, Bourgeois BFD, et al. Antiepileptic drugs—best practice guidelines for therapeutic drug monitoring: A position paper by the subcommission on therapeutic drug monitoring, ILAE Commission on Therapeutic Strategies. *Epilepsia*. 2008;49(7):1239-1276.",
+   "doi": "10.1111/j.1528-1167.2008.01561.x",
+   "title": "ILAE guidelines for TDM of antiepileptic drugs",
+   "source": "Epilepsia · 2008"
+  },
+  {
+   "text": "Bohnert T, Gan LS. Plasma protein binding: From discovery to development. *Journal of Pharmaceutical Sciences*. 2013;102(9):2953-2994.",
+   "doi": "10.1002/jps.23614",
+   "title": "Plasma protein binding: from discovery to development",
+   "source": "J Pharm Sci · 2013"
+  },
+  {
+   "text": "Dasgupta A. Clinical Utility of Free Drug Monitoring. *Clinical Chemistry and Laboratory Medicine*. 2002;40(10).",
+   "doi": "10.1515/CCLM.2002.172",
+   "title": "Clinical utility of free drug monitoring",
+   "source": "Clin Chem Lab Med · 2002"
+  },
+  {
+   "text": "Burkhardt O, Kumar V, Katterwe D, et al. Ertapenem in critically ill patients with early-onset ventilator-associated pneumonia: pharmacokinetics with special consideration of free-drug concentration. *Journal of Antimicrobial Chemotherapy*. 2006;59(2):277-284.",
+   "doi": "10.1093/jac/dkl485",
+   "title": "Ertapenem in critically ill patients: free-drug concentrations",
+   "source": "J Antimicrob Chemother · 2006"
+  },
+  {
+   "text": "Kuypers DRJ, Meur YL, Cantarovich M, et al. Consensus Report on Therapeutic Drug Monitoring of Mycophenolic Acid in Solid Organ Transplantation. *Clinical Journal of the American Society of Nephrology*. 2010;5(2):341-358.",
+   "doi": "10.2215/CJN.07111009",
+   "title": "Consensus report on TDM of mycophenolic acid",
+   "source": "Clin J Am Soc Nephrol · 2010"
+  },
+  {
+   "text": "Bolt J, Gorman SK. Precision, Bias, and Clinical Utility of the Sheiner‐Tozer Equation to Guide Phenytoin Dosing in Critically Ill Adults. *The Journal of Clinical Pharmacology*. 2013;53(4):451-455.",
+   "doi": "10.1002/jcph.27",
+   "title": "Sheiner-Tozer equation in critically ill adults",
+   "source": "J Clin Pharmacol · 2013"
+  },
+  {
+   "text": "Lindow J, Wijdicks EFM. Phenytoin Toxicity Associated With Hypoalbuminemia in Critically Ill Patients. *Chest*. 1994;105(2):602-604.",
+   "doi": "10.1378/chest.105.2.602",
+   "title": "Phenytoin toxicity and hypoalbuminemia in critical illness",
+   "source": "Chest · 1994"
+  }
+ ],
+ "glossary": {
+  "free fraction": [
+   "Free fraction (fu)",
+   "Unbound concentration divided by total concentration.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "unbound drug": [
+   "Unbound (free) drug",
+   "Drug not bound to plasma protein; the active, filterable, clearable fraction.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "albumin": [
+   "Albumin",
+   "Main plasma protein; binds acidic and neutral drugs.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "alpha-1-acid glycoprotein": [
+   "Alpha-1-acid glycoprotein",
+   "Acute-phase protein that binds basic drugs.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "extraction ratio": [
+   "Hepatic extraction ratio",
+   "Fraction of drug removed on one pass through the liver.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "restrictive clearance": [
+   "Restrictive clearance",
+   "Clearance limited by free fraction: CL = fu × CLint.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "intrinsic clearance": [
+   "Intrinsic clearance",
+   "Maximal ability of the liver to remove free drug.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "sheiner-tozer": [
+   "Sheiner-Tozer equation",
+   "Estimates normalized total phenytoin concentration from albumin.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "equilibrium dialysis": [
+   "Equilibrium dialysis",
+   "Reference method to measure free drug.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "ultrafiltration": [
+   "Ultrafiltration",
+   "Separation of free drug through a membrane under centrifugal force.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "displacement interaction": [
+   "Displacement interaction",
+   "One drug competing with another for binding sites.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "hypoalbuminemia": [
+   "Hypoalbuminemia",
+   "Low serum albumin; raises free fraction of acidic drugs.",
+   "Nephrology › Nephrotic syndrome"
+  ],
+  "phenytoin": [
+   "Phenytoin",
+   "Antiseizure drug, highly bound, with saturable metabolism.",
+   "Pharmacy › Neurology pharmacotherapy"
+  ],
+  "valproate": [
+   "Valproate",
+   "Antiseizure drug with saturable protein binding.",
+   "Pharmacy › Neurology pharmacotherapy"
+  ],
+  "mycophenolic acid": [
+   "Mycophenolic acid",
+   "Active metabolite of mycophenolate; highly albumin bound.",
+   "Pharmacy › Immunology, transplant and rheumatology pharmacy"
+  ],
+  "therapeutic drug monitoring": [
+   "Therapeutic drug monitoring",
+   "Measuring drug concentrations to individualize dosing.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "volume of distribution": [
+   "Volume of distribution",
+   "Apparent volume relating dose to plasma concentration.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "pk/pd": [
+   "Pharmacokinetic/pharmacodynamic index",
+   "Exposure measure linked to effect, such as free time above MIC.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

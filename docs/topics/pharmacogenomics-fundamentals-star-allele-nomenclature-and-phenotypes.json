@@ -1,0 +1,447 @@
+{
+  "title": "Pharmacogenomics fundamentals: star-allele nomenclature and phenotypes",
+  "aliases": [
+    "Star-allele nomenclature",
+    "PharmVar",
+    "PharmGKB",
+    "Pharmacogenomics fundamentals",
+    "Metabolizer phenotypes"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmacogenomics and precision medicine"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Pharmacogenomics|pharmacogenomics]] studies how inherited genetic variation across drug-metabolizing enzymes, transporters, drug targets, and human leukocyte antigen (HLA) loci alters medication efficacy and toxicity {5}."
+        },
+        {
+          "p": "To translate complex DNA sequencing or genotyping calls into bedside prescribing, the [[PharmVar|pharmvar]] Consortium maintains standardized ==[[star-allele|star-allele]] nomenclature== (*1, *2, *3, etc.), where each star allele defines a specific haplotype of core genetic variants on one chromosome {1}."
+        },
+        {
+          "p": "Two inherited star alleles form a ==[[diplotype|diplotype]]== (e.g., *1/*4), which is translated via [[PharmGKB|pharmgkb]] and CPIC consensus tables into standardized clinical phenotypes—such as poor, intermediate, normal, rapid, or ultrarapid metabolizer {2, 3, 4}."
+        },
+        {
+          "p": "Accurate clinical interpretation requires understanding allele function categories, ==copy number variation (CNV)==, the 'default *1' limitation of targeted panels, and non-genetic ==[[phenoconversion|phenoconversion]]== {1, 2, 4, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "PGx Fundamentals",
+            "nodes": [
+              {
+                "t": "Star Alleles",
+                "s": "definitions",
+                "c": [
+                  "Haplotype on one chromosome",
+                  "*1 = reference normal allele",
+                  "Curated by PharmVar"
+                ]
+              },
+              {
+                "t": "Diplotype to Phenotype",
+                "s": "classification",
+                "c": [
+                  "2 alleles = diplotype (*1/*4)",
+                  "5 standard CYP phenotypes",
+                  "Activity scores (2D6, 2C9)"
+                ]
+              },
+              {
+                "t": "Structural Variants",
+                "s": "pathophysiology",
+                "c": [
+                  "Gene deletions (*5)",
+                  "Duplications (*1x2, *2xN)",
+                  "Hybrid alleles (*36+*10)"
+                ]
+              },
+              {
+                "t": "Transporters & HLA",
+                "s": "clinical",
+                "c": [
+                  "SLCO1B1: decreased function",
+                  "HLA-B: positive vs negative",
+                  "VKORC1: rsID promoter variant"
+                ]
+              },
+              {
+                "t": "Lab Interpretation",
+                "s": "diagnostics",
+                "c": [
+                  "Targeted panel vs sequencing",
+                  "Default *1 false-negative risk",
+                  "Check phasing & CNVs"
+                ]
+              },
+              {
+                "t": "PharmGKB & Evidence",
+                "s": "management",
+                "c": [
+                  "Clinical annotation Levels 1–4",
+                  "CPIC Levels A–D actionability",
+                  "Phenoconversion reconciliation"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Star-allele nomenclature and PharmVar standards",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Star allele|star-allele]] (haplotype):** A shorthand label (e.g., *CYP2C19*2*, *CYP2D6*4*) representing a specific combination of one or more core nucleotide variants inherited together on a single chromosome {1}.",
+            "**Reference allele (*1):** By convention, ==*1 denotes the reference (wild-type) sequence== with normal function; however, in targeted genotyping assays, *1 is assigned ==by exclusion== whenever none of the tested variant alleles are detected {1, 2}.",
+            "**Suballeles (e.g., *2.001, *2.002):** Share the same core defining variants (and same clinical function) but differ by additional silent or non-core variants cataloged in [[PharmVar|pharmvar]] {1}.",
+            "**[[Diplotype|diplotype]]:** The pair of star alleles inherited from both parents (one maternal, one paternal), written with a slash (e.g., *CYP2C19*2/*17*) {1, 2}.",
+            "**Genes not using star alleles:** Some clinically actionable pharmacogenes are reported by ==rsID/nucleotide genotype== (e.g., *VKORC1* -1639G>A / rs9923231, *IFNL3* rs12979860) or ==HLA serologic/molecular typing== (e.g., *HLA-B*57:01* positive vs negative) {2, 5}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Think of a star allele as a 'named bundle' of DNA variants on one chromosome: *1/*4 means one chromosome carries the reference sequence (*1) and the other carries the *4 variant bundle. If a lab panel did not test for *17, a patient with *17 could be misreported as *1 by default {1, 2}."
+          }
+        },
+        {
+          "ul": [
+            "**Step 1 genetics concept:** Star alleles capture ==cis-phased variants== (variants on the same chromosome). When two variants are detected without phasing, they could be in *cis* (one allele carrying both variants, normal other allele) or in *trans* (compound heterozygote with two defective alleles)—a critical distinction for predicting poor versus intermediate metabolizer status {1, 5}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "classification",
+      "title": "CPIC standardized allele function and phenotype terms",
+      "blocks": [
+        {
+          "h": "CPIC consensus terminology for clinical pharmacogenetic test results",
+          "cite": [
+            2,
+            4
+          ]
+        },
+        {
+          "table": {
+            "label": "Gene category",
+            "cols": [
+              "Standardized allele function terms",
+              "Standardized clinical phenotype terms"
+            ],
+            "rows": [
+              {
+                "label": "Drug-metabolizing enzymes (e.g., CYP2C19, CYP2D6, CYP2C9, TPMT, NUDT15)",
+                "cells": [
+                  "Increased function, Normal function, Decreased function, No function, Uncertain function, Unknown function {2}",
+                  "==Ultrarapid metabolizer (UM)==, ==Rapid metabolizer (RM)==, ==Normal metabolizer (NM)==, ==Intermediate metabolizer (IM)==, ==Poor metabolizer (PM)== {2}"
+                ]
+              },
+              {
+                "label": "Drug transporters (e.g., SLCO1B1, ABCG2)",
+                "cells": [
+                  "Increased function, Normal function, Decreased function, No function {2}",
+                  "Increased function, Normal function, Decreased function, Poor function {2}"
+                ]
+              },
+              {
+                "label": "High-risk immune / pharmacodynamic loci (e.g., HLA-B*57:01, HLA-B*15:02, RYR1)",
+                "cells": [
+                  "Presence or absence of risk allele {2}",
+                  "Positive (present) vs Negative (absent) {2}"
+                ]
+              }
+            ],
+            "cite": [
+              2
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Why 'normal metabolizer' replaced 'extensive metabolizer':** In 2017, CPIC replaced the legacy term *extensive metabolizer (EM)* with ==normal metabolizer (NM)== because clinicians frequently mistook 'extensive' to mean 'ultrarapid' {2}.",
+            "**Activity score (AS) systems:** Used for genes with graded residual enzyme activity (most notably ==*CYP2D6*== and ==*CYP2C9*==), summing numeric allele values (0, 0.25, 0.5, 1, or multiples for duplications) to map diplotypes cleanly to phenotypes {4}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 205\" width=\"600\" role=\"img\" aria-label=\"Translation pipeline from DNA variants to star alleles, diplotype, activity score, and clinical phenotype\"><rect x=\"16\" y=\"28\" width=\"112\" height=\"56\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.12\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"72\" y=\"50\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">1. DNA Variants</text><text x=\"72\" y=\"65\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">SNVs, indels, CNVs</text><text x=\"72\" y=\"77\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">(rsIDs + copy #)</text><path d=\"M 128 56 L 154 56\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><polygon points=\"158,56 150,51 150,61\" fill=\"currentColor\"/><rect x=\"158\" y=\"28\" width=\"118\" height=\"56\" rx=\"8\" fill=\"#0891b2\" fill-opacity=\"0.12\" stroke=\"#0891b2\" stroke-width=\"1.6\"/><text x=\"217\" y=\"50\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">2. Star Alleles</text><text x=\"217\" y=\"65\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">PharmVar haplotypes</text><text x=\"217\" y=\"77\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">e.g., *4 and *10</text><path d=\"M 276 56 L 302 56\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><polygon points=\"306,56 298,51 298,61\" fill=\"currentColor\"/><g data-tip=\"**Diplotype &amp; Activity Score:** Combining *4 (value 0) + *10 (value 0.25) gives diplotype *4/*10 with CYP2D6 AS = 0.25 (Intermediate Metabolizer).\"><rect x=\"306\" y=\"28\" width=\"126\" height=\"56\" rx=\"8\" fill=\"#7c3aed\" fill-opacity=\"0.14\" stroke=\"#7c3aed\" stroke-width=\"1.8\"/><text x=\"369\" y=\"50\" text-anchor=\"middle\" fill=\"#7c3aed\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">3. Diplotype / AS</text><text x=\"369\" y=\"65\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">*4/*10 → 0 + 0.25</text><text x=\"369\" y=\"77\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">AS = 0.25</text></g><path d=\"M 432 56 L 458 56\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><polygon points=\"462,56 454,51 454,61\" fill=\"currentColor\"/><rect x=\"462\" y=\"28\" width=\"122\" height=\"56\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.12\" stroke=\"#16a34a\" stroke-width=\"1.6\"/><text x=\"523\" y=\"50\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">4. Phenotype</text><text x=\"523\" y=\"65\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">Intermediate</text><text x=\"523\" y=\"77\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">Metabolizer (IM)</text><rect x=\"50\" y=\"114\" width=\"500\" height=\"62\" rx=\"8\" fill=\"#ea580c\" fill-opacity=\"0.08\" stroke=\"#ea580c\" stroke-width=\"1.4\"/><text x=\"300\" y=\"135\" text-anchor=\"middle\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Clinical Context Layer (Bedside Pharmacist Review)</text><text x=\"300\" y=\"152\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Apply CPIC/DPWG guideline + verify panel allele coverage (default *1 risk) + check phenoconversion</text><text x=\"300\" y=\"166\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">Note: Genetic phenotype is lifelong, whereas clinical phenotype shifts with inhibitors/inducers</text></svg>",
+            "caption": "Four-step translation from raw molecular variants to standardized PharmVar star alleles, diplotypes, activity scores, and clinical phenotypes {1, 2, 4}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap the Diplotype / AS box for a worked CYP2D6 example"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pathophysiology",
+      "title": "Structural variants, copy number variation, and hybrid alleles",
+      "blocks": [
+        {
+          "ul": [
+            "**Whole-gene deletions:** Represented as a dedicated star allele (e.g., ==*CYP2D6*5*== is a complete gene deletion with activity value 0) {1, 4}.",
+            "**Gene duplications and multiplications:** Written with `xN` (e.g., *CYP2D6*1x2*, *2x3*); crucially, a duplication only causes ultrarapid metabolism if the ==duplicated allele is functional==—duplicating a no-function allele (e.g., *4x2) still yields an activity value of ==0== {1, 4}.",
+            "**Hybrid (tandem) rearrangements:** In *CYP2D6*, unequal crossover with the nearby inactive pseudogene *CYP2D7* generates hybrid alleles (such as *36+*10 or *68+*4); advanced clinical assays must distinguish functional duplications from non-functional hybrid tandems to avoid falsely labeling a patient as an ultrarapid metabolizer {1, 4}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: Seeing 'CNV = 3' on a *CYP2D6* report does NOT automatically mean ultrarapid metabolizer—you must confirm WHICH allele is duplicated (*1/*4x2 has AS = 1 [IM], whereas *1x2/*4 has AS = 2 [NM], and *1/*2x2 has AS = 3 [UM]) {4}."
+          },
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Transporters, pharmacodynamic targets, and HLA pharmacogenes",
+      "blocks": [
+        {
+          "ul": [
+            "**Transporter genes (e.g., *SLCO1B1*):** Encode hepatic uptake transporter OATP1B1; decreased-function (*5, *15) alleles impair hepatic statin uptake, elevating plasma simvastatin/atorvastatin exposure and myopathy risk {2, 5}.",
+            "**Pharmacodynamic target genes (e.g., *VKORC1*):** Alter receptor or enzyme abundance/affinity rather than drug clearance {5}.",
+            "**Immune-mediated HLA alleles:** Predict severe cutaneous adverse reactions (SCARs) or systemic hypersensitivity—including ==*HLA-B*57:01*== (abacavir hypersensitivity), ==*HLA-B*15:02*== (carbamazepine/oxcarbazepine SJS/TEN in Asian ancestry), and ==*HLA-B*58:01*== (allopurinol SCARs) {2, 5}."
+          ]
+        },
+        {
+          "ul": [
+            "**Step 2 CK recognition:** *HLA-B* risk alleles behave as dominant susceptibility markers—carrying even a ==single copy (heterozygous positive)== confers high hypersensitivity risk and warrants avoiding the culprit drug {2, 5}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "title": "Laboratory platforms and avoiding misinterpretation",
+      "blocks": [
+        {
+          "ul": [
+            "**Targeted genotyping panels (arrays/PCR):** Fast and cost-effective, testing a predefined list of common variants; however, ==untested rare or ancestry-specific variants default to *1== (false-normal risk) {1, 5}.",
+            "**Next-generation sequencing (NGS) / long-read sequencing:** Detects rare/novel variants and resolves *cis*/*trans* phasing and complex *CYP2D6*/*CYP2D7* structural rearrangements, though novel missense variants may be classified as ==uncertain function== until functional validation is available {1, 5}.",
+            "**Somatic versus germline DNA:** Clinical pharmacogenomics for drug metabolism uses ==germline DNA== (blood or buccal swab); tumor somatic sequencing reports should not be assumed to reflect hepatic germline metabolizer status (and conversely, patients after allogeneic stem cell transplant have donor-derived blood DNA, requiring buccal/saliva or skin fibroblast samples for hepatic germline genes) {5}."
+          ]
+        },
+        {
+          "ul": [
+            "**Intern lab-review checklist:** Before acting on a pharmacogenetic report, verify (1) the laboratory's list of interrogated star alleles, (2) whether *CYP2D6* copy number and hybrid alleles were assessed, and (3) whether the result is germline rather than tumor somatic DNA {1, 5}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "In recipients of allogeneic hematopoietic stem cell transplants, peripheral blood leukocytes carry the donor's DNA—not the recipient's hepatic CYP genotype—so germline pharmacogenomic testing for liver enzymes should be collected from a non-hematopoietic tissue (or performed prior to transplant) {5}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "PharmGKB evidence levels and clinical integration",
+      "blocks": [
+        {
+          "ul": [
+            "**[[PharmGKB|pharmgkb]] clinical annotation levels (1A to 4):** ==Level 1A== denotes variant-drug combinations with established CPIC/DPWG or FDA-label prescribing guidance; ==Level 1B== indicates high-level replicated evidence without a formal guideline yet; Levels 2–4 represent moderate, low, or unsupported evidence {3}.",
+            "**Reconciling genotype with [[phenoconversion|phenoconversion]]:** Always cross-check the patient's active medication list for strong CYP inhibitors/inducers, hepatic/renal dysfunction, and systemic inflammation before finalizing a phenotype-based dose recommendation {5}."
+          ]
+        },
+        {
+          "ul": [
+            "**Resident and consultant governance:** When evaluating commercial direct-to-consumer or multi-gene psychiatric panels, restrict clinical prescribing changes to ==PharmGKB Level 1A / CPIC Level A–B== gene-drug pairs rather than proprietary 'red-yellow-green' combinatorial algorithms that lack peer-reviewed validation {3, 5}."
+          ],
+          "lv": [
+            "res",
+            "cons"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call interpretation rule:** If an urgent medication decision arises and a patient's chart shows an ==indeterminate== or ==uncertain function== diplotype (e.g., *1/*unassigned), treat conservatively with standard clinical dosing plus close therapeutic/toxicity monitoring rather than withholding urgently needed life-saving therapy {2, 5}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call pitfall: Never assume a commercial 'green' bin on a combinatorial PGx report overrides a strong drug-drug interaction—phenoconversion by a strong CYP inhibitor can still trigger acute toxicity even when the underlying genotype is *1/*1 {3, 5}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "What a star allele (*2, *4) represents",
+                "A standardized haplotype of core variants on one chromosome curated by PharmVar {1}"
+              ],
+              [
+                "Why 'normal metabolizer' replaced 'extensive metabolizer'",
+                "Prevent clinician confusion between 'extensive' and 'ultrarapid' metabolism {2}"
+              ],
+              [
+                "Risk of targeted genotyping panels reporting *1/*1",
+                "Untested rare or ancestry-specific variants default to *1 (false-normal call) {1, 5}"
+              ],
+              [
+                "Duplication of a no-function allele (*CYP2D6*4x2*)",
+                "Activity value remains 0 (does NOT create an ultrarapid metabolizer) {4}"
+              ],
+              [
+                "PharmGKB Level 1A annotation",
+                "Highest evidence tier with actionable CPIC/DPWG or regulatory prescribing guidance {3}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^PharmVar star alleles^^ define haplotypes on one chromosome; two alleles form a diplotype (*1/*4) that maps to standardized CPIC phenotypes (PM, IM, NM, RM, UM) {1, 2}.",
+            "^^Default *1 rule^^: In targeted genotyping panels, *1 is assigned by exclusion—if an assay omits ancestry-specific alleles, a patient may be falsely reported as *1/*1 {1, 5}.",
+            "^^Copy number variation^^: Only duplications of *functional* alleles produce ultrarapid metabolizer status; a duplicated no-function allele (*4x2) still has 0 activity {4}.",
+            "^^PharmGKB Level 1A^^ represents the highest evidence level backed by CPIC/DPWG guidelines; avoid acting on unvalidated combinatorial commercial scores {3, 5}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A patient's *CYP2D6* genotyping report returns *1/*4x2 (one normal-function *1 allele and a duplicated no-function *4 allele, total copy number = 3). According to the CPIC–DPWG consensus activity score system, what is this patient's predicted phenotype?",
+            "options": [
+              "Ultrarapid metabolizer (AS = 3)",
+              "Normal metabolizer (AS = 2)",
+              "Intermediate metabolizer (AS = 1)",
+              "Poor metabolizer (AS = 0)"
+            ],
+            "a": 2,
+            "why": "The *1 allele has an activity value of 1, while the no-function *4 allele has an activity value of 0—even when duplicated (2 × 0 = 0). Total AS = 1 + 0 = 1, which translates to Intermediate Metabolizer (AS 0.25–1).",
+            "cite": [
+              4
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "Why did the 2017 CPIC standardization consensus replace the historical term 'extensive metabolizer' with 'normal metabolizer'?",
+            "options": [
+              "Because extensive metabolizers were reclassified as having gene duplications",
+              "Because clinicians frequently misinterpreted 'extensive' as meaning abnormally fast or ultrarapid metabolism",
+              "Because extensive metabolizer applied only to drug transporters",
+              "Because PharmVar discontinued star-allele nomenclature for *1/*1 diplotypes"
+            ],
+            "a": 1,
+            "why": "CPIC standardized phenotype terminology to 'normal metabolizer (NM)' because 'extensive metabolizer' was routinely confused with ultrarapid metabolism in clinical practice.",
+            "cite": [
+              2
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Gaedigk A, Ingelman-Sundberg M, Miller NA, Leeder JS, Whirl-Carrillo M, Klein TE. The Pharmacogene Variation (PharmVar) Consortium: incorporation of the human cytochrome P450 (CYP) allele nomenclature database. *Clin Pharmacol Ther*. 2018;103(3):399–401.",
+      "doi": "10.1002/cpt.910",
+      "title": "The Pharmacogene Variation (PharmVar) Consortium",
+      "source": "Clin Pharmacol Ther · 2018"
+    },
+    {
+      "text": "Caudle KE, Dunnenberger HM, Freimuth RR, et al. Standardizing terms for clinical pharmacogenetic test results: consensus terms from the Clinical Pharmacogenetics Implementation Consortium (CPIC). *Genet Med*. 2017;19(2):215–223.",
+      "doi": "10.1038/gim.2016.87",
+      "title": "CPIC Standardized Clinical Pharmacogenetic Terms",
+      "source": "Genet Med · 2017"
+    },
+    {
+      "text": "Whirl-Carrillo M, Huddart R, Gong L, et al. An evidence-based framework for evaluating pharmacogenomics knowledge for personalized medicine. *Clin Pharmacol Ther*. 2021;110(3):563–572.",
+      "doi": "10.1002/cpt.2350",
+      "title": "PharmGKB Evidence-Based Pharmacogenomics Framework",
+      "source": "Clin Pharmacol Ther · 2021"
+    },
+    {
+      "text": "Caudle KE, Sangkuhl K, Whirl-Carrillo M, et al. Standardizing *CYP2D6* genotype to phenotype translation: consensus recommendations from the Clinical Pharmacogenetics Implementation Consortium and Dutch Pharmacogenetics Working Group. *Clin Transl Sci*. 2020;13(1):116–124.",
+      "doi": "10.1111/cts.12692",
+      "title": "CPIC–DPWG CYP2D6 Genotype-to-Phenotype Consensus",
+      "source": "Clin Transl Sci · 2020"
+    },
+    {
+      "text": "Roden DM, McLeod HL, Relling MV, et al. Pharmacogenomics. *Lancet*. 2019;394(10197):521–532.",
+      "doi": "10.1016/S0140-6736(19)31276-0",
+      "title": "Pharmacogenomics Seminar",
+      "source": "Lancet · 2019"
+    }
+  ],
+  "glossary": {
+    "pharmacogenomics": [
+      "Pharmacogenomics",
+      "Study of how inherited genomic variation influences drug pharmacokinetics, pharmacodynamics, efficacy, and adverse drug reactions.",
+      "Pharmacy › Pharmacogenomics"
+    ],
+    "pharmvar": [
+      "PharmVar Consortium",
+      "Pharmacogene Variation Consortium; international repository curating standardized star-allele definitions for cytochrome P450 and other pharmacogenes.",
+      "Pharmacy › Pharmacogenomics"
+    ],
+    "pharmgkb": [
+      "PharmGKB",
+      "Pharmacogenomics Knowledgebase; curated resource grading clinical gene-drug evidence (Levels 1A–4) and hosting CPIC/DPWG guideline annotations.",
+      "Pharmacy › Pharmacogenomics"
+    ],
+    "star-allele": [
+      "Star allele",
+      "Standardized haplotype notation (e.g., *1, *2, *4) denoting a defined combination of core variants on one chromosome.",
+      "Pharmacy › Pharmacogenomics"
+    ],
+    "diplotype": [
+      "Diplotype",
+      "The pair of inherited star alleles across both chromosomes (e.g., *1/*4) used to predict a patient's metabolizer phenotype.",
+      "Pharmacy › Pharmacogenomics"
+    ],
+    "phenoconversion": [
+      "Phenoconversion",
+      "Non-genetic shift in observed drug-metabolizing phenotype caused by concomitant inhibitors, inducers, organ dysfunction, or inflammation.",
+      "Pharmacy › Pharmacogenomics"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy topic covering pharmacogenomics fundamentals, PharmVar star-allele nomenclature, CPIC standardized phenotype terms, copy number variation, and PharmGKB evidence levels."
+    }
+  ]
+}

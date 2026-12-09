@@ -1,0 +1,506 @@
+{
+  "title": "Cleanroom design: ISO air classifications and pressure differentials",
+  "aliases": [
+    "USP 797 cleanroom",
+    "ISO Class 5",
+    "ISO Class 7",
+    "ISO Class 8",
+    "Pressure cascade",
+    "PEC and SEC",
+    "USP 800 negative pressure"
+  ],
+  "category": [
+    "Pharmacy",
+    "Compounding and sterile preparations"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "Sterile compounding cleanroom suites prevent microbial and particulate contamination of compounded sterile preparations (CSPs) through nested [[ISO air classifications|iso_class]], continuous [[HEPA filtration|hepa]], and controlled [[pressure differentials|pressure_diff]] {1, 3}."
+        },
+        {
+          "p": "Under USP General Chapter <797> and ISO 14644-1, open sterile manipulations occur inside an ==ISO Class 5 [[primary engineering control|pec]]== housed within an ==ISO Class 7 buffer room==, separated from unclassified space by an ==ISO Class 8 (or ISO Class 7) anteroom== {1, 3}."
+        },
+        {
+          "p": "Non-hazardous sterile suites maintain a ==positive pressure cascade== (≥ 0.02 inch water column [WC] between adjacent zones) to keep airborne particulates out, whereas hazardous drug suites under USP <800> maintain ==negative pressure== (-0.01 to -0.03 inch WC) with 100% external exhaust to protect personnel and the environment {1, 2}."
+        },
+        {
+          "mindmap": {
+            "root": "Cleanroom Design",
+            "nodes": [
+              {
+                "t": "ISO Classifications",
+                "s": "classifications",
+                "c": [
+                  "ISO 5: ≤ 3,520 / m³",
+                  "ISO 7: ≤ 352,000 / m³",
+                  "ISO 8: ≤ 3,520,000 / m³"
+                ]
+              },
+              {
+                "t": "Engineering Controls",
+                "s": "controls",
+                "c": [
+                  "PEC: LAFW, BSC, CAI, CACI",
+                  "SEC: Buffer & anteroom",
+                  "SCA: ≤ 12 h BUD only"
+                ]
+              },
+              {
+                "t": "Pressure Cascades",
+                "s": "pressure",
+                "c": [
+                  "Non-HD: ≥ +0.02 in WC",
+                  "HD: -0.01 to -0.03 in WC",
+                  "Buffer → Ante → Unclass"
+                ]
+              },
+              {
+                "t": "HVAC & HEPA",
+                "s": "hvac",
+                "c": [
+                  "HEPA: 99.97% at 0.3 µm",
+                  "ISO 7: ≥ 30 ACPH",
+                  "Temp ≤ 20 °C, RH ≤ 60%"
+                ]
+              },
+              {
+                "t": "Certification",
+                "s": "certification",
+                "c": [
+                  "Recertify every 6 months",
+                  "Smoke study & HEPA leak",
+                  "Daily T, RH, ΔP logs"
+                ]
+              },
+              {
+                "t": "Excursions & Alarms",
+                "s": "excursions",
+                "c": [
+                  "Loss of ΔP: halt work",
+                  "Check doors & HVAC",
+                  "Evaluate impacted CSPs"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "classifications",
+      "title": "ISO 14644-1 air classifications and room architecture",
+      "blocks": [
+        {
+          "h": "Particulate limits and zone mapping",
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "table": {
+            "title": "ISO air cleanliness classes in sterile compounding suites",
+            "label": "ISO Class",
+            "cols": [
+              "Max particles ≥ 0.5 µm per m³",
+              "Minimum ACPH",
+              "Compounding zone application"
+            ],
+            "rows": [
+              {
+                "label": "ISO Class 5",
+                "cells": [
+                  "==3,520==",
+                  "Unidirectional airflow (0.45 m/s ± 20% typical)",
+                  "[[Primary engineering control|pec]] direct compounding area (LAFW, BSC, CAI, CACI) {1, 3}"
+                ]
+              },
+              {
+                "label": "ISO Class 7",
+                "cells": [
+                  "==352,000==",
+                  "==≥ 30 ACPH== (≥ 15 from ceiling HEPA; up to 15 from PEC)",
+                  "Non-hazardous buffer room, hazardous buffer room, and anteroom leading to a negative-pressure HD buffer room {1, 2}"
+                ]
+              },
+              {
+                "label": "ISO Class 8",
+                "cells": [
+                  "==3,520,000==",
+                  "==≥ 20 ACPH==",
+                  "Anteroom leading to a positive-pressure non-hazardous buffer room {1, 3}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Logarithmic progression:** Each ISO class step represents a 10-fold change in maximum allowable airborne particles ≥ 0.5 µm per cubic meter of air under dynamic operating conditions {1, 3}.",
+            "**Surface finish requirements:** Cleanroom walls, ceilings, floors, and fixtures must be smooth, impervious, free from cracks and crevices, non-shedding, and resistant to sporicidal disinfectants; coved seams and sealed ceiling tiles prevent particulate trapping {1, 3}.",
+            "**Line of demarcation:** The anteroom is divided by a clearly visible line separating the **dirty side** (shoe covers, outer garb, staging) from the **clean side** (sink, hand hygiene, sterile gowning) prior to entering the buffer room {1}."
+          ]
+        },
+        {
+          "ul": [
+            "**Airborne particle physics (0.3 µm MPPS):** [[HEPA filtration|hepa]] removes ≥ 99.97% of particles at 0.3 µm—the **most penetrating particle size (MPPS)**—because larger particles are captured by inertial impaction and interception, while smaller nanoparticles (< 0.1 µm) are captured by Brownian diffusion {1, 3}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Remember the 3-5-2 rule for ISO particle counts ≥ 0.5 µm per m³: ISO 5 = 3,520; ISO 7 = 352,000; ISO 8 = 3,520,000. Each class up multiplies the allowed particulate burden by 10 {1, 3}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": "Primary and secondary engineering controls",
+      "blocks": [
+        {
+          "h": "Primary engineering controls (PECs)",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "ul": [
+            "**Laminar airflow workbench (LAFW):** Provides horizontal or vertical unidirectional ISO Class 5 HEPA-filtered air across the direct compounding area; used ==exclusively for non-hazardous== sterile preparations {1, 3}.",
+            "**Biological safety cabinet (BSC, Class II Type A2 or B2):** Provides vertical unidirectional ISO Class 5 airflow with an inward air curtain at the sash to protect the operator; used for ==hazardous drugs== and must be externally vented under USP <800> {2}.",
+            "**Compounding aseptic isolator (CAI):** Enclosed positive-pressure ISO Class 5 glovebox for non-hazardous CSPs; requires placement in an ISO Class 7 buffer room to assign Category 2 beyond-use dates (BUDs) {1}.",
+            "**Compounding aseptic containment isolator (CACI):** Enclosed negative-pressure ISO Class 5 glovebox for hazardous CSPs; externally vented and placed in a negative-pressure C-SEC (or C-SCA for limited BUDs) {2}.",
+            "**First air principle:** ==First air== is uninterrupted HEPA-filtered air exiting the filter face; personnel must never place hands, vials, or supplies upstream of critical sites to avoid turbulent wake contamination {1, 3}."
+          ]
+        },
+        {
+          "h": "Secondary engineering controls (SECs) and segregated compounding areas",
+          "cite": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "ul": [
+            "**Cleanroom suite (SEC):** Physically separated ISO Class 7 buffer room and ISO Class 8 (or 7) anteroom enabling Category 2 and Category 3 CSPs with extended BUDs {1}.",
+            "**Segregated compounding area (SCA):** Unclassified room with a defined perimeter housing a PEC for non-hazardous Category 1 CSPs only (maximum BUD ≤ 12 h at controlled room temperature or ≤ 24 h refrigerated) {1}.",
+            "**Containment segregated compounding area (C-SCA):** Separate, negative-pressure (-0.01 to -0.03 inch WC), externally vented unclassified room with ≥ 12 ACPH housing a C-PEC for low- and medium-volume hazardous Category 1 CSPs (BUD ≤ 12 h) {2}."
+          ]
+        },
+        {
+          "ul": [
+            "**Clinical selection principle:** When a hospital pharmacy prepares parenteral nutrition or batch syringes needing > 12 h room-temperature stability, compounding in an unclassified SCA is non-compliant; an ISO Class 7 buffer room with an ISO Class 8 (or 7) anteroom is required {1, 4}."
+          ],
+          "lv": [
+            "ck",
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pressure",
+      "title": "Pressure differentials and airflow cascades",
+      "blocks": [
+        {
+          "ul": [
+            "**Non-hazardous cleanroom suite (positive cascade):** Pressure steps down from cleanest to dirtiest space so air always exits when doors open {1, 3}.",
+            [
+              "Buffer room (ISO 7) → Anteroom (ISO 8): ==≥ +0.02 inch WC== (≥ +5 Pa).",
+              "Anteroom (ISO 8) → Unclassified space: positive pressure (≥ +0.02 inch WC when using a positive-pressure cascade)."
+            ],
+            "**Hazardous drug cleanroom suite (negative cascade, USP <800>):** Buffer room is held negative to contain hazardous aerosols while the anteroom acts as a positive-pressure airlock {2, 5}.",
+            [
+              "HD Buffer room (ISO 7) relative to adjacent anteroom (ISO 7): ==-0.01 to -0.03 inch WC== (-2.5 to -7.5 Pa).",
+              "HD Anteroom (ISO 7) relative to unclassified space: ==≥ +0.02 inch WC== (must be ISO Class 7 because air flows from anteroom into the negative-pressure HD buffer room) {2}."
+            ],
+            "**Shared anteroom configuration:** One ISO Class 7 positive-pressure anteroom can serve both a positive-pressure non-HD buffer room (+0.02 inch WC above anteroom) and a negative-pressure HD buffer room (-0.01 to -0.03 inch WC below anteroom) {2, 5}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 245\" width=\"600\" role=\"img\" aria-label=\"Cleanroom pressure differential cascades for non-hazardous and hazardous sterile compounding suites\"><text x=\"300\" y=\"20\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"12\" font-weight=\"700\">Cleanroom Pressure Cascades (USP &lt;797&gt; &amp; &lt;800&gt;)</text><g data-tip=\"**Non-HD Buffer Room (ISO 7):** Highest positive pressure (+0.04 in WC typical, ≥ +0.02 in WC above anteroom) pushes particulates outward.\"><rect x=\"20\" y=\"40\" width=\"165\" height=\"78\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.12\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><text x=\"102\" y=\"62\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Non-HD Buffer</text><text x=\"102\" y=\"78\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">ISO 7 | ≥ 30 ACPH</text><text x=\"102\" y=\"95\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Positive (≥ +0.02 in WC)</text><text x=\"102\" y=\"109\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Houses ISO 5 LAFW</text></g><g data-tip=\"**Shared Anteroom (ISO 7):** Positive ≥ +0.02 in WC to unclassified space; must be ISO 7 when feeding a negative-pressure HD buffer room.\"><rect x=\"218\" y=\"40\" width=\"164\" height=\"78\" rx=\"8\" fill=\"#0891b2\" fill-opacity=\"0.12\" stroke=\"#0891b2\" stroke-width=\"1.8\"/><text x=\"300\" y=\"62\" text-anchor=\"middle\" fill=\"#0891b2\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Shared Anteroom</text><text x=\"300\" y=\"78\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">ISO 7 | ≥ 30 ACPH</text><text x=\"300\" y=\"95\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Positive (≥ +0.02 in WC)</text><text x=\"300\" y=\"109\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Garbing &amp; hand hygiene</text></g><g data-tip=\"**HD Buffer Room (ISO 7):** Negative (-0.01 to -0.03 in WC vs anteroom) with 100% external exhaust to contain hazardous aerosols.\"><rect x=\"415\" y=\"40\" width=\"165\" height=\"78\" rx=\"8\" fill=\"#dc2626\" fill-opacity=\"0.12\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><text x=\"497\" y=\"62\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">HD Buffer (C-SEC)</text><text x=\"497\" y=\"78\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">ISO 7 | ≥ 30 ACPH</text><text x=\"497\" y=\"95\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Negative (-0.01 to -0.03)</text><text x=\"497\" y=\"109\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">100% exhaust | ISO 5 BSC</text></g><path d=\"M 185 78 L 213 78\" stroke=\"#16a34a\" stroke-width=\"2.2\" fill=\"none\"/><polygon points=\"217,78 209,73 209,83\" fill=\"#16a34a\"/><path d=\"M 382 78 L 410 78\" stroke=\"#ea580c\" stroke-width=\"2.2\" fill=\"none\"/><polygon points=\"414,78 406,73 406,83\" fill=\"#ea580c\"/><rect x=\"218\" y=\"160\" width=\"164\" height=\"52\" rx=\"8\" fill=\"#7c3aed\" fill-opacity=\"0.10\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"300\" y=\"182\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Unclassified Pharmacy</text><text x=\"300\" y=\"199\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">0 in WC (Ambient reference)</text><path d=\"M 300 118 L 300 154\" stroke=\"#16a34a\" stroke-width=\"2.2\" fill=\"none\"/><polygon points=\"300,159 295,151 305,151\" fill=\"#16a34a\"/><text x=\"300\" y=\"232\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">Arrows show airflow direction: clean-to-less-clean (green) and inward containment into HD room (orange)</text></svg>",
+            "caption": "Airflow and pressure differential relationships in a shared-anteroom sterile compounding suite compliant with USP <797> and USP <800> {1, 2}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap each room to view ISO class, ACPH, and pressure differential requirements"
+          }
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Why must an anteroom leading to a negative-pressure hazardous drug buffer room be ISO Class 7 instead of ISO Class 8? Because the negative pressure draws air FROM the anteroom INTO the HD buffer room; ISO Class 7 air prevents particulate influx from degrading the HD buffer room {2}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hvac",
+      "title": "HVAC parameters, temperature, humidity, and air changes",
+      "blocks": [
+        {
+          "ul": [
+            "**Air changes per hour (ACPH):** Dilution ventilation rapidly clears personnel-generated particulates {1, 2}.",
+            [
+              "ISO Class 7 buffer room: ==≥ 30 ACPH== (HEPA-filtered; at least 15 ACPH from ceiling supply in non-HD suites, and all 30 ACPH externally exhausted in HD suites).",
+              "ISO Class 8 anteroom: ==≥ 20 ACPH== (HEPA-filtered).",
+              "C-SCA (unclassified HD room): ==≥ 12 ACPH== (externally vented)."
+            ],
+            "**Temperature control:** Maintain at ==≤ 20 °C (≤ 68 °F)== to minimize operator perspiration, skin shedding, and microbial proliferation under full sterile garb {1}.",
+            "**Relative humidity (RH):** Maintain at ==≤ 60%== to inhibit fungal and bacterial growth on surfaces and packaging {1}.",
+            "**Pass-through chambers:** Interlocking doors prevent simultaneous opening, preserving the pressure differential between unclassified staging areas and the ISO Class 7 buffer room; never use a pass-through to move items directly between an HD room and a non-HD room {1, 2}."
+          ]
+        },
+        {
+          "ul": [
+            "**Daily operational check (intern/pharmacist responsibility):** Verify and log temperature, relative humidity, and differential pressure across every Magnehelic or digital gauge at least once daily (or via continuous automated monitoring with alarm review) prior to compounding; confirm doors close tightly and pass-through interlocks function {1}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "certification",
+      "title": "Facility certification and ongoing monitoring",
+      "blocks": [
+        {
+          "ul": [
+            "**Recertification frequency:** Every PEC and cleanroom suite must be certified by a qualified independent certifier (e.g., CETA-accredited) ==at least every 6 months==, upon initial installation, after relocation, or following major HVAC or room repairs {1, 3}.",
+            "**Core certification tests**",
+            [
+              "**Airflow velocity and volume:** Confirms unidirectional airflow in PECs and ≥ 30 / ≥ 20 ACPH in classified rooms.",
+              "**HEPA filter integrity (leak) testing:** Aerosol photometer scan verifies absence of pinholes or frame bypass leaks.",
+              "**Nonviable total particle counting:** Dynamic particle counts confirm ISO Class 5, 7, and 8 compliance per ISO 14644-1.",
+              "**Airflow smoke visualization (smoke studies):** Dynamic video-recorded smoke tests under simulated compounding conditions verify unidirectional first air without dead zones or turbulence around critical sites {1, 3}."
+            ]
+          ]
+        },
+        {
+          "ul": [
+            "**Resident quality-assurance oversight:** Review certification reports line-by-line rather than filing only the cover summary—confirm dynamic (not just static) particle counts, HEPA leak pass thresholds, and smoke-study footage showing undisturbed first air around typical IV bag and syringe staging {1, 4}."
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant & regulatory perspective:** EU GMP Annex 1 (2022) and FDA cGMP for 503B outsourcing facilities mandate a formal Contamination Control Strategy (CCS), continuous nonviable particle monitoring in Grade A (ISO 5) zones, and ≥ 10–15 Pa pressure differentials between grades—exceeding the 0.02 inch WC (~5 Pa) USP <797> baseline {1, 4}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "excursions",
+      "title": "Managing pressure, temperature, and HVAC excursions",
+      "blocks": [
+        {
+          "ul": [
+            "**Immediate response to pressure loss or reversal:** If buffer-to-anteroom differential pressure drops below +0.02 inch WC (non-HD) or loses negative pressure (HD), ==pause sterile compounding immediately== {1, 2}.",
+            "**Rapid troubleshooting:** Check for propped-open doors, open pass-throughs, clogged prefilters, or HVAC power/damper faults; notify facilities engineering {1}.",
+            "**Recovery and quarantine:** Allow sufficient air-change purge time (typically ≥ 15–30 min depending on ACPH and recovery validation) after pressure stabilizes; perform surface cleaning and evaluate whether CSPs compounded during the excursion must be discarded or quarantined {1, 4}.",
+            "**PEC power outage:** Never compound inside an unpowered PEC; after power restoration, allow the PEC to run continuously for at least 30 minutes (or per manufacturer specification) and clean/disinfect all interior surfaces before resuming work {1}."
+          ]
+        },
+        {
+          "ul": [
+            "**On-call 3 am HVAC failure protocol:** If a pressure alarm triggers overnight and cannot be resolved within minutes, halt non-emergent batching; for life-saving urgent doses (e.g., emergency vasopressors or antibiotics), follow USP <797> immediate-use CSP criteria (aseptic preparation outside an ISO 5 PEC for single-patient administration beginning within 4 hours) and document the facility deviation {1}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call alert: A positive-pressure reading inside a hazardous drug buffer room is an immediate containment failure. Stop HD compounding, keep the door closed, alert facilities engineering, and do not compound hazardous infusions until negative pressure (-0.01 to -0.03 inch WC) is restored {2}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "ISO Class 5 maximum particle limit (≥ 0.5 µm)",
+                "3,520 particles/m³ (PECs: LAFW, BSC, CAI, CACI) {1}"
+              ],
+              [
+                "ISO Class 7 buffer room minimum ACPH",
+                "≥ 30 ACPH HEPA-filtered air {1, 2}"
+              ],
+              [
+                "Non-HD buffer-to-anteroom pressure differential",
+                "Positive ≥ +0.02 inch WC (≥ +5 Pa) {1}"
+              ],
+              [
+                "HD buffer-to-anteroom pressure differential (USP <800>)",
+                "Negative -0.01 to -0.03 inch WC with 100% external exhaust {2}"
+              ],
+              [
+                "Anteroom ISO class when connected to an HD buffer room",
+                "ISO Class 7 (positive ≥ +0.02 inch WC to unclassified space) {2}"
+              ],
+              [
+                "Cleanroom temperature and relative humidity targets",
+                "Temperature ≤ 20 °C (68 °F); RH ≤ 60% {1}"
+              ],
+              [
+                "Mandatory PEC and cleanroom recertification interval",
+                "Every 6 months (and after relocation or major HVAC repair) {1}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^ISO Class 5 (3,520/m³), ISO Class 7 (352,000/m³), and ISO Class 8 (3,520,000/m³)^^ define the nested particulate hierarchy for sterile compounding {1, 3}.",
+            "^^HEPA filters capture ≥ 99.97% of 0.3 µm particles^^ (most penetrating particle size) {1, 3}.",
+            "^^Non-HD suites require ≥ +0.02 inch WC positive pressure^^; ^^HD buffer rooms require -0.01 to -0.03 inch WC negative pressure^^ and an ISO Class 7 anteroom {1, 2}.",
+            "^^Category 1 CSPs compounded in an unclassified SCA^^ are restricted to ≤ 12 h BUD at room temperature or ≤ 24 h refrigerated {1}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A hospital is renovating its sterile compounding suite to add a negative-pressure hazardous drug (HD) buffer room adjacent to an existing anteroom. Which engineering specification is required for this anteroom under USP <797> and USP <800>?",
+            "options": [
+              "ISO Class 8 with negative pressure (-0.02 inch WC) relative to the unclassified corridor",
+              "ISO Class 7 with positive pressure (≥ +0.02 inch WC) relative to the unclassified corridor",
+              "ISO Class 8 with neutral pressure (0 inch WC) relative to the HD buffer room",
+              "Unclassified space with ≥ 12 ACPH and recirculated HEPA air"
+            ],
+            "a": 1,
+            "why": "Because air flows from the anteroom into a negative-pressure HD buffer room (-0.01 to -0.03 inch WC), the anteroom must meet at least ISO Class 7 air quality (≥ 30 ACPH) and maintain ≥ +0.02 inch WC positive pressure relative to adjacent unclassified space to prevent particulate influx and contain hazardous aerosols.",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "During morning opening checks, a pharmacist notices the differential pressure gauge between the non-hazardous ISO Class 7 buffer room and the ISO Class 8 anteroom reads +0.005 inch WC (down from +0.03 inch WC). Both doors are closed. What is the most appropriate immediate action?",
+            "options": [
+              "Proceed with sterile compounding because the room remains slightly positive",
+              "Prop open the anteroom-to-corridor door to increase the pressure gradient",
+              "Pause sterile compounding, investigate HVAC/filter faults with engineering, and restore ≥ +0.02 inch WC before resuming",
+              "Switch compounding to the hazardous drug BSC until the gauge recalibrates"
+            ],
+            "a": 2,
+            "why": "A reading below the mandatory +0.02 inch WC minimum represents a loss of cleanroom state of control. Compounding must be paused until the HVAC cause is corrected and the required pressure differential is re-established; hazardous BSCs must never be used for routine non-hazardous compounding.",
+            "cite": [
+              1,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In an ISO Class 7 non-hazardous buffer room requiring ≥ 30 ACPH, at least 15 ACPH must come from ceiling-mounted HEPA supply diffusers; the remaining ACPH (up to 15) may be contributed by recirculating PECs inside the room—except in HD buffer rooms, where all ≥ 30 ACPH must be supplied by room HVAC and 100% externally exhausted {1, 2}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "American Society of Health-System Pharmacists. ASHP Guidelines on Compounding Sterile Preparations. *Am J Health-Syst Pharm*. 2014;71(2):145–166.",
+      "doi": "10.2146/sp140001",
+      "title": "ASHP Guidelines on Compounding Sterile Preparations",
+      "source": "Am J Health-Syst Pharm · 2014"
+    },
+    {
+      "text": "Power LA, Coyne JW. ASHP Guidelines on Handling Hazardous Drugs. *Am J Health-Syst Pharm*. 2018;75(24):1996–2031.",
+      "doi": "10.2146/ajhp180564",
+      "title": "ASHP Guidelines on Handling Hazardous Drugs",
+      "source": "Am J Health-Syst Pharm · 2018"
+    },
+    {
+      "text": "Kastango ES. Blueprint for implementing USP chapter 797 for compounding sterile preparations. *Am J Health-Syst Pharm*. 2005;62(12):1271–1288.",
+      "doi": "10.1093/ajhp/62.12.1271",
+      "title": "Blueprint for Implementing USP Chapter 797",
+      "source": "Am J Health-Syst Pharm · 2005"
+    },
+    {
+      "text": "Kastango ES. Compounding USP <797>: inspection, regulation, and oversight of sterile compounding pharmacies. *JPEN J Parenter Enteral Nutr*. 2012;36(2 Suppl):38S–39S.",
+      "doi": "10.1177/0148607111434779",
+      "title": "Compounding USP <797>: Inspection, Regulation, and Oversight",
+      "source": "JPEN · 2012"
+    },
+    {
+      "text": "Chaffee BW, Armitstead JA, Benjamin BE, et al. Creation of a regional hazardous drug handling task force. *Am J Health-Syst Pharm*. 2021;78(14):1310–1318.",
+      "doi": "10.1093/ajhp/zxab181",
+      "title": "Regional Hazardous Drug Handling Task Force",
+      "source": "Am J Health-Syst Pharm · 2021"
+    }
+  ],
+  "glossary": {
+    "iso_class": [
+      "ISO air classification",
+      "International standard (ISO 14644-1) categorizing cleanroom air cleanliness by maximum allowable airborne particles ≥ 0.5 µm per cubic meter.",
+      "Pharmacy › Sterile Compounding"
+    ],
+    "hepa": [
+      "HEPA filtration",
+      "High-efficiency particulate air filter removing at least 99.97% of airborne particles 0.3 µm in diameter.",
+      "Pharmacy › Sterile Compounding"
+    ],
+    "pressure_diff": [
+      "Pressure differential",
+      "Controlled static air pressure difference (in inches of water column or Pascals) between adjacent rooms that directs airflow to protect product sterility or contain hazards.",
+      "Pharmacy › Sterile Compounding"
+    ],
+    "pec": [
+      "Primary engineering control (PEC)",
+      "Device or zone (such as an LAFW, BSC, CAI, or CACI) providing an ISO Class 5 environment for direct aseptic compounding.",
+      "Pharmacy › Sterile Compounding"
+    ],
+    "acph": [
+      "Air changes per hour (ACPH)",
+      "Number of times per hour the entire air volume of a room is replaced with filtered supply air to dilute particulates.",
+      "Pharmacy › Sterile Compounding"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy topic covering cleanroom ISO 14644-1 classifications, PEC/SEC design, USP <797>/<800> pressure cascades, HVAC parameters, certification, and excursion response."
+    }
+  ]
+}

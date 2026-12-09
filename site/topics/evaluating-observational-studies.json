@@ -1,0 +1,1632 @@
+{
+ "title": "Evaluating observational studies",
+ "category": [
+  "Pharmacy",
+  "Drug information and literature evaluation"
+ ],
+ "aliases": [
+  "cohort study",
+  "case-control",
+  "observational study",
+  "pharmacoepidemiology",
+  "bias",
+  "confounding",
+  "NOS"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Observational studies watch what happens to people in routine care instead of assigning treatment at random. They are the main source for long-term safety, rare adverse events and real-world effectiveness, and the only source when a trial is impossible or unethical. {1, 2}"
+    },
+    {
+     "p": "Their weakness is that the groups differ before treatment starts. Confounding (for example confounding by indication), selection bias, information bias and time-related biases such as immortal time can create or hide an effect. {3, 4, 5, 6}"
+    },
+    {
+     "p": "Good studies reduce these problems with active comparators, new-user designs, propensity scores, target trial emulation and sensitivity analyses such as the E-value. Quality tools include STROBE for reporting, ROBINS-I for risk of bias and GRADE for certainty. {7, 8, 9, 13, 14, 16}"
+    },
+    {
+     "p": "As a pharmacist: identify the design, find the likely biases, compare absolute and relative effects, judge whether a causal claim fits, and tell the clinician what the finding does and does not change for the patient. {1, 8}"
+    },
+    {
+     "mindmap": {
+      "root": "Observational studies",
+      "nodes": [
+       {
+        "t": "Designs",
+        "s": "designs",
+        "c": [
+         "Cohort, case-control",
+         "Cross-sectional, self-controlled"
+        ]
+       },
+       {
+        "t": "Bias",
+        "s": "bias",
+        "c": [
+         "Selection, information",
+         "Confounding, immortal time"
+        ]
+       },
+       {
+        "t": "Control methods",
+        "s": "methods",
+        "c": [
+         "New-user, active comparator",
+         "Propensity scores, E-value"
+        ]
+       },
+       {
+        "t": "Effect measures",
+        "s": "effects",
+        "c": [
+         "RR, OR, HR",
+         "Absolute risk, NNH"
+        ]
+       },
+       {
+        "t": "Causation",
+        "s": "causation",
+        "c": [
+         "Bradford Hill viewpoints",
+         "Observational vs RCT"
+        ]
+       },
+       {
+        "t": "Appraisal",
+        "s": "appraisal",
+        "c": [
+         "STROBE, ROBINS-I, NOS",
+         "GRADE"
+        ]
+       },
+       {
+        "t": "Practice",
+        "s": "applying",
+        "c": [
+         "Signals vs risks",
+         "Communicating uncertainty"
+        ]
+       },
+       {
+        "t": "Quick check",
+        "s": "quick",
+        "c": [
+         "Five questions",
+         "Common pitfalls"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "WHI versus cohorts",
+         "RCT-DUPLICATE"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "designs",
+   "title": "Study designs",
+   "blocks": [
+    {
+     "h": "Main designs"
+    },
+    {
+     "table": {
+      "cols": [
+       "Question answered",
+       "Strengths",
+       "Weaknesses"
+      ],
+      "rows": [
+       {
+        "label": "Cohort",
+        "cells": [
+         "What happens to exposed and unexposed over time?",
+         "Incidence, relative and absolute risk, temporality, many outcomes",
+         "Confounding, loss to follow-up, slow or costly if prospective"
+        ]
+       },
+       {
+        "label": "Case-control",
+        "cells": [
+         "What past exposures do cases have compared with controls?",
+         "Rare outcomes, fast, cheap; odds ratio",
+         "Recall and control-selection bias; no incidence"
+        ]
+       },
+       {
+        "label": "Nested case-control or case-cohort",
+        "cells": [
+         "Case-control sampling inside a cohort",
+         "Efficient; exposure measured before outcome",
+         "Needs a cohort"
+        ]
+       },
+       {
+        "label": "Cross-sectional",
+        "cells": [
+         "What is the prevalence of exposure and outcome at one time?",
+         "Quick, surveys, prevalence",
+         "No temporal order; cannot show cause"
+        ]
+       },
+       {
+        "label": "Case series and case report",
+        "cells": [
+         "Unusual events after exposure",
+         "Signal generation",
+         "No comparator; no incidence"
+        ]
+       },
+       {
+        "label": "Self-controlled (case-crossover, self-controlled case series)",
+        "cells": [
+         "Does risk change in exposed windows within the same person?",
+         "Removes fixed confounders",
+         "Needs transient exposure and acute outcome; time-varying confounding remains"
+        ]
+       },
+       {
+        "label": "Ecological",
+        "cells": [
+         "Do group-level exposure and outcome rates track together?",
+         "Uses existing data",
+         "Ecological fallacy; confounding"
+        ]
+       },
+       {
+        "label": "Registry or claims-database cohort",
+        "cells": [
+         "Real-world use and outcomes",
+         "Large, representative, long follow-up",
+         "Coding errors; missing clinical detail"
+        ]
+       }
+      ],
+      "label": "Design"
+     }
+    },
+    {
+     "flow": {
+      "title": "Choosing an observational design",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Research question"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Is the outcome rare?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Case-control",
+        "items": [
+         "Select cases and controls",
+         "Odds ratio"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "t": "Transient exposure, acute outcome?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Self-controlled",
+        "items": [
+         "Windows within one person"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "t": "Need incidence and several outcomes?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Cohort study",
+        "items": [
+         "Active comparator",
+         "New-user design"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Cross-sectional survey",
+        "items": [
+         "Prevalence only"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Prospective cohorts collect exposure data as it happens; retrospective cohorts use existing records",
+      "In pharmacoepidemiology, the active-comparator new-user cohort is the standard design for comparing two drugs {3}",
+      "Registry and claims data give size and realism but lack lab values, lifestyle and indication for treatment"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "==Cohort studies start with exposure; case-control studies start with outcome.== A cohort gives risks and relative risks; a case-control gives odds ratios."
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "==Case reports and spontaneous reports== (such as adverse event databases) detect signals but cannot give incidence, because the number exposed is unknown."
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bias",
+   "title": "Bias and confounding",
+   "blocks": [
+    {
+     "h": "Types of bias {3, 4, 5, 6, 11}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Pharmacy example",
+       "Main defense"
+      ],
+      "rows": [
+       {
+        "group": "Selection"
+       },
+       {
+        "label": "Healthy-user and healthy-adherer bias",
+        "cells": [
+         "People who take preventive drugs also exercise and attend screening; statin adherence predicted fewer accidents {6, 11}",
+         "Active comparator, adjust for health behaviors, negative control outcomes"
+        ]
+       },
+       {
+        "label": "Prevalent-user bias",
+        "cells": [
+         "Starting data after the early adverse events have already weeded out patients",
+         "New-user design {3}"
+        ]
+       },
+       {
+        "label": "Loss to follow-up",
+        "cells": [
+         "Patients who stop the drug because of side effects leave the study",
+         "Intention-to-treat style analysis, sensitivity analysis"
+        ]
+       },
+       {
+        "group": "Information"
+       },
+       {
+        "label": "Misclassification of exposure",
+        "cells": [
+         "A claims record shows a fill but not that the patient took the drug",
+         "Validated algorithms, adherence measures"
+        ]
+       },
+       {
+        "label": "Recall bias",
+        "cells": [
+         "Cases remember exposures more than controls",
+         "Prospective or record-based exposure data"
+        ]
+       },
+       {
+        "label": "Detection and surveillance bias",
+        "cells": [
+         "Users of a drug are monitored more, so more events are found",
+         "Same monitoring in comparators"
+        ]
+       },
+       {
+        "group": "Confounding"
+       },
+       {
+        "label": "Confounding by indication",
+        "cells": [
+         "Sicker patients get the drug; the drug appears to cause the outcome {5}",
+         "Active comparator, restriction, propensity scores"
+        ]
+       },
+       {
+        "label": "Channeling and frailty",
+        "cells": [
+         "Frail older adults get certain drugs and die more",
+         "Adjust for frailty indices, compare similar users"
+        ]
+       },
+       {
+        "group": "Time-related"
+       },
+       {
+        "label": "Immortal time bias",
+        "cells": [
+         "Time before the first prescription counts as exposed follow-up, in which death cannot occur {4}",
+         "Align time zero, use time-varying exposure"
+        ]
+       },
+       {
+        "label": "Protopathic bias or reverse causation",
+        "cells": [
+         "A drug given for early symptoms of the disease it appears to cause",
+         "Lag the exposure, exclude early use"
+        ]
+       }
+      ],
+      "label": "Bias",
+      "cite": [
+       3,
+       4,
+       5,
+       6,
+       11
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Confounder:** associated with both exposure and outcome and not on the causal pathway",
+      "**Mediator:** on the causal pathway; adjusting for it hides part of the effect",
+      "**Collider:** adjusting for a common effect of exposure and outcome can create bias",
+      "Residual confounding remains after any adjustment because unmeasured factors persist"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "==Confounding by indication== is the default concern in any study comparing treated with untreated patients. Ask 'why was this patient treated?' and whether that reason also drives the outcome. {5}"
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "Reducing bias: design and analysis",
+   "blocks": [
+    {
+     "h": "Design-level methods {3, 9}"
+    },
+    {
+     "ul": [
+      "**Active comparator:** compare two drugs for the same indication, not drug versus no drug",
+      "**New-user design:** start follow-up at the first prescription so baseline covariates are measured before exposure {3}",
+      "**Restriction and matching:** limit to similar patients or match on key factors",
+      "**Target trial emulation:** write the protocol of the randomized trial you would run (eligibility, time zero, strategies, outcomes), then mimic it with the data {9}",
+      "**Negative controls:** an exposure or outcome with no plausible causal link; an observed effect signals bias",
+      "**Self-controlled designs:** each person is their own control"
+     ]
+    },
+    {
+     "h": "Analysis-level methods {8}"
+    },
+    {
+     "table": {
+      "cols": [
+       "How it works",
+       "Limit"
+      ],
+      "rows": [
+       {
+        "label": "Multivariable regression",
+        "cells": [
+         "Estimates the effect after adjusting for measured covariates",
+         "Only measured confounders; model misspecification"
+        ]
+       },
+       {
+        "label": "Propensity scores (matching, weighting, stratification)",
+        "cells": [
+         "Balance measured covariates between exposure groups {8}",
+         "Does not control for unmeasured confounding; check balance"
+        ]
+       },
+       {
+        "label": "High-dimensional propensity score",
+        "cells": [
+         "Uses many claims codes as proxies",
+         "Proxies may not capture severity"
+        ]
+       },
+       {
+        "label": "Instrumental variable",
+        "cells": [
+         "Uses a variable that affects exposure but not outcome except through exposure",
+         "Valid instruments are rare; assumptions untestable"
+        ]
+       },
+       {
+        "label": "Difference-in-differences and interrupted time series",
+        "cells": [
+         "Compare changes before and after a policy or drug change",
+         "Parallel trends or secular trend assumptions"
+        ]
+       },
+       {
+        "label": "Sensitivity analysis and E-value",
+        "cells": [
+         "Quantify how strong an unmeasured confounder would need to be {7}",
+         "Does not prove absence of confounding"
+        ]
+       }
+      ],
+      "label": "Method",
+      "cite": [
+       7,
+       8
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "^^Board favourite:^^ ==active-comparator new-user cohort studies== reduce confounding by indication and prevalent-user bias. Propensity scores balance ==measured== covariates only. {3, 8}"
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A cohort study compares mortality in patients who ever filled a statin within 12 months after an MI with patients who never did, counting follow-up from hospital discharge for both. Statin users appear to live much longer. Which bias is most likely?",
+      "options": [
+       "Recall bias",
+       "Immortal time bias",
+       "Observer bias",
+       "Publication bias",
+       "Ecological fallacy"
+      ],
+      "a": 1,
+      "why": "Statin users must survive long enough to fill the first prescription, so the person-time between discharge and the first fill is immortal and is wrongly credited to the exposed group. The fix is to align time zero or use time-varying exposure.",
+      "cite": [
+       4
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "An observational study compares an ACE inhibitor with a calcium channel blocker for blood pressure control. Which design feature best reduces confounding by indication?",
+      "options": [
+       "Using patients who never took either drug as controls",
+       "An active-comparator new-user cohort with propensity score adjustment",
+       "Counting prevalent users only",
+       "Retrospective recall of exposure",
+       "Using a larger sample"
+      ],
+      "a": 1,
+      "why": "Patients in both arms share the same indication, and new-user entry avoids prevalent-user bias. Propensity scores then balance measured covariates. A larger sample does not remove bias.",
+      "cite": [
+       3,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "effects",
+   "title": "Effect measures and worked examples",
+   "blocks": [
+    {
+     "h": "Measures"
+    },
+    {
+     "table": {
+      "cols": [
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "Risk = events / people at risk",
+        "cells": [
+         "Needs a defined follow-up period"
+        ]
+       },
+       {
+        "label": "Relative risk (RR) = risk exposed / risk unexposed",
+        "cells": [
+         "From cohorts; above 1 means higher risk"
+        ]
+       },
+       {
+        "label": "Risk difference (RD) = risk exposed - risk unexposed",
+        "cells": [
+         "Absolute effect; basis for NNH"
+        ]
+       },
+       {
+        "label": "Number needed to harm (NNH) = 1 / RD",
+        "cells": [
+         "Express RD as a proportion"
+        ]
+       },
+       {
+        "label": "Odds ratio (OR) = (a x d) / (b x c)",
+        "cells": [
+         "From case-control or logistic regression; approximates RR when the outcome is rare"
+        ]
+       },
+       {
+        "label": "Hazard ratio (HR)",
+        "cells": [
+         "Instantaneous relative rate over time; assumes proportional hazards; not an absolute effect"
+        ]
+       },
+       {
+        "label": "Incidence rate ratio",
+        "cells": [
+         "Events per person-time in exposed versus unexposed"
+        ]
+       }
+      ],
+      "label": "Measure"
+     }
+    },
+    {
+     "h": "Worked examples"
+    },
+    {
+     "table": {
+      "cols": [
+       "Working",
+       "Answer"
+      ],
+      "rows": [
+       {
+        "label": "Cohort: 40 events in 1000 exposed, 20 in 1000 unexposed",
+        "cells": [
+         "RR = 0.04 / 0.02; RD = 0.04 - 0.02 = 0.02; NNH = 1 / 0.02",
+         "RR 2.0; RD 2 per 100; NNH 50"
+        ]
+       },
+       {
+        "label": "Case-control: 30 of 100 cases exposed (70 not); 15 of 100 controls exposed (85 not)",
+        "cells": [
+         "OR = (30 x 85) / (70 x 15)",
+         "OR 2.4"
+        ]
+       },
+       {
+        "label": "Common outcome: 60 of 100 exposed and 30 of 100 unexposed have the outcome",
+        "cells": [
+         "RR = 0.6 / 0.3; OR = (60/40) / (30/70)",
+         "RR 2.0 but OR 3.5, so the OR overstates the RR when the outcome is common"
+        ]
+       },
+       {
+        "label": "E-value for RR 2.0",
+        "cells": [
+         "E = RR + sqrt(RR x (RR - 1)) = 2 + sqrt(2)",
+         "About 3.4"
+        ]
+       },
+       {
+        "label": "E-value for RR 1.5",
+        "cells": [
+         "1.5 + sqrt(1.5 x 0.5)",
+         "About 2.4"
+        ]
+       }
+      ],
+      "label": "Case",
+      "cite": [
+       7
+      ]
+     }
+    },
+    {
+     "ul": [
+      "For a protective RR below 1, take the reciprocal before using the E-value formula",
+      "A confounder would need to be associated with both exposure and outcome by at least the E-value (risk-ratio scale) to fully explain away the result {7}",
+      "A small relative effect with a low baseline risk is a tiny absolute effect: always compute RD and NNH"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "In a case-control study of a drug and a rare adverse event, 30 of 100 cases and 15 of 100 controls were exposed. What is the odds ratio?",
+      "options": [
+       "1.5",
+       "2.0",
+       "2.4",
+       "3.0",
+       "6.0"
+      ],
+      "a": 2,
+      "why": "OR = (30 x 85) / (70 x 15) = 2550 / 1050 = 2.4. The proportions (30% versus 15%) give a ratio of 2.0, but the odds ratio uses odds, not risks.",
+      "cite": [
+       2
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A cohort study reports an RR of 2.0 for a drug and an adverse outcome. The authors report an E-value of 3.4. How should this be read?",
+      "options": [
+       "The result is certainly causal",
+       "An unmeasured confounder would need to be associated with both exposure and outcome by a risk ratio of about 3.4 to explain the result away",
+       "The result is not statistically significant",
+       "The drug doubles the risk in every patient",
+       "The result must be replicated in 3.4 studies"
+      ],
+      "a": 1,
+      "why": "The E-value is the minimum strength of association an unmeasured confounder would need with both treatment and outcome, beyond measured covariates, to fully explain the observed RR. It does not prove causation.",
+      "cite": [
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "causation",
+   "title": "Causation and comparison with trials",
+   "blocks": [
+    {
+     "h": "Bradford Hill viewpoints {10}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Question to ask"
+      ],
+      "rows": [
+       {
+        "label": "Strength",
+        "cells": [
+         "Is the association large?"
+        ]
+       },
+       {
+        "label": "Consistency",
+        "cells": [
+         "Is it seen in different populations and designs?"
+        ]
+       },
+       {
+        "label": "Specificity",
+        "cells": [
+         "Does the exposure link mainly to one outcome? (weak, rarely used)"
+        ]
+       },
+       {
+        "label": "Temporality",
+        "cells": [
+         "Did the exposure come first? (the only essential one)"
+        ]
+       },
+       {
+        "label": "Biological gradient",
+        "cells": [
+         "Does more exposure mean more risk?"
+        ]
+       },
+       {
+        "label": "Plausibility",
+        "cells": [
+         "Is there a believable mechanism?"
+        ]
+       },
+       {
+        "label": "Coherence",
+        "cells": [
+         "Does it fit what is known about the disease?"
+        ]
+       },
+       {
+        "label": "Experiment",
+        "cells": [
+         "Does removing the exposure reduce risk?"
+        ]
+       },
+       {
+        "label": "Analogy",
+        "cells": [
+         "Do similar exposures behave similarly?"
+        ]
+       }
+      ],
+      "label": "Viewpoint",
+      "cite": [
+       10
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Hill described these as viewpoints to weigh, not a checklist that proves cause",
+      "Temporality is necessary; the others add or subtract support"
+     ]
+    },
+    {
+     "h": "Observational studies versus trials {1, 2, 12}"
+    },
+    {
+     "ul": [
+      "A 2000 review found well-designed observational studies often gave estimates similar to RCTs {1}",
+      "A Cochrane methodology review found little systematic difference on average, with heterogeneity across topics {2}",
+      "RCT-DUPLICATE emulated 32 trials with healthcare database analyses; agreement was better when emulation was close and the design was active comparator {12}",
+      "Discordance happens: hormone therapy and coronary disease differed between cohort studies and the Women's Health Initiative {17, 18}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Observational evidence is strongest for ==harms and rare outcomes== and for real-world use; it is weakest for proving that a drug benefits patients, because confounding by indication and healthy-user bias favor the treated."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "appraisal",
+   "title": "Appraising a study",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Appraising an observational drug study",
+      "cite": [
+       7,
+       8,
+       9,
+       13,
+       14
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Observational study of a drug effect"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Question, exposure, comparator and outcome clear?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Cannot judge",
+        "items": [
+         "Ask for the protocol",
+         "Check the registry entry"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "t": "Comparable groups?",
+        "items": [
+         "Active comparator",
+         "New users"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "High risk of confounding",
+        "items": [
+         "Treat as hypothesis"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "t": "Time-related and information biases avoided?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Biased estimate likely",
+        "items": [
+         "Immortal time",
+         "Misclassification"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "t": "Result robust?",
+        "items": [
+         "Sensitivity analyses",
+         "Dose-response, consistency"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 6,
+        "c": 2,
+        "k": "dx",
+        "t": "Reasonable evidence",
+        "items": [
+         "Apply with absolute risks",
+         "Consider GRADE certainty"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ],
+       [
+        "h",
+        "i",
+        "Yes"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Reporting and risk-of-bias tools {13, 14, 15, 16}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Purpose"
+      ],
+      "rows": [
+       {
+        "label": "STROBE",
+        "cells": [
+         "Reporting checklist for cohort, case-control and cross-sectional studies {13}"
+        ]
+       },
+       {
+        "label": "ROBINS-I",
+        "cells": [
+         "Risk of bias for non-randomized studies of interventions; compares with a target trial {14}"
+        ]
+       },
+       {
+        "label": "Newcastle-Ottawa Scale",
+        "cells": [
+         "Star-based quality score for cohort and case-control studies {15}"
+        ]
+       },
+       {
+        "label": "GRADE",
+        "cells": [
+         "Certainty of evidence; observational studies traditionally start low and can be rated up for large effects or dose-response {16}"
+        ]
+       }
+      ],
+      "label": "Tool",
+      "cite": [
+       13,
+       14,
+       15,
+       16
+      ]
+     }
+    },
+    {
+     "calc": {
+      "title": "Newcastle-Ottawa Scale for cohort studies (stars)",
+      "cite": [
+       15
+      ],
+      "items": [
+       {
+        "group": "Selection"
+       },
+       {
+        "t": "Exposed cohort is representative of the population",
+        "p": 1
+       },
+       {
+        "t": "Unexposed cohort drawn from the same community",
+        "p": 1
+       },
+       {
+        "t": "Exposure ascertained from secure records or structured interview",
+        "p": 1
+       },
+       {
+        "t": "Outcome was not present at the start of the study",
+        "p": 1
+       },
+       {
+        "group": "Comparability"
+       },
+       {
+        "t": "Controls for the most important factor",
+        "p": 1
+       },
+       {
+        "t": "Controls for any additional factor",
+        "p": 1
+       },
+       {
+        "group": "Outcome"
+       },
+       {
+        "t": "Outcome assessed independently or from records",
+        "p": 1
+       },
+       {
+        "t": "Follow-up long enough for outcomes to occur",
+        "p": 1
+       },
+       {
+        "t": "Adequate follow-up (complete, or losses unlikely to bias)",
+        "p": 1
+       }
+      ],
+      "bands": [
+       {
+        "max": 4,
+        "t": "Low score",
+        "d": "Substantial concerns about selection, comparability or outcome assessment."
+       },
+       {
+        "min": 5,
+        "max": 6,
+        "t": "Intermediate score",
+        "d": "Check which domains lost stars."
+       },
+       {
+        "min": 7,
+        "t": "High score",
+        "d": "Often called good quality, but the score does not capture time-related bias or confounding well."
+       }
+      ]
+     }
+    },
+    {
+     "ul": [
+      "The scale has no official cut-off; judge the domains, not only the total {15}",
+      "Stars measure design features, not the correctness of the analysis",
+      "ROBINS-I is more informative for causal claims about interventions {14}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A study can score high on a checklist and still be biased. Look for ==immortal time, prevalent users and confounding by indication== by name."
+     },
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "applying",
+   "title": "Using observational evidence in practice",
+   "blocks": [
+    {
+     "h": "Signals versus risks"
+    },
+    {
+     "ul": [
+      "A spontaneous report or case series is a signal and needs testing in a comparative study",
+      "A cohort or case-control study estimates risk but may still be confounded",
+      "An RCT, when available, answers the efficacy question but may not capture rare long-term harms"
+     ]
+    },
+    {
+     "h": "Questions pharmacists get"
+    },
+    {
+     "ul": [
+      "'A headline says drug X doubles dementia risk': what is the absolute risk and the baseline risk?",
+      "'Should I stop my medicine?': judge the benefit of the drug in this patient against the possible harm",
+      "'Do the study participants resemble my patient?': check age, comorbidity, dose, duration"
+     ]
+    },
+    {
+     "h": "Communicating"
+    },
+    {
+     "ul": [
+      "Give absolute risks, for example 'about 2 extra cases per 100 patients over 5 years'",
+      "Explain uncertainty: association is not proof",
+      "Say what would change your advice, such as a trial or a replicated cohort"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Translating a study into advice",
+      "cite": [
+       12,
+       14
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Clinician asks about a study"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Is the design able to answer the question?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Explain limits",
+        "items": [
+         "Signal only",
+         "No change in practice"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "t": "Are biases controlled and is it consistent?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "test",
+        "t": "Look for more evidence",
+        "items": [
+         "Other cohorts",
+         "Trials, meta-analyses"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Give a balanced answer",
+        "items": [
+         "Absolute risk",
+         "Patient-specific benefit",
+         "Monitoring or alternative"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "title": "Five-minute appraisal for a drug information request",
+   "blocks": [
+    {
+     "h": "Five questions"
+    },
+    {
+     "ul": [
+      "What is the design and who was compared?",
+      "Why were the groups treated differently, and is that reason related to the outcome?",
+      "Is time zero the same for both groups? Were there new users only?",
+      "What is the absolute risk difference, and how precise is the estimate?",
+      "What is the E-value or sensitivity analysis, and do other studies agree?"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "When a clinician calls at 3 am about a news story on a drug, ==do not answer from the headline==. Ask for the study design, the effect size in absolute terms, and the patient's own risk and benefit."
+     },
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    },
+    {
+     "h": "Common pitfalls"
+    },
+    {
+     "ul": [
+      "Treating an odds ratio as a risk ratio when the outcome is common",
+      "Reading a hazard ratio as an absolute effect",
+      "Accepting adjustment as proof of no confounding",
+      "Ignoring dose and duration",
+      "Giving too much weight to a single observational study with a small effect (RR below 2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key studies and controversies",
+   "blocks": [
+    {
+     "h": "Illustrative studies and reviews {1, 6, 12, 17, 18}"
+    },
+    {
+     "ul": [
+      "**Women's Health Initiative:** the trial found no coronary protection from estrogen plus progestin and an increase in harms, in contrast to earlier cohort studies {17}",
+      "**Hernan 2008:** emulating the trial with the cohort data (accounting for time since menopause and time-varying exposure) reduced the discrepancy {18}",
+      "**Dormuth 2009:** good statin adherence was linked with fewer accidents, which is not causal and illustrates healthy-adherer bias {6}",
+      "**Concato 2000:** well-designed observational studies often agree with RCTs {1}",
+      "**RCT-DUPLICATE:** database emulations of 32 trials; closer emulation gave better agreement {12}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Do large databases and machine learning remove confounding, or only measured confounding? {9}",
+      "Can target trial emulation make observational evidence equal to RCT evidence? {9, 12}",
+      "How should GRADE rate well-conducted observational evidence? {16}",
+      "How much weight does a small effect (RR 1.2 to 1.5) deserve? {7}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Study starts with exposure and follows for outcome",
+        "Cohort; gives risk, RR, HR"
+       ],
+       [
+        "Study starts with cases and controls",
+        "Case-control; gives OR"
+       ],
+       [
+        "Rare outcome, drug exposure to check",
+        "Case-control or nested case-control"
+       ],
+       [
+        "Statin users counted from discharge, time before first fill included",
+        "Immortal time bias {4}"
+       ],
+       [
+        "Compare two drugs for the same indication in new users",
+        "Active-comparator new-user design {3}"
+       ],
+       [
+        "Patients given the drug are sicker",
+        "Confounding by indication {5}"
+       ],
+       [
+        "OR with common outcome",
+        "Overstates RR"
+       ],
+       [
+        "E-value 3.4",
+        "Confounder needs RR about 3.4 with both exposure and outcome {7}"
+       ],
+       [
+        "Preventive drug users healthier than non-users",
+        "Healthy-user bias {6}"
+       ],
+       [
+        "Propensity scores",
+        "Balance measured covariates only {8}"
+       ],
+       [
+        "Reporting checklist for observational studies",
+        "STROBE {13}"
+       ],
+       [
+        "Risk-of-bias tool for non-randomized interventions",
+        "ROBINS-I {14}"
+       ],
+       [
+        "Spontaneous adverse event reports",
+        "Signals, not incidence"
+       ]
+      ],
+      "cite": [
+       3,
+       4,
+       7,
+       13,
+       14
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Cohort: exposure to outcome; RR and HR. Case-control: outcome to exposure; OR",
+      "Odds ratio approximates RR only for rare outcomes",
+      "Confounding by indication: sicker patients get the drug {5}",
+      "Healthy-user bias: preventive drug users are healthier {6}",
+      "Immortal time bias: unexposed time counted as exposed {4}",
+      "New-user, active-comparator designs reduce bias {3}",
+      "Propensity scores cannot handle unmeasured confounders {8}",
+      "E-value quantifies unmeasured confounding needed to explain a result {7}",
+      "Bradford Hill: temporality is the only necessary viewpoint {10}",
+      "Case reports detect signals; they do not estimate risk",
+      "STROBE reports observational studies; ROBINS-I assesses risk of bias {13, 14}",
+      "GRADE: observational evidence starts low but can be rated up {16}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Concato J, Shah N, Horwitz RI. Randomized, controlled trials, observational studies, and the hierarchy of research designs. *N Engl J Med*. 2000;342:1887-1892.",
+   "doi": "10.1056/NEJM200006223422507",
+   "title": "RCTs, observational studies and the hierarchy of designs",
+   "source": "N Engl J Med · 2000"
+  },
+  {
+   "text": "Anglemyer A, Horvath HT, Bero L. Healthcare outcomes assessed with observational study designs compared with those assessed in randomized trials. *Cochrane Database Syst Rev*. 2014;(4):MR000034.",
+   "doi": "10.1002/14651858.MR000034.pub2",
+   "title": "Observational designs versus RCTs",
+   "source": "Cochrane · 2014"
+  },
+  {
+   "text": "Ray WA. Evaluating medication effects outside of clinical trials: new-user designs. *Am J Epidemiol*. 2003;158:915-920.",
+   "doi": "10.1093/aje/kwg231",
+   "title": "New-user designs",
+   "source": "Am J Epidemiol · 2003"
+  },
+  {
+   "text": "Suissa S. Immortal time bias in pharmacoepidemiology. *Am J Epidemiol*. 2008;167:492-499.",
+   "doi": "10.1093/aje/kwm324",
+   "title": "Immortal time bias",
+   "source": "Am J Epidemiol · 2008"
+  },
+  {
+   "text": "Salas M, Hofman A, Stricker BH. Confounding by indication: an example of variation in the use of epidemiologic terminology. *Am J Epidemiol*. 1999;149:981-983.",
+   "doi": "10.1093/oxfordjournals.aje.a009758",
+   "title": "Confounding by indication",
+   "source": "Am J Epidemiol · 1999"
+  },
+  {
+   "text": "Dormuth CR, Patrick AR, Shrank WH, et al. Statin adherence and risk of accidents: a cautionary tale. *Circulation*. 2009;119:2051-2057.",
+   "doi": "10.1161/CIRCULATIONAHA.108.824151",
+   "title": "Statin adherence and accidents",
+   "source": "Circulation · 2009"
+  },
+  {
+   "text": "VanderWeele TJ, Ding P. Sensitivity analysis in observational research: introducing the E-value. *Ann Intern Med*. 2017;167:268-274.",
+   "doi": "10.7326/M16-2607",
+   "title": "The E-value",
+   "source": "Ann Intern Med · 2017"
+  },
+  {
+   "text": "Austin PC. An introduction to propensity score methods for reducing the effects of confounding in observational studies. *Multivariate Behav Res*. 2011;46:399-424.",
+   "doi": "10.1080/00273171.2011.568786",
+   "title": "Propensity score methods",
+   "source": "Multivariate Behav Res · 2011"
+  },
+  {
+   "text": "Hernan MA, Robins JM. Using big data to emulate a target trial when a randomized trial is not available. *Am J Epidemiol*. 2016;183:758-764.",
+   "doi": "10.1093/aje/kwv254",
+   "title": "Target trial emulation",
+   "source": "Am J Epidemiol · 2016"
+  },
+  {
+   "text": "Hill AB. The environment and disease: association or causation? *Proc R Soc Med*. 1965;58:295-300.",
+   "doi": "10.1177/003591576505800503",
+   "title": "Bradford Hill viewpoints",
+   "source": "Proc R Soc Med · 1965"
+  },
+  {
+   "text": "Shrank WH, Patrick AR, Brookhart MA. Healthy user and related biases in observational studies of preventive interventions: a primer for physicians. *J Gen Intern Med*. 2011;26:546-550.",
+   "doi": "10.1007/s11606-010-1609-1",
+   "title": "Healthy user bias primer",
+   "source": "J Gen Intern Med · 2011"
+  },
+  {
+   "text": "Wang SV, Schneeweiss S, Franklin JM, et al. Emulation of randomized clinical trials with nonrandomized database analyses: results of 32 clinical trials. *JAMA*. 2023;329:1376-1385.",
+   "doi": "10.1001/jama.2023.4221",
+   "title": "RCT-DUPLICATE",
+   "source": "JAMA · 2023"
+  },
+  {
+   "text": "von Elm E, Altman DG, Egger M, et al. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies. *Lancet*. 2007;370:1453-1457.",
+   "doi": "10.1016/S0140-6736(07)61602-X",
+   "title": "STROBE statement",
+   "source": "Lancet · 2007"
+  },
+  {
+   "text": "Sterne JAC, Hernan MA, Reeves BC, et al. ROBINS-I: a tool for assessing risk of bias in non-randomised studies of interventions. *BMJ*. 2016;355:i4919.",
+   "doi": "10.1136/bmj.i4919",
+   "title": "ROBINS-I",
+   "source": "BMJ · 2016"
+  },
+  {
+   "text": "Stang A. Critical evaluation of the Newcastle-Ottawa scale for the assessment of the quality of nonrandomized studies in meta-analyses. *Eur J Epidemiol*. 2010;25:603-605.",
+   "doi": "10.1007/s10654-010-9491-z",
+   "title": "Newcastle-Ottawa Scale",
+   "source": "Eur J Epidemiol · 2010"
+  },
+  {
+   "text": "Balshem H, Helfand M, Schunemann HJ, et al. GRADE guidelines: 3. Rating the quality of evidence. *J Clin Epidemiol*. 2011;64:401-406.",
+   "doi": "10.1016/j.jclinepi.2010.07.015",
+   "title": "GRADE guidelines 3",
+   "source": "J Clin Epidemiol · 2011"
+  },
+  {
+   "text": "Writing Group for the Women's Health Initiative Investigators. Risks and benefits of estrogen plus progestin in healthy postmenopausal women: principal results from the Women's Health Initiative randomized controlled trial. *JAMA*. 2002;288:321-333.",
+   "doi": "10.1001/jama.288.3.321",
+   "title": "Women's Health Initiative",
+   "source": "JAMA · 2002"
+  },
+  {
+   "text": "Hernan MA, Alonso A, Logan R, et al. Observational studies analyzed like randomized experiments: an application to postmenopausal hormone therapy and coronary heart disease. *Epidemiology*. 2008;19:766-779.",
+   "doi": "10.1097/EDE.0b013e3181875e61",
+   "title": "Observational studies analyzed like randomized experiments",
+   "source": "Epidemiology · 2008"
+  }
+ ],
+ "glossary": {
+  "cohort study": [
+   "Cohort study",
+   "Follows exposed and unexposed groups over time to compare outcomes.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "case-control study": [
+   "Case-control study",
+   "Compares past exposures in people with an outcome and without it.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "confounding": [
+   "Confounding",
+   "Mixing of the exposure effect with another factor linked to both exposure and outcome.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "confounding by indication": [
+   "Confounding by indication",
+   "The reason a drug is given also affects the outcome, so the drug seems to cause it.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "immortal time bias": [
+   "Immortal time bias",
+   "Follow-up time in which the outcome cannot occur is wrongly assigned to the exposed group.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "healthy user bias": [
+   "Healthy-user bias",
+   "People who use preventive drugs are healthier in other ways.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "new-user design": [
+   "New-user design",
+   "Cohort that starts follow-up at the first prescription, with baseline data before exposure.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "active comparator": [
+   "Active comparator",
+   "Comparison with another drug for the same indication instead of no treatment.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "propensity score": [
+   "Propensity score",
+   "Probability of receiving a treatment given measured covariates; used to balance groups.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "e-value": [
+   "E-value",
+   "Minimum strength of unmeasured confounding needed to explain away an observed association.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "target trial emulation": [
+   "Target trial emulation",
+   "Designing an observational analysis to mimic a hypothetical randomized trial.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "odds ratio": [
+   "Odds ratio",
+   "Ratio of odds of exposure or outcome; approximates RR for rare outcomes.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "hazard ratio": [
+   "Hazard ratio",
+   "Relative rate of an event over time between groups.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "number needed to harm": [
+   "Number needed to harm",
+   "1 divided by the absolute risk increase.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "robins-i": [
+   "ROBINS-I",
+   "Risk-of-bias tool for non-randomized studies of interventions.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "grade": [
+   "GRADE",
+   "Framework for rating the certainty of a body of evidence.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "bradford hill": [
+   "Bradford Hill viewpoints",
+   "Nine considerations for judging whether an association is causal.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "pharmacoepidemiology": [
+   "Pharmacoepidemiology",
+   "Study of drug use and effects in populations.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "randomized controlled trial": [
+   "Randomized controlled trial",
+   "Experiment where participants are randomly assigned to treatments.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "strobe": [
+   "STROBE",
+   "Reporting guideline for observational studies.",
+   "Pharmacy › Drug information and literature evaluation"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

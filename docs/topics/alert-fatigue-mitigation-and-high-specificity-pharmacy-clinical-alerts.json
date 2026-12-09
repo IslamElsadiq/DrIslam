@@ -1,0 +1,518 @@
+{
+  "title": "Alert fatigue mitigation and high-specificity pharmacy clinical alerts",
+  "aliases": [
+    "Alert fatigue",
+    "CDS alert optimization",
+    "DDI alert tiering",
+    "High-specificity clinical alerts",
+    "Medication alert override"
+  ],
+  "category": [
+    "Pharmacy",
+    "Medication safety and pharmacovigilance"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Alert fatigue|alert-fatigue]] is the cognitive desensitization that occurs when clinicians encounter excessive, repetitive, or low-specificity [[clinical decision support|cds]] warnings during medication prescribing and verification, leading to routine [[override|alert-override]] rates of 49–96% {1, 4}."
+        },
+        {
+          "p": "When low-value notifications flood order entry and pharmacy verification queues, clinicians experience attentional overload and begin dismissing both benign and life-threatening safety warnings indiscriminately {1, 4}."
+        },
+        {
+          "p": "High-specificity pharmacy alerting restores the signal-to-noise ratio through severity [[tiering|alert-tiering]], suppression of non-actionable [[drug-drug interaction|ddi]] pairs, [[context-aware alerting|context-aware-alert]] logic incorporating real-time laboratory values, role-tailored routing, and continuous multidisciplinary override governance {2, 3, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "Alert Fatigue Mitigation",
+            "nodes": [
+              {
+                "t": "Core Problem",
+                "s": "definitions",
+                "c": [
+                  "49–96% override rates",
+                  "Low positive predictive value",
+                  "Desensitization to high risk"
+                ]
+              },
+              {
+                "t": "Cognitive Drivers",
+                "s": "pathophysiology",
+                "c": [
+                  "Cry-wolf effect",
+                  "Repeated same-patient popups",
+                  "Workload & complexity spikes"
+                ]
+              },
+              {
+                "t": "Severity Tiering",
+                "s": "classification",
+                "c": [
+                  "Tier 1: Hard stop (rare)",
+                  "Tier 2: Interruptive + reason",
+                  "Tier 3: Passive / informational"
+                ]
+              },
+              {
+                "t": "High-Specificity Logic",
+                "s": "management",
+                "c": [
+                  "Filter by K+, eGFR, QTc",
+                  "Suppress low-priority DDIs",
+                  "Role-tailored routing"
+                ]
+              },
+              {
+                "t": "Governance & KPIs",
+                "s": "diagnostics",
+                "c": [
+                  "Track override & acceptance",
+                  "Audit override appropriateness",
+                  "P&T / informatics review"
+                ]
+              },
+              {
+                "t": "Safety Pitfalls",
+                "s": "complications",
+                "c": [
+                  "Over-suppression misses harm",
+                  "Hard stops delay urgent care",
+                  "Free-text reason fatigue"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Definitions and epidemiology",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Alert fatigue|alert-fatigue]]:** Mental state resulting from repeated exposure to frequent, often clinically irrelevant electronic warnings, causing delayed response times or habitual dismissal of subsequent critical alerts {1, 4}.",
+            "**[[Alert override|alert-override]]:** Clinician action to bypass or ignore a medication safety warning and proceed with ordering, verifying, or administering the medication as entered {1}.",
+            "**Positive predictive value (PPV) of an alert:** Proportion of firing alerts that represent a genuinely clinically significant, actionable patient safety hazard rather than a false positive or already-managed condition {1, 5}.",
+            "**Prevalence and clinical burden**",
+            [
+              "Across inpatient and ambulatory [[CPOE|cds]] studies, ==49–96% of drug safety alerts are overridden== by prescribers and pharmacists {1}.",
+              "Approximately 50–60% of overrides are clinically justifiable (e.g., patient previously tolerated therapy, active lab monitoring in place, or benefit outweighs risk), highlighting poor default vendor alert specificity {1, 3}.",
+              "High-severity alerts overridden inappropriately remain a major contributor to preventable adverse drug events (ADEs), particularly involving anticoagulants, potassium-sparing agents, and QT-prolonging combinations {1, 2}."
+            ]
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Alert fatigue is fundamentally a **specificity problem**, not a clinician negligence problem. Commercial drug knowledge bases default to maximum sensitivity to avoid liability, flooding users with low-value warnings until true danger signals become invisible {1, 3}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pathophysiology",
+      "title": "Human factors and cognitive mechanisms",
+      "blocks": [
+        {
+          "ul": [
+            "**Signal detection and the 'cry-wolf' effect:** When false-alarm rates exceed ~70–80%, clinicians subconsciously recalibrate their trust downward and treat every modal pop-up as an obstacle to workflow completion {1, 5}.",
+            "**Desensitization to repeated alerts:** In ambulatory primary care, Ancker et al. demonstrated that ==alert acceptance drops steadily with each additional repeated alert== for the same patient and as clinician workload and patient complexity rise {4}.",
+            "**Cognitive load and interruption cost:** Modal pop-ups disrupt working memory during order entry or pharmacist verification, increasing both task-completion time and secondary selection errors {4, 5}.",
+            "**Poor visual ergonomics:** Dense prose, missing patient-specific lab values, lack of actionable one-click alternatives, and identical visual styling for minor vs fatal interactions accelerate automatic clicking {5}."
+          ]
+        },
+        {
+          "ul": [
+            "**Cognitive psychology framework:** Distinguish **habituation** (progressive loss of responsiveness to repeated identical stimuli) from **attentional tunneling** (narrowed focus on completing the order under time pressure) {4, 5}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "classification",
+      "title": "Severity tiering and alert taxonomy",
+      "blocks": [
+        {
+          "table": {
+            "title": "Three-tier medication alert framework for high-specificity CDS",
+            "label": "Tier",
+            "cols": [
+              "Presentation mode",
+              "Clinical criteria & examples",
+              "Expected compliance"
+            ],
+            "rows": [
+              {
+                "label": "Tier 1 (Hard stop)",
+                "cells": [
+                  "Interruptive modal block; cannot proceed without changing order or pharmacist/attending override",
+                  "==Absolute contraindications== with high risk of death or permanent harm (e.g., daily oral methotrexate for non-oncologic indication, linezolid + high-dose serotonergic agent, ergot alkaloid + strong CYP3A4 inhibitor)",
+                  "Highest (~95–100%); reserve strictly for rare, indisputable hazards {2}"
+                ]
+              },
+              {
+                "label": "Tier 2 (Interruptive with action)",
+                "cells": [
+                  "Interruptive modal requiring structured override reason or one-click alternative order",
+                  "Major clinically actionable risks (e.g., warfarin + TMP-SMX, hyperkalemia risk with K+ ≥ 5.2 mEq/L, severe renal dose excess)",
+                  "Markedly improved (~30–60%) when paired with actionable alternatives and tiering {2, 5}"
+                ]
+              },
+              {
+                "label": "Tier 3 (Non-interruptive / passive)",
+                "cells": [
+                  "Inline banner, passive sidebar icon, or suppressed from prescriber view",
+                  "Moderate or low-priority [[DDIs|ddi]], routine monitoring reminders, or interactions with low clinical severity (Phansalkar consensus list)",
+                  "Eliminates modal fatigue while preserving reference visibility {3}"
+                ]
+              }
+            ],
+            "cite": [
+              2,
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 225\" width=\"600\" role=\"img\" aria-label=\"Alert specificity funnel from raw vendor knowledge base to high-specificity tiered pharmacy alerts\"><rect x=\"20\" y=\"16\" width=\"560\" height=\"38\" rx=\"8\" fill=\"#dc2626\" fill-opacity=\"0.12\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><text x=\"300\" y=\"33\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Raw Commercial Drug Knowledge Base (100% Volume · High Noise)</text><text x=\"300\" y=\"47\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Default all-severity DDIs, duplicate therapy, non-actionable allergy cross-checks</text><path d=\"M 300 54 L 300 68\" stroke=\"currentColor\" stroke-width=\"1.8\"/><polygon points=\"300,72 295,64 305,64\" fill=\"currentColor\"/><g data-tip=\"**Filter 1 — Knowledge Pruning:** Downgrade Phansalkar low-priority DDIs to non-interruptive and remove clinically irrelevant pairs.\"><rect x=\"65\" y=\"73\" width=\"470\" height=\"36\" rx=\"8\" fill=\"#ea580c\" fill-opacity=\"0.12\" stroke=\"#ea580c\" stroke-width=\"1.6\"/><text x=\"300\" y=\"89\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">1. Evidence-Based Pruning &amp; Severity Tiering</text><text x=\"300\" y=\"103\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Downgrade Tier 3 DDIs to passive; suppress expired/discontinued overlaps</text></g><path d=\"M 300 109 L 300 123\" stroke=\"currentColor\" stroke-width=\"1.8\"/><polygon points=\"300,127 295,119 305,119\" fill=\"currentColor\"/><g data-tip=\"**Filter 2 — Context-Aware Logic:** Incorporate live eGFR, K+, INR, QTc, dose thresholds, and route of administration.\"><rect x=\"115\" y=\"128\" width=\"370\" height=\"36\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.12\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"300\" y=\"144\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">2. Context-Aware &amp; Role-Tailored Filtering</text><text x=\"300\" y=\"158\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Fire only when patient labs, route, or dose cross clinical risk thresholds</text></g><path d=\"M 300 164 L 300 178\" stroke=\"currentColor\" stroke-width=\"1.8\"/><polygon points=\"300,182 295,174 305,174\" fill=\"currentColor\"/><g data-tip=\"**Output — Actionable High-Specificity Alerts:** Concise visual display with one-click safer alternative or lab order.\"><rect x=\"165\" y=\"183\" width=\"270\" height=\"34\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.14\" stroke=\"#16a34a\" stroke-width=\"1.8\"/><text x=\"300\" y=\"199\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">High-Specificity Actionable Alerts</text><text x=\"300\" y=\"212\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Higher PPV · Reduced fatigue · Safer care</text></g></svg>",
+            "caption": "Layered filtering transforms noisy vendor drug knowledge bases into high-specificity, context-aware clinical alerts {2, 3, 5}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap each filter layer for design details"
+          }
+        },
+        {
+          "ul": [
+            "**Landmark tiering evidence (Paterno et al.):** Comparing two academic hospitals using the same DDI knowledge base, the site that ==tiered DDI alerts by severity== achieved ==100% compliance with Tier 1 hard stops== and significantly higher Tier 2 compliance (29% vs 10%) than the untiered control site {2}."
+          ],
+          "lv": [
+            "board",
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "Evidence-based mitigation strategies",
+      "blocks": [
+        {
+          "h": "Knowledge base pruning and non-interruptive conversion",
+          "cite": [
+            3,
+            5
+          ]
+        },
+        {
+          "ul": [
+            "**Phansalkar consensus low-priority DDI list:** An international expert panel identified specific low-clinical-significance DDI pairs (e.g., certain topical-systemic pairs, predictable low-risk therapeutic combinations) that should be ==converted to non-interruptive display== to reduce alert burden without compromising safety {3}.",
+            "**Route- and dose-specific filtering:** Suppress systemic DDI and duplicate-therapy alerts for topical, ophthalmic, otic, or PRN low-dose formulations when systemic absorption is negligible {5}.",
+            "**Allergy alert refinement:** Separate true IgE-mediated anaphylaxis from intolerances (e.g., GI upset) and narrow overly broad cross-reactivity triggers (such as non-cross-reacting sulfonamides or dissimilar beta-lactam R1 side chains) {1, 5}."
+          ]
+        },
+        {
+          "h": "Context-aware alerting and interaction design",
+          "cite": [
+            4,
+            5
+          ]
+        },
+        {
+          "ul": [
+            "**[[Context-aware alerting|context-aware-alert]] (patient-parameter gating):** Restrict alerts to fire only when objective patient data confirm active risk:",
+            [
+              "**Hyperkalemia DDI (ACEi/ARB + spironolactone):** Fire interruptively only if recent serum potassium ≥ 5 mEq/L, eGFR < 45 mL/min/1.73 m², or no recent potassium level exists within 7–14 days {5}.",
+              "**QTc prolongation DDI:** Suppress routine pop-ups when baseline QTc < 450 ms and electrolytes (K+, Mg2+) are normal; escalate when QTc ≥ 500 ms or ≥ 2 high-risk agents coincide {5}.",
+              "**Renal dose alerts:** Tie directly to calculated CrCl/eGFR and active dose rather than firing indiscriminately on every renally cleared drug."
+            ],
+            "**Role tailoring:** Route formulary substitution and complex pharmacokinetic/monitoring alerts to **clinical pharmacists**, while keeping high-risk prescribing contraindications and allergy/dose-limit warnings at the **prescriber** point of entry {5}.",
+            "**Human-centered UI design:** Display the risk mechanism, relevant patient labs (e.g., K+ 5.6 mEq/L, CrCl 28 mL/min), and ==one-click actionable alternatives== (switch drug, adjust dose, or order monitoring lab) inside the alert box {5}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "The single fastest way to cut pharmacy verification alert volume without losing safety is pairing **severity tiering** with **context-aware lab gating** (e.g., suppressing hyperkalemia DDI pop-ups when serum potassium is 3.8 mEq/L and renal function is normal) {2, 5}."
+          }
+        },
+        {
+          "ul": [
+            "**Intern workflow habit:** Never reflexively select 'benefit outweighs risk' on a Tier 1–2 alert. Pause for 5 seconds to inspect the **specific offending pair**, check the **most recent lab value** (INR, K+, QTc, CrCl), and verify whether the patient is already receiving the interacting agent or starting it acutely {1, 5}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident escalation and order optimization:** When an interruptive DDI alert fires for a high-alert medication (e.g., warfarin + fluconazole, tacrolimus + clarithromycin), proactively consult the clinical pharmacist to select a non-interacting alternative or document a concrete preemptive dose reduction and lab monitoring schedule {1, 2}."
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call / 3 am approach:** During overnight cross-coverage when fatigue is highest, treat any **duplicate anticoagulant**, **QTc > 500 ms**, **neuromuscular blocker/opioid dose-limit**, or **anaphylaxis allergy** alert as a mandatory hard pause—call the on-call pharmacist before overriding {1, 4}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "Overnight cross-cover orders have the highest cognitive load and alert-override error risk. If an alert fires on a high-alert drug (insulin, anticoagulants, opioids, electrolytes, chemotherapy) at 3 am, verify the patient's chart and active MAR before clicking override {4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "title": "Monitoring metrics and multidisciplinary governance",
+      "blocks": [
+        {
+          "table": {
+            "title": "Key performance indicators for pharmacy CDS alert governance",
+            "label": "Metric",
+            "cols": [
+              "Definition",
+              "Governance action trigger"
+            ],
+            "rows": [
+              {
+                "label": "Alert firing volume",
+                "cells": [
+                  "Total interruptive alerts per 100 orders (by role and unit)",
+                  "Investigate top 10 highest-volume alert rules monthly for pruning or lab-gating {1, 5}"
+                ]
+              },
+              {
+                "label": "Override rate",
+                "cells": [
+                  "Percentage of fired alerts bypassed by clinician",
+                  "Rules with ==override rate > 90%== warrant immediate P&T/informatics review for redesign or downgrade {1, 3}"
+                ]
+              },
+              {
+                "label": "Override appropriateness",
+                "cells": [
+                  "Proportion of overrides judged clinically safe on retrospective pharmacist chart audit",
+                  "High *appropriate* override rate = low-specificity rule (suppress/refine); high *inappropriate* override rate = strengthen warning or convert to hard stop {1, 2}"
+                ]
+              },
+              {
+                "label": "Alert acceptance / modification rate",
+                "cells": [
+                  "Proportion of alerts resulting in order cancellation, dose change, or alternative selection",
+                  "Primary effectiveness indicator after tiering or UI redesign {2, 4, 5}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Closed-loop CDS governance committee:** Maintain a standing multidisciplinary group (clinical pharmacists, informatics pharmacists, physicians, nurses, and patient safety officers) that reviews quarterly alert dashboards, evaluates near-miss reports, and validates vendor knowledge-base updates before production deployment {3, 5}."
+          ],
+          "lv": [
+            "ck",
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "complications",
+      "title": "Unintended consequences and safety pitfalls",
+      "blocks": [
+        {
+          "ul": [
+            "**Over-suppression risk:** Aggressively turning off alerts without structured clinical validation can silence rare but catastrophic DDIs (e.g., colchicine + strong CYP3A4/P-gp inhibitors in renal impairment) {2, 3}.",
+            "**Hard-stop treatment delays:** Overusing Tier 1 hard stops can delay urgent therapy (e.g., blocking emergent antimicrobials or anticoagulation) and provoke unsafe workarounds such as free-text ordering {2}.",
+            "**Override-reason junk data:** Requiring mandatory free-text justifications for low-value Tier 2 alerts encourages meaningless entries (e.g., 'ok', 'asdf') and worsens clinician burnout without improving safety {1, 5}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Typical override rate of untuned CPOE drug safety alerts",
+                "49–96%, driven primarily by low alert specificity {1}"
+              ],
+              [
+                "Single most effective structural intervention to improve DDI alert compliance",
+                "Severity tiering (Tier 1 hard stop, Tier 2 interruptive, Tier 3 passive) {2}"
+              ],
+              [
+                "Best action for a DDI rule with > 90% clinically appropriate overrides",
+                "Downgrade to non-interruptive or add context-aware lab/dose gating {1, 3, 5}"
+              ],
+              [
+                "Effect of repeated alerts for the same patient on clinician behavior",
+                "Progressive decline in alert acceptance (habituation / desensitization) {4}"
+              ],
+              [
+                "Role-tailored CDS design principle",
+                "Route critical prescribing hazards to prescribers and complex monitoring/formulary alerts to pharmacists {5}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^High override rates (49–96%)^^ reflect poor alert specificity rather than clinician apathy; ~50–60% of overrides are clinically appropriate {1}.",
+            "^^Severity tiering^^ (Paterno et al.) dramatically increases compliance with high-risk DDI alerts compared with flat, untiered presentation {2}.",
+            "^^Context-aware alerting^^ (integrating K+, eGFR, QTc, INR, route, and dose) and ^^role tailoring^^ are the highest-yield informatics strategies to reduce alert fatigue while preserving patient safety {5}.",
+            "^^Tier 1 hard stops^^ must be reserved strictly for rare, indisputable lethal contraindications to avoid dangerous delays in care {2}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A hospital Pharmacy and Therapeutics (P&T) committee audits its EHR clinical decision support logs and discovers that an interruptive hyperkalemia drug-drug interaction alert (ACE inhibitor + spironolactone) fires 1,400 times per month with a 95% override rate. Chart audit shows that 92% of overrides are clinically appropriate because patients have normal serum potassium (3.6–4.4 mEq/L) and stable renal function. What is the best informatics intervention?",
+            "options": [
+              "Convert the alert to a Tier 1 hard stop requiring attending physician co-signature",
+              "Require clinicians to type a mandatory 50-character free-text override justification",
+              "Redesign the alert with context-aware logic to fire interruptively only when K+ ≥ 5 mEq/L, eGFR < 45 mL/min/1.73 m², or no recent K+ is available",
+              "Disable all drug-drug interaction alerts for potassium-sparing diuretics hospital-wide"
+            ],
+            "a": 2,
+            "why": "A high override rate driven by clinically appropriate overrides indicates low specificity. Adding context-aware laboratory gating (firing only when hyperkalemia, renal impairment, or missing labs exist) eliminates noise while retaining protection for truly at-risk patients.",
+            "cite": [
+              1,
+              2,
+              5
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "Which finding was demonstrated by Paterno et al. regarding the presentation of drug-drug interaction (DDI) alerts in computerized provider order entry?",
+            "options": [
+              "Tiering DDI alerts by clinical severity significantly increased clinician compliance compared with untiered alerts",
+              "Displaying all DDI alerts as non-interruptive banners achieved 100% compliance",
+              "Eliminating pharmacist review of Tier 2 alerts improved overall prescribing safety",
+              "Increasing the number of Tier 1 hard stops reduced total order-entry time"
+            ],
+            "a": 0,
+            "why": "Paterno et al. showed that stratifying DDI alerts into severity tiers achieved 100% compliance for Tier 1 hard stops and nearly tripled compliance for Tier 2 alerts compared with an untiered system using the same knowledge base.",
+            "cite": [
+              2
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: Always distinguish **override rate** from **inappropriate override rate**. A 95% override rate where 92% of overrides are clinically sound demands *rule refinement or passive conversion*, whereas a 40% override rate on a lethal contraindication where 80% are inappropriate demands *escalation to a Tier 1 hard stop* {1, 2, 3}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "van der Sijs H, Aarts J, Vulto A, Berg M. Overriding of drug safety alerts in computerized physician order entry. *J Am Med Inform Assoc*. 2006;13(2):138–147.",
+      "doi": "10.1197/jamia.M1809",
+      "title": "Overriding of drug safety alerts in CPOE",
+      "source": "JAMIA · 2006"
+    },
+    {
+      "text": "Paterno MD, Maviglia SM, Gorman PN, et al. Tiering drug-drug interaction alerts by severity increases compliance rates. *J Am Med Inform Assoc*. 2009;16(1):40–46.",
+      "doi": "10.1197/jamia.M2808",
+      "title": "Tiering DDI alerts by severity increases compliance",
+      "source": "JAMIA · 2009"
+    },
+    {
+      "text": "Phansalkar S, van der Sijs H, Tucker AD, et al. Drug-drug interactions that should be non-interruptive in order to reduce alert fatigue in electronic health records. *J Am Med Inform Assoc*. 2013;20(3):489–493.",
+      "doi": "10.1136/amiajnl-2012-001089",
+      "title": "Non-interruptive DDIs to reduce alert fatigue",
+      "source": "JAMIA · 2013"
+    },
+    {
+      "text": "Ancker JS, Edwards A, Nosal S, Hauser D, Mauer E, Kaushal R. Effects of workload, work complexity, and repeated alerts on alert fatigue in a clinical decision support system. *BMC Med Inform Decis Mak*. 2017;17(1):36.",
+      "doi": "10.1186/s12911-017-0430-8",
+      "title": "Workload, complexity, and repeated alerts in CDS",
+      "source": "BMC Med Inform Decis Mak · 2017"
+    },
+    {
+      "text": "Hussain MI, Reynolds TL, Zheng K. Medication safety alert fatigue may be reduced via interaction design and clinical role tailoring: a systematic review. *J Am Med Inform Assoc*. 2019;26(10):1141–1149.",
+      "doi": "10.1093/jamia/ocz095",
+      "title": "Interaction design and role tailoring for alert fatigue",
+      "source": "JAMIA · 2019"
+    }
+  ],
+  "glossary": {
+    "alert-fatigue": [
+      "Alert fatigue",
+      "Cognitive desensitization caused by excessive or low-specificity electronic safety warnings, leading to habitual dismissal of critical alerts.",
+      "Pharmacy › Medication safety"
+    ],
+    "cds": [
+      "Clinical decision support (CDS)",
+      "Health IT tools integrated into CPOE and pharmacy systems that provide patient-specific clinical warnings, dosing guidance, and order recommendations.",
+      "Pharmacy › Informatics"
+    ],
+    "alert-override": [
+      "Alert override",
+      "Clinician decision to bypass a safety alert and proceed with ordering, verifying, or administering a medication.",
+      "Pharmacy › Medication safety"
+    ],
+    "alert-tiering": [
+      "Alert tiering",
+      "Stratification of clinical alerts into severity levels (hard stop, interruptive with reason, or passive) to match clinical risk.",
+      "Pharmacy › Informatics"
+    ],
+    "ddi": [
+      "Drug-drug interaction (DDI)",
+      "Pharmacokinetic or pharmacodynamic alteration in the effect of one medication caused by concurrent administration of another.",
+      "Pharmacy › Clinical pharmacology"
+    ],
+    "context-aware-alert": [
+      "Context-aware alert",
+      "High-specificity clinical alert gated by real-time patient parameters such as serum potassium, renal function, QTc interval, or drug levels.",
+      "Pharmacy › Informatics"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial medication safety topic covering alert fatigue mechanisms, severity tiering, context-aware filtering, role tailoring, and CDS governance."
+    }
+  ]
+}

@@ -1,0 +1,1421 @@
+{
+ "title": "Potency, efficacy and therapeutic index",
+ "category": [
+  "Pharmacy",
+  "Pharmacodynamics and pharmacogenomics"
+ ],
+ "updated": "2026-12-08",
+ "aliases": [
+  "potency",
+  "efficacy",
+  "therapeutic index",
+  "therapeutic window",
+  "NTI",
+  "narrow therapeutic index",
+  "TI",
+  "LD50",
+  "ED50",
+  "EC50",
+  "TDM"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "[[Potency|potency]] is how much drug is needed for an effect (the position of the dose-response curve). [[Efficacy|efficacy]] is the largest effect the drug can produce (the height of the curve). The two are independent. {1, 6}"
+    },
+    {
+     "p": "[[Therapeutic index|therapeutic index]] compares the dose that causes toxicity with the dose that gives benefit. A drug can be very potent with a wide margin, or weak with a narrow one. Potency does not predict safety. {2}"
+    },
+    {
+     "p": "[[Narrow therapeutic index|narrow therapeutic index]] drugs (warfarin, digoxin, lithium, phenytoin, theophylline, aminoglycosides, vancomycin, tacrolimus) need dose care, interaction checks and level monitoring. {3, 5}"
+    },
+    {
+     "p": "Pharmacist focus: do not choose a drug because its dose is smaller, pick by efficacy and safety, tighten monitoring for narrow-index drugs, and expect small changes in exposure to matter."
+    },
+    {
+     "mindmap": {
+      "root": "Potency, efficacy and TI",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Potency: EC50, ED50",
+         "Efficacy: Emax, intrinsic activity"
+        ]
+       },
+       {
+        "t": "Curves",
+        "s": "curves",
+        "c": [
+         "Left shift = more potent",
+         "Higher plateau = more efficacious"
+        ]
+       },
+       {
+        "t": "Therapeutic index",
+        "s": "ti",
+        "c": [
+         "TD50 / ED50",
+         "Certain safety factor"
+        ]
+       },
+       {
+        "t": "Therapeutic window",
+        "s": "window",
+        "c": [
+         "MEC to MTC",
+         "Levels guide dosing"
+        ]
+       },
+       {
+        "t": "Narrow-index drugs",
+        "s": "nti",
+        "c": [
+         "Warfarin, digoxin, lithium",
+         "Tight monitoring"
+        ]
+       },
+       {
+        "t": "Worked examples",
+        "s": "equations",
+        "c": [
+         "Index and potency ratios",
+         "Window ratio"
+        ]
+       },
+       {
+        "t": "Practice",
+        "s": "clinical",
+        "c": [
+         "Do not choose by dose size",
+         "Check interactions and organ function"
+        ]
+       },
+       {
+        "t": "Toxicity",
+        "s": "acute",
+        "c": [
+         "Antidotes and dialysis",
+         "Digoxin, lithium, warfarin"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "h": "Core terms",
+     "cite": [
+      1,
+      6
+     ]
+    },
+    {
+     "ul": [
+      "**Potency:** how much drug produces a given effect",
+      [
+       "Read from the [[EC50|ec50]] (concentration) or [[ED50|ed50]] (dose)",
+       "Lower EC50 = higher potency",
+       "Curve sits further left on a log-dose axis",
+       "Depends on affinity, efficacy, receptor number and tissue"
+      ],
+      "**Efficacy (maximal efficacy):** the greatest effect a drug can produce",
+      [
+       "Read from [[Emax|emax]], the plateau of the curve",
+       "Full agonist: reaches the system maximum",
+       "[[Partial agonist|partial agonist]]: a lower maximum",
+       "Antagonist: no effect of its own"
+      ],
+      "**[[Affinity|affinity]]:** how tightly the drug binds the receptor",
+      [
+       "Measured by the dissociation constant Kd",
+       "Lower Kd = higher affinity",
+       "High affinity does not guarantee efficacy"
+      ],
+      "**[[Intrinsic activity|intrinsic activity]] and intrinsic efficacy**",
+      [
+       "Ariens: intrinsic activity scaled 0 to 1",
+       "Stephenson: efficacy (e) is the stimulus per occupied receptor {8}"
+      ],
+      "**[[Spare receptors|spare receptors]] (receptor reserve)**",
+      [
+       "Full response occurs with only part of receptors occupied",
+       "EC50 is then lower than Kd",
+       "Partial agonists can look like full agonists in tissues with large reserve"
+      ],
+      "**Clinical efficacy versus effectiveness**",
+      [
+       "Efficacy: benefit in a controlled trial",
+       "Effectiveness: benefit in routine practice"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Therapeutic index (TI):** margin between toxic and effective doses {2}",
+      [
+       "Human form: TD50 / ED50",
+       "Animal form: LD50 / ED50",
+       "Larger TI = wider margin"
+      ],
+      "**[[Certain safety factor|certain safety factor]] (CSF):** TD1 / ED99",
+      [
+       "Compares the lowest toxic dose with the dose that treats nearly everyone",
+       "Below 1 means overlap of effective and toxic doses"
+      ],
+      "**[[Therapeutic window|therapeutic window]]:** concentration range between minimum effective and minimum toxic levels",
+      "**Narrow therapeutic index (NTI) drug:** small changes in dose or level can cause failure or serious harm {3}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "==Potency== moves the curve left or right. ==Efficacy== changes the height of the plateau. A drug can be more potent than another and still have the same or lower efficacy."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curves",
+   "title": "Potency and efficacy on dose-response curves",
+   "blocks": [
+    {
+     "h": "Reading the curves",
+     "cite": [
+      6,
+      11
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "What it means",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "Same plateau, curve shifted left",
+        "cells": [
+         "More potent, same efficacy; doses scale but benefit is equal",
+         "Fentanyl vs morphine: both full agonists; fentanyl needs far less mass"
+        ]
+       },
+       {
+        "label": "Similar EC50, higher plateau",
+        "cells": [
+         "Similar potency, greater efficacy",
+         "Full agonist versus partial agonist at a similar EC50"
+        ]
+       },
+       {
+        "label": "Lower plateau",
+        "cells": [
+         "Partial agonist or low-efficacy drug; a [[ceiling effect|ceiling effect]]",
+         "Buprenorphine for respiratory depression {12}"
+        ]
+       },
+       {
+        "label": "Lower plateau and different potency",
+        "cells": [
+         "Efficacy and potency differ",
+         "Loop vs thiazide diuretics: loop diuretics reach a higher maximal effect {13}"
+        ]
+       },
+       {
+        "label": "Rightward parallel shift with an antagonist",
+        "cells": [
+         "Potency of agonist falls; efficacy intact",
+         "Competitive antagonist (see dose-response topic)"
+        ]
+       }
+      ],
+      "label": "Comparison"
+     }
+    },
+    {
+     "flow": {
+      "title": "Comparing two drugs on a dose-response graph",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Two curves on one graph"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Same maximum effect?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Potency difference only",
+        "items": [
+         "Left curve is more potent",
+         "Doses scale; no benefit gain"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Efficacy difference",
+        "items": [
+         "Higher plateau works better",
+         "Low plateau: ceiling or partial agonist"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Next step",
+        "items": [
+         "Compare safety and TI",
+         "Decide by outcomes, not dose size"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "d",
+        "e"
+       ]
+      ],
+      "cite": [
+       1,
+       6
+      ]
+     }
+    },
+    {
+     "h": "Why this matters in practice",
+     "cite": [
+      13
+     ]
+    },
+    {
+     "ul": [
+      "**Potency affects dose size, not quality**",
+      [
+       "Lower mg dose is an advantage only for formulation (patches, small tablets)",
+       "Equianalgesic and equipotent tables exist because potency differs"
+      ],
+      "**Efficacy sets the ceiling**",
+      [
+       "Low-ceiling drug: more dose adds toxicity, not benefit",
+       "High-ceiling drug: dose can be pushed for a bigger effect",
+       "Examples: loop diuretics, full opioid agonists"
+      ],
+      "**Partial agonists protect and limit**",
+      [
+       "Ceiling for respiratory depression (buprenorphine)",
+       "May precipitate withdrawal in full-agonist-dependent patients"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "\"Stronger\" is ambiguous. Ask whether the speaker means ==smaller dose== (potency) or ==bigger maximum effect== (efficacy). Only the second changes what a patient can achieve."
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ti",
+   "title": "Therapeutic index",
+   "blocks": [
+    {
+     "h": "Definition and calculation",
+     "cite": [
+      2,
+      16
+     ]
+    },
+    {
+     "ul": [
+      "**Human TI** = TD50 / ED50",
+      [
+       "TD50: dose causing a toxic effect in 50% of people",
+       "ED50: dose giving the wanted effect in 50%"
+      ],
+      "**Animal TI** = LD50 / ED50",
+      [
+       "LD50 (lethal dose in 50%) cannot be measured in humans",
+       "Trevan introduced the LD50 and warned about its variability {16}"
+      ],
+      "**Certain safety factor** = TD1 / ED99",
+      [
+       "More cautious than the TI",
+       "Accounts for overlap of the curve tails"
+      ],
+      "**Clinical reading**",
+      [
+       "No fixed cut-off for narrow or wide",
+       "Depends on the toxicity, the slope and the monitoring available"
+      ]
+     ]
+    },
+    {
+     "h": "Limits of the index",
+     "cite": [
+      2
+     ]
+    },
+    {
+     "ul": [
+      "A single ratio ignores the **slope** of the curves",
+      [
+       "Steep toxicity curve: small dose steps cross from safe to toxic",
+       "Shallow curve: forgiving"
+      ],
+      "Different toxicities have different curves",
+      [
+       "Mild sedation versus death: one TI does not fit both"
+      ],
+      "Human variability changes the ratio",
+      [
+       "Age, organ function, genetics, interactions"
+      ],
+      "The index depends on the end point chosen",
+      [
+       "Efficacy end point and toxicity end point must be stated"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "The ==certain safety factor== (TD1 / ED99) is stricter than the therapeutic index. A value below 1 means some patients are toxic before everyone is treated. {2}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "window",
+   "title": "Therapeutic window and drug monitoring",
+   "blocks": [
+    {
+     "h": "From dose to concentration",
+     "cite": [
+      5,
+      11
+     ]
+    },
+    {
+     "ul": [
+      "**Window:** range between the minimum effective concentration (MEC) and minimum toxic concentration (MTC)",
+      [
+       "Concentration-effect links are often tighter than dose-effect links",
+       "Individuals vary in clearance, so the same dose gives different levels {11}"
+      ],
+      "**Window ratio:** MTC / MEC",
+      [
+       "Close to 1: very narrow",
+       "Large ratio: easy to dose"
+      ],
+      "**[[Therapeutic drug monitoring|therapeutic drug monitoring]] (TDM)** {5}",
+      [
+       "Use for narrow window, variable kinetics, clear concentration-effect and a reliable assay",
+       "Draw at steady state, at the right time (trough, peak or AUC) and note the last dose time",
+       "Treat the patient, not the number",
+       "Adjust for protein binding when albumin is low (for example free phenytoin)"
+      ],
+      "**Pharmacokinetic reasons the window narrows in a patient**",
+      [
+       "Kidney or liver impairment",
+       "Interactions that inhibit clearance",
+       "Low albumin",
+       "Drug accumulation to steady state",
+       "Nonlinear kinetics (phenytoin)"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A ==trough== drawn after a late dose reads falsely high; one drawn before the dose reads falsely low. Always confirm the timing of the last dose and sample before interpreting a level. {5}"
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nti",
+   "title": "Narrow therapeutic index drugs in practice",
+   "blocks": [
+    {
+     "h": "Common narrow-index drugs",
+     "cite": [
+      3,
+      5
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Typical target (local ranges differ)",
+       "Main toxicity",
+       "Pharmacist action"
+      ],
+      "rows": [
+       {
+        "label": "Warfarin",
+        "cells": [
+         "INR 2 to 3 for most indications",
+         "Bleeding",
+         "Check azoles, TMP-SMX, amiodarone; consistent vitamin K intake; INR after each change"
+        ]
+       },
+       {
+        "label": "Digoxin",
+        "cells": [
+         "About 0.5 to 0.9 ng/mL in heart failure {14, 15}",
+         "Arrhythmia, nausea, visual change",
+         "Renal dosing; amiodarone or verapamil raises levels; watch K and Mg"
+        ]
+       },
+       {
+        "label": "Lithium",
+        "cells": [
+         "About 0.6 to 1.2 mmol/L",
+         "Tremor, diarrhea, ataxia, nephrogenic diabetes insipidus, seizures",
+         "NSAIDs, ACE inhibitors, ARBs, thiazides raise levels; dehydration; renal function"
+        ]
+       },
+       {
+        "label": "Phenytoin",
+        "cells": [
+         "Total about 10 to 20 mg/L; free levels when albumin is low",
+         "Nystagmus, ataxia, sedation",
+         "Saturable kinetics: small dose steps; many interactions"
+        ]
+       },
+       {
+        "label": "Theophylline",
+        "cells": [
+         "About 5 to 15 mg/L",
+         "Tachyarrhythmia, seizures, vomiting",
+         "Ciprofloxacin, smoking, heart failure alter clearance"
+        ]
+       },
+       {
+        "label": "Aminoglycosides",
+        "cells": [
+         "Per local protocol",
+         "Kidney injury, ototoxicity",
+         "Renal function; limit duration; avoid additive nephrotoxins"
+        ]
+       },
+       {
+        "label": "Vancomycin",
+        "cells": [
+         "AUC24 400 to 600 mg h/L {10}",
+         "Kidney injury",
+         "AUC-guided dosing; combine monitoring with creatinine"
+        ]
+       },
+       {
+        "label": "Tacrolimus, cyclosporine",
+        "cells": [
+         "Trough per transplant protocol",
+         "Nephrotoxicity, neurotoxicity",
+         "CYP3A4 and P-gp interactions; switch products with care"
+        ]
+       },
+       {
+        "label": "Methotrexate",
+        "cells": [
+         "Per protocol (high-dose levels)",
+         "Marrow, kidney, mucositis",
+         "Weekly dosing errors; NSAID, TMP-SMX and PPI interactions"
+        ]
+       }
+      ],
+      "label": "Drug"
+     }
+    },
+    {
+     "ul": [
+      "**Regulatory angle** {4}",
+      [
+       "Regulators use tighter bioequivalence limits and variability comparisons for NTI generics",
+       "Switching products still needs a repeat level or INR"
+      ],
+      "**Medication-safety angle**",
+      [
+       "Dose or unit errors of 10-fold matter most for NTI drugs",
+       "Many NTI drugs are on high-alert lists"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "At order verification, ask three questions for any NTI drug: ==Is the dose right for kidney and liver function? Is there an interacting drug? When is the next level due?=="
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Verifying and following a narrow-index drug",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Narrow-index drug ordered"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Interacting drug or organ failure?",
+        "items": [
+         "CYP or P-gp effect",
+         "Low CrCl or albumin"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Adjust dose",
+        "items": [
+         "Plan an early level"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Level at steady state",
+        "items": [
+         "Correct timing",
+         "Note last dose time"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Level and response?"
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 1,
+        "k": "ok",
+        "t": "In range",
+        "items": [
+         "Continue",
+         "Recheck on schedule"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Below range",
+        "items": [
+         "Check adherence",
+         "Raise in small steps"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "Above range or toxic",
+        "items": [
+         "Hold dose",
+         "Treat toxicity"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "e",
+        "g"
+       ],
+       [
+        "e",
+        "h"
+       ]
+      ],
+      "cite": [
+       3,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "equations",
+   "title": "Worked examples",
+   "blocks": [
+    {
+     "h": "Index and potency calculations",
+     "cite": [
+      1,
+      2
+     ]
+    },
+    {
+     "ul": [
+      "**Therapeutic index** = TD50 / ED50",
+      "**Certain safety factor** = TD1 / ED99",
+      "**Relative potency** = ED50 of reference / ED50 of test drug",
+      "**Window ratio** = MTC / MEC"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Calculation",
+       "Answer"
+      ],
+      "rows": [
+       {
+        "label": "Drug A: ED50 10 mg, TD50 200 mg",
+        "cells": [
+         "200 / 10",
+         "TI = 20 (wide)"
+        ]
+       },
+       {
+        "label": "Drug B: ED50 5 mg, TD50 25 mg",
+        "cells": [
+         "25 / 5",
+         "TI = 5; more potent than A but narrower"
+        ]
+       },
+       {
+        "label": "Drug C: ED99 40 mg, TD1 30 mg",
+        "cells": [
+         "30 / 40",
+         "CSF = 0.75: toxicity before full effect in some"
+        ]
+       },
+       {
+        "label": "Drug D: ED99 20 mg, TD1 60 mg",
+        "cells": [
+         "60 / 20",
+         "CSF = 3: good separation"
+        ]
+       },
+       {
+        "label": "Reference ED50 10 mg; test ED50 1 mg",
+        "cells": [
+         "10 / 1",
+         "Test drug is 10 times more potent"
+        ]
+       },
+       {
+        "label": "MEC 10 mg/L, MTC 20 mg/L",
+        "cells": [
+         "20 / 10",
+         "Window ratio 2: narrow"
+        ]
+       }
+      ],
+      "label": "Problem",
+      "title": "Worked problems"
+     }
+    },
+    {
+     "ul": [
+      "**Interpretation rule**",
+      [
+       "Potency tells you the dose scale",
+       "Efficacy tells you the maximum benefit",
+       "TI and CSF tell you how forgiving the dose is"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical relevance",
+   "blocks": [
+    {
+     "ul": [
+      "**Choosing within a class**",
+      [
+       "Compare efficacy and safety outcomes, not mg dose",
+       "Convert doses with equipotent tables (see opioid conversion topic)",
+       "Switching potency requires careful dose conversion"
+      ],
+      "**Safety**",
+      [
+       "Narrow-index drugs: confirm dose, interactions and monitoring plan",
+       "Wide-index drugs still harm in overdose or with accumulation",
+       "Overdose of a partial agonist may plateau (ceiling effect)"
+      ],
+      "**Dose titration**",
+      [
+       "Titrate on the steep portion of the curve",
+       "Stop raising the dose when the plateau is reached"
+      ],
+      "**Patient factors that shift the window**",
+      [
+       "Renal and hepatic failure",
+       "Older age and low albumin",
+       "Interacting drugs",
+       "Pharmacogenetic variants (for example CYP2C9 and VKORC1 with warfarin)"
+      ],
+      "**Related topics**",
+      [
+       "[[Dose-response relationships and receptor theory|dose response]]",
+       "[[Agonists, antagonists and inverse agonists|agonists]]",
+       "[[Opioid selection and equianalgesic conversion|opioid conversion]]",
+       "[[Antimicrobial pharmacokinetics and pharmacodynamics|antimicrobial pk pd]]"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Toxicity of narrow-index drugs",
+   "blocks": [
+    {
+     "h": "Antidotes and enhanced elimination",
+     "cite": [
+      17
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Treatment priorities",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "Digoxin",
+        "cells": [
+         "Digoxin-specific antibody fragments for life-threatening toxicity; treat hyperkalemia and arrhythmia",
+         "Dose of fragments by ingested amount or level per local protocol"
+        ]
+       },
+       {
+        "label": "Lithium",
+        "cells": [
+         "Stop drug; restore volume; extracorporeal removal when criteria are met {17}",
+         "EXTRIP: recommend if level above 4.0 mEq/L with impaired kidney function, or low consciousness, seizures, life-threatening arrhythmia"
+        ]
+       },
+       {
+        "label": "Warfarin",
+        "cells": [
+         "Vitamin K; 4-factor prothrombin complex concentrate for major bleeding",
+         "Hold warfarin; INR monitoring"
+        ]
+       },
+       {
+        "label": "Phenytoin",
+        "cells": [
+         "Supportive care; avoid rapid IV loading",
+         "Free level if albumin low"
+        ]
+       },
+       {
+        "label": "Theophylline",
+        "cells": [
+         "Multiple-dose activated charcoal; hemodialysis in severe cases",
+         "Treat seizures and arrhythmia"
+        ]
+       },
+       {
+        "label": "Methotrexate",
+        "cells": [
+         "Leucovorin; glucarpidase when kidney function fails",
+         "Hydration, urine alkalinisation per protocol"
+        ]
+       }
+      ],
+      "label": "Drug"
+     }
+    },
+    {
+     "ul": [
+      "**Red flags in any narrow-index drug**",
+      [
+       "New confusion, ataxia or tremor (lithium, phenytoin)",
+       "Vomiting with visual disturbance (digoxin)",
+       "Bleeding or very high INR (warfarin)",
+       "Seizure or arrhythmia (theophylline)"
+      ],
+      "**First 10 minutes**",
+      [
+       "ABC and monitoring",
+       "Glucose, electrolytes, creatinine, ECG",
+       "Level of the drug (with time of last dose)",
+       "Call the poison center"
+      ],
+      "**Common 3 am pitfalls**",
+      [
+       "Dosing by an old level",
+       "Missing a CYP-inhibiting drug started overnight",
+       "Giving more drug for a \"low\" level drawn at the wrong time"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "For NTI drug toxicity, confirm the time of the last dose before treating a ==level==. Many apparent toxic levels are drawn within the distribution phase (digoxin) or before steady state."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key concepts, trials and controversies",
+   "blocks": [
+    {
+     "h": "Landmark work",
+     "cite": [
+      8,
+      9,
+      14,
+      15,
+      16
+     ]
+    },
+    {
+     "ul": [
+      "**Trevan 1927**: the LD50 is a statistical point with large error; the idea of comparing dose levels is imprecise {16}",
+      "**Stephenson 1956**: separated affinity from efficacy {8}",
+      "**Black and Leff 1983**: operational model, estimating affinity and efficacy from curves {9}",
+      "**DIG trial and post hoc analysis**",
+      [
+       "Digoxin did not lower mortality in heart failure {15}",
+       "Lower serum levels (about 0.5 to 0.8 ng/mL) had lower mortality than levels of 1.2 or more {14}"
+      ],
+      "**Muller and Milton**: TI in drug development is a decision tool that depends on exposure margins, not only doses {2}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Guidance and standards",
+     "cite": [
+      4,
+      10
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Source"
+      ],
+      "rows": [
+       {
+        "label": "Vancomycin AUC24/MIC 400 to 600 guides dosing for serious MRSA infection",
+        "cells": [
+         "ASHP/IDSA/PIDS/SIDP 2020 {10}"
+        ]
+       },
+       {
+        "label": "NTI generics need tighter bioequivalence criteria",
+        "cells": [
+         "Yu and colleagues, FDA approach {4}"
+        ]
+       },
+       {
+        "label": "TDM is useful when kinetics vary and concentration relates to effect",
+        "cells": [
+         "TDM overview {5}"
+        ]
+       }
+      ],
+      "label": "Statement"
+     },
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies",
+     "cite": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "ul": [
+      "Which drugs are truly NTI: definitions vary by regulator",
+      "Therapeutic ranges as targets versus clinical response",
+      "Efficacy depends on the pathway measured when ligands show biased signalling {7}",
+      "Whether generic substitution of NTI drugs needs extra monitoring"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "ED50 10 mg, TD50 200 mg",
+        "TI = 20"
+       ],
+       [
+        "Drug with smaller mg dose than another, same Emax",
+        "More potent, not more effective"
+       ],
+       [
+        "Lower plateau on the curve",
+        "Partial agonist or low efficacy"
+       ],
+       [
+        "Buprenorphine in respiratory depression",
+        "Ceiling effect from partial agonism"
+       ],
+       [
+        "TD1 / ED99 below 1",
+        "Toxicity before full effect in some"
+       ],
+       [
+        "Phenytoin level 8 mg/L, dose to be raised",
+        "Increase in small steps; saturable kinetics"
+       ],
+       [
+        "Digoxin patient starts amiodarone",
+        "Reduce digoxin dose and check level"
+       ],
+       [
+        "Lithium plus ibuprofen",
+        "Raised lithium level; avoid or monitor"
+       ],
+       [
+        "Trough drawn after a late dose",
+        "Falsely high; confirm timing"
+       ],
+       [
+        "Low albumin, total phenytoin normal",
+        "Check free level"
+       ],
+       [
+        "Loop vs thiazide",
+        "Loop has the higher maximal effect"
+       ],
+       [
+        "Lithium level 4.5 mEq/L, eGFR 30",
+        "Extracorporeal removal (EXTRIP)"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       12,
+       13,
+       16,
+       17
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Potency = EC50 or ED50 (position); efficacy = Emax (height) {1}",
+      "A more potent drug is not necessarily more effective",
+      "Therapeutic index = TD50 / ED50 (animals: LD50 / ED50) {2}",
+      "Certain safety factor = TD1 / ED99",
+      "Partial agonists have a lower Emax and can antagonize full agonists",
+      "Loop diuretics are high-ceiling; thiazides low-ceiling {13}",
+      "Narrow-index drugs: warfarin, digoxin, lithium, phenytoin, theophylline, aminoglycosides, vancomycin, tacrolimus {3}",
+      "Draw levels at steady state and note the last dose time {5}",
+      "Phenytoin: saturable kinetics; check a free level when albumin is low",
+      "Vancomycin AUC24 400 to 600 mg h/L guides dosing {10}",
+      "Spare receptors lower the EC50 below the Kd",
+      "Affinity is Kd; it does not guarantee efficacy"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Drug A has ED50 10 mg and TD50 200 mg. Drug B has ED50 5 mg and TD50 25 mg. Which statement is correct?",
+      "options": [
+       "Drug B is more potent and has the wider therapeutic index",
+       "Drug A is more potent and has the wider therapeutic index",
+       "Drug B is more potent but has the narrower therapeutic index",
+       "Both have the same therapeutic index",
+       "Drug A has higher efficacy because its dose is larger"
+      ],
+      "a": 2,
+      "why": "B needs half the dose, so it is more potent. TI A = 200/10 = 20; TI B = 25/5 = 5, so B has the narrower margin. Potency and TI are independent, and efficacy cannot be read from ED50 alone. {2}",
+      "cite": [
+       2
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Two antihypertensives lower systolic pressure by the same maximum amount. Drug X is given at 2 mg and drug Y at 200 mg daily. Which is the best description?",
+      "options": [
+       "X has greater efficacy",
+       "X is more potent; efficacy is similar",
+       "Y is safer",
+       "X has a wider therapeutic index",
+       "Y has the higher affinity"
+      ],
+      "a": 1,
+      "why": "Same maximum effect means similar efficacy; the 100-fold dose difference reflects potency. Safety and TI cannot be judged from dose size. {1, 6}",
+      "cite": [
+       1,
+       6
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient with epilepsy takes phenytoin 300 mg daily and has a total level of 9 mg/L (seizures continue). Albumin is normal. What is the best recommendation?",
+      "options": [
+       "Double the dose to 600 mg daily",
+       "Raise the dose in a small increment and recheck the level",
+       "Stop phenytoin",
+       "Give a loading dose every day",
+       "Do not change; levels do not matter"
+      ],
+      "a": 1,
+      "why": "Phenytoin has saturable (nonlinear) kinetics, so a small dose increase can produce a disproportionate rise in level. Titrate in small steps with repeat levels. {3, 5}",
+      "cite": [
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient stable on digoxin 0.25 mg daily starts amiodarone. What is the best recommendation?",
+      "options": [
+       "No change",
+       "Reduce the digoxin dose and monitor the level and heart rate",
+       "Increase digoxin to offset the interaction",
+       "Add verapamil",
+       "Stop digoxin permanently without review"
+      ],
+      "a": 1,
+      "why": "Amiodarone raises digoxin concentrations, and digoxin has a narrow therapeutic window. Reduce the dose (labels suggest about a third to a half) and monitor. {3, 14}",
+      "cite": [
+       3,
+       14
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Neubig RR, Spedding M, Kenakin T, Christopoulos A. International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on Terms and Symbols in Quantitative Pharmacology. *Pharmacological Reviews*. 2003;55(4):597-606.",
+   "doi": "10.1124/pr.55.4.4",
+   "title": "IUPHAR terms and symbols in quantitative pharmacology",
+   "source": "Pharmacological Reviews · 2003"
+  },
+  {
+   "text": "Muller PY, Milton MN. The determination and interpretation of the therapeutic index in drug development. *Nature Reviews Drug Discovery*. 2012;11(10):751-761.",
+   "doi": "10.1038/nrd3801",
+   "title": "Determination and interpretation of the therapeutic index",
+   "source": "Nature Reviews Drug Discovery · 2012"
+  },
+  {
+   "text": "Tamargo J, Le Heuzey JY, Mabo P. Narrow therapeutic index drugs: a clinical pharmacological consideration to flecainide. *European Journal of Clinical Pharmacology*. 2015;71(5):549-567.",
+   "doi": "10.1007/s00228-015-1832-0",
+   "title": "Narrow therapeutic index drugs",
+   "source": "European Journal of Clinical Pharmacology · 2015"
+  },
+  {
+   "text": "Yu L, Jiang W, Zhang X, Lionberger R, Makhlouf F, Schuirmann D, et al. Novel bioequivalence approach for narrow therapeutic index drugs. *Clinical Pharmacology &amp; Therapeutics*. 2014;97(3):286-291.",
+   "doi": "10.1002/cpt.28",
+   "title": "Bioequivalence approach for narrow therapeutic index drugs",
+   "source": "Clinical Pharmacology &amp; Therapeutics · 2014"
+  },
+  {
+   "text": "Kang JS, Lee MH. Overview of Therapeutic Drug Monitoring. *The Korean journal of internal medicine*. 2009;24(1):1.",
+   "doi": "10.3904/kjim.2009.24.1.1",
+   "title": "Overview of therapeutic drug monitoring",
+   "source": "The Korean journal of internal medicine · 2009"
+  },
+  {
+   "text": "Holford NHG, Sheiner LB. Understanding the Dose-Effect Relationship. *Clinical Pharmacokinetics*. 1981;6(6):429-453.",
+   "doi": "10.2165/00003088-198106060-00002",
+   "title": "Understanding the dose-effect relationship",
+   "source": "Clinical Pharmacokinetics · 1981"
+  },
+  {
+   "text": "Kenakin T. Principles: Receptor theory in pharmacology. *Trends in Pharmacological Sciences*. 2004;25(4):186-192.",
+   "doi": "10.1016/j.tips.2004.02.012",
+   "title": "Principles: receptor theory in pharmacology",
+   "source": "Trends in Pharmacological Sciences · 2004"
+  },
+  {
+   "text": "STEPHENSON RP. A MODIFICATION OF RECEPTOR THEORY. *British Journal of Pharmacology and Chemotherapy*. 1956;11(4):379-393.",
+   "doi": "10.1111/j.1476-5381.1956.tb00006.x",
+   "title": "Stephenson: a modification of receptor theory",
+   "source": "British Journal of Pharmacology and Chemotherapy · 1956"
+  },
+  {
+   "text": "Black JW, Leff P. Operational models of pharmacological agonism. *Proceedings of the Royal Society of London. Series B. Biological Sciences*. 1983;220(1219):141-162.",
+   "doi": "10.1098/rspb.1983.0093",
+   "title": "Operational models of pharmacological agonism",
+   "source": "Proceedings of the Royal Society of London. Series B. Biological Sciences · 1983"
+  },
+  {
+   "text": "Rybak MJ, Le J, Lodise TP, Levine DP, Bradley JS, Liu C, et al. Therapeutic monitoring of vancomycin for serious methicillin-resistant Staphylococcus aureus infections: A revised consensus guideline and review by the American Society of Health-System Pharmacists, the Infectious Diseases Society of America, the Pediatric Infectious Diseases Society, and the Society of Infectious Diseases Pharmacists. *American Journal of Health-System Pharmacy*. 2020;77(11):835-864.",
+   "doi": "10.1093/ajhp/zxaa036",
+   "title": "2020 vancomycin therapeutic monitoring guideline",
+   "source": "American Journal of Health-System Pharmacy · 2020"
+  },
+  {
+   "text": "Aronson JK. Concentration‐effect and dose‐response relations in clinical pharmacology. *British Journal of Clinical Pharmacology*. 2007;63(3):255-257.",
+   "doi": "10.1111/j.1365-2125.2007.02871.x",
+   "title": "Concentration-effect and dose-response relations",
+   "source": "British Journal of Clinical Pharmacology · 2007"
+  },
+  {
+   "text": "Walsh SL, Preston KL, Stitzer ML, Cone EJ, Bigelow GE. Clinical pharmacology of buprenorphine: Ceiling effects at high doses. *Clinical Pharmacology and Therapeutics*. 1994;55(5):569-580.",
+   "doi": "10.1038/clpt.1994.71",
+   "title": "Buprenorphine ceiling effects",
+   "source": "Clinical Pharmacology and Therapeutics · 1994"
+  },
+  {
+   "text": "Brater DC. Diuretic Therapy. *New England Journal of Medicine*. 1998;339(6):387-395.",
+   "doi": "10.1056/NEJM199808063390607",
+   "title": "Diuretic therapy",
+   "source": "New England Journal of Medicine · 1998"
+  },
+  {
+   "text": "Rathore SS, Curtis JP, Wang Y, Bristow MR, Krumholz HM. Association of Serum Digoxin Concentration and Outcomes in Patients With Heart Failure. *JAMA*. 2003;289(7):871.",
+   "doi": "10.1001/jama.289.7.871",
+   "title": "Serum digoxin concentration and outcomes in heart failure",
+   "source": "JAMA · 2003"
+  },
+  {
+   "text": "The Effect of Digoxin on Mortality and Morbidity in Patients with Heart Failure. *New England Journal of Medicine*. 1997;336(8):525-533.",
+   "doi": "10.1056/NEJM199702203360801",
+   "title": "DIG trial",
+   "source": "New England Journal of Medicine · 1997"
+  },
+  {
+   "text": "Trevan JW. The error of determination of toxicity. *Proceedings of the Royal Society of London. Series B, Containing Papers of a Biological Character*. 1927;101(712):483-514.",
+   "doi": "10.1098/rspb.1927.0030",
+   "title": "The error of determination of toxicity",
+   "source": "Proceedings of the Royal Society of London. Series B, Containing Papers of a Biological Character · 1927"
+  },
+  {
+   "text": "Decker BS, Goldfarb DS, Dargan PI, Friesen M, Gosselin S, Hoffman RS, et al. Extracorporeal Treatment for Lithium Poisoning. *Clinical Journal of the American Society of Nephrology*. 2015;10(5):875-887.",
+   "doi": "10.2215/cjn.10021014",
+   "title": "EXTRIP: extracorporeal treatment for lithium poisoning",
+   "source": "Clinical Journal of the American Society of Nephrology · 2015"
+  }
+ ],
+ "glossary": {
+  "potency": [
+   "Potency",
+   "How much drug gives an effect; read from EC50 or ED50 on the log-dose axis.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "efficacy": [
+   "Efficacy",
+   "Greatest effect a drug can produce (Emax); sets full versus partial agonists.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "affinity": [
+   "Affinity",
+   "Strength of binding to a receptor, measured by Kd.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "ec50": [
+   "EC50",
+   "Concentration producing 50% of the maximal effect.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "ed50": [
+   "ED50",
+   "Dose producing the effect in 50% of subjects (or 50% of maximal effect).",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "emax": [
+   "Emax",
+   "Maximum effect on a dose-response curve.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "intrinsic activity": [
+   "Intrinsic activity",
+   "Ariens scale from 0 to 1 for a drug maximal response relative to a full agonist.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "spare receptors": [
+   "Spare receptors",
+   "Receptor reserve: full response with partial occupancy; lowers EC50 below Kd.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "therapeutic index": [
+   "Therapeutic index",
+   "TD50 divided by ED50 (or LD50 divided by ED50 in animals).",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "certain safety factor": [
+   "Certain safety factor",
+   "TD1 divided by ED99; below 1 means effective and toxic doses overlap.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "therapeutic window": [
+   "Therapeutic window",
+   "Concentration range between the minimum effective and the minimum toxic level.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "narrow therapeutic index": [
+   "Narrow therapeutic index drug",
+   "Drug where small changes in dose or level cause failure or serious toxicity.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "therapeutic drug monitoring": [
+   "Therapeutic drug monitoring",
+   "Measuring drug levels to guide dosing, timed at steady state.",
+   "Pharmacy › Clinical pharmacokinetics"
+  ],
+  "partial agonist": [
+   "Partial agonist",
+   "Ligand with lower efficacy than a full agonist; can antagonize full agonists.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "ceiling effect": [
+   "Ceiling effect",
+   "Plateau beyond which more dose adds no more effect, for example buprenorphine on breathing.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "dose response": [
+   "Dose-response relationships and receptor theory",
+   "Curve linking dose to effect; see the dose-response topic.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "agonists": [
+   "Agonists, antagonists and inverse agonists",
+   "Ligand types defined by their effect on receptor activity; see the topic.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "opioid conversion": [
+   "Opioid selection and equianalgesic conversion",
+   "Opioid potency differences require dose conversion; see the topic.",
+   "Pharmacy › Pain and palliative pharmacotherapy"
+  ],
+  "antimicrobial pk pd": [
+   "Antimicrobial pharmacokinetics and pharmacodynamics",
+   "Exposure targets such as AUC/MIC for antibiotics; see the topic.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

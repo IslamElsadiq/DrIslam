@@ -1,0 +1,825 @@
+{
+ "title": "Proactive patient safety: Failure Mode and Effects Analysis (FMEA) and high-reliability nursing",
+ "category": [
+  "Nursing",
+  "Patient safety and quality improvement"
+ ],
+ "updated": "2026-12-09",
+ "aliases": [
+  "FMEA",
+  "HFMEA",
+  "high-reliability organization",
+  "HRO",
+  "proactive risk assessment",
+  "RPN",
+  "hazard score",
+  "safety organizing",
+  "deference to expertise"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "[[Failure Mode and Effects Analysis|fmea]] (FMEA) and [[Healthcare Failure Mode and Effect Analysis|hfmea]] (HFMEA) are proactive, team-based risk assessment methods designed to identify how a high-risk clinical process could fail—and redesign the system—before patient harm occurs. {2} Unlike reactive [[root cause analysis|rca]] conducted after an adverse event, prospective analysis maps every workflow step to uncover single-point vulnerabilities and weak safeguards. {2}"
+    },
+    {
+     "p": "[[High-reliability organization|hro]] (HRO) healthcare systems sustain exceptionally low rates of harm despite high complexity by uniting three organizational pillars—leadership commitment to zero harm, a fully mature [[safety culture]], and robust process improvement—with five frontline [[safety organizing]] habits. {1, 4, 5}"
+    },
+    {
+     "p": "Because empirical studies show that numerical [[Risk Priority Number|rpn]] scores have poor inter-rater reliability and ordinal-scale flaws, high-reliability nursing units treat FMEA primarily as a structured multidisciplinary process-mapping and redesign conversation rather than a rigid mathematical ranking. {3} Nurses operationalize high reliability daily through tiered safety huddles, near-miss reporting, and [[deference to expertise]] during acute bedside escalations. {4, 5}"
+    },
+    {
+     "mindmap": {
+      "root": "FMEA and high-reliability nursing",
+      "nodes": [
+       {
+        "t": "Proactive vs reactive",
+        "s": "definitions",
+        "c": [
+         "FMEA acts before harm",
+         "RCA investigates after harm",
+         "3 HRO maturity pillars"
+        ]
+       },
+       {
+        "t": "5 HRO principles",
+        "s": "hro",
+        "c": [
+         "Preoccupation with failure",
+         "Sensitivity to operations",
+         "Deference to expertise"
+        ]
+       },
+       {
+        "t": "HFMEA workflow",
+        "s": "fmea",
+        "c": [
+         "5-step VA NCPS process",
+         "4x4 Hazard Scoring Matrix",
+         "RPN vs Hazard Score"
+        ]
+       },
+       {
+        "t": "Control hierarchy",
+        "s": "controls",
+        "c": [
+         "Eliminate > Control > Accept",
+         "Forcing functions beat memos",
+         "Decision tree triage"
+        ]
+       },
+       {
+        "t": "FMEA limitations",
+        "s": "limitations",
+        "c": [
+         "Low inter-team reliability",
+         "Ordinal RPN math flaw",
+         "Process map is main value"
+        ]
+       },
+       {
+        "t": "Bedside HRO",
+        "s": "nursing",
+        "c": [
+         "Daily unit safety huddles",
+         "Stop-the-line authority",
+         "Near-miss & workaround audit"
+        ]
+       },
+       {
+        "t": "Exam & rapid",
+        "s": "exam",
+        "c": [
+         "Proactive vs reactive trap",
+         "Strong vs weak actions",
+         "NCLEX leadership MCQs"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Proactive versus reactive safety and HRO foundations",
+   "blocks": [
+    {
+     "h": "Core proactive safety concepts",
+     "cite": [
+      1,
+      2
+     ]
+    },
+    {
+     "ul": [
+      "**[[Failure Mode and Effects Analysis|fmea]]:** a structured, prospective engineering methodology that maps a high-risk process, identifies potential **failure modes** (ways a step can fail), analyzes their **effects** (consequences to the patient), and prioritizes system redesign before harm happens {2, 3}",
+      "**[[Healthcare Failure Mode and Effect Analysis|hfmea]]:** the healthcare-adapted 5-step FMEA model developed by the Veterans Affairs National Center for Patient Safety (VA NCPS), replacing the traditional 1–1000 [[Risk Priority Number|rpn]] with a 1–16 [[hazard score]] and a structured Decision Tree {2}",
+      "**[[Root cause analysis|rca]]:** a *reactive* retrospective investigation triggered *after* a sentinel event or serious safety event to uncover latent system causes {2}",
+      "**[[High-reliability organization|hro]]:** an organization operating in complex, high-hazard domains for extended periods without serious accidents or catastrophic failures {1, 5}"
+     ]
+    },
+    {
+     "h": "Three pillars of high-reliability healthcare (Chassin and Loeb)",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "ul": [
+      "**1. Leadership commitment to zero patient harm:** board and executive leaders establish zero preventable harm as an explicit, sustained organizational goal rather than accepting baseline error rates as inevitable {1}",
+      "**2. Fully functional [[safety culture]]:** built on three interdependent elements—==trust (psychological safety to speak up), non-punitive reporting of close calls and unsafe conditions, and visible improvement== that proves reported hazards lead to system fixes {1}",
+      "**3. Robust Process Improvement (RPI):** systematic deployment of Lean, Six Sigma, and change-management methods across clinical units so improvements are standardized, measured, and sustained {1}"
+     ]
+    },
+    {
+     "h": "Comparison of FMEA, HFMEA, and Root Cause Analysis",
+     "cite": [
+      2,
+      3
+     ]
+    },
+    {
+     "table": {
+      "title": "FMEA vs. HFMEA vs. Root Cause Analysis (RCA)",
+      "label": "Feature",
+      "cols": [
+       "Traditional FMEA",
+       "VA HFMEA",
+       "Root Cause Analysis (RCA)"
+      ],
+      "rows": [
+       {
+        "label": "Timing",
+        "cells": [
+         "Proactive (before harm)",
+         "Proactive (before harm)",
+         "Reactive (after adverse event)"
+        ]
+       },
+       {
+        "label": "Primary question",
+        "cells": [
+         "What could fail and how badly?",
+         "Which failure modes lack effective controls?",
+         "What system failures caused this event?"
+        ]
+       },
+       {
+        "label": "Risk scoring tool",
+        "cells": [
+         "RPN = Severity × Occurrence × Detectability (1–1000)",
+         "Hazard Score = Severity × Probability (1–16) + Decision Tree",
+         "Safety Assessment Code (SAC) matrix for triage"
+        ]
+       },
+       {
+        "label": "Key strength",
+        "cells": [
+         "Structured step-by-step mapping",
+         "Explicitly screens for single-point weaknesses",
+         "Deep analysis of real-world event sequence"
+        ]
+       },
+       {
+        "label": "Key limitation",
+        "cells": [
+         "Mathematically flawed ordinal RPN; low reliability {3}",
+         "Resource-intensive multidisciplinary team time",
+         "Hindsight bias; waits for patient harm to occur"
+        ]
+       }
+      ],
+      "cite": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "**Proactive vs. reactive:** Remember the arrow of time—^^FMEA/HFMEA looks *forward* to prevent the first patient from being harmed; RCA looks *backward* after harm has already occurred^^. {2}"
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "**Human factors mechanism (foundational concept):** frontline errors rarely stem from individual carelessness; instead, latent system conditions (look-alike/sound-alike packaging, poorly designed smart-pump menus, alarm fatigue, cognitive overload) align to defeat human vigilance—which is why engineered system barriers outperform exhortations to 'be more careful' {1, 2}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hro",
+   "title": "The five high-reliability organizing principles in nursing",
+   "blocks": [
+    {
+     "h": "Collective mindfulness and safety organizing on nursing units",
+     "cite": [
+      4,
+      5
+     ]
+    },
+    {
+     "ul": [
+      "**Empirical evidence in nursing:** Vogus and Sutcliffe (2007) demonstrated across hospital nursing units that higher unit-level [[safety organizing]]—when paired with trusted nurse manager leadership and standardized care pathways—was significantly associated with fewer reported medication errors {4}",
+      "**Active organizing (not passive compliance):** Sutcliffe, Paine, and Pronovost (2017) emphasize that high reliability is not a static checklist or accreditation badge; it is an ongoing daily social practice of detecting weak signals and adapting safely {5}"
+     ]
+    },
+    {
+     "h": "Translating the five HRO principles to bedside nursing",
+     "cite": [
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "table": {
+      "title": "The five HRO principles applied to nursing practice",
+      "label": "HRO principle",
+      "cols": [
+       "Core concept",
+       "Bedside nursing behavior"
+      ],
+      "rows": [
+       {
+        "label": "1. Preoccupation with failure",
+        "cells": [
+         "Treat every near miss and weak signal as evidence of a latent system vulnerability",
+         "Report close calls (e.g., wrong-concentration IV bag caught at bedside) immediately without waiting for patient harm"
+        ]
+       },
+       {
+        "label": "2. Reluctance to simplify",
+        "cells": [
+         "Reject superficial explanations ('nurse forgot') and seek complex root causes",
+         "Investigate *why* barcode scanning was bypassed (e.g., broken scanner, smudged wristband) instead of blaming the nurse"
+        ]
+       },
+       {
+        "label": "3. Sensitivity to operations",
+        "cells": [
+         "Maintain real-time situational awareness of actual frontline workflow ('work-as-done')",
+         "Conduct brief shift-change safety huddles tracking high-risk infusions, fall risks, staffing gaps, and equipment failures"
+        ]
+       },
+       {
+        "label": "4. Commitment to resilience",
+        "cells": [
+         "Anticipate, absorb, and recover rapidly from unexpected clinical disruptions",
+         "Run in-situ simulations (code blue, EHR downtime, massive hemorrhage) and debrief every crisis for team learning"
+        ]
+       },
+       {
+        "label": "5. [[Deference to expertise]]",
+        "cells": [
+         "Shift decision authority to the person with the deepest situational knowledge, regardless of rank",
+         "Attending physician pauses a central line or discharge immediately when a bedside nurse raises a safety concern"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "**Five HRO principles — P-R-S-C-D ('Proactive Reliability Saves Care Daily'):** **P**reoccupation with failure, **R**eluctance to simplify, **S**ensitivity to operations, **C**ommitment to resilience, and **D**eference to expertise. {4, 5}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fmea",
+   "title": "Conducting FMEA and VA Healthcare FMEA (HFMEA)",
+   "blocks": [
+    {
+     "h": "The five-step VA HFMEA methodology (DeRosier et al.)",
+     "cite": [
+      2
+     ]
+    },
+    {
+     "ul": [
+      "**Step 1 — Define the HFMEA topic:** select a high-risk, high-volume, or newly introduced clinical process (e.g., high-alert IV heparin titration, pediatric chemotherapy administration, barcoded blood transfusion) with a clear start and stop boundary {2}",
+      "**Step 2 — Assemble a multidisciplinary team:** include frontline bedside nurses, pharmacists, physicians, human factors/QI specialists, and an advisor who actually performs the daily work ('work-as-done'), not just managers {2}",
+      "**Step 3 — Graphically describe the process:** build a numbered flowchart of every main step and subprocess; verify the map by observing actual bedside care to capture hidden workarounds {2}",
+      "**Step 4 — Conduct a hazard analysis:**",
+      [
+       "List all potential failure modes for each subprocess step and their potential causes",
+       "Assign a **Severity** rating (1 = minor, 2 = moderate, 3 = major, 4 = catastrophic) and a **Probability** rating (1 = remote, 2 = uncommon, 3 = occasional, 4 = frequent)",
+       "Multiply Severity × Probability to calculate the **[[hazard score]]** (range 1–16); ==any score ≥ 8 (or any catastrophic single-point weakness) proceeds through the HFMEA Decision Tree== {2}"
+      ],
+      "**Step 5 — Actions and outcome measures:** classify each retained failure mode as **Eliminate**, **Control**, or **Accept**, assign a single accountable owner, define measurable outcome metrics, and verify effectiveness after implementation {2}"
+     ]
+    },
+    {
+     "figure": {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 290\" width=\"600\" role=\"img\" aria-label=\"VA HFMEA 4x4 Hazard Scoring Matrix showing Severity versus Probability\"><rect x=\"8\" y=\"8\" width=\"584\" height=\"274\" rx=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.15\"/><text x=\"300\" y=\"32\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\">VA HFMEA Hazard Scoring Matrix (Severity × Probability = 1–16)</text><text x=\"355\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"currentColor\">Severity of Effect</text><text x=\"190\" y=\"74\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">Catastrophic (4)</text><text x=\"295\" y=\"74\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">Major (3)</text><text x=\"400\" y=\"74\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">Moderate (2)</text><text x=\"505\" y=\"74\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">Minor (1)</text><text x=\"26\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"currentColor\" transform=\"rotate(-90 26 166)\">Probability</text><text x=\"128\" y=\"108\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">Frequent (4)</text><text x=\"128\" y=\"148\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">Occasional (3)</text><text x=\"128\" y=\"188\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">Uncommon (2)</text><text x=\"128\" y=\"228\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">Remote (1)</text><g font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\"><rect x=\"140\" y=\"84\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#dc2626\" fill-opacity=\"0.28\" stroke=\"#dc2626\" data-tip=\"**Hazard Score 16 (High):** Mandatory HFMEA Decision Tree evaluation and strong system redesign.\"/><text x=\"190\" y=\"107\" fill=\"currentColor\">16</text><rect x=\"245\" y=\"84\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#dc2626\" fill-opacity=\"0.28\" stroke=\"#dc2626\" data-tip=\"**Hazard Score 12 (High):** Proceeds to HFMEA Decision Tree for elimination or barrier control.\"/><text x=\"295\" y=\"107\" fill=\"currentColor\">12</text><rect x=\"350\" y=\"84\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#ea580c\" fill-opacity=\"0.24\" stroke=\"#ea580c\" data-tip=\"**Hazard Score 8 (Action threshold):** Meets the >=8 trigger for HFMEA Decision Tree analysis.\"/><text x=\"400\" y=\"107\" fill=\"currentColor\">8</text><rect x=\"455\" y=\"84\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#16a34a\" fill-opacity=\"0.18\" stroke=\"#16a34a\" data-tip=\"**Hazard Score 4 (Low):** Monitor; stop unless single-point weakness exists.\"/><text x=\"505\" y=\"107\" fill=\"currentColor\">4</text><rect x=\"140\" y=\"124\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#dc2626\" fill-opacity=\"0.28\" stroke=\"#dc2626\" data-tip=\"**Hazard Score 12 (High):** Catastrophic occasional failure; mandatory Decision Tree review.\"/><text x=\"190\" y=\"147\" fill=\"currentColor\">12</text><rect x=\"245\" y=\"124\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#ea580c\" fill-opacity=\"0.24\" stroke=\"#ea580c\" data-tip=\"**Hazard Score 9 (Action threshold):** Proceeds to Decision Tree for control evaluation.\"/><text x=\"295\" y=\"147\" fill=\"currentColor\">9</text><rect x=\"350\" y=\"124\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#2563eb\" fill-opacity=\"0.16\" stroke=\"#2563eb\" data-tip=\"**Hazard Score 6 (Moderate):** Stop unless failure represents an unmitigated single-point weakness.\"/><text x=\"400\" y=\"147\" fill=\"currentColor\">6</text><rect x=\"455\" y=\"124\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#16a34a\" fill-opacity=\"0.18\" stroke=\"#16a34a\" data-tip=\"**Hazard Score 3 (Low):** Acceptable baseline risk; routine monitoring.\"/><text x=\"505\" y=\"147\" fill=\"currentColor\">3</text><rect x=\"140\" y=\"164\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#ea580c\" fill-opacity=\"0.24\" stroke=\"#ea580c\" data-tip=\"**Hazard Score 8 (Action threshold):** Catastrophic uncommon failure; enters Decision Tree.\"/><text x=\"190\" y=\"187\" fill=\"currentColor\">8</text><rect x=\"245\" y=\"164\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#2563eb\" fill-opacity=\"0.16\" stroke=\"#2563eb\" data-tip=\"**Hazard Score 6 (Moderate):** Evaluate only if single-point weakness.\"/><text x=\"295\" y=\"187\" fill=\"currentColor\">6</text><rect x=\"350\" y=\"164\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#16a34a\" fill-opacity=\"0.18\" stroke=\"#16a34a\" data-tip=\"**Hazard Score 4 (Low):** Routine monitoring.\"/><text x=\"400\" y=\"187\" fill=\"currentColor\">4</text><rect x=\"455\" y=\"164\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#16a34a\" fill-opacity=\"0.18\" stroke=\"#16a34a\" data-tip=\"**Hazard Score 2 (Low):** Routine monitoring.\"/><text x=\"505\" y=\"187\" fill=\"currentColor\">2</text><rect x=\"140\" y=\"204\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#7c3aed\" fill-opacity=\"0.22\" stroke=\"#7c3aed\" data-tip=\"**Hazard Score 4 (Catastrophic/Remote):** Although <8, still enters Decision Tree if it is a single-point weakness.\"/><text x=\"190\" y=\"227\" fill=\"currentColor\">4*</text><rect x=\"245\" y=\"204\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#16a34a\" fill-opacity=\"0.18\" stroke=\"#16a34a\" data-tip=\"**Hazard Score 3 (Low):** Routine monitoring.\"/><text x=\"295\" y=\"227\" fill=\"currentColor\">3</text><rect x=\"350\" y=\"204\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#16a34a\" fill-opacity=\"0.18\" stroke=\"#16a34a\" data-tip=\"**Hazard Score 2 (Low):** Routine monitoring.\"/><text x=\"400\" y=\"227\" fill=\"currentColor\">2</text><rect x=\"455\" y=\"204\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#16a34a\" fill-opacity=\"0.18\" stroke=\"#16a34a\" data-tip=\"**Hazard Score 1 (Low):** Lowest priority.\"/><text x=\"505\" y=\"227\" fill=\"currentColor\">1</text></g><text x=\"300\" y=\"266\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">Red/Orange (>=8): Proceed to Decision Tree  |  *4 (Catastrophic/Remote): Proceed if single-point weakness</text></svg>",
+      "caption": "VA HFMEA 4×4 Hazard Scoring Matrix: failure modes scoring ≥ 8 (or catastrophic single-point weaknesses) advance to the HFMEA Decision Tree for control evaluation and redesign.",
+      "credit": "Original DrIslam diagram",
+      "hint": "Hover or tap any matrix cell to view the HFMEA action threshold."
+     }
+    },
+    {
+     "ul": [
+      "**New-grad / unit QI project checklist (intern/res level):**",
+      [
+       "Walk the actual clinical workflow ('gemba walk') on both day and night shifts before drawing the FMEA flowchart",
+       "Never let a single discipline score hazard severity alone—nurses, pharmacists, and physicians see different failure modes",
+       "Always pair every high-priority failure mode with a named owner, target completion date, and post-change audit metric"
+      ]
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "controls",
+   "title": "Decision tree triage and hierarchy of safety controls",
+   "blocks": [
+    {
+     "h": "HFMEA Decision Tree and single-point weaknesses",
+     "cite": [
+      2
+     ]
+    },
+    {
+     "ul": [
+      "**Single-point weakness:** a step so critical that ==its failure alone will result in system failure or patient harm== (e.g., absence of physical incompatibility between enteral feeding tubing and IV Luer connectors) {2}",
+      "**Three Decision Tree screening questions:** for any hazard score ≥ 8 (or catastrophic single-point weakness), the team asks: (1) Is this a single-point weakness? (2) Does an effective control measure already exist? (3) Is the hazard so obvious and detectable that it will reliably be caught before reaching the patient? {2}",
+      "**When to proceed to action:** if no effective control exists *and* the hazard is not reliably detectable before harm, the team **must** design a system intervention {2}"
+     ]
+    },
+    {
+     "flow": {
+      "title": "HFMEA Decision Tree for prioritizing safety redesign",
+      "cols": 3,
+      "cite": [
+       2
+      ],
+      "caption": "VA NCPS HFMEA Decision Tree determining which failure modes require formal system redesign versus stopping analysis.",
+      "nodes": [
+       {
+        "id": "h1",
+        "r": 1,
+        "c": 1,
+        "w": 3,
+        "k": "start",
+        "t": "Potential failure mode identified on process map",
+        "items": [
+         "Calculate Hazard Score = Severity (1–4) × Probability (1–4)"
+        ]
+       },
+       {
+        "id": "h2",
+        "r": 2,
+        "c": 1,
+        "w": 3,
+        "k": "q",
+        "t": "Hazard Score ≥ 8 OR catastrophic single-point weakness?"
+       },
+       {
+        "id": "h3",
+        "r": 3,
+        "c": 1,
+        "k": "stop",
+        "t": "Stop analysis for this failure mode",
+        "items": [
+         "Document rationale",
+         "Routine monitoring"
+        ]
+       },
+       {
+        "id": "h4",
+        "r": 3,
+        "c": 2,
+        "w": 2,
+        "k": "q",
+        "t": "Does an effective control measure already exist?"
+       },
+       {
+        "id": "h5",
+        "r": 4,
+        "c": 2,
+        "w": 2,
+        "k": "q",
+        "t": "Is the failure so obvious/detectable it is reliably caught before harm?"
+       },
+       {
+        "id": "h6",
+        "r": 5,
+        "c": 1,
+        "k": "ok",
+        "t": "Accept / monitor existing control",
+        "items": [
+         "Verify control works in real practice"
+        ]
+       },
+       {
+        "id": "h7",
+        "r": 5,
+        "c": 2,
+        "w": 2,
+        "k": "tx",
+        "t": "Proceed to Step 5: Redesign process",
+        "items": [
+         "Prefer Eliminate (forcing function) > Control (barrier) > Accept",
+         "Assign owner & post-implementation audit"
+        ],
+        "s": "controls"
+       }
+      ],
+      "edges": [
+       [
+        "h1",
+        "h2"
+       ],
+       [
+        "h2",
+        "h3",
+        "No"
+       ],
+       [
+        "h2",
+        "h4",
+        "Yes"
+       ],
+       [
+        "h4",
+        "h6",
+        "Yes"
+       ],
+       [
+        "h4",
+        "h5",
+        "No"
+       ],
+       [
+        "h5",
+        "h6",
+        "Yes"
+       ],
+       [
+        "h5",
+        "h7",
+        "No"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Hierarchy of intervention strength",
+     "cite": [
+      1,
+      2
+     ]
+    },
+    {
+     "ul": [
+      "**Strong actions (Eliminate / Physical redesign — highest reliability):**",
+      [
+       "[[Forcing functions|forcing function]] and physical constraints (e.g., ENFit enteral connectors that cannot attach to IV catheters; removing concentrated potassium chloride vials from floor stock)",
+       "Automated hard stops in smart IV infusion pumps and electronic order sets",
+       "Standardizing equipment and simplifying multi-step workflows"
+      ],
+      "**Intermediate actions (Control / Cognitive aids):**",
+      [
+       "Barcode medication administration (BCMA) with active override auditing",
+       "Redundant independent double-checks restricted strictly to select high-alert drugs (e.g., pediatric chemotherapy, IV insulin/heparin)",
+       "Structured checklists and standardized handoff tools"
+      ],
+      "**Weak actions (Relying on human memory — lowest reliability):**",
+      [
+       "Posting warning signs, sending reminder emails, or adding a new policy binder",
+       "Retraining or telling nurses to 'be more vigilant' without altering the underlying workflow"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "**Why 're-educate staff' fails:** Education and warning labels degrade rapidly under shift fatigue, cross-coverage, and alarm overload. Whenever you sit on a unit FMEA committee, push to replace at least one weak action (memo/retraining) with a physical or electronic forcing function. {1, 2}"
+     }
+    },
+    {
+     "ul": [
+      "**Clinical judgment (CK / NCLEX priority):** when asked to select the *most effective* preventive intervention after a medication-safety FMEA, always prioritize a **forcing function or hazard elimination** (such as removing concentrated electrolytes from ward stock or installing incompatible tubing connectors) over staff education, warning stickers, or policy memos {2}"
+     ],
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "limitations",
+   "title": "Methodological critiques and evidence appraisal of FMEA",
+   "blocks": [
+    {
+     "h": "Critical appraisal: 'Too little for too much?' (Franklin, Shebl, and Barber)",
+     "cite": [
+      3
+     ]
+    },
+    {
+     "ul": [
+      "**Poor inter-rater reliability:** empirical testing demonstrated that two independent multidisciplinary teams performing FMEA on the exact same hospital medication process identified substantially different failure modes and assigned divergent risk scores {3}",
+      "**Weak criterion validity:** failure modes prioritized by FMEA teams showed limited overlap with actual errors captured in hospital incident reporting systems and direct observational studies {3}",
+      "**Mathematical flaw of the RPN:** ==multiplying three ordinal scales (Severity × Occurrence × Detectability) violates measurement theory==—identical RPN scores (e.g., 10 × 2 × 2 = 40 vs. 2 × 4 × 5 = 40) mask catastrophic low-frequency hazards alongside trivial frequent ones {3}",
+      "**High opportunity cost:** traditional FMEA consumes dozens of hours of senior nurse, pharmacist, and physician time that could otherwise fund direct bedside quality improvement {3}",
+      "**Where FMEA retains real value:** Franklin et al. conclude that FMEA should *not* be treated as a validated quantitative measurement tool; rather, its genuine value lies in **multidisciplinary process mapping, exposing work-as-done, and building shared team mental models** before launching a new clinical service or technology {3}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "**Board and QI leadership nuance:** Never rank safety projects solely by raw RPN numbers. Because RPN multiplies ordinal scales and suffers from low inter-team reproducibility, pair qualitative process mapping with direct bedside observation, incident data, and HFMEA Decision Tree screening for single-point catastrophic failures. {2, 3}"
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "**Consultant and systems-safety perspective:** contemporary patient safety science integrates prospective mapping (FMEA/HFMEA) with active high-reliability organizing—shifting from purely counting errors to observing how frontline nurses adapt to everyday variability, eliminating systemic workarounds, and building psychological safety so weak signals surface early {1, 3, 5}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nursing",
+   "title": "Bedside high-reliability nursing workflows and escalation",
+   "blocks": [
+    {
+     "h": "Daily high-reliability practices on inpatient units",
+     "cite": [
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "ul": [
+      "**Tiered daily safety huddles:** 5-minute shift-start unit huddles identifying yesterday's near misses, today's highest-risk patients (vasopressors, suicidal ideation, difficult airway, falls), and equipment/staffing constraints {1, 5}",
+      "**Stop-the-line authority:** empowering every nurse, nursing assistant, and student to pause a non-emergent procedure or medication administration when a safety discrepancy is detected, backed by leadership [[deference to expertise]] {1, 5}",
+      "**Workaround surveillance:** treating repeated BCMA overrides, bypassed smart-pump guardrails, or sticky-note reminders as diagnostic signals of broken system design rather than individual noncompliance {4, 5}",
+      "**Closed-loop near-miss feedback:** sharing concrete fixes made after staff safety reports ('You reported X; we changed Y') to reinforce trust and sustain reporting {1}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "**3 am stop-the-line escalation:** If an unfamiliar night-shift infusion pump library lacks a drug entry, a barcode refuses to scan on a high-alert medication, or a tubing connector feels forced, **stop immediately**. Never invent an undocumented workaround at 3 am—call the on-call pharmacist, charge nurse, or biomedical engineering, and log the near miss before shift end."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Proactive risk analysis conducted *before* launching a new high-risk workflow",
+        "[[Failure Mode and Effects Analysis|fmea]] or [[Healthcare Failure Mode and Effect Analysis|hfmea]] {2}"
+       ],
+       [
+        "Reactive investigation conducted *after* a sentinel event",
+        "[[Root cause analysis|rca]] {2}"
+       ],
+       [
+        "VA HFMEA [[hazard score]] formula and Decision Tree threshold",
+        "Severity (1–4) × Probability (1–4); ≥ 8 (or catastrophic single-point weakness) {2}"
+       ],
+       [
+        "Traditional FMEA [[Risk Priority Number|rpn]] formula",
+        "Severity × Occurrence × Detectability (1–1000) {3}"
+       ],
+       [
+        "Major methodological critique of RPN (Franklin et al. 2012)",
+        "Multiplying ordinal scales is mathematically flawed; low inter-team reliability {3}"
+       ],
+       [
+        "Strongest intervention tier in safety redesign",
+        "Eliminate / [[forcing function]] (e.g., incompatible connectors, remove ward KCl) {2}"
+       ],
+       [
+        "Weakest intervention tier in safety redesign",
+        "Staff retraining, warning memos, or telling nurses to 'be more careful' {1, 2}"
+       ],
+       [
+        "Chassin & Loeb's 3 pillars of high-reliability healthcare",
+        "Leadership commitment to zero harm, [[safety culture]], robust process improvement {1}"
+       ],
+       [
+        "Senior surgeon pauses procedure when scrub nurse spots a count discrepancy",
+        "[[Deference to expertise]] (HRO principle) {4, 5}"
+       ],
+       [
+        "Investigating *why* nurses bypass BCMA rather than blaming staff",
+        "Reluctance to simplify (HRO principle) {4, 5}"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "h": "Core NCLEX and patient-safety leadership takeaways",
+     "cite": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "ul": [
+      "^^FMEA/HFMEA is proactive; RCA is reactive^^: use FMEA before rolling out a new smart infusion pump, EHR order set, or clinical unit; use RCA after an adverse event has occurred {2}",
+      "^^Forcing functions beat education every time^^: physical constraints and hazard elimination consistently outperform reminders, posters, and staff re-education in preventing human error {1, 2}",
+      "^^Deference to expertise overrides hierarchy^^: in an HRO, the clinician with the most relevant bedside situational awareness—often the bedside nurse—holds authority to halt an unsafe action regardless of rank {4, 5}",
+      "^^Near misses are gold, not non-events^^: preoccupation with failure treats every close call as a free warning of a latent system defect that must be reported and redesigned {1, 4}",
+      "^^Do not over-rely on raw RPN numbers^^: FMEA's highest-yield output is multidisciplinary process mapping and identifying unmitigated single-point weaknesses, not treating ordinal RPN products as exact probabilities {2, 3}"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A hospital plans to introduce a new closed-loop smart infusion pump system across all adult intensive care units next quarter. The nursing quality leader wants to identify potential programming errors, tubing misconnections, and workflow bottlenecks before the pumps are deployed to patients. Which quality improvement methodology is most appropriate?",
+      "options": [
+       "Root Cause Analysis (RCA)",
+       "Healthcare Failure Mode and Effect Analysis (HFMEA)",
+       "Retrospective morbidity and mortality review",
+       "Individual nurse peer-review audit"
+      ],
+      "a": 1,
+      "why": "**HFMEA** is a *proactive* risk assessment tool specifically designed to map a new or high-risk clinical process, anticipate failure modes, and build system safeguards *before* patient harm occurs. Root Cause Analysis and morbidity/mortality reviews are reactive tools used after an adverse event has already happened.",
+      "cite": [
+       2
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "During an HFMEA of enteral nutrition and intravenous therapy on a pediatric ward, the team identifies tubing misconnection (inadvertently attaching enteral feedings to a central venous line) as a catastrophic single-point weakness. Which proposed intervention represents the strongest, highest-reliability control?",
+      "options": [
+       "Emailing all pediatric nurses a mandatory safety alert about tubing misconnections",
+       "Placing bright orange 'Enteral Only' warning stickers on every feeding pump",
+       "Transitioning hospital-wide to dedicated enteral connectors that physically cannot connect to IV Luer ports",
+       "Requiring nurses to sign an annual attestation acknowledging the tubing policy"
+      ],
+      "a": 2,
+      "why": "Transitioning to physically incompatible connectors is a **forcing function** (elimination/engineering control), which sits at the top of the safety control hierarchy because it makes the error physically impossible. Emails, warning stickers, and policy attestations rely on human vigilance and are classified as weak actions.",
+      "cite": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "During a daily unit safety huddle, a newly licensed nurse reports that the barcode medication scanner on the west hallway frequently disconnects from Wi-Fi, prompting several nurses to manually override scans to stay on schedule. Instead of reprimanding the staff for policy violations, the nurse manager immediately escalates an IT infrastructure fix and places backup scanners on the unit. Which High-Reliability Organization (HRO) principles are best demonstrated?",
+      "options": [
+       "Reluctance to simplify and sensitivity to operations",
+       "Strict hierarchical command and punitive accountability",
+       "Retrospective blame assignment and passive compliance",
+       "Quantitative RPN ranking and individual retraining"
+      ],
+      "a": 0,
+      "why": "Refusing to dismiss workarounds as 'nurse noncompliance' and instead investigating the underlying workflow barrier demonstrates **reluctance to simplify** and **sensitivity to operations** (understanding work-as-done). Combined with non-punitive reporting and visible improvement, these habits sustain a mature safety culture.",
+      "cite": [
+       1,
+       4,
+       5
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Chassin MR, Loeb JM. High-reliability health care: getting there from here. *Milbank Quarterly*. 2013;91(3):459–490.",
+   "doi": "10.1111/1468-0009.12023",
+   "title": "High-reliability health care: getting there from here",
+   "source": "Milbank Q · 2013"
+  },
+  {
+   "text": "DeRosier J, Stalhandske E, Bagian JP, Nudell T. Using health care Failure Mode and Effect Analysis: the VA National Center for Patient Safety's prospective risk analysis system. *Joint Commission Journal on Quality Improvement*. 2002;28(5):248–267.",
+   "doi": "10.1016/s1070-3241(02)28025-6",
+   "title": "VA National Center for Patient Safety Healthcare FMEA (HFMEA)",
+   "source": "Jt Comm J Qual Improv · 2002"
+  },
+  {
+   "text": "Franklin BD, Shebl NA, Barber N. Failure mode and effects analysis: too little for too much? *BMJ Quality & Safety*. 2012;21(7):607–611.",
+   "doi": "10.1136/bmjqs-2011-000723",
+   "title": "Critical appraisal of FMEA reliability and validity",
+   "source": "BMJ Qual Saf · 2012"
+  },
+  {
+   "text": "Vogus TJ, Sutcliffe KM. The impact of safety organizing, trusted leadership, and care pathways on reported medication errors in hospital nursing units. *Medical Care*. 2007;45(10):997–1002.",
+   "doi": "10.1097/mlr.0b013e318053674f",
+   "title": "Safety organizing and medication errors in nursing units",
+   "source": "Med Care · 2007"
+  },
+  {
+   "text": "Sutcliffe KM, Paine L, Pronovost PJ. Re-examining high reliability: actively organising for safety. *BMJ Quality & Safety*. 2017;26(3):248–251.",
+   "doi": "10.1136/bmjqs-2015-004698",
+   "title": "Re-examining high reliability: actively organising for safety",
+   "source": "BMJ Qual Saf · 2017"
+  }
+ ],
+ "glossary": {
+  "fmea": [
+   "Failure Mode and Effects Analysis (FMEA)",
+   "A structured, proactive risk assessment method that maps a clinical process to identify potential failure modes, evaluate their effects, and redesign controls before patient harm occurs.",
+   "Nursing › Patient safety"
+  ],
+  "hfmea": [
+   "Healthcare Failure Mode and Effect Analysis (HFMEA)",
+   "A five-step prospective risk analysis framework developed by the VA National Center for Patient Safety using a 4×4 Hazard Scoring Matrix and Decision Tree.",
+   "Nursing › Patient safety"
+  ],
+  "rca": [
+   "Root Cause Analysis (RCA)",
+   "A reactive, structured retrospective investigation performed after a serious safety event to identify underlying system and process failures.",
+   "Nursing › Patient safety"
+  ],
+  "hro": [
+   "High-Reliability Organization (HRO)",
+   "An organization that operates in complex, high-hazard environments for sustained periods with exceptionally low rates of preventable harm.",
+   "Nursing › Patient safety"
+  ],
+  "safety culture": [
+   "Safety culture",
+   "An organizational climate characterized by psychological trust, non-punitive reporting of hazards and near misses, and visible system improvement.",
+   "Nursing › Patient safety"
+  ],
+  "safety organizing": [
+   "Safety organizing",
+   "Frontline team behaviors reflecting collective mindfulness—preoccupation with failure, reluctance to simplify, sensitivity to operations, commitment to resilience, and deference to expertise.",
+   "Nursing › Patient safety"
+  ],
+  "deference to expertise": [
+   "Deference to expertise",
+   "A high-reliability principle in which decision-making authority shifts to the team member with the most relevant situational knowledge, regardless of organizational rank.",
+   "Nursing › Patient safety"
+  ],
+  "rpn": [
+   "Risk Priority Number (RPN)",
+   "A traditional FMEA composite score calculated by multiplying ordinal ratings of Severity, Occurrence, and Detectability (range 1–1000).",
+   "Nursing › Quality improvement"
+  ],
+  "hazard score": [
+   "Hazard score",
+   "The VA HFMEA risk score calculated by multiplying Severity (1–4) and Probability (1–4), where scores ≥ 8 trigger Decision Tree analysis.",
+   "Nursing › Quality improvement"
+  ],
+  "forcing function": [
+   "Forcing function",
+   "A physical or electronic design constraint that prevents an unsafe action from being performed, representing the highest tier of patient safety intervention.",
+   "Nursing › Human factors"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version in the new format"
+  }
+ ]
+}

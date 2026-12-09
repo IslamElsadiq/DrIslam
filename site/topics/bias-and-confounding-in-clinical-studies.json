@@ -1,0 +1,1583 @@
+{
+ "title": "Bias and confounding in clinical studies",
+ "category": [
+  "Pharmacy",
+  "Drug information and literature evaluation"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Bias is a ==systematic error== that pushes a study result away from the truth in a consistent direction. It differs from chance, which scatters results randomly and shrinks as the sample grows. A bigger study makes a biased answer more precise, not more correct. {1, 2}"
+    },
+    {
+     "p": "Confounding is a type of bias in which a third factor is linked to both the treatment and the outcome and mixes its effect into the comparison. Sicker patients receive a drug more often and die more often, so the drug looks harmful. {3, 5}"
+    },
+    {
+     "p": "Other families of bias concern who enters and stays in the study (selection), how exposure and outcome are measured (information), how groups are treated and assessed (performance and detection), and what is reported (reporting and publication). Randomization controls confounding on average but does not control the rest. {13, 15}"
+    },
+    {
+     "p": "In drug studies the common traps are confounding by indication, the healthy-user effect and immortal time. Design (active comparator, new-user cohorts) and analysis (stratification, regression, propensity scores) help, but unmeasured confounding remains; sensitivity analysis such as the E-value shows how strong it would have to be. {6, 7, 9, 10, 11}"
+    },
+    {
+     "mindmap": {
+      "root": "Bias and confounding",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Systematic vs random error",
+         "Internal validity"
+        ]
+       },
+       {
+        "t": "Confounding",
+        "s": "confounding",
+        "c": [
+         "Linked to exposure and outcome",
+         "Confounding by indication"
+        ]
+       },
+       {
+        "t": "Worked example",
+        "s": "example",
+        "c": [
+         "Crude vs stratified risk ratio",
+         "Mantel-Haenszel idea"
+        ]
+       },
+       {
+        "t": "Selection bias",
+        "s": "selection",
+        "c": [
+         "Who enters and who stays",
+         "Loss to follow-up"
+        ]
+       },
+       {
+        "t": "Information bias",
+        "s": "information",
+        "c": [
+         "Misclassification",
+         "Recall and detection bias"
+        ]
+       },
+       {
+        "t": "Trial biases",
+        "s": "trials",
+        "c": [
+         "RoB 2 domains",
+         "Concealment and blinding"
+        ]
+       },
+       {
+        "t": "Drug-study biases",
+        "s": "pharmacoepi",
+        "c": [
+         "Immortal time",
+         "Healthy user"
+        ]
+       },
+       {
+        "t": "Control methods",
+        "s": "control",
+        "c": [
+         "Design vs analysis",
+         "Propensity scores, E-value"
+        ]
+       },
+       {
+        "t": "Appraising",
+        "s": "appraise",
+        "c": [
+         "Find, judge direction and size",
+         "Rapid appraisal"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Random error:** chance variation; shows as wide confidence intervals {2}",
+      [
+       "Reduced by larger samples",
+       "Does not push the result in one direction"
+      ],
+      "**Systematic error (bias):** consistent distortion of the effect estimate {1, 2}",
+      [
+       "Not reduced by sample size",
+       "Arises from design, conduct or analysis"
+      ],
+      "**Internal validity:** the result is correct for the people studied",
+      [
+       "Threatened by bias and confounding"
+      ],
+      "**External validity:** the result applies to other populations",
+      [
+       "Threatened by narrow eligibility or unusual settings"
+      ],
+      "**Confounding:** distortion from a third factor tied to exposure and outcome {3}",
+      "**Effect modification (interaction):** the true effect differs across subgroups",
+      [
+       "A finding to report, not a bias to remove"
+      ],
+      "**Mediator:** a factor on the causal path from exposure to outcome",
+      "**Collider:** a factor caused by both exposure and outcome {3, 4}",
+      "**Direction of bias**",
+      [
+       "Toward the null: hides a real effect",
+       "Away from the null: exaggerates or creates an effect"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Confounding",
+       "Effect modification"
+      ],
+      "rows": [
+       {
+        "label": "What it is",
+        "cells": [
+         "Nuisance that distorts the overall estimate",
+         "Real biological or clinical difference between groups"
+        ]
+       },
+       {
+        "label": "What to do",
+        "cells": [
+         "Remove it by design or adjustment",
+         "Report stratum-specific results"
+        ]
+       },
+       {
+        "label": "Example",
+        "cells": [
+         "Drug users are sicker, so crude mortality is higher",
+         "A drug works in one genotype and not in another"
+        ]
+       }
+      ],
+      "label": "Feature"
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "A larger sample gives a narrower confidence interval around the same wrong answer. ==Precision is not validity.== {1, 2}"
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "confounding",
+   "title": "Confounding",
+   "blocks": [
+    {
+     "h": "The three conditions for a confounder {3, 19}"
+    },
+    {
+     "ul": [
+      "It is associated with the exposure (treatment)",
+      "It is an independent risk factor for the outcome, among the unexposed",
+      "It is not on the causal path between exposure and outcome (not a mediator)"
+     ]
+    },
+    {
+     "h": "Roles of a third variable {3, 4}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Causal picture",
+       "What to do"
+      ],
+      "rows": [
+       {
+        "label": "Confounder",
+        "cells": [
+         "Common cause of exposure and outcome",
+         "Adjust (design or analysis)"
+        ]
+       },
+       {
+        "label": "Mediator",
+        "cells": [
+         "Caused by the exposure; causes the outcome",
+         "Do not adjust when the total effect is wanted"
+        ]
+       },
+       {
+        "label": "Collider",
+        "cells": [
+         "Caused by both exposure and outcome",
+         "Do not adjust or select on it: it creates bias {4}"
+        ]
+       }
+      ],
+      "label": "Role",
+      "cite": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "flow": {
+      "title": "What is this third variable?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Variable Z related to exposure and outcome"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Is Z caused by the exposure?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Mediator",
+        "items": [
+         "Do not adjust for total effect"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Is Z caused by both exposure and outcome?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Collider",
+        "items": [
+         "Do not adjust or restrict on Z"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Does Z cause both exposure and outcome?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Confounder",
+        "items": [
+         "Adjust by design or analysis"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Not a confounder",
+        "items": [
+         "Leave out unless it helps precision"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       3,
+       4
+      ],
+      "caption": "A simple rule; a causal diagram (DAG) is needed for complex cases."
+     }
+    },
+    {
+     "h": "Confounding in drug studies {5, 6, 8}"
+    },
+    {
+     "ul": [
+      "**Confounding by indication**",
+      [
+       "The reason for prescribing also affects the outcome",
+       "Sicker patients get the drug, so the drug looks harmful",
+       "Or healthier patients get it, so it looks protective"
+      ],
+      "**Healthy-user and healthy-adherer bias**",
+      [
+       "People who take preventive drugs also exercise, attend screening and take placebo faithfully",
+       "Good adherence predicts good outcomes even with placebo {20}"
+      ],
+      "**Frailty and channeling**",
+      [
+       "New drugs are channeled to patients who failed older drugs",
+       "Frail patients are less likely to receive preventive therapy"
+      ]
+     ],
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If treated patients differ from untreated patients in age, severity and comorbidity before the drug starts, expect confounding by indication. ==Ask why each patient got the drug.== {5, 6}"
+     },
+     "lv": [
+      "ck",
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A cohort study reports higher mortality in patients taking drug A than in untreated patients drawn from a general clinic population. Drug A users were older and had more comorbidity. Which design change would best reduce confounding by indication?",
+      "options": [
+       "A larger sample",
+       "An active-comparator new-user design comparing drug A with another drug for the same indication",
+       "Comparing users with healthy volunteers",
+       "Removing the confidence intervals",
+       "Using a longer p-value threshold"
+      ],
+      "a": 1,
+      "why": "Comparing with another agent used for the same condition makes the groups more alike at baseline, and new-user designs avoid prevalent-user bias. A larger sample does not fix systematic error {6, 9}.",
+      "cite": [
+       6,
+       9
+      ]
+     },
+     "lv": [
+      "ck",
+      "res",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "example",
+   "title": "Worked example: crude versus adjusted",
+   "blocks": [
+    {
+     "p": "Suppose a cohort of 1,600 patients compares drug X users with non-users. Drug X is given more often to patients with severe illness. Severity also raises mortality."
+    },
+    {
+     "table": {
+      "cols": [
+       "Users: deaths / n",
+       "Non-users: deaths / n",
+       "Risk ratio"
+      ],
+      "rows": [
+       {
+        "label": "Severe illness",
+        "cells": [
+         "120 / 600 (20%)",
+         "40 / 200 (20%)",
+         "1.0"
+        ]
+       },
+       {
+        "label": "Mild illness",
+        "cells": [
+         "4 / 200 (2%)",
+         "12 / 600 (2%)",
+         "1.0"
+        ]
+       },
+       {
+        "label": "All patients (crude)",
+        "cells": [
+         "124 / 800 (15.5%)",
+         "52 / 800 (6.5%)",
+         "2.4"
+        ]
+       }
+      ],
+      "label": "Stratum"
+     }
+    },
+    {
+     "ul": [
+      "**Crude risk ratio:** 15.5% ÷ 6.5% = 2.4; drug X looks harmful",
+      "**Stratum-specific risk ratios:** 1.0 in each; drug X has no effect",
+      "**Mantel-Haenszel risk ratio** pools strata: sum of [a × n0 ÷ N] ÷ sum of [c × n1 ÷ N]",
+      [
+       "Severe: 120 × 200 ÷ 800 = 30 and 40 × 600 ÷ 800 = 30",
+       "Mild: 4 × 600 ÷ 800 = 3 and 12 × 200 ÷ 800 = 3",
+       "Pooled: (30 + 3) ÷ (30 + 3) = 1.0"
+      ],
+      "**Rule of thumb:** a change of about 10% or more between crude and adjusted estimates suggests confounding",
+      "**Lesson:** the crude answer was wrong because severity was linked to both drug and death"
+     ],
+     "lv": [
+      "s1",
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Crude and adjusted estimates that differ widely signal confounding. Stratum-specific estimates that differ from each other signal ==effect modification==, not confounding. {3}"
+     },
+     "lv": [
+      "ck",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "selection",
+   "title": "Selection bias",
+   "blocks": [
+    {
+     "ul": [
+      "**Definition:** the study groups differ in ways other than the exposure because of who gets in or who stays {4}",
+      "**Forms**",
+      [
+       "Berkson bias: hospital controls differ from the community",
+       "Non-response and volunteer bias",
+       "Healthy-worker effect",
+       "Loss to follow-up (attrition) linked to outcome",
+       "Prevalent-user bias: long-term users are survivors of early adverse effects",
+       "Depletion of susceptibles",
+       "Immortal time (see drug-study biases)"
+      ],
+      "**Examples**",
+      [
+       "Hospital-based case-control study of a drug and a disease that also causes admission",
+       "Trial where more dropouts occur in the drug arm because of adverse effects"
+      ],
+      "**Control**",
+      [
+       "Define the cohort at a clear start time",
+       "Sample controls from the same source population",
+       "Reduce and analyse loss to follow-up",
+       "Compare early dropout patterns"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Ask: ==who is missing?== Selection bias lives in the people who never entered or left early."
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "information",
+   "title": "Information bias",
+   "blocks": [
+    {
+     "ul": [
+      "**Definition:** error in measuring exposure, outcome or confounders {1}",
+      "**Misclassification**",
+      [
+       "Non-differential: same error in all groups",
+       "Differential: error depends on exposure or outcome status"
+      ],
+      "**Direction**",
+      [
+       "Non-differential misclassification of a two-category exposure usually biases toward the null",
+       "Differential misclassification can bias in either direction {1, 2}"
+      ],
+      "**Forms**",
+      [
+       "Recall bias: cases remember exposures better than controls",
+       "Interviewer or observer bias",
+       "Detection (surveillance) bias: exposed people are examined more",
+       "Social desirability",
+       "Ascertainment bias from non-blinded outcome assessment {22}",
+       "Lead-time and length-time bias in screening"
+      ],
+      "**Control**",
+      [
+       "Objective and validated measures",
+       "Blinded outcome assessment",
+       "Same ascertainment in all groups",
+       "Use pharmacy records or prescription registries rather than recall"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Dispensing records show what was filled, not what was taken. Expect non-differential misclassification and a bias toward the null for fill-based exposure."
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A case-control study measures prior drug use from pharmacy fill records. The records miss over-the-counter use equally in cases and controls. What is the most likely effect on the odds ratio?",
+      "options": [
+       "It is biased away from the null",
+       "It is biased toward the null",
+       "It has no effect",
+       "It is reversed in direction",
+       "It becomes a confounder"
+      ],
+      "a": 1,
+      "why": "Equal exposure misclassification in both groups (non-differential) usually shrinks the observed association toward the null, so a real effect may be missed {1, 2}.",
+      "cite": [
+       1,
+       2
+      ]
+     },
+     "lv": [
+      "ck",
+      "res",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trials",
+   "title": "Bias in randomized trials",
+   "blocks": [
+    {
+     "h": "Where bias enters a trial {13, 15, 23}"
+    },
+    {
+     "table": {
+      "cols": [
+       "What protects against it"
+      ],
+      "rows": [
+       {
+        "label": "Selection (allocation) bias",
+        "cells": [
+         "Random sequence with allocation concealment {15}"
+        ]
+       },
+       {
+        "label": "Performance bias",
+        "cells": [
+         "Blinding of participants and clinicians; standardised care"
+        ]
+       },
+       {
+        "label": "Detection bias",
+        "cells": [
+         "Blinded outcome assessors {22}"
+        ]
+       },
+       {
+        "label": "Attrition bias",
+        "cells": [
+         "Complete follow-up; intention-to-treat analysis"
+        ]
+       },
+       {
+        "label": "Reporting bias",
+        "cells": [
+         "Pre-registered protocol and outcomes; report all results {18}"
+        ]
+       },
+       {
+        "label": "Publication bias",
+        "cells": [
+         "Trial registries; search for unpublished data {18}"
+        ]
+       }
+      ],
+      "label": "Bias",
+      "cite": [
+       13,
+       15,
+       18,
+       22
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**RoB 2 domains** {13}",
+      [
+       "Randomization process",
+       "Deviations from intended interventions",
+       "Missing outcome data",
+       "Measurement of the outcome",
+       "Selection of the reported result"
+      ],
+      "**Randomization controls confounding on average,** known and unknown, but only when the sample is large enough",
+      "**Concealment vs blinding**",
+      [
+       "Concealment protects the allocation before assignment",
+       "Blinding protects care and assessment after assignment",
+       "Trials with inadequate concealment or non-blinded subjective outcomes tend to exaggerate effects {15, 22, 23}"
+      ],
+      "**Analysis**",
+      [
+       "Intention-to-treat preserves randomization",
+       "Per-protocol analysis can reintroduce confounding"
+      ]
+     ],
+     "lv": [
+      "s1",
+      "res",
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "^^Cochrane RoB 2^^ has five domains. ^^ROBINS-I^^ has seven and starts with confounding because non-randomized studies cannot assume it away. {13, 14}"
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pharmacoepi",
+   "title": "Biases that trap drug studies",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "What happens",
+       "Example and fix"
+      ],
+      "rows": [
+       {
+        "label": "Immortal time bias",
+        "cells": [
+         "Follow-up time before treatment starts is counted as treated time, so treated patients cannot die in that period",
+         "Statin users classified from diagnosis though first fill occurs months later; fix with time-dependent exposure or landmark design {7}"
+        ]
+       },
+       {
+        "label": "Confounding by indication",
+        "cells": [
+         "Disease severity drives prescribing",
+         "Active-comparator new-user design {5, 6, 9}"
+        ]
+       },
+       {
+        "label": "Healthy-user bias",
+        "cells": [
+         "Treated people have healthier habits",
+         "Compare with other preventive users; negative control outcomes {8, 20}"
+        ]
+       },
+       {
+        "label": "Prevalent-user bias",
+        "cells": [
+         "Only survivors of early adverse effects remain on treatment",
+         "New-user cohort starting at first prescription {9}"
+        ]
+       },
+       {
+        "label": "Protopathic bias and reverse causation",
+        "cells": [
+         "Early symptoms of the disease lead to the drug",
+         "Lag period between exposure and outcome"
+        ]
+       },
+       {
+        "label": "Surveillance bias",
+        "cells": [
+         "Users have more visits and tests, so more outcomes are found",
+         "Match on visit intensity"
+        ]
+       },
+       {
+        "label": "Depletion of susceptibles",
+        "cells": [
+         "Early losses leave only tolerant patients",
+         "Include early follow-up"
+        ]
+       }
+      ],
+      "label": "Bias",
+      "cite": [
+       5,
+       6,
+       7,
+       8,
+       9,
+       20
+      ]
+     },
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**Case: hormone therapy.** Observational studies suggested fewer coronary events; the Women's Health Initiative randomized trial showed no coronary benefit and more events {17}",
+      [
+       "Healthy-user bias and timing of initiation are leading explanations {8, 21}",
+       "Re-analysis of observational data as an emulated trial reconciled much of the difference {21}"
+      ],
+      "**Case: statin adherence.** Good adherence was linked to fewer accidents, an effect no drug should have, showing healthy-adherer bias {20}"
+     ],
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "A study that is too good to be true for a preventive drug is a warning. ==Check immortal time, healthy user and indication bias== before changing practice. {7, 8}"
+     },
+     "lv": [
+      "oncall",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "control",
+   "title": "Controlling bias and confounding",
+   "blocks": [
+    {
+     "h": "By design and by analysis {9, 10, 12}"
+    },
+    {
+     "table": {
+      "cols": [
+       "How it works",
+       "Limit"
+      ],
+      "rows": [
+       {
+        "label": "Randomization",
+        "cells": [
+         "Balances known and unknown factors on average",
+         "Not possible for many questions; does not fix bias after assignment"
+        ]
+       },
+       {
+        "label": "Restriction",
+        "cells": [
+         "Limit to one level of the confounder",
+         "Reduces generalizability"
+        ]
+       },
+       {
+        "label": "Matching",
+        "cells": [
+         "Make groups alike on selected factors",
+         "Hard to match many factors; case-control matching needs matched analysis"
+        ]
+       },
+       {
+        "label": "Active comparator, new-user design",
+        "cells": [
+         "Compare drugs for the same indication from first prescription {9}",
+         "Needs comparable alternatives"
+        ]
+       },
+       {
+        "label": "Stratification (Mantel-Haenszel)",
+        "cells": [
+         "Compare within levels of the confounder",
+         "Few strata only"
+        ]
+       },
+       {
+        "label": "Multivariable regression",
+        "cells": [
+         "Adjust for many measured confounders",
+         "Residual confounding; model misspecification"
+        ]
+       },
+       {
+        "label": "Propensity score",
+        "cells": [
+         "Summarize many covariates into one probability of treatment {10}",
+         "Balances only measured covariates"
+        ]
+       },
+       {
+        "label": "Instrumental variable",
+        "cells": [
+         "Uses a factor that affects exposure but not outcome directly",
+         "Valid instruments are rare"
+        ]
+       },
+       {
+        "label": "Target trial emulation",
+        "cells": [
+         "Design the observational study like a trial protocol {12}",
+         "Does not remove unmeasured confounding"
+        ]
+       }
+      ],
+      "label": "Method",
+      "cite": [
+       9,
+       10,
+       12
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "**Residual confounding:** remaining distortion from unmeasured or poorly measured confounders",
+      "**Never adjust for** mediators or colliders {3, 4}",
+      "**Check balance:** report a table of baseline characteristics before and after weighting or matching {10}"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Sensitivity analysis and the E-value {11}"
+    },
+    {
+     "ul": [
+      "**E-value:** the minimum strength of association an unmeasured confounder would need with both exposure and outcome to explain away the result {11}",
+      "**Formula (risk ratio above 1):** E = RR + √[RR × (RR − 1)]",
+      [
+       "For a protective effect, invert the risk ratio first (use 1 ÷ RR)",
+       "Apply the same formula to the confidence limit closest to 1"
+      ],
+      "**Use:** a large E-value with a plausible confounder smaller than it means the result is robust"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "E-value"
+      ],
+      "rows": [
+       {
+        "label": "RR 1.5",
+        "cells": [
+         "1.5 + √(1.5 × 0.5) = 1.5 + 0.87 = 2.4"
+        ]
+       },
+       {
+        "label": "RR 2.0",
+        "cells": [
+         "2 + √2 = 2 + 1.41 = 3.4"
+        ]
+       },
+       {
+        "label": "RR 3.0",
+        "cells": [
+         "3 + √6 = 3 + 2.45 = 5.4"
+        ]
+       },
+       {
+        "label": "RR 0.5 (protective)",
+        "cells": [
+         "Use 1 ÷ 0.5 = 2, so E-value 3.4"
+        ]
+       }
+      ],
+      "label": "Observed risk ratio",
+      "cite": [
+       11
+      ]
+     },
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A cohort study reports an adjusted risk ratio of 2.0 for a drug and a serious adverse event. Which E-value (to the nearest tenth) means an unmeasured confounder would need risk ratios of at least this size with both drug use and the event to fully explain the result?",
+      "options": [
+       "2.0",
+       "3.4",
+       "1.4",
+       "4.0",
+       "6.0"
+      ],
+      "a": 1,
+      "why": "E = RR + √[RR × (RR − 1)] = 2 + √2 = 3.4 {11}.",
+      "cite": [
+       11
+      ]
+     },
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "appraise",
+   "title": "Appraising bias in a study",
+   "blocks": [
+    {
+     "h": "Step by step {1, 13, 14}"
+    },
+    {
+     "ul": [
+      "**1. Identify the design** (RCT, cohort, case-control, cross-sectional) and the question",
+      "**2. Selection:** who was included, who dropped out, and does it differ by group?",
+      "**3. Measurement:** how were exposure and outcome measured; was assessment blinded?",
+      "**4. Confounding:** which factors differ at baseline; how were they handled?",
+      "**5. Reporting:** was the protocol registered, were all outcomes reported?",
+      "**6. Direction and size:** would each bias raise or lower the estimate, and by how much?",
+      "**7. Decide:** state how much confidence the claim deserves"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Does bias explain this result?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Study reports an association"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Groups comparable at baseline and follow-up?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Selection bias",
+        "items": [
+         "Who is missing?",
+         "Downgrade confidence"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Exposure and outcome measured alike and blinded?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Information bias",
+        "items": [
+         "Estimate direction",
+         "Downgrade"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Confounding controlled by design or analysis?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Residual confounding",
+        "items": [
+         "Check E-value",
+         "Be cautious"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Credible within limits",
+        "items": [
+         "Check size, precision, applicability"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       13,
+       14
+      ]
+     }
+    },
+    {
+     "h": "Rapid appraisal for an urgent drug-information question"
+    },
+    {
+     "ul": [
+      "Read the abstract and methods, not only the conclusion",
+      "Check design and who is compared with whom",
+      "Look for immortal time and indication bias in cohort studies",
+      "Find the absolute risk and the confidence interval",
+      "Search for a registry entry or a related RCT",
+      "Say what is uncertain; give a conditional answer"
+     ],
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am you rarely have the full text. Say what the study type allows: ==observational data show association, not proof of cause==. {16, 19}"
+     },
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Hill's viewpoints (strength, consistency, temporality, dose-response, plausibility) help judge causation, but temporality is the only one that must hold. {19}"
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and controversies",
+   "blocks": [
+    {
+     "h": "Key studies {15, 16, 17, 21, 22, 23}"
+    },
+    {
+     "ul": [
+      "**Schulz 1995:** trials with inadequate allocation concealment gave larger estimated treatment effects {15}",
+      "**Wood 2008:** inadequate concealment and lack of blinding exaggerate effects, especially for subjective outcomes {23}",
+      "**Hróbjartsson 2012:** non-blinded outcome assessors exaggerated effects in trials with binary outcomes {22}",
+      "**Concato 2000:** well-designed observational studies did not systematically overestimate effects compared with RCTs {16}",
+      "**Women's Health Initiative:** randomized trial overturned the observational hormone-therapy benefit {17}",
+      "**Nurses' Health Study re-analysis:** an emulated-trial analysis was consistent with the WHI result {21}"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Observational versus randomized evidence: hierarchy or fit for purpose? {16}",
+      "Propensity scores versus regression: both only adjust for measured covariates {10}",
+      "How to interpret an E-value when no confounder strength is known {11}",
+      "Adjusting for too many variables can introduce collider or mediator bias {3, 4}",
+      "Reliability and judgement in risk-of-bias tools {13, 14}",
+      "Publication and outcome-reporting bias remain common despite registration {18}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Systematic distortion of results",
+        "Bias; not reduced by sample size"
+       ],
+       [
+        "Third factor linked to exposure and outcome, not on the path",
+        "Confounder"
+       ],
+       [
+        "Sicker patients receive the drug and die more often",
+        "Confounding by indication"
+       ],
+       [
+        "Crude RR 2.4 but 1.0 in each stratum",
+        "Confounding by severity"
+       ],
+       [
+        "Follow-up time before treatment starts counted as treated",
+        "Immortal time bias"
+       ],
+       [
+        "Compare two drugs for the same indication from first prescription",
+        "Active-comparator new-user design"
+       ],
+       [
+        "Equal exposure misclassification in both groups",
+        "Bias toward the null"
+       ],
+       [
+        "Cases recall exposure better than controls",
+        "Recall bias"
+       ],
+       [
+        "RCT protection for allocation",
+        "Concealed random sequence"
+       ],
+       [
+        "Adjusting for a mediator or collider",
+        "Introduces bias"
+       ],
+       [
+        "RR 2.0",
+        "E-value 3.4"
+       ],
+       [
+        "Risk-of-bias tools",
+        "RoB 2 for RCTs; ROBINS-I for non-randomized studies"
+       ]
+      ],
+      "cite": [
+       3,
+       7,
+       9,
+       11,
+       13,
+       14
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^Confounder criteria:^^ associated with exposure, risk factor for outcome, not on the causal path. {3}",
+      "^^Randomization^^ removes confounding on average, known and unknown. {15}",
+      "^^Allocation concealment^^ prevents selection bias; ^^blinding^^ prevents performance and detection bias. {13, 15}",
+      "^^Non-differential misclassification^^ of a binary exposure biases toward the null. {1}",
+      "^^Immortal time bias^^ makes treatment look protective. {7}",
+      "^^Healthy-user bias^^ explains much of the hormone-therapy discrepancy. {8, 17, 21}",
+      "^^Confounding by indication^^ is the main threat to drug cohort studies. {5, 6}",
+      "^^Active-comparator new-user design^^ reduces indication and prevalent-user bias. {9}",
+      "^^E-value:^^ RR + √[RR(RR − 1)]. {11}",
+      "^^Adjust for confounders,^^ never for mediators or colliders. {3, 4}",
+      "^^RoB 2 vs ROBINS-I:^^ five domains for RCTs; seven for non-randomized studies, led by confounding. {13, 14}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Delgado-Rodríguez M, Llorca J. Bias. *J Epidemiol Community Health*. 2004;58(8):635-641.",
+   "doi": "10.1136/jech.2003.008466",
+   "title": "Bias",
+   "source": "J Epidemiol Community Health · 2004"
+  },
+  {
+   "text": "Sackett DL. Bias in analytic research. *J Chronic Dis*. 1979;32(1-2):51-63.",
+   "doi": "10.1016/0021-9681(79)90012-2",
+   "title": "Bias in analytic research",
+   "source": "J Chronic Dis · 1979"
+  },
+  {
+   "text": "Greenland S, Pearl J, Robins JM. Causal diagrams for epidemiologic research. *Epidemiology*. 1999;10(1):37-48.",
+   "doi": "10.1097/00001648-199901000-00008",
+   "title": "Causal diagrams",
+   "source": "Epidemiology · 1999"
+  },
+  {
+   "text": "Hernán MA, Hernández-Díaz S, Robins JM. A structural approach to selection bias. *Epidemiology*. 2004;15(5):615-625.",
+   "doi": "10.1097/01.ede.0000135174.63482.43",
+   "title": "Structural approach to selection bias",
+   "source": "Epidemiology · 2004"
+  },
+  {
+   "text": "Salas M, Hofman A, Stricker BH. Confounding by indication: an example of variation in the use of epidemiologic terminology. *Am J Epidemiol*. 1999;149(11):981-983.",
+   "doi": "10.1093/oxfordjournals.aje.a009758",
+   "title": "Confounding by indication",
+   "source": "Am J Epidemiol · 1999"
+  },
+  {
+   "text": "Kyriacou DN, Lewis RJ. Confounding by indication in clinical research. *JAMA*. 2016;316(17):1818-1819.",
+   "doi": "10.1001/jama.2016.16435",
+   "title": "Confounding by indication in clinical research",
+   "source": "JAMA · 2016"
+  },
+  {
+   "text": "Suissa S. Immortal time bias in pharmacoepidemiology. *Am J Epidemiol*. 2008;167(4):492-499.",
+   "doi": "10.1093/aje/kwm324",
+   "title": "Immortal time bias",
+   "source": "Am J Epidemiol · 2008"
+  },
+  {
+   "text": "Shrank WH, Patrick AR, Brookhart MA. Healthy user and related biases in observational studies of preventive interventions: a primer for physicians. *J Gen Intern Med*. 2011;26(5):546-550.",
+   "doi": "10.1007/s11606-010-1609-1",
+   "title": "Healthy user biases",
+   "source": "J Gen Intern Med · 2011"
+  },
+  {
+   "text": "Ray WA. Evaluating medication effects outside of clinical trials: new-user designs. *Am J Epidemiol*. 2003;158(9):915-920.",
+   "doi": "10.1093/aje/kwg231",
+   "title": "New-user designs",
+   "source": "Am J Epidemiol · 2003"
+  },
+  {
+   "text": "Austin PC. An introduction to propensity score methods for reducing the effects of confounding in observational studies. *Multivariate Behav Res*. 2011;46(3):399-424.",
+   "doi": "10.1080/00273171.2011.568786",
+   "title": "Propensity score methods",
+   "source": "Multivariate Behav Res · 2011"
+  },
+  {
+   "text": "VanderWeele TJ, Ding P. Sensitivity analysis in observational research: introducing the E-value. *Ann Intern Med*. 2017;167(4):268-274.",
+   "doi": "10.7326/M16-2607",
+   "title": "The E-value",
+   "source": "Ann Intern Med · 2017"
+  },
+  {
+   "text": "Hernán MA, Robins JM. Using big data to emulate a target trial when a randomized trial is not available. *Am J Epidemiol*. 2016;183(8):758-764.",
+   "doi": "10.1093/aje/kwv254",
+   "title": "Target trial emulation",
+   "source": "Am J Epidemiol · 2016"
+  },
+  {
+   "text": "Sterne JAC, Savović J, Page MJ, et al. RoB 2: a revised tool for assessing risk of bias in randomised trials. *BMJ*. 2019;366:l4898.",
+   "doi": "10.1136/bmj.l4898",
+   "title": "RoB 2",
+   "source": "BMJ · 2019"
+  },
+  {
+   "text": "Sterne JA, Hernán MA, Reeves BC, et al. ROBINS-I: a tool for assessing risk of bias in non-randomised studies of interventions. *BMJ*. 2016;355:i4919.",
+   "doi": "10.1136/bmj.i4919",
+   "title": "ROBINS-I",
+   "source": "BMJ · 2016"
+  },
+  {
+   "text": "Schulz KF, Chalmers I, Hayes RJ, Altman DG. Empirical evidence of bias: dimensions of methodological quality associated with estimates of treatment effects in controlled trials. *JAMA*. 1995;273(5):408-412.",
+   "doi": "10.1001/jama.1995.03520290060030",
+   "title": "Empirical evidence of bias",
+   "source": "JAMA · 1995"
+  },
+  {
+   "text": "Concato J, Shah N, Horwitz RI. Randomized, controlled trials, observational studies, and the hierarchy of research designs. *N Engl J Med*. 2000;342(25):1887-1892.",
+   "doi": "10.1056/NEJM200006223422507",
+   "title": "RCTs and observational studies",
+   "source": "N Engl J Med · 2000"
+  },
+  {
+   "text": "Writing Group for the Women's Health Initiative Investigators. Risks and benefits of estrogen plus progestin in healthy postmenopausal women: principal results from the Women's Health Initiative randomized controlled trial. *JAMA*. 2002;288(3):321-333.",
+   "doi": "10.1001/jama.288.3.321",
+   "title": "Women's Health Initiative",
+   "source": "JAMA · 2002"
+  },
+  {
+   "text": "Dwan K, Altman DG, Arnaiz JA, et al. Systematic review of the empirical evidence of study publication bias and outcome reporting bias. *PLoS One*. 2008;3(8):e3081.",
+   "doi": "10.1371/journal.pone.0003081",
+   "title": "Publication and outcome reporting bias",
+   "source": "PLoS One · 2008"
+  },
+  {
+   "text": "Hill AB. The environment and disease: association or causation? *Proc R Soc Med*. 1965;58:295-300.",
+   "doi": "10.1177/003591576505800503",
+   "title": "Association or causation",
+   "source": "Proc R Soc Med · 1965"
+  },
+  {
+   "text": "Dormuth CR, Patrick AR, Shrank WH, et al. Statin adherence and risk of accidents: a cautionary tale. *Circulation*. 2009;119(15):2051-2057.",
+   "doi": "10.1161/CIRCULATIONAHA.108.824151",
+   "title": "Statin adherence and accidents",
+   "source": "Circulation · 2009"
+  },
+  {
+   "text": "Hernán MA, Alonso A, Logan R, et al. Observational studies analyzed like randomized experiments: an application to postmenopausal hormone therapy and coronary heart disease. *Epidemiology*. 2008;19(6):766-779.",
+   "doi": "10.1097/EDE.0b013e3181875e61",
+   "title": "Observational data analysed like trials",
+   "source": "Epidemiology · 2008"
+  },
+  {
+   "text": "Hróbjartsson A, Thomsen ASS, Emanuelsson F, et al. Observer bias in randomised clinical trials with binary outcomes: systematic review of trials with both blinded and non-blinded outcome assessors. *BMJ*. 2012;344:e1119.",
+   "doi": "10.1136/bmj.e1119",
+   "title": "Observer bias in trials",
+   "source": "BMJ · 2012"
+  },
+  {
+   "text": "Wood L, Egger M, Gluud LL, et al. Empirical evidence of bias in treatment effect estimates in controlled trials with different interventions and outcomes: meta-epidemiological study. *BMJ*. 2008;336(7644):601-605.",
+   "doi": "10.1136/bmj.39465.451748.AD",
+   "title": "Empirical evidence of bias",
+   "source": "BMJ · 2008"
+  }
+ ],
+ "glossary": {
+  "bias": [
+   "Bias",
+   "Systematic error that distorts a study result in a consistent direction.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "confounding": [
+   "Confounding",
+   "Distortion of an exposure-outcome association by a third factor linked to both.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "confounder": [
+   "Confounder",
+   "Common cause of exposure and outcome that is not on the causal path.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "effect modification": [
+   "Effect modification",
+   "Real variation of the effect across levels of another factor.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "mediator": [
+   "Mediator",
+   "Variable on the causal path between exposure and outcome.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "collider": [
+   "Collider",
+   "Variable caused by both exposure and outcome; adjusting for it creates bias.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "selection bias": [
+   "Selection bias",
+   "Systematic differences between groups arising from who enters or stays in the study.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "information bias": [
+   "Information bias",
+   "Error in measuring exposure, outcome or covariates.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "misclassification": [
+   "Misclassification",
+   "Assigning a person to the wrong exposure or outcome category.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "recall bias": [
+   "Recall bias",
+   "Differences in how well cases and controls remember past exposure.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "detection bias": [
+   "Detection bias",
+   "Outcomes found more often in one group because it is examined more or differently.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "confounding by indication": [
+   "Confounding by indication",
+   "Prescribing reason that also affects outcome, distorting drug-effect estimates.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "healthy user bias": [
+   "Healthy-user bias",
+   "People who take preventive drugs tend to have healthier habits and outcomes.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "immortal time bias": [
+   "Immortal time bias",
+   "Treated-group follow-up includes a period when the outcome could not occur.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "prevalent-user bias": [
+   "Prevalent-user bias",
+   "Study of long-term users only, who are survivors of early adverse effects.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "propensity score": [
+   "Propensity score",
+   "Probability of receiving treatment given measured covariates; used to balance groups.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "e-value": [
+   "E-value",
+   "Strength of unmeasured confounding needed to explain away an observed risk ratio.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "allocation concealment": [
+   "Allocation concealment",
+   "Keeping the next assignment hidden from those enrolling participants.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "blinding": [
+   "Blinding",
+   "Hiding treatment assignment from participants, clinicians or assessors.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "intention-to-treat": [
+   "Intention-to-treat analysis",
+   "Analysing participants in the groups they were randomized to.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "publication bias": [
+   "Publication bias",
+   "Results that are positive are more likely to be published.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "residual confounding": [
+   "Residual confounding",
+   "Confounding left after adjustment because of unmeasured or poorly measured factors.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "target trial emulation": [
+   "Target trial emulation",
+   "Designing an observational analysis to mimic the protocol of an ideal randomized trial.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "internal validity": [
+   "Internal validity",
+   "Whether the result is correct for the people studied.",
+   "Pharmacy › Drug information and literature evaluation"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "bias",
+  "confounding",
+  "confounders",
+  "selection bias",
+  "information bias",
+  "recall bias",
+  "immortal time bias",
+  "residual confounding",
+  "E-value",
+  "internal validity"
+ ]
+}

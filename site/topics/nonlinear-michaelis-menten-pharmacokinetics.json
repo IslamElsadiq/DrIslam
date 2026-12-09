@@ -1,0 +1,1044 @@
+{
+ "title": "Nonlinear Michaelis-Menten pharmacokinetics",
+ "category": [
+  "Pharmacy",
+  "Pharmacokinetics and TDM"
+ ],
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Most drugs have linear kinetics: double the dose and the concentration doubles. Some drugs have saturable (Michaelis-Menten) elimination: at low concentrations the liver clears a fixed fraction, but when the enzyme fills up, clearance falls and concentration rises more than the dose does {1, 2}."
+    },
+    {
+     "p": "Phenytoin is the classic example. Near the top of its therapeutic range, a small dose increase can produce a large rise in concentration and toxicity. Half-life is not constant: it gets longer as the concentration goes up, so steady state takes days to weeks {2, 3}."
+    },
+    {
+     "p": "Two parameters describe elimination: Vmax (maximum elimination rate) and Km (the concentration at half of Vmax). With them, the steady-state concentration for a daily dose is Css = Km x R / (Vmax - R), and the dose for a target concentration is R = Vmax x Css / (Km + Css) {2, 3, 4}."
+    },
+    {
+     "p": "The pharmacist estimates Vmax from one or two steady-state levels, adjusts in small steps, corrects total levels for low albumin, watches interactions and genetics, and avoids checking levels before steady state. Related pages: [[one-compartment model|one-compartment model]], [[phenytoin and fosphenytoin|phenytoin and fosphenytoin]] and [[epilepsy pharmacotherapy|epilepsy pharmacotherapy]]."
+    },
+    {
+     "mindmap": {
+      "root": "Nonlinear (Michaelis-Menten) kinetics",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Linear versus saturable",
+         "Vmax and Km"
+        ]
+       },
+       {
+        "t": "Equations",
+        "s": "equations",
+        "c": [
+         "Css = Km x R / (Vmax - R)",
+         "Clearance and half-life"
+        ]
+       },
+       {
+        "t": "Causes",
+        "s": "causes",
+        "c": [
+         "Elimination, binding, absorption",
+         "Time-dependent changes"
+        ]
+       },
+       {
+        "t": "Phenytoin",
+        "s": "phenytoin",
+        "c": [
+         "Parameters and salt factor",
+         "Loading, TDM, free level"
+        ]
+       },
+       {
+        "t": "Worked examples",
+        "s": "examples",
+        "c": [
+         "Dose for a target level",
+         "Two-level method"
+        ]
+       },
+       {
+        "t": "Special groups",
+        "s": "special",
+        "c": [
+         "Albumin, pregnancy, children",
+         "Genetics, interactions"
+        ]
+       },
+       {
+        "t": "Monitoring",
+        "s": "monitoring",
+        "c": [
+         "Steady state timing",
+         "Small dose steps"
+        ]
+       },
+       {
+        "t": "On-call",
+        "s": "acute",
+        "c": [
+         "Toxicity",
+         "Loading in status epilepticus"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Methods, limits",
+         "Controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Linear (first-order) kinetics:** clearance and half-life stay constant; concentration is proportional to dose",
+      "**Nonlinear (saturable) kinetics:** clearance falls as concentration rises; concentration is not proportional to dose",
+      "**Vmax:** the maximum rate at which the body can eliminate the drug (mg per day)",
+      "**Km:** the concentration at which elimination runs at half of Vmax (mg/L)",
+      "**Zero-order:** the limit when concentration is far above Km; a constant amount is eliminated per time (as with ethanol at usual concentrations)",
+      "**Origin:** enzyme kinetics of Michaelis and Menten, first described in 1913 {1}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "The three zones"
+    },
+    {
+     "table": {
+      "cols": [
+       "Behaviour",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Far below Km",
+        "cells": [
+         "Almost first-order",
+         "Clearance about Vmax/Km; half-life stable"
+        ]
+       },
+       {
+        "label": "Near Km",
+        "cells": [
+         "Mixed",
+         "Clearance falling; concentration rising faster than dose"
+        ]
+       },
+       {
+        "label": "Far above Km",
+        "cells": [
+         "Almost zero-order",
+         "Elimination near Vmax; half-life long; risk of accumulation"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2
+      ],
+      "label": "Concentration"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Think of a bus with a fixed number of seats. A few passengers board quickly, but once the bus is full, more people just queue. Enzymes are the seats, drug molecules the passengers."
+     }
+    }
+   ]
+  },
+  {
+   "id": "equations",
+   "title": "Equations",
+   "blocks": [
+    {
+     "h": "Core equations {2, 3}"
+    },
+    {
+     "ul": [
+      "**Elimination rate:** Vmax x C / (Km + C)",
+      "**Clearance:** CL = Vmax / (Km + C); it falls as C rises",
+      "**Half-life:** t1/2 = 0.693 x V x (Km + C) / Vmax; it lengthens as C rises",
+      "**Steady-state dosing rate:** R = Vmax x Css / (Km + Css)",
+      "**Steady-state concentration:** Css = Km x R / (Vmax - R)",
+      "**Dosing rate** R = S x F x Dose / tau, with salt factor S and bioavailability F",
+      "**If R approaches Vmax:** Css rises steeply",
+      "**If R is at or above Vmax:** no steady state; the drug accumulates without limit"
+     ]
+    },
+    {
+     "h": "Linear form for two steady-state levels {3, 4}"
+    },
+    {
+     "ul": [
+      "R = Vmax - Km x (R / Css)",
+      "With two doses and levels: Km = (R1 - R2) / (R2/C2 - R1/C1)",
+      "Then Vmax = R1 + Km x R1/C1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "The curve bends sharply upward as the dose approaches Vmax. The last 10% of dose can produce half of the rise in concentration."
+     }
+    }
+   ]
+  },
+  {
+   "id": "causes",
+   "title": "Causes of nonlinear kinetics",
+   "blocks": [
+    {
+     "h": "Sources and examples {2, 9, 10, 11, 12}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Effect",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "Saturable metabolism",
+        "cells": [
+         "Concentration rises more than dose",
+         "Phenytoin; ethanol; salicylate at high dose"
+        ]
+       },
+       {
+        "label": "Saturable absorption",
+        "cells": [
+         "Bioavailability falls as dose rises",
+         "Gabapentin"
+        ]
+       },
+       {
+        "label": "Saturable protein binding",
+        "cells": [
+         "Free fraction rises with concentration; total level rises less than expected",
+         "Valproate"
+        ]
+       },
+       {
+        "label": "Saturable distribution into solubilising vehicle",
+        "cells": [
+         "Nonlinear exposure",
+         "Paclitaxel (Cremophor)"
+        ]
+       },
+       {
+        "label": "Autoinduction (time-dependent, not Michaelis-Menten)",
+        "cells": [
+         "Clearance rises over weeks",
+         "Carbamazepine"
+        ]
+       },
+       {
+        "label": "Saturable renal transport",
+        "cells": [
+         "Clearance changes with concentration",
+         "Some drugs with active secretion"
+        ]
+       }
+      ],
+      "cite": [
+       2,
+       9,
+       10,
+       11,
+       12
+      ],
+      "label": "Mechanism"
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "ul": [
+      "**Gabapentin:** per label, bioavailability falls from about 60% at 900 mg/day to about 27% at 4800 mg/day {11}",
+      "**Salicylate:** elimination saturates, so half-life is short at low doses and much longer in overdose {10}",
+      "**Valproate:** total level less than proportional to dose; free fraction up, so use free level when binding is altered {12}",
+      "**How to suspect it:** dose-normalised level changes with dose; half-life changes with dose"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phenytoin",
+   "title": "Phenytoin",
+   "blocks": [
+    {
+     "h": "Parameters and dosing {2, 3, 5}"
+    },
+    {
+     "ul": [
+      "**Typical population values often quoted:** Vmax about 7 mg/kg/day; Km about 4 mg/L; individual values vary several-fold",
+      "**Salt factor S:** phenytoin sodium (capsules, injection) 0.92; phenytoin acid (chewable tablets, suspension) 1.0",
+      [
+       "100 mg of phenytoin sodium is 92 mg of phenytoin acid",
+       "Changing between forms changes the dose given by about 8%"
+      ],
+      "**Fosphenytoin:** dosed in phenytoin equivalents (PE); 1 mg PE equals 1 mg phenytoin sodium",
+      "**Therapeutic range:** total 10 to 20 mg/L; free 1 to 2 mg/L {5}",
+      "**Half-life:** about 22 hours on average (range about 7 to 42 hours), longer at higher concentrations",
+      "**Time to steady state:** about 1 to 2 weeks or longer; per local protocol",
+      "**Toxicity pattern:** nystagmus, then ataxia, then confusion and lethargy as the level rises"
+     ]
+    },
+    {
+     "h": "Loading doses {6}"
+    },
+    {
+     "ul": [
+      "**Status epilepticus:** fosphenytoin 20 mg PE/kg (max 1500 mg PE) at up to 150 mg PE/min; or phenytoin 20 mg/kg (max 1500 mg) at up to 50 mg/min",
+      "**Monitoring:** ECG and blood pressure during the infusion",
+      "**Phenytoin injection:** alkaline; extravasation and purple glove syndrome; use a large vein",
+      "**Fosphenytoin:** less irritating; the conversion to phenytoin takes minutes, so free levels are low at first"
+     ]
+    },
+    {
+     "h": "Maintenance and changes"
+    },
+    {
+     "ul": [
+      "**Move in small steps** because Css rises steeply near Vmax",
+      "**Per local protocol:** smaller increments when the level is already near the upper half of the range",
+      "**Do not recheck before about steady state** unless toxicity is suspected",
+      "**Trough levels** are used for routine TDM"
+     ],
+     "cite": [
+      2,
+      3,
+      5
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Phenytoin TDM decision",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Total phenytoin level received"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Albumin low, renal failure, or critical illness?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "test",
+        "t": "Measure a free level",
+        "items": [
+         "Or correct total (normal kidneys)",
+         "Sheiner-Tozer is a screen only"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "At steady state?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Level may mislead",
+        "items": [
+         "Recheck at about 1 to 2 weeks",
+         "Unless toxic or seizing"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Level in range and seizure-free?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "ok",
+        "t": "Continue same dose",
+        "items": [
+         "Document level and timing"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Adjust in small steps",
+        "items": [
+         "Estimate Vmax; predict Css",
+         "Recheck after steady state"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "caption": "Corrected or free levels guide dose changes in hypoalbuminemia. Equations are screens, not substitutes for a measured free level in critical illness.",
+      "cite": [
+       2,
+       5,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "examples",
+   "title": "Worked examples",
+   "blocks": [
+    {
+     "h": "Example 1: dose for a target level (Vmax from one level) {3}"
+    },
+    {
+     "ul": [
+      "**Patient:** 70 kg, phenytoin sodium 300 mg/day, trough 8 mg/L at steady state; target 15 mg/L",
+      "**Rate in phenytoin:** R = 300 x 0.92 = 276 mg/day",
+      "**Assume Km = 4 mg/L,** then Vmax = R x (Km + C) / C = 276 x 12 / 8 = 414 mg/day",
+      "**Dose for 15 mg/L:** R' = 414 x 15 / (4 + 15) = 327 mg/day phenytoin",
+      "**As sodium salt:** 327 / 0.92 = 355 mg/day; a practical dose is 350 mg/day (predicted Css about 14 mg/L)"
+     ]
+    },
+    {
+     "h": "Dose against concentration for the same patient (Vmax 414, Km 4)"
+    },
+    {
+     "table": {
+      "cols": [
+       "Phenytoin rate",
+       "Predicted Css (mg/L)"
+      ],
+      "rows": [
+       {
+        "label": "200 mg/day",
+        "cells": [
+         "184 mg/day",
+         "3.2"
+        ]
+       },
+       {
+        "label": "250 mg/day",
+        "cells": [
+         "230 mg/day",
+         "5.0"
+        ]
+       },
+       {
+        "label": "300 mg/day",
+        "cells": [
+         "276 mg/day",
+         "8.0"
+        ]
+       },
+       {
+        "label": "325 mg/day",
+        "cells": [
+         "299 mg/day",
+         "10.4"
+        ]
+       },
+       {
+        "label": "350 mg/day",
+        "cells": [
+         "322 mg/day",
+         "14.0"
+        ]
+       },
+       {
+        "label": "375 mg/day",
+        "cells": [
+         "345 mg/day",
+         "20.0"
+        ]
+       },
+       {
+        "label": "400 mg/day",
+        "cells": [
+         "368 mg/day",
+         "32.0"
+        ]
+       }
+      ],
+      "cite": [
+       2,
+       3
+      ],
+      "label": "Dose (sodium salt)"
+     }
+    },
+    {
+     "p": "A rise from 350 to 400 mg/day (about 14%) moves the predicted level from about 14 mg/L to about 32 mg/L, in the toxic range. Use small steps."
+    },
+    {
+     "h": "Example 2: two steady-state levels {4}"
+    },
+    {
+     "ul": [
+      "**Data:** 276 mg/day gives 8 mg/L; 322 mg/day (350 mg sodium) gives 14 mg/L",
+      "**Km** = (276 - 322) / (322/14 - 276/8) = -46 / (23.0 - 34.5) = 4.0 mg/L",
+      "**Vmax** = 276 + 4.0 x 276/8 = 414 mg/day",
+      "**This replaces the assumed population Km** with the patient's own"
+     ]
+    },
+    {
+     "h": "Example 3: albumin correction (screen only) {8}"
+    },
+    {
+     "ul": [
+      "**Equation (normal renal function):** Cnormal = Cobserved / (0.2 x albumin g/dL + 0.1)",
+      "**Patient:** total 6 mg/L, albumin 2.0 g/dL",
+      "**Result:** 6 / (0.4 + 0.1) = 12 mg/L; the patient is within the 10 to 20 mg/L range",
+      "**Caution:** the equation performs poorly in critical illness and uremia; measure a free level {8}"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient on phenytoin sodium 300 mg/day has a steady-state trough of 8 mg/L (Km assumed 4 mg/L). The target is 15 mg/L. Which new daily dose (sodium salt) is closest?",
+      "options": [
+       "300 mg",
+       "400 mg",
+       "350 mg",
+       "450 mg",
+       "500 mg"
+      ],
+      "a": 2,
+      "why": "R = 276 mg/day phenytoin; Vmax = 276 x 12 / 8 = 414. R' = 414 x 15 / 19 = 327 mg/day phenytoin = 355 mg sodium. A dose of 400 mg would give a predicted level of about 32 mg/L.",
+      "cite": [
+       3
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient's total phenytoin level is 6 mg/L with albumin 2.0 g/dL and normal kidney function. He has not seized. What is the best interpretation?",
+      "options": [
+       "Corrected level about 12 mg/L, in range; do not increase on this value alone; consider a free level",
+       "Subtherapeutic; increase the dose by 100 mg",
+       "Toxic; hold doses",
+       "Unmeasurable",
+       "Switch to fosphenytoin"
+      ],
+      "a": 0,
+      "why": "Hypoalbuminemia increases the free fraction, so a low total level can hide a therapeutic free level. Sheiner-Tozer gives 6 / 0.5 = 12 mg/L. A free level is the best check.",
+      "cite": [
+       5,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special populations and interactions",
+   "blocks": [
+    {
+     "ul": [
+      "**Hypoalbuminemia, uremia, critical illness:** free fraction rises; use free levels {5, 8}",
+      "**Pregnancy:** free fraction and clearance change; monitor free levels",
+      "**Children and neonates:** parameters differ with age; per local protocol",
+      "**Older adults:** lower Vmax often; start low",
+      "**CYP2C9 variants:** poor metabolisers have lower Vmax; CPIC advises lower maintenance dose with TDM {7}",
+      "**HLA-B∗15:02:** avoid phenytoin if alternatives exist (risk of severe skin reactions) {7}",
+      "**Inhibitors of CYP2C9 or CYP2C19** (amiodarone, fluconazole, metronidazole, isoniazid, valproate): levels can rise sharply because of saturable elimination",
+      "**Inducers** (rifampin, carbamazepine, chronic alcohol): levels fall",
+      "**Enteral feeds** reduce absorption; separate doses per local protocol",
+      "**Fosphenytoin:** do not use total phenytoin level soon after infusion; conversion is not complete"
+     ],
+     "cite": [
+      5,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "Monitoring",
+   "blocks": [
+    {
+     "ul": [
+      "**Trough level** at steady state; note time of last dose and sampling time",
+      "**Free level** when albumin is low or binding altered",
+      "**Seizure frequency and toxicity** (nystagmus, ataxia, cognition)",
+      "**Albumin and renal function**",
+      "**Interactions** whenever a drug is added or stopped",
+      "**Bone, folate, gums, skin, liver** over long-term therapy",
+      "**ECG and blood pressure** with IV loading"
+     ],
+     "cite": [
+      5
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Nystagmus, ataxia or drowsiness on phenytoin",
+      "Rising level after a small dose increase",
+      "Hypotension or arrhythmia during an IV load",
+      "Seizures with a low total level and low albumin",
+      "New interacting drug (azole, amiodarone, metronidazole)"
+     ]
+    },
+    {
+     "h": "Actions"
+    },
+    {
+     "ul": [
+      "**Suspected toxicity:** hold the next dose, send total and free levels, give supportive care; there is no antidote",
+      "**Recovery is slow:** elimination is saturable, so toxicity can last days",
+      "**Status epilepticus:** per local protocol; first-line benzodiazepine, then fosphenytoin 20 mg PE/kg or alternatives {6}",
+      "**IV load:** run at or below the maximum rate; continuous ECG and BP; slow down for hypotension",
+      "**Pitfall:** do not raise the dose because of a low total level without checking albumin or a free level {5, 8}",
+      "**Pitfall:** a level taken a few days after a dose change is not at steady state",
+      "**Who to call:** neurology; poison centre or clinical pharmacology for overdose"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am, ask for the albumin before acting on a low total phenytoin level, and never add 100 mg to a patient whose level is already near 15 mg/L."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient on phenytoin 300 mg/day (level 14 mg/L) continues to have seizures. The resident orders 400 mg/day. What is the best pharmacist recommendation?",
+      "options": [
+       "Approve; seizures need a higher dose",
+       "Reduce to 200 mg/day",
+       "Switch to the acid form without a dose change",
+       "Increase in a small step (for example 30 to 50 mg/day), recheck after steady state, and look for causes such as adherence and interactions",
+       "Check a level at 24 hours"
+      ],
+      "a": 3,
+      "why": "Near the top of the range, elimination is close to saturation, so a 33% dose increase can produce a toxic level. Small steps and a recheck at steady state are safer. Verifying adherence and interacting drugs is part of the workup.",
+      "cite": [
+       2,
+       3,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key sources, methods and controversies",
+   "blocks": [
+    {
+     "h": "Methods and sources"
+    },
+    {
+     "table": {
+      "cols": [
+       "Contribution"
+      ],
+      "rows": [
+       {
+        "label": "Michaelis and Menten, 1913 {1}",
+        "cells": [
+         "The rate equation behind Vmax and Km"
+        ]
+       },
+       {
+        "label": "Richens review {2}",
+        "cells": [
+         "Phenytoin kinetics: saturable metabolism, dose-level relationship"
+        ]
+       },
+       {
+        "label": "Ludden et al. {3}",
+        "cells": [
+         "Dose individualisation using Km and Vmax"
+        ]
+       },
+       {
+        "label": "Mullen method {4}",
+        "cells": [
+         "Technique for dose individualisation from two levels"
+        ]
+       },
+       {
+        "label": "ILAE TDM guidance {5}",
+        "cells": [
+         "Reference ranges; when to take free levels"
+        ]
+       },
+       {
+        "label": "AES guideline {6}",
+        "cells": [
+         "Loading doses and rates in status epilepticus"
+        ]
+       },
+       {
+        "label": "CPIC guideline {7}",
+        "cells": [
+         "CYP2C9 and HLA-B genotype recommendations"
+        ]
+       },
+       {
+        "label": "Sheiner-Tozer review {8}",
+        "cells": [
+         "Accuracy of albumin correction"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "label": "Source"
+     }
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Fixed population Km versus estimating it from data:** a wrong assumed Km can mislead",
+      "**Free level versus corrected total:** corrected values are unreliable in critical illness {8}",
+      "**Bayesian software versus manual methods:** better with sparse data; needs validated models",
+      "**Role of phenytoin itself:** many centres now prefer newer agents for first-line use, per local protocol"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Level rises more than dose",
+        "Saturable (Michaelis-Menten) elimination"
+       ],
+       [
+        "Half-life lengthens as concentration rises",
+        "Michaelis-Menten behaviour (phenytoin)"
+       ],
+       [
+        "Css formula",
+        "Css = Km x R / (Vmax - R)"
+       ],
+       [
+        "Dose for target",
+        "R = Vmax x Css / (Km + Css)"
+       ],
+       [
+        "Phenytoin salt factor",
+        "0.92 for sodium salt; 1.0 for acid"
+       ],
+       [
+        "Phenytoin range",
+        "Total 10–20 mg/L; free 1–2 mg/L"
+       ],
+       [
+        "Low albumin, normal kidneys",
+        "Corrected = observed / (0.2 x albumin + 0.1); better, measure free"
+       ],
+       [
+        "Status epilepticus load",
+        "Fosphenytoin 20 mg PE/kg at up to 150 mg PE/min"
+       ],
+       [
+        "Level after 3 days of a new dose",
+        "Not at steady state; do not adjust unless toxic"
+       ],
+       [
+        "Level 14 mg/L, seizures",
+        "Small dose step (not 100 mg), check interactions and adherence"
+       ],
+       [
+        "CYP2C9 poor metaboliser",
+        "Lower maintenance dose with TDM"
+       ]
+      ],
+      "cite": [
+       2,
+       3,
+       5,
+       6,
+       7,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^Phenytoin^^ shows saturable kinetics; **zero-order** at high levels {2}",
+      "**Css** rises disproportionately with dose; **t1/2** lengthens as C rises {2, 3}",
+      "**Salt factor** 0.92 for phenytoin sodium {2}",
+      "**Sheiner-Tozer:** Cnormal = Cobs / (0.2 x albumin + 0.1) in normal renal function {8}",
+      "**Free phenytoin** is the active fraction; range 1–2 mg/L {5}",
+      "**Dose steps** must be small near the upper range",
+      "**Ethanol,** high-dose **salicylate** and **paclitaxel** also show nonlinear kinetics {9, 10}",
+      "**Gabapentin** has saturable absorption; **valproate** has saturable binding {11, 12}",
+      "**CYP2C9** and **HLA-B∗15:02** testing for phenytoin {7}"
+     ],
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Johnson KA, Goody RS. The Original Michaelis Constant: Translation of the 1913 Michaelis–Menten Paper. *Biochemistry*. 2011;50(39):8264-8269.",
+   "doi": "10.1021/bi201284u",
+   "title": "Original Michaelis-Menten paper (translation)",
+   "source": "Biochemistry · 2011"
+  },
+  {
+   "text": "Richens A. Clinical Pharmacokinetics of Phenytoin. *Clinical Pharmacokinetics*. 1979;4(3):153-169.",
+   "doi": "10.2165/00003088-197904030-00001",
+   "title": "Clinical pharmacokinetics of phenytoin",
+   "source": "Clinical Pharmacokinetics · 1979"
+  },
+  {
+   "text": "Ludden TM, Allen JP, Valutsky WA, Vicuna AV, Nappi JM, Hoffman SF, et al. Individualization of phenytoin dosage regimens. *Clinical Pharmacology & Therapeutics*. 1977;21(3):287-293.",
+   "doi": "10.1002/cpt1977213287",
+   "title": "Individualization of phenytoin dosage",
+   "source": "Clinical Pharmacology & Therapeutics · 1977"
+  },
+  {
+   "text": "Mullen PW. Optimal phenytoin therapy: A new technique for individualizing dosage. *Clinical Pharmacology & Therapeutics*. 1978;23(2):228-232.",
+   "doi": "10.1002/cpt1978232228",
+   "title": "Optimal phenytoin therapy technique",
+   "source": "Clinical Pharmacology & Therapeutics · 1978"
+  },
+  {
+   "text": "Patsalos PN, Berry DJ, Bourgeois BFD, Cloyd JC, Glauser TA, Johannessen SI, et al. Antiepileptic drugs—best practice guidelines for therapeutic drug monitoring: A position paper by the subcommission on therapeutic drug monitoring, ILAE Commission on Therapeutic Strategies. *Epilepsia*. 2008;49(7):1239-1276.",
+   "doi": "10.1111/j.1528-1167.2008.01561.x",
+   "title": "ILAE antiepileptic drug TDM guidance",
+   "source": "Epilepsia · 2008"
+  },
+  {
+   "text": "Glauser T, Shinnar S, Gloss D, Alldredge B, Arya R, Bainbridge J, et al. Evidence-Based Guideline: Treatment of Convulsive Status Epilepticus in Children and Adults: Report of the Guideline Committee of the American Epilepsy Society. *Epilepsy Currents*. 2016;16(1):48-61.",
+   "doi": "10.5698/1535-7597-16.1.48",
+   "title": "AES status epilepticus guideline",
+   "source": "Epilepsy Currents · 2016"
+  },
+  {
+   "text": "Karnes JH, Rettie AE, Somogyi AA, Huddart R, Fohner AE, Formea CM, et al. Clinical Pharmacogenetics Implementation Consortium (CPIC) Guideline for CYP2C9 and HLA‐B Genotypes and Phenytoin Dosing: 2020 Update. *Clinical Pharmacology & Therapeutics*. 2020;109(2):302-309.",
+   "doi": "10.1002/cpt.2008",
+   "title": "CPIC CYP2C9 HLA-B phenytoin",
+   "source": "Clinical Pharmacology & Therapeutics · 2020"
+  },
+  {
+   "text": "Kiang TKL, Ensom MHH. A Comprehensive Review on the Predictive Performance of the Sheiner-Tozer and Derivative Equations for the Correction of Phenytoin Concentrations. *Annals of Pharmacotherapy*. 2016;50(4):311-325.",
+   "doi": "10.1177/1060028016628166",
+   "title": "Sheiner-Tozer performance review",
+   "source": "Annals of Pharmacotherapy · 2016"
+  },
+  {
+   "text": "Gianni L, Kearns CM, Giani A, Capri G, Viganó L, Lacatelli A, et al. Nonlinear pharmacokinetics and metabolism of paclitaxel and its pharmacokinetic/pharmacodynamic relationships in humans. *Journal of Clinical Oncology*. 1995;13(1):180-190.",
+   "doi": "10.1200/JCO.1995.13.1.180",
+   "title": "Nonlinear paclitaxel kinetics",
+   "source": "Journal of Clinical Oncology · 1995"
+  },
+  {
+   "text": "Levy G. Pharmacokinetics of Salicylate Elimination in Man. *Journal of Pharmaceutical Sciences*. 1965;54(7):959-967.",
+   "doi": "10.1002/jps.2600540703",
+   "title": "Salicylate elimination kinetics",
+   "source": "Journal of Pharmaceutical Sciences · 1965"
+  },
+  {
+   "text": "Bockbrader HN, Wesche D, Miller R, Chapel S, Janiczek N, Burger P. A Comparison of the Pharmacokinetics and Pharmacodynamics of Pregabalin and Gabapentin. *Clinical Pharmacokinetics*. 2010;49(10):661-669.",
+   "doi": "10.2165/11536200-000000000-00000",
+   "title": "Gabapentin saturable absorption",
+   "source": "Clinical Pharmacokinetics · 2010"
+  },
+  {
+   "text": "Bowdle TA, Patel IH, Levy RH, Wilensky AJ. Valproic acid dosage and plasma protein binding and clearance. *Clinical Pharmacology and Therapeutics*. 1980;28(4):486-492.",
+   "doi": "10.1038/clpt.1980.192",
+   "title": "Valproate binding and clearance",
+   "source": "Clinical Pharmacology and Therapeutics · 1980"
+  }
+ ],
+ "glossary": {
+  "one-compartment model": [
+   "One-compartment pharmacokinetic model",
+   "Simple model with one pool; see the page One-compartment pharmacokinetic model.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "phenytoin and fosphenytoin": [
+   "Phenytoin and fosphenytoin",
+   "Sodium-channel antiepileptic with saturable kinetics; see the page Phenytoin and fosphenytoin.",
+   "Pharmacology › Neurologic and psychiatric drugs"
+  ],
+  "epilepsy pharmacotherapy": [
+   "Epilepsy pharmacotherapy",
+   "Drug choice, dosing and monitoring in epilepsy; see the page of the same name.",
+   "Pharmacy › Neurology pharmacotherapy"
+  ],
+  "vmax": [
+   "Vmax",
+   "Maximum elimination rate when the enzyme is saturated.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "km": [
+   "Km",
+   "Concentration at which elimination is half of Vmax.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "zero-order": [
+   "Zero-order elimination",
+   "A constant amount is removed per time regardless of concentration.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "salt factor": [
+   "Salt factor (S)",
+   "Fraction of a salt form that is the active drug, for example 0.92 for phenytoin sodium.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "free fraction": [
+   "Free fraction",
+   "Share of drug not bound to protein; it is the active part.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "steady state": [
+   "Steady state",
+   "Dosing rate equals elimination rate; concentration stays stable between doses.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "pe": [
+   "Phenytoin equivalents",
+   "Fosphenytoin dose units; 1 mg PE equals 1 mg phenytoin sodium.",
+   "Pharmacy › Neurology pharmacotherapy"
+  ],
+  "cyp2c9": [
+   "CYP2C9",
+   "Main enzyme metabolising phenytoin; variants lower Vmax.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "autoinduction": [
+   "Autoinduction",
+   "Drug increases its own metabolism over time, as with carbamazepine.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ]
+ },
+ "aliases": [
+  "Michaelis-Menten",
+  "saturable kinetics",
+  "nonlinear pharmacokinetics",
+  "zero-order elimination",
+  "phenytoin dosing",
+  "Vmax Km",
+  "HLA-B*15:02"
+ ]
+}

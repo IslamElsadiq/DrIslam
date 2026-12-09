@@ -1,0 +1,523 @@
+{
+  "title": "Biostatistics for pharmacists: p-values, confidence intervals, and power",
+  "aliases": [
+    "Biostatistics",
+    "P-value",
+    "Confidence interval",
+    "Statistical power",
+    "Type I and II error",
+    "Hypothesis testing"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmacy practice, ethics and evidence appraisal"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "Biostatistical literacy enables clinical pharmacists to distinguish true pharmacotherapeutic effects from random sampling variability when evaluating drug trials, formulary dossiers, and clinical guidelines {1, 2}."
+        },
+        {
+          "p": "A ==[[p-value|p-value]]== quantifies how incompatible observed trial data are with the null hypothesis under a specified statistical model, but it does not measure the probability that a drug works or the clinical size of the benefit {1, 2}."
+        },
+        {
+          "p": "A ==95% [[confidence interval|confidence-interval]]== conveys both the point estimate of treatment effect and its precision, allowing clinicians to judge whether the entire plausible range is clinically meaningful {2, 3, 4}."
+        },
+        {
+          "p": "Adequate ==[[statistical power|statistical-power]]== (typically 80–90%) protects against false-negative conclusions ([[Type II error|type-ii-error]]), whereas multiplicity control prevents false-positive findings ([[Type I error|type-i-error]]) across secondary endpoints and subgroup analyses {2, 4, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "Biostatistics for Pharmacists",
+            "nodes": [
+              {
+                "t": "Hypotheses & Errors",
+                "s": "definitions",
+                "c": [
+                  "Null (H₀) vs alternative (H₁)",
+                  "Type I (α): false positive",
+                  "Type II (β): false negative"
+                ]
+              },
+              {
+                "t": "P-Values (ASA)",
+                "s": "p-values",
+                "c": [
+                  "Data compatibility with H₀",
+                  "Not P(H₀ true) or effect size",
+                  "Avoid bright-line p < 0.05"
+                ]
+              },
+              {
+                "t": "Confidence Intervals",
+                "s": "confidence-intervals",
+                "c": [
+                  "Magnitude plus precision",
+                  "Null = 0 (diff) or 1 (ratio)",
+                  "Narrower CI as n increases"
+                ]
+              },
+              {
+                "t": "Power & Sample Size",
+                "s": "power",
+                "c": [
+                  "Power = 1 − β (target ≥ 80%)",
+                  "Larger effect → smaller n",
+                  "Higher event rate → smaller n"
+                ]
+              },
+              {
+                "t": "Multiplicity & Tests",
+                "s": "test-selection",
+                "c": [
+                  "Parametric vs nonparametric",
+                  "Control familywise α inflation",
+                  "Prespecify subgroup analyses"
+                ]
+              },
+              {
+                "t": "Clinical Appraisal",
+                "s": "appraisal",
+                "c": [
+                  "Statistical ≠ clinical benefit",
+                  "Check wide CI for futility",
+                  "Verify trial registration"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Hypothesis testing and decision errors",
+      "blocks": [
+        {
+          "ul": [
+            "**Null hypothesis (H₀):** States that no true difference exists between treatment groups in the target population (e.g., mean blood pressure difference = 0 mm Hg, or relative risk = 1) {2}.",
+            "**Alternative hypothesis (H₁):** States that a true difference exists (two-sided: drug A ≠ drug B; one-sided: drug A > drug B). Superiority drug trials conventionally use two-sided testing at α = 0.05 {2, 4}.",
+            "**[[Type I error|type-i-error]] (α, false positive):** Rejecting H₀ when H₀ is actually true — concluding a drug is effective when it truly has no benefit. Standard pre-specified α is 0.05 (5% risk of false positive) {2, 5}.",
+            "**[[Type II error|type-ii-error]] (β, false negative):** Failing to reject H₀ when H₁ is actually true — missing a genuine drug effect, most often due to an underpowered sample size or lower-than-expected event rate. Standard β is 0.2 or 0.1 {2}.",
+            "**[[Statistical power|statistical-power]] (1 − β):** Probability that a study will detect a specified true treatment effect when one exists (typically 80% when β = 0.2, or 90% when β = 0.1) {2}."
+          ]
+        },
+        {
+          "table": {
+            "title": "2 × 2 decision matrix for hypothesis testing in pharmacotherapy trials",
+            "label": "Trial statistical decision",
+            "cols": [
+              "Truth: H₀ is true (No real drug effect)",
+              "Truth: H₁ is true (Real drug effect)"
+            ],
+            "rows": [
+              {
+                "label": "Reject H₀ (Claim statistically significant effect)",
+                "cells": [
+                  "==Type I error (α)== — False positive (approve ineffective drug) {2}",
+                  "Correct decision — ==Power (1 − β)== (true positive) {2}"
+                ]
+              },
+              {
+                "label": "Fail to reject H₀ (No significant effect shown)",
+                "cells": [
+                  "Correct decision (1 − α, true negative) {2}",
+                  "==Type II error (β)== — False negative (discard active drug) {2}"
+                ]
+              }
+            ],
+            "cite": [
+              2,
+              5
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Memory anchor: **Alpha (α) = False Alarm** (Type I error — crying wolf when the drug does nothing); **Beta (β) = Blind** (Type II error — being blind to a real drug benefit). Power is `1 − β` {2}."
+          }
+        },
+        {
+          "ul": [
+            "**Foundational mechanism of sampling error:** Even if an antihypertensive has zero true effect, random sampling produces a distribution of sample mean differences centered at 0; the tails beyond ±1.96 standard errors represent the 5% Type I error region under a normal sampling distribution {2, 3}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-values",
+      "title": "P-values: proper interpretation and common fallacies",
+      "blocks": [
+        {
+          "h": "ASA six principles on p-values",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "ul": [
+            "**Exact definition:** The ==[[p-value|p-value]]== is the probability, under a specified statistical model (including H₀ and all design assumptions), of observing a test statistic at least as extreme as the one actually observed {1, 2}.",
+            "**Measures compatibility, not truth:** Smaller p-values indicate greater statistical incompatibility between the data and the null model, assuming randomization, measurement, and reporting assumptions hold {1}.",
+            "**What a p-value is NOT**",
+            [
+              "^^Not the probability that H₀ is true^^ (e.g., p = 0.03 does NOT mean a 3% chance the drug is ineffective) {1, 2}.",
+              "^^Not the probability that results occurred by chance alone^^ {1, 2}.",
+              "^^Not a measure of clinical effect size or importance^^ — a massive trial (n = 50,000) can yield p < 0.001 for a trivial 0.5 mm Hg systolic blood pressure drop {1, 5}."
+            ],
+            "**No bright-line threshold:** Scientific and clinical formulary decisions should never rest solely on whether p crosses an arbitrary 0.05 cutoff; p = 0.049 and p = 0.051 carry virtually identical statistical evidence {1, 4}."
+          ]
+        },
+        {
+          "ul": [
+            "**NEJM statistical reporting standard:** Because unadjusted p-values across multiple secondary endpoints inflate false positives, NEJM guidelines require replacing p-values with point estimates and 95% confidence intervals when no formal multiplicity adjustment plan was prespecified {4}."
+          ],
+          "lv": [
+            "board",
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confidence-intervals",
+      "title": "Confidence intervals: estimation, precision, and clinical meaning",
+      "blocks": [
+        {
+          "ul": [
+            "**Frequentist definition:** A ==95% [[confidence interval|confidence-interval]]== is constructed by a procedure that, if repeated across infinitely many independent random samples from the same population, would capture the true population parameter in 95% of those intervals {2, 3}.",
+            "**Dual information conveyed:** Unlike a standalone p-value, a CI simultaneously reports the ==magnitude and direction== of the treatment effect (point estimate) and the ==precision== of that estimate (interval width) {3, 4}.",
+            "**Relation to the null value (at two-sided α = 0.05)**",
+            [
+              "**Difference measures (mean difference, ARR):** Null value is ==0==. If the 95% CI excludes 0, the result is statistically significant at p < 0.05 {3}.",
+              "**Ratio measures (RR, OR, HR):** Null value is ==1==. If the 95% CI excludes 1, the result is statistically significant at p < 0.05 {3}."
+            ],
+            "**Determinants of CI width:** Interval width narrows as sample size (n) or event count increases, narrows as outcome variability (SD) decreases, and widens when a higher confidence level (e.g., 99% vs 95%) is chosen {2, 3}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 245\" width=\"600\" role=\"img\" aria-label=\"Forest plot comparing four 95 percent confidence intervals against the null line and minimal clinically important difference\"><line x1=\"320\" y1=\"28\" x2=\"320\" y2=\"202\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"4,4\"/><line x1=\"210\" y1=\"28\" x2=\"210\" y2=\"202\" stroke=\"#16a34a\" stroke-width=\"1.6\" stroke-dasharray=\"3,3\"/><text x=\"320\" y=\"20\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Null (HR = 1)</text><text x=\"210\" y=\"20\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">MCID (HR = 0.8)</text><g data-tip=\"**Trial A (HR 0.68, 95% CI 0.58–0.79):** Entire CI is below both null (1) and MCID (0.8) — statistically significant AND definitively clinically meaningful.\"><text x=\"16\" y=\"62\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"600\">Trial A (Clear benefit)</text><line x1=\"130\" y1=\"58\" x2=\"202\" y2=\"58\" stroke=\"#16a34a\" stroke-width=\"2.6\"/><circle cx=\"166\" cy=\"58\" r=\"4.5\" fill=\"#16a34a\"/><text x=\"460\" y=\"62\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"600\">Stat + Clin Sig</text></g><g data-tip=\"**Trial B (HR 0.94, 95% CI 0.91–0.97):** Excludes 1 (p &lt; 0.001 due to huge sample size), but entire CI is worse than MCID — statistically significant yet clinically trivial.\"><text x=\"16\" y=\"104\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"600\">Trial B (Trivial effect)</text><line x1=\"272\" y1=\"100\" x2=\"306\" y2=\"100\" stroke=\"#ea580c\" stroke-width=\"2.6\"/><circle cx=\"289\" cy=\"100\" r=\"4.5\" fill=\"#ea580c\"/><text x=\"460\" y=\"104\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"600\">Stat Sig, Not Clin</text></g><g data-tip=\"**Trial C (HR 0.78, 95% CI 0.52–1.18):** Crosses 1 (p &gt; 0.05), but wide CI includes substantial benefit — underpowered (possible Type II error), NOT proof of no effect.\"><text x=\"16\" y=\"146\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"600\">Trial C (Underpowered)</text><line x1=\"110\" y1=\"142\" x2=\"375\" y2=\"142\" stroke=\"#2563eb\" stroke-width=\"2.6\"/><circle cx=\"198\" cy=\"142\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"460\" y=\"146\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"600\">Inconclusive</text></g><g data-tip=\"**Trial D (HR 1.02, 95% CI 0.96–1.08):** Narrow CI crossing 1 and excluding the MCID — strong evidence against a clinically meaningful benefit.\"><text x=\"16\" y=\"188\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"600\">Trial D (True null)</text><line x1=\"300\" y1=\"184\" x2=\"352\" y2=\"184\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><circle cx=\"326\" cy=\"184\" r=\"4.5\" fill=\"#dc2626\"/><text x=\"460\" y=\"188\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"600\">No Clin Benefit</text></g><text x=\"190\" y=\"226\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">← Favors New Drug</text><text x=\"410\" y=\"226\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">Favors Control →</text></svg>",
+            "caption": "Interpreting 95% confidence intervals relative to both the statistical null (HR = 1) and the minimal clinically important difference (MCID) prevents confusing statistical significance with clinical value {2, 3}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap each trial row to inspect the clinical interpretation"
+          }
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "**Absence of evidence is not evidence of absence:** When a trial reports HR 0.78 (95% CI 0.52–1.18, p = 0.24), do not conclude the drug is ineffective. The wide CI is compatible with a 48% risk reduction or an 18% risk increase — the study was simply underpowered {2, 3}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Statistical power and sample size calculation",
+      "blocks": [
+        {
+          "ul": [
+            "**Purpose of prospective power calculation:** Performed *before* trial enrollment to determine the minimum sample size needed to reliably detect the smallest clinically worthwhile effect ([[minimal clinically important difference|mcid]]) {2}.",
+            "**Four core parameters determining sample size**",
+            [
+              "**Expected effect size (δ):** Larger true drug effect → ↑ power → ==↓ required sample size== (sample size scales inversely with δ²) {2}.",
+              "**Outcome variance (σ²) or control event rate:** Higher variability or lower baseline event rate → ↓ power → ==↑ required sample size== {2}.",
+              "**Significance level (α):** Stricter α (e.g., 0.01 vs 0.05) → ↓ power → ==↑ required sample size== {2}.",
+              "**Desired power (1 − β):** Higher target power (90% vs 80%) → ==↑ required sample size== {2}."
+            ],
+            "**Pitfall of post-hoc (observed) power:** Calculating power *after* a non-significant study using the observed effect size is mathematically redundant with the p-value and misleading; instead, interpret the 95% CI to see what effect sizes remain plausible {2}."
+          ]
+        },
+        {
+          "ul": [
+            "**Clinical exam & formulary check (ck):** When a new antibiotic or oncology trial fails to meet its primary endpoint, check whether the observed control-arm event rate was lower than assumed in the sample size section — a common cause of unintended underpowering {2}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        },
+        {
+          "ul": [
+            "**Intern P&T monograph checklist:** When drafting a Pharmacy & Therapeutics (P&T) formulary review, verify four numbers in the Methods: prespecified α, target power (≥ 80%), assumed control event rate, and whether actual enrollment met the calculated sample size {2, 4}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-selection",
+      "title": "Common statistical tests and multiplicity control",
+      "blocks": [
+        {
+          "table": {
+            "title": "Selecting common statistical tests in pharmacotherapy studies",
+            "label": "Outcome data type",
+            "cols": [
+              "2 independent groups",
+              "≥ 3 independent groups",
+              "Paired / repeated measures"
+            ],
+            "rows": [
+              {
+                "label": "Continuous, normal (parametric)",
+                "cells": [
+                  "Unpaired Student *t*-test {3}",
+                  "One-way ANOVA {3}",
+                  "Paired *t*-test / repeated-measures ANOVA {3}"
+                ]
+              },
+              {
+                "label": "Continuous, skewed or ordinal (nonparametric)",
+                "cells": [
+                  "Mann-Whitney *U* (Wilcoxon rank-sum) {3}",
+                  "Kruskal-Wallis test {3}",
+                  "Wilcoxon signed-rank / Friedman test {3}"
+                ]
+              },
+              {
+                "label": "Categorical / binary (nominal)",
+                "cells": [
+                  "Chi-square (χ²) or Fisher exact (expected cell < 5) {3}",
+                  "Chi-square (r × c) {3}",
+                  "McNemar test (binary paired) {3}"
+                ]
+              },
+              {
+                "label": "Time-to-event (censored survival)",
+                "cells": [
+                  "Log-rank test; Cox proportional hazards {4}",
+                  "Log-rank test; Cox regression {4}",
+                  "Stratified / frailty Cox model {4}"
+                ]
+              }
+            ],
+            "cite": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**[[Multiplicity|multiplicity]] (alpha inflation):** Conducting *k* independent tests each at α = 0.05 raises the probability of at least one false positive to `1 − (1 − 0.05)^k` (e.g., 10 tests → 40% chance of ≥ 1 false positive; 20 tests → 64%) {2, 5}.",
+            "**Controlling familywise Type I error**",
+            [
+              "**Bonferroni correction:** Divide α by number of comparisons (α/k); simple but conservative (increases Type II error) {2}.",
+              "**Hierarchical (gatekeeping) testing:** Test prespecified secondary endpoints in a fixed sequence; testing stops as soon as an endpoint fails to reach significance {4}.",
+              "**Group-sequential stopping boundaries (O'Brien-Fleming):** Spend tiny α (e.g., 0.001) at early interim analyses so the final analysis retains near-0.05 α {4}."
+            ]
+          ],
+          "lv": [
+            "res",
+            "board",
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "appraisal",
+      "title": "Bedside and on-call critical appraisal pitfalls",
+      "blocks": [
+        {
+          "ul": [
+            "**Rapid on-call literature screen:** When a prescriber cites a freshly published trial at 2 am to request a non-formulary drug, verify three things in 60 seconds: (1) was the benefit on the **prespecified primary endpoint** rather than a post-hoc subgroup, (2) does the **95% CI** exclude clinically trivial effects, and (3) did the study adjust for **multiplicity** {1, 4}.",
+            "**Subgroup interaction testing:** A statistically significant effect in one subgroup (p = 0.02) and non-significant effect in another (p = 0.18) does NOT prove differential drug efficacy; require a formal **p-value for interaction** (p-interaction < 0.05) plus biological plausibility {2, 4}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "When asked on call to approve an expensive drug based on a 'significant subgroup finding,' check the **p-value for interaction**. Two subgroups with p = 0.03 vs p = 0.15 often have p-interaction > 0.2 — meaning the apparent difference is just sampling noise {2, 4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Concluding a drug works when it truly has no effect",
+                "Type I error (α, false positive) {2}"
+              ],
+              [
+                "Missing a real drug benefit due to small sample size",
+                "Type II error (β, false negative); reduce by increasing power (1 − β) {2}"
+              ],
+              [
+                "95% CI for hazard ratio is 0.65–0.92",
+                "Excludes null value of 1 → statistically significant at two-sided α = 0.05 {3}"
+              ],
+              [
+                "95% CI for mean LDL difference is −14 to +2 mg/dL",
+                "Crosses null value of 0 → not statistically significant at α = 0.05 {3}"
+              ],
+              [
+                "Comparing skewed hospital length of stay across 2 drug groups",
+                "Mann-Whitney U (Wilcoxon rank-sum) test {3}"
+              ],
+              [
+                "Testing 10 independent secondary outcomes at α = 0.05 each",
+                "Familywise false-positive risk rises to ~40% (multiplicity / alpha inflation) {2, 4}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^A p-value is NOT the probability that the null hypothesis is true^^ and does not quantify clinical effect size {1, 2}.",
+            "^^Null value is 0 for difference measures^^ (mean difference, ARR) and ^^1 for ratio measures^^ (RR, OR, HR) {3}.",
+            "^^Increasing sample size, increasing effect size, or decreasing outcome variance increases statistical power^^ {2}.",
+            "^^Comparing two subgroups requires a statistical test for interaction^^, not comparing whether one subgroup has p < 0.05 and the other has p > 0.05 {2, 4}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A randomized trial of 180 patients compares a novel oral anticoagulant against standard therapy for postoperative DVT prophylaxis and reports a relative risk of 0.72 (95% CI 0.45–1.15; p = 0.17). Which interpretation is most accurate?",
+            "options": [
+              "There is an 83% probability that the novel anticoagulant is superior to standard therapy",
+              "The novel anticoagulant has been proven equivalent to standard therapy",
+              "The result is statistically inconclusive; the wide confidence interval is compatible with both meaningful benefit and modest harm",
+              "There is a 17% probability that the null hypothesis of no difference is true"
+            ],
+            "a": 2,
+            "why": "Because the 95% CI (0.45–1.15) crosses 1 and spans clinically important benefit (55% risk reduction) as well as harm (15% risk increase), the trial is inconclusive and likely underpowered. A p-value is never the probability that H₀ is true, nor does a non-significant superiority test prove equivalence.",
+            "cite": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A cardiovascular outcomes trial enrolling 28,000 patients finds that Drug X reduces systolic blood pressure by 1.2 mm Hg compared with placebo (95% CI 0.8–1.6 mm Hg; p < 0.001). The clinical minimal clinically important difference (MCID) is 5 mm Hg. How should a P&T committee interpret this result?",
+            "options": [
+              "The p < 0.001 proves a large, clinically transformative antihypertensive effect",
+              "The result is statistically significant due to high precision from a large sample size, but clinically trivial because the entire 95% CI falls below the MCID",
+              "The trial suffered from a Type II error because the effect size was smaller than 5 mm Hg",
+              "A nonparametric Kruskal-Wallis test is required before interpreting the confidence interval"
+            ],
+            "a": 1,
+            "why": "Very large sample sizes produce tiny standard errors and narrow 95% CIs, making clinically negligible differences statistically significant. Because the entire 95% CI (0.8–1.6 mm Hg) lies well below the 5 mm Hg MCID, the effect lacks clinical significance.",
+            "cite": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: Never trust **post-hoc (observed) power** calculations reported after a negative trial. Observed power is a 1-to-1 mathematical function of the p-value (when p > 0.05, observed power is always low) and adds no information beyond the 95% confidence interval {2}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Wasserstein RL, Lazar NA. The ASA's Statement on p-Values: Context, Process, and Purpose. *Am Stat*. 2016;70(2):129–133.",
+      "doi": "10.1080/00031305.2016.1154108",
+      "title": "The ASA's Statement on p-Values: Context, Process, and Purpose",
+      "source": "The American Statistician · 2016"
+    },
+    {
+      "text": "Greenland S, Senn SJ, Rothman KJ, et al. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. *Eur J Epidemiol*. 2016;31(4):337–350.",
+      "doi": "10.1007/s10654-016-0149-3",
+      "title": "Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations",
+      "source": "Eur J Epidemiol · 2016"
+    },
+    {
+      "text": "Gardner MJ, Altman DG. Confidence intervals rather than P values: estimation rather than hypothesis testing. *BMJ*. 1986;292(6522):746–750.",
+      "doi": "10.1136/bmj.292.6522.746",
+      "title": "Confidence intervals rather than P values: estimation rather than hypothesis testing",
+      "source": "BMJ · 1986"
+    },
+    {
+      "text": "Harrington D, D'Agostino RB Sr, Gatsonis C, et al. New Guidelines for Statistical Reporting in the Journal. *N Engl J Med*. 2019;381(3):285–286.",
+      "doi": "10.1056/NEJMe1906559",
+      "title": "New Guidelines for Statistical Reporting in the Journal",
+      "source": "N Engl J Med · 2019"
+    },
+    {
+      "text": "Sterne JAC, Davey Smith G. Sifting the evidence—what's wrong with significance tests? *BMJ*. 2001;322(7280):226–231.",
+      "doi": "10.1136/bmj.322.7280.226",
+      "title": "Sifting the evidence—what's wrong with significance tests?",
+      "source": "BMJ · 2001"
+    }
+  ],
+  "glossary": {
+    "p-value": [
+      "P-value",
+      "Probability, assuming the null hypothesis and statistical model are true, of obtaining a test statistic at least as extreme as the observed result.",
+      "Pharmacy › Biostatistics"
+    ],
+    "confidence-interval": [
+      "Confidence interval (CI)",
+      "Interval estimate calculated from sample data such that repeated sampling procedures capture the true population parameter at the specified confidence level (commonly 95%).",
+      "Pharmacy › Biostatistics"
+    ],
+    "statistical-power": [
+      "Statistical power (1 − β)",
+      "Probability that a study will correctly reject a false null hypothesis and detect a prespecified true treatment effect.",
+      "Pharmacy › Biostatistics"
+    ],
+    "type-i-error": [
+      "Type I error (α)",
+      "False-positive statistical error occurring when a true null hypothesis is incorrectly rejected.",
+      "Pharmacy › Biostatistics"
+    ],
+    "type-ii-error": [
+      "Type II error (β)",
+      "False-negative statistical error occurring when a false null hypothesis fails to be rejected.",
+      "Pharmacy › Biostatistics"
+    ],
+    "mcid": [
+      "Minimal clinically important difference (MCID)",
+      "Smallest change in a clinical outcome that patients or clinicians perceive as beneficial enough to justify a change in therapy.",
+      "Pharmacy › Evidence Appraisal"
+    ],
+    "multiplicity": [
+      "Multiplicity",
+      "Testing multiple hypotheses, endpoints, or subgroups within a single study, which inflates the overall Type I error rate unless formally adjusted.",
+      "Pharmacy › Biostatistics"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy evidence-appraisal topic covering p-values, confidence intervals, statistical power, test selection, and multiplicity."
+    }
+  ]
+}

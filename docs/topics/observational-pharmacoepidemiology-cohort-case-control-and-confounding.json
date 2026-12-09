@@ -1,0 +1,454 @@
+{
+  "title": "Observational pharmacoepidemiology: cohort, case-control, and confounding",
+  "aliases": [
+    "Pharmacoepidemiology",
+    "Cohort study",
+    "Case-control study",
+    "Confounding by indication",
+    "Immortal time bias",
+    "STROBE",
+    "Target trial emulation"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmacy practice, ethics and evidence appraisal"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "Observational pharmacoepidemiology evaluates real-world drug safety and effectiveness across large, diverse populations — capturing rare adverse drug reactions, long-latency toxicities, and excluded patients (pregnancy, multimorbidity, polypharmacy) that randomized trials miss {1, 2, 3}."
+        },
+        {
+          "p": "[[Cohort studies|cohort-study]] follow exposed and unexposed patients forward to estimate incidence and relative risk (or hazard ratios), whereas [[case-control studies|case-control-study]] sample backward from outcome status to estimate odds ratios, making them ideal for rare drug toxicities {1, 2}."
+        },
+        {
+          "p": "Without randomization, internal validity is threatened by ==[[confounding by indication|confounding-by-indication]]==, ==[[immortal time bias|immortal-time-bias]]==, and ==prevalent-user bias==, which can manufacture dramatic, entirely spurious drug benefits or harms {2, 3, 4}."
+        },
+        {
+          "p": "Modern pharmacoepidemiology mitigates these biases through ==active-comparator [[new-user designs|new-user-design]]==, [[propensity score|propensity-score]] methods, ==[[target trial emulation|target-trial-emulation]]==, and transparent reporting per the [[STROBE|strobe]] statement {1, 3, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "Pharmacoepidemiology",
+            "nodes": [
+              {
+                "t": "Cohort vs Case-Control",
+                "s": "study-designs",
+                "c": [
+                  "Cohort: exposure → outcome (RR)",
+                  "Case-control: outcome → exp (OR)",
+                  "OR ≈ RR only if outcome rare"
+                ]
+              },
+              {
+                "t": "Confounding",
+                "s": "confounding",
+                "c": [
+                  "Confounding by indication",
+                  "Healthy-user & protopathic",
+                  "Control: design + regression"
+                ]
+              },
+              {
+                "t": "Time-Related Biases",
+                "s": "time-biases",
+                "c": [
+                  "Immortal time bias (Suissa)",
+                  "Prevalent-user bias (Ray)",
+                  "Depletion of susceptibles"
+                ]
+              },
+              {
+                "t": "Modern Causal Methods",
+                "s": "causal-methods",
+                "c": [
+                  "Active-comparator new-user",
+                  "Propensity scores & IPTW",
+                  "Target trial emulation"
+                ]
+              },
+              {
+                "t": "STROBE & Appraisal",
+                "s": "strobe",
+                "c": [
+                  "STROBE 22-item checklist",
+                  "Rule out bias before chance",
+                  "Residual unmeasured confound"
+                ]
+              },
+              {
+                "t": "Clinical Stewardship",
+                "s": "clinical-application",
+                "c": [
+                  "Signal vs causal proof",
+                  "Do not stop vital drugs rashly",
+                  "Use Bradford Hill criteria"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "study-designs",
+      "title": "Cohort vs case-control designs in drug safety",
+      "blocks": [
+        {
+          "table": {
+            "title": "Comparison of observational pharmacoepidemiology study designs",
+            "label": "Feature",
+            "cols": [
+              "Cohort study",
+              "Case-control study"
+            ],
+            "rows": [
+              {
+                "label": "Sampling direction",
+                "cells": [
+                  "By **drug exposure** → followed forward for outcome {1, 2}",
+                  "By **outcome status** (cases vs controls) → look back for drug exposure {1, 2}"
+                ]
+              },
+              {
+                "label": "Primary effect measure",
+                "cells": [
+                  "Incidence rate, Relative Risk (RR), or Hazard Ratio (HR) {1, 2}",
+                  "==Odds Ratio (OR)==; cannot directly calculate incidence or RR {2}"
+                ]
+              },
+              {
+                "label": "Best pharmacy use case",
+                "cells": [
+                  "Common exposures, multiple outcomes, time-to-event safety comparisons {2, 3}",
+                  "==Rare adverse drug reactions== (e.g., SJS/TEN, lactic acidosis, drug-induced agranulocytosis) or long latency {2}"
+                ]
+              },
+              {
+                "label": "Major vulnerabilities",
+                "cells": [
+                  "Confounding by indication, immortal time bias, loss to follow-up {2, 4}",
+                  "Selection bias of controls, recall bias, reverse causality {2}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Rare disease assumption:** In a case-control study, the odds ratio (OR) closely approximates the relative risk (RR) only when the outcome prevalence is low (generally < 10%). For common outcomes, OR exaggerates the magnitude of the RR away from 1 {2}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Quick anchor: **Cohort** = starts with **C**ause (exposure) and marches forward to compute incidence/RR; **Case-Control** = starts with the **C**ase (disease/ADR) and looks backward to compute an Odds Ratio (OR) {2}."
+          }
+        },
+        {
+          "ul": [
+            "**Pathophysiology of confounding (s1):** A true confounder must be (1) associated with the drug exposure, (2) an independent risk factor for the outcome, and (3) **not** an intermediate step on the causal pathway between the drug and the outcome (adjusting for a mediator introduces bias) {2, 3}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confounding",
+      "title": "Confounding by indication and bias taxonomy",
+      "blocks": [
+        {
+          "ul": [
+            "**Three pillars of internal validity threat (Grimes & Schulz):** Always evaluate ==selection bias, information (measurement) bias, and confounding== *before* attributing an observational finding to chance or causality {2}.",
+            "**[[Confounding by indication|confounding-by-indication]]:** The signature bias of pharmacoepidemiology — sicker patients with worse prognosis are preferentially prescribed an intensive drug (e.g., high-dose loop diuretics or broad-spectrum carbapenems), making the drug falsely appear to *cause* mortality {2, 3}.",
+            "**Healthy-user / healthy-adherer bias:** Patients who initiate and adhere to preventive medications (e.g., statins, hormone therapy) often exercise more, smoke less, and seek routine care, creating an exaggerated apparent protective effect on unrelated outcomes (e.g., accidental trauma) {3}.",
+            "**Protopathic bias (reverse causality):** Early, undiagnosed symptoms of a disease prompt prescribing of a drug (e.g., PPIs prescribed for early gastric cancer dyspepsia), making the drug falsely appear to cause the disease later diagnosed {2}.",
+            "**Information bias:** Differential misclassification (e.g., cases recalling NSAID use more carefully than controls — recall bias) distorts estimates in either direction, whereas non-differential misclassification usually biases estimates toward the null {2}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "If an observational study reports that a drug lowers **unrelated outcomes** (e.g., statins reducing hip fractures or motor-vehicle accidents by 40%), suspect **healthy-user bias** or **immortal time bias** — a classic 'negative control outcome' check {3, 4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "time-biases",
+      "title": "Immortal time bias and prevalent-user bias",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Immortal time bias|immortal-time-bias]] (Suissa 2008):** Occurs in cohort studies when follow-up begins at a cohort entry date (e.g., hospital discharge), but drug exposure is defined by filling a prescription *after* entry (e.g., 60 days later). Because patients MUST survive those 60 days to ever fill the prescription, that period is 'immortal' — misclassifying or excluding it creates a huge, artificial survival advantage for the drug {4}.",
+            "**How to prevent immortal time bias:** Align cohort entry (`time zero`) with treatment initiation, or model drug exposure as a ==time-dependent (time-varying) covariate== so person-time before the first prescription is credited to the unexposed group {4, 5}.",
+            "**Prevalent-user bias / depletion of susceptibles (Ray 2003):** Enrolling chronic ('prevalent') drug users who already survived the high-risk early period of therapy (e.g., first 90 days of NSAID GI bleed or HRT thrombosis) underestimates early harms and distorts baseline covariates already altered by the drug {3}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 220\" width=\"600\" role=\"img\" aria-label=\"Timeline diagram illustrating immortal time bias when post-entry waiting time before first prescription is misclassified as exposed\"><text x=\"300\" y=\"20\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Immortal Time Bias in Observational Cohort Studies</text><line x1=\"95\" y1=\"36\" x2=\"95\" y2=\"175\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-dasharray=\"3,3\"/><text x=\"95\" y=\"192\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"600\">Cohort Entry (t₀)</text><line x1=\"275\" y1=\"36\" x2=\"275\" y2=\"175\" stroke=\"#2563eb\" stroke-width=\"1.4\" stroke-dasharray=\"3,3\"/><text x=\"275\" y=\"192\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"600\">1st Rx Filled (t₁)</text><text x=\"16\" y=\"70\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Biased analysis</text><g data-tip=\"**Immortal Time (t₀ to t₁):** Patient cannot die during this window and still be classified as 'exposed.' Crediting this guaranteed-survival time to the drug arm artificially lowers its death rate.\"><rect x=\"95\" y=\"52\" width=\"180\" height=\"30\" rx=\"4\" fill=\"#dc2626\" fill-opacity=\"0.18\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><text x=\"185\" y=\"71\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Immortal Time (Misclassified)</text></g><rect x=\"275\" y=\"52\" width=\"240\" height=\"30\" rx=\"4\" fill=\"#2563eb\" fill-opacity=\"0.16\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"395\" y=\"71\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"600\">Exposed Follow-Up</text><text x=\"16\" y=\"142\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Correct analysis</text><g data-tip=\"**Time-Varying Exposure Fix:** Person-time from t₀ to t₁ is properly classified as unexposed; exposure begins only at t₁ (or start follow-up at Rx initiation in a new-user design).\"><rect x=\"95\" y=\"124\" width=\"180\" height=\"30\" rx=\"4\" fill=\"#0891b2\" fill-opacity=\"0.14\" stroke=\"#0891b2\" stroke-width=\"1.6\"/><text x=\"185\" y=\"143\" text-anchor=\"middle\" fill=\"#0891b2\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Unexposed Person-Time</text></g><rect x=\"275\" y=\"124\" width=\"240\" height=\"30\" rx=\"4\" fill=\"#16a34a\" fill-opacity=\"0.16\" stroke=\"#16a34a\" stroke-width=\"1.6\"/><text x=\"395\" y=\"143\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Exposed Person-Time</text><text x=\"300\" y=\"210\" text-anchor=\"middle\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"600\">Always check whether follow-up start (t₀) aligns with drug initiation (t₁) or uses time-varying exposure</text></svg>",
+            "caption": "Immortal time bias arises when survival time between cohort entry and first prescription fill is credited to the treated arm; time-varying exposure or new-user alignment eliminates it {4, 5}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap the biased and corrected timeline bars for details"
+          }
+        }
+      ]
+    },
+    {
+      "id": "causal-methods",
+      "title": "Modern confounding control and target trial emulation",
+      "blocks": [
+        {
+          "ul": [
+            "**Active-comparator [[new-user design|new-user-design]] (Ray 2003):** Restrict enrollment strictly to **incident (new) initiators** of Drug A versus **incident initiators** of a clinically comparable active Drug B (same indication and disease stage). This simultaneously eliminates prevalent-user bias, aligns time zero, and sharply reduces confounding by indication {3, 5}.",
+            "**[[Propensity score|propensity-score]] methods:** Estimate each patient's probability of receiving Drug A given measured baseline covariates, then balance arms via matching, stratification, or inverse probability of treatment weighting (IPTW). **Critical limitation:** propensity scores balance *only measured* confounders — they cannot remove unmeasured confounding (e.g., frailty, OTC NSAID use, smoking severity) {3, 5}.",
+            "**[[Target trial emulation|target-trial-emulation]] (Hernán & Robins 2016):** Explicitly specify the protocol of an ideal hypothetical RCT (eligibility criteria, treatment strategies, assignment, start/end of follow-up, causal contrast, analysis plan) and emulate every component in observational healthcare data to prevent self-inflicted design biases {5}."
+          ],
+          "lv": [
+            "res",
+            "board",
+            "cons"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: Even after 1:1 **propensity score matching** with standardized mean differences < 0.1 across 50 covariates, an observational study can still be biased by **unmeasured confounders** (residual confounding). Always inspect whether sensitivity analyses (e.g., E-value or negative control outcomes) were performed {2, 5}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "strobe",
+      "title": "STROBE reporting checklist and causal inference",
+      "blocks": [
+        {
+          "ul": [
+            "**[[STROBE|strobe]] Statement (22 items):** International reporting standard for cohort, case-control, and cross-sectional studies requiring transparent reporting of participant eligibility, bias mitigation, variable definitions, missing data handling, unadjusted AND confounder-adjusted estimates, and sensitivity analyses {1}.",
+            "**Evaluating causality (Bradford Hill considerations):** Weigh temporality (exposure precedes outcome — strictly mandatory), strength of association, biological gradient (dose-response), consistency across cohorts, biological plausibility, and absence of bias before inferring a causal drug effect {2}."
+          ]
+        },
+        {
+          "ul": [
+            "**Step 2 CK appraisal rule (ck):** When an observational study compares a new antidiabetic against 'no treatment' rather than an active comparator, suspect **confounding by indication**; prefer active-comparator new-user cohorts {3, 5}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical-application",
+      "title": "Translating observational drug-safety alerts into practice",
+      "blocks": [
+        {
+          "ul": [
+            "**Intern drug-information response:** When a patient or clinician brings a sensational news headline ('Observational study links PPIs to dementia'), check (1) absolute risk increase vs relative odds ratio, (2) whether confounding by indication/multimorbidity was controlled, and (3) whether regulatory agencies or RCTs confirm the signal {1, 2}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call pharmacovigilance response:** Never abruptly discontinue an essential chronic medication (e.g., anticoagulants, beta-blockers, antiepileptics, immunosuppressants) based solely on a single unconfirmed observational association; instead, evaluate alternative causes, verify clinical indication, and discuss benefit-risk during daytime follow-up {2}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On call, if a patient asks to stop their ACE inhibitor or statin tonight after reading an observational headline, counsel them that observational associations frequently reflect **confounding by indication** and abrupt cessation carries immediate, proven rebound risk {2, 3}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Best observational design for a rare ADR (e.g., drug-induced agranulocytosis)",
+                "Case-control study (reports Odds Ratio) {2}"
+              ],
+              [
+                "Sicker patients receive Drug A, making Drug A look lethal",
+                "Confounding by indication; mitigate with active-comparator new-user design {2, 3}"
+              ],
+              [
+                "Cohort follow-up starts at discharge, drug filled 30 days later, credited to drug arm",
+                "Immortal time bias → fix with time-varying exposure or aligned time zero {4, 5}"
+              ],
+              [
+                "Including chronic users who already survived early drug toxicity",
+                "Prevalent-user bias (depletion of susceptibles) → use new-user design {3}"
+              ],
+              [
+                "Key limitation of propensity score matching",
+                "Balances only MEASURED confounders; residual unmeasured confounding remains {3, 5}"
+              ],
+              [
+                "Reporting guideline for observational studies",
+                "STROBE Statement (22-item checklist) {1}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Case-control studies report Odds Ratios (OR)^^ and cannot directly compute incidence or relative risk; OR approximates RR only when the outcome is rare (< 10%) {2}.",
+            "^^Immortal time bias occurs when guaranteed event-free time before first prescription fill is misclassified as exposed^^ {4}.",
+            "^^Active-comparator new-user designs mitigate prevalent-user bias, immortal time bias, and confounding by indication^^ {3, 5}.",
+            "^^Propensity scores adjust only for measured baseline covariates^^ and never replace randomization for eliminating unmeasured confounding {3, 5}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A retrospective database cohort study follows all patients discharged after heart failure hospitalization from day 0 for 1-year all-cause mortality. Patients who fill an outpatient prescription for Drug Z at any time during the year are classified as 'Drug Z users' from day 0, while those who never fill it are classified as 'non-users.' The study reports HR = 0.52 (95% CI 0.44–0.61) favoring Drug Z. Which methodological bias most directly invalidates this result?",
+            "options": [
+              "Recall bias",
+              "Immortal time bias",
+              "Non-differential outcome misclassification",
+              "Biocreep"
+            ],
+            "a": 1,
+            "why": "Patients in the Drug Z group had to survive from discharge (day 0) until they filled their outpatient prescription, whereas early deaths automatically fell into the non-user group. Crediting that immortal pre-prescription time to Drug Z creates a severe artificial survival benefit.",
+            "cite": [
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "To evaluate whether a newly approved oral antibiotic increases the risk of acute kidney injury compared with standard therapy in a large health-claims database, which design strategy best minimizes both prevalent-user bias and confounding by indication?",
+            "options": [
+              "Compare all prevalent users of the new antibiotic against patients taking no antibiotics",
+              "Conduct a cross-sectional survey of hospitalized patients with elevated serum creatinine",
+              "Use an active-comparator new-user cohort comparing incident initiators of the new antibiotic against incident initiators of a clinically comparable standard antibiotic, with propensity score weighting",
+              "Exclude all patients who develop acute kidney injury during the first 14 days of therapy"
+            ],
+            "a": 2,
+            "why": "An active-comparator new-user design aligns treatment initiation (time zero), prevents depletion of susceptibles (prevalent-user bias), and compares patients with similar clinical indications, while propensity score weighting balances measured baseline covariates.",
+            "cite": [
+              3,
+              5
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "von Elm E, Altman DG, Egger M, et al. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies. *BMJ*. 2007;335(7624):806–808.",
+      "doi": "10.1136/bmj.39335.541782.AD",
+      "title": "The STROBE statement: guidelines for reporting observational studies",
+      "source": "BMJ · 2007"
+    },
+    {
+      "text": "Grimes DA, Schulz KF. Bias and causal associations in observational research. *Lancet*. 2002;359(9302):248–252.",
+      "doi": "10.1016/S0140-6736(02)07451-2",
+      "title": "Bias and causal associations in observational research",
+      "source": "Lancet · 2002"
+    },
+    {
+      "text": "Ray WA. Evaluating medication effects outside of clinical trials: new-user designs. *Am J Epidemiol*. 2003;158(9):915–920.",
+      "doi": "10.1093/aje/kwg231",
+      "title": "Evaluating medication effects outside of clinical trials: new-user designs",
+      "source": "Am J Epidemiol · 2003"
+    },
+    {
+      "text": "Suissa S. Immortal time bias in pharmaco-epidemiology. *Am J Epidemiol*. 2008;167(4):492–499.",
+      "doi": "10.1093/aje/kwm324",
+      "title": "Immortal time bias in pharmaco-epidemiology",
+      "source": "Am J Epidemiol · 2008"
+    },
+    {
+      "text": "Hernán MA, Robins JM. Using big data to emulate a target trial when a randomized trial is not available. *Am J Epidemiol*. 2016;183(8):758–764.",
+      "doi": "10.1093/aje/kwv254",
+      "title": "Using big data to emulate a target trial",
+      "source": "Am J Epidemiol · 2016"
+    }
+  ],
+  "glossary": {
+    "cohort-study": [
+      "Cohort study",
+      "Observational study that classifies participants by drug exposure status and follows them forward over time to compare outcome incidence.",
+      "Pharmacy › Pharmacoepidemiology"
+    ],
+    "case-control-study": [
+      "Case-control study",
+      "Observational study that identifies participants by outcome status (cases vs controls) and compares prior exposure odds between groups.",
+      "Pharmacy › Pharmacoepidemiology"
+    ],
+    "confounding-by-indication": [
+      "Confounding by indication",
+      "Distortion of a drug-outcome association because the underlying clinical severity or indication driving prescribing independently affects the outcome.",
+      "Pharmacy › Pharmacoepidemiology"
+    ],
+    "immortal-time-bias": [
+      "Immortal time bias",
+      "Time-related cohort bias arising when a period of follow-up during which the outcome cannot occur (before first prescription fill) is misclassified as exposed.",
+      "Pharmacy › Pharmacoepidemiology"
+    ],
+    "new-user-design": [
+      "New-user design",
+      "Cohort design restricting enrollment to incident drug initiators at treatment start to avoid prevalent-user bias and align baseline covariates.",
+      "Pharmacy › Pharmacoepidemiology"
+    ],
+    "propensity-score": [
+      "Propensity score",
+      "Estimated conditional probability of receiving a specific treatment given measured baseline covariates, used to balance treatment arms.",
+      "Pharmacy › Biostatistics"
+    ],
+    "target-trial-emulation": [
+      "Target trial emulation",
+      "Framework for designing observational analyses by explicitly mimicking the protocol components of a hypothetical randomized controlled trial.",
+      "Pharmacy › Pharmacoepidemiology"
+    ],
+    "strobe": [
+      "STROBE",
+      "Strengthening the Reporting of Observational Studies in Epidemiology; 22-item checklist for transparent reporting of observational research.",
+      "Pharmacy › Reporting Standards"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy pharmacoepidemiology topic covering cohort and case-control studies, confounding by indication, immortal time bias, new-user designs, target trial emulation, and STROBE."
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "title": "Non-inferiority and equivalence trial interpretation in pharmacotherapy",
+  "aliases": [
+    "Non-inferiority trial",
+    "Equivalence trial",
+    "Non-inferiority margin",
+    "Assay sensitivity",
+    "Per-protocol vs ITT",
+    "Bioequivalence"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmacy practice, ethics and evidence appraisal"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Non-inferiority trials|non-inferiority]] evaluate whether a new pharmacotherapy is not unacceptably worse than an established active standard of care by more than a prespecified ==[[non-inferiority margin|ni-margin]] (Δ)==, typically when the new agent offers safety, dosing, route, or cost advantages {1, 2}."
+        },
+        {
+          "p": "Unlike superiority trials, non-inferiority trials reverse the null hypothesis (assuming the new drug IS inferior by ≥ Δ) and evaluate whether the entire confidence interval excludes Δ; failing to show superiority in a superiority trial never proves non-inferiority {1, 3, 4}."
+        },
+        {
+          "p": "[[Equivalence trials|equivalence-trial]] use a two-sided margin (−Δ to +Δ) to verify that a new formulation or biosimilar is neither meaningfully worse nor meaningfully better than the reference product (e.g., 80–125% bioequivalence bounds) {2, 4}."
+        },
+        {
+          "p": "Rigorous pharmacy appraisal requires confirming ==[[assay sensitivity|assay-sensitivity]]==, validating the historical justification of Δ, and inspecting ==both [[intention-to-treat|itt]] and [[per-protocol|per-protocol]]== analyses because poor trial conduct biases results toward false claims of non-inferiority {1, 2, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "Non-Inferiority & Equivalence",
+            "nodes": [
+              {
+                "t": "Trial Types",
+                "s": "definitions",
+                "c": [
+                  "Superiority vs NI vs Equiv",
+                  "Reversed H₀ in NI trials",
+                  "One-sided (NI) vs two-sided"
+                ]
+              },
+              {
+                "t": "NI Margin (Δ)",
+                "s": "ni-margin",
+                "c": [
+                  "M1 (historical) & M2 (clinical)",
+                  "Must preserve ≥ 50% benefit",
+                  "Avoid wide margin & biocreep"
+                ]
+              },
+              {
+                "t": "CI Interpretation",
+                "s": "ci-interpretation",
+                "c": [
+                  "Upper CI bound < Δ → NI met",
+                  "Upper CI < null → superior",
+                  "Crosses Δ → inconclusive"
+                ]
+              },
+              {
+                "t": "ITT vs Per-Protocol",
+                "s": "itt-vs-pp",
+                "c": [
+                  "ITT dilutes real differences",
+                  "Require BOTH ITT & PP concord",
+                  "CONSORT NI 2012 standard"
+                ]
+              },
+              {
+                "t": "Assay Sensitivity",
+                "s": "pitfalls",
+                "c": [
+                  "Constancy assumption check",
+                  "Active control properly dosed",
+                  "Beware low event rates"
+                ]
+              },
+              {
+                "t": "Formulary Decisions",
+                "s": "clinical-application",
+                "c": [
+                  "Verify secondary advantage",
+                  "Check generic 80–125% CI",
+                  "Spot false-NI red flags"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Superiority, non-inferiority, and equivalence frameworks",
+      "blocks": [
+        {
+          "table": {
+            "title": "Comparing superiority, non-inferiority, and equivalence trial designs",
+            "label": "Design feature",
+            "cols": [
+              "Superiority",
+              "Non-inferiority (NI)",
+              "Equivalence"
+            ],
+            "rows": [
+              {
+                "label": "Clinical question",
+                "cells": [
+                  "Is Drug A better than control? {1}",
+                  "Is Drug A *not unacceptably worse* than active control? {1, 3}",
+                  "Are Drug A and reference therapeutically identical within ±Δ? {2, 4}"
+                ]
+              },
+              {
+                "label": "Null hypothesis (H₀)",
+                "cells": [
+                  "Drug A = Control {4}",
+                  "Drug A is **worse** than control by ≥ Δ {1, 4}",
+                  "Drug A differs from control by ≥ +Δ or ≤ −Δ {4}"
+                ]
+              },
+              {
+                "label": "Decision criterion (higher = worse outcome)",
+                "cells": [
+                  "95% CI lies entirely below null (0 or 1) {4}",
+                  "Upper bound of CI lies strictly below +Δ {1, 2}",
+                  "Entire 90% or 95% CI lies within (−Δ, +Δ) {2, 4}"
+                ]
+              },
+              {
+                "label": "Primary analysis population",
+                "cells": [
+                  "Intention-to-treat (ITT) is conservative {2}",
+                  "==Both ITT and Per-Protocol (PP)== must agree {1, 2, 5}",
+                  "==Both ITT and Per-Protocol (PP)== must agree {2}"
+                ]
+              },
+              {
+                "label": "Common pharmacy examples",
+                "cells": [
+                  "Add-on SGLT2i vs placebo in HF",
+                  "DOACs vs warfarin in AFib; oral vs IV antibiotics {1, 5}",
+                  "Generic bioequivalence (80–125% AUC/Cmax); biosimilars {4}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Why do NI trials exist ethically? When an active drug (e.g., warfarin in atrial fibrillation or vancomycin in MRSA bacteremia) is proven to save lives, giving patients a placebo is unethical. An NI trial tests a safer, oral, or once-daily alternative against the active control {1, 3}."
+          }
+        },
+        {
+          "ul": [
+            "**Statistical mechanics (s1):** Non-inferiority is a one-sided hypothesis test (conventionally one-sided α = 0.025, matching the upper bound of a two-sided 95% CI), whereas equivalence uses Two One-Sided Tests (TOST), commonly evaluated via a two-sided 90% CI for pharmacokinetic bioequivalence {2, 4}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ni-margin",
+      "title": "Setting the non-inferiority margin (Δ) and preventing biocreep",
+      "blocks": [
+        {
+          "ul": [
+            "**Two-step FDA/EMA margin derivation (M1 and M2)**",
+            [
+              "**M1 (statistical margin):** Derived from the lower bound of the 95% CI of historical placebo-controlled trials of the active control — ensuring the new drug still beats a putative placebo {1, 3}.",
+              "**M2 (clinical margin, Δ):** The smaller, clinically acceptable fraction of M1 (commonly preserving ==at least 50% of the active control's proven effect==) chosen *a priori* before unblinding {1, 3}."
+            ],
+            "**Risk of an overly wide margin:** Setting a lax Δ shrinks sample size and makes it artificially easy to declare non-inferiority even when the new drug is clinically much worse (e.g., allowing a 10% absolute mortality increase in a sepsis trial) {1, 5}.",
+            "**Biocreep:** If a slightly less effective drug passes NI against standard A, and then becomes the active control for drug C, and then drug D, successive generations can progressively lose efficacy until a newly approved agent is no better than placebo {1, 3}."
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant & regulatory nuance:** Relative margins (e.g., HR < 1.38 in DOAC trials) preserve statistical power if the trial's overall event rate is lower than predicted, whereas fixed absolute risk-difference margins (e.g., +4% difference) become overly permissive when the control event rate drops below expectations {1, 5}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ci-interpretation",
+      "title": "Visual interpretation of non-inferiority confidence intervals",
+      "blocks": [
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 250\" width=\"600\" role=\"img\" aria-label=\"Non-inferiority confidence interval outcomes relative to null difference 0 and non-inferiority margin delta\"><line x1=\"250\" y1=\"28\" x2=\"250\" y2=\"212\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"4,4\"/><line x1=\"380\" y1=\"28\" x2=\"380\" y2=\"212\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/><text x=\"250\" y=\"19\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Null (0)</text><text x=\"380\" y=\"19\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">NI Margin (+Δ)</text><g data-tip=\"**1. Superior &amp; Non-Inferior:** Entire CI lies to the left of 0 (and well left of +Δ) — new drug is statistically superior.\"><text x=\"12\" y=\"58\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"600\">1. Superior</text><line x1=\"130\" y1=\"54\" x2=\"226\" y2=\"54\" stroke=\"#16a34a\" stroke-width=\"2.6\"/><circle cx=\"178\" cy=\"54\" r=\"4.5\" fill=\"#16a34a\"/><text x=\"435\" y=\"58\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">NI + Superior</text></g><g data-tip=\"**2. Non-Inferior (classic):** CI crosses 0 but upper bound is strictly below +Δ — non-inferiority demonstrated.\"><text x=\"12\" y=\"96\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"600\">2. Non-inferior</text><line x1=\"210\" y1=\"92\" x2=\"342\" y2=\"92\" stroke=\"#2563eb\" stroke-width=\"2.6\"/><circle cx=\"276\" cy=\"92\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"435\" y=\"96\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">NI Met</text></g><g data-tip=\"**3. Non-inferior yet inferior:** Entire CI is above 0 (statistically worse than control) yet below +Δ — clinically concerning despite meeting lax Δ!\"><text x=\"12\" y=\"134\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"600\">3. NI but worse</text><line x1=\"272\" y1=\"130\" x2=\"365\" y2=\"130\" stroke=\"#ea580c\" stroke-width=\"2.6\"/><circle cx=\"318\" cy=\"130\" r=\"4.5\" fill=\"#ea580c\"/><text x=\"435\" y=\"134\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Worse, &lt; Δ</text></g><g data-tip=\"**4. Inconclusive:** Upper bound crosses +Δ while lower bound crosses 0 — non-inferiority NOT demonstrated.\"><text x=\"12\" y=\"172\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"600\">4. Inconclusive</text><line x1=\"225\" y1=\"168\" x2=\"415\" y2=\"168\" stroke=\"#7c3aed\" stroke-width=\"2.6\"/><circle cx=\"320\" cy=\"168\" r=\"4.5\" fill=\"#7c3aed\"/><text x=\"435\" y=\"172\" fill=\"#7c3aed\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">NI Failed</text></g><g data-tip=\"**5. Inferior:** Entire CI lies above +Δ (and above 0) — new drug is unacceptably inferior.\"><text x=\"12\" y=\"208\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"600\">5. Inferior</text><line x1=\"395\" y1=\"204\" x2=\"495\" y2=\"204\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><circle cx=\"445\" cy=\"204\" r=\"4.5\" fill=\"#dc2626\"/><text x=\"505\" y=\"208\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Inferior</text></g><text x=\"165\" y=\"236\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">← New Drug Better</text><text x=\"355\" y=\"236\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">New Drug Worse →</text></svg>",
+            "caption": "Five possible 95% confidence interval outcomes in a non-inferiority trial (where higher values indicate worse outcomes, e.g., event rate difference or hazard ratio) {1, 2}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap each scenario to inspect the regulatory and clinical verdict"
+          }
+        },
+        {
+          "ul": [
+            "**Switching from NI to superiority:** If a prespecified NI trial demonstrates non-inferiority AND the entire 95% CI also excludes the null in favor of the new drug (Scenario 1), testing for superiority is statistically valid without alpha penalty under closed-testing rules {1, 2}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "itt-vs-pp",
+      "title": "Intention-to-treat vs per-protocol analysis in NI trials",
+      "blocks": [
+        {
+          "ul": [
+            "**Why ITT is NOT conservative in NI trials:** In a superiority trial, non-adherence, treatment crossovers, and protocol violations dilute true differences between arms toward zero, making ITT conservative. In an NI trial, diluting differences pushes the estimate toward zero — ==creating a false bias toward claiming non-inferiority== {1, 2, 5}.",
+            "**Why PP alone is also risky:** A [[per-protocol|per-protocol]] analysis excludes non-adherent or dropped-out patients, which breaks randomization and can introduce selection bias if toxicity caused unequal withdrawals {1, 2}.",
+            "**CONSORT 2012 Non-Inferiority standard:** Report ==both ITT and PP analyses==; non-inferiority is considered robust only when **both** independently meet the prespecified margin Δ {2, 5}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Always check the **warfarin TTR** (time in therapeutic range) or active-control dosing in NI trials! If the warfarin control arm had poor TTR (< 55%) or an antibiotic comparator was underdosed, the active control underperforms and makes the experimental drug look artificially non-inferior {1, 5}."
+          }
+        },
+        {
+          "ul": [
+            "**Step 2 CK / board test trap (ck, board):** If an NI trial shows non-inferiority in the ITT population (upper CI < Δ) but fails to meet Δ in the per-protocol population due to 25% crossover, **do not accept the non-inferiority claim** — discordance signals potential dilution bias {1, 2, 5}."
+          ],
+          "lv": [
+            "ck",
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pitfalls",
+      "title": "Assay sensitivity and constancy assumption",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Assay sensitivity|assay-sensitivity]]:** The ability of a clinical trial to distinguish an effective treatment from an ineffective one. Without a placebo arm, NI trials cannot directly prove assay sensitivity; two equally ineffective drugs in a sloppy trial will look 'non-inferior' to each other {1, 3}.",
+            "**Constancy assumption:** Assumes that the active control retains the same magnitude of efficacy in the current NI trial that it demonstrated in historical placebo-controlled trials. Changes in background medical therapy (e.g., modern statins, better supportive care) or different patient severity can violate constancy {1, 3, 5}."
+          ],
+          "lv": [
+            "res",
+            "board",
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical-application",
+      "title": "Formulary evaluation and on-call pharmacotherapy decisions",
+      "blocks": [
+        {
+          "ul": [
+            "**Intern P&T formulary checklist:** When evaluating a 'non-inferior' brand-name drug for formulary addition, confirm (1) what tangible secondary benefit it offers (less bleeding, oral route, lower cost), (2) whether Δ was clinically reasonable, and (3) whether ITT and PP analyses agreed {1, 2}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call generic / biosimilar substitution:** Bioequivalence trials verify that the 90% CI for log-transformed `Cmax` and `AUC` ratios falls within **80–125%** (standard equivalence window; narrowed to 90–111% in some jurisdictions for narrow-therapeutic-index drugs like levothyroxine, tacrolimus, or warfarin). On call, avoid unmonitored brand-to-generic switches for narrow-therapeutic-index agents {4}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "When a clinician asks on call whether an oral antibiotic is 'just as good' as IV therapy based on a negative superiority trial (p = 0.28), remind them: **a non-significant superiority trial NEVER proves non-inferiority or equivalence** {3, 4}."
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: Watch for **Scenario 3 ('non-inferior yet statistically inferior')** — when the entire 95% CI lies above 0 (worse than control) yet below +Δ. Although it technically clears an overly generous margin, it proves the new drug is statistically inferior to standard care {1, 2}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Null hypothesis (H₀) of a non-inferiority trial",
+                "New drug is inferior to active control by ≥ Δ {1, 4}"
+              ],
+              [
+                "Condition required to declare non-inferiority (higher = worse)",
+                "Upper bound of 95% CI lies strictly below +Δ {1, 2}"
+              ],
+              [
+                "Required analysis sets in NI and equivalence trials",
+                "Both Intention-to-Treat (ITT) and Per-Protocol (PP) must concur {1, 2, 5}"
+              ],
+              [
+                "Effect of poor adherence or high crossover in an NI trial",
+                "Dilutes differences toward zero → falsely biases toward non-inferiority {1, 2}"
+              ],
+              [
+                "Progressive loss of efficacy across sequential NI trials",
+                "Biocreep {1, 3}"
+              ],
+              [
+                "Standard pharmacokinetic bioequivalence 90% CI window",
+                "80–125% for AUC and Cmax ratios (two-sided equivalence) {4}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Non-inferiority requires the upper CI bound to exclude the prespecified margin Δ^^ (for outcomes where higher is worse) {1, 2}.",
+            "^^Poor trial conduct (non-adherence, crossovers, underdosed active control) biases NI trials toward false non-inferiority^^ {1, 5}.",
+            "^^CONSORT 2012 requires reporting BOTH ITT and per-protocol analyses^^ for NI and equivalence trials {2}.",
+            "^^A non-significant superiority trial (p > 0.05) never establishes non-inferiority or equivalence^^ {3, 4}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A randomized non-inferiority trial compares a novel once-daily oral anticoagulant against warfarin for stroke prevention using a prespecified non-inferiority hazard ratio margin of 1.38. In the intention-to-treat analysis, HR = 1.12 (95% CI 0.94–1.33). In the per-protocol analysis, HR = 1.24 (95% CI 1.02–1.51), with 22% of experimental patients crossing over to warfarin. Which conclusion is most appropriate?",
+            "options": [
+              "Non-inferiority is firmly established because ITT is always the sole gold-standard analysis",
+              "The novel drug is proven superior to warfarin because the ITT upper CI is below 1.38",
+              "Non-inferiority is NOT robustly established because ITT and per-protocol analyses are discordant, and high crossover diluted the ITT estimate toward the null",
+              "The margin of 1.38 should be widened post-hoc to 1.55 so both analyses agree"
+            ],
+            "a": 2,
+            "why": "In non-inferiority trials, crossovers and non-adherence bias the ITT analysis toward finding no difference (false non-inferiority). Because the per-protocol upper 95% CI (1.51) exceeds the 1.38 margin, non-inferiority is not robustly supported. Margins must never be widened post-hoc.",
+            "cite": [
+              1,
+              2,
+              5
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "An infectious disease non-inferiority trial compares a 5-day oral antibiotic course against a 10-day standard regimen for clinical cure, setting a non-inferiority margin of −10% (experimental minus control). The observed difference in cure rate is −6% (95% CI −9% to −3%). How should this result be interpreted?",
+            "options": [
+              "The 5-day regimen is statistically superior to the 10-day regimen",
+              "The 5-day regimen technically meets the −10% non-inferiority margin, yet is simultaneously statistically inferior to the 10-day regimen because the entire 95% CI lies below 0%",
+              "The trial failed to meet non-inferiority because the point estimate is negative",
+              "The two regimens are statistically equivalent because the CI is narrow"
+            ],
+            "a": 1,
+            "why": "Because the lower bound (−9%) stays above the −10% margin, it technically meets non-inferiority; however, because the upper bound (−3%) is below 0%, the 5-day course is statistically inferior to the 10-day course — highlighting why clinicians must inspect the margin's clinical acceptability.",
+            "cite": [
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Mauri L, D'Agostino RB Sr. Challenges in the Design and Interpretation of Noninferiority Trials. *N Engl J Med*. 2017;377(14):1357–1367.",
+      "doi": "10.1056/NEJMra1510063",
+      "title": "Challenges in the Design and Interpretation of Noninferiority Trials",
+      "source": "N Engl J Med · 2017"
+    },
+    {
+      "text": "Piaggio G, Elbourne DR, Pocock SJ, Evans SJW, Altman DG; CONSORT Group. Reporting of noninferiority and equivalence randomized trials: extension of the CONSORT 2010 statement. *JAMA*. 2012;308(24):2594–2604.",
+      "doi": "10.1001/jama.2012.87802",
+      "title": "CONSORT 2010 extension for noninferiority and equivalence trials",
+      "source": "JAMA · 2012"
+    },
+    {
+      "text": "Schumi J, Wittes JT. Through the looking glass: understanding non-inferiority. *Trials*. 2011;12:106.",
+      "doi": "10.1186/1745-6215-12-106",
+      "title": "Through the looking glass: understanding non-inferiority",
+      "source": "Trials · 2011"
+    },
+    {
+      "text": "Walker E, Nowacki AS. Understanding equivalence and noninferiority testing. *J Gen Intern Med*. 2011;26(2):192–196.",
+      "doi": "10.1007/s11606-010-1513-8",
+      "title": "Understanding equivalence and noninferiority testing",
+      "source": "J Gen Intern Med · 2011"
+    },
+    {
+      "text": "Head SJ, Kaul S, Bogers AJJC, Kappetein AP. Non-inferiority study design: lessons to be learned from cardiovascular trials. *Eur Heart J*. 2012;33(11):1318–1324.",
+      "doi": "10.1093/eurheartj/ehs099",
+      "title": "Non-inferiority study design: lessons from cardiovascular trials",
+      "source": "Eur Heart J · 2012"
+    }
+  ],
+  "glossary": {
+    "non-inferiority": [
+      "Non-inferiority trial",
+      "Active-controlled clinical trial testing whether a new intervention is not worse than standard therapy by more than a prespecified margin (Δ).",
+      "Pharmacy › Study Design"
+    ],
+    "ni-margin": [
+      "Non-inferiority margin (Δ)",
+      "Maximum clinically acceptable loss of efficacy of a new treatment relative to an active control, prespecified before trial unblinding.",
+      "Pharmacy › Biostatistics"
+    ],
+    "equivalence-trial": [
+      "Equivalence trial",
+      "Clinical or pharmacokinetic study using two-sided boundaries (−Δ to +Δ) to verify that two interventions are neither worse nor better than each other beyond acceptable limits.",
+      "Pharmacy › Study Design"
+    ],
+    "assay-sensitivity": [
+      "Assay sensitivity",
+      "Property of a clinical trial that enables it to distinguish an effective therapy from an ineffective one.",
+      "Pharmacy › Study Design"
+    ],
+    "itt": [
+      "Intention-to-treat (ITT) analysis",
+      "Analysis of all randomized participants according to their originally assigned group regardless of adherence or crossover.",
+      "Pharmacy › Biostatistics"
+    ],
+    "per-protocol": [
+      "Per-protocol (PP) analysis",
+      "Analysis restricted to participants who completed the trial without major protocol violations or treatment crossovers.",
+      "Pharmacy › Biostatistics"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy evidence-appraisal topic covering non-inferiority and equivalence trial design, margins, CI interpretation, ITT vs per-protocol, and assay sensitivity."
+    }
+  ]
+}

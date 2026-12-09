@@ -1,0 +1,1438 @@
+{
+ "title": "Intermittent infusion pharmacokinetics",
+ "category": [
+  "Pharmacy",
+  "Pharmacokinetics and TDM"
+ ],
+ "updated": "2026-12-08",
+ "aliases": [
+  "intermittent infusion",
+  "Sawchuk-Zaske",
+  "two-level method",
+  "extended infusion",
+  "peak and trough",
+  "IV infusion kinetics",
+  "Ke",
+  "accumulation factor"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "An [[intermittent infusion|intermittent infusion]] gives a dose over a set time at set intervals. Concentrations rise during the infusion and fall afterwards, so each interval has a peak and a trough. Most IV antibiotics and many other drugs are dosed this way."
+    },
+    {
+     "p": "A one-compartment model describes the pattern with three values: [[clearance|clearance]], [[volume of distribution|volume of distribution]] and infusion time. From them come Ke, half-life, peak, trough and accumulation {1}."
+    },
+    {
+     "p": "The same equations run backwards: two measured levels in one interval give the patient's own Ke and V, and a new dose and interval can then be chosen {1}. Errors in sampling or dose times are the commonest reason for wrong answers."
+    },
+    {
+     "p": "Pharmacodynamics sets the goal: peaks for aminoglycosides, time above MIC for beta-lactams, AUC for vancomycin. The infusion time can be lengthened to match the goal {2, 3, 7}."
+    },
+    {
+     "mindmap": {
+      "root": "Intermittent infusion PK",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Ke, V, CL, half-life",
+         "Peak and trough"
+        ]
+       },
+       {
+        "t": "Model equations",
+        "s": "model",
+        "c": [
+         "Single dose",
+         "Steady state"
+        ]
+       },
+       {
+        "t": "Accumulation",
+        "s": "steady",
+        "c": [
+         "Time to steady state",
+         "Accumulation factor"
+        ]
+       },
+       {
+        "t": "Regimen design",
+        "s": "design",
+        "c": [
+         "Choose tau and dose",
+         "Loading dose"
+        ]
+       },
+       {
+        "t": "Using levels",
+        "s": "individualize",
+        "c": [
+         "Two-level method",
+         "Worked example"
+        ]
+       },
+       {
+        "t": "Pharmacodynamics",
+        "s": "pd",
+        "c": [
+         "Peak, T>MIC, AUC",
+         "Infusion duration"
+        ]
+       },
+       {
+        "t": "Practice",
+        "s": "practice",
+        "c": [
+         "Timing of samples",
+         "Lines and pumps"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Unexpected high level",
+         "Missed or late dose"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Extended infusion",
+         "AUC-guided dosing"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "table": {
+      "title": "Parameters and symbols",
+      "label": "Symbol",
+      "cols": [
+       "Meaning",
+       "Unit"
+      ],
+      "rows": [
+       {
+        "label": "tau (τ)",
+        "cells": [
+         "Dosing interval",
+         "h"
+        ]
+       },
+       {
+        "label": "tinf",
+        "cells": [
+         "Duration of the infusion",
+         "h"
+        ]
+       },
+       {
+        "label": "k0",
+        "cells": [
+         "Infusion rate = dose / tinf",
+         "mg/h"
+        ]
+       },
+       {
+        "label": "Ke",
+        "cells": [
+         "Elimination rate constant = CL / V",
+         "1/h"
+        ]
+       },
+       {
+        "label": "t½",
+        "cells": [
+         "Half-life = 0.693 / Ke",
+         "h"
+        ]
+       },
+       {
+        "label": "CL",
+        "cells": [
+         "Clearance",
+         "L/h"
+        ]
+       },
+       {
+        "label": "V",
+        "cells": [
+         "Volume of distribution",
+         "L"
+        ]
+       },
+       {
+        "label": "Cmax",
+        "cells": [
+         "Concentration at the end of the infusion",
+         "mg/L"
+        ]
+       },
+       {
+        "label": "Cmin",
+        "cells": [
+         "Concentration just before the next dose (trough)",
+         "mg/L"
+        ]
+       },
+       {
+        "label": "R",
+        "cells": [
+         "Accumulation factor",
+         "none"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "**Assumptions of the model**",
+      [
+       "Drug distributes instantly in one compartment",
+       "Elimination is first order (linear)",
+       "CL and V stay constant during the interval",
+       "Intravenous dose: bioavailability is 1"
+      ],
+      "**Peak versus Cmax:** a sample drawn right after the infusion includes the distribution phase for drugs that distribute slowly (aminoglycosides, vancomycin)",
+      [
+       "Wait for distribution before sampling a peak, per local protocol"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "model",
+   "title": "Equations",
+   "blocks": [
+    {
+     "h": "Single intermittent infusion {1}"
+    },
+    {
+     "ul": [
+      "**Infusion rate:** k0 = dose / tinf",
+      "**During infusion:** C(t) = (k0 / CL) x (1 - e^(-Ke x t))",
+      "**At end of infusion:** Cmax = (k0 / CL) x (1 - e^(-Ke x tinf))",
+      "**After infusion:** C(t) = Cmax x e^(-Ke x t), where t is time since the end",
+      "**Ke from two levels:** Ke = ln(C1 / C2) / (t2 - t1)"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Multiple doses at steady state"
+    },
+    {
+     "ul": [
+      "**Peak at steady state:** Cmax,ss = (k0 / CL) x (1 - e^(-Ke x tinf)) / (1 - e^(-Ke x τ))",
+      "**Trough at steady state:** Cmin,ss = Cmax,ss x e^(-Ke x (τ - tinf))",
+      "**Accumulation factor:** R = 1 / (1 - e^(-Ke x τ))",
+      "**Average steady-state concentration:** Css,avg = dose / (CL x τ)",
+      "**Daily AUC at steady state:** AUC24 = daily dose / CL"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "The ==(1 - e^(-Ke·tinf)) term== is the fraction of the steady infusion plateau reached by the end of the infusion. A short infusion of a drug with a long half-life barely loses anything, so the term nearly equals Ke × tinf."
+     }
+    }
+   ]
+  },
+  {
+   "id": "steady",
+   "title": "Steady state and accumulation",
+   "blocks": [
+    {
+     "ul": [
+      "**Time to steady state:** about 4 to 5 half-lives",
+      "**Fraction of steady state after n half-lives:** 50%, 75%, 87.5%, 93.8%, 96.9%",
+      "**Accumulation depends on tau versus half-life**",
+      [
+       "tau = half-life → R = 2",
+       "tau = 2 half-lives → R about 1.33",
+       "tau much longer than half-life → R close to 1 (little accumulation)"
+      ],
+      "**Example:** Ke 0.2 per h (t½ 3.5 h), tau 8 h → R = 1 / (1 - e^(-1.6)) = 1.25",
+      "**Changing dose or interval** sets a new steady state; allow 4 to 5 new half-lives (longer if kidney function is changing)"
+     ],
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A drug has a half-life of 6 hours and is given every 6 hours as a short intermittent infusion. What is the approximate accumulation factor at steady state?",
+      "options": [
+       "1.0",
+       "1.5",
+       "2.0",
+       "3.0",
+       "4.0"
+      ],
+      "a": 2,
+      "why": "When tau equals one half-life, Ke x tau = 0.693, so e^(-0.693) = 0.5 and R = 1 / (1 - 0.5) = 2. Steady-state concentrations are about twice those after the first dose.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "ck",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "design",
+   "title": "Designing a regimen",
+   "blocks": [
+    {
+     "ul": [
+      "**Step 1: choose targets** (peak, trough or AUC) from the drug protocol and the infection",
+      "**Step 2: estimate CL and V**",
+      [
+       "Use population values and the patient's kidney function (for example creatinine clearance by Cockcroft-Gault {11}) per drug protocol",
+       "Adjust for weight, age and critical illness"
+      ],
+      "**Step 3: pick tau**",
+      [
+       "Practical form: tau = ln(Cmax,target / Cmin,target) / Ke + tinf",
+       "Round to a practical interval (8, 12, 24 h)"
+      ],
+      "**Step 4: calculate the dose**",
+      [
+       "k0 = Cmax,target x Ke x V x (1 - e^(-Ke·τ)) / (1 - e^(-Ke·tinf))",
+       "Dose = k0 x tinf; round to a practical dose"
+      ],
+      "**Step 5: check the predicted trough and peak** with the rounded regimen",
+      "**Step 6: loading dose when needed:** LD = target concentration x V",
+      "**Step 7: plan levels** after steady state and when kidney function changes"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Round the dose, then ==recalculate the expected peak and trough==. A rounded dose that makes the trough double is a hidden error."
+     }
+    }
+   ]
+  },
+  {
+   "id": "individualize",
+   "title": "Using measured levels",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Individualising a dose from two levels",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Two levels in one dosing interval",
+        "items": [
+         "Actual dose and sample times recorded"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "At steady state and times reliable?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Do not calculate yet",
+        "items": [
+         "Repeat levels correctly"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Calculate Ke and t½",
+        "items": [
+         "Ke = ln(C1/C2) / time between"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Extrapolate to Cmax and Cmin",
+        "items": [
+         "Cmax at end of infusion",
+         "Cmin at next dose time"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Calculate V",
+        "items": [
+         "Sawchuk-Zaske equation"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 6,
+        "c": 2,
+        "k": "dx",
+        "t": "New dose and interval",
+        "items": [
+         "From targets, Ke and V",
+         "Confirm with a level"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**V from the two-level method:** V = k0 x (1 - e^(-Ke·tinf)) / (Ke x (Cmax - Cmin x e^(-Ke·tinf))) {1}",
+      [
+       "Cmax and Cmin are the extrapolated end-of-infusion and pre-dose concentrations"
+      ],
+      "**Extrapolate Cmax:** Cmax = C1 x e^(Ke x time between end of infusion and sample 1)",
+      "**Extrapolate Cmin:** Cmin = C2 x e^(-Ke x time from sample 2 to next dose)"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Worked example 1: predicting levels"
+    },
+    {
+     "table": {
+      "title": "Prediction from population values",
+      "label": "Step",
+      "cols": [
+       "Value"
+      ],
+      "rows": [
+       {
+        "label": "Given",
+        "cells": [
+         "Dose 120 mg over 0.5 h every 8 h; Ke 0.2 per h; V 17.5 L"
+        ]
+       },
+       {
+        "label": "k0",
+        "cells": [
+         "120 / 0.5 = 240 mg/h"
+        ]
+       },
+       {
+        "label": "CL",
+        "cells": [
+         "0.2 x 17.5 = 3.5 L/h"
+        ]
+       },
+       {
+        "label": "Cmax,ss",
+        "cells": [
+         "(240 / 3.5) x (1 - e^(-0.1)) / (1 - e^(-1.6)) = about 8.2 mg/L"
+        ]
+       },
+       {
+        "label": "Cmin,ss",
+        "cells": [
+         "8.2 x e^(-0.2 x 7.5) = about 1.8 mg/L"
+        ]
+       },
+       {
+        "label": "R",
+        "cells": [
+         "1 / (1 - e^(-1.6)) = about 1.25"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Worked example 2: individual parameters from levels (illustrative numbers)"
+    },
+    {
+     "table": {
+      "title": "Same regimen, two measured levels",
+      "label": "Step",
+      "cols": [
+       "Value"
+      ],
+      "rows": [
+       {
+        "label": "Levels",
+        "cells": [
+         "7.0 mg/L at 1.5 h after the start; 1.2 mg/L at 6.5 h after the start"
+        ]
+       },
+       {
+        "label": "Ke",
+        "cells": [
+         "ln(7.0 / 1.2) / 5 = 0.353 per h; t½ about 2.0 h"
+        ]
+       },
+       {
+        "label": "Cmax (end of infusion)",
+        "cells": [
+         "7.0 x e^(0.353 x 1.0) = about 10.0 mg/L"
+        ]
+       },
+       {
+        "label": "Cmin (at 8 h)",
+        "cells": [
+         "1.2 x e^(-0.353 x 1.5) = about 0.71 mg/L"
+        ]
+       },
+       {
+        "label": "V",
+        "cells": [
+         "240 x (1 - e^(-0.353 x 0.5)) / (0.353 x (10.0 - 0.71 x e^(-0.353 x 0.5))) = about 11.7 L"
+        ]
+       },
+       {
+        "label": "Interpretation",
+        "cells": [
+         "Clearance is higher and V smaller than the population values: the patient clears the drug faster"
+        ]
+       },
+       {
+        "label": "New regimen for an illustrative peak of 8 mg/L every 12 h",
+        "cells": [
+         "k0 = 8 x 0.353 x 11.7 x (1 - e^(-4.24)) / (1 - e^(-0.1765)) = about 202 mg/h; dose about 101 mg over 0.5 h, round to 100 mg; predicted trough about 0.14 mg/L"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "^^Two-level method rule:^^ the two levels must be in the ==same dosing interval at steady state== and after distribution. Levels from different intervals or taken during distribution give wrong Ke and V. {1}"
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Two levels from one steady-state interval are 12 mg/L and 6 mg/L, drawn 6 hours apart after distribution is complete. What is the half-life?",
+      "options": [
+       "3 h",
+       "4.2 h",
+       "6 h",
+       "8.7 h",
+       "12 h"
+      ],
+      "a": 2,
+      "why": "Concentration halved in 6 hours, so t½ = 6 h (Ke = ln 2 / 6 = 0.116 per h).",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pd",
+   "title": "Pharmacodynamics and infusion duration",
+   "blocks": [
+    {
+     "table": {
+      "title": "Drive of effect and how to use the infusion",
+      "label": "Drug class",
+      "cols": [
+       "PK/PD driver",
+       "Implication for infusion"
+      ],
+      "rows": [
+       {
+        "label": "Beta-lactams",
+        "cells": [
+         "Time of free drug above MIC",
+         "Longer (extended or continuous) infusion raises time above MIC"
+        ]
+       },
+       {
+        "label": "Aminoglycosides",
+        "cells": [
+         "Peak over MIC; post-antibiotic effect",
+         "High peak with extended interval; infusion over 30 minutes"
+        ]
+       },
+       {
+        "label": "Vancomycin",
+        "cells": [
+         "AUC over MIC (AUC24/MIC 400 to 600 for MRSA, MIC 1 mg/L assumed)",
+         "Total daily dose matters; infusion rate limited by reactions"
+        ]
+       },
+       {
+        "label": "Fluoroquinolones",
+        "cells": [
+         "AUC over MIC and peak over MIC",
+         "Dose size drives effect"
+        ]
+       }
+      ],
+      "cite": [
+       2,
+       3
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Choosing the infusion strategy",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Antibiotic to be infused"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Time-dependent killing?",
+        "items": [
+         "Beta-lactam"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Extended or continuous infusion",
+        "items": [
+         "Check stability and line access",
+         "Often a loading dose first"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Concentration-dependent?",
+        "items": [
+         "Aminoglycoside"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "High peak, 30-minute infusion",
+        "items": [
+         "Extended interval per protocol"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "AUC-driven drug",
+        "items": [
+         "Vancomycin: total daily dose",
+         "Infuse slowly enough to avoid reactions"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "cite": [
+       2,
+       3,
+       7
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Extended infusion:** for example a 3 to 4 hour infusion of piperacillin-tazobactam per local protocol {7}",
+      "**Continuous infusion** keeps concentrations constant (Css = k0 / CL) and avoids troughs",
+      "**Stability:** many drugs degrade over hours at room temperature; check stability before prolonging",
+      "**Line access:** a continuous infusion occupies a lumen; an incompatible drug cannot run in the same line",
+      "**Vancomycin infusion rate:** no faster than the label limit (about 10 mg/min or over at least 60 minutes, whichever is longer) to limit infusion reactions"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Practice points",
+   "blocks": [
+    {
+     "table": {
+      "title": "Sampling and administration details",
+      "label": "Issue",
+      "cols": [
+       "Advice"
+      ],
+      "rows": [
+       {
+        "label": "Record exact times",
+        "cells": [
+         "Start and end of infusion and each sample time; errors of minutes matter with short half-lives"
+        ]
+       },
+       {
+        "label": "Trough",
+        "cells": [
+         "Draw within 30 minutes before the next dose"
+        ]
+       },
+       {
+        "label": "Peak",
+        "cells": [
+         "Draw after distribution, usually at least 30 minutes after the end of infusion, per local protocol"
+        ]
+       },
+       {
+        "label": "Draw site",
+        "cells": [
+         "Not from the arm or lumen used for the infusion; flush and discard if a shared line is unavoidable"
+        ]
+       },
+       {
+        "label": "Dead space",
+        "cells": [
+         "Drug left in the tubing is not delivered: flush the line after the infusion if the protocol requires"
+        ]
+       },
+       {
+        "label": "Delayed dose",
+        "cells": [
+         "A dose started late shifts the time of the next level; sample relative to the actual dose time"
+        ]
+       },
+       {
+        "label": "Not at steady state",
+        "cells": [
+         "Levels before steady state mean accumulation is incomplete; interpret with a Bayesian approach"
+        ]
+       },
+       {
+        "label": "Changing kidney function",
+        "cells": [
+         "Ke is not constant; repeat levels as creatinine changes"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       3
+      ]
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Check the order:** drug, dose, infusion time, interval and start time",
+      "**Compare with the dose calculation** and recorded weight",
+      "**Use software with care:** Bayesian programs need correct inputs {3, 4}",
+      "**Document** actual administration and sample times with the level"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A trough is reported as high. The nurse notes the sample was drawn from the same IV arm that is infusing the drug, and the infusion had just ended. What is the best action?",
+      "options": [
+       "Reduce the dose by 50% immediately",
+       "Treat as invalid, document the sampling error and repeat the level from the opposite arm at the correct time",
+       "Hold all doses for 24 hours",
+       "Increase the interval without checking",
+       "Use the value in the pharmacokinetic equation"
+      ],
+      "a": 1,
+      "why": "Sampling from the infusion site or at the wrong time gives contaminated or misleading values. The level should be repeated correctly before any dose change.",
+      "cite": [
+       1,
+       3
+      ]
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Urgent problems and 3 am pitfalls",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Rising creatinine on a renally cleared drug (levels rise as Ke falls)",
+      "Unexpectedly high level or one outside the usual range",
+      "Dose given late, early or doubled",
+      "Infusion rate error on a pump (mg/h versus mL/h)",
+      "Drug given over the wrong time (for example vancomycin too fast)",
+      "New AKI, oliguria or ototoxicity on aminoglycoside"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Unexpectedly high level",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "High level reported"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Sampling or timing error?",
+        "items": [
+         "Wrong arm, wrong time, shared line"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Repeat level correctly",
+        "items": [
+         "Do not dose-adjust yet"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Kidney function worse?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Hold next dose",
+        "items": [
+         "Recalculate Ke",
+         "Re-dose by level"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Dose or pump error?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Stop infusion, report",
+        "items": [
+         "Check patient for toxicity",
+         "Follow incident process"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Re-estimate parameters",
+        "items": [
+         "Individualise from levels"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       1,
+       3
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Rule of thumb:** a level above target on a drug with half-life t½ takes about one t½ to halve; hold doses and re-measure rather than guess",
+      "**Toxicity assessment:** check kidney function and signs of toxicity, not only the number",
+      "**Missed dose:** do not double the next dose; recalculate when to restart per protocol",
+      "**Pump check:** confirm the rate in mL/h from dose, concentration and tinf"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "table": {
+      "title": "Infusion rate check",
+      "label": "Step",
+      "cols": [
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "Dose and time",
+        "cells": [
+         "1 g over 60 minutes"
+        ]
+       },
+       {
+        "label": "Concentration",
+        "cells": [
+         "1 g in 250 mL = 4 mg/mL"
+        ]
+       },
+       {
+        "label": "Rate",
+        "cells": [
+         "250 mL / 1 h = 250 mL/h (1000 mg/h)"
+        ]
+       },
+       {
+        "label": "Same dose over 4 hours",
+        "cells": [
+         "250 mL / 4 h = 62.5 mL/h"
+        ]
+       }
+      ]
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "A single high level at 3 am is first a ==timing question==, then a kidney question, then a dose question. Do not change the regimen on a level you cannot trust."
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and guidelines",
+   "blocks": [
+    {
+     "ul": [
+      "**Sawchuk-Zaske method:** classic two-level approach for intermittent infusions {1}",
+      "**PK/PD targets:** Craig described time above MIC, peak over MIC and AUC over MIC as drivers for different classes {2}",
+      "**Aminoglycoside once-daily dosing:** a large programme showed low toxicity with once-daily dosing {5}; a meta-analysis found similar efficacy to multiple daily dosing, with possible less nephrotoxicity {6}",
+      "**Extended-infusion piperacillin-tazobactam:** associated with lower mortality in the sickest patients with Pseudomonas aeruginosa {7}",
+      "**DALI:** many critically ill patients do not reach beta-lactam targets with standard doses {8}",
+      "**BLISS and IPD meta-analysis:** continuous infusion improved target attainment {9}; pooled data suggested lower mortality in sepsis {10}",
+      "**Vancomycin:** AUC-guided dosing is advised over trough-only monitoring {3}; a prospective trial found less nephrotoxicity with AUC-guided Bayesian dosing {4}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Extended versus continuous infusion: which patients benefit",
+      "Value of Bayesian software versus manual calculation",
+      "Peak targets for aminoglycosides and the role of extended-interval dosing",
+      "Whether the one-compartment model is adequate for slowly distributing drugs"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Ke from two levels",
+        "ln(C1 / C2) / time between"
+       ],
+       [
+        "Half-life",
+        "0.693 / Ke"
+       ],
+       [
+        "CL",
+        "Ke x V"
+       ],
+       [
+        "Infusion rate",
+        "Dose / tinf"
+       ],
+       [
+        "Time to steady state",
+        "4 to 5 half-lives"
+       ],
+       [
+        "tau equals half-life",
+        "R = 2"
+       ],
+       [
+        "Accumulation factor",
+        "1 / (1 - e^(-Ke·τ))"
+       ],
+       [
+        "Average steady-state concentration",
+        "Dose / (CL x τ)"
+       ],
+       [
+        "Daily AUC at steady state",
+        "Daily dose / CL"
+       ],
+       [
+        "Loading dose",
+        "Target concentration x V"
+       ],
+       [
+        "Trough timing",
+        "Within 30 minutes before next dose"
+       ],
+       [
+        "Peak timing",
+        "After distribution (per protocol)"
+       ],
+       [
+        "Time-dependent drug",
+        "Prolong the infusion"
+       ],
+       [
+        "Concentration-dependent drug",
+        "High peak, extended interval"
+       ]
+      ],
+      "cite": [
+       1,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "==Ke = ln(C1/C2) / Δt== and t½ = 0.693 / Ke {1}",
+      "Steady state after ==4 to 5 half-lives== {1}",
+      "R = 1 / (1 - e^(-Ke·τ)); ==tau = t½ → R = 2== {1}",
+      "Daily AUC at steady state = ==daily dose / CL== {3}",
+      "Two-level method needs ==same interval, steady state, after distribution== {1}",
+      "Aminoglycosides: ==peak/MIC and post-antibiotic effect==; beta-lactams: ==time above MIC==; vancomycin: ==AUC/MIC== {2, 3}",
+      "Do not sample from the infusion line",
+      "Change in kidney function → ==Ke changes==, repeat levels"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Write down the ==actual== infusion start and end times with every level. Without them the best equation still gives the wrong answer."
+     }
+    },
+    {
+     "mcq": {
+      "q": "An antibiotic kills by time above MIC and has a short half-life. In a critically ill patient with sepsis, which change best increases the time above MIC without raising the daily dose?",
+      "options": [
+       "Shorten the infusion to 15 minutes",
+       "Use extended or continuous infusion after a loading dose",
+       "Double the dosing interval",
+       "Give the dose orally",
+       "Reduce the dose by half"
+      ],
+      "a": 1,
+      "why": "For time-dependent drugs, lengthening the infusion keeps concentrations above MIC for a larger part of the interval. A loading dose avoids delay in reaching the target.",
+      "cite": [
+       2,
+       7,
+       10
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Sawchuk RJ, Zaske DE. Pharmacokinetics of dosing regimens which utilize multiple intravenous infusions: gentamicin in burn patients. *J Pharmacokinet Biopharm*. 1976;4:183-195.",
+   "doi": "10.1007/bf01086153",
+   "title": "Sawchuk-Zaske method",
+   "source": "J Pharmacokinet Biopharm · 1976"
+  },
+  {
+   "text": "Craig WA. Pharmacokinetic/pharmacodynamic parameters: rationale for antibacterial dosing of mice and men. *Clin Infect Dis*. 1998;26:1-10.",
+   "doi": "10.1086/516284",
+   "title": "PK/PD parameters",
+   "source": "Clin Infect Dis · 1998"
+  },
+  {
+   "text": "Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious methicillin-resistant Staphylococcus aureus infections: a revised consensus guideline and review. *Am J Health Syst Pharm*. 2020;77:835-864.",
+   "doi": "10.1093/ajhp/zxaa036",
+   "title": "Vancomycin consensus guideline 2020",
+   "source": "Am J Health Syst Pharm · 2020"
+  },
+  {
+   "text": "Neely MN, Kato L, Youn G, et al. Prospective trial on the use of trough concentration versus area under the curve to determine therapeutic vancomycin dosing. *Antimicrob Agents Chemother*. 2018;62:e02042-17.",
+   "doi": "10.1128/AAC.02042-17",
+   "title": "AUC vs trough vancomycin",
+   "source": "Antimicrob Agents Chemother · 2018"
+  },
+  {
+   "text": "Nicolau DP, Freeman CD, Belliveau PP, et al. Experience with a once-daily aminoglycoside program administered to 2,184 adult patients. *Antimicrob Agents Chemother*. 1995;39:650-655.",
+   "doi": "10.1128/AAC.39.3.650",
+   "title": "Once-daily aminoglycoside program",
+   "source": "Antimicrob Agents Chemother · 1995"
+  },
+  {
+   "text": "Barza M, Ioannidis JPA, Cappelleri JC, Lau J. Single or multiple daily doses of aminoglycosides: a meta-analysis. *BMJ*. 1996;312:338-345.",
+   "doi": "10.1136/bmj.312.7027.338",
+   "title": "Aminoglycoside dosing meta-analysis",
+   "source": "BMJ · 1996"
+  },
+  {
+   "text": "Lodise TP, Lomaestro B, Drusano GL. Piperacillin-tazobactam for Pseudomonas aeruginosa infection: clinical implications of an extended-infusion dosing strategy. *Clin Infect Dis*. 2007;44:357-363.",
+   "doi": "10.1086/510590",
+   "title": "Extended-infusion piperacillin-tazobactam",
+   "source": "Clin Infect Dis · 2007"
+  },
+  {
+   "text": "Roberts JA, Paul SK, Akova M, et al. DALI: defining antibiotic levels in intensive care unit patients: are current beta-lactam antibiotic doses sufficient for critically ill patients? *Clin Infect Dis*. 2014;58:1072-1083.",
+   "doi": "10.1093/cid/ciu027",
+   "title": "DALI",
+   "source": "Clin Infect Dis · 2014"
+  },
+  {
+   "text": "Abdul-Aziz MH, Sulaiman H, Mat-Nor MB, et al. Beta-lactam infusion in severe sepsis (BLISS): a prospective, two-centre, open-labelled randomised controlled trial of continuous versus intermittent beta-lactam infusion in critically ill patients. *Intensive Care Med*. 2016;42:1535-1545.",
+   "doi": "10.1007/s00134-015-4188-0",
+   "title": "BLISS",
+   "source": "Intensive Care Med · 2016"
+  },
+  {
+   "text": "Roberts JA, Abdul-Aziz MH, Davis JS, et al. Continuous versus intermittent beta-lactam infusion in severe sepsis: a meta-analysis of individual patient data from randomized trials. *Am J Respir Crit Care Med*. 2016;194:681-691.",
+   "doi": "10.1164/rccm.201601-0024oc",
+   "title": "IPD meta-analysis of continuous infusion",
+   "source": "Am J Respir Crit Care Med · 2016"
+  },
+  {
+   "text": "Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. *Nephron*. 1976;16:31-41.",
+   "doi": "10.1159/000180580",
+   "title": "Cockcroft-Gault",
+   "source": "Nephron · 1976"
+  }
+ ],
+ "glossary": {
+  "intermittent infusion": [
+   "Intermittent infusion",
+   "Dose given over a fixed time (for example 30 to 120 minutes) at set intervals, so concentrations rise and fall.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "elimination rate constant": [
+   "Elimination rate constant (Ke)",
+   "Fraction of drug eliminated per hour; Ke = CL / V.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "half-life": [
+   "Half-life",
+   "Time for concentration to fall by half: 0.693 / Ke.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "volume of distribution": [
+   "Volume of distribution (V)",
+   "Apparent volume linking the amount of drug in the body to its concentration.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "clearance": [
+   "Clearance (CL)",
+   "Volume of plasma cleared of drug per unit time; CL = Ke x V.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "steady state": [
+   "Steady state",
+   "Point where drug input per interval equals output; reached after about 4 to 5 half-lives.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "accumulation factor": [
+   "Accumulation factor (R)",
+   "Ratio of steady-state to first-dose concentration: 1 / (1 - e^(-Ke x tau)).",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "peak concentration": [
+   "Peak concentration",
+   "Highest concentration in a dosing interval, usually taken after the distribution phase.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "trough concentration": [
+   "Trough concentration",
+   "Lowest concentration, drawn just before the next dose.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "time above mic": [
+   "Time above MIC (T>MIC)",
+   "Fraction of the interval with free drug above the MIC; the driver for beta-lactams.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "auc/mic": [
+   "AUC/MIC",
+   "Area under the curve divided by the MIC; the driver for vancomycin and fluoroquinolones.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "cmax/mic": [
+   "Cmax/MIC",
+   "Peak divided by MIC; the driver for aminoglycosides.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "post-antibiotic effect": [
+   "Post-antibiotic effect",
+   "Continued bacterial suppression after concentrations fall below the MIC.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "extended infusion": [
+   "Extended infusion",
+   "Dose infused over 3 to 4 hours (or longer) to lengthen time above MIC.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "bayesian dosing": [
+   "Bayesian dosing",
+   "Combines population estimates with a patient's measured levels to estimate individual parameters.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "loading dose": [
+   "Loading dose",
+   "Larger first dose that reaches the target concentration quickly: target x V.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "one-compartment pharmacokinetic model": [
+   "One-compartment pharmacokinetic model",
+   "Sibling page: body treated as a single well-mixed volume.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "two-compartment pharmacokinetic model": [
+   "Two-compartment pharmacokinetic model",
+   "Sibling page: central and peripheral compartments; explains the distribution phase.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "steady-state and drug accumulation": [
+   "Steady state and drug accumulation",
+   "Sibling page on how repeated doses build up.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "vancomycin therapeutic drug monitoring": [
+   "Vancomycin therapeutic drug monitoring",
+   "Sibling page on AUC-guided vancomycin dosing.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "aminoglycoside extended-interval tdm": [
+   "Aminoglycoside extended-interval TDM",
+   "Sibling page on once-daily aminoglycoside monitoring.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "cockcroft-gault": [
+   "Cockcroft-Gault",
+   "Equation estimating creatinine clearance from age, weight, sex and serum creatinine.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

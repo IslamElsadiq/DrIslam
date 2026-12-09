@@ -1,0 +1,630 @@
+{
+  "title": "Refractory status epilepticus, continuous EEG surveillance, and anesthetic infusion ICU nursing",
+  "category": ["Nursing", "Critical care and ICU nursing"],
+  "updated": "2026-12-09",
+  "aliases": [
+    "RSE",
+    "SRSE",
+    "Status epilepticus",
+    "cEEG",
+    "Continuous EEG",
+    "Burst suppression",
+    "PRIS",
+    "Ketamine infusion"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Refractory status epilepticus|rse]] (RSE) is continuous or recurrent seizure activity that persists despite first-line benzodiazepines and at least one appropriately dosed second-line intravenous antiseizure medication, progressing to [[super-refractory status epilepticus|srse]] (SRSE) if seizures continue or recur ≥ 24 hours after starting continuous anesthetic therapy {1, 4}. Because prolonged seizures cause [[GABA-A receptor|gaba-a receptor]] internalization and [[NMDA receptor|nmda receptor]] upregulation, ICU management escalates to continuous intravenous anesthetics—midazolam, propofol, ketamine, or pentobarbital—guided by [[continuous EEG|ceeg]] (cEEG) {1, 2, 5}. Critical care nurses anchor bedside safety by maintaining airway and hemodynamic stability, annotating bedside events on cEEG to separate artifact from [[nonconvulsive status epilepticus|ncse]], screening daily for [[propofol infusion syndrome|pris]], and protecting scalp integrity {1, 3, 4}."
+        },
+        {
+          "mindmap": {
+            "root": "RSE, cEEG & Anesthetic ICU",
+            "nodes": [
+              {
+                "t": "Stages & Definitions",
+                "s": "classification",
+                "c": [
+                  "SE >=5 min; RSE fails 2 lines",
+                  "SRSE >=24h on anesthetics",
+                  "NCSE: electrographic seizures"
+                ]
+              },
+              {
+                "t": "Receptor Shift",
+                "s": "pathophysiology",
+                "c": [
+                  "GABA-A internalization",
+                  "NMDA upregulation -> ketamine",
+                  "Excitotoxicity & rhabdo"
+                ]
+              },
+              {
+                "t": "Bedside Assessment",
+                "s": "clinical",
+                "c": [
+                  "Subtle twitching / gaze shift",
+                  "Post-convulsive coma = cEEG",
+                  "Artifact vs true seizure"
+                ]
+              },
+              {
+                "t": "cEEG Surveillance",
+                "s": "diagnostics",
+                "c": [
+                  "Start cEEG within 1 hour",
+                  "qEEG trends & event tagging",
+                  "Skin checks under leads"
+                ]
+              },
+              {
+                "t": "Anesthetic Infusions",
+                "s": "management",
+                "c": [
+                  "Midazolam, propofol, ketamine",
+                  "Target seizure stop / burst",
+                  "24-48h control before wean"
+                ]
+              },
+              {
+                "t": "Toxicities & Safety",
+                "s": "complications",
+                "c": [
+                  "PRIS: acidosis, CK, lipids",
+                  "Hypotension & pressors",
+                  "Ileus & VAP prevention"
+                ]
+              },
+              {
+                "t": "Exam & Rapid Review",
+                "s": "exam",
+                "c": [
+                  "NCLEX priority & PRIS",
+                  "PRIS mnemonic & lab checks",
+                  "cEEG nursing interventions"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "classification",
+      "title": "Definitions and stages of status epilepticus",
+      "blocks": [
+        {
+          "h": "Operational stages and clinical phenotypes",
+          "cite": [1, 4]
+        },
+        {
+          "ul": [
+            "**Status epilepticus (SE):** ≥ 5 minutes of continuous clinical and/or electrographic seizure activity, or recurrent seizures without full return to neurologic baseline between episodes {1, 4}.",
+            "**Established SE:** Seizure activity persisting despite adequate first-line benzodiazepine dosing (e.g., IV lorazepam or IM midazolam) {1, 4}.",
+            "**[[Refractory status epilepticus|rse]] (RSE):** Persistent clinical or electrographic seizures despite adequate first-line benzodiazepine AND at least one appropriately dosed second-line IV antiseizure medication (e.g., levetiracetam, fosphenytoin, or valproate) {1, 4}.",
+            "**[[Super-refractory status epilepticus|srse]] (SRSE):** Status epilepticus that continues or recurs ≥ 24 hours after onset of continuous IV anesthetic therapy, including recurrence during or after anesthetic weaning {4, 5}.",
+            "**[[Nonconvulsive status epilepticus|ncse]] (NCSE):** Ongoing electrographic seizure activity on EEG without prominent motor convulsions; often follows apparent cessation of convulsive SE (electromechanical dissociation) {1, 2}."
+          ]
+        },
+        {
+          "lv": ["cons"],
+          "ul": [
+            "**NORSE and FIRES:** New-onset refractory status epilepticus (NORSE) in previously healthy individuals without an obvious structural, toxic, or metabolic cause—and its febrile-illness-associated subtype (FIRES)—frequently reflect autoimmune or cryptogenic neuroinflammation requiring early immunotherapy (IV methylprednisolone, IVIG, or plasmapheresis) alongside anesthetic seizure control {4}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pathophysiology",
+      "title": "Pathophysiology and receptor trafficking",
+      "blocks": [
+        {
+          "h": "Time-dependent receptor shift and pharmacoresistance",
+          "cite": [1, 4, 5]
+        },
+        {
+          "ul": [
+            "**[[GABA-A receptor|gaba-a receptor]] internalization:** Within 15–30 minutes of continuous seizure activity, inhibitory synaptic GABA-A receptors are endocytosed into the postsynaptic neuron, causing progressive resistance to benzodiazepines {4, 5}.",
+            "**[[NMDA receptor|nmda receptor]] upregulation:** Concurrently, excitatory glutamatergic NMDA receptors traffic to the synaptic surface, driving calcium influx, excitotoxic neuronal death, and self-sustaining seizures—providing the mechanistic rationale for adding **ketamine** (a noncompetitive NMDA antagonist) in RSE/SRSE {4, 5}.",
+            "**Systemic metabolic crisis:** Early sympathetic surge causes hypertension, tachycardia, hyperglycemia, and hyperthermia; after 30–60 minutes, decompensation produces hypotension, lactic acidosis, [[rhabdomyolysis|rhabdomyolysis]], hyperkalemia, and neurogenic pulmonary edema {1, 4}."
+          ]
+        },
+        {
+          "lv": ["s1"],
+          "ul": [
+            "**Cellular excitotoxicity:** Uncontrolled NMDA receptor activation floods neurons with intracellular `Ca2+`, activating proteases, lipases, and nitric oxide synthase, which trigger mitochondrial dysfunction and apoptotic/necrotic cell death in hippocampal and cortical networks {4}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 275\" width=\"600\" role=\"img\" aria-label=\"Receptor trafficking in refractory status epilepticus and continuous EEG burst suppression targets\"><style>text{font-family:system-ui,-apple-system,sans-serif;fill:currentColor}</style><rect x=\"10\" y=\"10\" width=\"278\" height=\"255\" rx=\"10\" fill=\"#7c3aed\" fill-opacity=\"0.06\" stroke=\"currentColor\" stroke-opacity=\"0.2\"/><text x=\"149\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">Receptor Shift in RSE / SRSE</text><g data-tip=\"**GABA-A Internalization:** Prolonged seizures endocytose inhibitory GABA-A receptors, reducing benzodiazepine efficacy.\"><rect x=\"26\" y=\"50\" width=\"246\" height=\"76\" rx=\"8\" fill=\"#dc2626\" fill-opacity=\"0.10\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><text x=\"149\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\">Inhibitory GABA-A Receptors (DOWN)</text><text x=\"149\" y=\"89\" text-anchor=\"middle\" font-size=\"10\">Internalized within 15-30 min</text><text x=\"149\" y=\"106\" text-anchor=\"middle\" font-size=\"10\">-> Progressive benzodiazepine resistance</text></g><path d=\"M149 128 L149 152\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#arr)\"/><g data-tip=\"**NMDA Upregulation:** Excitatory NMDA receptors move to the synapse; ketamine blocks NMDA while preserving MAP.\"><rect x=\"26\" y=\"156\" width=\"246\" height=\"92\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.10\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><text x=\"149\" y=\"176\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">Excitatory NMDA Receptors (UP)</text><text x=\"149\" y=\"195\" text-anchor=\"middle\" font-size=\"10\">Trafficked to synaptic surface</text><text x=\"149\" y=\"212\" text-anchor=\"middle\" font-size=\"10\">-> Excitotoxicity &amp; self-sustaining SE</text><text x=\"149\" y=\"230\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#16a34a\">Target: IV Ketamine (NMDA blocker)</text></g><rect x=\"306\" y=\"10\" width=\"284\" height=\"255\" rx=\"10\" fill=\"#0891b2\" fill-opacity=\"0.06\" stroke=\"currentColor\" stroke-opacity=\"0.2\"/><text x=\"448\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">cEEG Patterns &amp; Titration Targets</text><g data-tip=\"**Electrographic Status Epilepticus:** Rhythmic evolving spikes/sharp waves (>2.5 Hz or evolving) requiring immediate escalation.\"><rect x=\"322\" y=\"48\" width=\"252\" height=\"58\" rx=\"6\" fill=\"#dc2626\" fill-opacity=\"0.08\" stroke=\"#dc2626\" stroke-width=\"1.4\"/><text x=\"332\" y=\"64\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\">1. Electrographic Seizure (NCSE)</text><path d=\"M332 90 L342 74 L350 96 L358 72 L366 96 L374 70 L382 97 L390 71 L398 96 L406 72 L414 96 L422 70 L430 96 L438 72 L446 95 L454 71 L462 96 L470 72 L478 95 L486 73 L494 94 L502 74 L510 95 L518 72 L526 95 L534 73 L542 94 L552 75 L562 92\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\"/></g><g data-tip=\"**Burst Suppression:** High-amplitude bursts alternating with flat suppression periods (typically 8-10 s interburst interval).\"><rect x=\"322\" y=\"118\" width=\"252\" height=\"64\" rx=\"6\" fill=\"#16a34a\" fill-opacity=\"0.08\" stroke=\"#16a34a\" stroke-width=\"1.4\"/><text x=\"332\" y=\"134\" font-size=\"10\" font-weight=\"700\" fill=\"#16a34a\">2. Burst Suppression (Anesthetic Target)</text><path d=\"M332 162 L344 146 L352 172 L360 144 L368 170 L376 162 L448 162 L456 146 L464 172 L472 145 L480 170 L488 162 L562 162\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"412\" y=\"176\" text-anchor=\"middle\" font-size=\"9\">Suppression (8-10 s)</text></g><g data-tip=\"**Bedside cEEG Nursing:** Mark turning, suctioning, shivering, and IV boluses in real time so epileptologists avoid false positives.\"><rect x=\"322\" y=\"194\" width=\"252\" height=\"56\" rx=\"6\" fill=\"#ea580c\" fill-opacity=\"0.10\" stroke=\"#ea580c\" stroke-width=\"1.4\"/><text x=\"448\" y=\"212\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#ea580c\">3. Bedside cEEG Nursing Priorities</text><text x=\"448\" y=\"228\" text-anchor=\"middle\" font-size=\"9\">Tag boluses, suctioning &amp; shivering live</text><text x=\"448\" y=\"241\" text-anchor=\"middle\" font-size=\"9\">Check scalp leads qShift for pressure injury</text></g><defs><marker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"currentColor\"/></marker></defs></svg>",
+            "caption": "Synaptic receptor trafficking driving benzodiazepine resistance in RSE/SRSE and corresponding continuous EEG (cEEG) titration targets.",
+            "credit": "Original DrKard diagram",
+            "hint": "Hover or tap each panel to review pharmacology and cEEG nursing actions."
+          }
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "**Why ketamine works late in status epilepticus:** When seizures persist past 30 minutes, GABA-A receptors are pulled inside the cell while NMDA receptors surge to the surface—making GABA-ergic drugs less effective and NMDA-blocking **ketamine** uniquely valuable (plus it supports MAP rather than dropping it) {5}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical presentation and ICU nursing assessment",
+      "blocks": [
+        {
+          "h": "Recognizing subtle and nonconvulsive status epilepticus",
+          "cite": [1, 2, 4]
+        },
+        {
+          "ul": [
+            "**Failure to awaken after convulsive SE:** ==Up to 14–48% of patients whose motor convulsions stop remain in electrographic [[nonconvulsive status epilepticus|ncse]]==; persistent coma > 10–30 minutes after seizure cessation is an urgent indication for [[continuous EEG|ceeg]] {1, 2}.",
+            "**Subtle bedside motor and autonomic clues:**",
+            [
+              "Rhythmic eyelid fluttering, subtle nystagmus, forced conjugate eye deviation, or facial/perioral twitching {1, 4}.",
+              "Unexplained fluctuating mental status, unexplained tachycardia/hypertension spikes, or focal distal finger/toe jerking {2, 4}."
+            ],
+            "**Neuromuscular blockade trap:** If a paralytic (e.g., rocuronium, vecuronium) is given for intubation, all visible motor convulsions disappear while cortical electrographic seizures continue unabated—requiring immediate cEEG initiation {1, 2}."
+          ]
+        },
+        {
+          "lv": ["oncall"],
+          "ul": [
+            "**3 AM bedside check on an intubated RSE patient:** Sudden rhythmic spikes on the bedside quantitative EEG (qEEG) display may represent **electrographic seizure breakthrough** OR **rhythmic ICU artifact** (chest physiotherapy, shivering, oral suctioning, ventilator condensation). Never escalate anesthetics solely on qEEG without verifying the patient at the bedside, annotating the event, and confirming raw cEEG with neurophysiology {3}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "**Always push the cEEG event button in real time:** Whenever you perform endotracheal suctioning, oral care, turning, IV bolus administration, or witness subtle eye deviation, press the bedside event marker and log the exact action—this prevents artifacts from being misread as seizures and documents clinical response to rescue boluses {3}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "title": "Continuous EEG surveillance and diagnostic workup",
+      "blocks": [
+        {
+          "h": "ACNS continuous EEG (cEEG) standards and nursing care",
+          "cite": [2, 3]
+        },
+        {
+          "ul": [
+            "**Timing and duration (ACNS Consensus):**",
+            [
+              "Initiate [[continuous EEG|ceeg]] **within 1 hour** of suspected persistent SE or unexplained encephalopathy after convulsive SE {2}.",
+              "Monitor for at least **24 hours** in non-comatose critically ill patients and **48 hours** in comatose patients or during anesthetic infusion titration and weaning {2}."
+            ],
+            "**[[Quantitative EEG|qeeg]] (qEEG) bedside trends:** Compressed spectral array (CDSA/spectrogram) and amplitude-integrated EEG (aEEG) compress hours of raw EEG onto one bedside screen, enabling ICU nurses to spot sudden \"flame-shaped\" upward band shifts indicating possible seizure recurrence and alert the neurophysiology team immediately {3}.",
+            "**Scalp skin-integrity and lead maintenance:**",
+            [
+              "Inspect electrode sites every shift for redness, weeping, or pressure injury (especially occiput/forehead during multi-day monitoring) and alert EEG technologists if impedances rise or leads detach {3}.",
+              "Confirm CT/MRI-compatible electrodes before transport to neuroimaging to prevent thermal burns or imaging artifact {3}."
+            ]
+          ]
+        },
+        {
+          "h": "Concurrent etiologic and safety laboratory workup",
+          "cite": [1, 4]
+        },
+        {
+          "ul": [
+            "**Immediate reversible causes:** Point-of-care glucose (give thiamine 100 mg IV before/with D50W if malnourished/alcohol use), sodium, calcium, magnesium, toxicology screen, antiseizure drug levels, and pregnancy test in reproductive-age patients {1, 4}.",
+            "**Neuroimaging & CSF:** Non-contrast head CT once airway/seizures stabilized; brain MRI and lumbar puncture (if febrile, immunocompromised, or suspected autoimmune/infectious encephalitis) {1, 4}."
+          ]
+        },
+        {
+          "lv": ["ck"],
+          "ul": [
+            "**Next best diagnostic step:** A patient intubated for generalized convulsive status epilepticus stops shaking after IV lorazepam and levetiracetam, but remains comatose 45 minutes later with subtle horizontal nystagmus. The next best step is **immediate continuous EEG (cEEG)** to evaluate for nonconvulsive status epilepticus {1, 2}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "Management: continuous anesthetic infusions and ICU titration",
+      "blocks": [
+        {
+          "flow": {
+            "title": "ICU Nursing & cEEG Escalation Workflow for Refractory Status Epilepticus",
+            "cols": 3,
+            "cite": [1, 2, 4, 5],
+            "nodes": [
+              {
+                "id": "e1",
+                "r": 1,
+                "c": 1,
+                "w": 3,
+                "k": "start",
+                "t": "Refractory Status Epilepticus (Failed Benzodiazepine + 2nd-Line ASM)",
+                "items": [
+                  "Secure airway (endotracheal intubation), arterial line, central line",
+                  "Initiate continuous EEG (cEEG) within 1 hour; continue scheduled non-sedating ASMs"
+                ]
+              },
+              {
+                "id": "e2",
+                "r": 2,
+                "c": 1,
+                "w": 1,
+                "k": "tx",
+                "t": "Midazolam Infusion",
+                "items": [
+                  "Load 0.2 mg/kg -> 0.05-2 mg/kg/hr",
+                  "Watch: hypotension, tachyphylaxis"
+                ],
+                "s": "management"
+              },
+              {
+                "id": "e3",
+                "r": 2,
+                "c": 2,
+                "w": 1,
+                "k": "tx",
+                "t": "Propofol Infusion",
+                "items": [
+                  "Load 1-2 mg/kg -> 20-200 mcg/kg/min",
+                  "Limit <=4-5 mg/kg/hr >48h; PRIS labs daily"
+                ],
+                "s": "complications"
+              },
+              {
+                "id": "e4",
+                "r": 2,
+                "c": 3,
+                "w": 1,
+                "k": "tx",
+                "t": "Ketamine (Add-On / SRSE)",
+                "items": [
+                  "Load 1-3 mg/kg -> 0.5-5 mg/kg/hr",
+                  "NMDA blocker; spares MAP / vasopressors"
+                ],
+                "s": "pathophysiology"
+              },
+              {
+                "id": "e5",
+                "r": 3,
+                "c": 1,
+                "w": 3,
+                "k": "test",
+                "t": "Titrate to cEEG Goal for 24-48 Hours (Seizure Cessation or Burst Suppression)",
+                "items": [
+                  "Maintain MAP >=65-70 mmHg with norepinephrine; optimize therapeutic baseline ASMs",
+                  "Recurrent seizures >24h = SRSE -> add dual anesthetic (e.g., ketamine or pentobarbital)"
+                ]
+              },
+              {
+                "id": "e6",
+                "r": 4,
+                "c": 1,
+                "w": 3,
+                "k": "ok",
+                "t": "Gradual Anesthetic Wean Under Continuous EEG",
+                "items": [
+                  "Taper by ~20-25% every 3-6 hours (per protocol) while monitoring cEEG",
+                  "Keep cEEG active >=24-48 hours after complete anesthetic discontinuation"
+                ],
+                "s": "diagnostics"
+              }
+            ],
+            "edges": [
+              ["e1", "e2", "1st-line CIVAD"],
+              ["e1", "e3", "1st-line CIVAD"],
+              ["e1", "e4", "Hypotensive / SRSE"],
+              ["e2", "e5"],
+              ["e3", "e5"],
+              ["e4", "e5"],
+              ["e5", "e6", "24-48h seizure-free"]
+            ],
+            "caption": "Stepwise ICU management and cEEG-guided anesthetic titration for refractory and super-refractory status epilepticus."
+          }
+        },
+        {
+          "h": "Continuous IV anesthetic drugs (CIVADs) and bedside nursing safety",
+          "cite": [1, 4, 5]
+        },
+        {
+          "table": {
+            "title": "Continuous Anesthetic Infusions in RSE/SRSE: Dosing, Targets, and ICU Nursing Surveillance",
+            "label": "Agent & Mechanism",
+            "cols": ["Typical ICU Dosing", "Nursing Monitoring & High-Risk Toxicities"],
+            "rows": [
+              {
+                "group": "First-Line Continuous Anesthetics (RSE)"
+              },
+              {
+                "label": "Midazolam (GABA-A agonist)",
+                "cells": [
+                  "Load 0.2 mg/kg IV, then 0.05–2 mg/kg/hr (repeat boluses for breakthrough)",
+                  "Hypotension (less severe than pentobarbital), rapid **tachyphylaxis** requiring upward titration, active renal metabolite accumulation in AKI causing prolonged sedation {1, 4}"
+                ]
+              },
+              {
+                "label": "Propofol (GABA-A agonist + weak NMDA block)",
+                "cells": [
+                  "Load 1–2 mg/kg IV, then 20–200 mcg/kg/min (avoid >4–5 mg/kg/hr [~67–83 mcg/kg/min] for >48 h)",
+                  "==Screen daily for [[propofol infusion syndrome|pris]]== (arterial pH/lactate, triglycerides, CK, K+, ECG Brugada/arrhythmias); count lipid calories (1.1 kcal/mL); change tubing q12h {1, 4}"
+                ]
+              },
+              {
+                "group": "Second-Line / SRSE Anesthetics"
+              },
+              {
+                "label": "Ketamine (NMDA receptor antagonist)",
+                "cells": [
+                  "Load 1–3 mg/kg IV, then 0.5–5 mg/kg/hr (up to 7.5–10 mg/kg/hr in specialized SRSE protocols)",
+                  "==Hemodynamically favorable== (maintains MAP and reduces vasopressor demand); does not worsen ICP/CPP in ventilated SRSE; monitor for hypersalivation, tachycardia, and emergence agitation {5}"
+                ]
+              },
+              {
+                "label": "Pentobarbital (Barbiturate / GABA-A agonist)",
+                "cells": [
+                  "Load 5–15 mg/kg IV (max 50 mg/min), then 0.5–5 mg/kg/hr",
+                  "Severe hypotension requiring vasopressors, paralytic ileus, immunosuppression/VAP, **propylene glycol toxicity** (high osmolar gap lactic acidosis), and very long half-life delaying neuro-prognostication {1, 4}"
+                ]
+              }
+            ],
+            "cite": [1, 4, 5]
+          }
+        },
+        {
+          "lv": ["intern"],
+          "ul": [
+            "**Essential ICU admission order checklist for RSE:** Continuous EEG order + bedside event logging, arterial line for MAP ≥ 65–70 mmHg, norepinephrine titratable infusion ready at bedside, scheduled non-sedating maintenance ASMs (e.g., levetiracetam, lacosamide, valproate) continued throughout anesthetic coma, and daily PRIS panel (lactate, ABG, triglycerides, CK, CMP) whenever propofol is infusing {1, 4}."
+          ]
+        },
+        {
+          "lv": ["res"],
+          "ul": [
+            "**Scheduled anesthetic wean strategy:** Maintain electrographic seizure freedom or [[burst suppression|burst suppression]] (typically 8–10 s interburst intervals, ~50–80% suppression) for **24–48 hours** while ensuring therapeutic levels of at least two maintenance non-sedating ASMs; then taper the anesthetic gradually (e.g., 20–25% every 3–6 hours) under continuous EEG, recognizing that abrupt discontinuation precipitates withdrawal seizures {1, 4}."
+          ]
+        },
+        {
+          "lv": ["board"],
+          "ul": [
+            "**Ketamine in SRSE evidence:** In a 2020 consecutive cohort of 68 adults with SRSE monitored with cEEG and multimodality neuromonitoring, high-dose ketamine reduced seizure burden by ≥ 50% in **81%** and achieved complete seizure cessation in **63%** within 24 hours, while stabilizing MAP, lowering vasopressor doses, and causing no adverse elevation in ICP or reduction in CPP {5}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "mnemonic",
+            "text": "**Propofol Infusion Syndrome (PRIS) Red Flags — PRIS-L:** **P**H drop (unexplained high-anion-gap lactic acidosis), **R**habdomyolysis (↑ CK, myoglobinuria, ↑ K+), **I**ncreased triglycerides (lipemic serum >400–500 mg/dL), **S**hock / Brugada-like ECG / refractory bradycardia, **L**iver/lipids (hepatomegaly, elevated transaminases) -> **STOP propofol immediately** and switch anesthetic {1, 4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "complications",
+      "title": "Complications and critical care nursing prevention",
+      "blocks": [
+        {
+          "h": "Anesthetic- and seizure-related ICU complications",
+          "cite": [1, 4]
+        },
+        {
+          "ul": [
+            "**[[Propofol infusion syndrome|pris]] (PRIS):** Rare but fatal mitochondrial fatty-acid oxidation failure triggered by high-dose (>4–5 mg/kg/hr) or prolonged (>48 h) propofol, especially with concurrent catecholamines or steroids; **immediately discontinue propofol**, notify provider STAT, switch to midazolam or ketamine, and support hemodynamics/renal replacement as needed {1, 4}.",
+            "**Refractory hypotension:** Common with propofol, midazolam, and especially pentobarbital; maintain arterial-line MAP ≥ 65–70 mmHg (higher if elevated ICP) with norepinephrine to protect cerebral perfusion pressure {1, 4}.",
+            "**[[Rhabdomyolysis|rhabdomyolysis]] and acute kidney injury:** From prolonged convulsive phase or PRIS; trend serum CK, potassium, and urine output (target ≥ 1–2 mL/kg/hr with isotonic crystalloids if rhabdomyolysis present) {1, 4}.",
+            "**Gastrointestinal dysmotility and infection:** Barbiturate coma causes severe paralytic ileus (monitor gastric residuals/abdominal distension, avoid forced enteral feeds if ileus worsens) and impairs neutrophil function, increasing ventilator-associated pneumonia (VAP) risk—strictly maintain HOB 30°, oral care, and DVT prophylaxis {1, 4}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "**New unexplained lactic acidosis + rising CK on high-dose propofol = STOP PROPOFOL NOW:** Do not wait for triglyceride results or refractory bradycardia—early PRIS is reversible only if propofol is discontinued immediately and replaced with an alternative anesthetic (e.g., midazolam or ketamine) {1, 4}."
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "**Seizure cessation vs. burst suppression:** Neurocritical Care Society guidelines recommend titrating continuous anesthetics to either electrographic seizure cessation or burst suppression for 24–48 hours; deeper flat-line suppression has not shown superior survival over seizure control and increases vasopressor dependence and ICU length of stay {1, 4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "prognosis",
+      "title": "Prognosis and recovery",
+      "blocks": [
+        {
+          "ul": [
+            "**Mortality:** Overall RSE mortality is ~20–35% and SRSE mortality approaches ~35–50%, driven primarily by underlying etiology (anoxic brain injury, acute stroke, encephalitis, or CNS malignancy carry the worst prognosis) and older age {4}.",
+            "**Functional recovery:** Meaningful neurologic recovery remains possible even after prolonged SRSE (especially in cryptogenic/autoimmune NORSE or medication nonadherence), underscoring the importance of preventing secondary ICU complications (PRIS, hypotension, VAP, pressure injuries) while seizure control is achieved {4, 5}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Patient stops convulsing after IV lorazepam + levetiracetam but remains comatose 30 min later",
+                "Suspect nonconvulsive status epilepticus (NCSE) -> initiate continuous EEG (cEEG) within 1 hour {1, 2}"
+              ],
+              [
+                "Seizures persist despite benzodiazepine + second-line IV ASM",
+                "Refractory status epilepticus (RSE) -> intubate, start cEEG, initiate continuous midazolam or propofol {1, 4}"
+              ],
+              [
+                "Seizures persist >24 h on propofol with worsening norepinephrine requirement",
+                "Super-refractory SE (SRSE) -> add IV ketamine (NMDA antagonist; stabilizes MAP and reduces vasopressor need) {5}"
+              ],
+              [
+                "Day 3 of high-dose propofol: new lactate 5.4 mmol/L, CK 18,000 U/L, K+ 5.9 mEq/L, triglycerides 680 mg/dL",
+                "Propofol infusion syndrome (PRIS) -> STOP propofol immediately, notify ICU team STAT, switch anesthetic {1, 4}"
+              ],
+              [
+                "Sudden rhythmic spikes on bedside qEEG while nurse performs endotracheal suctioning",
+                "Press cEEG event marker and document suctioning; never escalate anesthetics on qEEG alone without raw cEEG review {3}"
+              ],
+              [
+                "Patient seizure-free on burst suppression for 36 hours; ready to wean anesthetic",
+                "Confirm therapeutic maintenance ASMs, taper anesthetic slowly (20–25% q3–6h), keep cEEG active ≥ 24–48 h post-wean {1, 2}"
+              ]
+            ],
+            "cite": [1, 2, 3, 4, 5]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "**Time-sensitive receptor biology:** Prolonged SE causes **GABA-A internalization** (benzodiazepine resistance) and **NMDA upregulation** (rationale for **ketamine** in RSE/SRSE) {4, 5}.",
+            "**cEEG urgency:** Initiate cEEG **within 1 hour** when a patient fails to awaken after convulsive SE or requires paralytics/anesthetic coma {2}.",
+            "**PRIS hard stop:** Monitor daily ABG/lactate, CK, triglycerides, K+, and ECG on propofol; ==avoid >4–5 mg/kg/hr for >48 hours== and stop immediately at the first signs of PRIS {1, 4}.",
+            "**Never stop baseline ASMs:** Always continue scheduled non-sedating antiseizure medications (e.g., levetiracetam, valproate, lacosamide) at therapeutic doses during anesthetic coma so seizures do not rebound during weaning {1, 4}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A 48-year-old woman in the neuro-ICU is receiving a high-dose propofol infusion (85 mcg/kg/min [5.1 mg/kg/hr]) for 54 hours for refractory status epilepticus alongside norepinephrine for MAP support. Morning labs reveal serum lactate 6.1 mmol/L (up from 1.4), arterial pH 7.21, CK 22,400 U/L, potassium 5.8 mEq/L, and triglycerides 710 mg/dL. The cardiac monitor shows new right-precordial coved ST elevations and bradycardia. What is the nurse's FIRST priority action?",
+            "options": [
+              "Increase the propofol infusion to deepen burst suppression and reduce metabolic demand",
+              "Administer IV sodium bicarbonate and recheck serum lactate in 4 hours while continuing propofol",
+              "Stop the propofol infusion immediately, notify the ICU provider STAT to transition to an alternative anesthetic (e.g., midazolam or ketamine), and prepare for hemodynamic/hyperkalemia rescue",
+              "Hold scheduled IV levetiracetam to reduce hepatic and renal drug burden"
+            ],
+            "a": 2,
+            "why": "High-dose (>4–5 mg/kg/hr) prolonged (>48 h) propofol with unexplained lactic acidosis, rhabdomyolysis (markedly elevated CK and hyperkalemia), hypertriglyceridemia, and Brugada-like ECG changes/bradycardia is classic propofol infusion syndrome (PRIS). Immediate discontinuation of propofol and transition to an alternative anesthetic is life-saving.",
+            "cite": [1, 4]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A 56-year-old man with super-refractory status epilepticus remains in electrographic seizures after 30 hours of midazolam infusion and now requires norepinephrine at 0.35 mcg/kg/min to maintain MAP 65 mmHg. The neurointensivist orders an adjunctive continuous IV ketamine infusion. Which physiological rationale and nursing expectation is most accurate?",
+            "options": [
+              "Ketamine blocks upregulated excitatory NMDA receptors and typically preserves or stabilizes MAP while reducing vasopressor requirements",
+              "Ketamine acts primarily on GABA-A receptors and requires immediate doubling of norepinephrine to prevent severe vasoplegia",
+              "Ketamine is contraindicated in mechanically ventilated neuro-ICU patients because it uniformly causes fatal intracranial hypertension",
+              "Ketamine allows immediate discontinuation of continuous EEG because it eliminates nonconvulsive seizures"
+            ],
+            "a": 0,
+            "why": "In prolonged status epilepticus, inhibitory GABA-A receptors internalize while excitatory NMDA receptors upregulate. Ketamine is a noncompetitive NMDA antagonist that reduces seizure burden in SRSE with a favorable hemodynamic profile (maintaining MAP and lowering vasopressor demand) without adversely raising ICP or lowering CPP in ventilated patients.",
+            "cite": [5]
+          }
+        },
+        {
+          "mcq": {
+            "q": "An ICU nurse caring for a comatose patient on continuous EEG (cEEG) after convulsive status epilepticus notices a sudden rhythmic high-amplitude band on the bedside quantitative EEG (qEEG) spectrogram while the respiratory therapist is performing vigorous chest percussion and endotracheal suctioning. The patient's pupils, heart rate, and blood pressure are unchanged. What is the nurse's most appropriate action?",
+            "options": [
+              "Administer an unscheduled IV propofol bolus immediately based on the bedside qEEG change",
+              "Press the cEEG bedside event button to annotate chest percussion/suctioning, observe whether the qEEG pattern resolves once care stops, and notify neurophysiology to verify raw cEEG",
+              "Disconnect the scalp EEG leads temporarily during routine respiratory care to prevent false alarms",
+              "Place the patient on a continuous rocuronium infusion to eliminate all bedside EEG noise"
+            ],
+            "a": 1,
+            "why": "Rhythmic bedside nursing and respiratory care (percussion, suctioning, turning, shivering) frequently mimics seizures on compressed qEEG trends. Nurses must annotate events in real time and rely on raw cEEG confirmation by neurophysiology rather than escalating anesthetics on qEEG artifact alone or disconnecting monitoring.",
+            "cite": [2, 3]
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Brophy GM, Bell R, Claassen J, et al. Guidelines for the Evaluation and Management of Status Epilepticus. *Neurocrit Care*. 2012;17(1):3–23.",
+      "doi": "10.1007/s12028-012-9695-z",
+      "title": "NCS Guidelines for the Evaluation and Management of Status Epilepticus",
+      "source": "Neurocrit Care · 2012"
+    },
+    {
+      "text": "Herman ST, Abend NS, Bleck TP, et al. Consensus statement on continuous EEG in critically ill adults and children, part I: indications. *J Clin Neurophysiol*. 2015;32(2):87–95.",
+      "doi": "10.1097/WNP.0000000000000166",
+      "title": "ACNS Consensus Statement on Continuous EEG, Part I: Indications",
+      "source": "J Clin Neurophysiol · 2015"
+    },
+    {
+      "text": "Herman ST, Abend NS, Bleck TP, et al. Consensus statement on continuous EEG in critically ill adults and children, part II: personnel, technical specifications, and clinical practice. *J Clin Neurophysiol*. 2015;32(2):96–108.",
+      "doi": "10.1097/WNP.0000000000000165",
+      "title": "ACNS Consensus Statement on Continuous EEG, Part II: Technical & Clinical Practice",
+      "source": "J Clin Neurophysiol · 2015"
+    },
+    {
+      "text": "Betjemann JP, Lowenstein DH. Status epilepticus in adults. *Lancet Neurol*. 2015;14(6):615–624.",
+      "doi": "10.1016/S1474-4422(15)00042-3",
+      "title": "Status Epilepticus in Adults",
+      "source": "Lancet Neurol · 2015"
+    },
+    {
+      "text": "Alkhachroum A, Der-Nigoghossian CA, Mathews E, et al. Ketamine to treat super-refractory status epilepticus. *Neurology*. 2020;95(16):e2286–e2294.",
+      "doi": "10.1212/WNL.0000000000010611",
+      "title": "Ketamine to Treat Super-Refractory Status Epilepticus",
+      "source": "Neurology · 2020"
+    }
+  ],
+  "glossary": {
+    "rse": [
+      "Refractory status epilepticus (RSE)",
+      "Status epilepticus that persists despite appropriately dosed first-line benzodiazepine and at least one second-line intravenous antiseizure medication.",
+      "Neurology › Neurocritical care"
+    ],
+    "srse": [
+      "Super-refractory status epilepticus (SRSE)",
+      "Status epilepticus that continues or recurs 24 hours or more after initiation of continuous intravenous anesthetic therapy, including during or after weaning.",
+      "Neurology › Neurocritical care"
+    ],
+    "ncse": [
+      "Nonconvulsive status epilepticus (NCSE)",
+      "Ongoing electrographic seizure activity on EEG without prominent motor convulsions, often presenting as persistent coma or subtle eye/facial twitching.",
+      "Neurology › Epilepsy"
+    ],
+    "ceeg": [
+      "Continuous electroencephalography (cEEG)",
+      "Uninterrupted scalp EEG monitoring in critically ill patients used to detect nonconvulsive seizures and guide anesthetic titration in RSE/SRSE.",
+      "Neurology › Diagnostics"
+    ],
+    "qeeg": [
+      "Quantitative EEG (qEEG)",
+      "Mathematical trend displays (such as compressed spectral array and amplitude-integrated EEG) that summarize hours of raw cEEG to aid rapid bedside screening.",
+      "Neurology › Diagnostics"
+    ],
+    "gaba-a receptor": [
+      "GABA-A receptor",
+      "Primary inhibitory ligand-gated chloride channel in the CNS that is internalized during prolonged status epilepticus, causing benzodiazepine resistance.",
+      "Neurology › Neurophysiology"
+    ],
+    "nmda receptor": [
+      "NMDA receptor",
+      "Excitatory glutamate-gated calcium channel upregulated on synaptic membranes during prolonged seizures, driving excitotoxicity and targeted by ketamine.",
+      "Neurology › Neurophysiology"
+    ],
+    "burst suppression": [
+      "Burst suppression",
+      "Deep EEG pattern of alternating high-voltage electrical bursts and flat suppressed intervals used as an anesthetic titration target in severe RSE/SRSE.",
+      "Neurology › Neurocritical care"
+    ],
+    "pris": [
+      "Propofol infusion syndrome (PRIS)",
+      "Rare, potentially fatal complication of high-dose or prolonged propofol infusion marked by lactic acidosis, rhabdomyolysis, hypertriglyceridemia, hyperkalemia, and cardiac failure.",
+      "Critical care › Pharmacology"
+    ],
+    "rhabdomyolysis": [
+      "Rhabdomyolysis",
+      "Skeletal muscle breakdown releasing creatine kinase, myoglobin, and potassium into the circulation, risking acute kidney injury and hyperkalemic arrhythmias.",
+      "Critical care › Complications"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "First version in the v2 format covering refractory status epilepticus, continuous EEG surveillance, and ketamine/propofol/midazolam anesthetic infusion ICU nursing."
+    }
+  ]
+}

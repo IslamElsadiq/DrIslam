@@ -1,0 +1,476 @@
+{
+  "title": "Dissolution kinetics: Noyes-Whitney equation and sink conditions",
+  "aliases": [
+    "Noyes-Whitney equation",
+    "Nernst-Brunner equation",
+    "Sink conditions",
+    "Dissolution testing",
+    "USP Apparatus 1 and 2"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmaceutics and drug delivery systems"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "Drug dissolution — the mass transfer of solid drug molecules into aqueous gastrointestinal fluid — is often the rate-limiting step for oral bioavailability of poorly water-soluble drugs (==BCS Class II and IV==) {2, 4}."
+        },
+        {
+          "p": "The [[Noyes-Whitney equation|noyes-whitney]] (mechanistically refined by Nernst and Brunner) quantifies dissolution rate as proportional to diffusion coefficient ($D$), effective surface area ($A$), and the concentration gradient ($C_s - C$) across the stagnant [[diffusion boundary layer|diffusion-layer]] of thickness $h$ {1, 2, 3}."
+        },
+        {
+          "p": "Maintaining ==[[sink conditions|sink-conditions]]== ($C \\ll C_s$, conventionally bulk concentration $\\le 10$–$20\\%$ of saturation solubility, or medium volume $\\ge 3$–$10\\times$ the saturation volume) prevents artificial saturation-induced slowing of dissolution during in vitro quality control and mimics continuous in vivo intestinal absorption {2, 3, 5}."
+        },
+        {
+          "p": "Formulation scientists manipulate Noyes-Whitney variables through micronization, salt formation, amorphous solid dispersions, and biorelevant media (FaSSIF/FeSSIF) to optimize dissolution and establish clinically predictive in vitro–in vivo correlations ([[IVIVC|ivivc]]) {3, 4, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "Dissolution Kinetics",
+            "nodes": [
+              {
+                "t": "Noyes-Whitney",
+                "s": "equation",
+                "c": [
+                  "dM/dt = (D·A/h)·(Cs − C)",
+                  "Nernst-Brunner diffusion layer",
+                  "Driven by (Cs − C) gradient"
+                ]
+              },
+              {
+                "t": "Sink Conditions",
+                "s": "sink",
+                "c": [
+                  "Bulk C ≤ 10–20% of Cs",
+                  "Volume ≥ 3–10× sat volume",
+                  "Simplifies to dM/dt = D·A·Cs/h"
+                ]
+              },
+              {
+                "t": "Formulation Levers",
+                "s": "levers",
+                "c": [
+                  "↑ A: micronize / nanomill",
+                  "↑ Cs: salts, ASD, surfactants",
+                  "↓ h: agitation / hydrodynamics"
+                ]
+              },
+              {
+                "t": "BCS & Biorelevant",
+                "s": "bcs",
+                "c": [
+                  "BCS II: dissolution-limited",
+                  "FaSSIF / FeSSIF mimic GI",
+                  "f2 ≥ 50 confirms similarity"
+                ]
+              },
+              {
+                "t": "USP Apparatus",
+                "s": "apparatus",
+                "c": [
+                  "App 1 (basket), App 2 (paddle)",
+                  "App 4 (flow-through) for sink",
+                  "37 ± 0.5 °C standard"
+                ]
+              },
+              {
+                "t": "Clinical Impact",
+                "s": "clinical",
+                "c": [
+                  "Food & gastric pH shift Cs",
+                  "PPIs impair weak-base Cs",
+                  "Generic bioequivalence link"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "equation",
+      "title": "Noyes-Whitney and Nernst-Brunner diffusion-layer model",
+      "blocks": [
+        {
+          "ul": [
+            "**Foundational Noyes-Whitney law (1897):** Arthur Noyes and Willis Whitney demonstrated that dissolution rate is directly proportional to the difference between saturation solubility ($C_s$) and bulk concentration ($C$) {1, 2}.",
+            "**Nernst-Brunner mechanistic equation:** Incorporating Fick's first law of diffusion across an unstirred stagnant liquid layer adjacent to the solid particle yields: ==$dM/dt = (D \\cdot A / h) \\cdot (C_s - C)$== (or in concentration terms, $dC/dt = (D \\cdot A / (V \\cdot h)) \\cdot (C_s - C)$) {2, 3}.",
+            "**Variable definitions and physical meaning**",
+            [
+              "**$D$ (diffusion coefficient):** Governed by the Stokes-Einstein relation ($D = k_B T / (6\\pi\\eta r)$); increases with temperature and decreases with higher medium viscosity ($\\eta$) or larger molecular radius ($r$) {2, 3}.",
+              "**$A$ (effective wetted surface area):** Directly proportional to dissolution rate; depends on particle size distribution, porosity, and surface wetting (contact angle) {2, 3}.",
+              "**$h$ (stagnant [[diffusion boundary layer|diffusion-layer]] thickness):** Decreases with increased agitation speed (RPM) or GI motility, accelerating mass transfer {2, 3}.",
+              "**$C_s$ (saturation solubility in the diffusion layer):** Determined by API crystal form, polymorph, salt/pH microenvironment, and bile-salt micellization {3, 5}.",
+              "**$C$ (bulk solution concentration):** Rises as drug dissolves in a closed vessel unless removed by absorption or flow {2, 3}."
+            ]
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 220\" width=\"600\" role=\"img\" aria-label=\"Nernst-Brunner stagnant diffusion boundary layer concentration gradient\"><rect x=\"26\" y=\"34\" width=\"118\" height=\"140\" rx=\"6\" fill=\"#2563eb\" fill-opacity=\"0.16\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><text x=\"85\" y=\"98\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Solid Drug</text><text x=\"85\" y=\"116\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Surface Area (A)</text><g data-tip=\"**Stagnant diffusion layer (thickness h):** Unstirred boundary layer where drug diffuses down the linear gradient from Cs to bulk C.\"><rect x=\"144\" y=\"34\" width=\"136\" height=\"140\" fill=\"#0891b2\" fill-opacity=\"0.1\" stroke=\"#0891b2\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/><text x=\"212\" y=\"52\" text-anchor=\"middle\" fill=\"#0891b2\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Diffusion Layer (h)</text></g><rect x=\"280\" y=\"34\" width=\"292\" height=\"140\" rx=\"6\" fill=\"#16a34a\" fill-opacity=\"0.07\" stroke=\"#16a34a\" stroke-width=\"1.4\"/><text x=\"426\" y=\"52\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Bulk Dissolution Medium (Volume V)</text><line x1=\"144\" y1=\"68\" x2=\"280\" y2=\"150\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><line x1=\"280\" y1=\"150\" x2=\"550\" y2=\"150\" stroke=\"#dc2626\" stroke-width=\"2.4\"/><circle cx=\"144\" cy=\"68\" r=\"4\" fill=\"#dc2626\"/><circle cx=\"280\" cy=\"150\" r=\"4\" fill=\"#dc2626\"/><text x=\"152\" y=\"72\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Cs (saturated)</text><text x=\"316\" y=\"142\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Bulk C (sink: C ≤ 10–20% of Cs)</text><text x=\"300\" y=\"198\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Noyes-Whitney / Nernst-Brunner: dM/dt = (D · A / h) · (Cs − C)</text></svg>",
+            "caption": "Nernst-Brunner diffusion-layer model: drug dissolves instantaneously at the solid surface to saturation (Cs) and diffuses across boundary layer thickness h into bulk concentration C {1, 2, 3}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap the shaded Diffusion Layer box for boundary-layer kinetics"
+          }
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Hixson-Crowell cube-root kinetics extend Noyes-Whitney to account for shrinking particle surface area (A) as a spherical solid dissolves: $M_0^{1/3} - M_t^{1/3} = K_{HC} t$. Meanwhile, intrinsic dissolution rate (IDR) uses a rotating disk of fixed surface area so only Cs and D vary {2, 3}."
+          }
+        },
+        {
+          "ul": [
+            "**Microenvironmental pH ($pH_0$) vs bulk pH:** For ionizable weak acids or bases, $C_s$ in the Noyes-Whitney equation is governed by the ==microenvironmental pH inside the stagnant diffusion layer==, not merely the bulk buffer pH — explaining why sodium salts of weak acids dissolve far faster in gastric acid than their free acids {2, 3}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sink",
+      "title": "Sink conditions versus non-sink dissolution",
+      "blocks": [
+        {
+          "ul": [
+            "**Operational definition of [[sink conditions|sink-conditions]]:** Bulk drug concentration $C$ remains negligible relative to saturation solubility ($C \\ll C_s$), classically defined as ==$C \\le 10$–$20\\%$ of $C_s$== (or dissolution medium volume $\\ge 3$–$10\\times$ the volume required to dissolve the entire dose at saturation) {2, 3, 5}.",
+            "**Mathematical consequence:** When $C \\ll C_s$, the concentration gradient $(C_s - C) \\approx C_s$, simplifying Noyes-Whitney to ==$dM/dt = (D \\cdot A \\cdot C_s) / h$== so dissolution rate is independent of accumulating bulk concentration {2, 3}.",
+            "**Why sink conditions matter in vitro**",
+            [
+              "**Mimics in vivo physiology:** In the GI tract, high-permeability drugs are continuously absorbed across enterocytes into mesenteric blood, keeping luminal $C$ low {4, 5}.",
+              "**Preserves discriminatory power:** Without sink conditions, bulk saturation artificially plateaus dissolution curves, masking true differences in particle size, polymorphism, or excipient performance {3, 5}."
+            ],
+            "**Strategies to achieve sink conditions for poorly soluble drugs:** Adding physiological or synthetic surfactants (e.g., 0.1–2% sodium lauryl sulfate, polysorbate 80, bile salts), adjusting pH within physiological bounds (pH 1.2–6.8), using open-loop USP Apparatus 4 (flow-through cell), or employing biphasic aqueous-organic dissolution {3, 5}."
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant nuance — when non-sink testing is superior:** For supersaturating formulations such as amorphous solid dispersions (ASDs) or lipid-based systems, strict sink conditions with high surfactant concentrations can mask precipitation risk; ==non-sink biorelevant testing== is required to evaluate spring-and-parachute supersaturation and nucleation kinetics {3, 5}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "levers",
+      "title": "Formulation strategies mapped to Noyes-Whitney terms",
+      "blocks": [
+        {
+          "table": {
+            "title": "Pharmaceutic interventions to accelerate dissolution rate",
+            "label": "Noyes-Whitney term",
+            "cols": [
+              "Formulation / process lever",
+              "Mechanism & practical caveat"
+            ],
+            "rows": [
+              {
+                "label": "Increase surface area ($A$)",
+                "cells": [
+                  "Micronization (1–10 µm), nanomilling (< 500 nm), porous carriers, hydrophilic wetting surfactants",
+                  "↑ $A$ dramatically boosts $dM/dt$, but hydrophobic micronized powders can ==agglomerate== and reduce *effective* wetted $A$ unless combined with a wetting agent {2, 3}"
+                ]
+              },
+              {
+                "label": "Increase saturation solubility ($C_s$)",
+                "cells": [
+                  "Salt formation, amorphous solid dispersions (ASDs), co-crystals, cyclodextrin complexes, micellar solubilization",
+                  "Raises diffusion-layer $C_s$; salts risk common-ion effect (e.g., HCl salts in gastric chloride) or free-base/acid precipitation {2, 3, 5}"
+                ]
+              },
+              {
+                "label": "Decrease boundary layer ($h$)",
+                "cells": [
+                  "Higher agitation speed in vitro; effervescent disintegrants generating local micro-convection",
+                  "Thins stagnant boundary layer $h$, though excessive in vitro paddle RPM (e.g., > 75–100 RPM) reduces discriminatory power {3, 5}"
+                ]
+              },
+              {
+                "label": "Increase diffusivity ($D$)",
+                "cells": [
+                  "Lower local medium viscosity (avoiding excessive swellable hydrogel gums in IR tablets)",
+                  "Stokes-Einstein relation shows $D \\propto 1/\\eta$; viscous fed-state meals can slow $D$ even when bile salts boost $C_s$ {2, 5}"
+                ]
+              }
+            ],
+            "cite": [
+              2,
+              3,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bcs",
+      "title": "Biopharmaceutics Classification System (BCS) and biorelevant media",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Biopharmaceutics Classification System|bcs]] (Amidon et al., 1995):** Categorizes oral drugs by aqueous solubility (highest dose soluble in ≤ 250 mL across pH 1–6.8) and intestinal permeability into four classes {4}:",
+            [
+              "**Class I (High solubility, High permeability):** Rapid dissolution; eligible for ==biowaivers== if ≥ 85% dissolves in 15–30 minutes {4}.",
+              "**Class II (Low solubility, High permeability):** ==Dissolution-rate limited absorption==; highest likelihood of establishing strong Level A [[IVIVC|ivivc]] {4, 5}.",
+              "**Class III (High solubility, Low permeability):** Permeability-limited; eligible for biowaivers under very rapid dissolution (≥ 85% in 15 min) and similar excipients {4}.",
+              "**Class IV (Low solubility, Low permeability):** Both dissolution- and permeability-limited; poor oral bioavailability {4}."
+            ],
+            "**Biorelevant dissolution media:** Simulated gastric fluid (FaSSGF) and fasted/fed-state simulated intestinal fluids (==FaSSIF and FeSSIF==) incorporate sodium taurocholate and lecithin mixed micelles at physiological pH and osmolality to predict food effects far better than plain USP buffers {5}.",
+            "**Profile comparison (similarity factor f2):** FDA/EMA/ICH compare test vs reference dissolution profiles using f2 = 50 · log10([1 + (1/n) Σ(Rt − Tt)²]⁻⁰·⁵ × 100); ==f2 between 50 and 100== indicates profile similarity (≤ 10% mean difference) {3, 4}."
+          ]
+        },
+        {
+          "ul": [
+            "**Board pearl — BCS Class I & III biowaivers:** ICH M9 and FDA guidance allow waiving costly in vivo human bioequivalence studies for immediate-release BCS Class I (and select Class III) solid oral products when rapid, comparable in vitro dissolution ($f_2 \\ge 50$) is demonstrated across pH 1.2, 4.5, and 6.8 {4, 5}."
+          ],
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apparatus",
+      "title": "Compendial dissolution apparatus (USP <711>)",
+      "blocks": [
+        {
+          "ul": [
+            "**USP Apparatus 1 (Rotating basket):** Typically 50–100 RPM in 500–900 mL at 37 ± 0.5 °C; preferred for capsules and floating dosage forms {5}.",
+            "**USP Apparatus 2 (Paddle):** Typically 50–75 RPM in 500–900 mL at 37 ± 0.5 °C; standard for immediate-release tablets; sinkers prevent capsule flotation {5}.",
+            "**USP Apparatus 3 (Reciprocating cylinder) & Apparatus 4 (Flow-through cell):** Apparatus 4 continuously pumps fresh medium past the dosage form, making it ideal for ==maintaining sink conditions== for poorly soluble drugs and simulating sequential GI pH transitions {3, 5}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical pharmacy relevance",
+      "blocks": [
+        {
+          "ul": [
+            "**Gastric pH and acid-suppressant interactions:** Weakly basic drugs (e.g., ketoconazole, itraconazole conventional capsules, dasatinib, atazanavir) rely on low gastric pH to maximize $C_s$; concurrent proton pump inhibitors (PPIs) or H₂-blockers raise gastric pH, sharply lowering $C_s$ and causing therapeutic failure {4, 5}.",
+            "**Positive food effect for BCS Class II drugs:** High-fat meals stimulate bile salt and phospholipid secretion, forming mixed micelles that increase $C_s$ and boost oral absorption of lipophilic drugs (e.g., albendazole, lumefantrine, rivaroxaban 15–20 mg, ziprasidone) {5}.",
+            "**Fluid volume and administration:** Instructing patients to take oral tablets with a full glass of water (~200–250 mL) maximizes local volume ($V$), maintains sink gradient $(C_s - C)$, and accelerates gastric emptying {4, 5}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "When a weakly basic BCS Class II drug (like dasatinib or conventional itraconazole) fails clinically in a patient on omeprazole, the culprit is Noyes-Whitney thermodynamics: elevated gastric pH collapses saturation solubility (Cs) in the stomach, cutting dissolution rate and systemic exposure {4, 5}."
+          }
+        },
+        {
+          "ul": [
+            "**Step 2 CK scenario:** A patient with chronic myeloid leukemia on dasatinib develops loss of molecular response after starting over-the-counter omeprazole for heartburn. Discontinuing the PPI (or using spaced antacids 2 hours apart) restores acidic gastric $C_s$ and dasatinib absorption {4, 5}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        },
+        {
+          "ul": [
+            "**Intern order-verification check:** Screen every new prescription for pH-dependent weakly basic drugs (azoles, tyrosine kinase inhibitors, HIV protease inhibitors) against active inpatient PPI/H₂RA orders, and ensure \"take with a full meal\" auxiliary instructions are attached for positive-food-effect BCS Class II agents {5}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident formulation troubleshooting:** For patients with achlorhydria, Roux-en-Y gastric bypass, or chronic PPI need who require an azole antifungal, recommend switching from pH-dependent conventional capsules to a pH-independent ASD tablet (e.g., posaconazole DR) or acidic-beverage/liquid formulation {4, 5}."
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call alert: Taking rivaroxaban 15 mg or 20 mg on an empty stomach drops oral bioavailability from ~80–100% down to ~66% due to reduced bile-salt micellar dissolution (lower Cs); always counsel acute VTE/AFib patients to take therapeutic doses with food {5}."
+          }
+        },
+        {
+          "ul": [
+            "**On-call enteral administration:** Crushing a poorly soluble BCS Class II tablet into a tiny 5 mL water syringe creates severe non-sink conditions and drug loss in tubing; flush enteral tubes thoroughly with ≥ 30 mL water before and after administration when crushing is permitted {3, 5}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Modified Noyes-Whitney (Nernst-Brunner) equation",
+                "dM/dt = (D · A / h) · (Cs − C) {1, 2, 3}"
+              ],
+              [
+                "Conventional definition of sink conditions",
+                "Bulk concentration C ≤ 10–20% of Cs (volume ≥ 3–10× saturation volume) {2, 3, 5}"
+              ],
+              [
+                "BCS class with dissolution-rate-limited oral absorption",
+                "BCS Class II (low solubility, high permeability) {4, 5}"
+              ],
+              [
+                "USP apparatus best suited to maintain sink conditions for poorly soluble drugs",
+                "USP Apparatus 4 (flow-through cell) {3, 5}"
+              ],
+              [
+                "Similarity factor (f2) threshold confirming comparable dissolution profiles",
+                "f2 ≥ 50 (range 50–100) {3, 4}"
+              ],
+              [
+                "Effect of PPIs on weakly basic BCS Class II drugs (e.g., dasatinib, ketoconazole)",
+                "↑ gastric pH → ↓ Cs → ↓ dissolution rate and ↓ bioavailability {4, 5}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Dissolution rate is proportional to (D · A / h) · (Cs − C)^^; under sink conditions (C ≪ Cs), it simplifies to (D · A · Cs) / h {1, 2, 3}.",
+            "^^Micronization increases surface area (A)^^, but hydrophobic particles may agglomerate and lose effective wetted surface area unless a wetting surfactant is added {2, 3}.",
+            "^^BCS Class II drugs are dissolution-limited^^ and show the strongest in vitro–in vivo correlation (IVIVC) when tested in biorelevant media (FaSSIF/FeSSIF) {4, 5}.",
+            "^^Diffusion-layer microenvironmental pH (pH0)^^, rather than bulk pH alone, controls Cs for salt forms of weak acids and bases {2, 3}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A poorly water-soluble BCS Class II drug has a saturation solubility (Cs) of 0.05 mg/mL in pH 6.8 phosphate buffer. A formulator wants to test a 50 mg immediate-release tablet in 900 mL of plain buffer using USP Apparatus 2. Which statement is most accurate?",
+            "options": [
+              "Strict sink conditions are achieved because bulk concentration at complete dissolution is 10% of Cs",
+              "Sink conditions are violated because the 50 mg dose exceeds the 45 mg maximum solubility capacity of 900 mL buffer",
+              "Increasing paddle speed from 50 RPM to 150 RPM will increase Cs above 0.5 mg/mL",
+              "Non-sink conditions will artificially accelerate the dissolution rate"
+            ],
+            "a": 1,
+            "why": "At Cs = 0.05 mg/mL, 900 mL of buffer can dissolve at most 45 mg (0.05 × 900) at 100% saturation, meaning a 50 mg dose cannot even fully dissolve, severely violating sink conditions (which require ≥ 3–10× saturation volume, or ≥ 3000 mL here). Paddle speed decreases boundary layer thickness (h) but does not change thermodynamic Cs.",
+            "cite": [
+              2,
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "Which formulation change primarily accelerates dissolution by increasing saturation solubility (Cs) within the stagnant diffusion layer rather than merely increasing geometric surface area (A)?",
+            "options": [
+              "Jet-milling crystalline API from 50 µm to 5 µm",
+              "Formulating a weakly acidic API as its sodium salt or amorphous solid dispersion",
+              "Increasing USP Apparatus 2 paddle rotation from 50 RPM to 75 RPM",
+              "Adding a superdisintegrant to speed tablet breakup"
+            ],
+            "a": 1,
+            "why": "Converting a weak acid to its sodium salt raises microenvironmental pH in the diffusion layer, and forming an amorphous solid dispersion eliminates crystal lattice energy — both directly increase Cs. Jet-milling and superdisintegrants increase effective surface area (A), while higher RPM reduces diffusion-layer thickness (h).",
+            "cite": [
+              2,
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In Noyes-Whitney calculations, remember that particle size reduction increases surface area (A) and accelerates dissolution rate, whereas for nanoparticles below ~100–200 nm the Ostwald-Freundlich effect can also modestly elevate apparent Cs {2, 3}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Noyes AA, Whitney WR. The rate of solution of solid substances in their own solutions. *J Am Chem Soc*. 1897;19(12):930–934.",
+      "doi": "10.1021/ja02086a003",
+      "title": "The rate of solution of solid substances in their own solutions",
+      "source": "J Am Chem Soc · 1897"
+    },
+    {
+      "text": "Dokoumetzidis A, Macheras P. A century of dissolution research: from Noyes and Whitney to the biopharmaceutics classification system. *Int J Pharm*. 2006;321(1–2):1–11.",
+      "doi": "10.1016/j.ijpharm.2006.07.011",
+      "title": "A century of dissolution research: from Noyes and Whitney to the BCS",
+      "source": "Int J Pharm · 2006"
+    },
+    {
+      "text": "Siepmann J, Siepmann F. Mathematical modeling of drug dissolution. *Int J Pharm*. 2013;453(1):12–24.",
+      "doi": "10.1016/j.ijpharm.2013.04.044",
+      "title": "Mathematical modeling of drug dissolution",
+      "source": "Int J Pharm · 2013"
+    },
+    {
+      "text": "Amidon GL, Lennernäs H, Shah VP, Crison JR. A theoretical basis for a biopharmaceutic drug classification: the correlation of in vitro drug product dissolution and in vivo bioavailability. *Pharm Res*. 1995;12(3):413–420.",
+      "doi": "10.1023/A:1016212804288",
+      "title": "Theoretical basis for the Biopharmaceutics Classification System (BCS)",
+      "source": "Pharm Res · 1995"
+    },
+    {
+      "text": "Dressman JB, Amidon GL, Reppas C, Shah VP. Dissolution testing as a prognostic tool for oral drug absorption: immediate release dosage forms. *Pharm Res*. 1998;15(1):11–22.",
+      "doi": "10.1023/A:1011984216775",
+      "title": "Dissolution testing as a prognostic tool for oral drug absorption",
+      "source": "Pharm Res · 1998"
+    }
+  ],
+  "glossary": {
+    "noyes-whitney": [
+      "Noyes-Whitney equation",
+      "Fundamental kinetic law stating that solid drug dissolution rate is proportional to (D·A/h)·(Cs − C).",
+      "Pharmacy › Biopharmaceutics"
+    ],
+    "diffusion-layer": [
+      "Stagnant diffusion boundary layer (h)",
+      "Unstirred liquid film of thickness h surrounding a dissolving solid across which drug diffuses from Cs to bulk C.",
+      "Pharmacy › Biopharmaceutics"
+    ],
+    "sink-conditions": [
+      "Sink conditions",
+      "Dissolution state where bulk drug concentration stays ≤ 10–20% of saturation solubility (Cs), preventing saturation retardation.",
+      "Pharmacy › Pharmaceutical Analysis"
+    ],
+    "bcs": [
+      "Biopharmaceutics Classification System (BCS)",
+      "Regulatory framework classifying oral drugs into four classes based on aqueous solubility and intestinal permeability.",
+      "Pharmacy › Biopharmaceutics"
+    ],
+    "ivivc": [
+      "In vitro–in vivo correlation (IVIVC)",
+      "Mathematical relationship predicting human in vivo plasma pharmacokinetic behavior from in vitro dissolution testing.",
+      "Pharmacy › Biopharmaceutics"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmaceutics monograph covering Noyes-Whitney/Nernst-Brunner dissolution kinetics, sink conditions, BCS/biorelevant media, and clinical pH/food effects."
+    }
+  ]
+}

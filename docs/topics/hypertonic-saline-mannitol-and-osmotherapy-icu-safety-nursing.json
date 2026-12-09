@@ -1,0 +1,775 @@
+{
+ "title": "Hypertonic saline, mannitol, and neurocritical osmotherapy safety nursing",
+ "aliases": [
+  "hypertonic saline nursing",
+  "mannitol nursing",
+  "osmotherapy ICU nursing",
+  "hyperosmolar therapy ICP",
+  "3% saline nursing",
+  "23.4% hypertonic saline",
+  "cerebral edema nursing",
+  "osmolar gap mannitol"
+ ],
+ "category": [
+  "Nursing",
+  "Nursing pharmacology and medication safety"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "[[Hyperosmolar therapy|osmotherapy]] with [[hypertonic saline|hypertonic-saline]] (HTS) or [[mannitol|mannitol]] is a cornerstone first-tier medical treatment for acute [[cerebral edema|cerebral-edema]] and elevated [[intracranial pressure|icp]] in neurocritical care. Both agents establish an osmotic gradient across an intact [[blood-brain barrier|bbb]] to draw free water out of brain parenchyma into the intravascular space, reducing intracranial volume and preserving cerebral perfusion. {1, 2, 4}"
+    },
+    {
+     "p": "Because HTS (especially 3%, 7.5%, and 23.4% concentrations) and 20% mannitol are high-alert medications, safe administration depends heavily on rigorous ICU nursing execution: confirming central vs peripheral vascular access limits, using mandatory in-line micron filtration for mannitol crystals, tracking serum sodium, [[osmolar gap|osmolar-gap]], renal function, and volume status, and preventing catastrophic complications such as [[extravasation|extravasation]] necrosis, acute kidney injury, or [[osmotic demyelination syndrome|ods]]. {1, 2}"
+    },
+    {
+     "p": "Major international guidelines (Neurocritical Care Society 2020, Brain Trauma Foundation 4th Edition, and SIBICC) emphasize symptom- or ICP-triggered bolus therapy over routine prophylactic continuous infusions, supported by the COBI randomized clinical trial showing no 6-month neurological benefit from continuous prophylactic 20% HTS in moderate-to-severe traumatic brain injury. {1, 2, 3, 4}"
+    },
+    {
+     "mindmap": {
+      "root": "Neurocritical Osmotherapy Safety",
+      "nodes": [
+       {
+        "t": "Pharmacology",
+        "s": "pathophysiology",
+        "c": [
+         "Osmotic gradient across BBB",
+         "Reflection coefficient: Na vs man",
+         "Rheologic viscosity reduction"
+        ]
+       },
+       {
+        "t": "Assessment",
+        "s": "assessment",
+        "c": [
+         "ICP, CPP, GCS & pupils",
+         "Baseline Na, osmolality, Cr",
+         "Volume & cardiac status"
+        ]
+       },
+       {
+        "t": "Administration",
+        "s": "medications",
+        "c": [
+         "Central vs peripheral limits",
+         "Mannitol 5-micron filter",
+         "Smart pump & dual RN check"
+        ]
+       },
+       {
+        "t": "Scope & Care",
+        "s": "interventions",
+        "c": [
+         "Tier-0 neuroprotective basics",
+         "RN checks vs provider orders",
+         "Euvolemic fluid replacement"
+        ]
+       },
+       {
+        "t": "Monitoring",
+        "s": "monitoring",
+        "c": [
+         "q4-6h Na, Cl, osmolar gap",
+         "Strict I&O and AKI screen",
+         "IV site q1h if peripheral"
+        ]
+       },
+       {
+        "t": "Escalation",
+        "s": "escalation",
+        "c": [
+         "Hold parameters (Na / gap)",
+         "Herniation emergency bolus",
+         "Refractory ICP Tier 2-3"
+        ]
+       },
+       {
+        "t": "Complications",
+        "s": "complications",
+        "c": [
+         "Extravasation & phlebitis",
+         "Rebound ICP & hyperchloremia",
+         "AKI, hypovolemia & ODS"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pathophysiology",
+   "title": "Pharmacology and mechanism of action",
+   "blocks": [
+    {
+     "h": "How hyperosmolar agents lower intracranial pressure",
+     "cite": [
+      1,
+      2
+     ]
+    },
+    {
+     "ul": [
+      "**Osmotic dehydration of brain parenchyma:** Increasing plasma osmolality relative to brain interstitial fluid pulls free water out of intact brain tissue across the [[blood-brain barrier|bbb]] into the cerebral capillaries, lowering intracranial volume within 5–20 minutes. {1}",
+      "**Rheologic (viscosity) effect:** Rapid intravascular volume expansion lowers blood viscosity and hematocrit, improving microvascular oxygen delivery and triggering reflex cerebral vasoconstriction—which reduces cerebral blood volume and [[intracranial pressure|icp]] before significant osmotic diuresis even occurs. {1, 2}",
+      "**Volume-status divergence:**",
+      [
+       "**[[Hypertonic saline|hypertonic-saline]]** expands intravascular volume and supports mean arterial pressure (MAP) and [[cerebral perfusion pressure|cpp]]—making it preferred when the patient is hypotensive or hypovolemic. {1}",
+       "**[[Mannitol|mannitol]]** acts as a potent osmotic diuretic after an initial transient volume expansion, causing brisk polyuria that can induce hypovolemia and hypotension if urinary losses are not replaced. {1, 2}"
+      ]
+     ]
+    },
+    {
+     "h": "Reflection coefficient and blood-brain barrier integrity",
+     "lv": [
+      "s1"
+     ],
+     "cite": [
+      1
+     ]
+    },
+    {
+     "ul": [
+      "**Reflection coefficient (σ):** Measures how effectively an intact BBB excludes a solute (1.0 = completely impermeable). Sodium chloride has a reflection coefficient of **1.0**, whereas mannitol is **0.9**—meaning HTS is slightly less likely to leak across an intact BBB into brain parenchyma.",
+      "**Damaged BBB risk:** In regions of severe focal BBB breakdown, leaked osmotic solutes (especially mannitol after repeated doses) can accumulate in injured brain tissue and reverse the osmotic gradient once plasma levels fall, causing **rebound cerebral edema**."
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "figure": {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 250\" width=\"600\" role=\"img\" aria-label=\"Osmotherapy mechanism across the blood-brain barrier comparing hypertonic saline and mannitol\">\n  <style>\n    .ttl { font: 700 13px system-ui, sans-serif; fill: currentColor; }\n    .lbl { font: 600 11.5px system-ui, sans-serif; fill: currentColor; }\n    .sub { font: 400 10.5px system-ui, sans-serif; fill: currentColor; opacity: 0.85; }\n  </style>\n  <defs>\n    <marker id=\"arrB\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2563eb\"/>\n    </marker>\n  </defs>\n  <!-- Brain Parenchyma Box -->\n  <rect x=\"16\" y=\"22\" width=\"175\" height=\"186\" rx=\"10\" fill=\"#7c3aed\" fill-opacity=\"0.14\" stroke=\"#7c3aed\" stroke-width=\"1.6\" data-tip=\"**Edematous Brain Parenchyma:** Excess interstitial free water raises ICP inside the rigid skull.\"/>\n  <text x=\"103\" y=\"46\" text-anchor=\"middle\" class=\"ttl\">Brain Parenchyma</text>\n  <text x=\"103\" y=\"65\" text-anchor=\"middle\" class=\"sub\">(Intact BBB Regions)</text>\n  <circle cx=\"66\" cy=\"106\" r=\"16\" fill=\"#2563eb\" fill-opacity=\"0.25\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <text x=\"66\" y=\"110\" text-anchor=\"middle\" class=\"sub\">H2O</text>\n  <circle cx=\"132\" cy=\"126\" r=\"16\" fill=\"#2563eb\" fill-opacity=\"0.25\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <text x=\"132\" y=\"130\" text-anchor=\"middle\" class=\"sub\">H2O</text>\n  <circle cx=\"84\" cy=\"160\" r=\"16\" fill=\"#2563eb\" fill-opacity=\"0.25\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <text x=\"84\" y=\"164\" text-anchor=\"middle\" class=\"sub\">H2O</text>\n  <text x=\"103\" y=\"196\" text-anchor=\"middle\" class=\"lbl\">↓ Brain water → ↓ ICP</text>\n\n  <!-- Blood-Brain Barrier Wall -->\n  <rect x=\"212\" y=\"22\" width=\"42\" height=\"186\" rx=\"6\" fill=\"#0891b2\" fill-opacity=\"0.22\" stroke=\"#0891b2\" stroke-width=\"1.8\" data-tip=\"**Intact Blood-Brain Barrier:** Tight junctions block Na+ (σ = 1.0) and mannitol (σ = 0.9) while allowing free water shift.\"/>\n  <text x=\"233\" y=\"118\" text-anchor=\"middle\" class=\"lbl\" transform=\"rotate(-90 233 118)\">Blood-Brain Barrier (BBB)</text>\n\n  <!-- Water shift arrows -->\n  <line x1=\"185\" y1=\"86\" x2=\"282\" y2=\"86\" stroke=\"#2563eb\" stroke-width=\"2.4\" marker-end=\"url(#arrB)\"/>\n  <line x1=\"185\" y1=\"144\" x2=\"282\" y2=\"144\" stroke=\"#2563eb\" stroke-width=\"2.4\" marker-end=\"url(#arrB)\"/>\n  <text x=\"233\" y=\"76\" text-anchor=\"middle\" class=\"sub\">H2O shift</text>\n\n  <!-- Intravascular Space -->\n  <rect x=\"276\" y=\"22\" width=\"308\" height=\"186\" rx=\"10\" fill=\"#dc2626\" fill-opacity=\"0.08\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n  <text x=\"430\" y=\"46\" text-anchor=\"middle\" class=\"ttl\">Cerebral Capillary (Hyperosmolar Plasma)</text>\n\n  <!-- HTS Card -->\n  <rect x=\"292\" y=\"62\" width=\"276\" height=\"60\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.14\" stroke=\"#16a34a\" stroke-width=\"1.4\" data-tip=\"**Hypertonic Saline (3%–23.4%):** Expands intravascular volume and supports MAP/CPP; watch for hypernatremia and hyperchloremia.\"/>\n  <text x=\"304\" y=\"82\" class=\"lbl\">Hypertonic Saline (NaCl 3% / 7.5% / 23.4%)</text>\n  <text x=\"304\" y=\"99\" class=\"sub\">• σ = 1.0 · Expands volume &amp; supports MAP/CPP</text>\n  <text x=\"304\" y=\"114\" class=\"sub\">• Watch: Na+ &gt; 155–160, Cl− acidosis, extravasation</text>\n\n  <!-- Mannitol Card -->\n  <rect x=\"292\" y=\"134\" width=\"276\" height=\"60\" rx=\"8\" fill=\"#ea580c\" fill-opacity=\"0.14\" stroke=\"#ea580c\" stroke-width=\"1.4\" data-tip=\"**Mannitol (20%):** Causes brisk osmotic diuresis; requires 5-micron filter and osmolar gap monitoring to prevent AKI.\"/>\n  <text x=\"304\" y=\"154\" class=\"lbl\">Mannitol (20%, 0.25–1 g/kg IV bolus)</text>\n  <text x=\"304\" y=\"171\" class=\"sub\">• σ = 0.9 · Osmotic diuresis (risk of hypovolemia)</text>\n  <text x=\"304\" y=\"186\" class=\"sub\">• Watch: Osmolar gap ≥ 20, AKI, 5-μm filter</text>\n\n  <text x=\"300\" y=\"232\" text-anchor=\"middle\" class=\"sub\">Both agents also lower blood viscosity → reflex cerebral vasoconstriction → rapid early ICP drop</text>\n</svg>",
+      "caption": "Osmotic water extraction across an intact blood-brain barrier and hemodynamic/safety contrasts between hypertonic saline and mannitol.",
+      "credit": "Original DrIslam diagram",
+      "hint": "Hover or tap each compartment for bedside nursing pharmacology points."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Think of **hypertonic saline as a volume expander** (ideal when the neuro ICU patient is hypotensive or needs higher CPP) and **mannitol as an osmotic diuretic** (avoid when the patient is hypotensive, hypovolemic, or has worsening kidney injury)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "assessment",
+   "title": "Pre-administration nursing assessment",
+   "blocks": [
+    {
+     "h": "Baseline neurological, hemodynamic, and laboratory checks",
+     "cite": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "ul": [
+      "**Neurological baseline:** Document Glasgow Coma Scale (GCS), pupillary size/reactivity (automated pupillometry if available), focal motor exam, and baseline [[intracranial pressure|icp]] (target typically < 20–22 mmHg in TBI) and [[cerebral perfusion pressure|cpp]] (target 60–70 mmHg). {2, 4}",
+      "**Hemodynamic and volume status:** Assess blood pressure, MAP, heart rate, cardiac history (heart failure or pulmonary edema increases volume-overload risk with HTS), and baseline urine output. {1}",
+      "**Mandatory baseline labs prior to dosing:** Serum sodium (Na+), chloride (Cl−), potassium (K+), bicarbonate, BUN/creatinine, measured serum osmolality, and calculated [[osmolar gap|osmolar-gap]] (measured osmolality minus calculated osmolality). {1}",
+      "**Chronic hyponatremia screen:** Verify whether the patient had baseline chronic hyponatremia (Na+ < 125–130 mEq/L for > 48 hours) before giving HTS—rapid overcorrection (> 8–10 mEq/L in 24 hours) risks catastrophic [[osmotic demyelination syndrome|ods]]. {1}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medications",
+   "title": "Medication safety, vascular access, and administration",
+   "blocks": [
+    {
+     "h": "Comparison of hypertonic saline and mannitol safety profiles",
+     "cite": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "table": {
+      "title": "ICU nursing safety comparison: Hypertonic saline vs Mannitol",
+      "label": "Safety parameter",
+      "cols": [
+       "Hypertonic saline (3%, 7.5%, 23.4%)",
+       "Mannitol (20%)"
+      ],
+      "rows": [
+       {
+        "label": "Typical adult ICP bolus",
+        "cells": [
+         "3%: 250 mL over 15–30 min; 23.4%: 30 mL over 10–20 min (per order) {1}",
+         "0.25–1 g/kg IV over 15–30 min (per order) {1, 2}"
+        ]
+       },
+       {
+        "label": "Vascular access",
+        "cells": [
+         "==23.4% strictly via central line==; 3% preferred centrally, or short-term via large proximal peripheral IV (≥ 18–20G) per institutional policy with q1h site checks {1}",
+         "Large-bore peripheral IV or central line"
+        ]
+       },
+       {
+        "label": "Filtration & inspection",
+        "cells": [
+         "No micron filter required; verify clear solution and independent double-check of concentration",
+         "==Mandatory 5-micron (or 0.22–5 μm) in-line filter==; inspect for crystals and warm per pharmacy protocol if crystallized"
+        ]
+       },
+       {
+        "label": "Preferred clinical scenario",
+        "cells": [
+         "Hypotension, hypovolemia, AKI, or refractory ICP after mannitol {1}",
+         "Severe hypernatremia (Na+ > 155–160 mEq/L) or volume overload / decompensated heart failure {1}"
+        ]
+       },
+       {
+        "label": "Key hold / call triggers",
+        "cells": [
+         "Serum Na+ > 155–160 mEq/L or serum osmolality > 320 mOsm/kg (verify provider target) {1}",
+         "[[Osmolar gap|osmolar-gap]] ≥ 20 mOsm/kg (preferred over raw osmolality > 320), hypotension, or rising creatinine {1}"
+        ]
+       },
+       {
+        "label": "Primary toxicities",
+        "cells": [
+         "Extravasation necrosis, hypernatremia, hyperchloremic acidosis, volume overload, ODS {1}",
+         "Osmotic diuresis → hypovolemia/hypotension, AKI, rebound ICP, electrolyte wasting {1}"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "h": "High-alert nursing administration safeguards",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "ul": [
+      "**Independent two-RN double check:** Both HTS and 20% mannitol are ISMP high-alert medications; independently verify drug concentration (never confuse 3% with 23.4% NaCl), weight-based dose, smart-pump drug library limit, and line patency before starting.",
+      "**Central line rule for concentrated HTS:** Never administer 23.4% hypertonic saline through a peripheral IV—its osmolality (~8,008 mOsm/L) causes immediate endothelial injury, thrombosis, and full-thickness tissue necrosis. Always confirm central venous catheter tip position and brisk blood return first. {1}",
+      "**Peripheral 3% HTS protocol (when central access is delayed):** Use only a dedicated, well-functioning ≥ 18–20G catheter in a large proximal vein (avoid hand/wrist/antecubital flexion creases), avoid infusing vesicants in the same lumen, and inspect the site for erythema, induration, pain, or coolness **every 1 hour**. {1}",
+      "**Mannitol crystallization protocol:** Mannitol 20% precipitates at cool temperatures. Inspect the bag/bottle under bright light; if crystals are visible, warm gently per pharmacy protocol until completely dissolved and cool to body temperature before infusing—and ==always infuse through an in-line 5-micron filter==.",
+      "**Infusion rate safety:** Infuse 23.4% HTS slowly over 10–20 minutes (never rapid IV push), as rapid bolus injection can provoke acute hypotension, bradycardia, or cardiac arrhythmia. {1}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "**F-A-S-T Osmotherapy Check:** **F**ilter mannitol (5-μm, crystal-free); **A**ccess verified (23.4% = central ONLY); **S**odium & osmolar gap checked before every dose; **T**rack urine output and replace losses to stay euvolemic."
+     }
+    },
+    {
+     "ul": [
+      "**Intern / ordering safety:** When ordering mannitol, always order paired **measured serum osmolality** AND a basic metabolic panel (Na+, BUN, glucose) so the bedside nurse and team can compute the **osmolar gap** before the next dose, rather than relying on serum osmolality alone. Always pair mannitol with an isotonic fluid replacement order (e.g., 0.9% NaCl) to maintain euvolemia. {1}"
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interventions",
+   "title": "Nursing interventions and scope of practice",
+   "blocks": [
+    {
+     "h": "Osmotherapy selection and safety verification workflow",
+     "cite": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "flow": {
+      "title": "Bedside ICU osmotherapy decision and safety check",
+      "cols": 3,
+      "cite": [
+       1,
+       2,
+       4
+      ],
+      "nodes": [
+       {
+        "id": "trig",
+        "r": 1,
+        "c": 1,
+        "w": 3,
+        "k": "start",
+        "t": "Acute ICP > 20–22 mmHg (> 5 min) or clinical herniation signs",
+        "items": [
+         "Verify Tier-0 basics: HOB 30°, neck midline, check EVD patency, treat pain/fever/hypoxia"
+        ]
+       },
+       {
+        "id": "chk",
+        "r": 2,
+        "c": 1,
+        "w": 3,
+        "k": "q",
+        "t": "Assess MAP/volume status, baseline Na+, renal function & IV access",
+        "s": "assessment"
+       },
+       {
+        "id": "hts",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Hypertonic saline (3% or 23.4%)",
+        "items": [
+         "Preferred if hypotensive, hypovolemic, or AKI",
+         "23.4% via central line ONLY; check Na+ q4–6h"
+        ]
+       },
+       {
+        "id": "man",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Mannitol 20% (0.25–1 g/kg)",
+        "items": [
+         "Preferred if Na+ > 155–160 or volume overloaded",
+         "5-micron filter; check osmolar gap < 20"
+        ]
+       },
+       {
+        "id": "reass",
+        "r": 4,
+        "c": 1,
+        "w": 3,
+        "k": "ok",
+        "t": "Reassess ICP, CPP, pupils & hemodynamics within 15–30 min",
+        "items": [
+         "Replace mannitol urine losses to maintain euvolemia; escalate to Tier 2–3 if ICP refractory"
+        ],
+        "s": "escalation"
+       }
+      ],
+      "edges": [
+       [
+        "trig",
+        "chk"
+       ],
+       [
+        "chk",
+        "hts",
+        "Hypotension / AKI / Na+ OK"
+       ],
+       [
+        "chk",
+        "man",
+        "Na+ > 155 / HF / normal BP"
+       ],
+       [
+        "hts",
+        "reass"
+       ],
+       [
+        "man",
+        "reass"
+       ]
+      ],
+      "caption": "Multidisciplinary neurocritical care safety workflow integrating Tier-0 nursing care with osmotherapy agent selection and reassessment."
+     }
+    },
+    {
+     "h": "Nursing-independent Tier-0 measures vs prescribed osmotherapy",
+     "cite": [
+      1,
+      4
+     ]
+    },
+    {
+     "ul": [
+      "**Nursing-independent neuroprotective actions (always verify before assuming refractory ICP):**",
+      [
+       "Elevate head of bed to **30°** and keep the head and neck strictly **midline** (loosen tight endotracheal ties or cervical collars as safe) to maximize cerebral venous outflow. {4}",
+       "Verify external ventricular drain (EVD) transducer leveling at the tragus (foramen of Monro) and check for tubing kinks or clots before escalating drugs.",
+       "Prevent secondary brain insults: maintain SpO2 ≥ 94%, normocapnia (PaCO2 35–38 mmHg), normothermia (< 37.5°C), and euglycemia; minimize clustering of noxious stimuli (suctioning, turning) when ICP is labile. {4}",
+       "Maintain strict hourly intake and output (Foley catheter) and protect peripheral/central vascular access."
+      ],
+      "**Prescribed / provider-ordered scope (nurse verifies safety thresholds and executes):**",
+      [
+       "Selecting between HTS and mannitol, specifying concentration, dose, target serum Na+ ceiling, and osmolar gap hold threshold. {1}",
+       "Ordering isotonic fluid replacement for mannitol-induced diuresis and vasopressors (e.g., norepinephrine) to maintain CPP 60–70 mmHg. {2, 4}",
+       "Initiating Tier 2–3 therapies (neuromuscular blockade, moderate hyperventilation, barbiturate coma, or decompressive craniectomy) if ICP remains refractory. {4}"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Step 2 CK clinical choice:** A severe TBI patient with ICP 28 mmHg has BP 88/54 mmHg and serum creatinine 2.1 mg/dL. **Hypertonic saline** (not mannitol) is the next best osmotherapy choice because mannitol induces osmotic diuresis that worsens hypotension (dropping CPP) and exacerbates acute kidney injury. {1, 2}"
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Before calling for another osmotherapy bolus when ICP spikes, run a 15-second **bedside mechanical check**: Is the head turned? Is the EVD clamped or misleveled? Is the patient coughing on the ETT or febrile? Fixing venous outflow or pain often drops ICP faster than any drug."
+     }
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "ICU monitoring and laboratory surveillance",
+   "blocks": [
+    {
+     "h": "Serial monitoring schedule during active osmotherapy",
+     "cite": [
+      1,
+      2
+     ]
+    },
+    {
+     "ul": [
+      "**Neurological response:** Document ICP, CPP, GCS, and pupillary reactivity at 15–30 minutes post-bolus and hourly thereafter to verify therapeutic efficacy and detect rebound edema. {1, 4}",
+      "**Laboratory cadence (every 4–6 hours during active therapy, and prior to repeat doses):**",
+      [
+       "**For HTS:** Serum Na+, Cl−, K+, bicarbonate, arterial/venous pH, and renal panel. Hold and notify the provider if Na+ exceeds the prescribed ceiling (commonly **155–160 mEq/L**), rises faster than allowed, or if severe hyperchloremic metabolic acidosis (Cl− > 115–120 mEq/L) develops. {1}",
+       "**For mannitol:** Measured serum osmolality, calculated osmolality, and **[[osmolar gap|osmolar-gap]]** (`measured Osm − [2×Na + glucose/18 + BUN/2.8]`). The 2020 NCS guideline recommends using an **osmolar gap ≥ 20 mOsm/kg** (rather than serum osmolality > 320 mOsm/kg alone) as the safer indicator of mannitol accumulation and AKI risk. {1}"
+      ],
+      "**Fluid balance and renal function:** Measure urine output hourly; replace excessive mannitol-induced polyuria with prescribed isotonic crystalloid (avoiding hypotonic fluids like D5W or 0.45% NaCl, which worsen cerebral edema) to maintain strict euvolemia. {1, 2}",
+      "**Vascular site surveillance:** Inspect peripheral 3% HTS sites hourly for pain, redness, blanching, swelling, or loss of blood return; stop infusion immediately at the first sign of infiltration."
+     ]
+    },
+    {
+     "ul": [
+      "**Resident / ICU management:** When hyperchloremic metabolic acidosis (high Cl−, low HCO3−, normal anion gap) develops during repeated 3% NaCl dosing, discuss switching to a **buffered hypertonic sodium acetate / sodium chloride** blend to reduce chloride load and AKI risk while preserving the sodium osmotic gradient. {1}"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "The 2020 Neurocritical Care Society Cerebral Edema Guidelines recommend monitoring the **osmolar gap** (threshold **< 20 mOsm/kg**) rather than raw serum osmolality (> 320 mOsm/kg) to detect mannitol accumulation and prevent osmotic nephropathy. {1}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "escalation",
+   "title": "Deterioration, hold parameters, and escalation",
+   "blocks": [
+    {
+     "h": "Immediate nursing escalation triggers",
+     "cite": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "ul": [
+      "**Clinical herniation emergency:** Sudden unilateral or bilateral dilated non-reactive pupil, abrupt GCS drop ≥ 2 points, Cushing triad (hypertension, bradycardia, irregular respirations), or decerebrate posturing → call neurocritical care/neurosurgery stat, elevate HOB, deliver brief temporizing hyperventilation if ordered, and prepare emergent **23.4% HTS (central) or mannitol bolus**. {1, 4}",
+      "**Hold and call provider immediately before dosing if:**",
+      [
+       "Serum Na+ > 155–160 mEq/L (or above patient-specific target) for HTS. {1}",
+       "Osmolar gap ≥ 20 mOsm/kg, oliguria (< 0.5 mL/kg/hr), or rising serum creatinine for mannitol. {1}",
+       "MAP drops below target (CPP < 60 mmHg) during mannitol diuresis. {2, 4}",
+       "New crackles, worsening hypoxemia, or pink frothy sputum (acute pulmonary edema) during HTS infusion."
+      ],
+      "**Extravasation emergency:** If peripheral HTS infiltrates, **stop the infusion immediately**, leave the catheter briefly in place to aspirate residual fluid if per policy, remove catheter, elevate the limb, mark borders with ink, notify provider, and follow institutional extravasation protocol."
+     ]
+    },
+    {
+     "h": "Guideline evidence and landmark trial context",
+     "lv": [
+      "cons"
+     ],
+     "cite": [
+      1,
+      3,
+      5
+     ]
+    },
+    {
+     "ul": [
+      "**COBI Randomized Clinical Trial (JAMA 2021):** Among 370 ICU patients with moderate-to-severe TBI, a continuous 48-hour prophylactic infusion of 20% hypertonic saline did **not** improve 6-month neurological outcomes (GOSE) compared with standard care (adjusted OR 1.02; 95% CI 0.71–1.47; P = 0.92), supporting targeted bolus therapy for documented intracranial hypertension rather than routine continuous prophylactic HTS. {3}",
+      "**Cochrane Review (Chen et al., 2020):** Found weak, low-certainty evidence with no definitive mortality or long-term functional outcome superiority of HTS over mannitol in acute TBI, reinforcing that agent choice should be individualized to hemodynamics, sodium, renal status, and vascular access. {5}",
+      "**NCS 2020 Cerebral Edema Guidelines:** Suggest HTS over mannitol for initial ICP/edema reduction in intracerebral hemorrhage and ischemic stroke (conditional recommendation, low-quality evidence) and note either agent is reasonable in TBI depending on patient physiology. {1}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 AM, if a patient on 3% HTS has a sudden sodium drop after the infusion is stopped abruptly, **do not let Na+ plummet rapidly**—fast downward shifts in serum sodium after sustained hypernatremia pull water straight back into the brain and trigger severe **rebound intracranial hypertension**. Ask the team for a gradual taper plan."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "complications",
+   "title": "Complications and adverse effects",
+   "blocks": [
+    {
+     "h": "High-risk osmotherapy complications to anticipate",
+     "cite": [
+      1,
+      2
+     ]
+    },
+    {
+     "ul": [
+      "**[[Osmotic demyelination syndrome|ods]]:** Triggered by overly rapid correction of chronic hyponatremia (> 8–10 mEq/L per 24 hours); manifests days later with dysarthria, dysphagia, quadriparesis, or locked-in syndrome. {1}",
+      "**Rebound intracranial hypertension:** Rapid discontinuation of HTS or leakage of repeated mannitol doses across an injured BBB draws water back into brain parenchyma once plasma osmolality falls. {1}",
+      "**Acute kidney injury (osmotic nephrosis):** Caused by high cumulative mannitol levels (osmolar gap ≥ 20 mOsm/kg) or severe volume depletion; also associated with severe hyperchloremia from high-chloride HTS. {1}",
+      "**Extravasation and thrombophlebitis:** Peripheral infusion of concentrated HTS causes severe venous irritation, skin blistering, and tissue necrosis; strictly enforce concentration and line-site limits. {1}",
+      "**Volume overload and pulmonary edema:** Rapid intravascular volume expansion from HTS (or the initial transient phase of mannitol) can precipitate decompensated heart failure in patients with reduced ejection fraction. {1}",
+      "**Electrolyte and acid-base derangements:** Hypokalemia (renal wasting from mannitol or transcellular shifts), hyperchloremic non-anion-gap metabolic acidosis (HTS), and coagulopathy/platelet dysfunction with extreme hyperosmolarity."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "education",
+   "title": "Family communication and nursing documentation",
+   "blocks": [
+    {
+     "h": "Family communication in the neuro ICU"
+    },
+    {
+     "ul": [
+      "**Explain the goal in plain language:** Tell families that concentrated salt solution or mannitol is given to gently draw excess swelling fluid out of the brain so blood and oxygen can keep flowing.",
+      "**Explain bedside precautions:** Clarify why the head of bed stays raised, why frequent blood draws and urine checks are necessary, and why stimulation is minimized during ICP spikes."
+     ]
+    },
+    {
+     "h": "Essential high-alert medication documentation"
+    },
+    {
+     "ul": [
+      "**Pre-dose verification:** Independent two-RN sign-off, exact concentration, weight-based calculation, central/peripheral access verification, and 5-micron filter confirmation (for mannitol).",
+      "**Pre- and post-dose parameters:** Baseline and post-bolus ICP, CPP, GCS, pupillary exam, BP/MAP, pre-dose Na+ or osmolar gap, and hourly urine output with fluid replacement volumes.",
+      "**Vascular integrity:** Hourly peripheral IV site assessment scores when 3% HTS is infused peripherally, or central line blood return/dressing status."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "ICP 28 mmHg + BP 86/52 mmHg + creatinine 2.2 mg/dL",
+        "Choose **hypertonic saline** (expands volume, supports CPP, avoids mannitol AKI/diuresis) {1, 2}"
+       ],
+       [
+        "ICP 26 mmHg + serum Na+ 161 mEq/L + pulmonary edema + BP 142/84 mmHg",
+        "Choose **mannitol 20%** (with 5-μm filter and osmolar gap check); avoid further HTS {1}"
+       ],
+       [
+        "Order for **23.4% hypertonic saline 30 mL** in a patient with only a 20G forearm IV",
+        "Hold and escalate immediately—23.4% HTS requires **central venous access only** {1}"
+       ],
+       [
+        "Mannitol 20% bag shows white needle-like crystals at the bottom",
+        "Do **not** hang as-is; replace or warm per pharmacy protocol until fully dissolved, and infuse via **5-micron filter**"
+       ],
+       [
+        "Patient receiving q6h mannitol develops **osmolar gap 24 mOsm/kg** and oliguria",
+        "Hold next mannitol dose and notify provider immediately (high AKI / accumulation risk) {1}"
+       ],
+       [
+        "Severe TBI patient stable with ICP 12 mmHg; question of prophylactic continuous 20% HTS",
+        "Not supported—**COBI trial** showed no 6-month neurological benefit from continuous prophylactic HTS {3}"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^23.4% hypertonic saline must ONLY be administered via a verified central venous catheter^^ over 10–20 minutes—never via a peripheral IV or rapid IV push. {1}",
+      "Always inspect mannitol 20% for crystallization and infuse exclusively through an ==in-line 5-micron filter==.",
+      "Per the 2020 Neurocritical Care Society guidelines, monitor the ==osmolar gap (< 20 mOsm/kg)== rather than raw serum osmolality alone to detect mannitol accumulation and prevent AKI. {1}",
+      "Replace excessive mannitol-induced urine output with **isotonic** crystalloid (never hypotonic fluids like D5W or 0.45% NaCl) to prevent hypotension and preserve CPP ≥ 60 mmHg. {1, 2}",
+      "Check baseline sodium before starting HTS: rapid overcorrection of chronic hyponatremia (> 8–10 mEq/L in 24 hr) risks [[osmotic demyelination syndrome|ods]]. {1}",
+      "The **COBI trial** (JAMA 2021) demonstrated that routine continuous prophylactic hypertonic saline does not improve 6-month outcomes in TBI; use targeted bolus therapy guided by ICP/clinical signs. {3}"
+     ]
+    },
+    {
+     "h": "NCLEX-style practice questions"
+    },
+    {
+     "mcq": {
+      "q": "A nurse in the neuro ICU is preparing to administer a scheduled dose of IV mannitol 20% (0.5 g/kg) for a patient with traumatic cerebral edema. The latest lab results show: Na+ 144 mEq/L, glucose 126 mg/dL, BUN 28 mg/dL, creatinine 1.9 mg/dL (up from 1.0 mg/dL yesterday), and measured serum osmolality 328 mOsm/kg. What is the nurse's priority action?",
+      "options": [
+       "Hold the mannitol dose and notify the provider because the osmolar gap is elevated (23 mOsm/kg) with worsening renal function",
+       "Administer the mannitol through a 5-micron filter because serum sodium is below 155 mEq/L",
+       "Infuse the mannitol at half the ordered rate and recheck serum osmolality in 12 hours",
+       "Give 500 mL of 0.45% sodium chloride first to dilute serum osmolality before hanging mannitol"
+      ],
+      "a": 0,
+      "why": "Calculated osmolality = (2 × 144) + (126 / 18) + (28 / 2.8) = 288 + 7 + 10 = 305 mOsm/kg. The osmolar gap is 328 − 305 = **23 mOsm/kg** (≥ 20 mOsm/kg), indicating unexcreted mannitol accumulation alongside rising creatinine (AKI). Per NCS 2020 guidelines, the nurse should hold mannitol and notify the provider to consider switching to hypertonic saline. Hypotonic 0.45% NaCl is contraindicated in cerebral edema.",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A neurocritical care provider orders 30 mL of 23.4% hypertonic saline IV for a patient with an acute ICP spike to 30 mmHg and a newly dilated right pupil. The patient currently has only an 18-gauge peripheral IV in the right forearm and an arterial line. Which nursing action is most appropriate?",
+      "options": [
+       "Clarify the order immediately and request an alternative (such as 3% HTS or mannitol) while preparing for emergent central venous access, as 23.4% HTS cannot be given peripherally",
+       "Administer the 23.4% hypertonic saline over 2 minutes through the 18-gauge forearm IV because herniation is life-threatening",
+       "Dilute the 23.4% hypertonic saline in 50 mL of sterile water and infuse via the forearm IV",
+       "Administer the 23.4% hypertonic saline through the arterial line to ensure central circulation delivery"
+      ],
+      "a": 0,
+      "why": "23.4% NaCl (~8,008 mOsm/L) is an extreme vesicant that causes severe endothelial injury and tissue necrosis if given peripherally, and rapid IV push risks acute hypotension/arrhythmia. It must only be infused via a verified central line over 10–20 minutes. While preparing central access, the nurse should immediately ask the provider for a peripherally safe bridge (e.g., 20% mannitol or institutional-protocol 3% HTS via a large proximal vein). Medications are never injected into an arterial line.",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Two hours after receiving a 1 g/kg bolus of 20% mannitol for elevated ICP, a patient with severe TBI produces 950 mL of dilute urine. Blood pressure drops from 134/78 mmHg to 98/56 mmHg (MAP 70 mmHg), ICP is 18 mmHg, and CPP falls to 52 mmHg. Which intervention should the nurse anticipate?",
+      "options": [
+       "Administering prescribed isotonic crystalloid (0.9% NaCl) and/or vasopressor support to restore euvolemia and CPP ≥ 60 mmHg",
+       "Administering D5W at 150 mL/hr to replace free-water urinary losses",
+       "Lowering the head of the bed completely flat to raise blood pressure",
+       "Giving an additional 1 g/kg bolus of mannitol to drive ICP below 10 mmHg"
+      ],
+      "a": 0,
+      "why": "Mannitol causes brisk osmotic diuresis that can lead to hypovolemia, hypotension, and inadequate cerebral perfusion pressure (CPP < 60 mmHg). Replacing urinary losses with isotonic crystalloid (0.9% NaCl) and supporting MAP with vasopressors restores CPP without worsening cerebral edema. Hypotonic fluids (D5W) worsen brain swelling, and laying the head flat impairs cerebral venous drainage and raises ICP.",
+      "cite": [
+       1,
+       2,
+       4
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Cook AM, Morgan Jones G, Hawryluk GWJ, et al. Guidelines for the Acute Treatment of Cerebral Edema in Neurocritical Care Patients. *Neurocrit Care*. 2020;32(3):647–666.",
+   "doi": "10.1007/s12028-020-00959-7",
+   "title": "NCS Guidelines for Acute Treatment of Cerebral Edema",
+   "source": "Neurocrit Care · 2020"
+  },
+  {
+   "text": "Carney N, Totten AM, O'Reilly C, et al. Guidelines for the Management of Severe Traumatic Brain Injury, Fourth Edition. *Neurosurgery*. 2017;80(1):6–15.",
+   "doi": "10.1227/NEU.0000000000001432",
+   "title": "Brain Trauma Foundation Severe TBI Guidelines (4th Ed)",
+   "source": "Neurosurgery · 2017"
+  },
+  {
+   "text": "Roquilly A, Moyer JD, Huet O, et al. Effect of Continuous Infusion of Hypertonic Saline vs Standard Care on 6-Month Neurological Outcomes in Patients With Traumatic Brain Injury: The COBI Randomized Clinical Trial. *JAMA*. 2021;325(20):2056–2066.",
+   "doi": "10.1001/jama.2021.5561",
+   "title": "COBI Trial: Continuous Hypertonic Saline in TBI",
+   "source": "JAMA · 2021"
+  },
+  {
+   "text": "Hawryluk GWJ, Aguilera S, Buki A, et al. A management algorithm for patients with intracranial pressure monitoring: the Seattle International Severe Traumatic Brain Injury Consensus Conference (SIBICC). *Intensive Care Med*. 2019;45(12):1783–1794.",
+   "doi": "10.1007/s00134-019-05805-9",
+   "title": "SIBICC Severe TBI ICP Management Algorithm",
+   "source": "Intensive Care Med · 2019"
+  },
+  {
+   "text": "Chen H, Song Z, Dennis JA. Hypertonic saline versus other intracranial pressure-lowering agents for people with acute traumatic brain injury. *Cochrane Database Syst Rev*. 2020;1(1):CD010904.",
+   "doi": "10.1002/14651858.CD010904.pub3",
+   "title": "Cochrane Review: Hypertonic Saline vs Other ICP Agents in TBI",
+   "source": "Cochrane Database Syst Rev · 2020"
+  }
+ ],
+ "glossary": {
+  "osmotherapy": [
+   "Hyperosmolar therapy (osmotherapy)",
+   "Intravenous administration of hyperosmolar agents such as hypertonic saline or mannitol to create an osmotic gradient that draws free water out of edematous brain tissue.",
+   "Neurocritical care › Pharmacology"
+  ],
+  "hypertonic-saline": [
+   "Hypertonic saline (HTS)",
+   "Concentrated sodium chloride solutions (commonly 3%, 7.5%, or 23.4%) used to reduce intracranial pressure while expanding intravascular volume.",
+   "Neurocritical care › Pharmacology"
+  ],
+  "mannitol": [
+   "Mannitol",
+   "Hyperosmolar sugar alcohol (typically 20% IV) that lowers intracranial pressure by osmotic water extraction and rheologic viscosity reduction, accompanied by brisk osmotic diuresis.",
+   "Neurocritical care › Pharmacology"
+  ],
+  "cerebral-edema": [
+   "Cerebral edema",
+   "Pathological accumulation of excess intracellular or interstitial water in brain parenchyma that raises intracranial pressure and risks herniation.",
+   "Neurocritical care › Pathophysiology"
+  ],
+  "icp": [
+   "Intracranial pressure (ICP)",
+   "Pressure exerted by brain parenchyma, blood, and cerebrospinal fluid within the rigid cranial vault (normal adult range ~5–15 mmHg; treatment threshold typically > 20–22 mmHg).",
+   "Neurocritical care › Monitoring"
+  ],
+  "cpp": [
+   "Cerebral perfusion pressure (CPP)",
+   "Net pressure gradient driving cerebral blood flow, calculated as mean arterial pressure minus intracranial pressure (CPP = MAP − ICP; typical TBI target 60–70 mmHg).",
+   "Neurocritical care › Monitoring"
+  ],
+  "bbb": [
+   "Blood-brain barrier (BBB)",
+   "Selective tight-junction endothelial barrier separating circulating blood from brain interstitial fluid, required to maintain an effective osmotic gradient during osmotherapy.",
+   "Neurology › Physiology"
+  ],
+  "osmolar-gap": [
+   "Osmolar gap",
+   "Difference between measured serum osmolality and calculated serum osmolality; values ≥ 20 mOsm/kg during mannitol therapy indicate unexcreted mannitol accumulation and elevated AKI risk.",
+   "Neurocritical care › Laboratory monitoring"
+  ],
+  "extravasation": [
+   "Extravasation",
+   "Inadvertent leakage of a vesicant or hyperosmolar solution (such as concentrated hypertonic saline) out of a blood vessel into surrounding tissue, causing pain, blistering, and necrosis.",
+   "Nursing › Medication safety"
+  ],
+  "ods": [
+   "Osmotic demyelination syndrome (ODS)",
+   "Severe, potentially irreversible demyelination of the pons or extrapontine brain regions caused by overly rapid correction of chronic hyponatremia.",
+   "Neurocritical care › Complications"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "Initial evidence-based nursing topic created in v2 format"
+  }
+ ]
+}

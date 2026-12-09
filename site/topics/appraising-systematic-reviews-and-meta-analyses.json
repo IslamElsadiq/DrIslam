@@ -1,0 +1,1763 @@
+{
+ "title": "Appraising systematic reviews and meta-analyses",
+ "category": [
+  "Pharmacy",
+  "Drug information and literature evaluation"
+ ],
+ "updated": "2026-12-08",
+ "aliases": [
+  "SR",
+  "MA",
+  "meta-analysis",
+  "systematic review",
+  "AMSTAR",
+  "AMSTAR 2",
+  "PRISMA",
+  "GRADE",
+  "forest plot",
+  "heterogeneity",
+  "I2",
+  "critical appraisal"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A [[systematic review|systematic review]] answers one focused question by finding, selecting and appraising all relevant studies with methods set out in advance. A [[meta-analysis|meta-analysis]] pools their numbers. A meta-analysis of a biased or incomplete set of studies still gives a precise but wrong answer {1, 19}."
+    },
+    {
+     "p": "Appraisal asks four questions: is the question the same as mine, were the methods trustworthy, are the pooled results believable, and how certain is the evidence? Tools help: [[AMSTAR 2|amstar 2]] and [[ROBIS|robis]] for the review, [[RoB 2|risk of bias]] for the trials inside, [[GRADE|grade]] for certainty {2, 3, 4, 6}."
+    },
+    {
+     "p": "The usual traps are heterogeneity hidden by a single pooled number, publication bias, mixing of different doses or populations, surrogate outcomes, and reviews that are outdated or industry-led {9, 15, 19}."
+    },
+    {
+     "p": "A pharmacist uses this to answer drug information requests, judge guideline evidence, and decide whether a result applies to a patient's age, kidney function, dose and comparator."
+    },
+    {
+     "mindmap": {
+      "root": "Appraising reviews",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Systematic vs narrative",
+         "Meta-analysis vs review"
+        ]
+       },
+       {
+        "t": "Appraisal steps",
+        "s": "steps",
+        "c": [
+         "PICO match",
+         "Methods",
+         "Results",
+         "Applicability"
+        ]
+       },
+       {
+        "t": "Tools",
+        "s": "tools",
+        "c": [
+         "AMSTAR 2, ROBIS",
+         "PRISMA reporting"
+        ]
+       },
+       {
+        "t": "Bias",
+        "s": "bias",
+        "c": [
+         "Search, selection",
+         "Publication bias"
+        ]
+       },
+       {
+        "t": "Heterogeneity",
+        "s": "heterogeneity",
+        "c": [
+         "I-squared",
+         "Fixed vs random"
+        ]
+       },
+       {
+        "t": "Effect sizes",
+        "s": "effect",
+        "c": [
+         "Worked pooling",
+         "RR to NNT"
+        ]
+       },
+       {
+        "t": "Certainty",
+        "s": "certainty",
+        "c": [
+         "GRADE domains",
+         "High to very low"
+        ]
+       },
+       {
+        "t": "Special reviews",
+        "s": "special",
+        "c": [
+         "Network, IPD",
+         "Living reviews"
+        ]
+       },
+       {
+        "t": "In practice",
+        "s": "practice",
+        "c": [
+         "Drug information",
+         "Pitfalls"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "table": {
+      "title": "Review types",
+      "label": "Type",
+      "cols": [
+       "What it is",
+       "Main weakness"
+      ],
+      "rows": [
+       {
+        "label": "Narrative review",
+        "cells": [
+         "Expert summary without a stated search",
+         "Selective citation; not reproducible"
+        ]
+       },
+       {
+        "label": "Systematic review",
+        "cells": [
+         "Pre-specified question, search, selection, appraisal and synthesis",
+         "Quality varies; can be outdated"
+        ]
+       },
+       {
+        "label": "Meta-analysis",
+        "cells": [
+         "Statistical pooling of study results",
+         "Garbage in, garbage out; can hide heterogeneity"
+        ]
+       },
+       {
+        "label": "Individual patient data meta-analysis",
+        "cells": [
+         "Pools participant-level data",
+         "Needs data sharing; slow"
+        ]
+       },
+       {
+        "label": "Network meta-analysis",
+        "cells": [
+         "Compares several treatments using direct and indirect evidence",
+         "Needs similar trials (transitivity) and agreement (consistency)"
+        ]
+       },
+       {
+        "label": "Umbrella review",
+        "cells": [
+         "Reviews systematic reviews",
+         "Overlapping trials counted twice"
+        ]
+       },
+       {
+        "label": "Living systematic review",
+        "cells": [
+         "Updated as new trials appear",
+         "Resource heavy"
+        ]
+       },
+       {
+        "label": "Rapid review",
+        "cells": [
+         "Shortcuts in search or screening",
+         "More risk of missed studies"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       17
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Systematic does not mean meta-analysed:** a review can be systematic without pooling",
+      "**Meta-analysis does not mean systematic:** pooling a convenience set of trials is not a systematic review",
+      "**PICO** frames the question: population, intervention, comparator, outcome"
+     ],
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "title": "Appraisal steps",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Appraising a systematic review",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Review found for a question"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Does the PICO match my question?",
+        "items": [
+         "Population, dose, comparator",
+         "Patient-important outcome"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "Not applicable",
+        "items": [
+         "Search again or look at trials"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Were the methods trustworthy?",
+        "items": [
+         "Protocol, full search, duplicate screening",
+         "Risk of bias assessed"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Low confidence",
+        "items": [
+         "Treat as hypothesis-generating"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Were pooling and heterogeneity handled well?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Do not trust one pooled number",
+        "items": [
+         "Look at subgroups, prediction interval"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Rate certainty and size of effect",
+        "items": [
+         "GRADE domains",
+         "Absolute effect, NNT"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 6,
+        "c": 2,
+        "k": "dx",
+        "t": "Apply to the patient",
+        "items": [
+         "Check dose, kidney function, age, cost"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ],
+       [
+        "h",
+        "i"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       6
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Step 1, question:** write the PICO for your patient and compare",
+      [
+       "Is the comparator a drug you would use?",
+       "Is the outcome clinical or only a laboratory marker?"
+      ],
+      "**Step 2, methods:** was there a registered protocol, a multi-database search, duplicate screening and duplicate extraction?",
+      "**Step 3, included studies:** was risk of bias assessed with a suitable tool, and did it influence the conclusion?",
+      "**Step 4, synthesis:** were studies combined only when sensible; was heterogeneity examined?",
+      "**Step 5, certainty:** was the evidence graded; how wide are the confidence intervals?",
+      "**Step 6, applicability:** do the trials resemble your patient, dose and setting?",
+      "**Step 7, conflicts:** who funded the review and the trials?"
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "title": "Appraisal tools",
+   "blocks": [
+    {
+     "h": "AMSTAR 2 {2}"
+    },
+    {
+     "ul": [
+      "**Purpose:** rates overall confidence in a review's results",
+      "**16 items**, of which 7 are critical:",
+      [
+       "Protocol registered before the review began (item 2)",
+       "Comprehensive literature search (item 4)",
+       "List and justification of excluded studies (item 7)",
+       "Risk of bias assessed in included studies (item 9)",
+       "Appropriate meta-analytic methods (item 11)",
+       "Risk of bias considered when interpreting results (item 13)",
+       "Publication bias investigated (item 15)"
+      ]
+     ]
+    },
+    {
+     "table": {
+      "title": "AMSTAR 2 overall confidence rating",
+      "label": "Rating",
+      "cols": [
+       "Flaws"
+      ],
+      "rows": [
+       {
+        "label": "High",
+        "cells": [
+         "No or one non-critical weakness"
+        ]
+       },
+       {
+        "label": "Moderate",
+        "cells": [
+         "More than one non-critical weakness"
+        ]
+       },
+       {
+        "label": "Low",
+        "cells": [
+         "One critical flaw, with or without non-critical weaknesses"
+        ]
+       },
+       {
+        "label": "Critically low",
+        "cells": [
+         "More than one critical flaw"
+        ]
+       }
+      ],
+      "cite": [
+       2
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Other tools {1, 3, 4, 5, 18}"
+    },
+    {
+     "table": {
+      "title": "Which tool for which job",
+      "label": "Tool",
+      "cols": [
+       "Use"
+      ],
+      "rows": [
+       {
+        "label": "PRISMA 2020",
+        "cells": [
+         "Reporting checklist and flow diagram for reviews; not a quality rating"
+        ]
+       },
+       {
+        "label": "PRISMA-S",
+        "cells": [
+         "Reporting of literature searches"
+        ]
+       },
+       {
+        "label": "PRISMA-NMA",
+        "cells": [
+         "Reporting of network meta-analyses"
+        ]
+       },
+       {
+        "label": "ROBIS",
+        "cells": [
+         "Risk of bias of a review: eligibility, identification and selection, data collection, synthesis"
+        ]
+       },
+       {
+        "label": "RoB 2",
+        "cells": [
+         "Risk of bias in randomised trials: randomisation, deviations, missing data, outcome measurement, selective reporting"
+        ]
+       },
+       {
+        "label": "ROBINS-I",
+        "cells": [
+         "Risk of bias in non-randomised studies of interventions"
+        ]
+       },
+       {
+        "label": "GRADE",
+        "cells": [
+         "Certainty of the body of evidence for each outcome"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       3,
+       4,
+       5,
+       6,
+       17,
+       18
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "==PRISMA tells you how well a review was reported==, not how good it was. A beautifully reported review can still be biased; use AMSTAR 2 or ROBIS to judge quality."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bias",
+   "title": "Sources of bias",
+   "blocks": [
+    {
+     "ul": [
+      "**Question and protocol**",
+      [
+       "Protocol registered in advance prevents outcome switching",
+       "Broad questions mix unlike studies"
+      ],
+      "**Search**",
+      [
+       "At least two databases plus trial registries and grey literature",
+       "Search date: has newer evidence appeared?",
+       "Language restriction can bias results"
+      ],
+      "**Selection**",
+      [
+       "Two reviewers screen and extract independently",
+       "Reasons for exclusion are listed"
+      ],
+      "**Included studies**",
+      [
+       "Poor-quality trials exaggerate benefit",
+       "Industry-funded trials more often favour the sponsor's drug"
+      ],
+      "**Publication and reporting bias**",
+      [
+       "Positive trials are published more often and sooner {15}",
+       "Unpublished antidepressant trials changed the apparent efficacy {15}"
+      ],
+      "**Duplicate or overlapping data**",
+      [
+       "Same patients counted twice in several reports"
+      ]
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "Detecting publication bias {11, 12}"
+    },
+    {
+     "ul": [
+      "**Funnel plot:** each study is a dot; small studies should scatter evenly around the pooled effect",
+      "**Asymmetry** may mean publication bias but also true heterogeneity, poor methods or chance",
+      [
+       "Egger regression and similar tests are weak with fewer than 10 studies {11, 12}"
+      ],
+      "**Trial registries:** compare registered with reported outcomes",
+      "**Sensitivity analysis:** remove small or high-risk studies and see if the result changes"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Ask: ==is the review's search date older than the newest pivotal trial?== A review that ended before the large outcome trial can reverse in direction."
+     }
+    }
+   ]
+  },
+  {
+   "id": "heterogeneity",
+   "title": "Heterogeneity and models",
+   "blocks": [
+    {
+     "h": "Measuring inconsistency {9, 10}"
+    },
+    {
+     "ul": [
+      "**Visual check:** do the confidence intervals on the forest plot overlap?",
+      "**Cochran Q:** test of whether differences exceed chance; low power with few studies",
+      "**I-squared:** (Q - df) / Q x 100%",
+      [
+       "Share of the total variation that comes from true differences between studies"
+      ],
+      "**Cochrane guide for I-squared** (rough, overlapping)",
+      [
+       "0 to 40%: might not be important",
+       "30 to 60%: moderate",
+       "50 to 90%: substantial",
+       "75 to 100%: considerable"
+      ],
+      "**Prediction interval:** where a new study's true effect would lie {13}",
+      [
+       "It is wider than the confidence interval when I-squared is above 0",
+       "If it crosses no effect, the drug may not help in every setting"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Fixed-effect versus random-effects {14}"
+    },
+    {
+     "table": {
+      "title": "Model comparison",
+      "label": "Feature",
+      "cols": [
+       "Fixed-effect",
+       "Random-effects"
+      ],
+      "rows": [
+       {
+        "label": "Assumption",
+        "cells": [
+         "One true effect",
+         "True effects differ and follow a distribution"
+        ]
+       },
+       {
+        "label": "Question answered",
+        "cells": [
+         "What is the common effect?",
+         "What is the average of the effects?"
+        ]
+       },
+       {
+        "label": "Weights",
+        "cells": [
+         "Large studies dominate",
+         "Small studies get relatively more weight"
+        ]
+       },
+       {
+        "label": "Confidence interval",
+        "cells": [
+         "Narrower",
+         "Wider when heterogeneity exists"
+        ]
+       },
+       {
+        "label": "When to prefer",
+        "cells": [
+         "Near-identical studies",
+         "Clinically diverse studies"
+        ]
+       }
+      ],
+      "cite": [
+       14
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "flow": {
+      "title": "High heterogeneity: what to do",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Forest plot shows wide spread"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Data or extraction error?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Re-check source data",
+        "items": [
+         "Units, outcome time point"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Clinically similar studies?",
+        "items": [
+         "Dose, population, comparator"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Do not pool",
+        "items": [
+         "Describe results by group"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Explore causes",
+        "items": [
+         "Pre-specified subgroups",
+         "Meta-regression if 10 or more studies"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Report random-effects result",
+        "items": [
+         "With prediction interval",
+         "Downgrade for inconsistency"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       9,
+       13,
+       14
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "^^Exam trap:^^ ==a pooled estimate with a very high I-squared is not a reliable single answer==. Look for the reason for the spread rather than reporting the average. {9, 10, 13}"
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "effect",
+   "title": "Effect measures and worked pooling",
+   "blocks": [
+    {
+     "table": {
+      "title": "Common effect measures",
+      "label": "Measure",
+      "cols": [
+       "Meaning",
+       "Null value"
+      ],
+      "rows": [
+       {
+        "label": "Risk ratio (RR)",
+        "cells": [
+         "Risk with treatment divided by risk with control",
+         "1"
+        ]
+       },
+       {
+        "label": "Odds ratio (OR)",
+        "cells": [
+         "Odds with treatment divided by odds with control; overstates RR when events are common",
+         "1"
+        ]
+       },
+       {
+        "label": "Hazard ratio (HR)",
+        "cells": [
+         "Relative event rate over time",
+         "1"
+        ]
+       },
+       {
+        "label": "Mean difference",
+        "cells": [
+         "Difference in means in the same units",
+         "0"
+        ]
+       },
+       {
+        "label": "Standardised mean difference",
+        "cells": [
+         "Difference in SD units when scales differ",
+         "0"
+        ]
+       },
+       {
+        "label": "Risk difference",
+        "cells": [
+         "Absolute risk with treatment minus control",
+         "0"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "h": "Inverse-variance pooling by hand"
+    },
+    {
+     "ul": [
+      "**Weight** of a study = 1 / SE²",
+      "**Pooled log RR** = sum of (weight x log RR) / sum of weights",
+      "**Pooled SE** = 1 / square root of the sum of weights",
+      "**95% CI:** pooled log RR ± 1.96 x pooled SE, then exponentiate",
+      "**Q** = sum of weight x (study log RR - pooled log RR)²; df = studies - 1"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "table": {
+      "title": "Example A: three similar trials",
+      "label": "Trial",
+      "cols": [
+       "RR",
+       "SE of log RR",
+       "Weight"
+      ],
+      "rows": [
+       {
+        "label": "1",
+        "cells": [
+         "0.80",
+         "0.10",
+         "100"
+        ]
+       },
+       {
+        "label": "2",
+        "cells": [
+         "0.70",
+         "0.20",
+         "25"
+        ]
+       },
+       {
+        "label": "3",
+        "cells": [
+         "0.95",
+         "0.15",
+         "44"
+        ]
+       },
+       {
+        "label": "Pooled",
+        "cells": [
+         "0.82 (0.71 to 0.95)",
+         "0.077",
+         "Q 1.65, df 2, I² 0%"
+        ]
+       }
+      ],
+      "cite": [
+       10,
+       14
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "table": {
+      "title": "Example B: conflicting trials",
+      "label": "Trial",
+      "cols": [
+       "RR",
+       "SE of log RR",
+       "Weight"
+      ],
+      "rows": [
+       {
+        "label": "1",
+        "cells": [
+         "0.50",
+         "0.10",
+         "100"
+        ]
+       },
+       {
+        "label": "2",
+        "cells": [
+         "0.90",
+         "0.10",
+         "100"
+        ]
+       },
+       {
+        "label": "3",
+        "cells": [
+         "1.10",
+         "0.15",
+         "44"
+        ]
+       },
+       {
+        "label": "4",
+        "cells": [
+         "0.70",
+         "0.20",
+         "25"
+        ]
+       },
+       {
+        "label": "Pooled (fixed)",
+        "cells": [
+         "0.73 (0.65 to 0.82)",
+         "0.059",
+         "Q 26.2, df 3, I² 89%"
+        ]
+       }
+      ],
+      "cite": [
+       9,
+       10
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "Example A: the trials agree, so the pooled RR is reasonable",
+      "Example B: the narrow fixed-effect CI looks confident, but trials range from 0.50 to 1.10 and I² is 89%",
+      "Do not report B as 'drug X cuts events by 27%' without explaining the spread"
+     ]
+    },
+    {
+     "h": "From relative to absolute: NNT"
+    },
+    {
+     "ul": [
+      "**ARR** = control event rate x (1 - RR)",
+      "**NNT** = 1 / ARR",
+      "**Example:** control rate 20%, RR 0.80 → ARR 4% → NNT 25",
+      "**Same RR, low-risk patients:** control rate 5% → ARR 1% → NNT 100",
+      "The relative effect is often similar across risk groups; the absolute benefit is not"
+     ],
+     "lv": [
+      "intern",
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A meta-analysis of 4 trials reports a fixed-effect pooled RR of 0.73 (95% CI 0.65 to 0.82) with I² of 89%. Individual trial RRs range from 0.50 to 1.10. What is the best interpretation?",
+      "options": [
+       "The result is reliable because the CI is narrow",
+       "The single pooled number is misleading; explore why the trials differ and use random-effects with a prediction interval",
+       "I² above 50% proves publication bias",
+       "Discard the trials with the lowest RR and recalculate",
+       "The p-value below 0.05 settles the question"
+      ],
+      "a": 1,
+      "why": "I² of 89% means most variation is real heterogeneity. A fixed-effect model gives a falsely narrow interval. The next step is to look for clinical differences, use random-effects with a prediction interval and downgrade for inconsistency. Dropping trials after seeing results is data dredging.",
+      "cite": [
+       9,
+       10,
+       13,
+       14
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "certainty",
+   "title": "Certainty of evidence (GRADE)",
+   "blocks": [
+    {
+     "ul": [
+      "**Start:** randomised trials begin as high certainty; observational studies begin as low {6, 8}",
+      "**Downgrade** one or two levels for each concern",
+      [
+       "Risk of bias",
+       "Inconsistency",
+       "Indirectness (different population, drug or surrogate)",
+       "Imprecision (wide CI, few events)",
+       "Publication bias"
+      ],
+      "**Upgrade** observational evidence only if there is no downgrade",
+      [
+       "Large effect",
+       "Dose-response gradient",
+       "Plausible confounding that would reduce the effect"
+      ],
+      "**Result:** high, moderate, low or very low, set per outcome, not per review"
+     ],
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "calc": {
+      "title": "GRADE certainty counter",
+      "cite": [
+       6,
+       8
+      ],
+      "items": [
+       {
+        "group": "Start"
+       },
+       {
+        "t": "Study design",
+        "opts": [
+         [
+          "Randomised trials",
+          4
+         ],
+         [
+          "Observational studies",
+          2
+         ]
+        ]
+       },
+       {
+        "group": "Downgrade (choose one level for each domain)"
+       },
+       {
+        "t": "Risk of bias",
+        "opts": [
+         [
+          "Not serious",
+          0
+         ],
+         [
+          "Serious",
+          -1
+         ],
+         [
+          "Very serious",
+          -2
+         ]
+        ]
+       },
+       {
+        "t": "Inconsistency",
+        "opts": [
+         [
+          "Not serious",
+          0
+         ],
+         [
+          "Serious",
+          -1
+         ],
+         [
+          "Very serious",
+          -2
+         ]
+        ]
+       },
+       {
+        "t": "Indirectness",
+        "opts": [
+         [
+          "Not serious",
+          0
+         ],
+         [
+          "Serious",
+          -1
+         ],
+         [
+          "Very serious",
+          -2
+         ]
+        ]
+       },
+       {
+        "t": "Imprecision",
+        "opts": [
+         [
+          "Not serious",
+          0
+         ],
+         [
+          "Serious",
+          -1
+         ],
+         [
+          "Very serious",
+          -2
+         ]
+        ]
+       },
+       {
+        "t": "Publication bias",
+        "opts": [
+         [
+          "Undetected",
+          0
+         ],
+         [
+          "Strongly suspected",
+          -1
+         ]
+        ]
+       },
+       {
+        "group": "Upgrade (observational studies only, if no downgrade)"
+       },
+       {
+        "t": "Large effect",
+        "opts": [
+         [
+          "No",
+          0
+         ],
+         [
+          "Large",
+          1
+         ],
+         [
+          "Very large",
+          2
+         ]
+        ]
+       },
+       {
+        "t": "Dose-response gradient",
+        "opts": [
+         [
+          "No",
+          0
+         ],
+         [
+          "Yes",
+          1
+         ]
+        ]
+       },
+       {
+        "t": "Plausible confounding would reduce effect",
+        "opts": [
+         [
+          "No",
+          0
+         ],
+         [
+          "Yes",
+          1
+         ]
+        ]
+       }
+      ],
+      "bands": [
+       {
+        "min": 4,
+        "t": "High certainty",
+        "d": "Further research is very unlikely to change confidence in the estimate."
+       },
+       {
+        "min": 3,
+        "max": 3,
+        "t": "Moderate certainty",
+        "d": "Further research may change the estimate."
+       },
+       {
+        "min": 2,
+        "max": 2,
+        "t": "Low certainty",
+        "d": "Further research is likely to change the estimate."
+       },
+       {
+        "max": 1,
+        "t": "Very low certainty",
+        "d": "The estimate is very uncertain."
+       }
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "GRADE is a structured judgement, not a mechanical sum: the counter above only illustrates the logic",
+      "Two reviewers can reasonably differ on whether a concern is serious"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A systematic review of randomised trials finds serious risk of bias in most trials and a wide confidence interval that includes both benefit and harm. Under GRADE, what is the most likely certainty rating?",
+      "options": [
+       "High",
+       "Moderate",
+       "Low",
+       "Very low, because it is a meta-analysis",
+       "Cannot be rated"
+      ],
+      "a": 2,
+      "why": "Randomised trials start at high. Serious risk of bias lowers it one level and serious imprecision one more level, giving low certainty. Pooling does not raise certainty.",
+      "cite": [
+       6,
+       8
+      ]
+     },
+     "lv": [
+      "ck",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special types of review",
+   "blocks": [
+    {
+     "h": "Network meta-analysis {17}"
+    },
+    {
+     "ul": [
+      "**Use:** ranks several drugs that were never compared head to head",
+      "**Transitivity:** trials in the network must be similar in effect modifiers",
+      "**Consistency:** direct and indirect estimates should agree",
+      "**Ranking:** treatment rank probabilities can mislead when effects are small or imprecise",
+      "**Appraise:** is the network geometry shown; was inconsistency tested; is certainty graded for each comparison?"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "h": "Individual patient data, observational and living reviews"
+    },
+    {
+     "ul": [
+      "**IPD:** consistent definitions and better subgroup analysis; needs data sharing",
+      "**Observational data:** pooled estimates may be precise but confounded; use ROBINS-I {5}",
+      "**Living reviews:** check the date of the last update",
+      "**Rare harms:** pooling small trials with few events is fragile",
+      [
+       "The rosiglitazone meta-analysis of small trials raised a cardiovascular signal that was later debated and tested in a large trial {16}"
+      ]
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Quantity and quality of reviews {19}"
+    },
+    {
+     "ul": [
+      "Many reviews overlap in the same trials and reach different conclusions",
+      "Industry-sponsored or conflicted reviews are common",
+      "Prefer reviews with a registered protocol, recent search and independent authors"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Use in drug information practice",
+   "blocks": [
+    {
+     "ul": [
+      "**Match the question:** the review must contain your drug, dose range and population",
+      [
+       "A review of the class may not tell you about one agent"
+      ],
+      "**Check recency:** compare the search date with the date of pivotal trials",
+      "**Prefer patient-important outcomes** over surrogate markers",
+      "**Look at absolute effects:** convert RR to NNT or absolute risk difference using your patient's baseline risk",
+      "**Check subgroups with caution:** subgroup findings are hypothesis-generating unless pre-specified and tested for interaction {20}",
+      "**Look at harms:** reviews often report benefit better than harm",
+      "**Check funding and author conflicts**",
+      "**Compare with guidelines:** a guideline panel should have graded the same evidence",
+      "**Document** in the reply: sources, search date, key numbers and uncertainty"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Common pitfalls"
+    },
+    {
+     "ul": [
+      "Treating the abstract's pooled estimate as the answer",
+      "Quoting an odds ratio as if it were a risk ratio when events are common",
+      "Reading 'no significant difference' as 'no difference'",
+      "Pooling different drugs of a class as if they were the same",
+      "Ignoring that a single large trial can outweigh several small ones",
+      "Citing a retracted or outdated review"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Urgent drug question at 3 am? Give the answer with its ==certainty== and what would change it. A confident answer based on a low-certainty review is a hidden risk."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Before quoting a meta-analysis, find ==three things==: the search date, the heterogeneity (I² and prediction interval) and the baseline risk to convert to NNT."
+     }
+    },
+    {
+     "mcq": {
+      "q": "You review a systematic review: no registered protocol, one database searched, no risk-of-bias assessment of included trials, and no investigation of publication bias. Other items are satisfactory. According to AMSTAR 2, what is the overall confidence?",
+      "options": [
+       "High",
+       "Moderate",
+       "Low",
+       "Critically low",
+       "Not rated because it is a meta-analysis"
+      ],
+      "a": 3,
+      "why": "Missing protocol, inadequate search, no risk-of-bias assessment and no publication bias assessment are each critical domains. More than one critical flaw gives critically low confidence.",
+      "cite": [
+       2
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A funnel plot of 6 trials is asymmetric and Egger's test is not significant. What is the best statement?",
+      "options": [
+       "Publication bias is proven",
+       "Publication bias is excluded",
+       "Tests for asymmetry are unreliable with fewer than 10 studies; interpret cautiously",
+       "The review is invalid",
+       "The drug is ineffective"
+      ],
+      "a": 2,
+      "why": "With few studies the power of funnel plot tests is low, and asymmetry can arise from several causes. Recommendations advise testing only with about 10 or more studies and interpreting with caution.",
+      "cite": [
+       11,
+       12
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Review without a protocol or full search",
+        "Low confidence; AMSTAR 2 critical flaws"
+       ],
+       [
+        "Reporting checklist for reviews",
+        "PRISMA 2020 (27 items)"
+       ],
+       [
+        "Tool to rate confidence in a review",
+        "AMSTAR 2 (16 items, 7 critical)"
+       ],
+       [
+        "Risk of bias in randomised trials",
+        "RoB 2"
+       ],
+       [
+        "Risk of bias in non-randomised studies",
+        "ROBINS-I"
+       ],
+       [
+        "I² formula",
+        "(Q - df) / Q x 100%"
+       ],
+       [
+        "I² of 89% with fixed-effect pooling",
+        "Do not report one number; use random-effects, prediction interval"
+       ],
+       [
+        "Funnel plot with fewer than 10 studies",
+        "Tests unreliable; interpret cautiously"
+       ],
+       [
+        "GRADE starting point",
+        "Randomised high, observational low"
+       ],
+       [
+        "GRADE downgrade domains",
+        "Risk of bias, inconsistency, indirectness, imprecision, publication bias"
+       ],
+       [
+        "RR 0.80, control risk 20%",
+        "ARR 4%, NNT 25"
+       ],
+       [
+        "Same RR, control risk 5%",
+        "ARR 1%, NNT 100"
+       ],
+       [
+        "Network meta-analysis assumptions",
+        "Transitivity and consistency"
+       ],
+       [
+        "Outdated search date",
+        "Newer trials may change the answer"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       4,
+       5,
+       6,
+       9,
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "A ==systematic review== has a pre-specified method; a ==meta-analysis== pools data {1}",
+      "PRISMA = reporting; ==AMSTAR 2 and ROBIS = quality== {1, 2, 3}",
+      "AMSTAR 2 has ==7 critical domains== (protocol, search, excluded list, risk of bias, meta-analytic methods, risk of bias in interpretation, publication bias) {2}",
+      "More than one critical flaw → ==critically low confidence== {2}",
+      "I² estimates ==the proportion of variation due to heterogeneity==, not its size {9, 10}",
+      "Prediction interval widens with heterogeneity {13}",
+      "Random-effects gives smaller studies relatively ==more weight== {14}",
+      "Funnel plots need about ==10 or more studies== {12}",
+      "GRADE: randomised trials start high; ==five downgrade domains== {6, 8}",
+      "Convert RR to NNT with baseline risk: ==NNT = 1 / ARR== {1}",
+      "Network meta-analysis requires ==transitivity and consistency== {17}",
+      "Subgroup claims need a pre-specified interaction test {20}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Page MJ, McKenzie JE, Bossuyt PM, et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. *BMJ*. 2021;372:n71.",
+   "doi": "10.1136/bmj.n71",
+   "title": "PRISMA 2020",
+   "source": "BMJ · 2021"
+  },
+  {
+   "text": "Shea BJ, Reeves BC, Wells G, et al. AMSTAR 2: a critical appraisal tool for systematic reviews that include randomised or non-randomised studies of healthcare interventions, or both. *BMJ*. 2017;358:j4008.",
+   "doi": "10.1136/bmj.j4008",
+   "title": "AMSTAR 2",
+   "source": "BMJ · 2017"
+  },
+  {
+   "text": "Whiting P, Savovic J, Higgins JPT, et al. ROBIS: a new tool to assess risk of bias in systematic reviews was developed. *J Clin Epidemiol*. 2016;69:225-234.",
+   "doi": "10.1016/j.jclinepi.2015.06.005",
+   "title": "ROBIS",
+   "source": "J Clin Epidemiol · 2016"
+  },
+  {
+   "text": "Sterne JAC, Savovic J, Page MJ, et al. RoB 2: a revised tool for assessing risk of bias in randomised trials. *BMJ*. 2019;366:l4898.",
+   "doi": "10.1136/bmj.l4898",
+   "title": "RoB 2",
+   "source": "BMJ · 2019"
+  },
+  {
+   "text": "Sterne JAC, Hernan MA, Reeves BC, et al. ROBINS-I: a tool for assessing risk of bias in non-randomised studies of interventions. *BMJ*. 2016;355:i4919.",
+   "doi": "10.1136/bmj.i4919",
+   "title": "ROBINS-I",
+   "source": "BMJ · 2016"
+  },
+  {
+   "text": "Guyatt GH, Oxman AD, Vist GE, et al. GRADE: an emerging consensus on rating quality of evidence and strength of recommendations. *BMJ*. 2008;336:924-926.",
+   "doi": "10.1136/bmj.39489.470347.AD",
+   "title": "GRADE consensus",
+   "source": "BMJ · 2008"
+  },
+  {
+   "text": "Guyatt G, Oxman AD, Akl EA, et al. GRADE guidelines: 1. Introduction - GRADE evidence profiles and summary of findings tables. *J Clin Epidemiol*. 2011;64:383-394.",
+   "doi": "10.1016/j.jclinepi.2010.04.026",
+   "title": "GRADE guidelines 1",
+   "source": "J Clin Epidemiol · 2011"
+  },
+  {
+   "text": "Balshem H, Helfand M, Schunemann HJ, et al. GRADE guidelines: 3. Rating the quality of evidence. *J Clin Epidemiol*. 2011;64:401-406.",
+   "doi": "10.1016/j.jclinepi.2010.07.015",
+   "title": "GRADE guidelines 3",
+   "source": "J Clin Epidemiol · 2011"
+  },
+  {
+   "text": "Higgins JPT, Thompson SG, Deeks JJ, Altman DG. Measuring inconsistency in meta-analyses. *BMJ*. 2003;327:557-560.",
+   "doi": "10.1136/bmj.327.7414.557",
+   "title": "Measuring inconsistency",
+   "source": "BMJ · 2003"
+  },
+  {
+   "text": "Higgins JPT, Thompson SG. Quantifying heterogeneity in a meta-analysis. *Stat Med*. 2002;21:1539-1558.",
+   "doi": "10.1002/sim.1186",
+   "title": "Quantifying heterogeneity",
+   "source": "Stat Med · 2002"
+  },
+  {
+   "text": "Egger M, Davey Smith G, Schneider M, Minder C. Bias in meta-analysis detected by a simple, graphical test. *BMJ*. 1997;315:629-634.",
+   "doi": "10.1136/bmj.315.7109.629",
+   "title": "Egger test",
+   "source": "BMJ · 1997"
+  },
+  {
+   "text": "Sterne JAC, Sutton AJ, Ioannidis JPA, et al. Recommendations for examining and interpreting funnel plot asymmetry in meta-analyses of randomised controlled trials. *BMJ*. 2011;343:d4002.",
+   "doi": "10.1136/bmj.d4002",
+   "title": "Funnel plot asymmetry",
+   "source": "BMJ · 2011"
+  },
+  {
+   "text": "IntHout J, Ioannidis JPA, Rovers MM, Goeman JJ. Plea for routinely presenting prediction intervals in meta-analysis. *BMJ Open*. 2016;6:e010247.",
+   "doi": "10.1136/bmjopen-2015-010247",
+   "title": "Prediction intervals",
+   "source": "BMJ Open · 2016"
+  },
+  {
+   "text": "Borenstein M, Hedges LV, Higgins JPT, Rothstein HR. A basic introduction to fixed-effect and random-effects models for meta-analysis. *Res Synth Methods*. 2010;1:97-111.",
+   "doi": "10.1002/jrsm.12",
+   "title": "Fixed and random effects",
+   "source": "Res Synth Methods · 2010"
+  },
+  {
+   "text": "Turner EH, Matthews AM, Linardatos E, Tell RA, Rosenthal R. Selective publication of antidepressant trials and its influence on apparent efficacy. *N Engl J Med*. 2008;358:252-260.",
+   "doi": "10.1056/NEJMsa065779",
+   "title": "Selective publication",
+   "source": "NEJM · 2008"
+  },
+  {
+   "text": "Nissen SE, Wolski K. Effect of rosiglitazone on the risk of myocardial infarction and death from cardiovascular causes. *N Engl J Med*. 2007;356:2457-2471.",
+   "doi": "10.1056/NEJMoa072761",
+   "title": "Rosiglitazone meta-analysis",
+   "source": "NEJM · 2007"
+  },
+  {
+   "text": "Hutton B, Salanti G, Caldwell DM, et al. The PRISMA extension statement for reporting of systematic reviews incorporating network meta-analyses of health care interventions. *Ann Intern Med*. 2015;162:777-784.",
+   "doi": "10.7326/M14-2385",
+   "title": "PRISMA-NMA",
+   "source": "Ann Intern Med · 2015"
+  },
+  {
+   "text": "Rethlefsen ML, Kirtley S, Waffenschmidt S, et al. PRISMA-S: an extension to the PRISMA statement for reporting literature searches in systematic reviews. *Syst Rev*. 2021;10:39.",
+   "doi": "10.1186/s13643-020-01542-z",
+   "title": "PRISMA-S",
+   "source": "Syst Rev · 2021"
+  },
+  {
+   "text": "Ioannidis JPA. The mass production of redundant, misleading, and conflicted systematic reviews and meta-analyses. *Milbank Q*. 2016;94:485-514.",
+   "doi": "10.1111/1468-0009.12210",
+   "title": "Mass production of reviews",
+   "source": "Milbank Q · 2016"
+  },
+  {
+   "text": "Oxman AD, Guyatt GH. A consumer's guide to subgroup analyses. *Ann Intern Med*. 1992;116:78-84.",
+   "doi": "10.7326/0003-4819-116-1-78",
+   "title": "Subgroup analyses",
+   "source": "Ann Intern Med · 1992"
+  }
+ ],
+ "glossary": {
+  "systematic review": [
+   "Systematic review",
+   "Review that answers a focused question with a pre-specified, reproducible search, selection, appraisal and synthesis of all relevant studies.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "meta-analysis": [
+   "Meta-analysis",
+   "Statistical pooling of results from several studies into one weighted estimate; it may or may not follow a systematic review.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "pico": [
+   "PICO",
+   "Population, intervention, comparator, outcome: the structure of a focused clinical question.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "prisma": [
+   "PRISMA",
+   "Reporting guideline for systematic reviews; the 2020 version has a 27-item checklist and flow diagram.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "amstar 2": [
+   "AMSTAR 2",
+   "16-item tool that rates the confidence in a systematic review, with 7 critical domains.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "robis": [
+   "ROBIS",
+   "Tool that judges the risk of bias of a systematic review in three phases.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "risk of bias": [
+   "Risk of bias",
+   "Likelihood that a study's design or conduct pushes its result away from the truth.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "heterogeneity": [
+   "Heterogeneity",
+   "Variation in true effects between studies beyond chance.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "i-squared": [
+   "I-squared (I²)",
+   "Share of variation between studies that is due to heterogeneity rather than chance: (Q - df) / Q.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "fixed-effect model": [
+   "Fixed-effect model",
+   "Assumes one true effect shared by all studies; weights studies by precision.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "random-effects model": [
+   "Random-effects model",
+   "Assumes true effects vary between studies and estimates their average; gives small studies more weight than the fixed model.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "prediction interval": [
+   "Prediction interval",
+   "Range in which the true effect of a new study is expected to fall; wider than the confidence interval when heterogeneity exists.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "forest plot": [
+   "Forest plot",
+   "Graph of each study's estimate with its confidence interval and the pooled estimate.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "funnel plot": [
+   "Funnel plot",
+   "Scatter of study effect against precision; asymmetry can signal small-study effects or publication bias.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "publication bias": [
+   "Publication bias",
+   "Selective publication of studies with favourable or significant results.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "grade": [
+   "GRADE",
+   "Framework that rates certainty of evidence (high to very low) and strength of recommendations.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "network meta-analysis": [
+   "Network meta-analysis",
+   "Pooling of direct and indirect comparisons to rank several treatments; depends on transitivity and consistency.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "individual patient data": [
+   "Individual patient data meta-analysis",
+   "Pooling of participant-level data from trials; allows consistent outcome definitions and subgroup analysis.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "number needed to treat": [
+   "Number needed to treat (NNT)",
+   "Patients who must be treated for one to benefit: 1 divided by the absolute risk reduction.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "surrogate end point": [
+   "Surrogate end point",
+   "Laboratory or imaging marker used in place of a patient-important outcome.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "interpreting medical evidence": [
+   "Interpreting medical evidence",
+   "Sibling page on study designs, bias, effect measures and statistics.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "primary secondary and tertiary drug literature": [
+   "Primary, secondary and tertiary drug literature",
+   "Sibling page on the three levels of drug information sources.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "drug information request": [
+   "Drug information request",
+   "Sibling page on the systematic approach to answering a drug question.",
+   "Pharmacy › Drug information and literature evaluation"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

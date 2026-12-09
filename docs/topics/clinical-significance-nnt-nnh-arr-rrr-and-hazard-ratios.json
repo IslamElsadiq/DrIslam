@@ -1,0 +1,451 @@
+{
+  "title": "Clinical significance: NNT, NNH, ARR, RRR, and hazard ratios",
+  "aliases": [
+    "NNT",
+    "NNH",
+    "Absolute risk reduction",
+    "Relative risk reduction",
+    "Hazard ratio",
+    "Clinical significance"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmacy practice, ethics and evidence appraisal"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "Translating clinical trial outputs into bedside pharmacotherapy decisions requires moving beyond relative risk headlines to absolute measures of benefit and harm {1, 2}."
+        },
+        {
+          "p": "==[[Absolute risk reduction|arr]] (ARR)== and its reciprocal, the ==[[number needed to treat|nnt]] (NNT)==, quantify how many patients must receive a drug over a defined time horizon to prevent one adverse clinical event, directly reflecting baseline patient risk {1, 2}."
+        },
+        {
+          "p": "Balancing efficacy against drug toxicity requires pairing NNT with the ==[[number needed to harm|nnh]] (NNH)== and evaluating the 95% confidence intervals of both metrics, including how non-significant NNTs span infinity {2, 3}."
+        },
+        {
+          "p": "For time-to-event trials, the ==[[hazard ratio|hazard-ratio]] (HR)== compares instantaneous event rates across follow-up rather than cumulative risk at a single time point and relies on the proportional hazards assumption {4, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "Clinical Significance Metrics",
+            "nodes": [
+              {
+                "t": "Risk Metrics",
+                "s": "definitions",
+                "c": [
+                  "CER vs EER baseline rates",
+                  "RR = EER / CER; RRR = 1 − RR",
+                  "ARR = CER − EER (absolute)"
+                ]
+              },
+              {
+                "t": "NNT & Baseline Risk",
+                "s": "nnt-nnh",
+                "c": [
+                  "NNT = 1 / ARR (round up)",
+                  "Always state time horizon",
+                  "Higher risk → smaller NNT"
+                ]
+              },
+              {
+                "t": "Harm & Benefit-Risk",
+                "s": "nnt-nnh",
+                "c": [
+                  "ARI = EER − CER; NNH = 1/ARI",
+                  "NNH rounded down (safety)",
+                  "Compare NNT vs NNH severity"
+                ]
+              },
+              {
+                "t": "NNT Confidence Intervals",
+                "s": "ci-nnt",
+                "c": [
+                  "Reciprocal of ARR 95% CI",
+                  "Non-sig NNT spans infinity",
+                  "Report NNTB to ∞ to NNTH"
+                ]
+              },
+              {
+                "t": "Hazard Ratios",
+                "s": "hazard-ratios",
+                "c": [
+                  "Instantaneous rate ratio",
+                  "HR ≠ RR (time-dependent)",
+                  "Proportional hazards check"
+                ]
+              },
+              {
+                "t": "Framing & Appraisal",
+                "s": "clinical-application",
+                "c": [
+                  "RRR exaggerates rare events",
+                  "Use patient-specific NNT",
+                  "Pair HR with absolute ARR"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Core risk reduction formulas and framing effects",
+      "blocks": [
+        {
+          "table": {
+            "title": "Essential clinical trial effect measures for binary outcomes",
+            "label": "Metric",
+            "cols": [
+              "Formula",
+              "Clinical meaning & key caveat"
+            ],
+            "rows": [
+              {
+                "label": "Control / Experimental Event Rate (CER / EER)",
+                "cells": [
+                  "Events ÷ total patients in arm",
+                  "Foundation of all absolute metrics; always specify follow-up duration {2}"
+                ]
+              },
+              {
+                "label": "Relative Risk (RR)",
+                "cells": [
+                  "`EER / CER`",
+                  "Ratio of cumulative risks; RR < 1 favors treatment, RR = 1 is null {2}"
+                ]
+              },
+              {
+                "label": "[[Relative risk reduction|rrr]] (RRR)",
+                "cells": [
+                  "`(CER − EER) / CER` or `1 − RR`",
+                  "Remains fairly constant across baseline risk strata, ==but hides baseline event rarity== {1, 2}"
+                ]
+              },
+              {
+                "label": "[[Absolute risk reduction|arr]] (ARR)",
+                "cells": [
+                  "`CER − EER` (when EER < CER)",
+                  "True absolute percentage-point risk drop; directly reflects baseline risk {1, 2}"
+                ]
+              },
+              {
+                "label": "[[Number needed to treat|nnt]] (NNT)",
+                "cells": [
+                  "`1 / ARR` (proportion) or `100 / ARR%`",
+                  "Patients treated for *T* years to prevent 1 event; round **up** conservatively {1, 2}"
+                ]
+              },
+              {
+                "label": "Absolute Risk Increase (ARI) & [[NNH|nnh]]",
+                "cells": [
+                  "`ARI = EER − CER`; `NNH = 1 / ARI`",
+                  "Patients treated to cause 1 additional adverse event; round **down** conservatively {2}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Why RRR alone misleads clinicians and patients:** A 50% RRR sounds dramatic whether a statin lowers 5-year MI risk from 20% to 10% (ARR = 10%, NNT = 10) or from 0.2% to 0.1% (ARR = 0.1%, NNT = 1,000). Always translate RRR into ARR and NNT before recommending therapy {1, 2}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Worked example: Drug A lowers 2-year stroke risk from 8% (CER = 0.08) to 6% (EER = 0.06). **RR** = 0.06 / 0.08 = 0.75; **RRR** = 25%; **ARR** = 0.08 − 0.06 = 0.02 (2%); **NNT** = 1 / 0.02 = **50 patients treated for 2 years** to prevent 1 stroke {1, 2}."
+          }
+        },
+        {
+          "ul": [
+            "**Mathematical link between baseline risk and NNT:** Because `ARR = CER × RRR`, substituting into `NNT = 1 / ARR` yields `NNT = 1 / (CER × RRR)`. Thus, for a drug with a constant RRR across risk groups, doubling a patient's baseline risk (CER) cuts their NNT in half {1, 2}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nnt-nnh",
+      "title": "NNT, NNH, and individualized benefit-risk balance",
+      "blocks": [
+        {
+          "ul": [
+            "**Time-horizon rule:** An NNT or NNH is meaningless without its **duration of treatment** and **comparator** (e.g., NNT = 25 over 3 years vs placebo is very different from NNT = 25 over 30 days vs active control) {1, 2}.",
+            "**Rounding conventions:** Round NNT **up** to the next whole integer (e.g., 14.2 → 15) so benefit is never overstated; round NNH **down** (e.g., 28.8 → 28) so harm is never understated {2}.",
+            "**Patient-specific NNT adjustment:** Estimate an individual patient's baseline risk relative to the trial control arm (using factor *f* = patient risk / trial CER): `Patient NNT = Trial NNT / f`. Higher-risk patients gain a smaller NNT (greater absolute benefit) {1, 2}.",
+            "**Comparing NNT against NNH:** Do not compare raw numbers without weighing ==clinical severity==. An NNT of 40 to prevent 1 fatal stroke easily outweighs an NNH of 15 for mild, reversible dyspepsia, whereas an NNT of 80 for a surrogate lab endpoint does not justify an NNH of 30 for major bleeding {1, 2}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 225\" width=\"600\" role=\"img\" aria-label=\"Same 25 percent relative risk reduction produces vastly different ARR and NNT across low, moderate, and high baseline risk patients\"><text x=\"300\" y=\"22\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Constant 25% Relative Risk Reduction (RRR) Across Baseline Risk Strata</text><g data-tip=\"**Low-risk patient (CER = 2%):** 25% RRR lowers risk to 1.5%. ARR = 0.5%, so NNT = 200 — minimal absolute gain.\"><rect x=\"24\" y=\"42\" width=\"170\" height=\"138\" rx=\"8\" fill=\"#0891b2\" fill-opacity=\"0.1\" stroke=\"#0891b2\" stroke-width=\"1.6\"/><text x=\"109\" y=\"64\" text-anchor=\"middle\" fill=\"#0891b2\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Low Baseline Risk</text><text x=\"109\" y=\"84\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">CER: 2% → EER: 1.5%</text><text x=\"109\" y=\"104\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">RRR: 25%</text><text x=\"109\" y=\"124\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"600\">ARR = 0.5%</text><rect x=\"54\" y=\"138\" width=\"110\" height=\"28\" rx=\"6\" fill=\"#0891b2\" fill-opacity=\"0.2\"/><text x=\"109\" y=\"156\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">NNT = 200</text></g><g data-tip=\"**Moderate-risk patient (CER = 10%):** 25% RRR lowers risk to 7.5%. ARR = 2.5%, so NNT = 40.\"><rect x=\"215\" y=\"42\" width=\"170\" height=\"138\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.1\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"300\" y=\"64\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Moderate Risk</text><text x=\"300\" y=\"84\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">CER: 10% → EER: 7.5%</text><text x=\"300\" y=\"104\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">RRR: 25%</text><text x=\"300\" y=\"124\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"600\">ARR = 2.5%</text><rect x=\"245\" y=\"138\" width=\"110\" height=\"28\" rx=\"6\" fill=\"#2563eb\" fill-opacity=\"0.2\"/><text x=\"300\" y=\"156\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">NNT = 40</text></g><g data-tip=\"**High-risk patient (CER = 40%):** 25% RRR lowers risk to 30%. ARR = 10%, so NNT = 10 — large absolute benefit.\"><rect x=\"406\" y=\"42\" width=\"170\" height=\"138\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.12\" stroke=\"#16a34a\" stroke-width=\"1.6\"/><text x=\"491\" y=\"64\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">High Baseline Risk</text><text x=\"491\" y=\"84\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">CER: 40% → EER: 30%</text><text x=\"491\" y=\"104\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">RRR: 25%</text><text x=\"491\" y=\"124\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"600\">ARR = 10%</text><rect x=\"436\" y=\"138\" width=\"110\" height=\"28\" rx=\"6\" fill=\"#16a34a\" fill-opacity=\"0.22\"/><text x=\"491\" y=\"156\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">NNT = 10</text></g><text x=\"300\" y=\"205\" text-anchor=\"middle\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"600\">Identical 25% RRR produces a 20-fold range in NNT (200 vs 10) depending on baseline patient risk</text></svg>",
+            "caption": "Why absolute metrics govern prescribing: a uniform 25% RRR yields NNT = 200 in low-risk patients but NNT = 10 in high-risk patients {1, 2}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap each risk stratum card for details"
+          }
+        },
+        {
+          "ul": [
+            "**Step 2 CK / clinical decision rule (ck):** When a drug lowers a primary prevention risk from 1.2% to 0.8% (RRR 33%, ARR 0.4%, NNT = 250) while carrying a major bleeding ARI of 0.6% (NNH = 166), net clinical benefit is unfavorable in low-risk patients despite the impressive 33% RRR {1, 2}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ci-nnt",
+      "title": "Confidence intervals for NNT and the infinity discontinuity",
+      "blocks": [
+        {
+          "ul": [
+            "**How NNT 95% CIs are constructed:** Compute the 95% CI of the ARR first, then take the reciprocals of the upper and lower ARR limits (which reverses their numerical order) {3}.",
+            "**Statistically significant ARR example:** If ARR = 5% (95% CI 2% to 8%), then NNT = 20 with a 95% CI of **12.5 to 50** (all values represent benefit, NNTB) {3}.",
+            "**Non-significant ARR example (the infinity span):** If ARR = 3% (95% CI −2% to +8%), the ARR crosses 0 (where `1 / 0 = ∞`). Taking reciprocals yields ==NNTB 12.5 to ∞ to NNTH 50== — meaning the true effect could range from helping 1 in 12.5 patients, through zero effect (∞), to harming 1 in 50 patients {3}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl (Altman 1998): When an ARR 95% CI includes zero (e.g., −2% to +8%), never write the NNT 95% CI as '−50 to +12.5' (which falsely implies values between −50 and +12.5, including NNT = 1, are plausible). The true interval is discontinuous at zero and spans **NNTB 12.5 to ∞ to NNTH 50** {3}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hazard-ratios",
+      "title": "Hazard ratios in survival and time-to-event trials",
+      "blocks": [
+        {
+          "ul": [
+            "**Definition of hazard and [[hazard ratio|hazard-ratio]] (HR):** The hazard is the instantaneous event rate at time *t* among individuals who have survived event-free up to time *t*. The HR is the ratio of the hazard in the treatment group to the hazard in the control group, typically estimated via Cox proportional hazards regression {4, 5}.",
+            "**HR is NOT identical to RR:** Unlike relative risk (which compares cumulative proportions only at the end of the study), the HR incorporates **when** events occur over the entire follow-up curve and handles right-censored patients {4}.",
+            "**Proportional hazards assumption:** A single reported HR assumes the ratio of hazards between treatment and control remains constant over time. If Kaplan-Meier curves cross or separate only after a lag (common in immunotherapy or statin trials), a single HR is a weighted average that can obscure early harm or delayed benefit {4, 5}.",
+            "**Selection bias built into period-specific HRs (Hernán):** Because high-risk ('susceptible') patients experience events early and leave the risk set at different rates in each arm, period-specific HRs after baseline can drift toward or past 1 even when a drug's causal effect has not changed {5}.",
+            "**Translating HR into clinical impact:** Always pair an HR with **absolute risk differences** at fixed landmarks (e.g., 1-year and 3-year Kaplan-Meier event rates) or **restricted mean survival time (RMST)** difference (extra event-free days/months gained) {4, 5}."
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant nuance — RMST vs HR:** When proportional hazards are violated (crossing survival curves), reporting the difference in **restricted mean survival time (RMST)** up to a prespecified horizon τ provides a model-free, clinically intuitive absolute survival gain that avoids the built-in selection bias of hazard ratios {5}."
+          ],
+          "lv": [
+            "board",
+            "cons"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident journal club checklist:** Whenever a cardiology or oncology trial reports HR 0.8 (95% CI 0.72–0.89), immediately locate the Kaplan-Meier curve to inspect (1) absolute separation in % at 1 and 3 years, (2) whether curves diverge early or cross, and (3) censoring balance across arms {4, 5}."
+          ],
+          "lv": [
+            "res"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical-application",
+      "title": "Practical pharmacy counseling and bedside framing",
+      "blocks": [
+        {
+          "ul": [
+            "**Intern counseling script (shared decision-making):** Present risks using **natural frequencies with a common denominator** (e.g., 'Out of 100 patients like you taking this drug for 5 years, 4 fewer will have a heart attack, and 1 extra patient will experience a GI bleed') rather than abstract percentages {1, 2}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call acute care verification:** Before administering high-risk therapies with narrow margins (e.g., systemic thrombolytics in intermediate-risk PE or dual antiplatelet intensification), verify both the acute **NNT** for preventing death/decompensation and the acute **NNH** for intracranial hemorrhage in the matching risk subgroup {1, 2}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Beware **composite endpoints** when calculating NNT: a trial may report NNT = 18 for a composite of 'death, MI, or urgent revascularization,' yet if 85% of the ARR comes from revascularization alone while death ARR is 0.2%, the NNT for mortality is 500, not 18 {2}."
+          }
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "When a promotional slide cites only a '40% risk reduction' for a high-cost inpatient biologic or anticoagulant, ask two questions immediately: **What was the control event rate?** and **What is the NNT and NNH over the trial duration?** {1, 2}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "CER = 10%, EER = 7.5% over 3 years",
+                "RR = 0.75, RRR = 25%, ARR = 2.5%, NNT = 40 over 3 years {1, 2}"
+              ],
+              [
+                "Adverse event occurs in 6% on drug vs 2% on placebo",
+                "ARI = 4%, NNH = 25 {2}"
+              ],
+              [
+                "Rounding rules for NNT and NNH",
+                "Round NNT UP (conservative benefit); round NNH DOWN (conservative safety) {2}"
+              ],
+              [
+                "Effect of doubling a patient's baseline risk (at constant RRR)",
+                "ARR doubles and NNT is cut in half {1, 2}"
+              ],
+              [
+                "95% CI of ARR crosses zero (−1% to +5%)",
+                "NNT 95% CI spans infinity: NNTB 20 to ∞ to NNTH 100 {3}"
+              ],
+              [
+                "Hazard ratio (HR) of 0.7 in a 5-year trial",
+                "30% lower instantaneous event rate over follow-up; NOT equivalent to 30% lower cumulative risk at 5 years {4, 5}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^ARR = CER − EER; NNT = 1 / ARR^^ — always report NNT together with the comparator and duration of treatment {1, 2}.",
+            "^^RRR stays relatively stable across baseline risk groups, whereas ARR and NNT depend heavily on baseline risk^^ {1, 2}.",
+            "^^Non-significant NNT confidence intervals span infinity^^ (expressed as NNTB to ∞ to NNTH) {3}.",
+            "^^A hazard ratio compares instantaneous event rates across time^^ and assumes proportional hazards; always inspect absolute risk curves alongside the HR {4, 5}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "In a 4-year randomized trial of a novel lipid-lowering agent in patients with prior myocardial infarction, major adverse cardiovascular events occurred in 12% of placebo patients and 9% of treated patients. Severe myopathy occurred in 0.8% of treated patients and 0.3% of placebo patients. What are the 4-year NNT and NNH?",
+            "options": [
+              "NNT = 4, NNH = 200",
+              "NNT = 34, NNH = 200",
+              "NNT = 25, NNH = 125",
+              "NNT = 34, NNH = 50"
+            ],
+            "a": 1,
+            "why": "ARR = 12% − 9% = 3% (0.03), so NNT = 1 / 0.03 = 33.3, rounded up to 34 over 4 years. ARI for myopathy = 0.8% − 0.3% = 0.5% (0.005), so NNH = 1 / 0.005 = 200 over 4 years.",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A cancer immunotherapy trial reports an overall survival hazard ratio of 0.75 (95% CI 0.62–0.91) vs chemotherapy. Inspection of the Kaplan-Meier plot shows the immunotherapy curve runs slightly below chemotherapy during months 0–4, crosses at month 5, and separates substantially above chemotherapy from months 6–36. Which statement is most accurate?",
+            "options": [
+              "Every patient on immunotherapy has a constant 25% lower risk of death throughout the entire 36 months",
+              "The proportional hazards assumption is violated; the single HR averages early harm and late benefit, so landmark survival differences or RMST should be inspected",
+              "Because the curves cross, the p-value must be greater than 0.05",
+              "The hazard ratio of 0.75 guarantees that median survival is 25% longer with immunotherapy"
+            ],
+            "a": 1,
+            "why": "Crossing Kaplan-Meier curves indicate non-proportional hazards. A single Cox HR summarizes an average over follow-up that masks time-varying treatment effects; landmark absolute survival differences or restricted mean survival time (RMST) give a clearer clinical picture.",
+            "cite": [
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Cook RJ, Sackett DL. The number needed to treat: a clinically useful measure of treatment effect. *BMJ*. 1995;310(6977):452–454.",
+      "doi": "10.1136/bmj.310.6977.452",
+      "title": "The number needed to treat: a clinically useful measure of treatment effect",
+      "source": "BMJ · 1995"
+    },
+    {
+      "text": "Guyatt GH, Sackett DL, Cook DJ; Evidence-Based Medicine Working Group. Users' guides to the medical literature. II. How to use an article about therapy or prevention. B. What were the results and will they help me in caring for my patients? *JAMA*. 1994;271(1):59–63.",
+      "doi": "10.1001/jama.1994.03510250075039",
+      "title": "Users' guides to the medical literature: therapy results and patient care",
+      "source": "JAMA · 1994"
+    },
+    {
+      "text": "Altman DG. Confidence intervals for the number needed to treat. *BMJ*. 1998;317(7168):1309–1312.",
+      "doi": "10.1136/bmj.317.7168.1309",
+      "title": "Confidence intervals for the number needed to treat",
+      "source": "BMJ · 1998"
+    },
+    {
+      "text": "Spruance SL, Reid JE, Grace M, Samore M. Hazard ratio in clinical trials. *Antimicrob Agents Chemother*. 2004;48(8):2787–2792.",
+      "doi": "10.1128/AAC.48.8.2787-2792.2004",
+      "title": "Hazard ratio in clinical trials",
+      "source": "Antimicrob Agents Chemother · 2004"
+    },
+    {
+      "text": "Hernán MA. The hazards of hazard ratios. *Epidemiology*. 2010;21(1):13–15.",
+      "doi": "10.1097/EDE.0b013e3181c1ea43",
+      "title": "The hazards of hazard ratios",
+      "source": "Epidemiology · 2010"
+    }
+  ],
+  "glossary": {
+    "arr": [
+      "Absolute risk reduction (ARR)",
+      "Arithmetic difference in event rates between the control group and the experimental treatment group (CER − EER).",
+      "Pharmacy › Biostatistics"
+    ],
+    "rrr": [
+      "Relative risk reduction (RRR)",
+      "Proportional reduction in event risk achieved by an intervention relative to control, calculated as (CER − EER) / CER or 1 − RR.",
+      "Pharmacy › Biostatistics"
+    ],
+    "nnt": [
+      "Number needed to treat (NNT)",
+      "Reciprocal of the absolute risk reduction (1 / ARR), representing the number of patients who must receive a therapy over a specified time period to prevent one event.",
+      "Pharmacy › Evidence Appraisal"
+    ],
+    "nnh": [
+      "Number needed to harm (NNH)",
+      "Reciprocal of the absolute risk increase (1 / ARI), representing the number of patients exposed to a therapy over a specified period to cause one additional adverse event.",
+      "Pharmacy › Evidence Appraisal"
+    ],
+    "hazard-ratio": [
+      "Hazard ratio (HR)",
+      "Ratio of instantaneous event rates (hazards) between an experimental arm and a control arm over the course of a time-to-event study.",
+      "Pharmacy › Biostatistics"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy evidence-appraisal topic covering ARR, RRR, NNT, NNH, NNT confidence intervals, and hazard ratios."
+    }
+  ]
+}

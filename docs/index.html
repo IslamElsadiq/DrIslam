@@ -102,7 +102,7 @@
 <style>
   :root {
     --red: #E03A2E; --red-dark: #B42318; --red-soft: #FEF2F1;
-    --ink: #18181B; --muted: #52525B; --faint: #71717A; --line: #E4E4E7; --bg: #FAFAFA;
+    --ink: #18181B; --muted: #52525B; --faint: #71717A; --line: #E4E4E7; --bg: #FFFFFF;
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -128,21 +128,21 @@
   .linkbtn:hover { color: var(--ink); }
 
   /* Center */
-  .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 0 24px 48px; }
+  .center { flex: 1; min-height: calc(100vh - 70px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 0 24px 48px; }
   .brand { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
   .logo { display: flex; align-items: center; gap: 14px; }
-  .logo-mark { width: 52px; height: 52px; display: block; }
-  .logo-word { margin: 0; font-weight: 800; font-size: 52px; letter-spacing: -2px; line-height: 1.05; }
+  .logo-mark { width: 40px; height: 40px; display: block; }
+  .logo-word { margin: 0; font-weight: 500; font-size: 40px; letter-spacing: -1px; line-height: 1.05; }
   .tagline { margin: 0; font-size: 19px; font-weight: 500; color: var(--muted); }
 
-  .finder { width: 100%; max-width: 640px; position: relative; }
+  .finder { width: 100%; max-width: 760px; position: relative; }
   .search {
     display: flex; align-items: center; gap: 12px;
-    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 4px 18px;
-    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
+    background: #FAFAFA; border: 1px solid var(--line); border-radius: 28px; padding: 10px 24px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 10px 30px rgba(0,0,0,.06);
   }
   .search:focus-within { border-color: #A1A1AA; }
-  .search input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 18px; padding: 16px 0; background: transparent; color: var(--ink); }
+  .search input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 18px; padding: 20px 0; background: transparent; color: var(--ink); }
   .search input::-webkit-search-cancel-button { display: none; }
   input::placeholder { color: var(--faint); }
   .sugg {
@@ -264,6 +264,65 @@
     <style>.appbar{display:flex;align-items:center;gap:12px;max-width:720px;margin:40px auto 8px;padding:12px 16px;border-radius:16px;background:light-dark(#fbf5f4,#1a1414);border:1px solid light-dark(#f0dcd9,#3a2624);box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(229,50,45,.06);color:inherit;text-decoration:none;font-family:Inter,system-ui,sans-serif;transition:border-color .15s,box-shadow .15s}.appbar:hover{border-color:light-dark(#e8c4bf,#523330);box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(229,50,45,.1)}.appbar>svg{width:36px;height:36px;flex:none}.appbar span{flex:1;display:flex;flex-direction:column;line-height:1.35}.appbar b{font-size:14.5px;font-weight:600}.appbar small{font-size:13px;color:light-dark(#6b6b74,#a1a1aa)}.appbar i{font-style:normal;font-size:13.5px;font-weight:600;color:#c2261f;white-space:nowrap}</style>
 <a class="appbar" href="app/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e5322d"/><path d="M10 8h6.2C21.6 8 25 11.2 25 16s-3.4 8-8.8 8H10z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg><span><b>DrIslam for iPhone and Android</b><small>Coming soon. Get one email on launch day.</small></span><i>Notify me →</i></a>
   </main>
+
+  <section class="revs" id="reviews" aria-labelledby="revs-h">
+    <style>
+    .revs{max-width:1040px;width:100%;margin:24px auto 40px;padding:0 24px;font-family:Inter,system-ui,sans-serif}
+    .revs-top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px}
+    .revs h2{margin:0;font:700 26px/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+    .revs-avg{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:var(--muted)}
+    .revs-avg b{font-size:15px;color:var(--ink)}
+    .st{color:#f5a524;letter-spacing:1px;font-size:15px}.st i{font-style:normal;color:light-dark(#e4e4e7,#3f3f46)}
+    .revs-write{all:unset;cursor:pointer;padding:10px 16px;border-radius:12px;background:#e5322d;color:#fff;font-weight:600;font-size:14px;box-shadow:0 6px 16px -8px rgba(229,50,45,.6)}
+    .revs-write:hover{background:#c92a25}.revs-write:focus-visible{outline:2px solid #e5322d;outline-offset:3px}
+    .revs-grid{columns:3 280px;column-gap:14px}
+    .rv{--c:#2563eb;break-inside:avoid;margin:0 0 14px;padding:14px 16px;border-radius:18px;background:light-dark(#f4f7fd,#161b26);border:1px solid color-mix(in srgb,var(--c) 14%,transparent)}
+        .rv header{display:flex;align-items:center;gap:10px}
+    .rv .who{display:flex;flex-direction:column;min-width:0;line-height:1.25;font-size:14px}
+    .rv .who b{color:var(--ink);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .rv .who small{font-size:13px;color:var(--muted)}
+    .rv p{margin:10px 0 8px;font-size:15px;line-height:1.5;color:var(--ink)}
+    .rv footer{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+    .rv footer a{color:#2563eb}.rv footer a:hover{text-decoration:underline}
+    .rv .fl{font-size:17px;line-height:1}
+    .rv .av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:650 15px Inter,sans-serif;color:#fff;background:var(--c)}
+    .rv .src{margin-left:auto;flex:none;display:inline-flex;color:var(--ink)}.rv .src:hover{opacity:.7}
+    .rv .pend{font-size:11.5px;padding:2px 8px;border-radius:999px;background:light-dark(#fff,#27272a);color:var(--muted)}
+    #revd{width:min(440px,calc(100vw - 32px));border:0;border-radius:20px;padding:0;background:light-dark(#fff,#18181b);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+    #revd::backdrop{background:rgba(24,24,27,.35)}
+    #revd form{display:grid;gap:12px;padding:18px 20px 20px}
+    #revd .dh{display:flex;align-items:center;justify-content:space-between}
+    #revd h3{margin:0;font:650 17px Inter,sans-serif}
+    #revd .x{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:8px}#revd .x:hover{background:var(--bg)}
+    .pick{display:flex;gap:4px}.pick button{all:unset;cursor:pointer;font-size:30px;line-height:1;color:light-dark(#e4e4e7,#3f3f46);transition:transform .1s}
+    .pick button.on{color:#f5a524}.pick button:hover{transform:scale(1.12)}.pick button:focus-visible{outline:2px solid #e5322d;border-radius:4px}
+    #revd input,#revd textarea{font:inherit;font-size:15px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:light-dark(#fafafa,#27272a);color:var(--ink);resize:vertical}
+    #revd input:focus,#revd textarea:focus{outline:none;border-color:#e5322d;box-shadow:0 0 0 3px rgba(229,50,45,.12)}
+    #revd .hp{position:absolute;left:-9999px}
+    #revd .msg{margin:0;font-size:13.5px;color:var(--muted)}#revd .msg.err{color:#b42318}
+    #revd .send{all:unset;cursor:pointer;text-align:center;padding:12px;border-radius:12px;background:#e5322d;color:#fff;font-weight:600}
+    #revd .send[disabled]{opacity:.5;cursor:default}
+    </style>
+    <div class="revs-top">
+      <div><h2 id="revs-h">What people say</h2><p style="margin:4px 0 0;font-size:14px;color:var(--muted)">Replies to <a href="https://x.com/realm88/status/2130208415163245051" target="_blank" rel="noopener" style="color:#2563eb">our launch post on X</a> and reviews left here.</p><div class="revs-avg" id="revs-avg" hidden></div></div>
+      <button type="button" class="revs-write" id="revs-write">Write a review</button>
+    </div>
+    <div class="revs-grid" id="revs-grid"></div>
+  </section>
+
+  <dialog id="revd" aria-labelledby="revd-h">
+    <form method="dialog" id="revf" novalidate>
+      <div class="dh"><span class="pbr"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e5322d"/><path d="M10 8h6.2C21.6 8 25 11.2 25 16s-3.4 8-8.8 8H10z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg><span>DrIslam</span></span><h3 id="revd-h" style="flex:1">Write a review</h3><button type="button" class="x" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="pick" role="radiogroup" aria-label="Your rating">
+        <button type="button" role="radio" aria-checked="false" aria-label="1 star" data-v="1">★</button><button type="button" role="radio" aria-checked="false" aria-label="2 stars" data-v="2">★</button><button type="button" role="radio" aria-checked="false" aria-label="3 stars" data-v="3">★</button><button type="button" role="radio" aria-checked="false" aria-label="4 stars" data-v="4">★</button><button type="button" role="radio" aria-checked="false" aria-label="5 stars" data-v="5">★</button>
+      </div>
+      <textarea name="text" rows="4" maxlength="600" placeholder="How has DrIslam helped you?" aria-label="Your review"></textarea>
+      <input name="name" maxlength="60" placeholder="Your name, e.g. Sara, medical student" aria-label="Your name" autocomplete="name">
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="msg" id="revmsg">Your country flag is added automatically.</p>
+      <button type="submit" class="send">Post review</button>
+    </form>
+  </dialog>
 
 </div>
 
@@ -431,6 +490,68 @@
   let i = 0;
   setInterval(() => { if (document.activeElement === q || q.value) return; i = (i + 1) % ex.length; q.placeholder = "Search " + ex[i]; }, 2400);
   q.placeholder = "Search " + ex[0];
+})();
+</script>
+<script>
+// Reviews: approved ones come from api.drkard.com/reviews (with a country flag); a few public replies from X sit alongside.
+(() => {
+  const API = "https://api.drkard.com", grid = document.getElementById("revs-grid"), avgEl = document.getElementById("revs-avg");
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const flag = cc => /^[A-Z]{2}$/.test(cc || "") && cc !== "XX" && cc !== "T1" ? String.fromCodePoint(...[...cc].map(c => 0x1f1a5 + c.charCodeAt(0))) : "";
+  const stars = n => `<span class="st" aria-label="${n} out of 5 stars">${"★".repeat(n)}<i>${"★".repeat(5 - n)}</i></span>`;
+  const X = [
+    ["Vivek Perjanya", "VivekPerjanya", "2130303479101174187", "This is absolutely crazy. Highly organised content, smooth navigation, low cognitive load. Simply superb. Thank you Dr Kard."],
+    ["Crishan Media", "CrishanMedia", "2130277905867358649", "Wow, thank you! I've been looking for something like this for my nursing exams 🔥"],
+    ["Sabin Subedi, MD", "txpsurgeon", "2130355036387696724", "Great job doc!"],
+    ["Amin", "amin_eth_", "2130317635011162545", "This is gold, thank you."],
+    ["Dr Tahseen", "tahseenfurqan", "2130306433531191528", "This is so good 👍", "PK"],
+    ["Florent Mando Yves", "yves_mando", "2130307454395146422", "Wow it was amazing"],
+    ["Hillary Ligulu", "HillaryLigulu", "2130320500073378098", "Thank you so much Doc"],
+    ["Black Manga", "blackmangaihlr", "2130337672023470110", "Thanks man, really appreciate 🙏"],
+  ];
+  const XI = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3zm-1.2 18h1.9L6.4 3.9H4.4z"/></svg>';
+  const card = (r) => `<article class="rv"><header><span class="av" aria-hidden="true">${esc(r.name.trim()[0] || "?").toUpperCase()}</span><span class="who"><b>${esc(r.name)}${flag(r.country) ? ` <span class="fl" title="${esc(r.country)}">${flag(r.country)}</span>` : ""}</b><small>${r.x ? "@" + esc(r.x) : r.pending ? "Pending review" : "Review on DrIslam"}</small></span>${r.x ? `<a class="src" href="https://x.com/${esc(r.x)}/status/${esc(r.id)}" target="_blank" rel="noopener" aria-label="Open this post on X">${XI.replace(/13/g, "18")}</a>` : ""}</header>${r.stars ? `<div style="margin-top:10px">${stars(r.stars)}</div>` : ""}<p>${esc(r.text)}</p><footer>${r.x ? `Replying to <a href="https://x.com/realm88/status/2130208415163245051" target="_blank" rel="noopener">@realm88</a> · Dec 8, 2026` : esc(fmt(r.created_at))}</footer></article>`;
+  const fmt = d => { try { return d ? new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "Just now"; } catch { return ""; } };
+  const mine = () => { try { return JSON.parse(localStorage.getItem("dk-review") || "null"); } catch { return null; } };
+  let items = [];
+  const draw = () => {
+    const m = mine(), own = m && !items.some(r => r.text === m.text) ? [{ ...m, pending: true }] : [];
+    grid.innerHTML = own.concat(items, X.map(([name, x, id, text, country]) => ({ name, x, id, text, country }))).map(card).join("");
+  };
+  draw();
+  fetch(API + "/reviews", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).then(r => r.json()).then(d => {
+    if (!d.ok) return;
+    items = d.items || []; draw();
+    if (d.count) { avgEl.innerHTML = `${stars(Math.round(d.avg))}<b>${d.avg.toFixed(1)}</b> from ${d.count} review${d.count === 1 ? "" : "s"}`; avgEl.hidden = false; }
+  }).catch(() => {});
+
+  const dlg = document.getElementById("revd"), f = document.getElementById("revf"), msg = document.getElementById("revmsg"), picks = [...f.querySelectorAll(".pick button")];
+  let val = 0;
+  const setStars = v => { val = v; picks.forEach(b => { const on = +b.dataset.v <= v; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(+b.dataset.v === v)); }); };
+  picks.forEach(b => { b.onclick = () => setStars(+b.dataset.v); b.onmouseenter = () => picks.forEach(x => x.classList.toggle("on", +x.dataset.v <= +b.dataset.v)); });
+  f.querySelector(".pick").onmouseleave = () => setStars(val);
+  document.getElementById("revs-write").onclick = () => { const m = mine(); if (m) { setStars(m.stars); f.text.value = m.text; f.name.value = m.name; } dlg.showModal(); };
+  f.querySelector("[data-x]").onclick = () => dlg.close();
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  const sid = () => { let s = localStorage.getItem("dk-rsid"); if (!s) { s = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, "0")).join("").slice(0, 20); localStorage.setItem("dk-rsid", s); } return s; };
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const say = (t, err) => { msg.textContent = t; msg.classList.toggle("err", !!err); };
+    const text = f.text.value.trim(), name = f.name.value.trim();
+    if (!val) return say("Tap the stars to rate.", true);
+    if (text.length < 8) return say("Write a few words.", true);
+    if (name.length < 2) return say("Add your name.", true);
+    const btn = f.querySelector(".send"); btn.disabled = true; say("Posting…");
+    try {
+      const r = await fetch(API + "/review", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sid: sid(), name, stars: val, text, website: f.website.value }) });
+      const d = await r.json();
+      if (!d.ok) { say(d.error || "Something went wrong. Try again.", true); return; }
+      localStorage.setItem("dk-review", JSON.stringify({ name, stars: val, text, country: d.country || "" }));
+      draw(); say("Thank you! Your review shows here after a quick check.");
+      setTimeout(() => dlg.close(), 1400);
+    } catch { say("Could not send. Check your connection and try again.", true); }
+    finally { btn.disabled = false; }
+  };
 })();
 </script>
 <script src="chat.js" defer></script>

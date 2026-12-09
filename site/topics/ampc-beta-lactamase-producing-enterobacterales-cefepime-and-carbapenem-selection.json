@@ -1,0 +1,546 @@
+{
+  "title": "AmpC beta-lactamase producing Enterobacterales: cefepime and carbapenem selection",
+  "aliases": [
+    "AmpC beta-lactamase",
+    "HECK-Yes organisms",
+    "AmpC Enterobacterales",
+    "Cefepime vs carbapenem AmpC",
+    "MERINO-2"
+  ],
+  "category": [
+    "Pharmacy",
+    "Infectious diseases and antimicrobial stewardship"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[AmpC beta-lactamases|ampc]] are Ambler Class C serine cephalosporinases that hydrolyze penicillins, narrow- and third-generation cephalosporins, and aztreonam, and are **not inhibited** by classic beta-lactamase inhibitors such as clavulanate, sulbactam, or tazobactam {1, 2, 4}."
+        },
+        {
+          "p": "Per the ==IDSA 2024 AMR Guidance==, organisms at moderate-to-high risk for clinically significant inducible AmpC expression via *ampD* mutation ([[derepression|derepression]]) are ==*Enterobacter cloacae* complex, *Klebsiella aerogenes*, and *Citrobacter freundii*== — rendering third-generation cephalosporins (e.g., ceftriaxone) unreliable for invasive infections even when initial susceptibility testing reads susceptible {1, 2}."
+        },
+        {
+          "p": "[[Cefepime|cefepime]] is the preferred carbapenem-sparing beta-lactam for invasive infections caused by moderate-to-high-risk AmpC producers when the cefepime ==MIC is ≤ 2 mcg/mL==, owing to its zwitterionic rapid outer-membrane entry, poor AmpC induction, and relative resistance to AmpC hydrolysis {1, 2, 5}."
+        },
+        {
+          "p": "A [[carbapenem|carbapenem]] (meropenem, imipenem-cilastatin, or ertapenem) is recommended when the cefepime MIC is 4–8 mcg/mL (susceptible dose-dependent, indicating likely [[ESBL|esbl]] co-production) or in critically ill patients with high-inoculum infections, whereas piperacillin-tazobactam is discouraged for serious AmpC infections {1, 3}."
+        },
+        {
+          "mindmap": {
+            "root": "AmpC Enterobacterales",
+            "nodes": [
+              {
+                "t": "Mechanism",
+                "s": "pathophysiology",
+                "c": [
+                  "Ambler Class C enzyme",
+                  "Inducible via ampR/ampD",
+                  "Resists clav/tazo/sulb"
+                ]
+              },
+              {
+                "t": "High-risk species",
+                "s": "classification",
+                "c": [
+                  "E. cloacae complex",
+                  "K. aerogenes (ex-Enterob)",
+                  "C. freundii (NOT low-risk)"
+                ]
+              },
+              {
+                "t": "Cefepime vs Carb",
+                "s": "management",
+                "c": [
+                  "MIC ≤ 2 → Cefepime 2g q8h",
+                  "MIC 4–8 → Carbapenem",
+                  "Avoid 3GC & pip-tazo"
+                ]
+              },
+              {
+                "t": "Oral step-down",
+                "s": "stepdown",
+                "c": [
+                  "TMP-SMX or FQ (if S)",
+                  "Uncomplicated UTI: 3GC OK",
+                  "Confirm source control"
+                ]
+              },
+              {
+                "t": "Key trials",
+                "s": "evidence",
+                "c": [
+                  "IDSA 2024 AMR Guidance",
+                  "MERINO-2: TZP vs mero",
+                  "Tamma 2013 cefepime data"
+                ]
+              },
+              {
+                "t": "Exam & rapid",
+                "s": "rapid",
+                "c": [
+                  "Cefepime MIC 4–8 = ESBL?",
+                  "Extended-infusion dosing",
+                  "3GC fails on therapy"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pathophysiology",
+      "title": "Molecular mechanism of inducible AmpC resistance",
+      "blocks": [
+        {
+          "ul": [
+            "**Ambler Class C classification:** Chromosomal (or less commonly plasmid-mediated) serine beta-lactamases that efficiently hydrolyze penicillins, first- through third-generation cephalosporins, cephamycins (cefoxitin), and aztreonam {2, 4}.",
+            "**Inhibitor resistance:** Classic beta-lactamase inhibitors (clavulanate, sulbactam, tazobactam) do **not** reliably inhibit AmpC enzymes; newer non-beta-lactam inhibitors (avibactam, relebactam, vaborbactam) retain activity {1, 2, 4}.",
+            "**Three regulatory mechanisms of AmpC hyperproduction**",
+            [
+              "**Inducible chromosomal expression:** Exposure to beta-lactams increases cell-wall muropeptides that activate the transcriptional regulator AmpR, transiently upregulating *ampC* expression {2, 4}.",
+              "**Stable [[derepression|derepression]]:** Spontaneous loss-of-function mutations in *ampD* (or *ampR*/*ampG*) occur at ~1 in 10⁵–10⁷ cells during therapy with third-generation cephalosporins, locking the organism into constitutive high-level AmpC production and causing ==on-therapy clinical failure== {1, 2, 4}.",
+              "**Plasmid-mediated AmpC:** Constitutively expressed *bla*CMY, *bla*DHA, or *bla*FOX genes carried by *E. coli*, *K. pneumoniae*, or *Salmonella* {2, 4}."
+            ]
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Why does cefepime beat ceftriaxone against AmpC? Cefepime is a fourth-generation zwitterionic cephalosporin that penetrates outer membrane porins rapidly, is a *weak inducer* of AmpC, and forms a stable acyl-enzyme complex that resists AmpC hydrolysis — provided the isolate does not also harbor an ESBL (signaled by cefepime MIC 4–8 mcg/mL) {1, 2}."
+          }
+        },
+        {
+          "ul": [
+            "**Step 1 genetics pearl:** *ampD* encodes a cytosolic N-acetylmuramyl-L-alanine amidase that recycles muropeptides; when *ampD* mutates, intracellular 1,6-anhydromuropeptides accumulate, displacing UDP-MurNAc-pentapeptide from AmpR and permanently activating *ampC* transcription {2, 4}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "classification",
+      "title": "Risk stratification of AmpC-producing Enterobacterales (IDSA 2024)",
+      "blocks": [
+        {
+          "ul": [
+            "**Moderate-to-high risk of clinically significant inducible AmpC (> 5–20% on-therapy emergence):** ==*Enterobacter cloacae* complex==, ==*Klebsiella aerogenes*== (formerly *Enterobacter aerogenes*), and ==*Citrobacter freundii*== (plus *Hafnia alvei* and *Yersinia enterocolitica* per IDSA 2024; the core clinical triad is *E. cloacae*, *K. aerogenes*, *C. freundii*) {1}.",
+            "**Low risk of clinically significant inducible AmpC (< 5%):** *Serratia marcescens*, *Morganella morganii*, and *Providencia* spp. — older mnemonics (`SPACE`/`SPICE`) grouped these with *E. cloacae*, but IDSA 2024 confirms they rarely cause on-therapy derepression and may be treated according to susceptibility testing (including ceftriaxone if susceptible) {1, 2}."
+          ]
+        },
+        {
+          "ul": [
+            "**Step 2 CK / board update:** Modern guidelines have retired the broad `SPACE` rule for avoiding ceftriaxone across all species. Only ==*E. cloacae* complex, *K. aerogenes*, and *C. freundii*== routinely require avoiding third-generation cephalosporins for invasive infections despite in vitro susceptibility {1}."
+          ],
+          "lv": [
+            "ck",
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "Antimicrobial selection: cefepime vs carbapenems",
+      "blocks": [
+        {
+          "h": "Definitive beta-lactam selection by cefepime MIC",
+          "cite": [
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "table": {
+            "title": "IDSA 2024 antimicrobial selection for invasive moderate-to-high-risk AmpC infections",
+            "label": "Drug / Scenario",
+            "cols": [
+              "Recommendation & Dosing",
+              "Pharmacologic & clinical rationale"
+            ],
+            "rows": [
+              {
+                "label": "==Cefepime== (if cefepime MIC ≤ 2 mcg/mL)",
+                "cells": [
+                  "Preferred carbapenem-sparing agent: ==2 g IV q8h== (extended 3-h infusion preferred for high inoculum/critically ill) {1, 5}",
+                  "Poor AmpC inducer & hydrolysis-resistant; comparable mortality to carbapenems in observational studies {1, 5}"
+                ]
+              },
+              {
+                "label": "==Carbapenem== (if cefepime MIC 4–8 mcg/mL [SDD] or ≥ 16 mcg/mL)",
+                "cells": [
+                  "Preferred: ==meropenem 1 g IV q8h==, imipenem-cilastatin 500 mg IV q6h, or ertapenem 1 g IV q24h (if non-critical/no PsA) {1}",
+                  "Cefepime MIC 4–8 mcg/mL strongly predicts ==co-existing [[ESBL|esbl]] production==, where cefepime has higher clinical failure {1, 2}"
+                ]
+              },
+              {
+                "label": "Third-generation cephalosporins (ceftriaxone, cefotaxime, ceftazidime)",
+                "cells": [
+                  "==Avoid== for invasive infections by *E. cloacae*, *K. aerogenes*, *C. freundii* even if susceptible {1}",
+                  "High rate (~8–20%) of on-therapy *ampD* derepression and clinical relapse; acceptable ONLY for uncomplicated cystitis {1, 2}"
+                ]
+              },
+              {
+                "label": "Piperacillin-tazobactam",
+                "cells": [
+                  "==Not recommended== for serious invasive AmpC infections {1, 3}",
+                  "Tazobactam does not inhibit AmpC; MERINO-2 showed higher microbiologic failure vs meropenem {1, 3}"
+                ]
+              },
+              {
+                "label": "Non-beta-lactam alternatives (TMP-SMX, fluoroquinolones)",
+                "cells": [
+                  "Preferred for uncomplicated cystitis or oral step-down once clinically stable and susceptible {1}",
+                  "Unaffected by AmpC hydrolysis; high oral bioavailability supports early IV-to-PO transition {1}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "flow": {
+            "title": "Cefepime vs carbapenem decision pathway for AmpC Enterobacterales",
+            "cols": 3,
+            "nodes": [
+              {
+                "id": "a1",
+                "r": 1,
+                "c": 2,
+                "k": "start",
+                "t": "E. cloacae / K. aerogenes / C. freundii",
+                "items": [
+                  "Invasive infection (BSI, HAP, IAI)",
+                  "Avoid 3rd-gen cephalosporins"
+                ],
+                "s": "classification"
+              },
+              {
+                "id": "a2",
+                "r": 2,
+                "c": 2,
+                "k": "q",
+                "t": "Check Cefepime MIC",
+                "items": [
+                  "MIC ≤ 2 vs 4–8 (SDD) vs ≥ 16",
+                  "Assess clinical stability"
+                ]
+              },
+              {
+                "id": "a3",
+                "r": 3,
+                "c": 1,
+                "k": "ok",
+                "t": "Cefepime 2 g IV q8h",
+                "items": [
+                  "MIC ≤ 2 mcg/mL",
+                  "Extended infusion preferred"
+                ]
+              },
+              {
+                "id": "a4",
+                "r": 3,
+                "c": 3,
+                "k": "tx",
+                "t": "Carbapenem",
+                "items": [
+                  "MIC 4–8 (SDD) or ≥ 16",
+                  "Meropenem 1 g IV q8h"
+                ]
+              },
+              {
+                "id": "a5",
+                "r": 4,
+                "c": 2,
+                "k": "ok",
+                "t": "Oral Step-Down (if stable)",
+                "items": [
+                  "TMP-SMX or FQ if susceptible",
+                  "Source control confirmed"
+                ],
+                "s": "stepdown"
+              }
+            ],
+            "edges": [
+              [
+                "a1",
+                "a2",
+                "Inspect AST"
+              ],
+              [
+                "a2",
+                "a3",
+                "MIC ≤ 2"
+              ],
+              [
+                "a2",
+                "a4",
+                "MIC ≥ 4"
+              ],
+              [
+                "a3",
+                "a5",
+                "Stable + S"
+              ],
+              [
+                "a4",
+                "a5",
+                "Stable + S"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              5
+            ],
+            "caption": "IDSA 2024 MIC-guided selection between cefepime and carbapenems for invasive moderate-to-high-risk AmpC Enterobacterales {1}."
+          }
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Always check the *numerical* cefepime MIC, not just the `S` or `SDD` letter! Even though CLSI classifies cefepime MIC 4–8 mcg/mL as susceptible dose-dependent (SDD), IDSA 2024 specifically recommends a carbapenem for MIC 4–8 mcg/mL in AmpC producers because of the high probability of unflagged ESBL co-production {1}."
+          }
+        },
+        {
+          "ul": [
+            "**Intern dosing & safety check:** For invasive AmpC infections, optimize cefepime to 2 g IV q8h (renally adjusted for CrCl < 60 mL/min) and monitor closely for ==cefepime-induced neurotoxicity== (confusion, myoclonus, nonconvulsive status epilepticus) in patients with renal impairment or acute kidney injury {1}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stepdown",
+      "title": "Uncomplicated cystitis and oral step-down therapy",
+      "blocks": [
+        {
+          "ul": [
+            "**Uncomplicated cystitis exception:** Because high urinary drug concentrations and low bacterial burden minimize clinical failure from derepression, **nitrofurantoin, TMP-SMX, fluoroquinolones, or even a single-agent susceptible third-generation cephalosporin** are acceptable for uncomplicated lower UTI caused by AmpC producers {1}.",
+            "**Oral step-down for invasive infections (e.g., bacteremia):** Once the patient is afebrile, hemodynamically stable, has source control, and can absorb oral medications, transitioning to ==oral TMP-SMX or a fluoroquinolone== (ciprofloxacin or levofloxacin) when susceptible is supported by IDSA 2024 {1}."
+          ]
+        },
+        {
+          "ul": [
+            "**Resident transition checklist:** Confirm negative repeat blood cultures (if indicated), adequate drainage/source control, absence of GI malabsorption, and high-dose oral bioavailability (e.g., ciprofloxacin 500–750 mg PO q12h, levofloxacin 750 mg PO q24h, or TMP-SMX 8–10 mg/kg/day TMP component divided q8–12h for bacteremia) {1}."
+          ],
+          "lv": [
+            "res"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "Key clinical trials and consultant controversies",
+      "blocks": [
+        {
+          "ul": [
+            "**MERINO-2 pilot RCT (Stewart et al., 2021):** Multicenter randomized trial (n = 72) comparing piperacillin-tazobactam vs meropenem for bloodstream infections due to AmpC producers found no statistically significant difference in the composite primary outcome (29% vs 21%, p = 0.43), but **microbiologic failure was higher with piperacillin-tazobactam (13% vs 0%)** — reinforcing IDSA's preference for cefepime or carbapenems over piperacillin-tazobactam {1, 3}.",
+            "**Tamma et al. (CID 2013) propensity-matched cohort:** In bloodstream infections and pneumonia caused by AmpC-producing Enterobacterales, cefepime achieved similar 30-day mortality compared with meropenem (31% vs 34%, p = 0.99), establishing cefepime as a viable carbapenem-sparing backbone {5}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call 3 am alert: A patient on ceftriaxone for *Enterobacter cloacae* pneumonia/bacteremia spikes a new fever and worsens on day 4 despite initial ceftriaxone susceptibility. Suspect *ampD* derepression — immediately switch to cefepime (if MIC ≤ 2 mcg/mL) or meropenem (if critically ill or MIC unknown/≥ 4 mcg/mL) and repeat blood cultures {1, 2}."
+          }
+        },
+        {
+          "ul": [
+            "**On-call sepsis escalation:** When an isolate of *E. cloacae*, *K. aerogenes*, or *C. freundii* is reported from blood cultures before full MICs return, start meropenem 1 g IV q8h if septic shock is present, or cefepime 2 g IV q8h if hemodynamically stable, then finalize once the exact cefepime MIC is posted {1}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant controversy — inoculum effect with cefepime:** In vitro high-inoculum studies suggest cefepime MICs can rise against AmpC/ESBL co-producers in undrained deep-seated abscesses or endocarditis; extended-infusion cefepime (2 g IV q8h over 3 h) or a carbapenem is favored until source control is achieved {1, 2}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Three primary moderate-to-high-risk inducible AmpC Enterobacterales",
+                "Enterobacter cloacae complex, Klebsiella aerogenes, Citrobacter freundii {1}"
+              ],
+              [
+                "Preferred carbapenem-sparing beta-lactam when cefepime MIC ≤ 2 mcg/mL",
+                "Cefepime 2 g IV q8h (extended infusion preferred) {1, 5}"
+              ],
+              [
+                "Preferred therapy when cefepime MIC is 4–8 mcg/mL (SDD)",
+                "Carbapenem (meropenem, imipenem, or ertapenem) due to likely ESBL co-production {1}"
+              ],
+              [
+                "Why ceftriaxone fails despite initial susceptibility in E. cloacae BSI",
+                "Selection of ampD mutants causing stable AmpC derepression {1, 2, 4}"
+              ],
+              [
+                "Role of piperacillin-tazobactam in serious AmpC infections",
+                "Not recommended; tazobactam does not inhibit AmpC (MERINO-2) {1, 3}"
+              ],
+              [
+                "Oral step-down options for susceptible AmpC bacteremia once stable",
+                "TMP-SMX or fluoroquinolone (ciprofloxacin/levofloxacin) {1}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^*Enterobacter cloacae* complex, *Klebsiella aerogenes*, and *Citrobacter freundii*^^ are the primary species at moderate-to-high risk for clinically significant AmpC derepression {1}.",
+            "^^Cefepime (MIC ≤ 2 mcg/mL)^^ is first-line carbapenem-sparing therapy; ^^cefepime MIC 4–8 mcg/mL (SDD)^^ warrants a ^^carbapenem^^ because of high risk of ESBL co-production {1, 5}.",
+            "^^Avoid third-generation cephalosporins and piperacillin-tazobactam^^ for invasive infections by high-risk AmpC producers even if initially susceptible {1, 3}.",
+            "^^*Serratia marcescens*, *Morganella morganii*, and *Providencia* spp.^^ carry low derepression risk (< 5%) and can be treated per standard susceptibility results {1}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A 62-year-old man has nosocomial bacteremia caused by Enterobacter cloacae complex. Susceptibility testing reports ceftriaxone S (MIC ≤ 1), piperacillin-tazobactam S (MIC 8), cefepime S (MIC 1 mcg/mL), and meropenem S (MIC ≤ 0.25). He is hemodynamically stable. Per IDSA 2024 Guidance, which definitive IV beta-lactam is most appropriate?",
+            "options": [
+              "Ceftriaxone 2 g IV q24h",
+              "Piperacillin-tazobactam 4.5 g IV q6h",
+              "Cefepime 2 g IV q8h",
+              "Ampicillin-sulbactam 3 g IV q6h"
+            ],
+            "a": 2,
+            "why": "E. cloacae complex carries moderate-to-high risk of on-therapy AmpC derepression with ceftriaxone, and tazobactam does not inhibit AmpC. Because the cefepime MIC is ≤ 2 mcg/mL, cefepime 2 g IV q8h is the preferred carbapenem-sparing therapy.",
+            "cite": [
+              1,
+              2,
+              5
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A 55-year-old woman with ventilator-associated pneumonia grows Klebsiella aerogenes from bronchoalveolar lavage. Susceptibilities show cefepime SDD (MIC 8 mcg/mL), meropenem S (MIC ≤ 0.25), and ceftriaxone R. Which definitive regimen is recommended by IDSA 2024 Guidance?",
+            "options": [
+              "High-dose extended-infusion cefepime 2 g IV q8h",
+              "Meropenem 1 g IV q8h",
+              "Piperacillin-tazobactam 4.5 g IV q6h",
+              "Aztreonam 2 g IV q8h"
+            ],
+            "a": 1,
+            "why": "A cefepime MIC of 4–8 mcg/mL (SDD) in a high-risk AmpC producer strongly suggests co-existing ESBL production, where cefepime carries increased clinical failure. IDSA 2024 recommends a carbapenem (such as meropenem) in this setting.",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: Classic beta-lactamase inhibitors (clavulanate, sulbactam, tazobactam) fail against Ambler Class C AmpC enzymes — in fact, clavulanate is a potent *inducer* of chromosomal AmpC! Only newer inhibitors (avibactam, relebactam, vaborbactam) inhibit Class C enzymes {2, 4}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Tamma PD, Heil EL, Justo JA, Mathers AJ, Satlin MJ, Bonomo RA. Infectious Diseases Society of America 2024 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections. *Clin Infect Dis*. 2024;ciae403.",
+      "doi": "10.1093/cid/ciae403",
+      "title": "IDSA 2024 Guidance on AMR Gram-Negative Infections",
+      "source": "Clin Infect Dis · 2024"
+    },
+    {
+      "text": "Tamma PD, Doi Y, Bonomo RA, Johnson JK, Simner PJ; Antibacterial Resistance Leadership Group. A primer on AmpC β-lactamases: necessary knowledge for an increasingly multidrug-resistant world. *Clin Infect Dis*. 2019;69(8):1446–1455.",
+      "doi": "10.1093/cid/ciz173",
+      "title": "A Primer on AmpC Beta-Lactamases",
+      "source": "Clin Infect Dis · 2019"
+    },
+    {
+      "text": "Stewart AG, Paterson DL, Young B, et al. Meropenem versus piperacillin-tazobactam for definitive treatment of bloodstream infections caused by AmpC β-lactamase-producing Enterobacter spp, Citrobacter freundii, Morganella morganii, Providencia spp, or Serratia marcescens: a pilot multicenter randomized controlled trial (MERINO-2). *Open Forum Infect Dis*. 2021;8(8):ofab387.",
+      "doi": "10.1093/ofid/ofab387",
+      "title": "MERINO-2 Pilot RCT (Meropenem vs Piperacillin-Tazobactam)",
+      "source": "Open Forum Infect Dis · 2021"
+    },
+    {
+      "text": "Jacoby GA. AmpC β-lactamases. *Clin Microbiol Rev*. 2009;22(1):161–182.",
+      "doi": "10.1128/CMR.00036-08",
+      "title": "AmpC Beta-Lactamases Comprehensive Review",
+      "source": "Clin Microbiol Rev · 2009"
+    },
+    {
+      "text": "Tamma PD, Girdwood SCT, Gopaul R, et al. The use of cefepime for treating AmpC β-lactamase-producing Enterobacteriaceae. *Clin Infect Dis*. 2013;57(6):781–788.",
+      "doi": "10.1093/cid/cit395",
+      "title": "Cefepime for AmpC-Producing Enterobacterales",
+      "source": "Clin Infect Dis · 2013"
+    }
+  ],
+  "glossary": {
+    "ampc": [
+      "AmpC beta-lactamase",
+      "Ambler Class C serine cephalosporinase that hydrolyzes penicillins and 1st–3rd generation cephalosporins and resists clavulanate/tazobactam.",
+      "Infectious Diseases › Antimicrobial Resistance"
+    ],
+    "derepression": [
+      "AmpC derepression",
+      "Permanent high-level AmpC production caused by spontaneous mutations (usually in ampD) during exposure to beta-lactam inducers.",
+      "Microbiology › Resistance Mechanisms"
+    ],
+    "cefepime": [
+      "Cefepime",
+      "Fourth-generation zwitterionic cephalosporin that resists AmpC hydrolysis and is first-line for AmpC producers with MIC ≤ 2 mcg/mL.",
+      "Pharmacy › Antimicrobials"
+    ],
+    "carbapenem": [
+      "Carbapenem",
+      "Broad-spectrum beta-lactam class (meropenem, imipenem, ertapenem) stable against both AmpC and ESBL enzymes.",
+      "Pharmacy › Antimicrobials"
+    ],
+    "esbl": [
+      "Extended-spectrum beta-lactamase",
+      "Ambler Class A enzyme hydrolyzing oxyimino-cephalosporins and aztreonam; frequently co-produced when AmpC isolates have cefepime MIC 4–8 mcg/mL.",
+      "Infectious Diseases › Antimicrobial Resistance"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy review covering AmpC beta-lactamase resistance mechanisms, IDSA 2024 species stratification, cefepime vs carbapenem selection, and MERINO-2 evidence."
+    }
+  ]
+}

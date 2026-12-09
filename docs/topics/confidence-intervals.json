@@ -1,0 +1,1408 @@
+{
+ "title": "Confidence intervals",
+ "category": [
+  "Pharmacy",
+  "Biostatistics and pharmacoeconomics"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A confidence interval (CI) gives a range of values for an effect that fits the data. It shows both the size of the effect and how precisely it was measured. {1, 5}"
+    },
+    {
+     "p": "It is built from the point estimate, the standard error and a critical value: ==estimate +/- critical value x SE==. For a 95% CI the critical value is about 1.96. {2}"
+    },
+    {
+     "p": "Read a CI in three steps: where is the estimate, does the interval include the null value (0 for differences, 1 for ratios), and does the whole interval sit above the smallest effect that matters to patients. {1, 7}"
+    },
+    {
+     "p": "A narrow interval means precise data. A wide interval means uncertainty, however small the p-value. Ratios (RR, OR, HR) are calculated on the log scale. {2}"
+    },
+    {
+     "mindmap": {
+      "root": "Confidence intervals",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Estimate, SE, level",
+         "What 95% means"
+        ]
+       },
+       {
+        "t": "Building a CI",
+        "s": "build",
+        "c": [
+         "Estimate +/- z x SE",
+         "Means, proportions, ratios"
+        ]
+       },
+       {
+        "t": "Reading a CI",
+        "s": "reading",
+        "c": [
+         "Null value",
+         "Precision, clinical importance"
+        ]
+       },
+       {
+        "t": "Worked examples",
+        "s": "worked",
+        "c": [
+         "Mean, proportion",
+         "Risk ratio, NNT"
+        ]
+       },
+       {
+        "t": "NNT and equivalence",
+        "s": "nnt",
+        "c": [
+         "NNT CI can be infinite",
+         "Non-inferiority margin"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Not 95% of data",
+         "Overlap fallacy"
+        ]
+       },
+       {
+        "t": "Practice",
+        "s": "practice",
+        "c": [
+         "Drug information",
+         "Bioequivalence 90% CI"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Estimation over testing",
+         "Controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Confidence interval:** a range from a sample that is likely to cover the true value if the same method is repeated {1, 5}",
+      [
+       "Reported with a level, usually 95%",
+       "Lower and upper limits are called confidence limits or bounds"
+      ],
+      "**Point estimate:** best single value from the data (mean difference, risk ratio, hazard ratio)",
+      "**Standard error (SE):** how much the estimate would vary from sample to sample {2}",
+      [
+       "Mean: SE = SD / square root of n",
+       "Proportion: SE = square root of p(1 - p) / n",
+       "Falls as the sample grows"
+      ],
+      "**Confidence level:** the percentage of intervals that would cover the true value in repeated sampling",
+      [
+       "90% CI: critical value 1.645",
+       "95% CI: critical value 1.96",
+       "99% CI: critical value 2.576",
+       "Higher level = wider interval"
+      ],
+      "**Margin of error:** half the CI width",
+      "**Null value:** no-effect value",
+      [
+       "0 for a difference (mean difference, ARR)",
+       "1 for a ratio (RR, OR, HR)"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**What a 95% CI does mean**",
+      [
+       "The method captures the true value in 95% of repeated studies",
+       "Values inside the CI are compatible with the data; values far outside are not {5}",
+       "It describes the estimate, not individual patients"
+      ],
+      "**What it does not mean**",
+      [
+       "Not the range containing 95% of patients' values",
+       "Not a 95% probability that this one interval holds the truth (that is a Bayesian credible interval) {6}",
+       "Not the range of future results"
+      ]
+     ],
+     "lv": [
+      "s1",
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "SD describes how patients differ. SE and CI describe how well we know the average. Do not swap them."
+     }
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "title": "How a CI is built",
+   "blocks": [
+    {
+     "h": "General recipe {2}"
+    },
+    {
+     "ul": [
+      "**CI = estimate +/- (critical value x SE)**",
+      [
+       "Critical value from the normal (z) or t distribution",
+       "t is used for means when the SD is estimated; with n above about 30 it is close to z",
+       "Width is proportional to 1 / square root of n: four times the patients halves the width"
+      ],
+      "**Ratios (RR, OR, HR)**",
+      [
+       "Work on the log scale: ln(ratio) +/- 1.96 x SE(ln ratio), then back-transform",
+       "Interval is not symmetric around the ratio",
+       "SE of ln RR = square root of (1/a - 1/n1 + 1/c - 1/n2) for a events in n1 and c events in n2"
+      ],
+      "**Proportions**",
+      [
+       "Simple (Wald) formula: p +/- 1.96 x square root of p(1 - p)/n",
+       "Poor for small n or p near 0 or 1 {8, 9, 10}",
+       "Wilson score or Agresti-Coull intervals are better {8, 9, 10}"
+      ],
+      "**Difference of two proportions:** ARR +/- 1.96 x square root of (p1(1 - p1)/n1 + p2(1 - p2)/n2)",
+      "**Skewed data or odd statistics (median, ICER, AUC ratios)**",
+      [
+       "Use bootstrap or non-parametric methods",
+       "Survival medians come from Kaplan-Meier methods"
+      ]
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Typical interval",
+       "Null value"
+      ],
+      "rows": [
+       {
+        "label": "Mean or mean difference",
+        "cells": [
+         "Estimate +/- t x SE",
+         "0"
+        ]
+       },
+       {
+        "label": "Proportion",
+        "cells": [
+         "Wilson or exact (not Wald for small n)",
+         "Not applicable"
+        ]
+       },
+       {
+        "label": "Risk difference (ARR)",
+        "cells": [
+         "Estimate +/- 1.96 x SE",
+         "0"
+        ]
+       },
+       {
+        "label": "RR, OR, HR",
+        "cells": [
+         "Log scale, then back-transformed",
+         "1"
+        ]
+       },
+       {
+        "label": "Geometric mean ratio (bioequivalence)",
+        "cells": [
+         "Log scale; 90% CI",
+         "1"
+        ]
+       },
+       {
+        "label": "Median, ICER",
+        "cells": [
+         "Bootstrap or special methods",
+         "Depends"
+        ]
+       }
+      ],
+      "label": "Quantity",
+      "cite": [
+       2,
+       8,
+       10
+      ]
+     }
+    },
+    {
+     "h": "CI, SD, SEM and prediction interval {2}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Describes",
+       "Gets smaller with larger n?"
+      ],
+      "rows": [
+       {
+        "label": "SD",
+        "cells": [
+         "Spread of individual values",
+         "No"
+        ]
+       },
+       {
+        "label": "SEM",
+        "cells": [
+         "Precision of the mean (SD / square root of n)",
+         "Yes"
+        ]
+       },
+       {
+        "label": "95% CI of the mean",
+        "cells": [
+         "Mean +/- about 2 SEM",
+         "Yes"
+        ]
+       },
+       {
+        "label": "Prediction interval",
+        "cells": [
+         "Where a new patient's value may fall; includes SD",
+         "Not much"
+        ]
+       }
+      ],
+      "label": "Measure",
+      "cite": [
+       2
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If a paper gives mean and SEM, multiply SEM by about 2 for an approximate 95% CI. If it gives SD, divide by the square root of n first."
+     }
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "title": "Reading a confidence interval",
+   "blocks": [
+    {
+     "h": "Three questions {1, 5, 7}"
+    },
+    {
+     "ul": [
+      "**1. Where is the point estimate?**",
+      [
+       "Direction and size of the effect"
+      ],
+      "**2. Does the CI include the null value?**",
+      [
+       "Excludes the null: the result is statistically significant at the matching level (alpha 0.05 for a 95% CI)",
+       "Includes the null: the data are compatible with no effect, and with the effects inside the interval",
+       "Including the null does not prove no effect"
+      ],
+      "**3. How do the limits compare with the smallest important effect (MCID)?**",
+      [
+       "Whole CI beyond the MCID: clearly important",
+       "CI spans the MCID: uncertain importance",
+       "Whole CI below the MCID, even if it excludes 0: significant but trivial"
+      ]
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Reading"
+      ],
+      "rows": [
+       {
+        "label": "Excludes null and the whole CI is beyond the smallest important effect",
+        "cells": [
+         "Real and important effect"
+        ]
+       },
+       {
+        "label": "Excludes null, but the lower limit is trivial",
+        "cells": [
+         "Real effect, size uncertain; weigh benefit, harm and cost"
+        ]
+       },
+       {
+        "label": "Includes null, narrow, around no effect",
+        "cells": [
+         "No important effect likely"
+        ]
+       },
+       {
+        "label": "Includes null, wide, with important effects at one end",
+        "cells": [
+         "Inconclusive: study too small"
+        ]
+       },
+       {
+        "label": "Includes null, wide, important harm and benefit both possible",
+        "cells": [
+         "Cannot draw a conclusion"
+        ]
+       }
+      ],
+      "label": "Pattern",
+      "cite": [
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "flow": {
+      "title": "Reading a CI for an effect",
+      "cols": 4,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "CI for a treatment effect"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Does the CI include the null?",
+        "items": [
+         "0 for differences",
+         "1 for ratios"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "q",
+        "t": "Is the whole CI beyond the smallest important effect?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 4,
+        "k": "q",
+        "t": "Is the whole CI close to no effect?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 1,
+        "k": "dx",
+        "t": "Important effect",
+        "items": [
+         "Statistically and clinically clear"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Real but size uncertain",
+        "items": [
+         "Weigh benefit, harm, cost",
+         "Check bias"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "ok",
+        "t": "No important effect likely",
+        "items": [
+         "Narrow CI around null"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 4,
+        "k": "warn",
+        "t": "Inconclusive",
+        "items": [
+         "Wide CI",
+         "More data needed"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "g",
+        "Yes"
+       ],
+       [
+        "c",
+        "h",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "cite": [
+       1,
+       5
+      ],
+      "caption": "MCID is a judgement made before looking at the results."
+     }
+    },
+    {
+     "h": "Width and precision"
+    },
+    {
+     "ul": [
+      "Narrow CI: precise estimate; usually larger n or less variable data",
+      "Wide CI: imprecise; small trial, rare events or high variability",
+      "A very small trial with a large point estimate can have a CI from tiny benefit to huge benefit",
+      "Small samples give unstable intervals for proportions: prefer Wilson or exact methods {8, 9, 10}"
+     ]
+    },
+    {
+     "h": "CIs and p-values {7, 17}"
+    },
+    {
+     "ul": [
+      "A 95% CI that excludes the null corresponds to p below 0.05 (for the same method)",
+      "The CI adds what the p-value hides: size, direction and precision",
+      "Report the CI first; add the p-value if wanted",
+      "See [[hypothesis testing and p-values]]"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Ask of any CI: what is the best and worst effect I can still believe? Judge the decision on both ends."
+     }
+    }
+   ]
+  },
+  {
+   "id": "worked",
+   "title": "Worked examples",
+   "blocks": [
+    {
+     "p": "Illustrative numbers made up for teaching. Calculations use z = 1.96 unless stated."
+    },
+    {
+     "table": {
+      "cols": [
+       "Calculation",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Mean fall in systolic BP 8.0 mmHg, SD 12, n = 64",
+        "cells": [
+         "SE = 12 / 8 = 1.5; 8.0 +/- 1.96 x 1.5",
+         "95% CI 5.1 to 10.9 mmHg (t with 63 df: 5.0 to 11.0)"
+        ]
+       },
+       {
+        "label": "Same data, 99% CI",
+        "cells": [
+         "8.0 +/- 2.576 x 1.5",
+         "4.1 to 11.9 mmHg (wider)"
+        ]
+       },
+       {
+        "label": "Same data, n = 256",
+        "cells": [
+         "SE = 12 / 16 = 0.75; 8.0 +/- 1.96 x 0.75",
+         "6.5 to 9.5 mmHg (width halved)"
+        ]
+       },
+       {
+        "label": "Adverse event in 30 of 200 (15%)",
+        "cells": [
+         "SE = square root of (0.15 x 0.85 / 200) = 0.0252; 0.15 +/- 1.96 x 0.0252",
+         "Wald 10.1% to 19.9%; Wilson 10.7% to 20.6%"
+        ]
+       },
+       {
+        "label": "0 events in 60 patients",
+        "cells": [
+         "Rule of three: upper limit about 3 / 60",
+         "About 5%: not proof of safety {11}"
+        ]
+       },
+       {
+        "label": "Trial: events 60/500 (12%) vs 90/500 (18%)",
+        "cells": [
+         "ARR = 0.06; SE = 0.0225; 0.06 +/- 1.96 x 0.0225",
+         "ARR 6.0%, 95% CI 1.6% to 10.4%"
+        ]
+       },
+       {
+        "label": "Same trial, risk ratio",
+        "cells": [
+         "RR = 0.667; SE(ln RR) = 0.154; exp(ln 0.667 +/- 1.96 x 0.154)",
+         "RR 0.67, 95% CI 0.49 to 0.90"
+        ]
+       },
+       {
+        "label": "Same trial, NNT",
+        "cells": [
+         "1 / 0.06; limits 1 / 0.104 and 1 / 0.016",
+         "NNT 17, 95% CI 10 to 63"
+        ]
+       }
+      ],
+      "label": "Question",
+      "cite": [
+       2,
+       4,
+       8,
+       11
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**How to use the table**",
+      [
+       "Each row is a repeatable method for exam questions",
+       "Round only at the end",
+       "State the level (95%) and the method (Wald or Wilson)"
+      ]
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A trial reports a mean reduction in HbA1c of 0.9 percentage points (SD 1.2, n = 36). Which is the best approximate 95% CI for the mean reduction?",
+      "options": [
+       "0.0 to 1.8",
+       "0.9 to 1.2",
+       "0.3 to 1.5",
+       "0.5 to 1.3",
+       "0.7 to 1.1"
+      ],
+      "a": 3,
+      "why": "SE = 1.2 / 6 = 0.2. With t of about 2.03 (35 df), margin of error = 0.41. CI = 0.9 +/- 0.41, about 0.5 to 1.3. The interval is not 0.9 +/- SD. {2}",
+      "cite": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "nnt",
+   "title": "NNT, ratios and equivalence",
+   "blocks": [
+    {
+     "h": "Number needed to treat {3, 4}"
+    },
+    {
+     "ul": [
+      "**NNT = 1 / ARR**",
+      [
+       "Calculate the CI for ARR first",
+       "Invert both limits to get the NNT CI",
+       "Larger ARR = smaller NNT"
+      ],
+      "**When the ARR CI includes zero** {3}",
+      [
+       "NNT CI passes through infinity",
+       "Report as NNTH (harm) to infinity to NNTB (benefit)",
+       "Example: ARR 3% (95% CI -1% to 7%): NNT 33; CI NNTH 100 to infinity to NNTB 14"
+      ],
+      "**Do not quote NNT without its CI**",
+      [
+       "Also state the time frame and the control event rate"
+      ]
+     ]
+    },
+    {
+     "h": "Non-inferiority and equivalence {12, 13}"
+    },
+    {
+     "ul": [
+      "**Non-inferiority**",
+      [
+       "Aim: new treatment is not worse than control by more than a prespecified margin",
+       "Compare the CI bound on the side of harm with the margin",
+       "Margin is set before the trial from clinical judgement and historical data"
+      ],
+      "**Equivalence**",
+      [
+       "Both limits of the CI must lie inside the margin on both sides",
+       "Bioequivalence: 90% CI of the geometric mean ratio of AUC and Cmax inside 80 to 125% (see [[bioavailability and bioequivalence]])"
+      ],
+      "**Superiority and non-inferiority together**",
+      [
+       "If the CI also excludes the null, superiority can be claimed (when prespecified)"
+      ]
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Interpretation"
+      ],
+      "rows": [
+       {
+        "label": "HR 1.05, 95% CI 0.90 to 1.22",
+        "cells": [
+         "Non-inferior (upper 1.22 below 1.30); not superior"
+        ]
+       },
+       {
+        "label": "HR 1.12, 95% CI 0.94 to 1.34",
+        "cells": [
+         "Non-inferiority not shown (upper 1.34 above 1.30)"
+        ]
+       },
+       {
+        "label": "HR 0.80, 95% CI 0.66 to 0.97",
+        "cells": [
+         "Non-inferior and superior (upper limit below 1.00)"
+        ]
+       }
+      ],
+      "label": "Result",
+      "cite": [
+       12,
+       13
+      ]
+     }
+    },
+    {
+     "flow": {
+      "title": "Judging non-inferiority from a CI",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Non-inferiority trial result",
+        "items": [
+         "CI for HR or difference",
+         "Prespecified margin"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Does the upper CI limit stay below the margin?",
+        "items": [
+         "Higher value = worse"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "warn",
+        "t": "Non-inferiority not shown",
+        "items": [
+         "Do not claim equal"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "Does the whole CI also stay below the null?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "ok",
+        "t": "Non-inferior only"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "dx",
+        "t": "Non-inferior and superior",
+        "items": [
+         "If superiority was prespecified"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       12,
+       13
+      ],
+      "caption": "Check the margin and the analysis population (ITT and per protocol) before accepting the claim."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A randomized trial reports a hazard ratio for stroke of 0.82 (95% CI 0.65 to 1.04) for a new anticoagulant versus warfarin. What is the best interpretation?",
+      "options": [
+       "The CI excludes the null, so the drug is superior",
+       "The result is not statistically significant, and the data are compatible with a large benefit or a small harm: inconclusive",
+       "The new drug is proven to reduce stroke by 18%",
+       "The p-value must be below 0.05 because the HR is below 1",
+       "The new drug is no better than warfarin"
+      ],
+      "a": 1,
+      "why": "The CI includes 1 (null), so p is above 0.05. The CI runs from a 35% reduction to a 4% increase: compatible with benefit and with a small harm, so the trial is inconclusive, not negative. {1, 5}",
+      "cite": [
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A trial of a drug reports ARR 3% for stroke (95% CI -1% to 7%). Which NNT statement is correct?",
+      "options": [
+       "NNT is -100",
+       "NNT is 33 and its CI extends through infinity: NNTH 100 to infinity to NNTB 14",
+       "NNT cannot be calculated from an ARR",
+       "NNT is 33 with 95% CI 14 to 100",
+       "NNT is 3 with CI 1 to 7"
+      ],
+      "a": 1,
+      "why": "1 / 0.03 = 33. The ARR CI crosses zero, so the NNT CI is described as NNTH 100 to infinity to NNTB 14. {3}",
+      "cite": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Common mistakes",
+   "blocks": [
+    {
+     "ul": [
+      "**Treating the CI as the range of patient values** {2}",
+      [
+       "That is the SD or a prediction interval"
+      ],
+      "**Saying the CI has a 95% chance of containing the truth**",
+      [
+       "Strictly a property of the method, not of one interval {6}",
+       "Fine as a working statement for readers; avoid in exams"
+      ],
+      "**Concluding \"no effect\" when the CI includes the null** {1, 7}",
+      [
+       "A wide CI means uncertainty, not absence of effect"
+      ],
+      "**Using overlap of two CIs as a test** {15, 16}",
+      [
+       "Non-overlap implies a significant difference",
+       "Overlap does not rule out a significant difference",
+       "Check the CI of the difference"
+      ],
+      "**Wald CI for small or extreme proportions** {8, 9, 10}",
+      [
+       "Can give limits below 0 or above 1",
+       "Use Wilson, Agresti-Coull or exact"
+      ],
+      "**Many outcomes, many subgroups**",
+      [
+       "Some 95% CIs will miss the truth by chance",
+       "Look for prespecified, adjusted analyses"
+      ],
+      "**Ignoring bias**",
+      [
+       "A CI describes random error only; bias, confounding and poor design are not reduced by a narrow interval"
+      ],
+      "**Dropping the level**",
+      [
+       "99% and 90% CIs are different from 95% CIs; read the label"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Asked at 3 am whether a trial 'showed benefit': read the point estimate and both CI limits, not just the p-value."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Use in pharmacy practice",
+   "blocks": [
+    {
+     "h": "Drug information and appraisal"
+    },
+    {
+     "ul": [
+      "**When answering a question about a trial** (see [[evaluating randomized controlled trials]])",
+      [
+       "Identify the primary outcome and the comparison",
+       "Note the effect estimate and its 95% CI",
+       "Compare the CI with a clinically important difference",
+       "State precision and limits in plain words to the requester"
+      ],
+      "**Meta-analysis** (see [[forest plot]])",
+      [
+       "Each study has a CI; the diamond is the pooled CI",
+       "Heterogeneity widens the random-effects CI"
+      ],
+      "**Safety**",
+      [
+       "Rare events: wide CIs; use the rule of three for zero events {11}",
+       "Report rates with Wilson or exact limits"
+      ]
+     ]
+    },
+    {
+     "h": "Bioequivalence"
+    },
+    {
+     "ul": [
+      "Generic and brand products are compared on AUC and Cmax",
+      "Ratio of geometric means, with a 90% CI, must lie inside 80.00 to 125.00%",
+      "Narrow-therapeutic-index drugs have tighter limits in some regions (see [[bioavailability and bioequivalence]])"
+     ]
+    },
+    {
+     "h": "Pharmacoeconomics"
+    },
+    {
+     "ul": [
+      "Incremental cost-effectiveness ratios are ratios of two uncertain numbers",
+      "Bootstrap gives uncertainty; the cost-effectiveness acceptability curve is more useful than a CI",
+      "Check the willingness-to-pay threshold used"
+     ]
+    },
+    {
+     "h": "Counselling and communication"
+    },
+    {
+     "ul": [
+      "Say what is known: 'On average X, plausibly between A and B'",
+      "Say what the study cannot tell: individual response",
+      "Avoid claims of certainty or of no difference when the CI is wide"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A new antibiotic caused no serious adverse events in 60 treated patients. What is the best approximate upper 95% limit for the true event rate?",
+      "options": [
+       "About 1%",
+       "0%",
+       "About 20%",
+       "Cannot be estimated",
+       "About 5% (3 / 60)"
+      ],
+      "a": 4,
+      "why": "Zero events do not mean zero risk. The rule of three gives an upper 95% bound of about 3 / n = 5%. {11}",
+      "cite": [
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key readings and controversies",
+   "blocks": [
+    {
+     "h": "Key readings {1, 5, 17}"
+    },
+    {
+     "ul": [
+      "**Estimation over testing**",
+      [
+       "Gardner and Altman argued in 1986 that medical papers should report CIs rather than only p-values {1}",
+       "Rothman's 1978 paper made the same case early {18}"
+      ],
+      "**Misinterpretation**",
+      [
+       "Greenland et al. list common errors in reading p-values, CIs and power {5}",
+       "The American Statistical Association statement says no single index should decide conclusions {7}"
+      ],
+      "**Proportions**",
+      [
+       "Brown, Cai and DasGupta and Newcombe compared methods and showed the Wald interval's problems {8, 10}",
+       "Agresti and Coull proposed a simple fix {9}"
+      ],
+      "**Reporting**",
+      [
+       "CONSORT requires effect sizes with CIs {14}",
+       "The non-inferiority extension requires the margin and its justification {12}"
+      ]
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Frequentist CI versus Bayesian credible interval**",
+      [
+       "Many clinicians read a CI as a probability statement {6}",
+       "Credible intervals give that reading but need a prior"
+      ],
+      "**Dichotomizing at p = 0.05 or 'CI excludes null'** {7, 17}",
+      [
+       "Encourages false certainty",
+       "Many journals advise graded wording"
+      ],
+      "**Non-inferiority margins**",
+      [
+       "Margin choice drives the conclusion",
+       "Per-protocol bias can favor non-inferiority {12, 13}"
+      ],
+      "**Overlap rules**",
+      [
+       "Several authors give 'inference by eye' guidance, but exact rules need care {15, 16}"
+      ]
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "95% CI formula (mean)",
+        "Mean +/- t x SD / square root of n"
+       ],
+       [
+        "Critical values",
+        "90%: 1.645; 95%: 1.96; 99%: 2.576"
+       ],
+       [
+        "Four times the sample size",
+        "Halves the CI width"
+       ],
+       [
+        "CI of a ratio (RR, OR, HR)",
+        "Calculated on the log scale; asymmetric"
+       ],
+       [
+        "Null value for a difference",
+        "0"
+       ],
+       [
+        "Null value for a ratio",
+        "1"
+       ],
+       [
+        "95% CI excludes the null",
+        "p below 0.05 (same method)"
+       ],
+       [
+        "CI includes the null",
+        "Data compatible with no effect; not proof of none"
+       ],
+       [
+        "Wide CI",
+        "Imprecise; small or variable study"
+       ],
+       [
+        "NNT CI",
+        "Invert ARR limits; ARR CI crossing 0 gives NNTH to infinity to NNTB"
+       ],
+       [
+        "Zero events in n patients",
+        "Upper 95% limit about 3 / n"
+       ],
+       [
+        "Non-inferiority",
+        "Upper limit of the harm side below the margin"
+       ],
+       [
+        "Bioequivalence",
+        "90% CI of the GMR within 80 to 125%"
+       ],
+       [
+        "SD vs SEM",
+        "SD = spread of patients; SEM = precision of mean"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       11,
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^CI = estimate +/- critical value x SE; z = 1.96 for 95%.^^ {2}",
+      "^^Ratios: 95% CI that includes 1 is not significant; differences: includes 0.^^ {1}",
+      "CI width falls with larger n, lower variability and lower confidence level {2}",
+      "Wide CI means imprecision, not proof of no effect {1, 5}",
+      "NNT CI is the inverted ARR CI; if ARR CI includes 0, NNT CI passes through infinity {3}",
+      "Non-inferiority: compare the CI limit with the prespecified margin {12}",
+      "Bioequivalence uses the 90% CI of the geometric mean ratio, 80 to 125%",
+      "SD describes data; SEM and CI describe the estimate {2}",
+      "Overlapping CIs do not prove no difference {15, 16}"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "BPS and NAPLEX often give a ratio with a CI: decide significance from whether the interval contains 1 and judge importance from the limits."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Gardner MJ, Altman DG. Confidence intervals rather than P values: estimation rather than hypothesis testing. *Br Med J (Clin Res Ed)*. 1986;292:746-750.",
+   "doi": "10.1136/bmj.292.6522.746",
+   "title": "Confidence intervals rather than P values",
+   "source": "BMJ · 1986"
+  },
+  {
+   "text": "Altman DG, Bland JM. Standard deviations and standard errors. *BMJ*. 2005;331:903.",
+   "doi": "10.1136/bmj.331.7521.903",
+   "title": "Standard deviations and standard errors",
+   "source": "BMJ · 2005"
+  },
+  {
+   "text": "Altman DG. Confidence intervals for the number needed to treat. *BMJ*. 1998;317:1309-1312.",
+   "doi": "10.1136/bmj.317.7168.1309",
+   "title": "CI for the NNT",
+   "source": "BMJ · 1998"
+  },
+  {
+   "text": "Cook RJ, Sackett DL. The number needed to treat: a clinically useful measure of treatment effect. *BMJ*. 1995;310:452-454.",
+   "doi": "10.1136/bmj.310.6977.452",
+   "title": "Number needed to treat",
+   "source": "BMJ · 1995"
+  },
+  {
+   "text": "Greenland S, Senn SJ, Rothman KJ, et al. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. *Eur J Epidemiol*. 2016;31:337-350.",
+   "doi": "10.1007/s10654-016-0149-3",
+   "title": "Guide to misinterpretations",
+   "source": "Eur J Epidemiol · 2016"
+  },
+  {
+   "text": "Morey RD, Hoekstra R, Rouder JN, Lee MD, Wagenmakers EJ. The fallacy of placing confidence in confidence intervals. *Psychon Bull Rev*. 2016;23:103-123.",
+   "doi": "10.3758/s13423-015-0947-8",
+   "title": "Fallacy of placing confidence in CIs",
+   "source": "Psychon Bull Rev · 2016"
+  },
+  {
+   "text": "Wasserstein RL, Lazar NA. The ASA statement on p-values: context, process, and purpose. *Am Stat*. 2016;70:129-133.",
+   "doi": "10.1080/00031305.2016.1154108",
+   "title": "ASA statement on p-values",
+   "source": "Am Stat · 2016"
+  },
+  {
+   "text": "Brown LD, Cai TT, DasGupta A. Interval estimation for a binomial proportion. *Stat Sci*. 2001;16:101-133.",
+   "doi": "10.1214/ss/1009213286",
+   "title": "Binomial interval estimation",
+   "source": "Stat Sci · 2001"
+  },
+  {
+   "text": "Agresti A, Coull BA. Approximate is better than \"exact\" for interval estimation of binomial proportions. *Am Stat*. 1998;52:119-126.",
+   "doi": "10.1080/00031305.1998.10480550",
+   "title": "Approximate is better than exact",
+   "source": "Am Stat · 1998"
+  },
+  {
+   "text": "Newcombe RG. Two-sided confidence intervals for the single proportion: comparison of seven methods. *Stat Med*. 1998;17:857-872.",
+   "doi": "10.1002/(SICI)1097-0258(19980430)17:8<857::AID-SIM777>3.0.CO;2-E",
+   "title": "Seven methods for a single proportion",
+   "source": "Stat Med · 1998"
+  },
+  {
+   "text": "Hanley JA, Lippman-Hand A. If nothing goes wrong, is everything all right? Interpreting zero numerators. *JAMA*. 1983;249:1743-1745.",
+   "doi": "10.1001/jama.1983.03330370053031",
+   "title": "Zero numerators",
+   "source": "JAMA · 1983"
+  },
+  {
+   "text": "Piaggio G, Elbourne DR, Pocock SJ, Evans SJ, Altman DG; CONSORT Group. Reporting of noninferiority and equivalence randomized trials: extension of the CONSORT 2010 statement. *JAMA*. 2012;308:2594-2604.",
+   "doi": "10.1001/jama.2012.87802",
+   "title": "CONSORT extension for non-inferiority",
+   "source": "JAMA · 2012"
+  },
+  {
+   "text": "Jones B, Jarvis P, Lewis JA, Ebbutt AF. Trials to assess equivalence: the importance of rigorous methods. *BMJ*. 1996;313:36-39.",
+   "doi": "10.1136/bmj.313.7048.36",
+   "title": "Trials to assess equivalence",
+   "source": "BMJ · 1996"
+  },
+  {
+   "text": "Schulz KF, Altman DG, Moher D; CONSORT Group. CONSORT 2010 statement: updated guidelines for reporting parallel group randomised trials. *BMJ*. 2010;340:c332.",
+   "doi": "10.1136/bmj.c332",
+   "title": "CONSORT 2010",
+   "source": "BMJ · 2010"
+  },
+  {
+   "text": "Cumming G, Finch S. Inference by eye: confidence intervals and how to read pictures of data. *Am Psychol*. 2005;60:170-180.",
+   "doi": "10.1037/0003-066X.60.2.170",
+   "title": "Inference by eye",
+   "source": "Am Psychol · 2005"
+  },
+  {
+   "text": "Schenker N, Gentleman JF. On judging the significance of differences by examining the overlap between confidence intervals. *Am Stat*. 2001;55:182-186.",
+   "doi": "10.1198/000313001317097960",
+   "title": "Overlap of confidence intervals",
+   "source": "Am Stat · 2001"
+  },
+  {
+   "text": "Sterne JAC, Davey Smith G. Sifting the evidence: what's wrong with significance tests? *BMJ*. 2001;322:226-231.",
+   "doi": "10.1136/bmj.322.7280.226",
+   "title": "What's wrong with significance tests",
+   "source": "BMJ · 2001"
+  },
+  {
+   "text": "Rothman KJ. A show of confidence. *N Engl J Med*. 1978;299:1362-1363.",
+   "doi": "10.1056/NEJM197812142992410",
+   "title": "A show of confidence",
+   "source": "N Engl J Med · 1978"
+  }
+ ],
+ "glossary": {
+  "confidence interval": [
+   "Confidence interval (CI)",
+   "Range of values for a population parameter that is compatible with the data at a stated confidence level.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "confidence level": [
+   "Confidence level",
+   "The long-run proportion of intervals, built by the same method, that would contain the true value (for example 95%).",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "point estimate": [
+   "Point estimate",
+   "Single best value from the sample, such as a mean or risk ratio.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "standard error": [
+   "Standard error (SE)",
+   "Standard deviation of an estimate across repeated samples; SEM = SD / square root of n.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "standard deviation": [
+   "Standard deviation (SD)",
+   "Spread of individual values around the mean.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "margin of error": [
+   "Margin of error",
+   "Half-width of the CI: critical value x SE.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "t distribution": [
+   "t distribution",
+   "Heavier-tailed distribution used for means when the SD is estimated, especially in small samples.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "null value": [
+   "Null value",
+   "The value meaning no effect: 0 for differences, 1 for ratios.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "hypothesis testing and p-values": [
+   "Hypothesis testing and p-values",
+   "How p-values, alpha and errors work; CIs give the same information plus magnitude.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "descriptive statistics for pharmacists": [
+   "Descriptive statistics for pharmacists",
+   "Mean, median, SD, IQR and how to summarize data.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "relative risk": [
+   "Relative risk (risk ratio)",
+   "Risk in the treated group divided by risk in the control group; CI is built on the log scale.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "hazard ratio": [
+   "Hazard ratio (HR)",
+   "Ratio of event rates over time in survival analysis.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "odds ratio": [
+   "Odds ratio (OR)",
+   "Ratio of odds of an event between groups; CI built on the log scale.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "absolute risk reduction": [
+   "Absolute risk reduction (ARR)",
+   "Difference in event rates between control and treatment.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "number needed to treat": [
+   "Number needed to treat (NNT)",
+   "1 / ARR; patients to treat for one extra good outcome.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "non-inferiority margin": [
+   "Non-inferiority margin",
+   "Largest loss of efficacy judged acceptable; set before the trial.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "bioequivalence": [
+   "Bioequivalence",
+   "Similar rate and extent of absorption; judged by the 90% CI of the geometric mean ratio.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "bioavailability and bioequivalence": [
+   "Bioavailability and bioequivalence",
+   "Measuring exposure and comparing products.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "minimal clinically important difference": [
+   "Minimal clinically important difference (MCID)",
+   "Smallest change patients would view as worthwhile.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "prediction interval": [
+   "Prediction interval",
+   "Range expected to contain a new individual observation; wider than the CI for the mean.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "wilson interval": [
+   "Wilson score interval",
+   "CI for a proportion that behaves better than the simple Wald formula for small n or extreme proportions.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "bootstrap": [
+   "Bootstrap",
+   "Resampling method to build CIs without distribution assumptions.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "forest plot": [
+   "Forest plot",
+   "Meta-analysis graph: study estimates with CIs and a pooled diamond.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "evaluating randomized controlled trials": [
+   "Evaluating randomized controlled trials",
+   "Appraising trial design, bias and results.",
+   "Pharmacy › Drug information and literature evaluation"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "CI",
+  "95% CI",
+  "Confidence limits",
+  "Margin of error",
+  "Interval estimate"
+ ]
+}

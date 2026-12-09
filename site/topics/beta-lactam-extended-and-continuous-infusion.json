@@ -1,0 +1,439 @@
+{
+  "title": "Beta-lactam pharmacokinetics: extended and continuous infusion optimization",
+  "aliases": [
+    "Prolonged-infusion beta-lactams",
+    "Extended infusion piperacillin-tazobactam",
+    "Continuous infusion meropenem",
+    "fT>MIC optimization"
+  ],
+  "category": [
+    "Pharmacy",
+    "Infectious diseases and antimicrobial stewardship"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Beta-lactam antibiotics|beta-lactam]] exhibit ==time-dependent bactericidal activity==, meaning clinical and microbiologic efficacy is driven by the percentage of the dosing interval during which unbound (free) drug concentrations remain above the pathogen's minimum inhibitory concentration ([[%fT>MIC|ft-mic]]) {1, 5}."
+        },
+        {
+          "p": "In critically ill patients with sepsis or septic shock, capillary leak, aggressive fluid resuscitation, and [[augmented renal clearance|arc]] rapidly deplete beta-lactam serum levels during standard 30-minute intermittent infusions, causing subtherapeutic exposure against high-MIC gram-negative pathogens such as *Pseudomonas aeruginosa* {1, 5}."
+        },
+        {
+          "p": "Prolonging the infusion duration — either via ==extended infusion== (typically 3–4 hours) or ==continuous infusion== (24 hours) preceded by an immediate full-dose intravenous loading bolus — maximizes %fT>MIC without increasing total daily dose {1, 2, 3}."
+        },
+        {
+          "p": "A 2024 *JAMA* systematic review and Bayesian meta-analysis of 18 randomized clinical trials (n = 9,108, including BLING III and MERCY) demonstrated that prolonged beta-lactam infusions reduce 90-day all-cause mortality (RR 0.86) and improve clinical cure (RR 1.16) in adults with sepsis or septic shock {2, 3, 4}."
+        },
+        {
+          "mindmap": {
+            "root": "Prolonged Beta-Lactams",
+            "nodes": [
+              {
+                "t": "PK/PD rationale",
+                "s": "pathophysiology",
+                "c": [
+                  "Time-dependent: %fT>MIC",
+                  "ICU target: 100% fT>1–4×MIC",
+                  "Counters ARC & ↑ Vd"
+                ]
+              },
+              {
+                "t": "Patient selection",
+                "s": "indications",
+                "c": [
+                  "Sepsis & septic shock",
+                  "High-MIC gram-negatives",
+                  "Augmented renal clearance"
+                ]
+              },
+              {
+                "t": "Dosing & loading",
+                "s": "management",
+                "c": [
+                  "Always give IV loading dose",
+                  "Extended: 3–4 h infusions",
+                  "Continuous: 24 h infusion"
+                ]
+              },
+              {
+                "t": "Stability & Y-site",
+                "s": "administration",
+                "c": [
+                  "Meropenem room-temp limit",
+                  "Dedicated lumen vs Y-site",
+                  "Never delay first dose"
+                ]
+              },
+              {
+                "t": "Trial evidence",
+                "s": "evidence",
+                "c": [
+                  "BLING III (JAMA 2024)",
+                  "MERCY (JAMA 2023)",
+                  "Meta-analysis RR 0.86"
+                ]
+              },
+              {
+                "t": "Safety & TDM",
+                "s": "safety",
+                "c": [
+                  "Cefepime neurotoxicity",
+                  "Renal dose adjustments",
+                  "Beta-lactam TDM if available"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pathophysiology",
+      "title": "PK/PD rationale and critical-illness alterations",
+      "blocks": [
+        {
+          "ul": [
+            "**Time-dependent killing ([[%fT>MIC|ft-mic]]):** Beta-lactams covalently acylate penicillin-binding proteins (PBPs); bactericidal rate saturates around 4–5× MIC, so higher peak concentrations add minimal extra killing, whereas keeping unbound concentration above the MIC maximizes bacterial eradication {1}.",
+            "**Class-specific minimum bactericidal %fT>MIC targets (non-critically ill)**",
+            [
+              "**Carbapenems:** ≥ 40% fT>MIC",
+              "**Penicillins (e.g., piperacillin-tazobactam):** ≥ 50% fT>MIC",
+              "**Cephalosporins (e.g., cefepime, ceftazidime):** ≥ 60–70% fT>MIC"
+            ],
+            "**Critically ill / septic shock target:** International consensus guidelines favor ==100% fT>MIC== (and often 100% fT>4×MIC to suppress resistance emergence) in severe sepsis, ICU pneumonia, and immunocompromised hosts {1}.",
+            "**Why standard 30-minute infusions fail in the ICU**",
+            [
+              "**Expanded volume of distribution (Vd):** Endothelial capillary leak and crystalloid resuscitation dilute hydrophilic beta-lactams.",
+              "**[[Augmented renal clearance|arc]] (CrCl > 130 mL/min):** Common in younger trauma, burn, and sepsis patients → accelerates glomerular elimination of renally cleared beta-lactams {1}."
+            ]
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 220\" width=\"600\" role=\"img\" aria-label=\"Comparison of free beta-lactam serum concentrations during intermittent versus prolonged infusion relative to pathogen MIC\"><line x1=\"54\" y1=\"182\" x2=\"568\" y2=\"182\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"54\" y1=\"22\" x2=\"54\" y2=\"182\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"310\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\">Time across dosing interval (hours)</text><text x=\"16\" y=\"104\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\" transform=\"rotate(-90 16 104)\">Free drug conc</text><line x1=\"54\" y1=\"122\" x2=\"568\" y2=\"122\" stroke=\"#dc2626\" stroke-dasharray=\"5 4\" stroke-width=\"1.6\"/><text x=\"460\" y=\"116\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Pathogen MIC</text><g data-tip=\"**Intermittent 30-min infusion (orange):** High unnecessary peak followed by rapid drop below MIC in the second half of the interval.\"><path d=\"M 54 176 L 82 34 Q 130 108 210 148 T 310 174 L 338 34 Q 386 108 466 148 T 560 174\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.4\" stroke-dasharray=\"6 3\"/><text x=\"92\" y=\"42\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Intermittent (30 min): drops &lt; MIC</text></g><g data-tip=\"**Extended 4-hour infusion (blue):** Sustains unbound concentrations above MIC throughout the dosing interval.\"><path d=\"M 54 166 L 160 72 Q 235 92 310 112 L 416 72 Q 490 92 560 112\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"172\" y=\"64\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Extended infusion (3–4 h): high %fT&gt;MIC</text></g><g data-tip=\"**Continuous infusion after loading bolus (green):** Maintains steady free concentration constantly above MIC (100% fT&gt;MIC).\"><path d=\"M 54 172 L 76 62 L 106 88 L 560 88\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2.6\"/><text x=\"336\" y=\"81\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Continuous (+ loading bolus)</text></g></svg>",
+            "caption": "Schematic unbound beta-lactam concentration-time profiles comparing intermittent 30-minute infusion against extended (3–4 h) and continuous infusions relative to pathogen MIC {1}.",
+            "credit": "Original DrKard diagram",
+            "hint": "Hover or tap each curve to compare time above MIC"
+          }
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Beta-lactams are time-dependent, not peak-dependent. Shooting the serum level to 20× MIC for 30 minutes and then letting it fall below MIC for 4 hours allows bacteria to regrow — flattening the curve via a 3–4 hour or 24-hour infusion keeps levels continuously above MIC {1}."
+          }
+        },
+        {
+          "ul": [
+            "**Pharmacodynamic mechanism:** Unlike aminoglycosides and fluoroquinolones, most beta-lactams (except carbapenems against some gram-negatives) have minimal post-antibiotic effect against gram-negative bacilli, so bacterial regrowth resumes rapidly once free concentrations drop below the MIC {1}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indications",
+      "title": "Patient selection and guideline recommendations",
+      "blocks": [
+        {
+          "ul": [
+            "**Strongest clinical benefit (Surviving Sepsis Campaign 2021 & 2023 International Consensus Guidelines):** Critically ill adults with ==sepsis or septic shock==, severe hospital-acquired/ventilator-associated pneumonia, febrile neutropenia, and infections caused by elevated-MIC gram-negative bacilli (especially *Pseudomonas aeruginosa* and *Acinetobacter*) {1, 5}.",
+            "**Non-critically ill patients:** Extended infusion (3–4 h) is reasonable for high-MIC gram-negative infections or institutional standardization, though mortality benefit is most pronounced in severely ill ICU cohorts {1, 3}.",
+            "**Agents best suited for prolonged infusion:** Short-half-life antipseudomonal beta-lactams — ==piperacillin-tazobactam, cefepime, meropenem, and ceftazidime== (agents with long half-lives like ceftriaxone or ertapenem do not require prolonged infusion) {1}."
+          ],
+          "lv": [
+            "ck",
+            "res"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "Standardized prolonged-infusion dosing and loading protocol",
+      "blocks": [
+        {
+          "table": {
+            "title": "Common adult prolonged-infusion beta-lactam regimens (normal renal function)",
+            "label": "Agent",
+            "cols": [
+              "Mandatory IV loading dose",
+              "Extended infusion (3–4 h)",
+              "Continuous infusion (24 h)"
+            ],
+            "rows": [
+              {
+                "label": "Piperacillin-tazobactam",
+                "cells": [
+                  "4.5 g IV over 30 min",
+                  "4.5 g IV over 4 h q8h (or q6h in severe shock/ARC)",
+                  "13.5–18 g/day continuous IV (e.g., 4.5 g over 6–8 h bags) {1, 2}"
+                ]
+              },
+              {
+                "label": "Cefepime",
+                "cells": [
+                  "2 g IV over 30 min",
+                  "2 g IV over 3–4 h q8h",
+                  "4–6 g/day continuous IV {1}"
+                ]
+              },
+              {
+                "label": "Meropenem",
+                "cells": [
+                  "1–2 g IV over 30 min",
+                  "1 g (or 2 g CNS/high MIC) IV over 3 h q8h",
+                  "3–6 g/day continuous IV (replace bag q6–8h for stability!) {1, 2, 4}"
+                ]
+              },
+              {
+                "label": "Ceftazidime",
+                "cells": [
+                  "2 g IV over 30 min",
+                  "2 g IV over 3–4 h q8h",
+                  "4–6 g/day continuous IV {1}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**NEVER omit the loading dose:** Starting a continuous or 4-hour infusion without an initial 30-minute full-dose bolus delays attainment of therapeutic concentrations in septic shock — the first dose must ALWAYS infuse over 30 minutes (or per local rapid-start protocol), followed immediately by the prolonged infusion {1, 5}.",
+            "**Renal adjustment rule:** Prolonged infusion improves %fT>MIC but does NOT eliminate renal accumulation; adjust total daily dose for CrCl < 50 mL/min and during CRRT per institutional PK guidelines {1}."
+          ]
+        },
+        {
+          "ul": [
+            "**Intern order-verification checklist:** Verify (1) an immediate STAT 30-minute loading dose is ordered before the first extended/continuous bag, (2) bag hang-time does not exceed room-temperature chemical stability, and (3) renal function is checked daily to prevent neurotoxicity {1}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "administration",
+      "title": "Pharmaceutical stability, IV access, and compatibility",
+      "blocks": [
+        {
+          "ul": [
+            "**Room-temperature stability limits (critical pharmacy constraint)**",
+            [
+              "**Meropenem:** Limited room-temperature stability (typically ==4–8 hours== depending on concentration and diluent — 0.9% NaCl is more stable than D5W); continuous meropenem requires preparing multiple bags per 24 h (e.g., 1 g q8h or 500 mg q4–6h) rather than a single 24-hour bag {1, 4}.",
+              "**Piperacillin-tazobactam and cefepime:** Generally stable for 24 hours at room temperature (verify manufacturer-specific product labeling and concentration limits) {1}."
+            ],
+            "**IV line access and Y-site compatibility:** Continuous infusions occupy a dedicated IV lumen; when vascular access is limited, extended 3–4 hour infusions free the line between doses for incompatible drugs (e.g., vancomycin, aminoglycosides, phenytoin, amiodarone) {1}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Meropenem degrades faster at higher concentrations and in dextrose (D5W) at room temperature. Always compound prolonged-infusion meropenem in **0.9% sodium chloride** and split continuous daily doses into 6- to 8-hour bags to preserve potency {1, 4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Toxicity surveillance and therapeutic drug monitoring",
+      "blocks": [
+        {
+          "ul": [
+            "**Cefepime-induced neurotoxicity:** Presents as encephalopathy, myoclonus, aphasia, or nonconvulsive status epilepticus — strongly linked to renal impairment and excessive unbound trough concentrations (> 20–22 mg/L); reduce dose or switch agent immediately if neurotoxicity is suspected {1}.",
+            "**Piperacillin-tazobactam + vancomycin nephrotoxicity:** Concomitant use is associated with higher observed serum creatinine elevations; monitor renal function daily and prefer cefepime or meropenem when clinically appropriate.",
+            "**Beta-lactam TDM:** Where liquid chromatography-tandem mass spectrometry (LC-MS/MS) assays are available, consensus guidelines support beta-lactam TDM in critically ill patients with extreme renal fluctuations, CRRT, ECMO, or obesity to confirm target attainment without neurotoxicity {1}."
+          ]
+        },
+        {
+          "ul": [
+            "**On-call escalation:** If a septic shock patient develops sudden confusion, asterixis, or unexplained rhythmic twitching on day 3–4 of high-dose cefepime with worsening AKI, suspect ==cefepime neurotoxicity== — hold cefepime, request EEG if nonconvulsive status epilepticus is possible, and transition to an alternative antipseudomonal beta-lactam {1}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "Never delay the first antimicrobial dose in septic shock waiting for a dedicated continuous-infusion lumen — give a full 30-minute IV loading bolus immediately, then transition to prolonged infusion {1, 5}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "Landmark randomized trials and meta-analysis",
+      "blocks": [
+        {
+          "ul": [
+            "**MERCY trial (Monti et al., JAMA 2023, n = 607):** Double-blind RCT comparing continuous vs intermittent meropenem in ICU sepsis; no statistically significant difference in the composite of 28-day mortality and emergence of resistant bacteria (47% vs 49%; RR 0.96, p = 0.60) {4}.",
+            "**BLING III trial (Dulhunty et al., JAMA 2024, n = 7,031):** Largest international RCT (104 ICUs) comparing continuous vs intermittent piperacillin-tazobactam or meropenem in sepsis; 90-day mortality was 24.9% vs 26.8% (OR 0.91, 95% CI 0.81–1.01, p = 0.08), with significantly higher clinical cure (55.7% vs 50.0%, +5.7%) {2}.",
+            "**2024 JAMA Bayesian Meta-Analysis (Abdul-Aziz et al., 18 RCTs, n = 9,108):** Pooling BLING III, MERCY, and 16 prior RCTs showed prolonged beta-lactam infusions significantly reduced 90-day mortality (RR 0.86, 95% CrI 0.72–0.98; 99.1% posterior probability of benefit), lowered ICU mortality (RR 0.84), and improved clinical cure (RR 1.16) {3}."
+          ],
+          "lv": [
+            "board",
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Primary PK/PD efficacy index for beta-lactam antibiotics",
+                "Time unbound concentration remains above MIC (%fT>MIC) {1}"
+              ],
+              [
+                "First step before starting any prolonged/continuous beta-lactam infusion",
+                "Administer a full-dose IV loading bolus over 30 minutes {1, 5}"
+              ],
+              [
+                "Key stability limitation of continuous-infusion meropenem",
+                "Room-temperature stability ~4–8 h in 0.9% NaCl → replace bags q6–8h {1, 4}"
+              ],
+              [
+                "BLING III (2024) + JAMA meta-analysis (n = 9,108) outcome in sepsis",
+                "Reduced 90-day mortality (RR 0.86) and higher clinical cure (RR 1.16) {2, 3}"
+              ],
+              [
+                "Patient with CrCl 160 mL/min and septic shock on intermittent cefepime",
+                "Augmented renal clearance (ARC) → switch to prolonged infusion {1}"
+              ],
+              [
+                "New encephalopathy & myoclonus on cefepime with AKI",
+                "Cefepime-induced neurotoxicity → hold/switch beta-lactam {1}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Beta-lactams are time-dependent (%fT>MIC)^^ — prolonged infusions maximize time above MIC without increasing daily dose {1}.",
+            "^^Always administer an initial 30-minute IV loading dose^^ before starting extended or continuous infusion in sepsis {1, 5}.",
+            "^^Meropenem has short room-temperature stability (4–8 h)^^ and must be compounded in 0.9% NaCl with frequent bag exchanges for continuous infusion {1, 4}.",
+            "^^Pooled RCT evidence (JAMA 2024, n = 9,108)^^ shows lower 90-day mortality (RR 0.86) and higher clinical cure (RR 1.16) with prolonged infusions in sepsis {2, 3}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A 42-year-old trauma patient in the ICU with septic shock due to Pseudomonas aeruginosa (meropenem MIC 2 mg/L) has a measured CrCl of 155 mL/min. Which meropenem administration strategy best optimizes PK/PD target attainment?",
+            "options": [
+              "Meropenem 500 mg IV over 30 minutes every 8 hours",
+              "Meropenem 1 g IV loading dose over 30 minutes, followed by 1 g IV over 3 hours every 8 hours (or continuous infusion with 6–8 h bag changes)",
+              "Meropenem 3 g IV as a single 24-hour bag diluted in D5W without a loading dose",
+              "Switch to oral ciprofloxacin 500 mg twice daily"
+            ],
+            "a": 1,
+            "why": "Augmented renal clearance (CrCl > 130 mL/min) and elevated MIC risk subtherapeutic %fT>MIC with 30-minute infusions. Giving an immediate loading bolus followed by extended (3 h) or stability-compliant continuous infusion in 0.9% NaCl maximizes %fT>MIC. Meropenem is NOT stable for 24 hours in D5W.",
+            "cite": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: While BLING III alone narrowly missed conventional frequentist significance for 90-day mortality (p = 0.08), the companion 2024 JAMA Bayesian meta-analysis across 18 RCTs (n = 9,108) demonstrated a **99.1% posterior probability** of lower 90-day mortality with prolonged beta-lactam infusions {2, 3}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Hong LT, Downes KJ, FakhriRavari A, et al. International consensus recommendations for the use of prolonged-infusion beta-lactam antibiotics: endorsed by ACCP, BIDMC, ESCMID, IDSA, ISAP, SCCM, and SIDP. *Pharmacotherapy*. 2023;43(8):740–777.",
+      "doi": "10.1002/phar.2842",
+      "title": "International Consensus Recommendations for Prolonged-Infusion Beta-Lactams",
+      "source": "Pharmacotherapy · 2023"
+    },
+    {
+      "text": "Dulhunty JM, Brett SJ, De Waele JJ, et al. Continuous vs intermittent β-lactam antibiotic infusions in critically ill patients with sepsis: the BLING III randomized clinical trial. *JAMA*. 2024;332(8):629–637.",
+      "doi": "10.1001/jama.2024.9779",
+      "title": "BLING III Trial: Continuous vs Intermittent Beta-Lactam Infusions",
+      "source": "JAMA · 2024"
+    },
+    {
+      "text": "Abdul-Aziz MH, Hammond NE, Brett SJ, et al. Prolonged vs intermittent infusions of β-lactam antibiotics in adults with sepsis or septic shock: a systematic review and meta-analysis. *JAMA*. 2024;332(8):638–648.",
+      "doi": "10.1001/jama.2024.9803",
+      "title": "Prolonged vs Intermittent Beta-Lactam Infusions Meta-Analysis",
+      "source": "JAMA · 2024"
+    },
+    {
+      "text": "Monti G, Bradić N, Marzaroli M, et al. Continuous vs intermittent meropenem administration in critically ill patients with sepsis: the MERCY randomized clinical trial. *JAMA*. 2023;330(2):141–151.",
+      "doi": "10.1001/jama.2023.10598",
+      "title": "MERCY Trial: Continuous vs Intermittent Meropenem",
+      "source": "JAMA · 2023"
+    },
+    {
+      "text": "Evans L, Rhodes A, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021. *Intensive Care Med*. 2021;47(11):1181–1247.",
+      "doi": "10.1007/s00134-021-06506-y",
+      "title": "Surviving Sepsis Campaign 2021 Guidelines",
+      "source": "Intensive Care Med · 2021"
+    }
+  ],
+  "glossary": {
+    "beta-lactam": [
+      "Beta-lactam antibiotics",
+      "Cell-wall-active antibiotics (penicillins, cephalosporins, carbapenems, monobactams) that inhibit penicillin-binding proteins with time-dependent killing.",
+      "Pharmacy › Antimicrobials"
+    ],
+    "ft-mic": [
+      "%fT>MIC",
+      "Percentage of the dosing interval during which unbound (free) serum antimicrobial concentration exceeds the pathogen's minimum inhibitory concentration.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "arc": [
+      "Augmented renal clearance (ARC)",
+      "Enhanced glomerular filtration (typically CrCl > 130 mL/min) in critically ill patients that accelerates clearance of hydrophilic renally excreted drugs.",
+      "Pharmacy › Critical care"
+    ],
+    "mic": [
+      "Minimum inhibitory concentration (MIC)",
+      "Lowest antimicrobial concentration that inhibits visible growth of a microorganism under standardized broth microdilution testing.",
+      "Pharmacy › Microbiology"
+    ],
+    "crrt": [
+      "Continuous renal replacement therapy (CRRT)",
+      "Slow, continuous extracorporeal blood purification used in hemodynamically unstable ICU patients with acute kidney injury.",
+      "Pharmacy › Critical care"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy article covering beta-lactam %fT>MIC PK/PD, extended and continuous infusion dosing, stability, and BLING III / MERCY / 2024 meta-analysis evidence."
+    }
+  ]
+}

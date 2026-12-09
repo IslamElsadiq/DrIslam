@@ -1,0 +1,569 @@
+{
+  "title": "Carbapenem-resistant Enterobacterales: novel beta-lactam/BLI therapy",
+  "aliases": [
+    "CRE",
+    "Carbapenemase-producing Enterobacterales",
+    "KPC",
+    "NDM",
+    "OXA-48",
+    "Ceftazidime-avibactam",
+    "Meropenem-vaborbactam",
+    "Imipenem-relebactam"
+  ],
+  "category": [
+    "Pharmacy",
+    "Infectious diseases and antimicrobial stewardship"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Carbapenem-resistant Enterobacterales|cre]] (CRE) are Enterobacterales resistant to at least one carbapenem or producing a [[carbapenemase|carbapenemase]] enzyme, representing an urgent global antimicrobial resistance threat associated with high mortality {1, 2}."
+        },
+        {
+          "p": "Optimal pharmacotherapy depends directly on ==rapid phenotypic or genotypic carbapenemase identification== (Ambler Class A [[KPC|kpc]], Class B [[metallo-beta-lactamase|mbl]] such as NDM/VIM/IMP, or Class D [[OXA-48-like|oxa48]]) rather than relying on toxic polymyxin-based regimens {1, 2, 3}."
+        },
+        {
+          "p": "Per IDSA 2024 AMR guidance, ==meropenem-vaborbactam==, ==[[ceftazidime-avibactam|ceftazidime_avibactam]]==, and ==imipenem-cilastatin-relebactam== are preferred first-line agents for KPC-producing CRE; ==ceftazidime-avibactam== is preferred for OXA-48-like CRE; and ==ceftazidime-avibactam PLUS aztreonam== (or ==cefiderocol==) is preferred for MBL-producing (NDM) CRE {1, 3, 4, 5}."
+        },
+        {
+          "p": "Clinical pharmacists play a pivotal role in optimizing extended-infusion beta-lactam pharmacokinetics, coordinating simultaneous Y-site administration of ceftazidime-avibactam plus aztreonam for MBLs, adjusting renal dosing, and reserving polymyxins only as salvage therapy {1, 2, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "CRE Novel BL/BLI Therapy",
+            "nodes": [
+              {
+                "t": "Carbapenemase Classes",
+                "s": "classification",
+                "c": [
+                  "Class A: KPC (serine)",
+                  "Class B: NDM/VIM/IMP (zinc)",
+                  "Class D: OXA-48-like (serine)"
+                ]
+              },
+              {
+                "t": "KPC Regimens",
+                "s": "management",
+                "c": [
+                  "Meropenem-vaborbactam",
+                  "Ceftazidime-avibactam",
+                  "Imipenem-relebactam"
+                ]
+              },
+              {
+                "t": "MBL (NDM) Regimens",
+                "s": "mbl",
+                "c": [
+                  "CAZ-AVI + aztreonam",
+                  "Cefiderocol monotherapy",
+                  "No BLI inhibits zinc MBLs"
+                ]
+              },
+              {
+                "t": "OXA-48-like Regimens",
+                "s": "management",
+                "c": [
+                  "Ceftazidime-avibactam only",
+                  "Vaborbactam/relebactam fail",
+                  "Check cefiderocol backup"
+                ]
+              },
+              {
+                "t": "PK/PD & Dosing",
+                "s": "dosing",
+                "c": [
+                  "Extended infusions (2–3 h)",
+                  "Simultaneous CAZ-AVI + ATM",
+                  "Renal CrCl adjustments"
+                ]
+              },
+              {
+                "t": "Stewardship & Trials",
+                "s": "evidence",
+                "c": [
+                  "CRACKLE & TANGO II win",
+                  "Avoid polymyxin/colistin",
+                  "Watch CAZ-AVI KPC mutants"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "classification",
+      "title": "Ambler classification and molecular mechanisms of CRE",
+      "blocks": [
+        {
+          "ul": [
+            "**Non-carbapenemase-producing CRE:** Carbapenem resistance arising from hyperproduction of ESBL or AmpC beta-lactamases combined with outer membrane porin loss (e.g., OmpK35/36) or efflux pumps; often retains ertapenem resistance while remaining meropenem-susceptible (extended-infusion meropenem may be used if meropenem MIC ≤ 1 mg/L) {1}.",
+            "**Ambler Class A serine carbapenemases ([[KPC|kpc]]):** Most common carbapenemase in the United States and parts of Europe; inhibited by ==avibactam==, ==vaborbactam==, and ==relebactam== (NOT inhibited by clavulanate, sulbactam, or tazobactam) {1, 2}.",
+            "**Ambler Class B [[metallo-beta-lactamases|mbl]] (NDM, VIM, IMP):** Zinc-dependent enzymes that hydrolyze ALL beta-lactams including carbapenems ==EXCEPT monobactams (aztreonam)== and are ==NOT inhibited by any currently approved BLI== (avibactam, vaborbactam, relebactam) {1, 5}.",
+            "**Ambler Class D serine oxacillinases ([[OXA-48-like|oxa48]]):** Weak carbapenemases that spare extended-spectrum cephalosporins (unless co-producing an ESBL); inhibited by ==avibactam==, but ==NOT inhibited by vaborbactam or relebactam== {1, 2}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Why ceftazidime-avibactam PLUS aztreonam works against NDM-producing CRE: Aztreonam is inherently stable against zinc metallo-beta-lactamases (NDM), but NDM isolates almost always co-produce ESBLs or AmpC enzymes that destroy aztreonam. Avibactam protects aztreonam by inhibiting the co-produced ESBL/AmpC enzymes, restoring aztreonam's bactericidal activity {1, 5}."
+          }
+        },
+        {
+          "ul": [
+            "**Structural enzymology:** Avibactam and relebactam are diazabicyclooctane (DBO) non-beta-lactam inhibitors that form reversible covalent adducts with active-site serine residues; vaborbactam is a cyclic boronic acid inhibitor specifically engineered to mimic the tetrahedral transition state of Class A/C serine beta-lactamases (especially KPC), explaining its lower propensity for resistance emergence in KPC producers compared with avibactam {1, 4}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "Carbapenemase-directed novel beta-lactam/BLI selection",
+      "blocks": [
+        {
+          "table": {
+            "title": "IDSA 2024 preferred therapy for serious CRE infections outside the urinary tract",
+            "label": "Carbapenemase / Mechanism",
+            "cols": [
+              "Preferred first-line regimen(s)",
+              "Agents that FAIL (do NOT use)",
+              "Alternative / Notes"
+            ],
+            "rows": [
+              {
+                "label": "[[KPC|kpc]] (Ambler Class A)",
+                "cells": [
+                  "==Meropenem-vaborbactam==, ==[[ceftazidime-avibactam|ceftazidime_avibactam]]==, or ==imipenem-cilastatin-relebactam== {1, 3, 4}",
+                  "Piperacillin-tazobactam, ceftolozane-tazobactam, standard carbapenems {1}",
+                  "Cefiderocol is an alternative; meropenem-vaborbactam may have lower resistance emergence than CAZ-AVI in KPC {1, 4}"
+                ]
+              },
+              {
+                "label": "[[MBL|mbl]] — NDM, VIM, IMP (Ambler Class B)",
+                "cells": [
+                  "==[[Ceftazidime-avibactam|ceftazidime_avibactam]] PLUS aztreonam== OR ==cefiderocol== monotherapy {1, 5}",
+                  "Ceftazidime-avibactam alone, meropenem-vaborbactam, imipenem-relebactam {1}",
+                  "Confirm synergy or cefiderocol susceptibility; eravacycline/tigecycline only for intra-abdominal (avoid in bacteremia/UTI) {1}"
+                ]
+              },
+              {
+                "label": "[[OXA-48-like|oxa48]] (Ambler Class D)",
+                "cells": [
+                  "==[[Ceftazidime-avibactam|ceftazidime_avibactam]]== monotherapy {1}",
+                  "Meropenem-vaborbactam, imipenem-relebactam (neither inhibits OXA-48) {1}",
+                  "Cefiderocol is an alternative if CAZ-AVI is unavailable or resistant {1}"
+                ]
+              },
+              {
+                "label": "Ertapenem-R, Meropenem-S (non-carbapenemase)",
+                "cells": [
+                  "Extended-infusion meropenem (1–2 g IV q8h over 3 h) {1}",
+                  "Ertapenem {1}",
+                  "Preserve novel BL/BLIs if carbapenemase testing is negative {1}"
+                ]
+              }
+            ],
+            "cite": [1, 2, 3, 4, 5]
+          }
+        },
+        {
+          "flow": {
+            "title": "Carbapenemase-guided novel beta-lactam/BLI algorithm for CRE",
+            "cols": 3,
+            "nodes": [
+              {
+                "id": "c1",
+                "r": 1,
+                "c": 1,
+                "w": 3,
+                "k": "start",
+                "t": "Confirmed CRE infection → Run rapid carbapenemase test (PCR or lateral flow)"
+              },
+              {
+                "id": "c2",
+                "r": 2,
+                "c": 1,
+                "w": 1,
+                "k": "dx",
+                "t": "Class A: KPC",
+                "items": [
+                  "Serine carbapenemase",
+                  "Most common in US"
+                ]
+              },
+              {
+                "id": "c3",
+                "r": 2,
+                "c": 2,
+                "w": 1,
+                "k": "warn",
+                "t": "Class B: NDM / VIM / IMP",
+                "items": [
+                  "Zinc metallo-beta-lactamase",
+                  "All BLIs fail alone"
+                ]
+              },
+              {
+                "id": "c4",
+                "r": 2,
+                "c": 3,
+                "w": 1,
+                "k": "dx",
+                "t": "Class D: OXA-48-like",
+                "items": [
+                  "Avibactam active",
+                  "Vabor/relebactam inactive"
+                ]
+              },
+              {
+                "id": "c5",
+                "r": 3,
+                "c": 1,
+                "w": 1,
+                "k": "tx",
+                "t": "Mero-vabor OR CAZ-AVI OR Imi-rel",
+                "items": [
+                  "Monotherapy preferred",
+                  "No routine polymyxin"
+                ]
+              },
+              {
+                "id": "c6",
+                "r": 3,
+                "c": 2,
+                "w": 1,
+                "k": "tx",
+                "t": "CAZ-AVI + Aztreonam OR Cefiderocol",
+                "items": [
+                  "Infuse CAZ-AVI + ATM",
+                  "simultaneously q8h"
+                ]
+              },
+              {
+                "id": "c7",
+                "r": 3,
+                "c": 3,
+                "w": 1,
+                "k": "tx",
+                "t": "Ceftazidime-avibactam",
+                "items": [
+                  "First-line monotherapy",
+                  "Backup: cefiderocol"
+                ]
+              }
+            ],
+            "edges": [
+              ["c1", "c2"],
+              ["c1", "c3"],
+              ["c1", "c4"],
+              ["c2", "c5"],
+              ["c3", "c6"],
+              ["c4", "c7"]
+            ],
+            "cite": [1, 2, 5],
+            "caption": "Molecular carbapenemase identification directs precise selection of novel beta-lactam/BLI therapy per IDSA 2024 AMR guidance {1, 2, 5}."
+          }
+        },
+        {
+          "ul": [
+            "**Uncomplicated CRE cystitis (exception to novel BL/BLIs):** If susceptible, oral nitrofurantoin, TMP-SMX, ciprofloxacin/levofloxacin, or a single dose of an aminoglycoside is preferred to preserve novel beta-lactam/BLI agents {1}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbl",
+      "title": "Metallo-beta-lactamase (NDM) combination strategy and administration",
+      "blocks": [
+        {
+          "ul": [
+            "**Clinical efficacy (Falcone et al., *CID* 2021):** In patients with bloodstream infections caused by MBL-producing Enterobacterales, ==ceftazidime-avibactam plus aztreonam== significantly lowered 30-day mortality compared with other active agents (19.2% vs 44.0%; HR 0.37) and reduced nephrotoxicity {5}.",
+            "**Critical pharmacy administration rule:** Infuse ==ceftazidime-avibactam 2.5 g IV over 3 hours== AND ==aztreonam 2 g IV over 3 hours== ==simultaneously every 8 hours== (via Y-site if compatible per institutional compatibility data, or concurrent separate lumens) so that avibactam continuously shields aztreonam from co-produced ESBLs/AmpC throughout the dosing interval {1}.",
+            "**Emerging aztreonam-avibactam:** Fixed-dose aztreonam-avibactam (approved in Europe/US as a single formulation) streamlines this mechanism without unnecessary ceftazidime exposure {1}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Do NOT add a second agent (such as an aminoglycoside, polymyxin, or tigecycline) to an active novel BL/BLI monotherapy (e.g., meropenem-vaborbactam for KPC) — routine combination therapy increases nephrotoxicity without improving survival once a susceptible novel BL/BLI is chosen {1, 2}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing",
+      "title": "Pharmacokinetics, dosing, and renal adjustments",
+      "blocks": [
+        {
+          "table": {
+            "title": "Standard adult IV dosing and infusion parameters for novel CRE agents (CrCl > 50 mL/min)",
+            "label": "Agent",
+            "cols": [
+              "Standard IV dose & infusion",
+              "Renal adjustment threshold",
+              "Key pharmacy monitoring"
+            ],
+            "rows": [
+              {
+                "label": "[[Ceftazidime-avibactam|ceftazidime_avibactam]]",
+                "cells": [
+                  "2.5 g (2 g/0.5 g) IV q8h over 2 h (3 h when paired with aztreonam) {1}",
+                  "Adjust when CrCl ≤ 50 mL/min; reassess daily in acute kidney injury to avoid underdosing as GFR recovers {1}",
+                  "Neurotoxicity/seizures if overdosed in AKI; watch for emergent KPC-2/KPC-3 Ω-loop mutations {1}"
+                ]
+              },
+              {
+                "label": "Meropenem-vaborbactam",
+                "cells": [
+                  "4 g (2 g/2 g) IV q8h over 3 h {1, 4}",
+                  "Adjust when eGFR < 50 mL/min/1.73 m² {1}",
+                  "Extended 3 h infusion maximizes %fT>MIC; avoid valproic acid (severe drop in valproate levels) {1}"
+                ]
+              },
+              {
+                "label": "Imipenem-cilastatin-relebactam",
+                "cells": [
+                  "1.25 g (500/500/250 mg) IV q6h over 30 min {1}",
+                  "Adjust when CrCl < 90 mL/min (stepwise tiers) {1}",
+                  "Lower seizure threshold than meropenem; avoid valproic acid; active vs KPC and DTR-Pseudomonas {1}"
+                ]
+              },
+              {
+                "label": "Cefiderocol",
+                "cells": [
+                  "2 g IV q8h over 3 h (q6h if CrCl ≥ 120 mL/min augmented renal clearance) {1}",
+                  "Adjust when CrCl < 60 mL/min {1}",
+                  "Siderophore cephalosporin active vs KPC, MBL, and OXA-48; check broth microdilution MIC {1}"
+                ]
+              }
+            ],
+            "cite": [1, 4]
+          }
+        },
+        {
+          "ul": [
+            "**Intern order-entry checklist:** Verify that extended infusions (2–3 hours) are built correctly in smart pump libraries; check for concomitant valproic acid before verifying meropenem-vaborbactam or imipenem-relebactam (carbapenems rapidly reduce serum valproate by > 60–80%, precipitating status epilepticus); and never underdose ceftazidime-avibactam in transient AKI that resolves within 24–48 hours {1}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call septic shock with prior CRE colonization:** When a patient with known CRE colonization develops septic shock before repeat susceptibilities return, review the prior isolate's carbapenemase genotype immediately: start meropenem-vaborbactam or ceftazidime-avibactam for prior KPC, ceftazidime-avibactam for prior OXA-48, or ceftazidime-avibactam + aztreonam for prior NDM, and give the first dose as a full loading dose regardless of baseline renal function {1}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "Landmark trials, resistance emergence, and stewardship",
+      "blocks": [
+        {
+          "ul": [
+            "**Why polymyxins (colistin/polymyxin B) are abandoned as first-line:** Associated with 30–50% acute kidney injury, narrow therapeutic index, poor pulmonary penetration, and significantly higher mortality than novel BL/BLIs {1, 2, 3}.",
+            "**Emergent ceftazidime-avibactam resistance in KPC:** Occurs in ~10% of patients treated with CAZ-AVI for KPC-producing *K. pneumoniae* (often in pneumonia or CRRT) via *bla*KPC Ω-loop mutations (e.g., D179Y), which paradoxically restore meropenem susceptibility but confer CAZ-AVI resistance; repeat susceptibility testing if clinical failure or relapse occurs {1}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "Never delay or renally reduce the FIRST loading dose of ceftazidime-avibactam, meropenem-vaborbactam, or cefiderocol in septic shock—initial volume of distribution is expanded, and underdosing the first 24 hours drives mortality and resistance emergence {1}."
+          }
+        },
+        {
+          "ul": [
+            "**Resident escalation and source control:** Novel BL/BLIs cannot cure undrained abscesses, infected central lines, or obstructed urinary tracts; ensure rapid source control, document blood culture clearance at 48 hours, and consult infectious diseases for all invasive CRE infections {1, 2}."
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "ul": [
+            "**Board nuance — CRACKLE (van Duin et al., *CID* 2018) and TANGO II (Wunderink et al., 2018):** In the prospective CRACKLE cohort, ceftazidime-avibactam reduced 30-day all-cause hospital mortality compared with colistin (9% vs 32%; p = 0.001) {3}. In the TANGO II RCT, meropenem-vaborbactam achieved higher clinical cure (65.6% vs 33.3%; p = 0.03), lower 28-day mortality (15.6% vs 33.3%), and dramatically lower nephrotoxicity (4.0% vs 24.0%) than best-available therapy {4}."
+          ],
+          "lv": [
+            "board"
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant nuance — IDSA 2024 vs ESCMID 2022 alignment:** Both IDSA 2024 guidance and ESCMID 2022 guidelines strongly endorse novel BL/BLIs (ceftazidime-avibactam, meropenem-vaborbactam) over polymyxins for severe CRE infections and endorse ceftazidime-avibactam plus aztreonam or cefiderocol for MBL-producing CRE, while emphasizing antimicrobial stewardship restriction to preserve activity {1, 2}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "KPC-producing CRE bacteremia (Class A)",
+                "Meropenem-vaborbactam, ceftazidime-avibactam, or imipenem-relebactam monotherapy {1, 3, 4}"
+              ],
+              [
+                "NDM-producing CRE bacteremia (Class B MBL)",
+                "Ceftazidime-avibactam + aztreonam (infused simultaneously q8h) OR cefiderocol {1, 5}"
+              ],
+              [
+                "OXA-48-like CRE pneumonia (Class D)",
+                "Ceftazidime-avibactam (vaborbactam and relebactam do NOT inhibit OXA-48) {1}"
+              ],
+              [
+                "Why aztreonam is paired with ceftazidime-avibactam for NDM",
+                "Aztreonam resists zinc MBL hydrolysis; avibactam protects aztreonam from co-produced ESBL/AmpC {1, 5}"
+              ],
+              [
+                "Major drug interaction with meropenem-vaborbactam / imipenem-relebactam",
+                "Valproic acid → carbapenems precipitously drop valproate levels and trigger seizures {1}"
+              ],
+              [
+                "Role of colistin / polymyxin B in CRE",
+                "Avoid as first-line; higher mortality and 30–50% nephrotoxicity vs novel BL/BLIs {1, 3}"
+              ]
+            ],
+            "cite": [1, 3, 4, 5]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Rapid carbapenemase genotyping guides CRE therapy^^: KPC (mero-vabor, CAZ-AVI, imi-rel), OXA-48 (CAZ-AVI only), MBL/NDM (CAZ-AVI + aztreonam or cefiderocol) {1}.",
+            "^^Vaborbactam and relebactam have ZERO activity against OXA-48-like and MBL enzymes^^ {1}.",
+            "^^Ceftazidime-avibactam + aztreonam must be infused simultaneously over 3 hours q8h^^ so avibactam continuously protects aztreonam from co-produced ESBLs {1, 5}.",
+            "^^Routine combination therapy with polymyxins or aminoglycosides is NOT recommended^^ when an active novel BL/BLI is used for KPC or OXA-48 CRE {1, 2}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A 62-year-old ICU patient develops hospital-acquired bacteremia with carbapenem-resistant *Klebsiella pneumoniae*. Rapid multiplex PCR detects the *bla*NDM gene (and *bla*CTX-M). Renal function is normal (CrCl 95 mL/min). According to IDSA 2024 AMR guidance, which regimen is preferred?",
+            "options": [
+              "Meropenem-vaborbactam 4 g IV q8h over 3 hours",
+              "Ceftazidime-avibactam 2.5 g IV q8h monotherapy",
+              "Ceftazidime-avibactam 2.5 g IV q8h PLUS aztreonam 2 g IV q8h infused simultaneously over 3 hours",
+              "Imipenem-cilastatin-relebactam 1.25 g IV q6h"
+            ],
+            "a": 2,
+            "why": "NDM is an Ambler Class B zinc metallo-beta-lactamase not inhibited by avibactam, vaborbactam, or relebactam. Aztreonam is stable against NDM hydrolysis, while avibactam inhibits the co-produced CTX-M ESBL, making simultaneous ceftazidime-avibactam plus aztreonam (or cefiderocol) preferred first-line therapy.",
+            "cite": [1, 5]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A 58-year-old man with ventilator-associated pneumonia grows carbapenem-resistant *Escherichia coli* positive for *bla*OXA-48. Which novel beta-lactam/beta-lactamase inhibitor is active and preferred per IDSA 2024 guidance?",
+            "options": [
+              "Meropenem-vaborbactam",
+              "Imipenem-cilastatin-relebactam",
+              "Ceftazidime-avibactam",
+              "Ceftolozane-tazobactam"
+            ],
+            "a": 2,
+            "why": "Among the novel beta-lactam/BLI agents, only avibactam inhibits Ambler Class D OXA-48-like carbapenemases. Vaborbactam, relebactam, and tazobactam do not inhibit OXA-48.",
+            "cite": [1]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In KPC-producing CRE treated with ceftazidime-avibactam, clinical relapse may reflect selection of *bla*KPC Ω-loop variants (such as KPC-3 D179Y) that confer CAZ-AVI resistance while paradoxically lowering meropenem MICs—repeat antimicrobial susceptibility testing before switching regimens {1}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Tamma PD, Heil EL, Justo JA, Mathers AJ, Satlin MJ, Bonomo RA. Infectious Diseases Society of America 2024 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections. *Clin Infect Dis*. 2024;ciae403.",
+      "doi": "10.1093/cid/ciae403",
+      "title": "IDSA 2024 AMR Gram-Negative Treatment Guidance",
+      "source": "Clin Infect Dis · 2024"
+    },
+    {
+      "text": "Paul M, Carrara E, Retamar P, et al. European Society of Clinical Microbiology and Infectious Diseases (ESCMID) guidelines for the treatment of infections caused by multidrug-resistant Gram-negative bacilli. *Clin Microbiol Infect*. 2022;28(4):521–547.",
+      "doi": "10.1016/j.cmi.2021.11.025",
+      "title": "ESCMID 2022 MDR Gram-Negative Treatment Guidelines",
+      "source": "Clin Microbiol Infect · 2022"
+    },
+    {
+      "text": "van Duin D, Lok JJ, Earley M, et al. Colistin Versus Ceftazidime-Avibactam in the Treatment of Infections Due to Carbapenem-Resistant Enterobacteriaceae. *Clin Infect Dis*. 2018;66(2):163–171.",
+      "doi": "10.1093/cid/cix783",
+      "title": "CRACKLE: Ceftazidime-Avibactam vs Colistin for CRE",
+      "source": "Clin Infect Dis · 2018"
+    },
+    {
+      "text": "Wunderink RG, Giamarellos-Bourboulis EJ, Rahav G, et al. Effect and Safety of Meropenem-Vaborbactam versus Best-Available Therapy in Patients with Carbapenem-Resistant Enterobacteriaceae Infections: The TANGO II Randomized Clinical Trial. *Infect Dis Ther*. 2018;7(4):439–455.",
+      "doi": "10.1007/s40121-018-0214-1",
+      "title": "TANGO II: Meropenem-Vaborbactam vs Best-Available Therapy for CRE",
+      "source": "Infect Dis Ther · 2018"
+    },
+    {
+      "text": "Falcone M, Daikos GL, Tiseo G, et al. Efficacy of Ceftazidime-avibactam Plus Aztreonam in Patients With Bloodstream Infections Caused by Metallo-β-lactamase-Producing Enterobacterales. *Clin Infect Dis*. 2021;72(11):1871–1878.",
+      "doi": "10.1093/cid/ciaa586",
+      "title": "Ceftazidime-Avibactam Plus Aztreonam for MBL Bacteremia",
+      "source": "Clin Infect Dis · 2021"
+    }
+  ],
+  "glossary": {
+    "cre": [
+      "Carbapenem-resistant Enterobacterales",
+      "Enterobacterales (e.g., Klebsiella pneumoniae, E. coli, Enterobacter) resistant to at least one carbapenem or producing a carbapenemase enzyme.",
+      "Infectious diseases › Antimicrobial resistance"
+    ],
+    "carbapenemase": [
+      "Carbapenemase",
+      "Beta-lactamase enzyme capable of hydrolyzing carbapenems and most other beta-lactam antibiotics (Ambler classes A, B, and D).",
+      "Microbiology › Resistance mechanisms"
+    ],
+    "kpc": [
+      "KPC (Klebsiella pneumoniae carbapenemase)",
+      "Ambler Class A serine carbapenemase inhibited by avibactam, vaborbactam, and relebactam.",
+      "Microbiology › Resistance mechanisms"
+    ],
+    "mbl": [
+      "Metallo-beta-lactamase",
+      "Ambler Class B zinc-dependent carbapenemase (NDM, VIM, IMP) not inhibited by avibactam, vaborbactam, or relebactam; spares aztreonam.",
+      "Microbiology › Resistance mechanisms"
+    ],
+    "oxa48": [
+      "OXA-48-like carbapenemase",
+      "Ambler Class D serine oxacillinase inhibited by avibactam but not by vaborbactam or relebactam.",
+      "Microbiology › Resistance mechanisms"
+    ],
+    "ceftazidime_avibactam": [
+      "Ceftazidime-avibactam",
+      "Novel beta-lactam/beta-lactamase inhibitor active against KPC and OXA-48-like CRE, and paired with aztreonam for MBL-producing CRE.",
+      "Pharmacy › Antimicrobials"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy monograph covering CRE Ambler classification, IDSA 2024 novel beta-lactam/BLI therapy, MBL combination dosing, and landmark trials."
+    }
+  ]
+}

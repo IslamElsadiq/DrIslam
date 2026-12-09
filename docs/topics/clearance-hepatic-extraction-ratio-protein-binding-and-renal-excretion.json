@@ -1,0 +1,502 @@
+{
+  "title": "Clearance: hepatic extraction ratio, protein binding, and renal excretion",
+  "aliases": [
+    "Clearance",
+    "Hepatic extraction ratio",
+    "Well-stirred model",
+    "Protein binding",
+    "Renal clearance",
+    "Intrinsic clearance"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmacokinetics, pharmacodynamics and TDM"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Clearance|clearance]] (`CL`) is the volume of blood or plasma completely cleared of drug per unit time (e.g., `L/h` or `mL/min`), representing the primary pharmacokinetic determinant of maintenance dosing and steady-state exposure (`C_ss = Rate / CL`) {1, 2}."
+        },
+        {
+          "p": "Total systemic clearance is additive across eliminating organs (`CL_total = CL_H + CL_R + CL_other`), with [[hepatic clearance|hepatic-clearance]] governed by the ==well-stirred model== integrating hepatic blood flow (`Q_H`), unbound fraction (`f_u`), and [[intrinsic clearance|intrinsic-clearance]] (`CL_int`) {1, 2, 4}."
+        },
+        {
+          "p": "Drugs are classified by their ==[[hepatic extraction ratio|extraction-ratio]] (`E_H`)== into flow-limited (`E_H > 0.7`) and capacity-limited (`E_H < 0.3`) agents, while changes in [[plasma protein binding|protein-binding]] rarely alter steady-state unbound exposure except for high-extraction intravenous drugs {1, 3}."
+        },
+        {
+          "p": "[[Renal clearance|renal-clearance]] (`CL_R`) integrates passive glomerular filtration (`f_u × GFR`), carrier-mediated proximal tubular secretion (OATs/OCTs), and pH-dependent passive tubular reabsorption, underpinning renal dose adjustment and drug-transporter interaction management {5}."
+        },
+        {
+          "mindmap": {
+            "root": "Drug Clearance",
+            "nodes": [
+              {
+                "t": "Core clearance laws",
+                "s": "definitions",
+                "c": [
+                  "CL = Rate / C_p (L/h)",
+                  "CL_total = CL_H + CL_R",
+                  "Sets maintenance dose"
+                ]
+              },
+              {
+                "t": "Well-stirred hepatic",
+                "s": "hepatic",
+                "c": [
+                  "CL_H = Q·fu·CLint/(Q+fu·CLint)",
+                  "High EH (> 0.7): flow-limited",
+                  "Low EH (< 0.3): enzyme-limited"
+                ]
+              },
+              {
+                "t": "Protein binding myth",
+                "s": "protein-binding",
+                "c": [
+                  "Total C drops, free stays same",
+                  "Exception: high-EH IV drugs",
+                  "Monitor free phenytoin"
+                ]
+              },
+              {
+                "t": "Renal excretion",
+                "s": "renal",
+                "c": [
+                  "Filtration: fu × GFR",
+                  "Secretion: OAT / OCT active",
+                  "Reabsorption: urine pH"
+                ]
+              },
+              {
+                "t": "Organ impairment",
+                "s": "disease",
+                "c": [
+                  "Heart failure ↓ Q_H",
+                  "Cirrhosis ↓ CL_int & shunts",
+                  "CKD/AKI ↓ GFR & secretion"
+                ]
+              },
+              {
+                "t": "TDM & clinical traps",
+                "s": "clinical",
+                "c": [
+                  "Albumin-adjusted phenytoin",
+                  "Probenecid / cimetidine DDI",
+                  "Urine alkalinization (ASA)"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Fundamental clearance concepts",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Clearance|clearance]] (`CL`):** Proportionality constant linking rate of drug elimination to plasma concentration: ==`Rate of elimination = CL × C`==, expressed in volume/time (`L/h` or `mL/min`), not mass/time {2}.",
+            "**Organ clearance equation (Fick principle):** Across any eliminating organ with blood flow `Q`, entering concentration `C_in`, and exiting concentration `C_out`, organ clearance equals ==`CL_organ = Q × E`==, where the extraction ratio `E = (C_in − C_out) / C_in` (ranges from `0` to `1`) {1, 2}.",
+            "**Additivity of organ clearances:** Because eliminating organs act in parallel on systemic blood, ==`CL_total = CL_hepatic + CL_renal + CL_other`== {2}.",
+            "**Independence from volume of distribution:** `CL` and `V_d` are independent physiological parameters; half-life (`t½ = 0.693 × V_d / CL`) is a hybrid secondary parameter driven by both {2}."
+          ]
+        },
+        {
+          "ul": [
+            "**Step 1 anchor:** Clearance governs the **maintenance dose rate** (`MD/τ = C_ss × CL / F`), whereas volume of distribution governs the **loading dose** (`LD = C_target × V_d / F`)."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hepatic",
+      "title": "Hepatic clearance and the well-stirred model",
+      "blocks": [
+        {
+          "h": "Wilkinson–Shand well-stirred venous equilibration model",
+          "cite": [
+            1,
+            4
+          ]
+        },
+        {
+          "ul": [
+            "**Well-stirred equation:** ==`CL_H = Q_H × E_H = (Q_H × f_u × CL_int) / (Q_H + f_u × CL_int)`==, where `Q_H` is hepatic blood flow (~1.5 L/min or 90 L/h in a 70 kg adult), `f_u` is unbound fraction in blood, and `CL_int` is [[intrinsic clearance|intrinsic-clearance]] (maximal enzymatic/transport removal capacity independent of blood flow and binding) {1, 4}.",
+            "**High-extraction (flow-limited) drugs (`E_H > 0.7`):** When `f_u × CL_int ≫ Q_H`, the equation simplifies to ==`CL_H ≈ Q_H`==. Hepatic clearance depends almost exclusively on hepatic blood flow (`Q_H`) and is insensitive to moderate changes in `f_u` or enzyme induction/inhibition during IV dosing {1}.",
+            "**Low-extraction (capacity-limited) drugs (`E_H < 0.3`):** When `f_u × CL_int ≪ Q_H`, the equation simplifies to ==`CL_H ≈ f_u × CL_int`==. Hepatic clearance depends on unbound fraction and metabolic enzyme activity (`CL_int`) and is insensitive to changes in `Q_H` {1}.",
+            "**Intermediate-extraction drugs (`E_H = 0.3–0.7`):** Clearance responds partially to changes in all three parameters (`Q_H`, `f_u`, and `CL_int`) (e.g., aspirin, codeine, quinidine, nortriptyline) {1}."
+          ]
+        },
+        {
+          "table": {
+            "title": "Classification of hepatic clearance by extraction ratio (E_H)",
+            "label": "Property",
+            "cols": [
+              "High extraction (E_H > 0.7)",
+              "Low extraction (E_H < 0.3)"
+            ],
+            "rows": [
+              {
+                "label": "Simplified CL_H equation",
+                "cells": [
+                  "`CL_H ≈ Q_H` (flow-limited) {1}",
+                  "`CL_H ≈ f_u × CL_int` (capacity-limited) {1}"
+                ]
+              },
+              {
+                "label": "Prototype drugs",
+                "cells": [
+                  "Lidocaine, propranolol, morphine, verapamil, nitroglycerin, fentanyl",
+                  "Warfarin, phenytoin, diazepam, theophylline, carbamazepine, valproate"
+                ]
+              },
+              {
+                "label": "Effect of ↓ Q_H (heart failure, shock)",
+                "cells": [
+                  "↓ `CL_H` proportionally → ↑ IV drug concentration {1}",
+                  "Minimal effect on `CL_H` {1}"
+                ]
+              },
+              {
+                "label": "Effect of CYP inhibition (↓ CL_int)",
+                "cells": [
+                  "Minimal change in IV `CL_H`, but **↑ oral F** (`1 − E_H`) → ↑ oral AUC {1, 3}",
+                  "↓ `CL_H` proportionally → ↑ both IV and oral unbound AUC {1, 3}"
+                ]
+              },
+              {
+                "label": "Effect of ↑ f_u (hypoalbuminemia / displacement)",
+                "cells": [
+                  "IV: `CL_H` unchanged, **↑ unbound concentration (`C_u`)**; Oral: `C_u` unchanged {3}",
+                  "Both IV and oral: ↑ total `CL_H`, ↓ total `C`, **unchanged steady-state `C_u`** {3}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 225\" width=\"600\" role=\"img\" aria-label=\"Hepatic clearance versus hepatic blood flow for high-extraction and low-extraction drugs\"><line x1=\"62\" y1=\"185\" x2=\"560\" y2=\"185\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"62\" y1=\"25\" x2=\"62\" y2=\"185\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"310\" y=\"214\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\">Hepatic Blood Flow, QH (L/min)</text><text x=\"18\" y=\"105\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\" transform=\"rotate(-90 18 105)\">Hepatic Clearance, CLH (L/min)</text><line x1=\"62\" y1=\"185\" x2=\"360\" y2=\"35\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"4,4\" opacity=\"0.45\"/><text x=\"370\" y=\"38\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" opacity=\"0.7\">Line of identity (EH = 1)</text><path d=\"M 62 185 Q 190 120 340 62 T 540 36\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.6\" data-tip=\"**High-extraction drug (EH &gt; 0.7):** CLH rises almost linearly with hepatic blood flow QH (e.g., lidocaine, propranolol).\"/><text x=\"465\" y=\"54\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">High EH (&gt; 0.7)</text><text x=\"465\" y=\"68\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Flow-limited (CLH ≈ QH)</text><path d=\"M 62 185 Q 185 138 340 112 T 540 96\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.2\" data-tip=\"**Intermediate-extraction drug (EH 0.3–0.7):** Influenced by both hepatic blood flow and intrinsic metabolic capacity.\"/><text x=\"465\" y=\"114\" text-anchor=\"middle\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Intermediate EH (0.3–0.7)</text><path d=\"M 62 185 Q 115 162 210 158 L 540 156\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\" data-tip=\"**Low-extraction drug (EH &lt; 0.3):** Plateaus quickly at fu × CLint; independent of hepatic blood flow (e.g., warfarin, phenytoin).\"/><text x=\"455\" y=\"148\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Low EH (&lt; 0.3): Capacity-limited</text><text x=\"455\" y=\"174\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">CLH ≈ fu × CLint (flat vs QH)</text><line x1=\"295\" y1=\"28\" x2=\"295\" y2=\"185\" stroke=\"#16a34a\" stroke-width=\"1.3\" stroke-dasharray=\"3,3\"/><text x=\"295\" y=\"199\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Normal QH ≈ 1.5 L/min</text></svg>",
+            "caption": "Relationship between hepatic clearance (CL_H) and hepatic blood flow (Q_H) in the well-stirred model. High-extraction drugs track Q_H closely, whereas low-extraction drugs plateau at f_u × CL_int {1, 4}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap any curve to inspect flow-limited versus capacity-limited behavior"
+          }
+        }
+      ]
+    },
+    {
+      "id": "protein-binding",
+      "title": "Plasma protein binding and the Benet–Hoener principle",
+      "blocks": [
+        {
+          "ul": [
+            "**Primary binding proteins:** Acidic drugs (warfarin, phenytoin, valproate, NSAIDs) bind primarily to ==albumin== (which decreases in cirrhosis, nephrotic syndrome, critical illness, and malnutrition), whereas basic drugs (lidocaine, propranolol, quinidine, methadone) bind primarily to ==α₁-acid glycoprotein (AAG)== (an acute-phase reactant that increases in inflammation, MI, and trauma) {3}.",
+            "**The Benet–Hoener principle:** Changes in [[plasma protein binding|protein-binding]] (`f_u`) ==rarely alter steady-state unbound (pharmacologically active) drug exposure (`AUC_u` or `C_u,ss`)== {3}.",
+            [
+              "**Low-extraction drugs (oral or IV):** When `f_u` doubles (e.g., hypoalbuminemia or displacement), `CL_H ≈ f_u × CL_int` also doubles. Total concentration (`C_total`) drops by half, while ==unbound concentration (`C_u = f_u × C_total = Rate / CL_int`) remains unchanged== at steady state {3}.",
+              "**High-extraction oral drugs:** Because `F_h = 1 − E_H ≈ Q_H / (f_u × CL_int)` and `CL_H ≈ Q_H`, `AUC_u,oral = Dose / CL_int`—independent of `f_u` {3}."
+            ],
+            "**The critical exception:** Only ==high-extraction, narrow-therapeutic-index drugs given intravenously== (e.g., IV lidocaine, IV fentanyl) experience a true sustained rise in steady-state unbound exposure when `f_u` increases (`AUC_u,IV = f_u × Dose / Q_H`)—or transiently during rapid bolus displacement before redistribution {3}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "The classic TDM trap: A patient with hypoalbuminemia (albumin 2 g/dL) has a 'low' total phenytoin level of 7 mg/L. Because phenytoin is a low-extraction drug, total concentration dropped ONLY because f_u rose—the active free phenytoin concentration may already be therapeutic (1.4 mg/L)! Escalating the dose based on total level causes severe toxicity {3}."
+          }
+        },
+        {
+          "ul": [
+            "**Board exam nuance (Benet–Hoener):** Protein-binding displacement interactions (e.g., valproate displacing phenytoin) cause clinically meaningful sustained toxicity only when the perpetrator ALSO inhibits `CL_int` (valproate inhibits CYP2C9/epoxide hydrolase in addition to displacing phenytoin) {3}."
+          ],
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renal",
+      "title": "Renal excretion: filtration, secretion, and reabsorption",
+      "blocks": [
+        {
+          "ul": [
+            "**Unified renal clearance equation:** ==`CL_R = (CL_filtration + CL_secretion) × (1 − F_reabsorbed)`==, where `CL_filtration = f_u × GFR` {5}.",
+            "**1. Glomerular filtration:** Passive filtration of unbound drug across glomerular capillaries; directly proportional to `f_u × GFR` (normal GFR ~120 mL/min). Drugs heavily bound to albumin are minimally filtered {5}.",
+            "**2. Active proximal tubular secretion:** Carrier-mediated, saturable transport from peritubular capillaries into the tubular lumen that can clear ==both free and protein-bound drug== (dissociation occurs rapidly as free drug is transported) {5}.",
+            [
+              "**Organic anion transporters (OAT1/OAT3):** Secrete acidic drugs such as penicillins, cephalosporins, methotrexate, furosemide, and NSAIDs; competitively inhibited by **probenecid** {5}.",
+              "**Organic cation transporters (OCT2 / MATE1 / MATE2-K):** Secrete basic drugs such as metformin, procainamide, and cisplatin; competitively inhibited by **cimetidine, dolutegravir, and trimethoprim** {5}."
+            ],
+            "**3. Passive tubular reabsorption:** Driven by lipid solubility and degree of ionization along the distal nephron; depends on urine flow rate and **urine pH** (Henderson–Hasselbalch ion trapping).",
+            [
+              "Alkalinizing urine (IV sodium bicarbonate) ionizes weak acids (e.g., **salicylates, phenobarbital, methotrexate**), trapping them in urine and increasing `CL_R`."
+            ],
+            "**Diagnostic ratio (`CL_R` vs `f_u × GFR`):**",
+            [
+              "`CL_R > f_u × GFR` → ==net tubular secretion== (e.g., penicillin G, metformin, para-aminohippurate).",
+              "`CL_R ≈ f_u × GFR` → ==primarily glomerular filtration== (e.g., inulin, gabapentin, aminoglycosides).",
+              "`CL_R < f_u × GFR` → ==net tubular reabsorption== (e.g., lithium, lipophilic weak acids/bases)."
+            ]
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Dolutegravir, trimethoprim, and cimetidine inhibit renal OCT2/MATE1 secretion of endogenous creatinine, raising serum creatinine by 0.1–0.3 mg/dL (pseudo-AKI) without reducing true GFR—verify with cystatin C before unnecessarily stopping renally cleared drugs {5}."
+          }
+        },
+        {
+          "ul": [
+            "**CK toxicology link:** In acute salicylate overdose (weak acid, `pKₐ ≈ 3`), IV sodium bicarbonate alkalinizes urine to pH 7.5–8, increasing the ionized salicylate fraction in the tubular lumen to prevent reabsorption and accelerate renal clearance."
+          ],
+          "lv": [
+            "ck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disease",
+      "title": "Organ dysfunction and clinical dosing adjustments",
+      "blocks": [
+        {
+          "ul": [
+            "**Decompensated heart failure / cardiogenic shock:** Reduced cardiac output lowers `Q_H`, cutting clearance of flow-limited IV drugs (e.g., **lidocaine** maintenance infusion must be reduced by 30–50% in heart failure) {1}.",
+            "**Cirrhosis:** Reduces hepatocyte mass (`↓ CL_int`), reduces albumin (`↑ f_u`), and creates portosystemic shunts (`↓ E_H` → `↑↑ F` for oral high-extraction drugs); both high- and low-extraction oral drugs often need substantial dose reductions {1, 3}.",
+            "**Chronic kidney disease (CKD) and AKI:** Reduce both GFR and proximal tubular secretory capacity (OAT/OCT expression declines), requiring dose reduction or interval extension for drugs with high fraction excreted unchanged in urine (`f_e > 0.5`, e.g., vancomycin, aminoglycosides, gabapentin, cefepime, dabigatran) {5}."
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant nuance (hepatic vs renal transporter interplay):** In severe CKD, accumulated uremic toxins can directly inhibit hepatic CYP enzymes and OATP1B1/1B3 uptake transporters, reducing nonrenal clearance of drugs traditionally considered purely hepatic—consult FDA/EMA renal-impairment labeling even for hepatically cleared drugs {4, 5}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical pharmacy TDM and bedside precautions",
+      "blocks": [
+        {
+          "ul": [
+            "**Intern TDM order check:** When monitoring phenytoin or valproate in patients with hypoalbuminemia (< 3.5 g/dL), uremia, or critical illness, order a **direct free (unbound) serum concentration** rather than relying solely on total concentration or the Sheiner–Tozer equation {3}.",
+            "**Resident drug-interaction stewardship:** Screen for OAT1/3 competition before starting high-dose methotrexate (hold NSAIDs, trimethoprim-sulfamethoxazole, and penicillin/probenecid-like competitors that block renal tubular secretion and precipitate lethal methotrexate myelosuppression) {5}.",
+            "**On-call lidocaine infusion check:** In a patient with acute decompensated heart failure receiving IV lidocaine for ventricular tachycardia, cut the maintenance infusion rate immediately if `Q_H` falls or neurological toxicity (slurred speech, paresthesias, seizures) emerges {1}."
+          ]
+        },
+        {
+          "ul": [
+            "**Intern checklist:** Always compare a drug's `f_e` (fraction excreted unchanged in urine) and check `CrCl` (Cockcroft–Gault or CKD-EPI per institutional protocol) before verifying orders for cefepime, meropenem, vancomycin, enoxaparin, or gabapentin."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident stewardship:** Before attributing an abrupt serum creatinine rise to nephrotoxicity, review the medication profile for OCT2/MATE1 inhibitors (trimethoprim, dolutegravir, cobicistat, cimetidine) that block tubular creatinine secretion without true GFR loss {5}."
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call emergency:** Never increase a low-extraction drug's maintenance dose (e.g., phenytoin, warfarin) solely because total concentration fell after hypoalbuminemia or protein displacement—check free drug levels or pharmacodynamic response (INR) first {3}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call red flag: Co-administration of NSAIDs or piperacillin-tazobactam with high-dose methotrexate blocks OAT1/OAT3 renal tubular secretion, causing delayed methotrexate clearance and severe mucositis/pancytopenia—hold interacting OAT inhibitors and monitor serial methotrexate levels {5}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Well-stirred hepatic clearance equation",
+                "`CL_H = (Q_H × f_u × CL_int) / (Q_H + f_u × CL_int)` {1, 4}"
+              ],
+              [
+                "High-extraction drug (E_H > 0.7) determinant",
+                "Flow-limited (`CL_H ≈ Q_H`); e.g., lidocaine, propranolol, morphine {1}"
+              ],
+              [
+                "Low-extraction drug (E_H < 0.3) determinant",
+                "Capacity-limited (`CL_H ≈ f_u × CL_int`); e.g., warfarin, phenytoin {1}"
+              ],
+              [
+                "Effect of ↓ albumin on low-E_H drug (e.g., phenytoin)",
+                "↑ `f_u` → ↑ `CL_total` → ↓ total concentration; **free `C_u` stays unchanged** {3}"
+              ],
+              [
+                "When protein-binding changes DO alter steady-state `C_u`",
+                "High-extraction, narrow therapeutic index drugs given **IV** (e.g., IV lidocaine) {3}"
+              ],
+              [
+                "Renal handling when `CL_R > f_u × GFR`",
+                "Net active proximal tubular secretion (OAT1/3 for acids, OCT2/MATE for bases) {5}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^High-extraction drugs (`E_H > 0.7`) are flow-limited (`CL_H ≈ Q_H`)^^; heart failure reduces IV clearance of lidocaine {1}.",
+            "^^Low-extraction drugs (`E_H < 0.3`) are capacity-limited (`CL_H ≈ f_u × CL_int`)^^; enzyme inhibitors reduce clearance proportionally {1}.",
+            "^^Benet–Hoener rule: altered protein binding rarely changes steady-state unbound exposure^^—do NOT increase phenytoin dose simply because total concentration dropped in hypoalbuminemia {3}.",
+            "^^`CL_R > f_u × GFR` proves active tubular secretion^^ (OAT1/3 inhibited by probenecid/NSAIDs; OCT2/MATE inhibited by cimetidine/dolutegravir/trimethoprim) {5}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A 62-year-old man with nephrotic syndrome (serum albumin 1.8 g/dL) is maintained on oral phenytoin (a low hepatic extraction drug, 90% albumin-bound at normal albumin). Assuming his hepatic intrinsic clearance (CL_int) is unchanged, what happens to his total phenytoin clearance, total steady-state concentration, and unbound steady-state concentration?",
+            "options": [
+              "Total clearance decreases, total concentration increases, and unbound concentration increases",
+              "Total clearance increases, total concentration decreases, and unbound concentration remains unchanged",
+              "Total clearance remains unchanged, total concentration remains unchanged, and unbound concentration doubles",
+              "Total clearance decreases, total concentration remains unchanged, and unbound concentration decreases"
+            ],
+            "a": 1,
+            "why": "For a low-extraction drug (CL_H ≈ f_u × CL_int), hypoalbuminemia increases f_u, which proportionally increases total clearance (CL_H) and lowers total steady-state plasma concentration (C_total = Rate / CL_H). However, steady-state unbound concentration (C_u = f_u × C_total = Rate / CL_int) remains unchanged.",
+            "cite": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A novel organic acid antibiotic has a plasma unbound fraction (f_u) of 0.25 and a measured renal clearance (CL_R) of 180 mL/min in a healthy volunteer with a GFR of 120 mL/min. Which renal mechanism predominates?",
+            "options": [
+              "Pure glomerular filtration without secretion or reabsorption",
+              "Net passive tubular reabsorption",
+              "Net active proximal tubular secretion",
+              "Complete metabolic degradation within the glomerulus"
+            ],
+            "a": 2,
+            "why": "Expected filtration clearance is f_u × GFR = 0.25 × 120 mL/min = 30 mL/min. Because measured CL_R (180 mL/min) vastly exceeds filtration clearance (30 mL/min), net active proximal tubular secretion (likely via OAT1/OAT3) predominates.",
+            "cite": [
+              5
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: After myocardial infarction, α₁-acid glycoprotein (AAG) surges as an acute-phase reactant, lowering lidocaine's f_u and raising TOTAL lidocaine concentrations—yet unbound (active) lidocaine concentration stays near baseline unless hepatic blood flow (Q_H) also drops {1, 3}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Wilkinson GR, Shand DG. A physiological approach to hepatic drug clearance. *Clin Pharmacol Ther*. 1975;18(4):377–390.",
+      "doi": "10.1002/cpt1975184377",
+      "title": "A Physiological Approach to Hepatic Drug Clearance",
+      "source": "Clin Pharmacol Ther · 1975"
+    },
+    {
+      "text": "Rowland M, Benet LZ, Graham GG. Clearance concepts in pharmacokinetics. *J Pharmacokinet Biopharm*. 1973;1(2):123–136.",
+      "doi": "10.1007/BF01059626",
+      "title": "Clearance Concepts in Pharmacokinetics",
+      "source": "J Pharmacokinet Biopharm · 1973"
+    },
+    {
+      "text": "Benet LZ, Hoener BA. Changes in plasma protein binding have little clinical relevance. *Clin Pharmacol Ther*. 2002;71(3):115–121.",
+      "doi": "10.1067/mcp.2002.121829",
+      "title": "Changes in Plasma Protein Binding Have Little Clinical Relevance",
+      "source": "Clin Pharmacol Ther · 2002"
+    },
+    {
+      "text": "Benet LZ. Clearance (née Rowland) concepts: a downdate and an update. *J Pharmacokinet Pharmacodyn*. 2010;37(6):529–539.",
+      "doi": "10.1007/s10928-010-9187-8",
+      "title": "Clearance (née Rowland) Concepts: A Downdate and an Update",
+      "source": "J Pharmacokinet Pharmacodyn · 2010"
+    },
+    {
+      "text": "Morrissey KM, Stocker SL, Wittwer MB, Xu L, Giacomini KM. Renal transporters in drug development. *Annu Rev Pharmacol Toxicol*. 2013;53:503–529.",
+      "doi": "10.1146/annurev-pharmtox-011112-140317",
+      "title": "Renal Transporters in Drug Development",
+      "source": "Annu Rev Pharmacol Toxicol · 2013"
+    }
+  ],
+  "glossary": {
+    "clearance": [
+      "Clearance (CL)",
+      "Volume of blood or plasma completely cleared of drug per unit time (L/h or mL/min).",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "hepatic-clearance": [
+      "Hepatic clearance (CL_H)",
+      "Volume of blood cleared of drug by the liver per unit time, governed by Q_H, f_u, and CL_int.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "intrinsic-clearance": [
+      "Intrinsic clearance (CL_int)",
+      "Maximal inherent ability of hepatic enzymes and transporters to clear unbound drug in the absence of flow or binding limits.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "extraction-ratio": [
+      "Hepatic extraction ratio (E_H)",
+      "Fraction of drug removed from blood during a single pass through the liver; E_H = (C_in − C_out) / C_in.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "protein-binding": [
+      "Plasma protein binding",
+      "Reversible binding of drugs to circulating proteins (primarily albumin for acids and α₁-acid glycoprotein for bases).",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "renal-clearance": [
+      "Renal clearance (CL_R)",
+      "Volume of plasma cleared of unchanged drug by the kidneys per unit time via filtration, secretion, and reabsorption.",
+      "Pharmacy › Pharmacokinetics"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy pharmacokinetics monograph covering organ clearance, the Wilkinson-Shand well-stirred model, Benet-Hoener protein binding principles, and renal excretion."
+    }
+  ]
+}

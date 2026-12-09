@@ -1,0 +1,458 @@
+{
+  "title": "Barcode medication administration (BCMA) and closed-loop verification",
+  "aliases": [
+    "BCMA",
+    "Bar-code medication administration",
+    "Closed-loop medication management",
+    "eMAR barcode verification",
+    "BCMA workarounds"
+  ],
+  "category": [
+    "Pharmacy",
+    "Medication safety and pharmacovigilance"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Barcode medication administration|bcma]] integrates machine-readable patient wristband and unit-dose medication barcodes with the [[electronic medication administration record|emar]] to verify the 'five rights' (right patient, drug, dose, route, and time) at the point of care {1, 3}."
+        },
+        {
+          "p": "In landmark controlled hospital evaluations, pairing BCMA with an eMAR reduced non-timing medication administration errors by ==41%==, potential adverse drug events (ADEs) by ==51%==, and transcription errors by ==100%== {1}."
+        },
+        {
+          "p": "True [[closed-loop medication management|closed-loop]] safety links computerized prescribing, pharmacist verification, barcode-verified pharmacy dispensing, bedside BCMA, and bidirectional smart infusion pump interoperability—yet its protective effect is undermined whenever usability flaws drive clinician [[workarounds|bcma-workaround]] {2, 4, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "BCMA & Closed-Loop",
+            "nodes": [
+              {
+                "t": "Closed-Loop Chain",
+                "s": "definitions",
+                "c": [
+                  "CPOE → Pharmacy verify",
+                  "Barcode dispense → BCMA",
+                  "Auto-documented in eMAR"
+                ]
+              },
+              {
+                "t": "Clinical Impact",
+                "s": "epidemiology",
+                "c": [
+                  "41% ↓ non-timing errors",
+                  "51% ↓ potential ADEs",
+                  "100% ↓ transcription errors"
+                ]
+              },
+              {
+                "t": "Bedside Workflow",
+                "s": "management",
+                "c": [
+                  "Scan wristband + unit dose",
+                  "Verify Five Rights live",
+                  "Single-dose scan at bedside"
+                ]
+              },
+              {
+                "t": "Workaround Risks",
+                "s": "complications",
+                "c": [
+                  "Proxy wristband scanning",
+                  "Scanning after giving dose",
+                  "Pre-pouring & batch scans"
+                ]
+              },
+              {
+                "t": "Pharmacy Role",
+                "s": "diagnostics",
+                "c": [
+                  "100% unit-dose barcoding",
+                  "Audit scan compliance KPI",
+                  "Fix unreadable NDC labels"
+                ]
+              },
+              {
+                "t": "High-Risk Gaps",
+                "s": "classification",
+                "c": [
+                  "Multi-dose vials & creams",
+                  "Emergency / code overrides",
+                  "Infusion pump mismatch"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Definitions and closed-loop architecture",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Barcode medication administration|bcma]]:** Point-of-care electronic verification system requiring nurses to scan both the patient's identification wristband and each [[unit-dose|unit-dose]] medication barcode against active orders in the [[eMAR|emar]] prior to administration {1, 3}.",
+            "**[[Closed-loop medication management|closed-loop]]:** End-to-end electronic workflow in which every handoff—prescribing (CPOE), clinical pharmacist verification, pharmacy barcode-verified dispensing/packaging, bedside BCMA scanning, and smart infusion pump auto-programming—is digitally linked without manual transcription {1, 5}.",
+            "**Five Rights verification:** Real-time electronic confirmation of **right patient**, **right drug**, **right dose**, **right route**, and **right time**, with immediate alert generation on any mismatch (e.g., wrong patient, expired order, dose already given, or wrong strength) {1, 3}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 200\" width=\"600\" role=\"img\" aria-label=\"Closed-loop medication management workflow from CPOE to bedside BCMA and eMAR documentation\"><g data-tip=\"**1. CPOE:** Structured electronic order with integrated clinical decision support.\"><rect x=\"14\" y=\"34\" width=\"104\" height=\"56\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.12\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"66\" y=\"57\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">1. CPOE</text><text x=\"66\" y=\"73\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Structured order</text></g><path d=\"M 118 62 L 136 62\" stroke=\"currentColor\" stroke-width=\"1.8\"/><polygon points=\"140,62 132,57 132,67\" fill=\"currentColor\"/><g data-tip=\"**2. Pharmacist Verification:** Clinical review of dose, indication, allergies, labs, and interactions.\"><rect x=\"140\" y=\"34\" width=\"108\" height=\"56\" rx=\"8\" fill=\"#7c3aed\" fill-opacity=\"0.12\" stroke=\"#7c3aed\" stroke-width=\"1.6\"/><text x=\"194\" y=\"57\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">2. Rx Verify</text><text x=\"194\" y=\"73\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Clinical check</text></g><path d=\"M 248 62 L 266 62\" stroke=\"currentColor\" stroke-width=\"1.8\"/><polygon points=\"270,62 262,57 262,67\" fill=\"currentColor\"/><g data-tip=\"**3. Pharmacy Dispensing:** Barcode-verified unit-dose packaging, ADC restock, and IV compounding.\"><rect x=\"270\" y=\"34\" width=\"116\" height=\"56\" rx=\"8\" fill=\"#0891b2\" fill-opacity=\"0.12\" stroke=\"#0891b2\" stroke-width=\"1.6\"/><text x=\"328\" y=\"57\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">3. Dispense</text><text x=\"328\" y=\"73\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Unit-dose barcode</text></g><path d=\"M 386 62 L 404 62\" stroke=\"currentColor\" stroke-width=\"1.8\"/><polygon points=\"408,62 400,57 400,67\" fill=\"currentColor\"/><g data-tip=\"**4. Bedside BCMA:** Scan patient wristband + each unit-dose barcode before giving dose.\"><rect x=\"408\" y=\"34\" width=\"178\" height=\"56\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.14\" stroke=\"#16a34a\" stroke-width=\"1.8\"/><text x=\"497\" y=\"57\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">4. Bedside BCMA</text><text x=\"497\" y=\"73\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Wristband + Drug → eMAR</text></g><path d=\"M 497 90 L 497 148 L 66 148 L 66 96\" stroke=\"#16a34a\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\" fill=\"none\"/><polygon points=\"66,91 61,99 71,99\" fill=\"#16a34a\"/><rect x=\"165\" y=\"130\" width=\"270\" height=\"34\" rx=\"8\" fill=\"#ea580c\" fill-opacity=\"0.12\" stroke=\"#ea580c\" stroke-width=\"1.4\"/><text x=\"300\" y=\"145\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Closed-Loop Audit &amp; Real-Time eMAR Sync</text><text x=\"300\" y=\"158\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Zero manual transcription · Smart pump auto-programming</text></svg>",
+            "caption": "Closed-loop medication management eliminates manual transcription and verifies the Five Rights electronically at each handoff {1, 5}.",
+            "credit": "Original DrKard diagram",
+            "hint": "Hover or tap each stage of the closed-loop workflow"
+          }
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Administration is the **final barrier** before a medication reaches the patient—unlike prescribing or dispensing errors, administration errors have almost no downstream safety net. That is why bedside BCMA yields such a large drop in potential ADEs {1}."
+          }
+        },
+        {
+          "ul": [
+            "**Symbology and pharmacy data standards:** Linear (1D) barcodes encode the National Drug Code (NDC) or GTIN, whereas ==GS1 DataMatrix (2D) barcodes== additionally encode **lot number** and **expiration date**, enabling automated expired-drug blocks and rapid recall tracking at the bedside {5}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epidemiology",
+      "title": "Clinical evidence and safety outcomes",
+      "blocks": [
+        {
+          "ul": [
+            "**Landmark NEJM study (Poon et al., 2010):** Direct observation of 14,041 medication administrations across 35 inpatient units before and after BCMA-eMAR implementation demonstrated:",
+            [
+              "==41.4% relative reduction== in non-timing medication administration errors (11.5% → 6.8%) {1}.",
+              "==50.8% relative reduction== in potential adverse drug events from non-timing errors (3.1% → 1.6%) {1}.",
+              "==27.3% relative reduction== in timing errors (16.7% → 12.2%) {1}.",
+              "==100% elimination== of medication transcription errors (6.1% → 0%) {1}."
+            ],
+            "**Multi-hospital pharmacy validation (Seibert et al., 2014):** Across two community hospitals, BCMA-eMAR improved medication administration accuracy significantly, particularly for wrong-dose and wrong-drug errors, though wrong-time errors persisted unless workflow bottlenecks were addressed {3}.",
+            "**Systematic review evidence (Hutton et al., 2021):** Consistent reductions in medication administration errors occur across adult medical-surgical, ICU, and pediatric units when BCMA is paired with robust pharmacy unit-dose barcoding and ongoing workaround remediation {5}."
+          ]
+        },
+        {
+          "ul": [
+            "**Nuance on timing errors vs wrong-drug/wrong-dose errors:** BCMA excels at preventing wrong-patient, wrong-drug, wrong-dose, and omitted-documentation errors, but it **cannot prevent** administration errors caused by unverified verbal orders, incorrect IV pump manual programming (unless interoperable), or workarounds {1, 2, 4}."
+          ],
+          "lv": [
+            "board",
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "Standard bedside workflow and pharmacy operational requirements",
+      "blocks": [
+        {
+          "h": "Safe bedside BCMA procedure",
+          "cite": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "ul": [
+            "**Step 1 — Patient verification:** Scan the barcode attached directly to the ==patient's physical wristband== (never a spare wristband taped to a wall, clipboard, or workstation) alongside two verbal/visual patient identifiers {2}.",
+            "**Step 2 — Unit-dose medication scanning:** Scan every individual [[unit-dose|unit-dose]] package immediately before opening and administering it at the bedside; never scan a single tablet twice to represent a two-tablet dose unless system design explicitly supports quantity verification {2, 4}.",
+            "**Step 3 — Alert resolution:** Stop immediately if BCMA triggers a mismatch alert (wrong patient, wrong strength, dose not yet due, or discontinued order). Never override without reconciling the eMAR and contacting the pharmacist or prescriber {1, 2}.",
+            "**Step 4 — Real-time charting:** Confirm administration in the [[eMAR|emar]] only after the patient actually receives the dose, ensuring accurate timing for subsequent doses and therapeutic drug monitoring {1, 3}."
+          ]
+        },
+        {
+          "h": "Pharmacy infrastructure for closed-loop success",
+          "cite": [
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "ul": [
+            "**100% scannable unit-dose dispensing:** Pharmacy must repackage bulk bottles, oral syringes, extemporaneous compounds, and compounded sterile preparations with clean, high-contrast scannable barcodes linked accurately in the EHR formulary file {1, 5}.",
+            "**Barcode-verified pharmacy dispensing:** Scan stock containers during automated dispensing cabinet (ADC) replenishment, IV compounding gravimetric/workflow verification, and cart-fill checks so wrong-drug errors never leave the pharmacy {5}.",
+            "**Bidirectional smart pump interoperability:** Link BCMA directly to smart IV infusion pumps so scanning the IV bag auto-populates the drug library, concentration, dose, and rate into the pump—closing the last major manual-entry gap {5}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "When a nurse reports 'this barcode will not scan,' treat it as a **pharmacy systems failure**, not a nursing compliance problem. Rapidly fixing broken NDC cross-references, shiny/curved vial labels, and scanner battery/Wi-Fi dead zones is the most effective way to eliminate workarounds {2}."
+          }
+        },
+        {
+          "ul": [
+            "**Intern / prescriber order entry impact:** Never enter ambiguous free-text administration instructions (e.g., 'give half tab' on an unscannable split-tablet order without pharmacy packaging) or 'as directed' PRN orders, as these break BCMA dose-matching and force manual overrides {2, 5}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident transitions and STAT orders:** For urgent/STAT medications, enter the order in CPOE before administration whenever clinically safe so pharmacy can verify and BCMA can scan the dose; during true emergencies (e.g., cardiac arrest), reconcile verbal orders promptly afterward so the eMAR stays accurate {1, 5}."
+          ],
+          "lv": [
+            "res",
+            "ck"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call / emergency downtime protocol:** During EHR/BCMA downtime or code blue resuscitation, revert to structured paper MAR documentation with mandatory **independent double-checks** for high-alert drugs (insulin, heparin, vasoactive drips, concentrated electrolytes) and full post-downtime eMAR reconciliation {2, 5}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "During an overnight EHR downtime or code blue when BCMA is unavailable, medication administration error risk spikes immediately—enforce independent two-clinician double-checks for all high-alert IV boluses and infusions {2, 5}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "classification",
+      "title": "Taxonomy of BCMA workarounds",
+      "blocks": [
+        {
+          "table": {
+            "title": "Common BCMA workarounds, system root causes, and safety threats (Koppel et al.)",
+            "label": "Workaround category",
+            "cols": [
+              "Unsafe practice example",
+              "Typical system root cause",
+              "Patient safety hazard"
+            ],
+            "rows": [
+              {
+                "label": "Omission of process steps",
+                "cells": [
+                  "Administering medication without scanning wristband or drug; scanning proxy wristband taped to wall or chart",
+                  "Unreadable/smudged wristbands, sleeping/isolated patients, dead scanner batteries, or tethered carts",
+                  "==Wrong-patient== and ==wrong-drug== administration {2, 4}"
+                ]
+              },
+              {
+                "label": "Steps performed out of sequence",
+                "cells": [
+                  "Documenting administration before giving the dose, or scanning empty wrappers *after* giving the medication",
+                  "Slow Wi-Fi, cart congestion in hallways, or time pressure during peak med-pass hours",
+                  "Errors detected only *after* harm occurs; omitted doses charted as given {2, 4}"
+                ]
+              },
+              {
+                "label": "Unauthorized BCMA process steps",
+                "cells": [
+                  "Pre-pouring medications for multiple patients into cups, carrying pre-scanned doses, or scanning one tablet twice for a multi-tablet dose",
+                  "High nurse-to-patient ratios, bulky carts that cannot enter rooms, or non-unit-dose packaging",
+                  "Cross-patient mix-ups and wrong-strength / wrong-dose errors {2, 4}"
+                ]
+              }
+            ],
+            "cite": [
+              2,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "complications",
+      "title": "Workarounds and empirical link to medication errors",
+      "blocks": [
+        {
+          "ul": [
+            "**Koppel et al. (2008) taxonomy:** Across five hospitals, researchers cataloged **15 distinct types of BCMA workarounds** driven by **31 probable causes**—predominantly technology, task, organizational, and environmental mismatches (e.g., unreadable barcodes, malfunctioning scanners, unreadable patient wristbands, missing pharmacy NDC links) {2}.",
+            "**Direct association with administration errors (van der Veen et al., 2018):** In a prospective observational study of 5,793 medication administrations across four hospitals, ==workarounds occurred in 66% of administrations== and were ==strongly associated with medication administration errors (adjusted OR 3.06)== {4}.",
+            "**High-risk vulnerability zones:** Multi-dose containers (inhalers, insulin pens, eye drops, topical creams), compounded IV bags without patient-specific barcodes, and emergency verbal overrides remain persistent gaps in closed-loop verification {2, 5}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "title": "Compliance monitoring and quality improvement",
+      "blocks": [
+        {
+          "ul": [
+            "**Core BCMA metrics:** Track both **patient-scan compliance** (target ≥ 95%) and **medication-scan compliance** (target ≥ 95%) by nursing unit, shift, and drug class—avoiding punitive quotas that incentivize proxy-barcode workarounds {2, 5}.",
+            "**Unable-to-scan pharmacy feedback loop:** Provide a one-click 'barcode scan failure' reporting button on the eMAR that routes the exact product NDC and unit directly to pharmacy informatics for same-day database/label repair {2, 5}.",
+            "**Observational gemba walks:** Combine electronic compliance dashboards with non-punitive bedside observations by pharmacy and nursing safety leads to uncover hidden workarounds (such as proxy wristbands or post-hoc scanning) that look '100% compliant' in electronic logs {2, 4}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Poon et al. (NEJM 2010) reduction in non-timing administration errors with BCMA-eMAR",
+                "41% reduction (and 51% reduction in potential ADEs) {1}"
+              ],
+              [
+                "Effect of BCMA-eMAR on medication transcription errors",
+                "100% elimination (6.1% → 0%) {1}"
+              ],
+              [
+                "Odds of medication administration error when a BCMA workaround occurs",
+                "Tripled (adjusted OR 3.06; van der Veen et al.) {4}"
+              ],
+              [
+                "Primary root cause of BCMA workarounds (Koppel et al.)",
+                "Sociotechnical and usability flaws (unscannable barcodes, Wi-Fi/hardware issues, workflow mismatch) {2}"
+              ],
+              [
+                "Best way to detect proxy-wristband or post-hoc scanning workarounds",
+                "Non-punitive direct bedside workflow observation (cannot be seen on scan-rate dashboards alone) {2, 4}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^BCMA paired with eMAR^^ reduces non-timing administration errors by ~41%, potential ADEs by ~51%, and eliminates transcription errors {1}.",
+            "^^Workarounds triple the risk^^ of medication administration errors (OR 3.06) and are usually caused by hardware, label, or workflow design failures rather than carelessness {2, 4}.",
+            "^^Proxy wristband scanning^^ (scanning a spare barcode on a chart or wall) defeats right-patient verification and cannot be detected by raw scan-percentage metrics alone {2}.",
+            "^^Closed-loop medication management^^ requires integrating CPOE, pharmacist verification, unit-dose barcoded dispensing, bedside BCMA, and smart infusion pump interoperability {1, 5}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A hospital's monthly BCMA dashboard shows 98% patient-scan compliance on a busy surgical ward, yet two wrong-patient medication errors occurred there this month. Direct workflow observation reveals that nurses keep spare patient wristband barcode stickers taped to the medication cart to avoid waking sleeping patients. What is the best system-level intervention?",
+            "options": [
+              "Discipline the nurses involved and raise the unit's scan-compliance quota to 99.5%",
+              "Remove proxy barcode stickers, deploy quiet wireless handheld scanners with dimmed screens for bedside wristband scanning, and review workflow barriers with frontline staff",
+              "Disable wristband scanning during night shifts between 22:00 and 06:00",
+              "Replace BCMA with manual two-nurse signature checks on paper MARs"
+            ],
+            "a": 1,
+            "why": "Proxy scanning is a classic sociotechnical workaround driven by equipment/environmental barriers (noisy or bulky carts waking patients). Fixing the ergonomics (quiet wireless scanners) while removing proxy stickers eliminates the root cause without driving further hidden workarounds.",
+            "cite": [
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "In the landmark NEJM controlled study by Poon et al., which medication error category was completely eliminated (100% reduction) after implementing BCMA integrated with an eMAR?",
+            "options": [
+              "Prescribing dose-calculation errors",
+              "Wrong-time administration errors",
+              "Medication transcription errors",
+              "IV smart-pump programming errors"
+            ],
+            "a": 2,
+            "why": "Integrating BCMA with an electronic medication administration record (eMAR) eliminated manual transcription of orders onto paper MARs, reducing transcription errors from 6.1% to 0% (100% reduction), while also reducing non-timing administration errors by 41% and potential ADEs by 51%.",
+            "cite": [
+              1
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: Never rely on **scan-compliance percentage alone** to judge BCMA safety. Punitive 98–100% targets without fixing unreadable NDC barcodes or broken scanners directly incentivize *proxy scanning* and *post-administration wrapper scanning*, which triple administration error risk {2, 4}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Poon EG, Keohane CA, Yoon CS, et al. Effect of bar-code technology on the safety of medication administration. *N Engl J Med*. 2010;362(18):1698–1707.",
+      "doi": "10.1056/NEJMsa0907115",
+      "title": "Effect of Bar-Code Technology on Medication Administration Safety",
+      "source": "NEJM · 2010"
+    },
+    {
+      "text": "Koppel R, Wetterneck T, Telles JL, Karsh BT. Workarounds to barcode medication administration systems: their occurrences, causes, and threats to patient safety. *J Am Med Inform Assoc*. 2008;15(4):408–423.",
+      "doi": "10.1197/jamia.M2616",
+      "title": "Workarounds to BCMA Systems: Occurrences, Causes, and Threats",
+      "source": "JAMIA · 2008"
+    },
+    {
+      "text": "Seibert HH, Maddox RR, Flynn EA, Williams CK. Effect of barcode technology with electronic medication administration record on medication accuracy rates. *Am J Health Syst Pharm*. 2014;71(3):209–218.",
+      "doi": "10.2146/ajhp130332",
+      "title": "Effect of BCMA with eMAR on Medication Accuracy Rates",
+      "source": "AJHP · 2014"
+    },
+    {
+      "text": "van der Veen W, van den Bemt PMLA, Wouters H, et al. Association between workarounds and medication administration errors in bar-code-assisted medication administration in hospitals. *J Am Med Inform Assoc*. 2018;25(3):385–392.",
+      "doi": "10.1093/jamia/ocx077",
+      "title": "Workarounds and Medication Administration Errors in BCMA",
+      "source": "JAMIA · 2018"
+    },
+    {
+      "text": "Hutton K, Ding Q, Wellman G. The effects of bar-coding technology on medication errors: a systematic literature review. *J Patient Saf*. 2021;17(3):e192–e206.",
+      "doi": "10.1097/PTS.0000000000000366",
+      "title": "Effects of Bar-Coding Technology on Medication Errors: Systematic Review",
+      "source": "J Patient Saf · 2021"
+    }
+  ],
+  "glossary": {
+    "bcma": [
+      "Barcode medication administration (BCMA)",
+      "Point-of-care electronic verification system that matches patient wristband and unit-dose medication barcodes against the eMAR prior to administration.",
+      "Pharmacy › Medication safety"
+    ],
+    "emar": [
+      "Electronic medication administration record (eMAR)",
+      "Digital legal record of scheduled, PRN, and administered medications integrated with CPOE and pharmacy verification.",
+      "Pharmacy › Informatics"
+    ],
+    "closed-loop": [
+      "Closed-loop medication management",
+      "End-to-end digital medication workflow linking CPOE, pharmacist verification, barcoded dispensing, bedside BCMA, and smart infusion pumps.",
+      "Pharmacy › Medication safety"
+    ],
+    "unit-dose": [
+      "Unit-dose packaging",
+      "Single ready-to-administer medication dose packaged and barcoded by the manufacturer or pharmacy to prevent calculation and selection errors.",
+      "Pharmacy › Dispensing"
+    ],
+    "bcma-workaround": [
+      "BCMA workaround",
+      "Informal deviation from standard barcode scanning procedures (such as proxy wristband scanning or post-hoc scanning) that bypasses safety checks.",
+      "Pharmacy › Human factors"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial medication safety topic covering BCMA evidence, closed-loop verification, pharmacy operational requirements, and workaround taxonomy."
+    }
+  ]
+}

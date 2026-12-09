@@ -1,0 +1,1311 @@
+{
+ "title": "Failure mode and effects analysis",
+ "category": [
+  "Pharmacy",
+  "Medication safety"
+ ],
+ "aliases": [
+  "FMEA",
+  "FMECA",
+  "HFMEA",
+  "failure modes and effects analysis",
+  "risk priority number",
+  "RPN",
+  "proactive risk assessment"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Failure mode and effects analysis (FMEA) is a proactive, team-based method that asks how each step of a process could fail, what harm would follow, and what to change before anyone is hurt. Unlike root cause analysis, it is done before an event. {1, 4, 6}"
+    },
+    {
+     "p": "Teams map the process, list failure modes at each step, score them for severity, likelihood and (in classic FMEA) detectability, rank them, and design actions that remove or contain the highest risks. Stronger fixes change the system, such as forcing functions and automation, rather than relying on memory or training. {1, 9, 10}"
+    },
+    {
+     "p": "In pharmacy it is used for IV infusion safety, parenteral nutrition and chemotherapy preparation, sterile compounding, new technology such as smart pumps or barcode scanning, and discharge medication reconciliation. {2, 3, 7, 12}"
+    },
+    {
+     "p": "Scoring is subjective and the risk priority number has known weaknesses, so the pharmacist should use FMEA with a multidisciplinary team, judge high-severity items on their own, and measure whether the actions worked. {4, 5, 6}"
+    },
+    {
+     "mindmap": {
+      "root": "Failure mode and effects analysis",
+      "nodes": [
+       {
+        "t": "Concept",
+        "s": "definitions",
+        "c": [
+         "Proactive risk analysis",
+         "Failure mode, effect, cause"
+        ]
+       },
+       {
+        "t": "Steps",
+        "s": "steps",
+        "c": [
+         "Scope, team, process map",
+         "Hazard analysis, actions"
+        ]
+       },
+       {
+        "t": "Scoring",
+        "s": "scoring",
+        "c": [
+         "Severity, occurrence, detection",
+         "RPN and hazard score"
+        ]
+       },
+       {
+        "t": "Pharmacy uses",
+        "s": "applications",
+        "c": [
+         "IV infusions, PN, chemo",
+         "New technology"
+        ]
+       },
+       {
+        "t": "Actions",
+        "s": "actions",
+        "c": [
+         "Action hierarchy",
+         "Forcing functions"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Subjective scores",
+         "Too broad a scope"
+        ]
+       },
+       {
+        "t": "Other tools",
+        "s": "comparison",
+        "c": [
+         "RCA, FTA",
+         "When to use which"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Validity concerns",
+         "Pharmacy case studies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**[[FMEA|fmea]]** {1, 6}",
+      [
+       "Prospective analysis of a process to find where and how it could fail",
+       "Originated in engineering (military and aerospace); adapted to health care",
+       "Health care version from the VA is called [[HFMEA|hfmea]] {1}"
+      ],
+      "**[[Failure mode|failure mode]]**",
+      [
+       "The way a step could go wrong",
+       "Example: wrong concentration chosen on an infusion pump"
+      ],
+      "**Effect**",
+      [
+       "The harm that follows if the failure occurs",
+       "Example: tenfold overdose"
+      ],
+      "**Cause**",
+      [
+       "Why the failure could happen",
+       "Example: similar vials stored together"
+      ],
+      "**Severity (S)**",
+      [
+       "How bad the effect would be"
+      ],
+      "**Occurrence or probability (O)**",
+      [
+       "How often the failure is expected"
+      ],
+      "**Detectability (D)**",
+      [
+       "How likely current controls are to catch the failure before harm; a higher score means harder to detect"
+      ],
+      "**Risk priority number ([[RPN|rpn]])**",
+      [
+       "Severity x occurrence x detectability",
+       "Range 1 to 1,000 on 1 to 10 scales"
+      ],
+      "**FMECA**",
+      [
+       "FMEA plus a criticality ranking"
+      ],
+      "**Proactive vs reactive**",
+      [
+       "FMEA: before harm",
+       "RCA: after an event; see [[root cause analysis|root cause analysis]]"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "FMEA turns 'what could go wrong?' into a ranked list. It is a thinking tool for a team, not a statistics test: the value is in finding and fixing the weak steps. {1, 6}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "title": "Steps of an FMEA",
+   "blocks": [
+    {
+     "h": "HFMEA five steps {1}"
+    },
+    {
+     "ul": [
+      "**1. Define the topic**",
+      [
+       "See [[patient safety|patient safety]], [[quality improvement|quality improvement]] and [[error-prone abbreviations|error-prone abbreviations]] for related work",
+       "Choose a specific, bounded process (for example, IV heparin infusions in the ICU)",
+       "State the scope and boundaries"
+      ],
+      "**2. Assemble the team**",
+      [
+       "Pharmacist, nurse, physician, pharmacy technician, informatics, risk or quality lead",
+       "Include frontline staff who do the work",
+       "Add a facilitator and, when possible, a patient or family voice",
+       "An adviser who is not involved in the process helps challenge assumptions"
+      ],
+      "**3. Describe the process**",
+      [
+       "Draw a flowchart of steps and sub-steps",
+       "Number each step",
+       "Verify the map by walking through the real process"
+      ],
+      "**4. Hazard analysis**",
+      [
+       "List possible failure modes for each step",
+       "Score severity and probability",
+       "Use a decision tree to decide whether to proceed",
+       "Identify causes"
+      ],
+      "**5. Actions and outcome measures**",
+      [
+       "Decide to eliminate, control or accept each hazard",
+       "Assign an owner and a date",
+       "Define measures to show the action worked"
+      ]
+     ]
+    },
+    {
+     "flow": {
+      "title": "Conducting a health care FMEA",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Choose process and scope"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Assemble multidisciplinary team"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Map the process",
+        "items": [
+         "Number steps",
+         "Verify by observation"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "List failure modes, effects, causes"
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Score and rank",
+        "items": [
+         "Severity, probability, detection"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 6,
+        "c": 2,
+        "k": "q",
+        "t": "Above action threshold?"
+       },
+       {
+        "id": "g",
+        "r": 6,
+        "c": 3,
+        "k": "ok",
+        "t": "Accept and monitor"
+       },
+       {
+        "id": "h",
+        "r": 7,
+        "c": 2,
+        "k": "tx",
+        "t": "Design actions",
+        "items": [
+         "Stronger fixes first",
+         "Owner, date, measure"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 8,
+        "c": 2,
+        "k": "dx",
+        "t": "Re-score and track outcomes"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ],
+       [
+        "h",
+        "i"
+       ]
+      ],
+      "cite": [
+       1,
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "scoring",
+   "title": "Scoring and prioritizing",
+   "blocks": [
+    {
+     "h": "Classic FMEA scoring {4, 6}"
+    },
+    {
+     "ul": [
+      "Each of S, O and D is scored 1 to 10 by the team",
+      "RPN = S x O x D",
+      "Teams set a threshold or rank the list; also review any failure mode with very high severity regardless of RPN",
+      "Re-score after actions to show risk reduction"
+     ]
+    },
+    {
+     "h": "HFMEA hazard scoring matrix {1}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Catastrophic (4)",
+       "Major (3)",
+       "Moderate (2)",
+       "Minor (1)"
+      ],
+      "rows": [
+       {
+        "label": "Frequent (4)",
+        "cells": [
+         "16",
+         "12",
+         "8",
+         "4"
+        ]
+       },
+       {
+        "label": "Occasional (3)",
+        "cells": [
+         "12",
+         "9",
+         "6",
+         "3"
+        ]
+       },
+       {
+        "label": "Uncommon (2)",
+        "cells": [
+         "8",
+         "6",
+         "4",
+         "2"
+        ]
+       },
+       {
+        "label": "Remote (1)",
+        "cells": [
+         "4",
+         "3",
+         "2",
+         "1"
+        ]
+       }
+      ],
+      "label": "Probability",
+      "cite": [
+       1
+      ],
+      "title": "Hazard score = severity x probability"
+     }
+    },
+    {
+     "ul": [
+      "A hazard score of 8 or more usually goes on to the decision tree in HFMEA {1}",
+      "The decision tree asks about single point weakness, existing controls and detectability",
+      "Low scores may be accepted but still tracked"
+     ]
+    },
+    {
+     "h": "Worked example (illustrative numbers)"
+    },
+    {
+     "table": {
+      "cols": [
+       "Severity",
+       "Occurrence",
+       "Detection",
+       "RPN"
+      ],
+      "rows": [
+       {
+        "label": "Before: wrong heparin concentration programmed on pump",
+        "cells": [
+         "9",
+         "4",
+         "6",
+         "216"
+        ]
+       },
+       {
+        "label": "After: standard concentration library, hard dose limits, independent check",
+        "cells": [
+         "9",
+         "2",
+         "3",
+         "54"
+        ]
+       },
+       {
+        "label": "Before: look-alike vials stored together",
+        "cells": [
+         "6",
+         "5",
+         "5",
+         "150"
+        ]
+       },
+       {
+        "label": "After: separated storage, tall-man labels, barcode scan",
+        "cells": [
+         "6",
+         "3",
+         "2",
+         "36"
+        ]
+       }
+      ],
+      "label": "Failure mode",
+      "cite": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Both example failure modes fall sharply after redesign",
+      "Severity does not change: the harm if it happens is the same",
+      "The best actions lower probability and raise detection"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Do not rank only by RPN. A catastrophic failure that is rare and hard to detect can score lower than a minor frequent one. Always list severity 9 to 10 items separately. {4, 6}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "applications",
+   "title": "Applications in pharmacy",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Typical failure modes"
+      ],
+      "rows": [
+       {
+        "label": "IV infusion safety",
+        "cells": [
+         "Wrong concentration, programming errors, free-flow, line mix-ups; Apkon redesigned the infusion process by FMEA {2}"
+        ]
+       },
+       {
+        "label": "Parenteral nutrition production",
+        "cells": [
+         "Ingredient mix-ups, calculation errors, labeling; FMEA led to process changes {3}"
+        ]
+       },
+       {
+        "label": "Chemotherapy ordering and preparation",
+        "cells": [
+         "Dose calculation, protocol errors, high-alert drugs; see [[high-alert medications|high-alert medications]]"
+        ]
+       },
+       {
+        "label": "Sterile compounding",
+        "cells": [
+         "Contamination, wrong drug or diluent; see [[sterile compounding|sterile compounding usp 797]]"
+        ]
+       },
+       {
+        "label": "New technology",
+        "cells": [
+         "Barcode scanning, smart pumps, automated dispensing cabinets, CPOE: workarounds and new error types {12}"
+        ]
+       },
+       {
+        "label": "Discharge medication reconciliation",
+        "cells": [
+         "Omissions, duplications, unclear instructions"
+        ]
+       },
+       {
+        "label": "Look-alike and sound-alike drugs",
+        "cells": [
+         "Storage, labelling, prescribing; see [[look-alike sound-alike drugs|look-alike sound-alike drugs]]"
+        ]
+       },
+       {
+        "label": "Anticoagulants and insulin",
+        "cells": [
+         "High-alert drugs with narrow margin"
+        ]
+       }
+      ],
+      "label": "Process",
+      "cite": [
+       2,
+       3,
+       7,
+       12
+      ]
+     }
+    },
+    {
+     "ul": [
+      "ASHP guidelines on preventing medication errors recommend proactive risk assessment when processes or technology change {7}",
+      "Medication errors and [[adverse drug events|adverse drug event]] are common in hospitals; see [[medication errors types and causes|medication errors types and causes]] {8}",
+      "Ground the analysis in the medication-use process: prescribing, transcribing, dispensing, administering, monitoring"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions",
+   "title": "Choosing actions",
+   "blocks": [
+    {
+     "h": "Action hierarchy {9, 10}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Examples"
+      ],
+      "rows": [
+       {
+        "group": "Stronger"
+       },
+       {
+        "label": "[[Forcing functions|forcing function]] and automation",
+        "cells": [
+         "Connectors that fit only the right route; hard dose limits on [[smart pumps|smart pump]]; barcode lock-outs {10, 12}"
+        ]
+       },
+       {
+        "label": "Simplify and standardize",
+        "cells": [
+         "One standard concentration; fewer steps; standard order sets {10}"
+        ]
+       },
+       {
+        "label": "Remove hazards",
+        "cells": [
+         "Remove concentrated potassium from floor stock"
+        ]
+       },
+       {
+        "group": "Intermediate"
+       },
+       {
+        "label": "Redundancy and software cues",
+        "cells": [
+         "Independent double checks for the highest-risk steps; clinical decision support"
+        ]
+       },
+       {
+        "label": "Checklists and cognitive aids",
+        "cells": [
+         "Standard verification checklist for chemotherapy"
+        ]
+       },
+       {
+        "label": "Labelling and storage",
+        "cells": [
+         "Tall-man lettering and separate storage; see [[tall man lettering|tall man lettering]]"
+        ]
+       },
+       {
+        "group": "Weaker"
+       },
+       {
+        "label": "Education and training",
+        "cells": [
+         "Needed but unreliable alone"
+        ]
+       },
+       {
+        "label": "Policy, warnings and reminders",
+        "cells": [
+         "Easy to ignore under workload"
+        ]
+       }
+      ],
+      "label": "Strength",
+      "cite": [
+       9,
+       10,
+       12
+      ]
+     }
+    },
+    {
+     "ul": [
+      "The [[Swiss cheese model|swiss cheese model]]: layers of defense each have holes; fix the holes, not the person {9}",
+      "Test fixes in simulation or a pilot",
+      "Beware of new failure modes created by the fix"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am, when a [[near miss|near miss]] happens, contain it first: remove the product, correct the order, tell the team, and file the report. The report is the cheapest input a later FMEA can get. {1, 8}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls and good practice",
+   "blocks": [
+    {
+     "ul": [
+      "**Scope too broad**",
+      [
+       "Whole 'medication use' process in one meeting yields vague results",
+       "Break it into focused processes"
+      ],
+      "**Team without the front line**",
+      [
+       "Pharmacists, nurses and technicians who do the work see failure modes managers miss"
+      ],
+      "**Subjective scores**",
+      [
+       "Different teams score the same process differently {4}",
+       "Use anchored definitions and agreed rules"
+      ],
+      "**RPN limits** {4, 5}",
+      [
+       "Ordinal scales are multiplied",
+       "Different S, O, D combinations can give the same RPN",
+       "Detection scores are especially hard to assign"
+      ],
+      "**No follow-up**",
+      [
+       "Plans without owners, dates and outcome measures stay on paper",
+       "Re-measure after changes"
+      ],
+      "**Weak actions**",
+      [
+       "Training and policy alone seldom reduce risk"
+      ],
+      "**Time and cost**",
+      [
+       "FMEA is resource-intensive; Franklin and colleagues questioned its yield {5}"
+      ]
+     ]
+    },
+    {
+     "flow": {
+      "title": "Which safety analysis tool fits?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Need to improve safety"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Did harm or a near miss already occur?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Root cause analysis",
+        "items": [
+         "Find system causes",
+         "Then redesign"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "New or high-risk process or technology?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Run an FMEA",
+        "items": [
+         "Before go-live",
+         "High-alert drugs"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Use routine surveillance",
+        "items": [
+         "Trigger tools",
+         "Incident reports"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "cite": [
+       1,
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "comparison",
+   "title": "Comparison with other tools",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Timing",
+       "Question",
+       "Strength",
+       "Limit"
+      ],
+      "rows": [
+       {
+        "label": "FMEA / HFMEA",
+        "cells": [
+         "Proactive",
+         "What could fail and how bad?",
+         "Finds hazards before harm",
+         "Subjective; time-intensive"
+        ]
+       },
+       {
+        "label": "Root cause analysis (see [[root cause analysis|root cause analysis]])",
+        "cells": [
+         "Reactive",
+         "Why did this event happen?",
+         "Detailed event learning",
+         "Effectiveness unproven {11}"
+        ]
+       },
+       {
+        "label": "Trigger tool",
+        "cells": [
+         "Retrospective",
+         "How often does harm occur?",
+         "Measures harm",
+         "Does not redesign"
+        ]
+       },
+       {
+        "label": "Incident reporting",
+        "cells": [
+         "Ongoing",
+         "What near misses are seen?",
+         "Early signals",
+         "Underreporting"
+        ]
+       },
+       {
+        "label": "Fault tree analysis",
+        "cells": [
+         "Proactive",
+         "Which combinations cause a failure?",
+         "Logic structure",
+         "Complex"
+        ]
+       }
+      ],
+      "label": "Tool",
+      "cite": [
+       1,
+       4,
+       11
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "On pharmacy and quality exams, FMEA is the 'proactive' tool: team, process map, failure modes, severity, probability and detectability, RPN, then actions. RCA is 'reactive'. {1, 6}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and controversies",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Source"
+      ],
+      "rows": [
+       {
+        "label": "VA HFMEA process: five steps and hazard scoring matrix",
+        "cells": [
+         "DeRosier 2002 {1}"
+        ]
+       },
+       {
+        "label": "FMEA redesign of IV drug infusions",
+        "cells": [
+         "Apkon 2004 {2}"
+        ]
+       },
+       {
+        "label": "FMEA for paediatric parenteral nutrition production",
+        "cells": [
+         "Bonnabry 2005 {3}"
+        ]
+       },
+       {
+        "label": "FMEA outputs show limited reliability and validity",
+        "cells": [
+         "Shebl 2012 {4}"
+        ]
+       },
+       {
+        "label": "FMEA may be costly relative to its yield",
+        "cells": [
+         "Franklin 2012 {5}"
+        ]
+       },
+       {
+        "label": "Systematic review of FMEA in health care",
+        "cells": [
+         "Liu 2020 {6}"
+        ]
+       },
+       {
+        "label": "ASHP guidelines favor proactive risk assessment",
+        "cells": [
+         "ASHP 2018 {7}"
+        ]
+       },
+       {
+        "label": "Smart pump trial in critical care",
+        "cells": [
+         "Rothschild 2005 {12}"
+        ]
+       },
+       {
+        "label": "RCA effectiveness and efficiency questioned",
+        "cells": [
+         "Wu 2008 {11}"
+        ]
+       }
+      ],
+      "label": "Statement",
+      "cite": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       11,
+       12
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Validity of scores**: RPN has weak reliability across teams {4}",
+      "**Value for money**: resource use versus safety gain {5}",
+      "**RCA versus FMEA**: both lack strong proof of improved outcomes {6, 11}",
+      "**Technology paradox**: new tools prevent some errors and create others {12}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Planning a new IV heparin protocol before launch",
+        "Run an FMEA"
+       ],
+       [
+        "Event already happened, need cause",
+        "Root cause analysis"
+       ],
+       [
+        "RPN formula",
+        "Severity x occurrence x detectability"
+       ],
+       [
+        "RPN range on 10-point scales",
+        "1 to 1,000"
+       ],
+       [
+        "HFMEA hazard score threshold for decision tree",
+        "8 or more"
+       ],
+       [
+        "Strongest type of action",
+        "Forcing function or automation"
+       ],
+       [
+        "Weakest type of action",
+        "Education, policy, warnings"
+       ],
+       [
+        "Who should be on the team",
+        "Multidisciplinary, including frontline staff"
+       ],
+       [
+        "Step after defining the topic and team",
+        "Describe the process in a flowchart"
+       ],
+       [
+        "Severity 10 with low RPN",
+        "Still review: do not rely on RPN alone"
+       ],
+       [
+        "After actions",
+        "Re-score and measure outcomes"
+       ],
+       [
+        "FMEA concept in the Swiss cheese model",
+        "Layers of defense with holes"
+       ]
+      ],
+      "cite": [
+       1,
+       4,
+       6,
+       9,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "FMEA is proactive; RCA is reactive {1}",
+      "RPN = S x O x D {4}",
+      "HFMEA: five steps and a hazard matrix with threshold 8 {1}",
+      "Stronger actions: automation, forcing functions, standardization {10}",
+      "Team: multidisciplinary with frontline staff {1}",
+      "RPN has validity limits {4, 5}",
+      "ASHP supports proactive risk assessment {7}"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A hospital will introduce a new IV insulin infusion protocol next month. Which approach is most appropriate before launch?",
+      "options": [
+       "Root cause analysis of last year's errors",
+       "Failure mode and effects analysis with a multidisciplinary team",
+       "A pharmacist-only review",
+       "Staff memo",
+       "Retrospective chart review"
+      ],
+      "a": 1,
+      "why": "FMEA is the proactive method to identify and reduce risks in a new process before harm occurs. RCA is reactive after an event. A pharmacist-only review misses nurses and physicians.",
+      "cite": [
+       1,
+       7
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A team scores four failure modes (severity, occurrence, detection): A 9, 2, 3; B 4, 6, 6; C 7, 4, 4; D 10, 1, 2. Which has the highest RPN, and what else should the team do?",
+      "options": [
+       "A, and ignore the others",
+       "B, and still review D because of its severity",
+       "C, and stop",
+       "D, because severity is highest only",
+       "All equal"
+      ],
+      "a": 1,
+      "why": "RPNs: A 54, B 144, C 112, D 20. B is highest, but a severity of 10 (D) should still be reviewed on its own, because RPN can understate catastrophic rare failures.",
+      "cite": [
+       4,
+       6
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which action is the strongest way to prevent an accidental IV injection of an oral liquid?",
+      "options": [
+       "Retrain staff",
+       "Add a warning label",
+       "Use oral syringes with connectors that do not fit IV lines",
+       "Write a new policy",
+       "Ask nurses to be careful"
+      ],
+      "a": 2,
+      "why": "Forcing functions (design that makes the error impossible) are stronger than education, policy or warnings.",
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "In the HFMEA process, what comes immediately after defining the topic and assembling the team?",
+      "options": [
+       "Hazard analysis scoring",
+       "Describing the process with a flowchart",
+       "Outcome measures",
+       "Implementing actions",
+       "Writing the final report"
+      ],
+      "a": 1,
+      "why": "The five steps are: define the topic, assemble the team, graphically describe the process, conduct the hazard analysis, then actions and outcome measures.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "DeRosier J, Stalhandske E, Bagian JP, Nudell T. Using health care failure mode and effect analysis: the VA National Center for Patient Safety's prospective risk analysis system. *Jt Comm J Qual Improv*. 2002;28:248-267.",
+   "doi": "10.1016/s1070-3241(02)28025-6",
+   "title": "VA HFMEA",
+   "source": "Jt Comm J Qual Improv · 2002"
+  },
+  {
+   "text": "Apkon M, Leonard J, Probst L, DeLizio L, Vitale R. Design of a safer approach to intravenous drug infusions: failure mode effects analysis. *Qual Saf Health Care*. 2004;13:265-271.",
+   "doi": "10.1136/qshc.2003.007443",
+   "title": "FMEA for IV infusions",
+   "source": "Qual Saf Health Care · 2004"
+  },
+  {
+   "text": "Bonnabry P, Cingria L, Sadeghipour F, et al. Use of a systematic risk analysis method to improve safety in the production of paediatric parenteral nutrition solutions. *Qual Saf Health Care*. 2005;14:93-98.",
+   "doi": "10.1136/qshc.2003.007914",
+   "title": "FMEA for parenteral nutrition",
+   "source": "Qual Saf Health Care · 2005"
+  },
+  {
+   "text": "Shebl NA, Franklin BD, Barber N. Failure mode and effects analysis outputs: are they valid? *BMC Health Serv Res*. 2012;12:150.",
+   "doi": "10.1186/1472-6963-12-150",
+   "title": "Validity of FMEA outputs",
+   "source": "BMC Health Serv Res · 2012"
+  },
+  {
+   "text": "Franklin BD, Shebl NA, Barber N. Failure mode and effects analysis: too little for too much? *BMJ Qual Saf*. 2012;21:607-611.",
+   "doi": "10.1136/bmjqs-2011-000723",
+   "title": "FMEA: too little for too much?",
+   "source": "BMJ Qual Saf · 2012"
+  },
+  {
+   "text": "Liu HC, Zhang LJ, Ping YJ, Wang L. Failure mode and effects analysis for proactive healthcare risk evaluation: a systematic literature review. *J Eval Clin Pract*. 2020;26.",
+   "doi": "10.1111/jep.13317",
+   "title": "FMEA systematic review",
+   "source": "J Eval Clin Pract · 2020"
+  },
+  {
+   "text": "Fanikos J, Burnham JP, Dasta J, et al. ASHP guidelines on preventing medication errors in hospitals. *Am J Health Syst Pharm*. 2018;75:1493-1517.",
+   "doi": "10.2146/ajhp170811",
+   "title": "ASHP medication error guidelines",
+   "source": "Am J Health-Syst Pharm · 2018"
+  },
+  {
+   "text": "Bates DW, Cullen DJ, Laird N, et al. Incidence of adverse drug events and potential adverse drug events: implications for prevention. *JAMA*. 1995;274:29-34.",
+   "doi": "10.1001/jama.1995.03530010043033",
+   "title": "ADE incidence",
+   "source": "JAMA · 1995"
+  },
+  {
+   "text": "Reason J. Human error: models and management. *BMJ*. 2000;320:768-770.",
+   "doi": "10.1136/bmj.320.7237.768",
+   "title": "Human error models",
+   "source": "BMJ · 2000"
+  },
+  {
+   "text": "Leape LL. Error in medicine. *JAMA*. 1994;272:1851-1857.",
+   "doi": "10.1001/jama.1994.03520230061039",
+   "title": "Error in medicine",
+   "source": "JAMA · 1994"
+  },
+  {
+   "text": "Wu AW, Lipshutz AK, Pronovost PJ. Effectiveness and efficiency of root cause analysis in medicine. *JAMA*. 2008;299:685-687.",
+   "doi": "10.1001/jama.299.6.685",
+   "title": "RCA effectiveness",
+   "source": "JAMA · 2008"
+  },
+  {
+   "text": "Rothschild JM, Keohane CA, Cook EF, et al. A controlled trial of smart infusion pumps to improve medication safety in critically ill patients. *Crit Care Med*. 2005;33:533-540.",
+   "doi": "10.1097/01.ccm.0000155912.73313.cd",
+   "title": "Smart pump trial",
+   "source": "Crit Care Med · 2005"
+  }
+ ],
+ "glossary": {
+  "root cause analysis": [
+   "Root cause analysis",
+   "Retrospective investigation of why an event occurred.",
+   "Pharmacy › Medication safety"
+  ],
+  "high-alert medications": [
+   "High-alert medications",
+   "Drugs with a heightened risk of serious harm when used in error; see the page.",
+   "Pharmacy › Medication safety"
+  ],
+  "look-alike sound-alike drugs": [
+   "Look-alike sound-alike drugs",
+   "Drug names that are easily confused; see the page.",
+   "Pharmacy › Medication safety"
+  ],
+  "tall man lettering": [
+   "Tall man lettering",
+   "Capitalizing part of a drug name to separate similar names; see the page.",
+   "Pharmacy › Medication safety"
+  ],
+  "medication errors types and causes": [
+   "Medication errors: types and causes",
+   "Classification of errors and their causes; see the page.",
+   "Pharmacy › Medication safety"
+  ],
+  "sterile compounding usp 797": [
+   "Sterile compounding (USP 797)",
+   "Standards for preparing sterile products; see the page.",
+   "Pharmacy › Compounding"
+  ],
+  "error-prone abbreviations": [
+   "Error-prone abbreviations",
+   "Abbreviations that cause misreading; see the page.",
+   "Pharmacy › Medication safety"
+  ],
+  "patient safety": [
+   "Patient safety",
+   "Preventing harm to patients from care; see the page.",
+   "Pharmacy › Medication safety"
+  ],
+  "quality improvement": [
+   "Quality improvement",
+   "Structured methods to improve care processes; see the page.",
+   "Public health › Quality and safety"
+  ],
+  "fmea": [
+   "FMEA",
+   "Failure mode and effects analysis: proactive risk analysis of a process.",
+   "Pharmacy › Medication safety"
+  ],
+  "failure mode": [
+   "Failure mode",
+   "The way a step in a process could fail.",
+   "Pharmacy › Medication safety"
+  ],
+  "rpn": [
+   "Risk priority number",
+   "Severity x occurrence x detectability in classic FMEA.",
+   "Pharmacy › Medication safety"
+  ],
+  "hfmea": [
+   "HFMEA",
+   "Health care FMEA developed by the VA National Center for Patient Safety.",
+   "Pharmacy › Medication safety"
+  ],
+  "forcing function": [
+   "Forcing function",
+   "Design feature that makes an error impossible or difficult.",
+   "Pharmacy › Medication safety"
+  ],
+  "swiss cheese model": [
+   "Swiss cheese model",
+   "Reason's model of layered defenses with holes that align to cause harm.",
+   "Pharmacy › Medication safety"
+  ],
+  "near miss": [
+   "Near miss",
+   "An error caught before it reaches the patient.",
+   "Pharmacy › Medication safety"
+  ],
+  "smart pump": [
+   "Smart infusion pump",
+   "Infusion pump with a drug library and dose limits.",
+   "Pharmacy › Medication safety"
+  ],
+  "adverse drug event": [
+   "Adverse drug event",
+   "Injury resulting from medication use.",
+   "Pharmacy › Medication safety"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

@@ -1,0 +1,662 @@
+{
+  "title": "Unfractionated heparin: clinical pharmacology and aPTT/anti-Xa monitoring",
+  "aliases": [
+    "UFH",
+    "Heparin monograph",
+    "aPTT monitoring",
+    "Anti-Xa heparin",
+    "Protamine reversal",
+    "HIT"
+  ],
+  "category": [
+    "Pharmacy",
+    "Drug monographs and clinical pharmacology"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Unfractionated heparin|ufh]] (UFH) is a heterogeneous parenteral glycosaminoglycan anticoagulant that potentiates [[antithrombin|antithrombin]] ~1000-fold to rapidly inhibit both thrombin (factor IIa) and factor Xa in a 1:1 ratio {1}."
+        },
+        {
+          "p": "Because UFH is cleared predominantly by non-renal cellular mechanisms, has a short dose-dependent half-life (~1–1.5 hours), and is completely reversible with [[protamine sulfate|protamine]], it remains preferred in severe renal impairment (CrCl < 30 mL/min), high bleeding-risk surgical/ICU patients, and cardiopulmonary bypass {1, 4}."
+        },
+        {
+          "p": "Therapeutic IV infusions require weight-based nomograms (such as the Raschke 80 units/kg bolus + 18 units/kg/h protocol for VTE) titrated by either ==aPTT== or ==heparin-calibrated chromogenic anti-Xa assay== (target 0.3–0.7 IU/mL) {1, 3, 4, 5}."
+        },
+        {
+          "p": "Core clinical pharmacy safety duties include detecting [[heparin-induced thrombocytopenia|hit]] (HIT) early using the 4Ts score, avoiding look-alike vial concentration errors, recognizing heparin resistance, and dosing protamine accurately for acute bleeding {1, 2, 4}."
+        },
+        {
+          "mindmap": {
+            "root": "UFH Clinical Pharmacy",
+            "nodes": [
+              {
+                "t": "MOA & Kinetics",
+                "s": "mechanism",
+                "c": [
+                  "Binds AT → blocks IIa & Xa",
+                  "18+ saccharides needed IIa",
+                  "Dose-dependent t½ (~1–1.5 h)"
+                ]
+              },
+              {
+                "t": "Weight-based dosing",
+                "s": "dosing",
+                "c": [
+                  "VTE: 80 U/kg + 18 U/kg/h",
+                  "ACS: 60 U/kg + 12 U/kg/h",
+                  "Safe in CrCl < 30 / ESKD"
+                ]
+              },
+              {
+                "t": "aPTT vs Anti-Xa",
+                "s": "monitoring",
+                "c": [
+                  "Anti-Xa target 0.3–0.7",
+                  "Check q6h until 2 in range",
+                  "Anti-Xa avoids LA/FVIII bias"
+                ]
+              },
+              {
+                "t": "Heparin resistance",
+                "s": "monitoring",
+                "c": [
+                  "> 35,000 U/day threshold",
+                  "Pseudo: ↑ FVIII/fibrinogen",
+                  "True: ↓ AT (check anti-Xa)"
+                ]
+              },
+              {
+                "t": "HIT & 4Ts score",
+                "s": "hit",
+                "c": [
+                  "Platelets ↓ > 50% day 5–10",
+                  "Stop ALL heparin + flushes",
+                  "Start argatroban/bivalirudin"
+                ]
+              },
+              {
+                "t": "Protamine reversal",
+                "s": "reversal",
+                "c": [
+                  "1 mg per 100 U recent UFH",
+                  "Max 50 mg slow IV ≥ 10 min",
+                  "Watch hypotension & allergy"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanism",
+      "title": "Mechanism of action and pharmacokinetics",
+      "blocks": [
+        {
+          "ul": [
+            "**Indirect anticoagulant mechanism:** A specific pentasaccharide sequence present in ~1/3 of UFH chains binds ==[[antithrombin|antithrombin]] (AT)==, inducing a conformational change that accelerates factor Xa and thrombin (factor IIa) inactivation ~1000-fold {1}.",
+            "**Chain-length requirement (UFH vs LMWH)**",
+            [
+              "**Factor IIa (thrombin) inhibition:** Requires a heparin chain of ==≥ 18 saccharide units== to bridge antithrombin and thrombin simultaneously — UFH (mean ~45 saccharides, 15,000 Da) achieves a ==1:1 anti-Xa:anti-IIa ratio== {1}.",
+              "**Factor Xa inhibition:** Requires only the pentasaccharide sequence (hence LMWHs and fondaparinux preferentially inhibit Xa) {1}."
+            ],
+            "**Zero-order + first-order pharmacokinetics:** Rapid, saturable cellular clearance via endothelial cells and macrophages (reticuloendothelial system) at low doses, transitioning to slower, unsaturable renal clearance at high doses — resulting in a ==dose-dependent half-life== (~30 min at 25 U/kg, ~60 min at 100 U/kg, ~150 min at 400 U/kg) {1}.",
+            "**Nonspecific protein binding:** Binds avidly to acute-phase plasma proteins (platelet factor 4, vitronectin, von Willebrand factor, fibrinogen), causing wide inter-patient dose variability and necessitating laboratory monitoring {1, 4}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 215\" width=\"600\" role=\"img\" aria-label=\"UFH ternary complex bridging antithrombin and thrombin vs pentasaccharide inhibition of factor Xa\"><rect x=\"20\" y=\"22\" width=\"265\" height=\"118\" rx=\"10\" fill=\"#2563eb\" fill-opacity=\"0.08\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"152\" y=\"42\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Thrombin (Factor IIa) Inactivation</text><rect x=\"38\" y=\"58\" width=\"96\" height=\"34\" rx=\"6\" fill=\"#16a34a\" fill-opacity=\"0.18\" stroke=\"#16a34a\" stroke-width=\"1.4\"/><text x=\"86\" y=\"79\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Antithrombin</text><rect x=\"170\" y=\"58\" width=\"96\" height=\"34\" rx=\"6\" fill=\"#dc2626\" fill-opacity=\"0.16\" stroke=\"#dc2626\" stroke-width=\"1.4\"/><text x=\"218\" y=\"79\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Thrombin (IIa)</text><g data-tip=\"**Ternary bridge:** UFH chains ≥ 18 saccharides long physically tether antithrombin and thrombin together, giving UFH a 1:1 anti-Xa:anti-IIa ratio.\"><path d=\"M 44 108 L 260 108\" stroke=\"#ea580c\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"152\" y=\"128\" text-anchor=\"middle\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Long UFH chain (≥ 18 saccharides)</text></g><rect x=\"315\" y=\"22\" width=\"265\" height=\"118\" rx=\"10\" fill=\"#0891b2\" fill-opacity=\"0.08\" stroke=\"#0891b2\" stroke-width=\"1.5\"/><text x=\"447\" y=\"42\" text-anchor=\"middle\" fill=\"#0891b2\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Factor Xa Inactivation</text><rect x=\"333\" y=\"58\" width=\"96\" height=\"34\" rx=\"6\" fill=\"#16a34a\" fill-opacity=\"0.18\" stroke=\"#16a34a\" stroke-width=\"1.4\"/><text x=\"381\" y=\"79\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Antithrombin</text><rect x=\"465\" y=\"58\" width=\"96\" height=\"34\" rx=\"6\" fill=\"#7c3aed\" fill-opacity=\"0.16\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/><text x=\"513\" y=\"79\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Factor Xa</text><path d=\"M 348 108 L 414 108\" stroke=\"#ea580c\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"447\" y=\"128\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Pentasaccharide alone suffices (no bridge)</text><text x=\"300\" y=\"170\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"600\">No direct action on clot-bound thrombin · Zero-order endothelial clearance → nonlinear t½</text><text x=\"300\" y=\"192\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10\">Protamine sulfate (positively charged) neutralizes negatively charged UFH immediately (1 mg : 100 U)</text></svg>",
+            "caption": "UFH requires ≥ 18 saccharides to form a ternary bridge between antithrombin and thrombin (IIa), whereas pentasaccharide binding alone accelerates factor Xa inhibition {1}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap the orange UFH chain for chain-length pharmacology"
+          }
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "UFH has **no fibrinolytic activity** — it prevents thrombus propagation and new clot formation while endogenous plasmin dissolves existing clot. It also cannot inhibit fibrin-bound thrombin inside an established thrombus {1}."
+          }
+        },
+        {
+          "ul": [
+            "**Step 1 biochemical basis of reversal:** UFH carries a dense negative sulfate charge; [[protamine sulfate|protamine]] is a strongly basic (positively charged) peptide derived from fish sperm that forms a stable, inactive 1:1 ionic salt complex with UFH {1}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dosing",
+      "title": "Indications, weight-based dosing, and special populations",
+      "blocks": [
+        {
+          "table": {
+            "title": "Standard adult UFH dosing protocols",
+            "label": "Clinical indication",
+            "cols": [
+              "Initial bolus & infusion (actual body weight)",
+              "Practical caps & notes"
+            ],
+            "rows": [
+              {
+                "label": "Acute VTE (DVT / PE) — Raschke nomogram",
+                "cells": [
+                  "==80 units/kg IV bolus==, then ==18 units/kg/h== continuous IV infusion {1, 3, 4}",
+                  "Achieved therapeutic aPTT within 24 h in 97% vs 77% standard care and lowered recurrent VTE {3}"
+                ]
+              },
+              {
+                "label": "Acute coronary syndrome (NSTE-ACS / STEMI with fibrinolysis)",
+                "cells": [
+                  "==60 units/kg IV bolus== (max 4,000 units), then ==12 units/kg/h== (max 1,000 units/h) {1, 4}",
+                  "Lower intensity target to limit bleeding with concurrent dual antiplatelet therapy {4}"
+                ]
+              },
+              {
+                "label": "VTE prophylaxis (inpatient medical/surgical)",
+                "cells": [
+                  "5,000 units SubQ every 8–12 h {1, 4}",
+                  "No routine aPTT/anti-Xa monitoring; monitor baseline and periodic platelets {4}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Intern order-entry checklist:** Always obtain baseline CBC (platelets), aPTT/PT-INR, and SCr before starting IV UFH; use smart-pump standardized concentrations (e.g., 25,000 units in 250 mL = 100 units/mL) and verify the first aPTT or anti-Xa is timed exactly ==6 hours== after infusion initiation or any rate change {4}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Renal impairment and dialysis:** Preferred parenteral anticoagulant when CrCl < 30 mL/min or in ESKD because clearance is primarily reticuloendothelial; no fixed renal dose reduction is required, though uremic platelet dysfunction still elevates bleeding risk {1, 4}.",
+            "**Hepatic impairment:** Baseline aPTT may be prolonged due to impaired factor synthesis; monitor with ==chromogenic anti-Xa== rather than aPTT to avoid systematic underdosing {4, 5}.",
+            "**Morbid obesity (BMI ≥ 40 kg/m²):** Use actual body weight (ABW) for initial VTE bolus/infusion, though many institutional protocols cap the initial VTE bolus (e.g., 10,000 units) and initial rate (e.g., 2,000–2,200 units/h) to prevent early supratherapeutic overshoot, then titrate rapidly by 6 h labs {4}.",
+            "**Pregnancy and lactation:** ==Does NOT cross the placenta== and is not excreted in breast milk (large negatively charged molecule); safe throughout pregnancy and breastfeeding (LMWH is preferred outpatient for lower osteoporosis/HIT risk, while IV UFH is preferred near delivery for rapid offset/reversibility) {1}."
+          ],
+          "lv": [
+            "res",
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monitoring",
+      "title": "aPTT versus chromogenic anti-Xa monitoring and heparin resistance",
+      "blocks": [
+        {
+          "table": {
+            "title": "Comparison of aPTT and heparin-calibrated anti-Xa assays",
+            "label": "Parameter",
+            "cols": [
+              "aPTT (activated partial thromboplastin time)",
+              "Chromogenic anti-Xa (UFH-calibrated)"
+            ],
+            "rows": [
+              {
+                "label": "Therapeutic target",
+                "cells": [
+                  "Reagent-specific range calibrated to 0.3–0.7 IU/mL anti-Xa (often ~60–100 s; ==never assume a fixed 1.5–2.5× ratio==) {1, 4}",
+                  "==0.3–0.7 IU/mL== (standardized across reagents) {1, 4, 5}"
+                ]
+              },
+              {
+                "label": "Monitoring schedule",
+                "cells": [
+                  "Every 6 h until 2 consecutive therapeutic values, then every 24 h {4}",
+                  "Every 6 h until 2 consecutive therapeutic values, then every 24 h {4, 5}"
+                ]
+              },
+              {
+                "label": "Pre-analytic & biologic confounders",
+                "cells": [
+                  "Falsely prolonged by ==lupus anticoagulant==, factor XII deficiency, liver disease, warfarin; falsely shortened by ==high Factor VIII or fibrinogen== (inflammation/ICU) {4, 5}",
+                  "Unaffected by lupus anticoagulant, Factor VIII, fibrinogen, or warfarin; may be interfered with by hyperbilirubinemia, hemolysis, lipemia, or recent DOAC (rivaroxaban/apixaban) {4, 5}"
+                ]
+              },
+              {
+                "label": "Clinical workflow advantage",
+                "cells": [
+                  "Widely available and low cost; reflects global intrinsic pathway",
+                  "Faster time to therapeutic range, fewer dose adjustments, and fewer repeat lab draws {5}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Heparin resistance (requiring > 35,000 units/24 h to achieve target aPTT)**",
+            [
+              "**Pseudo-heparin resistance (most common in ICU/COVID-19/sepsis):** Markedly elevated Factor VIII and fibrinogen shorten the aPTT despite therapeutic anticoagulation — ==switch monitoring to chromogenic anti-Xa== to avoid massive overdosing and fatal hemorrhage {1, 4, 5}.",
+              "**True heparin resistance (antithrombin deficiency):** Low plasma AT (nephrotic syndrome, cirrhosis, ECMO, L-asparaginase, prior prolonged UFH) lowers both aPTT and anti-Xa — manage via antithrombin concentrate supplementation or switching to a direct thrombin inhibitor (argatroban/bivalirudin) {1, 4}."
+            ]
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "When transitioning a patient from an oral factor Xa inhibitor (**apixaban** or **rivaroxaban**) to IV UFH, residual oral drug falsely elevates the **chromogenic anti-Xa** assay for 24–48 hours — use aPTT (or wait for DOAC clearance) during the early overlap window {4, 5}."
+          }
+        },
+        {
+          "ul": [
+            "**Consultant nuance — aPTT/anti-Xa discordance:** Discordance occurs in ~30–40% of critically ill patients; disproportionately high aPTT with therapeutic anti-Xa often reflects concomitant coagulopathy or warfarin overlap and correlates with higher bleeding risk, warranting clinical correlation rather than blind protocol titration {5}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hit",
+      "title": "Heparin-induced thrombocytopenia (HIT) and 4Ts assessment",
+      "blocks": [
+        {
+          "ul": [
+            "**Pathophysiology:** Immune-mediated IgG antibodies against ==platelet factor 4 (PF4)/heparin complexes== bind platelet FcγRIIa receptors, triggering intense platelet activation, microparticle release, thrombocytopenia, and a ==paradoxical prothrombotic state== (venous and arterial thrombosis in 30–50% if untreated) {2}.",
+            "**Classic timeline:** Platelet count falls ==≥ 50%== (typically nadir 40–80 × 10⁹/L) ==5–10 days== after heparin initiation (or within 24 hours in rapid-onset HIT if exposed to heparin within the prior 30–100 days) {2}."
+          ]
+        },
+        {
+          "calc": {
+            "title": "4Ts Clinical Probability Score for HIT",
+            "cite": [
+              2
+            ],
+            "items": [
+              {
+                "t": "Thrombocytopenia",
+                "opts": [
+                  [
+                    "Platelet fall < 30% or nadir < 10 × 10⁹/L",
+                    0
+                  ],
+                  [
+                    "Platelet fall 30–50% or nadir 10–19 × 10⁹/L",
+                    1
+                  ],
+                  [
+                    "Platelet fall > 50% AND nadir ≥ 20 × 10⁹/L",
+                    2
+                  ]
+                ]
+              },
+              {
+                "t": "Timing of platelet fall",
+                "opts": [
+                  [
+                    "≤ 4 days without recent heparin exposure",
+                    0
+                  ],
+                  [
+                    "Consistent with days 5–10 but unclear, > 10 days, or ≤ 1 day with exposure 30–100 days ago",
+                    1
+                  ],
+                  [
+                    "Clear onset days 5–10, or ≤ 1 day with heparin exposure within past 30 days",
+                    2
+                  ]
+                ]
+              },
+              {
+                "t": "Thrombosis or other sequelae",
+                "opts": [
+                  [
+                    "None",
+                    0
+                  ],
+                  [
+                    "Progressive/recurrent thrombosis, non-necrotizing skin lesions, or suspected thrombosis",
+                    1
+                  ],
+                  [
+                    "Confirmed new thrombosis, skin necrosis, or acute systemic reaction post-IV bolus",
+                    2
+                  ]
+                ]
+              },
+              {
+                "t": "Other causes for thrombocytopenia",
+                "opts": [
+                  [
+                    "Definite other cause present",
+                    0
+                  ],
+                  [
+                    "Possible other cause present",
+                    1
+                  ],
+                  [
+                    "No other apparent cause",
+                    2
+                  ]
+                ]
+              }
+            ],
+            "bands": [
+              {
+                "max": 3,
+                "t": "Low probability (0–3 points; < 1–5% HIT risk)",
+                "d": "ASH 2018: Do NOT order PF4 immunoassay; continue heparin if clinically indicated and evaluate other causes of thrombocytopenia."
+              },
+              {
+                "min": 4,
+                "max": 5,
+                "t": "Intermediate probability (4–5 points; ~14% HIT risk)",
+                "d": "ASH 2018: Stop ALL heparin immediately (including flushes/catheters), start therapeutic non-heparin anticoagulant (argatroban, bivalirudin, fondaparinux, or DOAC), and send PF4-heparin immunoassay."
+              },
+              {
+                "min": 6,
+                "t": "High probability (6–8 points; ~64% HIT risk)",
+                "d": "ASH 2018: Stop ALL heparin immediately, start therapeutic non-heparin anticoagulant immediately (do NOT wait for lab confirmation), send PF4 immunoassay ± SRA, and avoid platelet transfusions and warfarin until platelets ≥ 150 × 10⁹/L."
+              }
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Step 2 CK / board HIT rules (ASH 2018)**",
+            [
+              "For intermediate/high 4Ts (≥ 4), ==discontinue ALL heparin== (IV, SubQ, line flushes, coated catheters) and start a ==therapeutic-intensity non-heparin anticoagulant== (argatroban in renal failure, bivalirudin in combined renal/hepatic failure or cardiac surgery, fondaparinux or DOAC in stable patients) {2}.",
+              "==Do NOT start warfarin== during acute HIT (precipitous protein C drop triggers venous limb gangrene); wait until platelet count recovers to ==≥ 150 × 10⁹/L==, then overlap non-heparin anticoagulant with low-dose warfarin for ≥ 5 days {2}.",
+              "Avoid prophylactic platelet transfusions unless active life-threatening hemorrhage is present {2}."
+            ]
+          ],
+          "lv": [
+            "ck",
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reversal",
+      "title": "Bleeding reversal with protamine sulfate and other toxicities",
+      "blocks": [
+        {
+          "flow": {
+            "title": "Acute UFH-associated bleeding reversal workflow",
+            "cols": 3,
+            "cite": [
+              1,
+              4
+            ],
+            "nodes": [
+              {
+                "id": "stop",
+                "r": 1,
+                "c": 1,
+                "w": 3,
+                "k": "start",
+                "t": "Major bleeding on IV UFH",
+                "items": [
+                  "Stop UFH infusion immediately; check stat hemoglobin, aPTT/anti-Xa, and total UFH given in past 2–3 h"
+                ]
+              },
+              {
+                "id": "calc",
+                "r": 2,
+                "c": 1,
+                "k": "tx",
+                "t": "Calculate protamine dose",
+                "items": [
+                  "1 mg IV per 100 units UFH",
+                  "Count 100% of last 1 h + 50% of prior 1–2 h + 25% of 2–3 h",
+                  "Maximum single dose: 50 mg"
+                ]
+              },
+              {
+                "id": "infuse",
+                "r": 2,
+                "c": 2,
+                "k": "warn",
+                "t": "Safe IV administration",
+                "items": [
+                  "Infuse slowly (≤ 5 mg/min, i.e., over ≥ 10 min)",
+                  "Monitor for hypotension, bradycardia, anaphylactoid shock"
+                ]
+              },
+              {
+                "id": "recheck",
+                "r": 2,
+                "c": 3,
+                "k": "test",
+                "t": "Verify reversal",
+                "items": [
+                  "Recheck aPTT or anti-Xa 5–15 min post-infusion",
+                  "Avoid excess protamine (paradoxical anticoagulant effect)"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "stop",
+                "calc"
+              ],
+              [
+                "calc",
+                "infuse"
+              ],
+              [
+                "infuse",
+                "recheck"
+              ]
+            ],
+            "caption": "Time-weighted protamine sulfate dosing accounts for UFH's ~60-minute half-life to neutralize circulating heparin without protamine-induced anticoagulation {1, 4}."
+          }
+        },
+        {
+          "ul": [
+            "**Other UFH adverse effects**",
+            [
+              "**Hyperkalemia:** Heparin suppresses adrenal aldosterone synthesis (reversible upon stopping; monitor K+ in CKD/diabetes/RAAS-inhibitor patients) {1}.",
+              "**Osteoporosis:** Long-term (> 1–3 months) UFH activates osteoclasts and decreases bone mineral density (much lower risk with LMWH) {1}.",
+              "**High-alert medication safety:** Never store concentrated multi-dose vials (10,000 units/mL) near flush vials (10–100 units/mL); fatal tenfold/hundredfold dosing errors are a classic hospital safety sentinel event {4}."
+            ]
+          ]
+        },
+        {
+          "ul": [
+            "**On-call emergency — protamine infusion reactions:** Rapid IV push of protamine causes severe histamine-mediated hypotension, pulmonary vasoconstriction, and cardiovascular collapse. Higher anaphylaxis risk occurs in patients previously exposed to ==NPH insulin== (contains protamine), prior vasectomy, or fish allergy — infuse slowly over ≥ 10 minutes with resuscitation readiness {1, 4}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "When calculating protamine for a patient bleeding on a continuous UFH infusion (e.g., 1,200 units/h), do NOT reverse the entire 24-hour total — UFH's half-life is ~1 hour, so count only the prior 2–3 hours (≈ 1,200 + 600 + 300 = 2,100 units → **20–25 mg protamine** slowly IV over 10 min) {1, 4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Standard VTE weight-based UFH nomogram (Raschke)",
+                "80 units/kg IV bolus, then 18 units/kg/h infusion {1, 3}"
+              ],
+              [
+                "Standard therapeutic UFH chromogenic anti-Xa target",
+                "0.3–0.7 IU/mL (check q6h until 2 consecutive in range) {1, 4, 5}"
+              ],
+              [
+                "UFH > 35,000 units/day with subtherapeutic aPTT in ICU sepsis",
+                "Pseudo-heparin resistance (↑ Factor VIII/fibrinogen) → switch to anti-Xa {4, 5}"
+              ],
+              [
+                "Platelets drop 55% on day 7 of UFH with new DVT (4Ts = 7)",
+                "Stop ALL heparin immediately + start argatroban/bivalirudin + send PF4 ELISA {2}"
+              ],
+              [
+                "Protamine dose for 3,000 units IV UFH given 10 min ago",
+                "30 mg IV slowly over ≥ 10 min (1 mg per 100 units; max 50 mg) {1, 4}"
+              ],
+              [
+                "Why warfarin is contraindicated in acute HIT",
+                "Rapid protein C depletion triggers venous limb gangrene — wait until platelets ≥ 150 × 10⁹/L {2}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^UFH requires ≥ 18 saccharides to bridge antithrombin and thrombin (IIa)^^, whereas pentasaccharide binding alone inhibits factor Xa {1}.",
+            "^^Chromogenic anti-Xa (0.3–0.7 IU/mL) avoids aPTT interference from lupus anticoagulant, Factor VIII, and liver disease^^ {4, 5}.",
+            "^^In intermediate/high 4Ts (≥ 4), stop ALL heparin and start a therapeutic non-heparin anticoagulant immediately^^ without waiting for PF4 results {2}.",
+            "^^Protamine sulfate (1 mg per 100 units UFH, max 50 mg) must be infused slowly over ≥ 10 minutes^^ to prevent severe hypotension and pulmonary hypertension {1, 4}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A 58-year-old man in the ICU with septic shock and acute PE is receiving IV unfractionated heparin at 2,100 units/h (50,400 units/24 h). His aPTT remains persistently subtherapeutic at 44 seconds despite repeated boluses and rate increases. Fibrinogen is 780 mg/dL and Factor VIII activity is 340%. What is the best next step?",
+            "options": [
+              "Continue escalating UFH infusion until aPTT exceeds 70 seconds",
+              "Check a heparin-calibrated chromogenic anti-Xa level to guide UFH dosing",
+              "Administer protamine sulfate 50 mg IV",
+              "Switch immediately to warfarin monotherapy"
+            ],
+            "a": 1,
+            "why": "Elevated Factor VIII and fibrinogen in severe inflammation cause pseudo-heparin resistance by shortening the aPTT despite therapeutic circulating heparin. Checking a chromogenic anti-Xa level (target 0.3–0.7 IU/mL) avoids dangerous heparin overdosing and bleeding.",
+            "cite": [
+              1,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A 66-year-old woman receiving IV UFH (1,000 units/h) for DVT develops acute retroperitoneal hemorrhage with hypotension. She received no bolus in the past 4 hours. What is the most appropriate protamine sulfate order?",
+            "options": [
+              "Protamine 240 mg IV push over 1 minute",
+              "Protamine 20 mg IV infused slowly over 10–15 minutes",
+              "Protamine 100 mg IV over 30 minutes",
+              "Protamine is ineffective for UFH; administer 4F-PCC instead"
+            ],
+            "a": 1,
+            "why": "Because UFH's half-life is ~1 hour, calculate circulating heparin from the preceding 2–3 hours (1,000 + 500 + 250 = 1,750 units → ~17.5–20 mg protamine at 1 mg per 100 units). Infuse slowly (≤ 5 mg/min, over ≥ 10 min) to prevent severe hypotension; single doses must never exceed 50 mg.",
+            "cite": [
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In patients with confirmed HIT who require transition to warfarin, remember that **argatroban prolongs the INR** (especially when INR is checked concurrently). Follow validated argatroban-to-warfarin transition thresholds (e.g., maintain combined INR > 4 on argatroban ≤ 2 mcg/kg/min, then hold argatroban and recheck INR in 4–6 h to confirm true INR 2–3) {2}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Garcia DA, Baglin TP, Weitz JI, Samama MM. Parenteral anticoagulants: Antithrombotic Therapy and Prevention of Thrombosis, 9th ed: American College of Chest Physicians Evidence-Based Clinical Practice Guidelines. *Chest*. 2012;141(2 Suppl):e24S–e43S.",
+      "doi": "10.1378/chest.11-2291",
+      "title": "CHEST 9th Edition Parenteral Anticoagulants Guideline",
+      "source": "Chest · 2012"
+    },
+    {
+      "text": "Cuker A, Arepally GM, Chong BH, et al. American Society of Hematology 2018 guidelines for management of venous thromboembolism: heparin-induced thrombocytopenia. *Blood Adv*. 2018;2(22):3360–3392.",
+      "doi": "10.1182/bloodadvances.2018024489",
+      "title": "ASH 2018 Guidelines for Heparin-Induced Thrombocytopenia",
+      "source": "Blood Advances · 2018"
+    },
+    {
+      "text": "Raschke RA, Reilly BM, Guidry JR, Fontana JR, Srinivas S. The weight-based heparin dosing nomogram compared with a 'standard care' nomogram: a randomized controlled trial. *Ann Intern Med*. 1993;119(9):874–881.",
+      "doi": "10.7326/0003-4819-119-9-199311010-00002",
+      "title": "Weight-Based Heparin Dosing Nomogram RCT (Raschke)",
+      "source": "Ann Intern Med · 1993"
+    },
+    {
+      "text": "Smythe MA, Priziola JL, Dobesh PP, Wirth D, Cuker A, Wittkowsky AK. Guidance for the practical management of the heparin anticoagulants in the treatment of venous thromboembolism. *J Thromb Thrombolysis*. 2016;41(1):165–186.",
+      "doi": "10.1007/s11239-015-1315-2",
+      "title": "Anticoagulation Forum Guidance on Heparin Management",
+      "source": "J Thromb Thrombolysis · 2016"
+    },
+    {
+      "text": "Vandiver JW, Vondracek TG. Antifactor Xa levels versus activated partial thromboplastin time for monitoring unfractionated heparin. *Pharmacotherapy*. 2012;32(6):546–558.",
+      "doi": "10.1002/j.1875-9114.2011.01049.x",
+      "title": "Anti-Xa Levels vs aPTT for Monitoring Unfractionated Heparin",
+      "source": "Pharmacotherapy · 2012"
+    }
+  ],
+  "glossary": {
+    "ufh": [
+      "Unfractionated heparin",
+      "Parenteral glycosaminoglycan anticoagulant that potentiates antithrombin to inhibit factors IIa and Xa equally.",
+      "Pharmacy › Anticoagulants"
+    ],
+    "antithrombin": [
+      "Antithrombin (AT)",
+      "Endogenous plasma serine protease inhibitor whose activity against thrombin and factor Xa is accelerated ~1000-fold by heparin.",
+      "Hematology › Coagulation"
+    ],
+    "protamine": [
+      "Protamine sulfate",
+      "Positively charged peptide antidote that rapidly neutralizes unfractionated heparin at 1 mg per 100 units.",
+      "Pharmacy › Antidotes"
+    ],
+    "hit": [
+      "Heparin-induced thrombocytopenia",
+      "Prothrombotic immune reaction caused by anti-PF4/heparin IgG antibodies triggering platelet activation and thrombosis.",
+      "Hematology › Thrombosis"
+    ],
+    "anti-xa": [
+      "Chromogenic anti-Xa assay",
+      "Functional assay measuring heparin-mediated inhibition of factor Xa (therapeutic UFH target 0.3–0.7 IU/mL).",
+      "Pharmacy › Coagulation labs"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy monograph covering unfractionated heparin pharmacology, weight-based nomograms, aPTT vs anti-Xa monitoring, HIT 4Ts scoring, and protamine reversal."
+    }
+  ]
+}

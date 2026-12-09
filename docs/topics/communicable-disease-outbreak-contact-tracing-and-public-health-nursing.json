@@ -1,0 +1,704 @@
+{
+  "title": "Communicable disease surveillance, contact tracing, and community outbreak control nursing",
+  "category": ["Nursing", "Community and public health nursing"],
+  "aliases": [
+    "Public health nursing",
+    "Outbreak investigation",
+    "Contact tracing",
+    "Disease surveillance",
+    "Epidemic curve",
+    "Isolation and quarantine",
+    "Notifiable diseases"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "Communicable disease surveillance, contact tracing, and community outbreak control are core functions of public health nursing aimed at detecting transmission early and interrupting chains of infection before widespread community spread occurs. Public health nurses integrate systematic [[surveillance|surveillance]] data, standardized [[case definition|case-definition]] criteria, and rapid [[contact tracing|contact-tracing]] with culturally sensitive community engagement to protect high-risk populations. Timely [[isolation|isolation]] of infectious cases, [[quarantine|quarantine]] of exposed contacts, and targeted [[post-exposure prophylaxis|pep]] substantially reduce secondary transmission when deployed early in an outbreak."
+        },
+        {
+          "mindmap": {
+            "root": "Outbreak control nursing",
+            "nodes": [
+              {
+                "t": "Surveillance types",
+                "s": "definitions",
+                "c": [
+                  "Passive vs active reporting",
+                  "Sentinel & syndromic systems",
+                  "WHO IHR core capacities"
+                ]
+              },
+              {
+                "t": "Transmission metrics",
+                "s": "epidemiology",
+                "c": [
+                  "Basic reproduction number R0",
+                  "Attack rate & serial interval",
+                  "Presymptomatic spread impact"
+                ]
+              },
+              {
+                "t": "Outbreak steps",
+                "s": "investigation",
+                "c": [
+                  "Verify diagnosis & case def",
+                  "Line list & epidemic curve",
+                  "Analytic studies & control"
+                ]
+              },
+              {
+                "t": "Contact tracing",
+                "s": "management",
+                "c": [
+                  "Identify, list, follow up",
+                  "Isolation vs quarantine",
+                  "Wraparound social support"
+                ]
+              },
+              {
+                "t": "Community control",
+                "s": "management",
+                "c": [
+                  "Source control & vaccination",
+                  "Post-exposure prophylaxis",
+                  "Risk communication & trust"
+                ]
+              },
+              {
+                "t": "Barriers & ethics",
+                "s": "complications",
+                "c": [
+                  "Stigma & confidentiality",
+                  "Tracing delays & fatigue",
+                  "Least restrictive means"
+                ]
+              },
+              {
+                "t": "NCLEX & exam",
+                "s": "exam",
+                "c": [
+                  "Immediate notifiable alerts",
+                  "Isolation vs quarantine rules",
+                  "Epi curve pattern recognition"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Definitions and surveillance architecture",
+      "blocks": [
+        {
+          "h": "Core public health definitions {1, 2}"
+        },
+        {
+          "ul": [
+            "**Public health [[surveillance|surveillance]]:** Ongoing, systematic collection, analysis, interpretation, and timely dissemination of health data to guide disease prevention and control actions {1}.",
+            "**Endemic, epidemic, and pandemic occurrence:**",
+            [
+              "**Endemic:** Habitual, expected baseline presence of a disease within a defined geographic area or population.",
+              "**Outbreak / epidemic:** ==Sudden increase in disease cases above the expected baseline== for a specific place, time, and population; \"outbreak\" is typically used for localized events.",
+              "**Pandemic:** An epidemic that has spread across multiple countries or continents, usually affecting a large proportion of the population."
+            ],
+            "**[[Isolation|isolation]] vs [[quarantine|quarantine]]:**",
+            [
+              "**Isolation:** Separation of **known infected or symptomatic** individuals from healthy people for the duration of communicability {3}.",
+              "**Quarantine:** Restriction of movement and symptom monitoring of **asymptomatic exposed contacts** for the maximum [[incubation period|incubation-period]] to detect early illness and prevent onward transmission {3}."
+            ],
+            "**WHO International Health Regulations (IHR 2005):** Legally binding international framework requiring member states to build core capacities for surveillance, laboratory confirmation, risk communication, and notification of any potential [[Public Health Emergency of International Concern|pheic]] within 24 hours of assessment {2}."
+          ]
+        },
+        {
+          "h": "Comparison of surveillance systems {1}"
+        },
+        {
+          "table": {
+            "title": "Types of communicable disease surveillance",
+            "cols": ["Mechanism", "Strengths", "Limitations", "Nursing role"],
+            "rows": [
+              {
+                "label": "Passive surveillance",
+                "cells": [
+                  "Clinicians and laboratories submit routine notifiable disease reports without prompting",
+                  "Low cost, broad geographic coverage, sustainable long-term",
+                  "Underreporting, delayed detection, variable data completeness",
+                  "Submit timely mandated reports; verify lab confirmation and patient demographics"
+                ]
+              },
+              {
+                "label": "Active surveillance",
+                "cells": [
+                  "Health authorities proactively contact clinics, hospitals, or households to find cases",
+                  "High sensitivity, rapid outbreak case-finding, accurate incidence",
+                  "Resource- and staffing-intensive; unsustainable outside outbreaks",
+                  "Conduct daily facility calls, chart reviews, and community field case-finding"
+                ]
+              },
+              {
+                "label": "Sentinel surveillance",
+                "cells": [
+                  "Selected representative sites (e.g., clinics, EDs) report detailed high-quality data",
+                  "High data quality, tracks trends and circulating pathogen strains (e.g., influenza)",
+                  "May miss localized outbreaks outside sentinel catchment areas",
+                  "Collect standardized specimens and clinical data at designated sentinel clinics"
+                ]
+              },
+              {
+                "label": "Syndromic surveillance",
+                "cells": [
+                  "Real-time monitoring of pre-diagnostic indicators (ED chief complaints, OTC sales, school absences)",
+                  "Earliest aberration detection before laboratory confirmation",
+                  "Lower specificity; requires rapid verification to rule out false alarms",
+                  "Triage cluster alerts and initiate targeted clinical and lab verification"
+                ]
+              }
+            ],
+            "cite": [1]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "^^Isolation is for the ILL (infected/sick); Quarantine is for the QUESTIONABLE (exposed but currently asymptomatic).^^ Remember the incubation period determines quarantine length, whereas the infectious period determines isolation length."
+          },
+          "lv": ["s1", "ck"]
+        }
+      ]
+    },
+    {
+      "id": "epidemiology",
+      "title": "Epidemiologic dynamics and transmission metrics",
+      "blocks": [
+        {
+          "h": "Key transmission parameters {3, 4}"
+        },
+        {
+          "ul": [
+            "**Basic reproduction number ([[R0|r0]]):** Average number of secondary infections produced by a single infectious individual in a completely susceptible population; ^^control requires reducing the effective reproduction number (Rt) below 1.0^^ {3}.",
+            "**[[Serial interval|serial-interval]] and generation time:** Time from symptom onset in a primary (index) case to symptom onset in a secondary case; shorter serial intervals demand faster contact tracing to break chains before secondary cases become infectious {3, 4}.",
+            "**Presymptomatic and subclinical transmission:** Modeling demonstrates that when a substantial proportion of transmission occurs before symptom onset or via asymptomatic carriers, case isolation alone fails and must be paired with rapid contact tracing and community-wide mitigation {3, 4}.",
+            "**[[Attack rate|attack-rate]]:** Proportion of an at-risk population that develops disease during an outbreak (new cases ÷ total population at risk × 100%); **secondary attack rate** measures spread among susceptible contacts of an index case (e.g., household or classroom contacts)."
+          ]
+        },
+        {
+          "h": "Quantitative thresholds for outbreak containment {3, 4}",
+          "lv": ["s1", "board", "cons"]
+        },
+        {
+          "ul": [
+            "**Hellewell et al. branching-process model (*Lancet Glob Health*, 2020):** Evaluated feasibility of controlling respiratory outbreaks through case isolation and contact tracing across varying transmission parameters {3}:",
+            [
+              "At **R0 = 1.5**, outbreaks were typically controlled even with < 50% of contacts traced.",
+              "At **R0 = 2.5**, ==more than 70% of contacts had to be traced and quarantined== to achieve high probability of control.",
+              "At **R0 = 3.5**, **> 90% of contacts** required tracing, and delays from symptom onset to isolation (e.g., > 3.8 days) or > 15–30% presymptomatic transmission sharply eroded containment probability {3}."
+            ],
+            "**Kucharski et al. (*Lancet Infect Dis*, 2020):** Combined self-isolation, household quarantine, and manual contact tracing of all contacts reduced effective transmission by an estimated **64%**, compared with ~29% for symptom-based self-isolation alone {4}."
+          ],
+          "lv": ["s1", "board", "cons"]
+        },
+        {
+          "h": "Epidemic curve patterns for outbreak source identification {1}"
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 220\" width=\"600\"><style>text{font-family:system-ui,-apple-system,sans-serif;fill:currentColor}.t{font-size:12px;font-weight:600}.s{font-size:10px;opacity:.78}.ax{stroke:currentColor;stroke-width:1.4;opacity:.7}</style><g data-tip=\"**Point-source outbreak:** Sharp single peak within one incubation period, rapid rise and slightly slower tail (e.g., contaminated banquet food).\"><text x=\"100\" y=\"20\" text-anchor=\"middle\" class=\"t\">Point-source</text><line x1=\"22\" y1=\"160\" x2=\"182\" y2=\"160\" class=\"ax\"/><line x1=\"22\" y1=\"42\" x2=\"22\" y2=\"160\" class=\"ax\"/><rect x=\"34\" y=\"144\" width=\"14\" height=\"16\" fill=\"#2563eb\" fill-opacity=\".82\"/><rect x=\"52\" y=\"108\" width=\"14\" height=\"52\" fill=\"#2563eb\" fill-opacity=\".82\"/><rect x=\"70\" y=\"58\" width=\"14\" height=\"102\" fill=\"#2563eb\" fill-opacity=\".82\"/><rect x=\"88\" y=\"90\" width=\"14\" height=\"70\" fill=\"#2563eb\" fill-opacity=\".82\"/><rect x=\"106\" y=\"124\" width=\"14\" height=\"36\" fill=\"#2563eb\" fill-opacity=\".82\"/><rect x=\"124\" y=\"142\" width=\"14\" height=\"18\" fill=\"#2563eb\" fill-opacity=\".82\"/><rect x=\"142\" y=\"152\" width=\"14\" height=\"8\" fill=\"#2563eb\" fill-opacity=\".82\"/><text x=\"100\" y=\"178\" text-anchor=\"middle\" class=\"s\">Single exposure; 1 incubation</text><text x=\"100\" y=\"192\" text-anchor=\"middle\" class=\"s\">e.g., foodborne toxin/Salmonella</text></g><g data-tip=\"**Continuous common-source:** Broad plateau persisting across multiple incubation periods until the shared source (e.g., water supply) is remediated.\"><text x=\"300\" y=\"20\" text-anchor=\"middle\" class=\"t\">Continuous common-source</text><line x1=\"218\" y1=\"160\" x2=\"382\" y2=\"160\" class=\"ax\"/><line x1=\"218\" y1=\"42\" x2=\"218\" y2=\"160\" class=\"ax\"/><rect x=\"228\" y=\"138\" width=\"14\" height=\"22\" fill=\"#ea580c\" fill-opacity=\".82\"/><rect x=\"246\" y=\"96\" width=\"14\" height=\"64\" fill=\"#ea580c\" fill-opacity=\".82\"/><rect x=\"264\" y=\"84\" width=\"14\" height=\"76\" fill=\"#ea580c\" fill-opacity=\".82\"/><rect x=\"282\" y=\"88\" width=\"14\" height=\"72\" fill=\"#ea580c\" fill-opacity=\".82\"/><rect x=\"300\" y=\"80\" width=\"14\" height=\"80\" fill=\"#ea580c\" fill-opacity=\".82\"/><rect x=\"318\" y=\"86\" width=\"14\" height=\"74\" fill=\"#ea580c\" fill-opacity=\".82\"/><rect x=\"336\" y=\"118\" width=\"14\" height=\"42\" fill=\"#ea580c\" fill-opacity=\".82\"/><rect x=\"354\" y=\"146\" width=\"14\" height=\"14\" fill=\"#ea580c\" fill-opacity=\".82\"/><text x=\"300\" y=\"178\" text-anchor=\"middle\" class=\"s\">Sustained plateau; &gt;1 incubation</text><text x=\"300\" y=\"192\" text-anchor=\"middle\" class=\"s\">e.g., contaminated water main</text></g><g data-tip=\"**Propagated (person-to-person):** Successively taller waves separated by one incubation period as cases infect new generations of contacts.\"><text x=\"500\" y=\"20\" text-anchor=\"middle\" class=\"t\">Propagated (person-to-person)</text><line x1=\"418\" y1=\"160\" x2=\"582\" y2=\"160\" class=\"ax\"/><line x1=\"418\" y1=\"42\" x2=\"418\" y2=\"160\" class=\"ax\"/><rect x=\"426\" y=\"146\" width=\"12\" height=\"14\" fill=\"#dc2626\" fill-opacity=\".82\"/><rect x=\"442\" y=\"136\" width=\"12\" height=\"24\" fill=\"#dc2626\" fill-opacity=\".82\"/><rect x=\"458\" y=\"148\" width=\"12\" height=\"12\" fill=\"#dc2626\" fill-opacity=\".82\"/><rect x=\"474\" y=\"116\" width=\"12\" height=\"44\" fill=\"#dc2626\" fill-opacity=\".82\"/><rect x=\"490\" y=\"96\" width=\"12\" height=\"64\" fill=\"#dc2626\" fill-opacity=\".82\"/><rect x=\"506\" y=\"122\" width=\"12\" height=\"38\" fill=\"#dc2626\" fill-opacity=\".82\"/><rect x=\"522\" y=\"84\" width=\"12\" height=\"76\" fill=\"#dc2626\" fill-opacity=\".82\"/><rect x=\"538\" y=\"52\" width=\"12\" height=\"108\" fill=\"#dc2626\" fill-opacity=\".82\"/><rect x=\"554\" y=\"76\" width=\"12\" height=\"84\" fill=\"#dc2626\" fill-opacity=\".82\"/><rect x=\"570\" y=\"126\" width=\"12\" height=\"34\" fill=\"#dc2626\" fill-opacity=\".82\"/><text x=\"500\" y=\"178\" text-anchor=\"middle\" class=\"s\">Successive waves; 1 incub apart</text><text x=\"500\" y=\"192\" text-anchor=\"middle\" class=\"s\">e.g., measles, TB, SARS-CoV-2</text></g><text x=\"300\" y=\"212\" text-anchor=\"middle\" class=\"s\">X-axis: Date/time of symptom onset  ·  Y-axis: Number of new cases</text></svg>",
+            "caption": "Canonical epidemic curve shapes guide public health nurses in distinguishing point-source, continuous common-source, and person-to-person propagated outbreaks.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap each epidemic curve for interpretation"
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "In a **propagated epidemic curve**, the horizontal spacing between successive peaks approximates one **incubation period** (or serial interval), helping nurses verify the suspected pathogen even before final molecular typing returns {1, 3}."
+          },
+          "lv": ["board", "cons"]
+        }
+      ]
+    },
+    {
+      "id": "investigation",
+      "title": "Outbreak investigation workflow",
+      "blocks": [
+        {
+          "h": "Ten standard steps of field outbreak investigation {1, 2}"
+        },
+        {
+          "ul": [
+            "**Step 1 — Prepare for field work:** Assemble a multidisciplinary team (public health nurses, epidemiologists, environmental health officers, laboratory leads), review pathogen-specific PPE, and secure legal reporting authority.",
+            "**Step 2 — Establish the existence of an outbreak:** Compare observed case counts against historical baseline surveillance data; exclude **pseudo-outbreaks** caused by new diagnostic tests, reporting artifacts, or laboratory contamination {1}.",
+            "**Step 3 — Verify the diagnosis:** Review clinical presentations, laboratory confirmations, and specimen handling to confirm the causative agent.",
+            "**Step 4 — Construct a working [[case definition|case-definition]] and find cases:** Specify **person, place, time, and clinical/laboratory criteria** (tiered as *suspected*, *probable*, and *confirmed*); compile a structured **[[line list|line-list]]** of all identified cases.",
+            "**Step 5 — Perform descriptive epidemiology:** Plot an **[[epidemic curve|epi-curve]]** (time), spot map (place), and demographic distribution (person) to visualize transmission dynamics.",
+            "**Step 6 — Develop hypotheses:** Interview early cases about shared exposures (foods, water, venues, travel, healthcare contacts) to generate testable source hypotheses.",
+            "**Step 7 — Evaluate hypotheses analytically:** Conduct retrospective cohort studies (well-defined groups like a school or banquet, calculating relative risk) or case-control studies (open community outbreaks, calculating odds ratios), corroborated by environmental/lab sampling.",
+            "**Step 8 — Implement control and prevention measures:** ^^Deploy source control, isolation, prophylaxis, or vaccination as soon as the transmission route is clear — never delay life-saving interventions awaiting final statistical reports^^ {2, 5}.",
+            "**Step 9 — Communicate findings:** Deliver transparent, actionable briefings to clinicians, affected communities, schools/workplaces, and national/WHO IHR focal points {2}.",
+            "**Step 10 — Maintain active surveillance:** Continue enhanced monitoring for at least **two full maximum incubation periods** after the last case's infectious period ends before declaring the outbreak over."
+          ]
+        },
+        {
+          "h": "Decision pathway: from surveillance alert to outbreak closure {1, 3, 5}"
+        },
+        {
+          "flow": {
+            "title": "Community outbreak response algorithm for public health nurses",
+            "cols": 4,
+            "nodes": [
+              {
+                "id": "n1",
+                "r": 1,
+                "c": 1,
+                "w": 4,
+                "k": "start",
+                "t": "Cluster / notifiable disease alert",
+                "items": ["Passive report, lab alert, or syndromic spike"],
+                "s": "definitions"
+              },
+              {
+                "id": "n2",
+                "r": 2,
+                "c": 1,
+                "w": 2,
+                "k": "q",
+                "t": "True increase above baseline?",
+                "items": ["Exclude lab error or reporting artifact"],
+                "s": "investigation"
+              },
+              {
+                "id": "n3",
+                "r": 2,
+                "c": 3,
+                "w": 2,
+                "k": "ok",
+                "t": "Pseudo-outbreak",
+                "items": ["Document audit", "Continue routine surveillance"]
+              },
+              {
+                "id": "n4",
+                "r": 3,
+                "c": 1,
+                "w": 4,
+                "k": "test",
+                "t": "Verify diagnosis, build case definition & line list",
+                "items": ["Suspected / probable / confirmed tiers", "Plot epi curve & spot map"],
+                "s": "epidemiology"
+              },
+              {
+                "id": "n5",
+                "r": 4,
+                "c": 1,
+                "w": 2,
+                "k": "tx",
+                "t": "Case isolation & contact tracing",
+                "items": ["Isolate infectious cases", "Identify, notify & quarantine contacts", "Offer PEP / ring vaccination"],
+                "s": "management"
+              },
+              {
+                "id": "n6",
+                "r": 4,
+                "c": 3,
+                "w": 2,
+                "k": "warn",
+                "t": "Source & environmental control",
+                "items": ["Remove contaminated food/water", "Sanitation, ventilation, vector control", "Risk communication"],
+                "s": "management"
+              },
+              {
+                "id": "n7",
+                "r": 5,
+                "c": 1,
+                "w": 4,
+                "k": "dx",
+                "t": "Sustained active surveillance to closure",
+                "items": ["Zero new cases for ≥ 2 maximum incubation periods", "After-action review & IHR reporting"],
+                "s": "prognosis"
+              }
+            ],
+            "edges": [
+              ["n1", "n2"],
+              ["n2", "n3", "No"],
+              ["n2", "n4", "Yes"],
+              ["n4", "n5", "Person-to-person"],
+              ["n4", "n6", "Common source / both"],
+              ["n5", "n7"],
+              ["n6", "n7"]
+            ],
+            "cite": [1, 3, 5],
+            "caption": "Standardized public health nursing workflow linking early signal verification to parallel case/contact containment and environmental remediation."
+          }
+        },
+        {
+          "pearl": {
+            "kind": "mnemonic",
+            "text": "**V-C-L-E-H-C** for the core field outbreak sequence: **V**erify diagnosis & outbreak → **C**ase definition → **L**ine list → **E**pi curve (person/place/time) → **H**ypotheses (develop & test) → **C**ontrol & communicate early."
+          }
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "Contact tracing and community control nursing",
+      "blocks": [
+        {
+          "h": "Three-stage contact tracing cycle {3, 5}"
+        },
+        {
+          "ul": [
+            "**Stage 1 — Contact identification:** Interview the index case promptly using a nonjudgmental, trauma-informed approach to map all individuals exposed during the **infectious window** (e.g., for measles: 4 days before through 4 days after rash onset; for pulmonary TB: typically 3 months prior to symptom onset or diagnosis depending on smear status).",
+            "**Stage 2 — Contact listing and risk stratification:** Record name, contact details, exposure setting, duration, proximity, and vulnerability (infants, pregnant persons, immunocompromised hosts); prioritize **high-risk close contacts** (household members, healthcare workers without PPE, congregate shelter or classroom peers) {5}.",
+            "**Stage 3 — Contact follow-up and wraparound support:**",
+            [
+              "Notify exposed contacts confidentially **without disclosing the index case's identity** unless explicit consent is given.",
+              "Provide clear written/verbal instructions on quarantine duration, daily symptom self-checks, testing triggers, and emergency warning signs.",
+              "Arrange **wraparound social supports** (paid sick-leave documentation, grocery/medication delivery, safe temporary housing, childcare referrals) — ==practical support directly increases adherence to isolation and quarantine== {5}."
+            ]
+          ]
+        },
+        {
+          "h": "Pathogen-specific outbreak control and nursing priorities {3, 5}"
+        },
+        {
+          "table": {
+            "title": "High-yield communicable disease outbreak control matrix",
+            "label": "Pathogen / condition",
+            "cols": ["Transmission & precautions", "Quarantine / exclusion", "Prophylaxis & nursing priority"],
+            "rows": [
+              {
+                "label": "Measles (rubeola)",
+                "cells": [
+                  "Airborne (R0 12–18); N95 + AIIR; infectious 4 d before to 4 d after rash",
+                  "Susceptible exposed contacts excluded/quarantined days 5–21 post-exposure",
+                  "MMR vaccine within 72 h of exposure or immunoglobulin within 6 d for infants/pregnant/immunocompromised"
+                ]
+              },
+              {
+                "label": "Pulmonary tuberculosis",
+                "cells": [
+                  "Airborne; N95 + AIIR until 3 negative AFB smears and clinical improvement on therapy",
+                  "Concentric-circle contact screening (IGRA/TST + CXR at baseline and 8–10 wk)",
+                  "Initiate DOT for active TB; treat LTBI in exposed contacts; window prophylaxis for children < 5 y"
+                ]
+              },
+              {
+                "label": "Meningococcal disease",
+                "cells": [
+                  "Droplet; surgical mask + eye protection until 24 h of effective antibiotics",
+                  "No routine quarantine; close monitoring of contacts for fever, headache, petechiae",
+                  "Immediate chemoprophylaxis (rifampin, ciprofloxacin, or ceftriaxone per local protocol) within 24 h for close contacts"
+                ]
+              },
+              {
+                "label": "Hepatitis A (food/water)",
+                "cells": [
+                  "Fecal-oral; contact precautions for diapered/incontinent patients",
+                  "Exclude infected food handlers and childcare staff per local public health code",
+                  "Single-dose HepA vaccine (or IG for infants < 12 mo / immunocompromised) within 14 d of exposure"
+                ]
+              },
+              {
+                "label": "Respiratory viral (e.g., SARS-CoV-2 / influenza)",
+                "cells": [
+                  "Droplet/aerosol; surgical mask or N95 per risk; ventilation & source control",
+                  "Rapid isolation of cases + targeted testing/quarantine of high-risk congregate contacts",
+                  "Early antivirals for high-risk contacts/cases (e.g., oseltamivir in LTCF influenza outbreaks); vaccination clinics"
+                ]
+              }
+            ],
+            "cite": [3, 5]
+          }
+        },
+        {
+          "h": "Field triage and rapid escalation orders {2, 5}",
+          "lv": ["intern", "res", "oncall"]
+        },
+        {
+          "ul": [
+            "**Immediate telephone notification (same-day / < 24 h):** Report suspected **measles, meningococcal disease, viral hemorrhagic fevers, botulism, anthrax, cholera, novel influenza, or suspected bioterrorism clusters** immediately to the local/regional public health officer before laboratory confirmation returns {2}.",
+            "**Congregate-setting rapid response (nursing homes, shelters, prisons):**",
+            [
+              "Activate cohorting (separate confirmed cases, exposed contacts, and unexposed residents) and restrict nonessential transfers.",
+              "Deploy mass point-of-care or PCR testing and on-site prophylaxis (e.g., oseltamivir for confirmed facility influenza outbreak).",
+              "Audit PPE donning/doffing, hand hygiene stations, and HVAC air changes per hour."
+            ],
+            "**Risk communication checklist:** Lead with empathy, state what is known and unknown, give concrete protective actions in plain language and community languages, and partner with trusted community health workers {2, 5}."
+          ],
+          "lv": ["intern", "res", "oncall"]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "When notifying a contact of exposure to a communicable disease (including HIV, STI, TB, or measles), **never reveal the index patient's name**. Protecting confidentiality preserves community trust and encourages future cases to disclose contacts honestly."
+          }
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "**On-call outbreak red flag:** If a single suspected **measles** or **meningococcal** case presents in an emergency department or shelter, **immediately isolate the patient first**, notify the public health duty officer by phone (do not wait for lab confirmation), and start the waiting-room/household contact line list while memories and sign-in logs are fresh."
+          },
+          "lv": ["oncall", "intern"]
+        }
+      ]
+    },
+    {
+      "id": "complications",
+      "title": "Operational challenges, equity, and ethical safeguards",
+      "blocks": [
+        {
+          "h": "Why contact tracing and outbreak control fail {3, 5}"
+        },
+        {
+          "ul": [
+            "**Testing and notification delays:** Delays > 2–3 days between symptom onset, test result, and contact notification allow secondary cases to transmit before quarantine begins {3, 4}.",
+            "**Mistrust, stigma, and economic barriers:** Fear of lost wages, eviction, deportation, or social stigma leads to incomplete contact disclosure or non-adherence to quarantine {5}.",
+            "**Workforce surge exhaustion:** High caseloads overwhelm manual tracing teams; prioritize high-risk congregate settings (long-term care, hospitals, shelters) and high-consequence pathogens when capacity is strained {5}.",
+            "**Ethical principles in public health nursing:**",
+            [
+              "**Least restrictive means:** Use voluntary, supported isolation/quarantine before invoking statutory public health orders.",
+              "**Reciprocity:** Society owes material, financial, and medical support to individuals asked to restrict their liberty for community protection.",
+              "**Equity:** Disproportionate outbreak burden falls on crowded housing, essential low-wage workers, and undervaccinated pockets — target mobile testing and vaccination directly to these neighborhoods."
+            ]
+          ]
+        },
+        {
+          "h": "Evidence synthesis and global IHR capacity gaps {2, 5}",
+          "lv": ["board", "cons"]
+        },
+        {
+          "ul": [
+            "**Hossain et al. systematic review (*Lancet Public Health*, 2022):** Across tuberculosis, HIV, curable STIs, measles, and COVID-19, empirical evidence supports contact tracing for increasing case detection and curbing forward transmission, but real-world effectiveness hinges on **rapid turnaround time, high tracing coverage, and integration with testing and treatment** {5}.",
+            "**Suthar et al. IHR systematic review (*Bull World Health Organ*, 2018):** Implementation of WHO IHR (2005) core capacities improved global outbreak detection and cross-border coordination, yet persistent gaps in subnational laboratory networks, workforce surge capacity, and community-level surveillance remain key vulnerabilities {2}."
+          ],
+          "lv": ["board", "cons"]
+        }
+      ]
+    },
+    {
+      "id": "prognosis",
+      "title": "Evaluating outbreak control and system performance",
+      "blocks": [
+        {
+          "h": "Key performance indicators for public health nursing teams {1, 3, 5}"
+        },
+        {
+          "ul": [
+            "**Timeliness:** Percentage of cases interviewed within 24 hours of report and contacts notified within 24–48 hours of case interview {3, 5}.",
+            "**Completeness:** Proportion of named contacts successfully reached, tested, and completing follow-up or prophylaxis.",
+            "**Epidemiologic impact:** Sustained decline in daily incidence on the epidemic curve, effective reproduction number (**Rt < 1.0**), and shrinking proportion of unlinked community cases {3, 4}.",
+            "**Outbreak declaration of closure:** Zero newly identified epidemiologically linked cases for **at least two maximum incubation periods** following the end of the last case's infectious period, followed by an after-action review to strengthen routine surveillance {1, 2}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Asymptomatic household contact of a confirmed measles case",
+                "Quarantine (days 5–21 post-exposure) + MMR within 72 h (or IG within 6 d if ineligible)"
+              ],
+              [
+                "Symptomatic patient with suspected pulmonary TB in a community clinic",
+                "Immediate airborne isolation (N95 + AIIR), sputum AFB/NAAT, notify public health, start concentric contact tracing"
+              ],
+              [
+                "Sharp single-peak epi curve spanning < 1 incubation period after a wedding dinner",
+                "Point-source outbreak → retrospective cohort study (food-specific attack rates & relative risk)"
+              ],
+              [
+                "Successively taller epi curve waves spaced one incubation period apart",
+                "Propagated (person-to-person) outbreak → prioritize isolation, contact tracing, and ring vaccination"
+              ],
+              [
+                "Close roommate contact of a college student with meningococcal meningitis",
+                "Urgent antibiotic chemoprophylaxis within 24 h (rifampin, ciprofloxacin, or ceftriaxone per protocol)"
+              ],
+              [
+                "Cluster of suspected viral hemorrhagic fever or botulism in an ED",
+                "Immediate telephone report to public health authorities before lab confirmation (IHR/notifiable alert)"
+              ],
+              [
+                "Contact refuses quarantine due to fear of losing hourly wages",
+                "Apply reciprocity: provide sick-leave documentation, wage/food support referrals, and least restrictive voluntary plan"
+              ]
+            ],
+            "cite": [1, 2, 3, 5]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Isolation separates sick/infectious cases; quarantine restricts asymptomatic exposed contacts for the maximum incubation period.^^",
+            "^^Never wait for final analytic study results before implementing control measures^^ when a clear transmission source or high-consequence pathogen is identified {1, 2}.",
+            "^^Confidentiality is mandatory during contact tracing:^^ inform contacts of their exposure and protective steps without naming the index patient {5}.",
+            "^^Point-source outbreaks show a single sharp peak within one incubation period; propagated outbreaks show progressively taller waves spaced one incubation period apart^^ {1}.",
+            "^^High-R0 pathogens or significant presymptomatic spread require > 70–90% contact tracing coverage and rapid isolation^^ to push Rt below 1.0 {3, 4}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A public health nurse investigates a confirmed case of measles in an unvaccinated child who attended a community daycare 2 days before rash onset. Which action is the nurse's highest priority for an asymptomatic 4-year-old classmate who has never received the MMR vaccine?",
+            "options": [
+              "Place the classmate in airborne isolation for 4 days and discharge if afebrile",
+              "Administer MMR vaccine within 72 hours of exposure and enforce exclusion/quarantine from days 5 through 21 if unvaccinated",
+              "Reassure the parents that measles is only contagious after the rash appears",
+              "Wait for serum measles IgM results before offering post-exposure prophylaxis"
+            ],
+            "a": 1,
+            "why": "Measles is infectious from 4 days before through 4 days after rash onset. Susceptible exposed contacts should receive MMR vaccine within 72 hours of exposure (or immunoglobulin within 6 days if ineligible) and require quarantine/exclusion from days 5 through 21 post-exposure if unprotected. Isolation applies to infected cases, not asymptomatic contacts, and prophylaxis must never be delayed for serology.",
+            "cite": [3, 5]
+          }
+        },
+        {
+          "mcq": {
+            "q": "During an outbreak investigation following a community festival, the public health nurse plots symptom onset dates for 48 gastroenteritis cases. The epidemic curve shows a rapid rise to a single sharp peak at 24 hours followed by a steep decline, with all cases occurring within 48 hours. Which interpretation and next epidemiologic step are most appropriate?",
+            "options": [
+              "Propagated person-to-person outbreak; initiate household quarantine for 21 days",
+              "Continuous common-source outbreak; shut down the municipal water supply",
+              "Point-source outbreak; calculate food-specific attack rates to identify the contaminated item",
+              "Pseudo-outbreak; close the investigation because cases declined spontaneously"
+            ],
+            "a": 2,
+            "why": "A single sharp peak confined within one incubation period is classic for a point-source outbreak (e.g., a single contaminated food item at an event). Comparing food-specific attack rates (relative risk in a cohort or odds ratios in a case-control study) pinpoints the implicated source.",
+            "cite": [1]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A public health nurse is notifying a coworker who was exposed to an employee diagnosed with smear-positive pulmonary tuberculosis. The coworker demands to know which colleague is infected so they can avoid them. Which response best reflects ethical public health nursing practice?",
+            "options": [
+              "Disclose the index employee's name because public safety overrides patient confidentiality",
+              "Explain that confidentiality laws prohibit naming the index case, and focus on arranging baseline and 8–10 week TB screening",
+              "Give the index employee's department and shift schedule so the coworker can deduce the identity",
+              "Tell the coworker to stay in strict home quarantine until their chest X-ray is completed"
+            ],
+            "a": 1,
+            "why": "Contact tracing must strictly protect the index case's confidentiality (including avoiding indirect identifiers like specific shift/desk details). Asymptomatic TB contacts do not require home quarantine; they need prompt baseline symptom screening, IGRA/TST (and CXR if positive or symptomatic), and repeat testing 8–10 weeks post-exposure.",
+            "cite": [5]
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Groseclose SL, Buckeridge DL. Public Health Surveillance Systems: Recent Advances in Their Use and Evaluation. *Annu Rev Public Health*. 2017;38:57-79.",
+      "doi": "10.1146/annurev-publhealth-031816-044348",
+      "title": "Public Health Surveillance Systems: Recent Advances in Their Use and Evaluation",
+      "source": "Annu Rev Public Health · 2017"
+    },
+    {
+      "text": "Suthar AB, Allen LG, Cifuentes S, Dye C, Nagata JM. Lessons learnt from implementation of the International Health Regulations: a systematic review. *Bull World Health Organ*. 2018;96(2):110-121E.",
+      "doi": "10.2471/BLT.16.189100",
+      "title": "Lessons learnt from implementation of the International Health Regulations",
+      "source": "Bull World Health Organ · 2018"
+    },
+    {
+      "text": "Hellewell J, Abbott S, Gimma A, et al. Feasibility of controlling COVID-19 outbreaks by isolation of cases and contacts. *Lancet Glob Health*. 2020;8(4):e488-e496.",
+      "doi": "10.1016/S2214-109X(20)30074-7",
+      "title": "Feasibility of controlling outbreaks by isolation of cases and contacts",
+      "source": "Lancet Glob Health · 2020"
+    },
+    {
+      "text": "Kucharski AJ, Klepac P, Conlan AJK, et al. Effectiveness of isolation, testing, contact tracing, and physical distancing on reducing transmission of SARS-CoV-2 in different settings: a mathematical modelling study. *Lancet Infect Dis*. 2020;20(10):1151-1160.",
+      "doi": "10.1016/S1473-3099(20)30457-6",
+      "title": "Effectiveness of isolation, testing, contact tracing, and physical distancing",
+      "source": "Lancet Infect Dis · 2020"
+    },
+    {
+      "text": "Hossain AD, Jarolimova J, Elnaiem AD, Huang CX, Richterman A, Ivers LC. Effectiveness of contact tracing in the control of infectious diseases: a systematic review. *Lancet Public Health*. 2022;7(3):e259-e273.",
+      "doi": "10.1016/S2468-2667(22)00001-9",
+      "title": "Effectiveness of contact tracing in the control of infectious diseases",
+      "source": "Lancet Public Health · 2022"
+    }
+  ],
+  "glossary": {
+    "surveillance": [
+      "Public health surveillance",
+      "Ongoing, systematic collection, analysis, interpretation, and timely dissemination of health data for public health action.",
+      "Community and public health nursing › Epidemiology"
+    ],
+    "case-definition": [
+      "Case definition",
+      "Standardized set of clinical, laboratory, person, place, and time criteria used to classify individuals as suspected, probable, or confirmed cases during an outbreak.",
+      "Community and public health nursing › Epidemiology"
+    ],
+    "contact-tracing": [
+      "Contact tracing",
+      "Systematic process of identifying, notifying, assessing, and supporting individuals exposed to an infectious case to interrupt onward disease transmission.",
+      "Community and public health nursing › Outbreak control"
+    ],
+    "isolation": [
+      "Isolation",
+      "Separation of individuals with a confirmed or suspected communicable disease from healthy people for the duration of their infectious period.",
+      "Community and public health nursing › Infection control"
+    ],
+    "quarantine": [
+      "Quarantine",
+      "Restriction of movement and symptom monitoring of asymptomatic persons exposed to a communicable disease for the maximum incubation period.",
+      "Community and public health nursing › Infection control"
+    ],
+    "pep": [
+      "Post-exposure prophylaxis (PEP)",
+      "Preventive vaccine, immunoglobulin, or antimicrobial therapy given shortly after pathogen exposure to prevent infection or severe disease.",
+      "Community and public health nursing › Prevention"
+    ],
+    "incubation-period": [
+      "Incubation period",
+      "Time elapsed between exposure to a pathogen and the first appearance of clinical signs or symptoms.",
+      "Community and public health nursing › Epidemiology"
+    ],
+    "pheic": [
+      "Public Health Emergency of International Concern (PHEIC)",
+      "Formal WHO declaration under the International Health Regulations (2005) for an extraordinary event posing a cross-border public health risk requiring coordinated international response.",
+      "Community and public health nursing › Global health"
+    ],
+    "r0": [
+      "Basic reproduction number (R0)",
+      "Expected average number of secondary infections generated by one infectious case in a completely susceptible population.",
+      "Community and public health nursing › Epidemiology"
+    ],
+    "serial-interval": [
+      "Serial interval",
+      "Average time between symptom onset in a primary (index) case and symptom onset in a secondary case.",
+      "Community and public health nursing › Epidemiology"
+    ],
+    "attack-rate": [
+      "Attack rate",
+      "Proportion of an at-risk population who develop a specific illness during a defined outbreak period.",
+      "Community and public health nursing › Epidemiology"
+    ],
+    "line-list": [
+      "Line list",
+      "Structured table recording each outbreak case as a single row with standardized demographic, clinical, exposure, and laboratory variables.",
+      "Community and public health nursing › Epidemiology"
+    ],
+    "epi-curve": [
+      "Epidemic curve (epi curve)",
+      "Histogram plotting the number of new outbreak cases by date or time of symptom onset to visualize outbreak magnitude, source pattern, and trajectory.",
+      "Community and public health nursing › Epidemiology"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "First version in the new format"
+    }
+  ]
+}

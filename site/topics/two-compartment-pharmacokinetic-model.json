@@ -1,0 +1,1236 @@
+{
+ "title": "Two-compartment pharmacokinetic model",
+ "category": [
+  "Pharmacy",
+  "Pharmacokinetics and TDM"
+ ],
+ "aliases": [
+  "two compartment model",
+  "biexponential",
+  "multicompartment model",
+  "distribution phase",
+  "alpha beta phase",
+  "Vss"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "The two-compartment model splits the body into a central compartment (plasma and well-perfused organs) and a peripheral compartment (slowly equilibrating tissues). After an IV dose the concentration falls in two phases: a fast distribution phase, then a slower elimination phase. {1, 3, 4}"
+    },
+    {
+     "p": "It is described by two exponentials, C = A e^(-alpha t) + B e^(-beta t). From these come the central volume Vc, the steady-state volume Vss, clearance, and the rate constants k12, k21 and k10. {3, 4}"
+    },
+    {
+     "p": "It matters in practice because a level drawn during the distribution phase is falsely high and cannot be treated as an elimination-phase value. Digoxin, vancomycin and aminoglycosides all need sampling after distribution. {5, 9}"
+    },
+    {
+     "p": "Pharmacist focus: pick the right volume for the right job (Vc for a bolus peak, Vss for total body loading), draw samples at the right time, and move to Bayesian estimation when sparse levels are the only data. {5, 6}"
+    },
+    {
+     "mindmap": {
+      "root": "Two-compartment model",
+      "nodes": [
+       {
+        "t": "Structure",
+        "s": "structure",
+        "c": [
+         "Central and peripheral",
+         "k12, k21, k10"
+        ]
+       },
+       {
+        "t": "Equations",
+        "s": "equations",
+        "c": [
+         "C = A e^-at + B e^-bt",
+         "AUC = A/a + B/b"
+        ]
+       },
+       {
+        "t": "Parameters",
+        "s": "parameters",
+        "c": [
+         "Vc, Vss, Vbeta",
+         "Clearance"
+        ]
+       },
+       {
+        "t": "Dosing",
+        "s": "dosing",
+        "c": [
+         "Loading dose and Vc",
+         "Infusion and steady state"
+        ]
+       },
+       {
+        "t": "Worked example",
+        "s": "examples",
+        "c": [
+         "Bolus calculation",
+         "Vc and Vss"
+        ]
+       },
+       {
+        "t": "TDM",
+        "s": "tdm",
+        "c": [
+         "Wait for distribution",
+         "Bayesian estimates"
+        ]
+       },
+       {
+        "t": "Limits",
+        "s": "limits",
+        "c": [
+         "Three compartments",
+         "Nonlinear drugs"
+        ]
+       },
+       {
+        "t": "On call",
+        "s": "acute",
+        "c": [
+         "Early level too high",
+         "Rapid loading doses"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "structure",
+   "title": "Model structure",
+   "blocks": [
+    {
+     "h": "The two compartments",
+     "cite": [
+      1,
+      4
+     ]
+    },
+    {
+     "ul": [
+      "**Central compartment (Vc)**",
+      [
+       "Plasma and highly perfused organs (heart, liver, kidney, brain)",
+       "Dose enters here",
+       "Blood is sampled here",
+       "Elimination occurs from here (k10)"
+      ],
+      "**Peripheral compartment (Vp)**",
+      [
+       "Poorly perfused tissues (muscle, fat, skin)",
+       "Fills and empties more slowly",
+       "Not sampled directly"
+      ],
+      "**Rate constants**",
+      [
+       "k12: central to peripheral",
+       "k21: peripheral to central",
+       "k10: elimination from central"
+      ]
+     ]
+    },
+    {
+     "figure": {
+      "svg": "<svg viewBox=\"0 0 560 190\" width=\"560\" role=\"img\" aria-label=\"Two-compartment model: dose enters the central compartment, exchanges with the peripheral compartment and is eliminated from the central compartment\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter,sans-serif\" font-size=\"14\" fill=\"currentColor\">\n<defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs>\n<rect x=\"150\" y=\"60\" width=\"130\" height=\"70\" rx=\"10\" fill=\"#2563eb\" fill-opacity=\"0.15\" stroke=\"#2563eb\" stroke-width=\"2\" data-tip=\"**Central compartment (Vc):** plasma and well-perfused organs. Dose enters here, blood is sampled here and drug is cleared from here.\"/>\n<text x=\"215\" y=\"90\" text-anchor=\"middle\" font-weight=\"600\">Central</text><text x=\"215\" y=\"110\" text-anchor=\"middle\">Vc</text>\n<rect x=\"400\" y=\"60\" width=\"130\" height=\"70\" rx=\"10\" fill=\"#ea580c\" fill-opacity=\"0.15\" stroke=\"#ea580c\" stroke-width=\"2\" data-tip=\"**Peripheral compartment (Vp):** tissues that equilibrate more slowly, such as muscle and fat. Not sampled directly.\"/>\n<text x=\"465\" y=\"90\" text-anchor=\"middle\" font-weight=\"600\">Peripheral</text><text x=\"465\" y=\"110\" text-anchor=\"middle\">Vp</text>\n<line x1=\"20\" y1=\"95\" x2=\"148\" y2=\"95\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<text x=\"20\" y=\"85\">Dose (IV)</text>\n<line x1=\"282\" y1=\"80\" x2=\"398\" y2=\"80\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<text x=\"340\" y=\"72\" text-anchor=\"middle\">k12</text>\n<line x1=\"398\" y1=\"112\" x2=\"282\" y2=\"112\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<text x=\"340\" y=\"132\" text-anchor=\"middle\">k21</text>\n<line x1=\"215\" y1=\"132\" x2=\"215\" y2=\"178\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<text x=\"228\" y=\"160\">k10 (elimination)</text>\n</svg>",
+      "caption": "Two-compartment model after an IV dose: elimination leaves from the central compartment.",
+      "credit": "Original DrKard diagram",
+      "hint": "Hover or tap a compartment."
+     }
+    },
+    {
+     "ul": [
+      "The compartments are mathematical, not anatomic",
+      "They are a convenient description that fits the data, not a map of the body",
+      "A drug that enters tissue slowly gives a biphasic curve; a drug that distributes at once gives a monophasic curve (one-compartment model)"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Two phases after an IV bolus",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "ul": [
+      "**Alpha (distribution) phase**",
+      [
+       "Steep fall",
+       "Drug moves into the periphery while some is eliminated"
+      ],
+      "**Beta (terminal) phase**",
+      [
+       "Shallower fall",
+       "Central and peripheral are in pseudo-equilibrium",
+       "Slope is -beta; terminal half-life = 0.693/beta"
+      ]
+     ]
+    },
+    {
+     "figure": {
+      "svg": "<svg viewBox=\"0 0 560 250\" width=\"560\" role=\"img\" aria-label=\"Semilogarithmic plot of concentration against time after an IV bolus showing a steep distribution phase and a shallow terminal phase\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter,sans-serif\" font-size=\"13\" fill=\"currentColor\">\n<line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"205\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n<line x1=\"60\" y1=\"205\" x2=\"530\" y2=\"205\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n<text x=\"10\" y=\"115\" transform=\"rotate(-90 20 115)\" text-anchor=\"middle\">log concentration</text>\n<text x=\"295\" y=\"235\" text-anchor=\"middle\">Time after dose</text>\n<path d=\"M62,35 C100,70 130,115 170,128 L520,185\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" data-tip=\"**Observed curve:** the sum of two exponentials. Steep first, then shallow.\"/>\n<line x1=\"62\" y1=\"108\" x2=\"520\" y2=\"185\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-dasharray=\"6 4\" data-tip=\"**Terminal line:** back-extrapolated to time zero it gives the intercept B and the slope -beta.\"/>\n<text x=\"95\" y=\"52\" fill=\"#2563eb\">distribution (alpha) phase</text>\n<text x=\"300\" y=\"150\" fill=\"#ea580c\">terminal (beta) phase</text>\n<circle cx=\"62\" cy=\"108\" r=\"4\" fill=\"#ea580c\"/><text x=\"72\" y=\"104\">B</text>\n<circle cx=\"62\" cy=\"35\" r=\"4\" fill=\"#2563eb\"/><text x=\"72\" y=\"31\">A + B = C0</text>\n</svg>",
+      "caption": "Semilog plot after an IV bolus: the terminal line extrapolates back to B.",
+      "credit": "Original DrKard diagram",
+      "hint": "Hover or tap a line."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "A steep early fall that flattens on a log plot means a second compartment. A single straight line means one compartment."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "equations",
+   "title": "Equations",
+   "blocks": [
+    {
+     "h": "IV bolus, macro constants",
+     "cite": [
+      3,
+      4
+     ]
+    },
+    {
+     "ul": [
+      "**Concentration:** C(t) = A e^(-alpha t) + B e^(-beta t)",
+      "**Initial concentration:** C0 = A + B",
+      "**Central volume:** Vc = Dose / (A + B)",
+      "**AUC:** A/alpha + B/beta",
+      "**Clearance:** CL = Dose / AUC",
+      "**Terminal half-life:** 0.693 / beta"
+     ]
+    },
+    {
+     "h": "Micro constants from A, B, alpha and beta"
+    },
+    {
+     "ul": [
+      "**k21** = (A beta + B alpha) / (A + B)",
+      "**k10** = alpha beta / k21",
+      "**k12** = alpha + beta - k21 - k10",
+      "**Sum and product:** alpha + beta = k12 + k21 + k10, and alpha beta = k21 k10"
+     ]
+    },
+    {
+     "h": "Volumes"
+    },
+    {
+     "table": {
+      "cols": [
+       "Formula",
+       "Meaning"
+      ],
+      "rows": [
+       {
+        "label": "Vc",
+        "cells": [
+         "Dose / (A + B)",
+         "Initial dilution volume; used for a bolus peak"
+        ]
+       },
+       {
+        "label": "Vss",
+        "cells": [
+         "Vc (1 + k12 / k21)",
+         "Volume at distribution equilibrium; total body loading"
+        ]
+       },
+       {
+        "label": "Vbeta (Varea)",
+        "cells": [
+         "CL / beta",
+         "Terminal-phase volume; changes with clearance"
+        ]
+       }
+      ],
+      "cite": [
+       3,
+       4
+      ],
+      "label": "Volume"
+     }
+    },
+    {
+     "ul": [
+      "Vc is smaller than Vss, and Vss is smaller than Vbeta",
+      "CL = Vc x k10 = Dose / AUC"
+     ]
+    },
+    {
+     "h": "Method of residuals (how A, B, alpha and beta are found)"
+    },
+    {
+     "ul": [
+      "Fit a straight line to the late points on a log scale: slope = -beta, intercept = B",
+      "Subtract this line from the early points",
+      "Fit the residuals: slope = -alpha, intercept = A",
+      "Population software now does this by nonlinear regression {3, 4}"
+     ]
+    },
+    {
+     "ul": [
+      "Parameters from sparse data are uncertain; correlated estimates (Vc, k12, k21) are common",
+      "For clinical use, CL and a well-chosen volume matter more than the rate constants {3}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parameters",
+   "title": "Parameters in practice",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Raised by",
+       "Lowered by",
+       "Dosing consequence"
+      ],
+      "rows": [
+       {
+        "label": "Vc",
+        "cells": [
+         "Fluid overload, critical illness",
+         "Dehydration, shock",
+         "Loading dose and peak"
+        ]
+       },
+       {
+        "label": "Clearance",
+        "cells": [
+         "Augmented renal clearance",
+         "Renal or hepatic failure",
+         "Maintenance dose"
+        ]
+       },
+       {
+        "label": "k12, k21",
+        "cells": [
+         "Tissue binding changes",
+         "Cardiac failure, edema, poor perfusion",
+         "Time to distribution equilibrium"
+        ]
+       }
+      ],
+      "cite": [
+       6,
+       7,
+       8
+      ],
+      "label": "Parameter"
+     }
+    },
+    {
+     "ul": [
+      "Vancomycin kinetics change with renal function and are often modelled with two compartments {7, 8}",
+      "Critical illness enlarges the volume of distribution of hydrophilic antibiotics and may raise clearance {6, 10}",
+      "Time to steady state depends mostly on the terminal half-life (beta), not on the fast alpha phase"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "In sepsis with fluid resuscitation, Vc rises. A standard loading dose may then give a lower first level than expected. {6}"
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dosing",
+   "title": "Dosing with a two-compartment drug",
+   "blocks": [
+    {
+     "h": "Loading dose",
+     "cite": [
+      3,
+      5
+     ]
+    },
+    {
+     "ul": [
+      "**To reach a target peak in plasma right after a bolus**",
+      [
+       "Dose = target concentration x Vc"
+      ],
+      "**To fill the whole body at equilibrium**",
+      [
+       "Dose = target concentration x Vss",
+       "Give slowly or in divided doses",
+       "A rapid Vss-based bolus overshoots the central compartment"
+      ]
+     ]
+    },
+    {
+     "h": "Constant infusion"
+    },
+    {
+     "ul": [
+      "**Steady state:** Css = infusion rate / CL",
+      "**Time to steady state:** about 4 to 5 terminal half-lives",
+      "The fast alpha phase has little effect on the time to steady state"
+     ]
+    },
+    {
+     "h": "Intermittent dosing"
+    },
+    {
+     "ul": [
+      "**Average steady-state concentration:** F x Dose / (CL x interval)",
+      "**Peak and trough:** the peak right after a short infusion is distorted by distribution",
+      "Estimate peaks after distribution is complete {5, 9}"
+     ]
+    },
+    {
+     "ul": [
+      "**Best next recommendation**",
+      [
+       "Loading dose for a rapid bolus: use Vc, or give a Vss-based dose slowly or in divided doses",
+       "Level 30 minutes after a short infusion looks high: check whether distribution was complete before cutting the dose"
+      ]
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Which volume for the loading dose?",
+      "cite": [
+       3,
+       5
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Need a loading dose"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Given as a fast IV bolus?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Target x Vc",
+        "items": [
+         "Plasma peak after the bolus"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "t": "Narrow therapeutic index?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Target x Vss",
+        "items": [
+         "Slow infusion",
+         "Or divided doses"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "ok",
+        "t": "Per local protocol",
+        "items": [
+         "Use the labelled loading dose"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "caption": "Vss-based doses need slow delivery so the central peak stays safe."
+     }
+    },
+    {
+     "ul": [
+      "**Intern orders**",
+      [
+       "Confirm the volume (Vc or Vss) used in the loading dose",
+       "Confirm infusion rate or divided doses for narrow-index drugs",
+       "Confirm when the level should be drawn"
+      ]
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "examples",
+   "title": "Worked example",
+   "blocks": [
+    {
+     "h": "Data: 500 mg IV bolus, A = 12 mg/L, B = 8 mg/L, alpha = 1.2 per hour, beta = 0.1 per hour"
+    },
+    {
+     "table": {
+      "cols": [
+       "Calculation",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "C0",
+        "cells": [
+         "12 + 8",
+         "20 mg/L"
+        ]
+       },
+       {
+        "label": "Vc",
+        "cells": [
+         "500 / 20",
+         "25 L"
+        ]
+       },
+       {
+        "label": "k21",
+        "cells": [
+         "(12 x 0.1 + 8 x 1.2) / 20",
+         "0.54 per hour"
+        ]
+       },
+       {
+        "label": "k10",
+        "cells": [
+         "(1.2 x 0.1) / 0.54",
+         "0.222 per hour"
+        ]
+       },
+       {
+        "label": "k12",
+        "cells": [
+         "1.2 + 0.1 - 0.54 - 0.222",
+         "0.538 per hour"
+        ]
+       },
+       {
+        "label": "AUC",
+        "cells": [
+         "12/1.2 + 8/0.1",
+         "90 mg h/L"
+        ]
+       },
+       {
+        "label": "Clearance",
+        "cells": [
+         "500 / 90, or Vc x k10",
+         "5.56 L/h"
+        ]
+       },
+       {
+        "label": "Vss",
+        "cells": [
+         "25 x (1 + 0.538/0.54)",
+         "about 49.9 L"
+        ]
+       },
+       {
+        "label": "Vbeta",
+        "cells": [
+         "5.56 / 0.1",
+         "about 55.6 L"
+        ]
+       },
+       {
+        "label": "Half-lives",
+        "cells": [
+         "0.693/1.2 and 0.693/0.1",
+         "0.58 h (alpha), 6.9 h (beta)"
+        ]
+       }
+      ],
+      "cite": [
+       3,
+       4
+      ],
+      "label": "Step"
+     }
+    },
+    {
+     "h": "Concentrations from the same fit"
+    },
+    {
+     "table": {
+      "cols": [
+       "Calculation",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "1 hour",
+        "cells": [
+         "12 e^(-1.2) + 8 e^(-0.1)",
+         "about 10.9 mg/L"
+        ]
+       },
+       {
+        "label": "1 hour, terminal line only",
+        "cells": [
+         "8 e^(-0.1)",
+         "about 7.2 mg/L (underestimates by about a third)"
+        ]
+       },
+       {
+        "label": "6 hours",
+        "cells": [
+         "12 e^(-7.2) + 8 e^(-0.6)",
+         "about 4.4 mg/L (distribution is complete)"
+        ]
+       }
+      ],
+      "cite": [
+       3
+      ],
+      "label": "Time"
+     }
+    },
+    {
+     "ul": [
+      "A Vss-based bolus would be 20 x 49.9 = about 1000 mg, which gives an initial central concentration near 40 mg/L",
+      "The Vc-based dose of 500 mg gives the planned 20 mg/L"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "In the example above (Vc 25 L, Vss about 50 L), a clinician wants an initial plasma concentration of 20 mg/L after an IV bolus. Which dose is best?",
+      "options": [
+       "250 mg",
+       "500 mg",
+       "1000 mg",
+       "1250 mg",
+       "The dose cannot be calculated from Vc"
+      ],
+      "a": 1,
+      "why": "For a bolus, the initial concentration is Dose/Vc. 20 mg/L x 25 L = 500 mg. A Vss-based dose of about 1000 mg would give an initial peak near 40 mg/L.",
+      "cite": [
+       3,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "tdm",
+   "title": "Therapeutic drug monitoring",
+   "blocks": [
+    {
+     "ul": [
+      "**Sampling time**",
+      [
+       "Draw after the distribution phase for drugs where levels reflect elimination",
+       "Record dose time, infusion end time and draw time",
+       "A level in the alpha phase is high and cannot be used with a one-compartment equation"
+      ],
+      "**Examples**",
+      [
+       "Digoxin: wait until distribution is complete (at least 6 to 8 hours after a dose, per labelling), preferably a trough",
+       "Vancomycin: two levels (post-distribution peak and trough) support an AUC estimate {5}",
+       "Aminoglycosides: time the level with the local nomogram {9, 11}"
+      ],
+      "**Estimating elimination**",
+      [
+       "Two post-distribution levels give an elimination rate constant",
+       "Do not use one early level and one late level for this"
+      ]
+     ]
+    },
+    {
+     "flow": {
+      "title": "Is this level usable for dose adjustment?",
+      "cite": [
+       5,
+       6
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Level reported"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Dose and draw times known?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Do not adjust",
+        "items": [
+         "Clarify with nursing",
+         "Repeat if needed"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "t": "Drawn after distribution?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Distribution-phase level",
+        "items": [
+         "Falsely high",
+         "Redraw later"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "t": "At steady state?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "test",
+        "t": "Use a model",
+        "items": [
+         "Bayesian estimate",
+         "Do not scale linearly"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Adjust dose or interval",
+        "items": [
+         "Linear drug: scale by ratio",
+         "Recheck at next steady state"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ]
+      ],
+      "caption": "Distribution-phase samples are the commonest cause of a falsely high level."
+     }
+    },
+    {
+     "h": "Bayesian estimation",
+     "cite": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "ul": [
+      "Combines a population model (priors) with the patient's own levels",
+      "Works with few, sparsely timed samples",
+      "Used for vancomycin AUC dosing, where software is recommended in the consensus guideline {5}",
+      "Quality depends on the model fitting the patient (obesity, ICU, renal change)"
+     ]
+    },
+    {
+     "ul": [
+      "**Controversies**",
+      [
+       "Whether routine sampling of two-compartment drugs adds benefit over trough-only monitoring varies by drug",
+       "Model misspecification can give confident but wrong estimates {3, 4}",
+       "Local software and validated models decide the practice"
+      ]
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient receives a vancomycin infusion. A level is drawn 20 minutes after the infusion ends and reads 52 mg/L. The team plans to extrapolate it with a one-compartment equation. What is the best pharmacist recommendation?",
+      "options": [
+       "Accept the level and cut the dose by half",
+       "Treat it as a distribution-phase sample; obtain properly timed post-distribution levels or use Bayesian software",
+       "Add an aminoglycoside level",
+       "Stop vancomycin",
+       "Double the interval without a repeat level"
+      ],
+      "a": 1,
+      "why": "The early sample is inside the distribution phase, so it overstates exposure. Use properly timed samples or a Bayesian approach.",
+      "cite": [
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "title": "Limits of the model",
+   "blocks": [
+    {
+     "ul": [
+      "**Three or more compartments**",
+      [
+       "Some drugs need a deep compartment (for example, some aminoglycoside tissue binding, amiodarone)"
+      ],
+      "**Nonlinear kinetics**",
+      [
+       "Saturable elimination or binding breaks the simple equations",
+       "Phenytoin is the classic example"
+      ],
+      "**Time-varying parameters**",
+      [
+       "Changing renal function, fluid shifts and critical illness change Vc and CL",
+       "Patients on dialysis or ECMO need individualized models"
+      ],
+      "**Oral dosing**",
+      [
+       "Absorption adds another exponential term (three terms in all)"
+      ],
+      "**Flow-limited organs**",
+      [
+       "High-extraction drugs depend on blood flow, not just intrinsic clearance"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "The two-compartment model is a descriptive tool; model choice should follow data and the clinical question {1, 3}",
+      "Population models from healthy volunteers can mispredict in the critically ill {6}"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which finding on a semilog concentration-time plot after an IV bolus indicates a two-compartment model?",
+      "options": [
+       "A single straight line",
+       "A steep early decline that flattens into a shallower straight terminal line",
+       "A rising line followed by a plateau",
+       "A parallel set of lines at different doses",
+       "A concentration that never falls"
+      ],
+      "a": 1,
+      "why": "Biphasic decline (distribution then terminal elimination) indicates two compartments; one line indicates one compartment.",
+      "cite": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "ul": [
+      "**Red flags**",
+      [
+       "Early level far above prediction",
+       "Rapid IV loading of a narrow-index drug",
+       "Unexplained toxicity with a 'normal' trough"
+      ],
+      "**First steps**",
+      [
+       "Check dose time, infusion end time and draw time",
+       "Decide if the draw was in the distribution phase",
+       "Check renal function and fluid status",
+       "Repeat the level at the correct time"
+      ],
+      "**Do not**",
+      [
+       "Cut the dose from a single early level",
+       "Scale the dose linearly for a nonlinear drug"
+      ],
+      "**Escalate**",
+      [
+       "Call the prescriber and clinical pharmacist",
+       "Poison center or toxicology for suspected overdose, per local protocol"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**3 am pitfalls**",
+      [
+       "Level drawn from the arm used for the infusion",
+       "Level drawn at the end of the infusion",
+       "Draw time recorded as the order time",
+       "Loading dose given as a fast push"
+      ]
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "A very high level an hour after an infusion may be the alpha phase. Confirm the draw time before holding doses."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "cite": [
+       3,
+       4
+      ],
+      "rows": [
+       [
+        "Biphasic fall on a semilog plot",
+        "Two-compartment model"
+       ],
+       [
+        "C(t)",
+        "A e^(-alpha t) + B e^(-beta t)"
+       ],
+       [
+        "Initial central volume",
+        "Vc = Dose / (A + B)"
+       ],
+       [
+        "Total body volume at distribution equilibrium",
+        "Vss = Vc (1 + k12/k21)"
+       ],
+       [
+        "Clearance",
+        "CL = Dose / AUC = Vc x k10"
+       ],
+       [
+        "AUC after an IV bolus",
+        "A/alpha + B/beta"
+       ],
+       [
+        "Terminal half-life",
+        "0.693 / beta"
+       ],
+       [
+        "Time to steady state",
+        "About 4 to 5 terminal half-lives"
+       ],
+       [
+        "Bolus peak target",
+        "Dose = target x Vc"
+       ],
+       [
+        "Level drawn in the alpha phase",
+        "Falsely high; redraw"
+       ],
+       [
+        "Slow loading of a narrow-index drug",
+        "Avoid peak overshoot in the central compartment"
+       ],
+       [
+        "Sparse levels in a changing patient",
+        "Bayesian estimation"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Vc < Vss < Vbeta {3, 4}",
+      "Vss = Vc (1 + k12/k21) {3, 4}",
+      "CL = Vc x k10 = Dose/AUC",
+      "Terminal half-life uses beta, not alpha",
+      "Draw levels after distribution; early samples are falsely high {5}",
+      "Time to steady state follows the terminal phase"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A drug follows two-compartment kinetics. A 600 mg IV bolus gives A = 20 mg/L and B = 10 mg/L. Which is Vc?",
+      "options": [
+       "10 L",
+       "20 L",
+       "30 L",
+       "60 L",
+       "Cannot be calculated"
+      ],
+      "a": 1,
+      "why": "Vc = Dose/(A + B) = 600/30 = 20 L.",
+      "cite": [
+       3
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Ette EI, Williams PJ. Population pharmacokinetics I: background, concepts, and models. *Ann Pharmacother*. 2004;38:1702-1706.",
+   "doi": "10.1345/aph.1D374",
+   "title": "Population pharmacokinetics I",
+   "source": "Ann Pharmacother · 2004"
+  },
+  {
+   "text": "Ette EI, Williams PJ. Population pharmacokinetics II: estimation methods. *Ann Pharmacother*. 2004;38:1907-1915.",
+   "doi": "10.1345/aph.1E259",
+   "title": "Population pharmacokinetics II",
+   "source": "Ann Pharmacother · 2004"
+  },
+  {
+   "text": "Mould DR, Upton RN. Basic concepts in population modeling, simulation, and model-based drug development. *CPT Pharmacometrics Syst Pharmacol*. 2012;1:e6.",
+   "doi": "10.1038/psp.2012.4",
+   "title": "Basic concepts in population modeling, part 1",
+   "source": "CPT Pharmacometrics Syst Pharmacol · 2012"
+  },
+  {
+   "text": "Mould DR, Upton RN. Basic concepts in population modeling, simulation, and model-based drug development: part 2, introduction to pharmacokinetic modeling methods. *CPT Pharmacometrics Syst Pharmacol*. 2013;2:e38.",
+   "doi": "10.1038/psp.2013.14",
+   "title": "Basic concepts in population modeling, part 2",
+   "source": "CPT Pharmacometrics Syst Pharmacol · 2013"
+  },
+  {
+   "text": "Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious methicillin-resistant *Staphylococcus aureus* infections: a revised consensus guideline and review. *Am J Health Syst Pharm*. 2020;77:835-864.",
+   "doi": "10.1093/ajhp/zxaa036",
+   "title": "Vancomycin TDM consensus",
+   "source": "Am J Health Syst Pharm · 2020"
+  },
+  {
+   "text": "Roberts JA, Lipman J. Pharmacokinetic issues for antibiotics in the critically ill patient. *Crit Care Med*. 2009;37:840-851.",
+   "doi": "10.1097/CCM.0b013e3181961bff",
+   "title": "Antibiotic PK in the critically ill",
+   "source": "Crit Care Med · 2009"
+  },
+  {
+   "text": "Matzke GR, McGory RW, Halstenson CE, Keane WF. Pharmacokinetics of vancomycin in patients with various degrees of renal function. *Antimicrob Agents Chemother*. 1984;25:433-437.",
+   "doi": "10.1128/AAC.25.4.433",
+   "title": "Vancomycin pharmacokinetics by renal function",
+   "source": "Antimicrob Agents Chemother · 1984"
+  },
+  {
+   "text": "Rodvold KA, Blum RA, Fischer JH, et al. Vancomycin pharmacokinetics in patients with various degrees of renal function. *Antimicrob Agents Chemother*. 1988;32:848-852.",
+   "doi": "10.1128/AAC.32.6.848",
+   "title": "Vancomycin pharmacokinetics, renal function",
+   "source": "Antimicrob Agents Chemother · 1988"
+  },
+  {
+   "text": "Barclay ML, Kirkpatrick CM, Begg EJ. Once daily aminoglycoside therapy: is it less toxic than multiple daily doses and how should it be monitored? *Clin Pharmacokinet*. 1999;36:89-98.",
+   "doi": "10.2165/00003088-199936020-00001",
+   "title": "Once-daily aminoglycoside therapy",
+   "source": "Clin Pharmacokinet · 1999"
+  },
+  {
+   "text": "Udy AA, Roberts JA, Boots RJ, Paterson DL, Lipman J. Augmented renal clearance. *Clin Pharmacokinet*. 2010;49:1-16.",
+   "doi": "10.2165/11318140-000000000-00000",
+   "title": "Augmented renal clearance",
+   "source": "Clin Pharmacokinet · 2010"
+  },
+  {
+   "text": "Nicolau DP, Freeman CD, Belliveau PP, Nightingale CH, Ross JW, Quintiliani R. Experience with a once-daily aminoglycoside program administered to 2,184 adult patients. *Antimicrob Agents Chemother*. 1995;39:650-655.",
+   "doi": "10.1128/AAC.39.3.650",
+   "title": "Once-daily aminoglycoside program",
+   "source": "Antimicrob Agents Chemother · 1995"
+  }
+ ],
+ "glossary": {
+  "compartment": [
+   "Pharmacokinetic compartment",
+   "A mathematical space in which a drug is treated as uniformly distributed.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "central compartment": [
+   "Central compartment",
+   "Plasma and highly perfused organs; dose enters and elimination occurs from here.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "peripheral compartment": [
+   "Peripheral compartment",
+   "Slowly equilibrating tissues linked to the central compartment.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "vc": [
+   "Central volume (Vc)",
+   "Dose divided by initial concentration after an IV bolus.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "vss": [
+   "Steady-state volume (Vss)",
+   "Volume at distribution equilibrium: Vc (1 + k12/k21).",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "alpha phase": [
+   "Alpha (distribution) phase",
+   "Early rapid fall in concentration while drug distributes to tissues.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "beta phase": [
+   "Beta (terminal) phase",
+   "Later slower fall governed by elimination; terminal half-life 0.693/beta.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "macro constants": [
+   "Hybrid (macro) constants",
+   "A, B, alpha and beta, read directly from the biexponential fit.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "micro constants": [
+   "Micro rate constants",
+   "k12, k21 and k10, calculated from the macro constants.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "clearance": [
+   "Clearance (CL)",
+   "Volume of plasma cleared of drug per unit time; see the drug clearance page.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "auc": [
+   "Area under the curve",
+   "Total exposure over time; for an IV bolus A/alpha + B/beta.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "bayesian": [
+   "Bayesian estimation",
+   "Combines population priors with patient levels to estimate individual parameters.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "one-compartment model": [
+   "One-compartment model",
+   "Body treated as one volume; see the one-compartment pharmacokinetic model page.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "method of residuals": [
+   "Method of residuals",
+   "Graphical stripping of the terminal line to obtain the early exponential.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "vancomycin": [
+   "Vancomycin",
+   "Glycopeptide antibiotic monitored by AUC; see vancomycin therapeutic drug monitoring.",
+   "Pharmacy › Antimicrobials"
+  ],
+  "digoxin": [
+   "Digoxin",
+   "Cardiac glycoside with a long distribution phase; levels are drawn after distribution.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

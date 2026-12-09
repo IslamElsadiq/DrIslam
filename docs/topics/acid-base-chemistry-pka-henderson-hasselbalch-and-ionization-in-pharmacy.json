@@ -1,0 +1,508 @@
+{
+  "title": "Acid-base chemistry: pKa, Henderson-Hasselbalch, and ionization in pharmacy",
+  "aliases": [
+    "pKa",
+    "Henderson-Hasselbalch equation",
+    "Drug ionization",
+    "pH-partition hypothesis",
+    "Ion trapping",
+    "Salt selection"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmaceutical chemistry and medicinal chemistry"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "Most small-molecule drugs are weak acids or weak bases whose ionization state is governed by their acid dissociation constant ([[pKa|pka]]) and the local physiological or formulation pH {1, 2}."
+        },
+        {
+          "p": "The ==[[Henderson-Hasselbalch equation|henderson-hasselbalch]]== quantitatively links pH, pKa, and the ratio of ionized to unionized species, dictating aqueous solubility, passive membrane permeability, protein binding, and renal tubular reabsorption {2, 5}."
+        },
+        {
+          "p": "Because uncharged molecules cross lipid bilayers far more readily than charged ions, pH gradients across biological membranes drive ==[[ion trapping|ion-trapping]]== in gastric fluid, urine, infected tissue, and breast milk {1, 3}."
+        },
+        {
+          "p": "In pharmaceutical formulation and clinical pharmacy, manipulating pH and counterion [[salt selection|salt-selection]] prevents IV precipitation, optimizes oral dissolution, and enables therapeutic urinary alkalinization or acidification in overdose management {3, 4}."
+        },
+        {
+          "mindmap": {
+            "root": "Acid-Base & pKa",
+            "nodes": [
+              {
+                "t": "Core Definitions",
+                "s": "definitions",
+                "c": [
+                  "pKa = pH at 50% ionized",
+                  "Weak acids vs weak bases",
+                  "Zwitterions & ampholytes"
+                ]
+              },
+              {
+                "t": "Henderson-Hasselbalch",
+                "s": "equations",
+                "c": [
+                  "Acid: pH = pKa + log(A⁻/HA)",
+                  "Base: pH = pKa + log(B/BH⁺)",
+                  "Δ 1 unit = 90.9% shift"
+                ]
+              },
+              {
+                "t": "Membrane Transport",
+                "s": "transport",
+                "c": [
+                  "Unionized crosses lipid",
+                  "Ionized stays water-soluble",
+                  "LogD accounts for pH"
+                ]
+              },
+              {
+                "t": "Clinical Ion Trapping",
+                "s": "clinical",
+                "c": [
+                  "Urine alkalinization",
+                  "Local anesthetics in pus",
+                  "Breast milk & gastric trap"
+                ]
+              },
+              {
+                "t": "Formulation & Salts",
+                "s": "formulation",
+                "c": [
+                  "Salt raises dissolution",
+                  "IV pH compatibility",
+                  "Buffer capacity limits"
+                ]
+              },
+              {
+                "t": "Medicinal Design",
+                "s": "medchem",
+                "c": [
+                  "Inductive pKa tuning",
+                  "hERG & basic amine risk",
+                  "Acidic vs basic ADME"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Acid-base classifications and pKa fundamentals",
+      "blocks": [
+        {
+          "ul": [
+            "**[[pKa|pka]] definition:** The negative base-10 logarithm of the acid dissociation constant ($K_a$), equal to the pH at which an ionizable functional group is exactly ==50% ionized and 50% unionized== {1, 5}.",
+            "**Weak acids ($\\text{HA} \\rightleftharpoons \\text{H}^+ + \\text{A}^-$):** Neutral when protonated ($\\text{HA}$) and negatively charged when deprotonated ($\\text{A}^-$).",
+            [
+              "Common pharmaceutical motifs: carboxylic acids (pKa 3–5, e.g., aspirin, ibuprofen, penicillins), sulfonamides (pKa 5–10), phenols (pKa 9–10), and barbiturates (pKa 7–8) {1, 3}.",
+              "Lower pKa indicates a stronger acid (loses a proton more readily)."
+            ],
+            "**Weak bases ($\\text{BH}^+ \\rightleftharpoons \\text{H}^+ + \\text{B}$):** Positively charged when protonated ($\\text{BH}^+$, conjugate acid) and neutral when unprotonated ($\\text{B}$, free base).",
+            [
+              "Common pharmaceutical motifs: aliphatic amines (pKa 8–10.5, e.g., opioids, beta-blockers, local anesthetics), pyridines (pKa 5–6), and anilines (pKa 4–5) {1, 3}.",
+              "Higher conjugate-acid pKa indicates a stronger base (holds a proton more tightly)."
+            ],
+            "**[[Zwitterions|zwitterion]] and ampholytes:** Molecules containing both acidic and basic groups (e.g., fluoroquinolones, beta-lactams like ampicillin, levodopa, cetirizine) that carry simultaneous positive and negative charges near their isoelectric point ($\\text{pI}$), generally limiting passive CNS penetration {2, 3}.",
+            "**Distribution across approved drugs:** Roughly 75–80% of marketed oral drugs contain at least one ionizable group; basic drugs predominate in CNS and cardiovascular classes, whereas acidic drugs often exhibit high albumin binding and lower volumes of distribution {1, 3}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Do not confuse a drug's pKa value with whether it is an acid or a base: phenobarbital (pKa 7.4) is a weak acid, whereas lidocaine (pKa 7.9) is a weak base. Always identify the functional group first, then apply the protonation direction {1}."
+          }
+        },
+        {
+          "ul": [
+            "**Structural determinants of pKa:** Electron-withdrawing groups (fluorine, sulfonyl, carbonyl) stabilize negative charge and destabilize positive charge, lowering pKa of both acids (stronger acid) and bases (weaker base); resonance delocalization in carboxylates and sulfonamides similarly lowers pKa {2, 3}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equations",
+      "title": "Henderson-Hasselbalch equation and ionization math",
+      "blocks": [
+        {
+          "ul": [
+            "**For weak acids ($\\text{HA} \\rightleftharpoons \\text{H}^+ + \\text{A}^-$):** $$\\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{A}^-]}{[\\text{HA}]}$$ {5}.",
+            "**For weak bases ($\\text{BH}^+ \\rightleftharpoons \\text{H}^+ + \\text{B}$):** $$\\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{B}]}{[\\text{BH}^+]}$$ {5}.",
+            "**Percent ionization shortcut (rule of 1 and 2 pH units)**",
+            [
+              "**$\\text{pH} = \\text{p}K_a$:** 50% ionized, 50% unionized (ratio 1:1).",
+              "**1 pH unit from pKa:** ==90.9%== in the favored state and 9.1% in the minor state (ratio 10:1).",
+              "**2 pH units from pKa:** ==99%== in the favored state and 1% in the minor state (ratio 100:1).",
+              "**3 pH units from pKa:** 99.9% in the favored state (ratio 1000:1) {2, 5}."
+            ],
+            "**Direction of ionization**",
+            [
+              "**Weak acids** become predominantly **ionized** ($\\text{A}^-$) when $\\text{pH} > \\text{p}K_a$ (alkaline environments) and **unionized** ($\\text{HA}$) when $\\text{pH} < \\text{p}K_a$ (acidic environments).",
+              "**Weak bases** become predominantly **ionized** ($\\text{BH}^+$) when $\\text{pH} < \\text{p}K_a$ (acidic environments) and **unionized** ($\\text{B}$) when $\\text{pH} > \\text{p}K_a$ (alkaline environments) {1, 2}."
+            ],
+            "**Limitations of the equation:** Assumes ideal dilute solutions, negligible water autoionization, and activity coefficients equal to 1; loses precision at extreme pH (< 2 or > 12), high ionic strength, or very dilute concentrations ($< 10^{-5}$ M) {5}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 220\" width=\"600\" role=\"img\" aria-label=\"Sigmoidal ionization curves for a weak acid (pKa 4.5) and a weak base (pKa 8.5) across pH 1 to 13\"><line x1=\"60\" y1=\"175\" x2=\"560\" y2=\"175\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"25\" x2=\"60\" y2=\"175\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"100\" x2=\"560\" y2=\"100\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4,4\" opacity=\"0.5\"/><text x=\"310\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\">Environmental pH</text><text x=\"18\" y=\"105\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\" transform=\"rotate(-90 18 105)\">% Ionized</text><text x=\"52\" y=\"32\" text-anchor=\"end\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">100%</text><text x=\"52\" y=\"103\" text-anchor=\"end\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">50%</text><text x=\"52\" y=\"177\" text-anchor=\"end\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">0%</text><text x=\"80\" y=\"190\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">2</text><text x=\"160\" y=\"190\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">4</text><text x=\"240\" y=\"190\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">6</text><text x=\"320\" y=\"190\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">8</text><text x=\"400\" y=\"190\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">10</text><text x=\"480\" y=\"190\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">12</text><path d=\"M 70 173 C 125 172, 150 165, 180 100 C 210 35, 235 28, 545 27\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.4\"/><path d=\"M 70 27 C 275 28, 310 35, 340 100 C 370 165, 395 172, 545 173\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/><g data-tip=\"**Weak acid (pKa 4.5):** Unionized in stomach (pH 2), > 99% ionized (A⁻) in blood (pH 7.4).\"><circle cx=\"180\" cy=\"100\" r=\"5\" fill=\"#dc2626\"/><text x=\"180\" y=\"122\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Weak Acid (pKa 4.5)</text></g><g data-tip=\"**Weak base (pKa 8.5):** Predominantly ionized (BH⁺) in blood (pH 7.4) and acidic tissue; unionized above pH 8.5.\"><circle cx=\"340\" cy=\"100\" r=\"5\" fill=\"#2563eb\"/><text x=\"340\" y=\"122\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Weak Base (pKa 8.5)</text></g><line x1=\"296\" y1=\"25\" x2=\"296\" y2=\"175\" stroke=\"#16a34a\" stroke-width=\"1.4\" stroke-dasharray=\"3,3\"/><text x=\"296\" y=\"19\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Blood pH 7.4</text></svg>",
+            "caption": "Percent ionization versus pH for a model weak acid (pKa 4.5, red) and weak base (pKa 8.5, blue). Ionization shifts from 9.1% to 90.9% across a 2-unit pH window centered on pKa {2, 5}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap the midpoint circles to inspect physiological ionization states"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "title": "pH-partition hypothesis, solubility, and LogD",
+      "blocks": [
+        {
+          "ul": [
+            "**pH-partition hypothesis:** Passive transcellular diffusion across phospholipid bilayers favors the ==unionized, lipophilic species==, whereas aqueous dissolution favors the ==ionized, hydrophilic species== {1, 2}.",
+            "**[[Distribution coefficient|logd]] ($\\log D$) vs partition coefficient ($\\log P$)**",
+            [
+              "**$\\log P$** measures lipophilicity of the *neutral* species alone and is pH-independent.",
+              "**$\\log D_{\\text{pH}}$** measures effective lipophilicity of both ionized and unionized species at a given pH (typically $\\log D_{7.4}$ for plasma); as ionization rises, $\\log D$ drops below $\\log P$ by approximately $\\log(1 + 10^{|\\text{pH} - \\text{p}K_a|})$ {2, 3}."
+            ],
+            "**Gastrointestinal absorption nuance:** Although weak acids are mostly unionized in gastric acid (pH 1–2), most oral weak acids are still absorbed predominantly in the **small intestine** (pH 5–7.5) because its massive villous surface area and faster dissolution overwhelm the lower unionized fraction {2, 4}."
+          ]
+        },
+        {
+          "table": {
+            "title": "Ionization behavior across key physiological compartments",
+            "label": "Compartment",
+            "cols": [
+              "Typical pH",
+              "Weak acid (e.g., pKa 4.5)",
+              "Weak base (e.g., pKa 8.5)"
+            ],
+            "rows": [
+              {
+                "label": "Fasted stomach",
+                "cells": [
+                  "1–2",
+                  "> 99% unionized (HA); poor solubility",
+                  "> 99.9% ionized (BH⁺); rapid dissolution {4}"
+                ]
+              },
+              {
+                "label": "Proximal small intestine",
+                "cells": [
+                  "5.5–6.8",
+                  "91–99.5% ionized; huge surface area drives absorption",
+                  "98–99.9% ionized; absorbs as pH rises distally {2}"
+                ]
+              },
+              {
+                "label": "Systemic plasma",
+                "cells": [
+                  "7.35–7.45",
+                  "> 99.8% ionized; often bound to albumin",
+                  "~92% ionized; often bound to α₁-acid glycoprotein {3}"
+                ]
+              },
+              {
+                "label": "Urine (physiological range)",
+                "cells": [
+                  "4.5–8",
+                  "Alkalinization traps A⁻ and increases excretion",
+                  "Acidification traps BH⁺ and increases excretion {1}"
+                ]
+              },
+              {
+                "label": "Human breast milk",
+                "cells": [
+                  "7–7.2",
+                  "Slightly lower milk-to-plasma ratio",
+                  "Mildly trapped as BH⁺ relative to plasma pH 7.4 {1}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical applications and ion trapping",
+      "blocks": [
+        {
+          "ul": [
+            "**Urinary alkalinization for weak-acid toxicity:** Administering IV sodium bicarbonate to raise urine pH to ==7.5–8== converts weak acids with pKa ~3–7.5 (notably **salicylates**, **phenobarbital**, and **methotrexate**) into their ionized $\\text{A}^-$ form in the renal tubule, preventing passive reabsorption and accelerating elimination {1, 2}.",
+            "**Local anesthetics in infected or inflamed tissue:** Local anesthetics (lidocaine pKa 7.9, bupivacaine pKa 8.1) are weak bases that must cross the neuronal membrane as the neutral base ($\\text{B}$) before re-protonating intracellularly to block voltage-gated $\\text{Na}^+$ channels.",
+            [
+              "In acidic abscess tissue (pH 5.5–6.5), a much larger fraction is trapped extracellularly as $\\text{BH}^+$, markedly reducing nerve penetration and clinical efficacy {1, 2}."
+            ],
+            "**Gastric acid suppression and weak-base absorption:** Proton pump inhibitors and H₂ blockers raise gastric pH above 4, sharply reducing dissolution and oral bioavailability of poorly soluble weak bases (e.g., **ketoconazole**, **itraconazole** capsules, **atazanavir**, **dasatinib**, **erlotinib**) {4}.",
+            "**Lysosomal trapping (lysosomotropism):** Lipophilic weak bases (pKa 7–10, e.g., amiodarone, chloroquine, fluoxetine) diffuse into acidic lysosomes (pH 4.5–5), become protonated and trapped, producing very high volumes of distribution ($V_d$) and phospholipidosis risk {3}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "When counseling patients taking oral dasatinib or ketoconazole, check for concurrent PPIs: raising gastric pH collapses ionized dissolution of these weak bases and can cut systemic exposure by > 50% {4}."
+          }
+        },
+        {
+          "ul": [
+            "**Step 2 CK clinical reasoning:** Urinary acidification with ammonium chloride is **avoided** in amphetamine or phencyclidine overdose because rhabdomyolysis-associated myoglobinuria precipitates in acidic urine and worsens acute kidney injury {1}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call toxicology protocol (salicylate overdose):** Target urine pH 7.5–8 using isotonic sodium bicarbonate infusion (e.g., 150 mEq $\\text{NaHCO}_3$ in 1 L D5W after a 1–2 mEq/kg IV bolus) while aggressively replacing **serum potassium** — hypokalemia triggers renal $\\text{H}^+$ secretion and prevents urinary alkalinization {1, 2}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call red flag: In salicylate toxicity, acidemia drives aspirin into the neutral HA form that crosses the blood-brain barrier into the CNS. Avoid permissive hypercapnia during intubation, as acute respiratory acidosis can precipitate lethal cerebral edema {1}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "formulation",
+      "title": "Pharmaceutical formulation, salt selection, and IV compatibility",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Salt selection|salt-selection]] to enhance solubility:** Forming a pharmaceutical salt (e.g., hydrochloride or mesylate for weak bases; sodium or potassium for weak acids) alters the **microenvironmental pH** in the diffusion layer around dissolving particles, accelerating dissolution rate by orders of magnitude {4}.",
+            "**Rule of ΔpKa ≥ 2–3 for stable salts:** Salt formation generally requires the counterion acid to be at least 2–3 pKa units stronger than the conjugate acid of a basic drug (or the counterion base 2–3 units stronger than an acidic drug) to ensure complete proton transfer {4}.",
+            "**Common-ion effect:** Excess chloride in gastric fluid (~0.1 M HCl) can suppress the solubility of hydrochloride salts of weak bases relative to non-chloride counterions such as mesylate, besylate, or phosphate {4}.",
+            "**IV Y-site pH precipitation:** Infusing a weak-acid salt formulated at high pH (e.g., **phenytoin sodium**, pH ~12; **furosemide**, pH ~9) through the same line as an acidic solution or weak-base salt (e.g., vancomycin, D5W pH 4–5) protonates the acid back to its insoluble neutral form and causes immediate particulate precipitation {4}."
+          ]
+        },
+        {
+          "ul": [
+            "**Intern IV-room check:** Never dilute IV phenytoin in dextrose solutions (D5W, pH ~4.5); use 0.9% sodium chloride only and infuse through an inline 0.22-micron filter to guard against free-acid precipitation {4}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident compounding & buffer design:** Maximum buffer capacity occurs at $\\text{pH} = \\text{p}K_a \\pm 1$; ophthalmic and injectable buffers are intentionally kept at low molarity so tear film (pH 7.4) or venous blood rapidly neutralizes the product upon administration, minimizing stinging and phlebitis {4, 5}."
+          ],
+          "lv": [
+            "res"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medchem",
+      "title": "Medicinal chemistry pKa optimization",
+      "blocks": [
+        {
+          "ul": [
+            "**Balancing potency and ADME:** Medicinal chemists systematically tune pKa to optimize aqueous solubility, membrane permeability, plasma protein binding, and off-target safety {2, 3}.",
+            "**Mitigating hERG channel block:** Basic amines with pKa > 8.5 paired with high lipophilicity ($\\log P > 3$) strongly bind the cardiac hERG $\\text{K}^+$ channel; introducing an adjacent fluorine atom or oxygen heteroatom reduces amine basicity by 1.5–3 pKa units and markedly reduces QT-prolongation liability {2, 3}.",
+            "**Controlling volume of distribution ($V_d$) and clearance:** Basic drugs ($\\text{p}K_a > 7$) interact electrostatically with negatively charged membrane phospholipids and exhibit high $V_d$ (often > 2 L/kg), whereas acidic drugs bind tightly to serum albumin (low $V_d$, often 0.1–0.3 L/kg) and have reduced CNS entry {1, 3}."
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant perspective — pKa prediction caveats:** Even modern machine-learning pKa predictors can err by > 1 unit on polyprotic scaffolds, intramolecular hydrogen-bonded systems, or tautomerizing heterocycles; experimental potentiometric or spectrophotometric titration remains essential before final salt screening or BCS classification {2, 3}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Fraction ionized when pH = pKa",
+                "50% ionized, 50% unionized {5}"
+              ],
+              [
+                "Weak acid (pKa 4.4) placed in blood (pH 7.4)",
+                "pH − pKa = 3 → 99.9% ionized (A⁻) {2, 5}"
+              ],
+              [
+                "Weak base (pKa 8.4) placed in blood (pH 7.4)",
+                "pH − pKa = −1 → 90.9% ionized (BH⁺), 9.1% unionized (B) {2, 5}"
+              ],
+              [
+                "Salicylate or phenobarbital overdose renal clearance",
+                "IV NaHCO₃ urinary alkalinization (target urine pH 7.5–8) traps A⁻ {1}"
+              ],
+              [
+                "Why lidocaine works poorly in an infected abscess",
+                "Acidic pus traps weak base as BH⁺ outside the neuron {1, 2}"
+              ],
+              [
+                "Minimum ΔpKa generally required for stable salt formation",
+                "ΔpKa ≥ 2–3 units between drug and counterion {4}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Weak acids are unionized in acid and ionized in base^^; ^^weak bases are ionized in acid and unionized in base^^ {1, 2}.",
+            "^^A 1-unit pH shift from pKa gives a 10:1 ratio (90.9% : 9.1%)^^; a 2-unit shift gives 100:1 (99% : 1%) {5}.",
+            "^^LogD incorporates ionization at physiological pH^^, whereas LogP reflects only the neutral species {2, 3}.",
+            "^^Basic amines with high pKa (> 8.5) and high LogP^^ carry elevated hERG QT-prolongation and lysosomal trapping risk {3}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A weak-acid drug has a pKa of 5.4. At physiological plasma pH of 7.4, what percentage of the drug exists in its ionized (A⁻) form?",
+            "options": [
+              "1%",
+              "9.1%",
+              "90.9%",
+              "99%"
+            ],
+            "a": 3,
+            "why": "Using Henderson-Hasselbalch for a weak acid: pH − pKa = 7.4 − 5.4 = 2 = log([A⁻]/[HA]). Thus [A⁻]/[HA] = 100:1, meaning 100/101 ≈ 99% is ionized.",
+            "cite": [
+              2,
+              5
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A patient with severe aspirin overdose (salicylate pKa 3) develops acute hypokalemia during IV sodium bicarbonate therapy. Why must potassium be aggressively replaced to maintain enhanced salicylate elimination?",
+            "options": [
+              "Potassium directly chelates salicylate in the plasma",
+              "Hypokalemia impairs urinary alkalinization by promoting distal tubular H⁺ secretion in exchange for K⁺ reabsorption",
+              "Potassium lowers the pKa of salicylic acid from 3 to 1",
+              "Hypokalemia increases hepatic CYP2C9 clearance of aspirin"
+            ],
+            "a": 1,
+            "why": "In hypokalemia, renal intercalated cells conserve K⁺ by secreting H⁺ into the lumen (paradoxical aciduria), preventing urine pH from reaching 7.5–8 and abolishing renal ion trapping of ionized salicylate.",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: Salt formation increases dissolution rate primarily by buffering the microscopic diffusion layer around the solid particle, NOT by changing the intrinsic equilibrium solubility of the unionized free acid or base in bulk solution {4}."
+          },
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Manallack DT. The pKa Distribution of Drugs: Application to Drug Discovery. *Perspect Med Chem*. 2007;1:25–38.",
+      "doi": "10.1177/1177391X0700100003",
+      "title": "The pKa Distribution of Drugs: Application to Drug Discovery",
+      "source": "Perspect Med Chem · 2007"
+    },
+    {
+      "text": "Manallack DT, Prankerd RJ, Yuriev E, Oprea TI, Chalmers DK. The significance of acid/base properties in drug discovery. *Chem Soc Rev*. 2013;42(2):485–496.",
+      "doi": "10.1039/c2cs35348b",
+      "title": "The Significance of Acid/Base Properties in Drug Discovery",
+      "source": "Chem Soc Rev · 2013"
+    },
+    {
+      "text": "Charifson PS, Walters WP. Acidic and Basic Drugs in Medicinal Chemistry: A Perspective. *J Med Chem*. 2014;57(23):9701–9717.",
+      "doi": "10.1021/jm501000a",
+      "title": "Acidic and Basic Drugs in Medicinal Chemistry",
+      "source": "J Med Chem · 2014"
+    },
+    {
+      "text": "Serajuddin ATM. Salt formation to improve drug solubility. *Adv Drug Deliv Rev*. 2007;59(7):603–616.",
+      "doi": "10.1016/j.addr.2007.05.010",
+      "title": "Salt Formation to Improve Drug Solubility",
+      "source": "Adv Drug Deliv Rev · 2007"
+    },
+    {
+      "text": "Po HN, Senozan NM. The Henderson-Hasselbalch Equation: Its History and Limitations. *J Chem Educ*. 2001;78(11):1499–1503.",
+      "doi": "10.1021/ed078p1499",
+      "title": "The Henderson-Hasselbalch Equation: History and Limitations",
+      "source": "J Chem Educ · 2001"
+    }
+  ],
+  "glossary": {
+    "pka": [
+      "pKa",
+      "Negative base-10 logarithm of the acid dissociation constant Ka; equals the pH at which a functional group is 50% ionized.",
+      "Pharmacy › Pharmaceutical chemistry"
+    ],
+    "henderson-hasselbalch": [
+      "Henderson-Hasselbalch equation",
+      "Mathematical relationship linking pH, pKa, and the logarithmic ratio of conjugate base to conjugate acid concentrations.",
+      "Pharmacy › Pharmaceutical chemistry"
+    ],
+    "ion-trapping": [
+      "Ion trapping",
+      "Accumulation of a weak acid or weak base on the side of a biological membrane where pH favors its poorly permeable ionized form.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "zwitterion": [
+      "Zwitterion",
+      "Molecule carrying simultaneous positive and negative formal charges at physiological pH with a net electrical charge of zero.",
+      "Pharmacy › Pharmaceutical chemistry"
+    ],
+    "logd": [
+      "Distribution coefficient (LogD)",
+      "pH-dependent octanol-water partition ratio accounting for both ionized and unionized drug species at a specified pH.",
+      "Pharmacy › Medicinal chemistry"
+    ],
+    "salt-selection": [
+      "Pharmaceutical salt selection",
+      "Pairing an ionizable drug with a pharmaceutically acceptable counterion to optimize dissolution rate, stability, and manufacturability.",
+      "Pharmacy › Pharmaceutics"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy chemistry monograph covering pKa, Henderson-Hasselbalch calculations, ion trapping, salt selection, and medicinal chemistry pKa tuning."
+    }
+  ]
+}

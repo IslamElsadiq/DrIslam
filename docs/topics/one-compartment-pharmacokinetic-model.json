@@ -1,0 +1,1413 @@
+{
+ "title": "One-compartment pharmacokinetic model",
+ "category": [
+  "Pharmacy",
+  "Pharmacokinetics and TDM"
+ ],
+ "aliases": [
+  "one compartment model",
+  "PK model",
+  "pharmacokinetics",
+  "Vd",
+  "clearance"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "The one-compartment model treats the body as a single well-mixed volume from which the drug leaves by a first-order process. It is the simplest working model in clinical pharmacokinetics, and it supports the daily calculations of loading doses, maintenance doses, half-life and steady state. {1, 2}"
+    },
+    {
+     "p": "Only three ideas are needed: volume of distribution (Vd) sets the size of the initial concentration; clearance (CL) sets the dose rate needed; and the elimination rate constant k (= CL/Vd) sets how fast levels fall, with half-life 0.693/k. {1}"
+    },
+    {
+     "p": "It is used for dose individualization of drugs such as aminoglycosides, vancomycin, digoxin and theophylline, once the distribution phase has passed. It fails for drugs with saturable elimination (phenytoin), multiphasic decline, high hepatic extraction or changing clearance. {3, 4, 5}"
+    },
+    {
+     "p": "In practice: know the five equations, check units and sample timing, adjust doses in proportion to levels only when kinetics are linear and at steady state, and never trust a level without knowing when the dose was given and when the blood was drawn. {3}"
+    },
+    {
+     "mindmap": {
+      "root": "One-compartment model",
+      "nodes": [
+       {
+        "t": "Assumptions",
+        "s": "definitions",
+        "c": [
+         "One mixed volume",
+         "First-order elimination"
+        ]
+       },
+       {
+        "t": "Equations",
+        "s": "equations",
+        "c": [
+         "C = C0 e^(-kt)",
+         "Css = Rate / CL"
+        ]
+       },
+       {
+        "t": "Parameters",
+        "s": "parameters",
+        "c": [
+         "Vd, CL, k, t1/2",
+         "What changes them"
+        ]
+       },
+       {
+        "t": "Steady state",
+        "s": "steadystate",
+        "c": [
+         "4 to 5 half-lives",
+         "Loading and maintenance doses"
+        ]
+       },
+       {
+        "t": "Worked examples",
+        "s": "examples",
+        "c": [
+         "Bolus, infusion, oral",
+         "Multiple dosing"
+        ]
+       },
+       {
+        "t": "TDM practice",
+        "s": "tdm",
+        "c": [
+         "Sampling time",
+         "Linear dose adjustment"
+        ]
+       },
+       {
+        "t": "Limits",
+        "s": "limits",
+        "c": [
+         "Phenytoin saturation",
+         "Multicompartment drugs"
+        ]
+       },
+       {
+        "t": "On call",
+        "s": "acute",
+        "c": [
+         "Unexpected levels",
+         "Timing errors"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and assumptions",
+   "blocks": [
+    {
+     "ul": [
+      "**Compartment:** a mathematical space in which the drug is assumed to be uniformly distributed at all times",
+      [
+       "It is not an anatomical space",
+       "Plasma concentration mirrors the amount in the body"
+      ],
+      "**First-order elimination:** the rate of elimination is proportional to the concentration",
+      [
+       "A constant fraction is eliminated per unit time",
+       "Half-life is constant and independent of dose"
+      ],
+      "**Linear kinetics:** doubling the dose doubles the concentration and the AUC",
+      "**Instantaneous distribution:** after an IV bolus, the drug is in equilibrium everywhere at once",
+      "**Constant parameters:** Vd and CL do not change during the interval being modelled",
+      "**Apparent volume of distribution (Vd):** amount of drug in the body divided by plasma concentration",
+      [
+       "Units: L or L/kg",
+       "Can exceed body volume when tissues bind the drug"
+      ],
+      "**Clearance (CL):** volume of plasma cleared of drug per unit time (L/h)",
+      [
+       "Total CL is the sum of renal, hepatic and other routes"
+      ],
+      "**Elimination rate constant (k):** fraction eliminated per hour (h^-1)",
+      "**Half-life (t1/2):** time for the concentration to fall by half"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "==Half-life depends on both Vd and CL== (t1/2 = 0.693 x Vd / CL). A drug with a large Vd has a long half-life even if its clearance is normal."
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "h": "Key relationships"
+    },
+    {
+     "table": {
+      "cols": [
+       "Use"
+      ],
+      "rows": [
+       {
+        "label": "k = CL / Vd",
+        "cells": [
+         "Links the three parameters"
+        ]
+       },
+       {
+        "label": "t1/2 = 0.693 / k = 0.693 x Vd / CL",
+        "cells": [
+         "Half-life from k or from CL and Vd"
+        ]
+       },
+       {
+        "label": "C0 = Dose / Vd",
+        "cells": [
+         "Initial concentration after an IV bolus"
+        ]
+       },
+       {
+        "label": "AUC(0 to infinity) = Dose / CL",
+        "cells": [
+         "Total exposure for an IV dose (use F x Dose for oral)"
+        ]
+       },
+       {
+        "label": "k = ln(C1 / C2) / (t2 - t1)",
+        "cells": [
+         "k from two post-distribution levels"
+        ]
+       }
+      ],
+      "label": "Formula",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "equations",
+   "title": "Core equations",
+   "blocks": [
+    {
+     "h": "IV bolus"
+    },
+    {
+     "table": {
+      "cols": [
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "C(t) = C0 x e^(-k t)",
+        "cells": [
+         "Declining exponential; plotted on a log axis it is a straight line with slope -k"
+        ]
+       },
+       {
+        "label": "C0 = Dose / Vd",
+        "cells": [
+         "Dose in mg, Vd in L gives mg/L"
+        ]
+       },
+       {
+        "label": "Amount remaining after n half-lives = (1/2)^n",
+        "cells": [
+         "One half-life leaves 50%; five half-lives leave about 3%"
+        ]
+       }
+      ],
+      "label": "Equation"
+     }
+    },
+    {
+     "h": "Constant IV infusion"
+    },
+    {
+     "table": {
+      "cols": [
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "C(t) = (R0 / CL) x (1 - e^(-k t))",
+        "cells": [
+         "R0 is the infusion rate in mg/h"
+        ]
+       },
+       {
+        "label": "Css = R0 / CL",
+        "cells": [
+         "Rate in equals rate out; Vd does not affect Css"
+        ]
+       },
+       {
+        "label": "Time to 90% of Css = 3.3 half-lives",
+        "cells": [
+         "Time to steady state depends only on half-life"
+        ]
+       },
+       {
+        "label": "After stopping at time T: C = C(T) x e^(-k (t - T))",
+        "cells": [
+         "Concentration falls from its value at the end of infusion"
+        ]
+       }
+      ],
+      "label": "Equation"
+     }
+    },
+    {
+     "h": "Intermittent IV bolus doses at steady state"
+    },
+    {
+     "table": {
+      "cols": [
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "Accumulation factor R = 1 / (1 - e^(-k tau))",
+        "cells": [
+         "tau is the dosing interval"
+        ]
+       },
+       {
+        "label": "Cmax,ss = (Dose / Vd) x R",
+        "cells": [
+         "Peak just after the dose"
+        ]
+       },
+       {
+        "label": "Cmin,ss = Cmax,ss x e^(-k tau)",
+        "cells": [
+         "Trough just before the next dose"
+        ]
+       },
+       {
+        "label": "Css,avg = F x Dose / (CL x tau)",
+        "cells": [
+         "Average concentration; independent of Vd"
+        ]
+       }
+      ],
+      "label": "Equation"
+     }
+    },
+    {
+     "h": "First-order oral absorption"
+    },
+    {
+     "table": {
+      "cols": [
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "C(t) = [F x Dose x ka / (Vd x (ka - k))] x (e^(-k t) - e^(-ka t))",
+        "cells": [
+         "ka is the absorption rate constant"
+        ]
+       },
+       {
+        "label": "tmax = ln(ka / k) / (ka - k)",
+        "cells": [
+         "Time of the peak concentration"
+        ]
+       },
+       {
+        "label": "F = bioavailable fraction",
+        "cells": [
+         "Oral dose = IV dose requirement / F (and salt factor S)"
+        ]
+       }
+      ],
+      "label": "Equation"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If ka is much smaller than k, the terminal slope reflects ==absorption, not elimination== (flip-flop kinetics). Extended-release products and some depots behave this way, so their apparent half-life is not the drug's elimination half-life. {7}"
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parameters",
+   "title": "Parameters and what changes them",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Effect on Vd",
+       "Effect on CL",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "Renal impairment",
+        "cells": [
+         "Little",
+         "CL falls for renally cleared drugs",
+         "Aminoglycosides, vancomycin, digoxin; estimate CrCl first {6}"
+        ]
+       },
+       {
+        "label": "Liver disease",
+        "cells": [
+         "Variable",
+         "CL falls for hepatically cleared drugs",
+         "Hepatic blood flow, enzyme capacity, protein binding"
+        ]
+       },
+       {
+        "label": "Edema, ascites, sepsis, fluid overload",
+        "cells": [
+         "Vd rises for hydrophilic drugs",
+         "Little",
+         "May need a bigger loading dose"
+        ]
+       },
+       {
+        "label": "Obesity",
+        "cells": [
+         "Depends on lipophilicity",
+         "May rise",
+         "Hydrophilic drugs scale with adjusted or lean weight; lipophilic with total weight"
+        ]
+       },
+       {
+        "label": "Older age",
+        "cells": [
+         "Fat up, water down",
+         "Renal CL down",
+         "Lower maintenance doses"
+        ]
+       },
+       {
+        "label": "Enzyme inducers or inhibitors",
+        "cells": [
+         "None",
+         "Changes",
+         "Check interacting drugs"
+        ]
+       },
+       {
+        "label": "Pregnancy",
+        "cells": [
+         "Vd rises",
+         "Renal CL rises",
+         "Levels may need re-checking"
+        ]
+       }
+      ],
+      "label": "Factor"
+     }
+    },
+    {
+     "h": "Approximate typical values (adults; population estimates vary)"
+    },
+    {
+     "table": {
+      "cols": [
+       "Vd (L/kg)",
+       "Half-life",
+       "Comment"
+      ],
+      "rows": [
+       {
+        "label": "Gentamicin",
+        "cells": [
+         "about 0.25",
+         "2 to 3 hours with normal renal function",
+         "Hydrophilic; stays mainly in extracellular fluid"
+        ]
+       },
+       {
+        "label": "Vancomycin",
+        "cells": [
+         "about 0.7",
+         "4 to 6 hours with normal renal function",
+         "Two-compartment behavior; AUC-guided dosing is preferred {3}"
+        ]
+       },
+       {
+        "label": "Digoxin",
+        "cells": [
+         "about 7",
+         "36 to 48 hours with normal renal function (label)",
+         "Large tissue binding; sample at least 6 hours after a dose"
+        ]
+       },
+       {
+        "label": "Theophylline",
+        "cells": [
+         "about 0.5",
+         "About 8 hours in non-smoking adults",
+         "Smoking and drugs change clearance"
+        ]
+       },
+       {
+        "label": "Warfarin",
+        "cells": [
+         "about 0.14",
+         "About 40 hours",
+         "Highly protein bound; clinical effect lags"
+        ]
+       }
+      ],
+      "label": "Drug",
+      "cite": [
+       3
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Always check that a published Vd uses the same weight (total, ideal or adjusted) as the patient's dose",
+      "Use Cockcroft-Gault creatinine clearance or the method named in the local guideline to scale CL {6}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "steadystate",
+   "title": "Steady state, loading and maintenance doses",
+   "blocks": [
+    {
+     "h": "When steady state is reached"
+    },
+    {
+     "table": {
+      "cols": [
+       "Fraction of steady state reached",
+       "Fraction of dose left after stopping"
+      ],
+      "rows": [
+       {
+        "label": "1",
+        "cells": [
+         "50%",
+         "50%"
+        ]
+       },
+       {
+        "label": "2",
+        "cells": [
+         "75%",
+         "25%"
+        ]
+       },
+       {
+        "label": "3",
+        "cells": [
+         "87.5%",
+         "12.5%"
+        ]
+       },
+       {
+        "label": "3.3",
+        "cells": [
+         "90%",
+         "10%"
+        ]
+       },
+       {
+        "label": "4",
+        "cells": [
+         "93.8%",
+         "6.3%"
+        ]
+       },
+       {
+        "label": "5",
+        "cells": [
+         "96.9%",
+         "3.1%"
+        ]
+       }
+      ],
+      "label": "Half-lives"
+     }
+    },
+    {
+     "ul": [
+      "Steady state depends on half-life, not on dose size",
+      "Levels for routine TDM are usually drawn after 4 to 5 half-lives",
+      "In renal failure, half-life is long, so steady state is slow: a loading dose matters more",
+      "After a dose change, wait about 4 to 5 half-lives of the new regimen before judging a trough"
+     ]
+    },
+    {
+     "h": "Loading and maintenance"
+    },
+    {
+     "table": {
+      "cols": [
+       "Note"
+      ],
+      "rows": [
+       {
+        "label": "Loading dose = (Ctarget x Vd) / (F x S)",
+        "cells": [
+         "S is the salt factor; F is 1 for IV"
+        ]
+       },
+       {
+        "label": "Maintenance dose rate = (CL x Css,avg) / (F x S)",
+        "cells": [
+         "mg per hour; multiply by tau for dose per interval"
+        ]
+       },
+       {
+        "label": "New dose = old dose x (target Css / measured Css)",
+        "cells": [
+         "Linear kinetics and steady state only"
+        ]
+       }
+      ],
+      "label": "Use"
+     }
+    },
+    {
+     "flow": {
+      "title": "Adjusting a dose from a steady-state level",
+      "cite": [
+       3,
+       5
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Level back",
+        "items": [
+         "Drug with linear kinetics"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Steady state and timing known?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Do not adjust",
+        "items": [
+         "Check dose time and draw time",
+         "Repeat the level"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "t": "Level within target?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "ok",
+        "t": "Continue",
+        "items": [
+         "Re-check if renal function changes"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Scale the dose",
+        "items": [
+         "New dose = old x target / level",
+         "Or change the interval"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Recheck at the next steady state",
+        "items": [
+         "Consider renal function trend"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "caption": "For nonlinear drugs such as phenytoin, proportional scaling is unsafe."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient is started on a constant IV infusion of a drug with a half-life of 12 hours. When is a trough or steady-state level first meaningful?",
+      "options": [
+       "After about 6 hours",
+       "After about 12 hours",
+       "After about 48 to 60 hours",
+       "After 7 days",
+       "Immediately after the first dose"
+      ],
+      "a": 2,
+      "why": "Steady state takes 4 to 5 half-lives, so about 48 to 60 hours. The result does not depend on the rate of infusion.",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "examples",
+   "title": "Worked examples",
+   "blocks": [
+    {
+     "h": "Bolus, loading and maintenance"
+    },
+    {
+     "table": {
+      "cols": [
+       "Working",
+       "Answer"
+      ],
+      "rows": [
+       {
+        "label": "A 500 mg IV bolus; Vd 50 L; k 0.1 per hour. What are C0, t1/2, CL and the level at 12 h?",
+        "cells": [
+         "C0 = 500/50 = 10 mg/L; t1/2 = 0.693/0.1 = 6.9 h; CL = 0.1 x 50 = 5 L/h; C(12) = 10 x e^(-1.2) = 10 x 0.30",
+         "C0 10 mg/L; t1/2 6.9 h; CL 5 L/h; C(12) 3.0 mg/L"
+        ]
+       },
+       {
+        "label": "Two levels: 8.0 mg/L at 2 h and 3.0 mg/L at 10 h. Find k and t1/2.",
+        "cells": [
+         "k = ln(8.0/3.0)/(10 - 2) = 0.981/8",
+         "k 0.123 per hour; t1/2 5.7 h"
+        ]
+       },
+       {
+        "label": "Target 15 mg/L; Vd 0.7 L/kg; weight 70 kg; IV. Loading dose?",
+        "cells": [
+         "Vd = 0.7 x 70 = 49 L; dose = 15 x 49",
+         "735 mg"
+        ]
+       },
+       {
+        "label": "CL 4 L/h; target Css 10 mg/L; q12h. IV maintenance dose? Oral with F 0.8?",
+        "cells": [
+         "Rate = 4 x 10 = 40 mg/h; per interval = 480 mg; oral = 480 / 0.8",
+         "480 mg IV q12h; 600 mg orally q12h"
+        ]
+       },
+       {
+        "label": "Infusion R0 20 mg/h; CL 4 L/h; Vd 40 L. Css and time to 90%?",
+        "cells": [
+         "Css = 20/4 = 5 mg/L; k = 4/40 = 0.1; t1/2 = 6.9 h; 3.3 x 6.9",
+         "Css 5 mg/L; about 23 h"
+        ]
+       }
+      ],
+      "label": "Case",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "h": "Multiple dosing"
+    },
+    {
+     "table": {
+      "cols": [
+       "Working",
+       "Answer"
+      ],
+      "rows": [
+       {
+        "label": "300 mg IV q8h; Vd 30 L; k 0.1 per hour. Cmax,ss, Cmin,ss and Css,avg?",
+        "cells": [
+         "C0 per dose = 300/30 = 10 mg/L; k tau = 0.8; e^-0.8 = 0.449; R = 1/(1 - 0.449) = 1.82; Cmax,ss = 18.2; Cmin,ss = 18.2 x 0.449; CL = 0.1 x 30 = 3 L/h; Css,avg = 300/(3 x 8)",
+         "Cmax,ss 18.2 mg/L; Cmin,ss 8.2 mg/L; Css,avg 12.5 mg/L"
+        ]
+       },
+       {
+        "label": "Measured trough 20 mg/L on 500 mg q12h; target 15 mg/L. New dose (linear drug)?",
+        "cells": [
+         "New dose = 500 x 15/20",
+         "375 mg q12h"
+        ]
+       },
+       {
+        "label": "Oral: ka 1.0 per hour, k 0.1 per hour. Time of peak?",
+        "cells": [
+         "tmax = ln(10)/(1.0 - 0.1) = 2.30/0.9",
+         "About 2.6 hours"
+        ]
+       }
+      ],
+      "label": "Case",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A drug has Vd 50 L, CL 5 L/h and linear kinetics. A patient is on a constant infusion of 25 mg/h. What is Css, and roughly when is steady state reached?",
+      "options": [
+       "5 mg/L; after about 23 hours",
+       "5 mg/L; after about 7 hours",
+       "0.5 mg/L; after 23 hours",
+       "10 mg/L; after about 23 hours",
+       "5 mg/L; in 3 hours"
+      ],
+      "a": 0,
+      "why": "Css = rate/CL = 25/5 = 5 mg/L. k = 5/50 = 0.1 per hour, so t1/2 = 6.9 h and 90% steady state takes 3.3 half-lives, about 23 hours.",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "tdm",
+   "title": "Therapeutic drug monitoring in practice",
+   "blocks": [
+    {
+     "h": "Sampling and interpretation {3, 5, 10}"
+    },
+    {
+     "ul": [
+      "Document: dose time, infusion duration, sample time, site of draw",
+      "Draw trough levels just before the next dose, not at a convenient time",
+      "After distribution only: gentamicin after about 30 minutes post infusion; digoxin at least 6 hours post dose",
+      "A sample from the infusion line can read falsely high; use the opposite arm",
+      "Do not adjust a dose on a pre-steady-state trough unless the protocol says so",
+      "Re-check levels when renal function changes quickly (AKI recovery, sepsis, hemodialysis)"
+     ]
+    },
+    {
+     "h": "Examples by drug"
+    },
+    {
+     "ul": [
+      "**Vancomycin:** guideline target is an AUC of 400 to 600 mg h/L (assuming MIC 1 mg/L), best estimated with Bayesian software or two levels; trough-only targets are no longer preferred for serious MRSA infection {3}",
+      "**Aminoglycosides:** extended-interval gentamicin uses a single level and a nomogram; peaks and troughs are alternatives for traditional dosing {5}",
+      "**Digoxin:** in heart failure, lower serum concentrations (about 0.5 to 0.8 ng/mL) were associated with better outcomes in men in a DIG post hoc analysis {4, 8}",
+      "**Theophylline:** narrow range; changes in smoking, liver function and interacting drugs shift clearance"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "==A level is only as good as its timing record.== An undocumented dose time or a trough drawn after the dose gives a wrong half-life and a wrong dose. Verify before adjusting."
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient on a drug with linear kinetics has a steady-state trough of 8 mg/L on 400 mg q12h. The target trough is 12 mg/L. Which new dose is most appropriate?",
+      "options": [
+       "300 mg q12h",
+       "400 mg q8h without any other change",
+       "600 mg q12h",
+       "800 mg q12h",
+       "No change"
+      ],
+      "a": 2,
+      "why": "For linear kinetics at steady state, new dose = old dose x target/measured = 400 x 12/8 = 600 mg q12h. Changing to q8h would give a different peak and trough profile and is not directly proportional.",
+      "cite": [
+       1,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "title": "Where the model fails",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Why the one-compartment model fails",
+       "What to use"
+      ],
+      "rows": [
+       {
+        "label": "Phenytoin",
+        "cells": [
+         "Saturable (Michaelis-Menten) elimination; small dose increases can raise levels disproportionately",
+         "Nonlinear methods, level-guided small steps, free levels in hypoalbuminemia"
+        ]
+       },
+       {
+        "label": "Vancomycin and aminoglycosides early after the dose",
+        "cells": [
+         "Distribution phase is visible",
+         "Wait for distribution or use two-compartment or Bayesian models {3}"
+        ]
+       },
+       {
+        "label": "Digoxin soon after a dose",
+        "cells": [
+         "Slow tissue distribution",
+         "Sample at least 6 hours post dose"
+        ]
+       },
+       {
+        "label": "High-extraction drugs (lidocaine, propranolol)",
+        "cells": [
+         "Clearance depends on hepatic blood flow, not on enzyme capacity",
+         "Flow-limited models"
+        ]
+       },
+       {
+        "label": "Drugs with autoinduction (carbamazepine)",
+        "cells": [
+         "CL changes over weeks",
+         "Re-measure after induction is complete"
+        ]
+       },
+       {
+        "label": "Concentration-dependent protein binding (valproate)",
+        "cells": [
+         "Total concentration does not reflect free drug linearly",
+         "Free levels"
+        ]
+       },
+       {
+        "label": "Rapidly changing renal function",
+        "cells": [
+         "CL is not constant",
+         "Frequent re-estimation, individualized monitoring"
+        ]
+       },
+       {
+        "label": "Critical illness and CRRT",
+        "cells": [
+         "Large changes in Vd and CL",
+         "Bayesian TDM with measured levels"
+        ]
+       }
+      ],
+      "label": "Situation",
+      "cite": [
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Population PK and Bayesian software combine prior population values with a patient's own levels {11}",
+      "One-compartment calculations remain the foundation of every bedside nomogram",
+      "AUC and Cmax targets, not single trough levels, are replacing older concepts for some drugs: the 2009 vancomycin consensus recommended trough 15 to 20 mg/L, and the 2020 revision moved to AUC-guided dosing {3, 9}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "^^Board favourite:^^ in a one-compartment model, ==Vd does not change Css== (Css = rate/CL) but it does change half-life and the loading dose. Time to steady state depends only on half-life. {1}"
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Use caution with ==phenytoin==: Michaelis-Menten kinetics make Css rise out of proportion to the dose near the Km. Do not scale a phenytoin dose by simple ratio."
+     },
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient on phenytoin has a level of 8 mg/L and the dose is raised by 33%. The next level is 20 mg/L. What explains this?",
+      "options": [
+       "Phenytoin follows first-order kinetics, so levels scale linearly",
+       "Saturable (Michaelis-Menten) elimination",
+       "The assay was done too early after the dose",
+       "Increased protein binding",
+       "Decreased bioavailability"
+      ],
+      "a": 1,
+      "why": "Phenytoin elimination saturates within the therapeutic range, so a small dose increase can cause a disproportionate rise in concentration. Linear scaling is invalid.",
+      "cite": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "On call: unexpected levels",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "A level far above target in a patient with new AKI",
+      "A subtherapeutic level while the patient is still unwell on a standard dose",
+      "Clinical toxicity (digoxin nausea or arrhythmia, aminoglycoside oliguria, theophylline tachycardia and seizures)",
+      "A level with no recorded dose or sample time"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "Confirm timing: last dose, infusion start and stop, sample time, sampling site",
+      "Check creatinine, urine output, weight and interacting drugs",
+      "Assess the patient: if toxic, treat the patient, not only the number",
+      "Hold the next dose until reviewed if the level is high and the drug is narrow therapeutic index",
+      "Call the on-call pharmacist or toxicology for antidotes (digoxin immune fab, hemodialysis) per local protocol"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Unexpected high drug level",
+      "cite": [
+       3,
+       5
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Level above target"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Sample time and site correct?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "test",
+        "t": "Repeat the level",
+        "items": [
+         "Properly timed",
+         "Opposite arm"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "t": "Patient toxic or renal function worse?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Treat now",
+        "items": [
+         "Hold doses",
+         "Antidote or dialysis per protocol",
+         "Call senior and toxicology"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Adjust the regimen",
+        "items": [
+         "Estimate new k from two levels",
+         "Extend interval or reduce dose"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Re-measure",
+        "items": [
+         "Level at the next steady state"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "caption": "Check the timing before blaming the dose."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am, ==check when the dose was given and when the blood was drawn== before touching the dose. A trough drawn after the dose looks like toxicity and leads to an underdose."
+     },
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Trough drawn after the dose was given",
+      "Level drawn from the arm with the infusion running",
+      "Dose adjusted on a pre-steady-state level",
+      "Creatinine not yet risen despite a falling GFR, so CL is overestimated",
+      "Using a steady-state formula during CRRT or dialysis without correction"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "k = CL / Vd",
+        "Links the three parameters {1}"
+       ],
+       [
+        "t1/2 = 0.693 x Vd / CL",
+        "Doubling Vd doubles the half-life at the same CL"
+       ],
+       [
+        "Time to steady state",
+        "About 4 to 5 half-lives; 90% at 3.3"
+       ],
+       [
+        "Css on a constant infusion",
+        "Rate / CL"
+       ],
+       [
+        "Loading dose",
+        "Target concentration x Vd (divide by F and S)"
+       ],
+       [
+        "Maintenance dose rate",
+        "CL x target Css (divide by F and S)"
+       ],
+       [
+        "Linear drug, trough 8 on 400 mg, target 12",
+        "New dose = 400 x 12/8 = 600 mg"
+       ],
+       [
+        "Two post-distribution levels",
+        "k = ln(C1/C2)/(t2 - t1)"
+       ],
+       [
+        "Phenytoin dose increase gives a big rise in level",
+        "Saturable elimination; scale cautiously"
+       ],
+       [
+        "Digoxin level 2 hours after the dose",
+        "Distribution phase; wait at least 6 hours"
+       ],
+       [
+        "Vancomycin guideline target",
+        "AUC 400 to 600 mg h/L {3}"
+       ],
+       [
+        "After 5 half-lives off drug",
+        "About 3% remains"
+       ],
+       [
+        "Flip-flop kinetics",
+        "ka smaller than k; apparent half-life reflects absorption {7}"
+       ]
+      ],
+      "cite": [
+       1,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "One-compartment: instant distribution, first-order elimination, linear kinetics {1}",
+      "CL = k x Vd; t1/2 = 0.693/k {1}",
+      "Css = Rate / CL; independent of Vd; time to steady state depends only on half-life",
+      "Loading dose depends on Vd; maintenance dose depends on CL",
+      "Steady state after 4 to 5 half-lives; 90% at 3.3",
+      "Accumulation factor = 1 / (1 - e^(-k tau))",
+      "AUC = Dose / CL for an IV dose; F x Dose / CL for an oral dose",
+      "Dose scales proportionally with levels only for linear drugs at steady state",
+      "Phenytoin has Michaelis-Menten elimination and does not follow the model",
+      "Vancomycin: AUC-guided dosing rather than trough-only {3}",
+      "Digoxin levels are drawn at least 6 hours after the dose",
+      "Fluctuation between peak and trough falls as the dosing interval shortens or half-life lengthens"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Ette EI, Williams PJ. Population pharmacokinetics I: background, concepts, and models. *Ann Pharmacother*. 2004;38:1702-1706.",
+   "doi": "10.1345/aph.1D374",
+   "title": "Population pharmacokinetics I",
+   "source": "Ann Pharmacother · 2004"
+  },
+  {
+   "text": "Mould DR, Upton RN. Basic concepts in population modeling, simulation, and model-based drug development: part 2, introduction to pharmacokinetic modeling methods. *CPT Pharmacometrics Syst Pharmacol*. 2013;2:e38.",
+   "doi": "10.1038/psp.2013.14",
+   "title": "Basic concepts in population modeling, part 2",
+   "source": "CPT Pharmacometrics Syst Pharmacol · 2013"
+  },
+  {
+   "text": "Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious methicillin-resistant Staphylococcus aureus infections: a revised consensus guideline. *Am J Health Syst Pharm*. 2020;77:835-864.",
+   "doi": "10.1093/ajhp/zxaa036",
+   "title": "Vancomycin TDM consensus guideline 2020",
+   "source": "Am J Health Syst Pharm · 2020"
+  },
+  {
+   "text": "Digitalis Investigation Group. The effect of digoxin on mortality and morbidity in patients with heart failure. *N Engl J Med*. 1997;336:525-533.",
+   "doi": "10.1056/NEJM199702203360801",
+   "title": "DIG trial",
+   "source": "N Engl J Med · 1997"
+  },
+  {
+   "text": "Nicolau DP, Freeman CD, Belliveau PP, Nightingale CH, Ross JW, Quintiliani R. Experience with a once-daily aminoglycoside program administered to 2,184 adult patients. *Antimicrob Agents Chemother*. 1995;39:650-655.",
+   "doi": "10.1128/AAC.39.3.650",
+   "title": "Once-daily aminoglycoside program",
+   "source": "Antimicrob Agents Chemother · 1995"
+  },
+  {
+   "text": "Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. *Nephron*. 1976;16:31-41.",
+   "doi": "10.1159/000180580",
+   "title": "Cockcroft-Gault",
+   "source": "Nephron · 1976"
+  },
+  {
+   "text": "Yanez JA, Remsberg CM, Sayre CL, Forrest ML, Davies NM. Flip-flop pharmacokinetics: delivering a reversal of disposition. *Ther Deliv*. 2011;2:643-672.",
+   "doi": "10.4155/tde.11.19",
+   "title": "Flip-flop pharmacokinetics",
+   "source": "Ther Deliv · 2011"
+  },
+  {
+   "text": "Rathore SS, Curtis JP, Wang Y, Bristow MR, Krumholz HM. Association of serum digoxin concentration and outcomes in patients with heart failure. *JAMA*. 2003;289:871-878.",
+   "doi": "10.1001/jama.289.7.871",
+   "title": "Digoxin concentration and outcomes",
+   "source": "JAMA · 2003"
+  },
+  {
+   "text": "Rybak M, Lomaestro B, Rotschafer JC, et al. Therapeutic monitoring of vancomycin in adult patients: a consensus review of the American Society of Health-System Pharmacists, the Infectious Diseases Society of America, and the Society of Infectious Diseases Pharmacists. *Am J Health Syst Pharm*. 2009;66:82-98.",
+   "doi": "10.2146/ajhp080434",
+   "title": "Vancomycin TDM consensus 2009",
+   "source": "Am J Health Syst Pharm · 2009"
+  },
+  {
+   "text": "Kang JS, Lee MH. Overview of therapeutic drug monitoring. *Korean J Intern Med*. 2009;24:1-10.",
+   "doi": "10.3904/kjim.2009.24.1.1",
+   "title": "Overview of therapeutic drug monitoring",
+   "source": "Korean J Intern Med · 2009"
+  },
+  {
+   "text": "Sheiner LB, Beal S, Rosenberg B, Marathe VV. Forecasting individual pharmacokinetics. *Clin Pharmacol Ther*. 1979;26:294-305.",
+   "doi": "10.1002/cpt1979263294",
+   "title": "Forecasting individual pharmacokinetics",
+   "source": "Clin Pharmacol Ther · 1979"
+  }
+ ],
+ "glossary": {
+  "volume of distribution": [
+   "Volume of distribution (Vd)",
+   "Apparent volume relating the amount of drug in the body to its plasma concentration.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "clearance": [
+   "Clearance (CL)",
+   "Volume of plasma cleared of drug per unit time.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "elimination rate constant": [
+   "Elimination rate constant (k)",
+   "Fraction of drug eliminated per unit time; k = CL/Vd.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "half-life": [
+   "Half-life",
+   "Time for plasma concentration to fall by half; 0.693/k.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "steady state": [
+   "Steady state",
+   "Condition where drug input equals elimination; reached after about 4 to 5 half-lives.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "accumulation factor": [
+   "Accumulation factor",
+   "1/(1 - e^(-k tau)); ratio of steady-state to first-dose concentration.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "bioavailability": [
+   "Bioavailability (F)",
+   "Fraction of an administered dose reaching the systemic circulation.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "salt factor": [
+   "Salt factor (S)",
+   "Fraction of the dispensed salt form that is the active drug.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "auc": [
+   "AUC",
+   "Area under the concentration-time curve; Dose/CL for an IV dose.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "first-order kinetics": [
+   "First-order kinetics",
+   "Elimination proportional to concentration; constant half-life.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "michaelis-menten kinetics": [
+   "Michaelis-Menten kinetics",
+   "Saturable elimination; phenytoin is the classic example.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "flip-flop kinetics": [
+   "Flip-flop kinetics",
+   "Absorption slower than elimination, so the terminal slope reflects absorption.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "therapeutic drug monitoring": [
+   "Therapeutic drug monitoring",
+   "Measuring drug levels to individualize dosing.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "cockcroft-gault": [
+   "Cockcroft-Gault equation",
+   "Estimate of creatinine clearance from age, weight, sex and serum creatinine.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "bayesian dosing": [
+   "Bayesian dosing",
+   "Combines population PK priors with a patient's levels to individualize dose.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "vancomycin": [
+   "Vancomycin",
+   "Glycopeptide antibiotic dosed by AUC-guided monitoring.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "digoxin": [
+   "Digoxin",
+   "Narrow-therapeutic-index cardiac glycoside with a large Vd and long half-life.",
+   "Pharmacy › Cardiovascular pharmacotherapy"
+  ],
+  "phenytoin": [
+   "Phenytoin",
+   "Antiseizure drug with saturable elimination.",
+   "Pharmacy › Neurologic pharmacotherapy"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

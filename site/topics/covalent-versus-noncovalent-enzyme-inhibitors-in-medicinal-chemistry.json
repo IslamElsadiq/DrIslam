@@ -1,0 +1,525 @@
+{
+  "title": "Covalent versus noncovalent enzyme inhibitors in medicinal chemistry",
+  "aliases": [
+    "Covalent inhibitors",
+    "Targeted covalent inhibitors",
+    "TCI",
+    "Noncovalent inhibitors",
+    "Mechanism-based inactivators",
+    "Drug-target residence time",
+    "kinact/KI"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmaceutical chemistry and medicinal chemistry"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "Enzyme inhibitors divide broadly into ==noncovalent inhibitors==, which bind reversibly through electrostatic, hydrogen-bonding, and hydrophobic interactions, and ==[[targeted covalent inhibitors|tci]]== (TCIs), which form a direct covalent bond with a nucleophilic active-site residue {1, 2}."
+        },
+        {
+          "p": "While traditional noncovalent drugs follow equilibrium binding (Ki, IC₅₀) and require sustained plasma concentrations, covalent drugs decouple pharmacodynamics from pharmacokinetics by achieving prolonged [[drug-target residence time|residence-time]] limited only by de novo protein resynthesis {1, 4}."
+        },
+        {
+          "p": "Modern covalent drug discovery relies on two-step kinetics ($k_{\\text{inact}}/K_I$), mildly reactive electrophilic [[warheads|warhead]] (such as acrylamides and cyanoacrylamides), and high noncovalent pre-affinity to achieve selectivity while minimizing idiosyncratic hapten-mediated toxicity {1, 2, 5}."
+        },
+        {
+          "p": "From classic drugs like aspirin, beta-lactams, and proton pump inhibitors to modern kinase and KRAS G12C inhibitors (ibrutinib, osimertinib, sotorasib, nirmatrelvir), comparing covalent and noncovalent strategies is central to pharmacy and medicinal chemistry {2, 3}."
+        },
+        {
+          "mindmap": {
+            "root": "Enzyme Inhibitors",
+            "nodes": [
+              {
+                "t": "Noncovalent Types",
+                "s": "noncovalent",
+                "c": [
+                  "Competitive vs uncompetitive",
+                  "Allosteric & transition-state",
+                  "Equilibrium Ki & IC50"
+                ]
+              },
+              {
+                "t": "Covalent Mechanisms",
+                "s": "covalent",
+                "c": [
+                  "Two-step: EI → E–I*",
+                  "kinact/KI true potency",
+                  "Reversible covalent warheads"
+                ]
+              },
+              {
+                "t": "Warhead Chemistry",
+                "s": "warheads",
+                "c": [
+                  "Acrylamide → Cys (Michael)",
+                  "Nitrile → Cys/Ser (rev.)",
+                  "Beta-lactam → Ser acylation"
+                ]
+              },
+              {
+                "t": "PK/PD & Residence",
+                "s": "pkpd",
+                "c": [
+                  "PD outlasts plasma t½",
+                  "Target resynthesis rate",
+                  "Overcomes high [ATP]"
+                ]
+              },
+              {
+                "t": "Safety & Resistance",
+                "s": "safety",
+                "c": [
+                  "Hapten / idiosyncratic risk",
+                  "Cysteine point mutations",
+                  "GSH reactivity screening"
+                ]
+              },
+              {
+                "t": "Clinical Examples",
+                "s": "clinical",
+                "c": [
+                  "Aspirin, PPIs, clopidogrel",
+                  "Ibrutinib & osimertinib",
+                  "Sotorasib & nirmatrelvir"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "noncovalent",
+      "title": "Noncovalent enzyme inhibition and equilibrium kinetics",
+      "blocks": [
+        {
+          "ul": [
+            "**Reversible intermolecular forces:** Noncovalent inhibitors associate with the enzyme via hydrogen bonds, ionic salt bridges, $\\pi$-stacking, and van der Waals / hydrophobic contacts without forming a chemical bond {1, 4}.",
+            "**Classical kinetic modes**",
+            [
+              "**Competitive:** Binds the active site, competes with substrate; increases apparent $K_m$ without changing $V_{\\max}$ (e.g., statins inhibiting HMG-CoA reductase, methotrexate inhibiting DHFR).",
+              "**Uncompetitive:** Binds only the enzyme–substrate (ES) complex; decreases both $K_m$ and $V_{\\max}$.",
+              "**Noncompetitive / mixed:** Binds free enzyme and ES complex (often at an allosteric pocket); decreases $V_{\\max}$ (e.g., trametinib allosteric MEK inhibition)."
+            ],
+            "**[[Drug-target residence time|residence-time]] ($\\tau = 1/k_{\\text{off}}$):** Even among noncovalent drugs, slow dissociation kinetics (small $k_{\\text{off}}$) can extend target occupancy beyond plasma clearance, making $\\tau$ a better predictor of in vivo efficacy than equilibrium $K_i$ alone {4}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Do not compare covalent and noncovalent inhibitors using single-timepoint IC₅₀ values: for an irreversible covalent inhibitor, IC₅₀ drops continuously with longer pre-incubation time. Always evaluate covalent potency by ==$k_{\\text{inact}}/K_I$== {1, 2}."
+          }
+        },
+        {
+          "ul": [
+            "**Structural biology advantage of noncovalent scaffolds:** Noncovalent inhibitors do not depend on a conserved nucleophilic residue (such as Cys797 in EGFR or Cys481 in BTK), making them essential salvage therapies when cysteine point mutations abolish covalent drug binding {2}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "covalent",
+      "title": "Covalent inhibition mechanisms: irreversible, reversible covalent, and suicide",
+      "blocks": [
+        {
+          "ul": [
+            "**Two-step [[targeted covalent inhibitor|tci]] mechanism:** First, the inhibitor forms a reversible noncovalent complex ($\\text{E} + \\text{I} \\rightleftharpoons \\text{EI}$, governed by $K_I$), positioning the electrophilic [[warhead|warhead]] directly adjacent to a target nucleophile; second, bond formation yields the covalent adduct ($\\text{EI} \\xrightarrow{k_{\\text{inact}}} \\text{E–I}^*$) {1, 2}.",
+            "**Second-order inactivation efficiency ($k_{\\text{inact}}/K_I$):** The gold-standard metric combining noncovalent affinity ($K_I$) and chemical reactivity ($k_{\\text{inact}}$); optimizing $K_I$ rather than intrinsic warhead reactivity maximizes selectivity and avoids off-target labeling {1, 2}.",
+            "**Three covalent archetypes**",
+            [
+              "**Targeted covalent inhibitors (TCIs):** Contain a tuned, intrinsically weak electrophile (e.g., acrylamide) that reacts rapidly only when concentrated by high-affinity noncovalent binding (e.g., ibrutinib, osimertinib, sotorasib) {1, 2}.",
+              "**Mechanism-based (suicide) inactivators:** Chemically unreactive until the target enzyme's own catalytic machinery converts them into a reactive species inside the active site (e.g., clavulanic acid, vigabatrin, 5-fluorouracil, selegiline) {1, 3}.",
+              "**[[Reversible covalent inhibitors|reversible-covalent]]** (e.g., cyanoacrylamides, nitriles, boronic acids): Form a covalent bond with a finite $k_{\\text{off}}$ ($\\text{EI} \\rightleftharpoons \\text{E–I}^*$), offering tunable residence times from hours to days while avoiding permanent protein adducts and hapten immunogenicity (e.g., bortezomib, nirmatrelvir, rilzabrutinib) {2, 5}."
+            ]
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 215\" width=\"600\" role=\"img\" aria-label=\"Two-step covalent inhibition kinetics comparing irreversible and reversible covalent pathways\"><rect x=\"18\" y=\"32\" width=\"118\" height=\"58\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.12\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"77\" y=\"57\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"12\" font-weight=\"700\">E + I</text><text x=\"77\" y=\"75\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Free enzyme &amp; drug</text><path d=\"M 142 54 L 222 54\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"226,54 218,50 218,58\" fill=\"currentColor\"/><path d=\"M 226 68 L 146 68\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"142,68 150,64 150,72\" fill=\"currentColor\"/><text x=\"184\" y=\"46\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">K_I (affinity)</text><g data-tip=\"**Step 1 (Noncovalent complex EI):** High noncovalent affinity places the electrophilic warhead next to the target nucleophile.\"><rect x=\"232\" y=\"32\" width=\"136\" height=\"58\" rx=\"8\" fill=\"#0891b2\" fill-opacity=\"0.12\" stroke=\"#0891b2\" stroke-width=\"1.6\"/><text x=\"300\" y=\"57\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"12\" font-weight=\"700\">E · I</text><text x=\"300\" y=\"75\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Noncovalent complex</text></g><path d=\"M 374 54 L 454 54\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><polygon points=\"458,54 450,50 450,58\" fill=\"#dc2626\"/><path d=\"M 458 68 L 378 68\" stroke=\"#16a34a\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/><polygon points=\"374,68 382,64 382,72\" fill=\"#16a34a\"/><text x=\"416\" y=\"46\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">k_inact</text><text x=\"416\" y=\"84\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">k_off (rev. only)</text><g data-tip=\"**Step 2 (Covalent adduct E–I*):** Permanent for irreversible TCIs (recovery requires new enzyme synthesis); slowly reversible for nitriles/cyanoacrylamides.\"><rect x=\"464\" y=\"32\" width=\"118\" height=\"58\" rx=\"8\" fill=\"#dc2626\" fill-opacity=\"0.12\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><text x=\"523\" y=\"57\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"12\" font-weight=\"700\">E – I*</text><text x=\"523\" y=\"75\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Covalent adduct</text></g><rect x=\"24\" y=\"122\" width=\"264\" height=\"74\" rx=\"8\" fill=\"#dc2626\" fill-opacity=\"0.07\" stroke=\"#dc2626\" stroke-width=\"1.2\"/><text x=\"156\" y=\"142\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Irreversible Covalent (k_off ≈ 0)</text><text x=\"156\" y=\"160\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Acrylamides, β-lactams, aspirin, PPIs</text><text x=\"156\" y=\"178\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Duration = target protein resynthesis</text><rect x=\"312\" y=\"122\" width=\"264\" height=\"74\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.07\" stroke=\"#16a34a\" stroke-width=\"1.2\"/><text x=\"444\" y=\"142\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Reversible Covalent (tunable k_off)</text><text x=\"444\" y=\"160\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Nitriles (nirmatrelvir), boronates (bortezomib)</text><text x=\"444\" y=\"178\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Long residence time; ↓ permanent hapten risk</text></svg>",
+            "caption": "Two-step covalent inhibition pathway showing initial noncovalent recognition (K_I) followed by covalent bond formation (k_inact), contrasting irreversible and reversible covalent drugs {1, 2, 5}.",
+            "credit": "Original DrKard diagram",
+            "hint": "Hover or tap the E·I and E–I* boxes for kinetic details"
+          }
+        }
+      ]
+    },
+    {
+      "id": "warheads",
+      "title": "Electrophilic warhead chemistry and target nucleophiles",
+      "blocks": [
+        {
+          "table": {
+            "title": "Common covalent warheads, target residues, and clinical drugs",
+            "label": "Warhead",
+            "cols": [
+              "Target residue & reaction",
+              "Reversibility",
+              "Clinical drug examples"
+            ],
+            "rows": [
+              {
+                "label": "Acrylamide (α,β-unsaturated amide)",
+                "cells": [
+                  "Cysteine thiol (Michael addition)",
+                  "Irreversible",
+                  "Ibrutinib (BTK), osimertinib (EGFR), sotorasib (KRAS G12C) {2}"
+                ]
+              },
+              {
+                "label": "Cyanoacrylamide",
+                "cells": [
+                  "Cysteine thiol (retro-Michael enabled)",
+                  "Reversible covalent",
+                  "Rilzabrutinib (BTK) {2, 5}"
+                ]
+              },
+              {
+                "label": "Nitrile (–C≡N)",
+                "cells": [
+                  "Cysteine or serine (thioimidate / imidate)",
+                  "Reversible covalent",
+                  "Nirmatrelvir (SARS-CoV-2 Mpro), saxagliptin, vildagliptin (DPP-4) {2}"
+                ]
+              },
+              {
+                "label": "Boronic acid (–B(OH)₂)",
+                "cells": [
+                  "Threonine / serine hydroxyl (tetrahedral boronate)",
+                  "Reversible covalent",
+                  "Bortezomib, ixazomib (20S proteasome), vaborbactam {2}"
+                ]
+              },
+              {
+                "label": "Beta-lactam / ester / disulfide",
+                "cells": [
+                  "Serine acylation or Cys disulfide",
+                  "Irreversible",
+                  "Penicillins/cephalosporins, aspirin (COX Ser530), omeprazole, clopidogrel {1, 3}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pkpd",
+      "title": "Pharmacokinetic-pharmacodynamic (PK/PD) comparison",
+      "blocks": [
+        {
+          "table": {
+            "title": "Covalent versus noncovalent enzyme inhibitors",
+            "label": "Feature",
+            "cols": [
+              "Noncovalent inhibitor",
+              "Irreversible covalent inhibitor"
+            ],
+            "rows": [
+              {
+                "label": "Potency metric",
+                "cells": [
+                  "Equilibrium Ki or IC₅₀",
+                  "Second-order rate constant ==$k_{\\text{inact}}/K_I$== {1}"
+                ]
+              },
+              {
+                "label": "Duration of action",
+                "cells": [
+                  "Tracks plasma $t_{1/2}$ (unless slow $k_{\\text{off}}$)",
+                  "Decoupled from plasma $t_{1/2}$; set by ==protein resynthesis== {1, 4}"
+                ]
+              },
+              {
+                "label": "Competition with high endogenous substrate",
+                "cells": [
+                  "Blunted by high intracellular [ATP] (1–5 mM in kinases)",
+                  "Overcomes high [ATP] via nonequilibrium capture {1, 2}"
+                ]
+              },
+              {
+                "label": "Targeting shallow / 'undruggable' pockets",
+                "cells": [
+                  "Difficult without deep hydrophobic cleft",
+                  "Enables potent targeting (e.g., KRAS G12C) {2}"
+                ]
+              },
+              {
+                "label": "Primary resistance & safety liabilities",
+                "cells": [
+                  "Steric gatekeeper mutations; reversible off-target effects",
+                  "Nucleophile point mutations (e.g., BTK C481S); idiosyncratic hapten risk {2, 3}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Because **omeprazole** (plasma $t_{1/2}$ ~1 hour) and **aspirin** (plasma $t_{1/2}$ ~20 minutes) covalently modify $\\text{H}^+/\\text{K}^+$-ATPase and platelet COX-1 respectively, once-daily dosing sustains 24-hour acid suppression and 7–10 days of antiplatelet effect {1, 3}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Selectivity, hapten toxicity, and acquired resistance",
+      "blocks": [
+        {
+          "ul": [
+            "**Idiosyncratic toxicity (hapten hypothesis):** Nonspecific covalent modification of off-target hepatic or plasma proteins can generate immunogenic drug–protein adducts (haptens), triggering immune-mediated hepatitis, agranulocytosis, or severe cutaneous adverse reactions {1, 3}.",
+            "**Risk mitigation in modern discovery**",
+            [
+              "Keep daily dose low (ideally < 10–50 mg/day) and plasma exposure brief to minimize total covalent body burden {1, 3}.",
+              "Screen warheads against free **glutathione (GSH)** to ensure low intrinsic reactivity ($t_{1/2}$ in GSH > 30–60 min) while optimizing noncovalent $K_I$ {2}.",
+              "Use **reversible covalent warheads** (cyanoacrylamides, nitriles) when targeting proteins with rapid turnover or high immunogenicity concern {2, 5}."
+            ],
+            "**Acquired clinical resistance via nucleophile mutation:** Tumor cells can escape irreversible covalent kinase inhibitors by mutating the targeted cysteine to serine — notably ==BTK C481S== (causing ibrutinib resistance) and ==EGFR C797S== (causing osimertinib resistance) {2}."
+          ]
+        },
+        {
+          "ul": [
+            "**Step 2 CK clinical correlation:** When a patient with CLL progresses on covalent **ibrutinib** due to a *BTK* C481S mutation, switching to a **noncovalent** BTK inhibitor (**pirtobrutinib**) restores efficacy because it does not require Cys481 for binding {2}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        },
+        {
+          "ul": [
+            "**Intern surgical-hold checklist:** Because aspirin and clopidogrel irreversibly inhibit platelet COX-1 and P2Y₁₂ receptors respectively, recovery depends on megakaryocyte platelet turnover (7–10 days); hold clopidogrel 5 days before elective high-bleed-risk surgery per protocol {1, 3}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident oncology pearl:** For *EGFR*-mutated NSCLC, third-generation covalent **osimertinib** selectively targets the T790M resistance mutant over wild-type EGFR via Cys797 acrylamide binding, sharply reducing wild-type rash and diarrhea {2}."
+          ],
+          "lv": [
+            "res"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical pharmacology and emergency management implications",
+      "blocks": [
+        {
+          "ul": [
+            "**Classic covalent drugs:** **Aspirin** (acetylates COX-1 Ser530), **beta-lactams** (acylate PBP serine), **proton pump inhibitors** (acid-activated sulfenamide forms disulfide with H⁺/K⁺-ATPase Cys813), **clopidogrel** (active thiol forms disulfide with P2Y₁₂), and **irreversible MAOIs** (phenelzine, tranylcypromine) {1, 3}.",
+            "**Targeted modern covalent drugs:** **Ibrutinib/acalabrutinib** (BTK), **osimertinib** (EGFR), **sotorasib/adagrasib** (KRAS G12C), **nirmatrelvir** (reversible covalent nitrile against SARS-CoV-2 $\\text{M}^{\\text{pro}}$), and **bortezomib** (reversible covalent boronate) {2}."
+          ]
+        },
+        {
+          "ul": [
+            "**On-call toxicology emergency (organophosphate poisoning):** Organophosphates phosphorylate acetylcholinesterase serine covalently; **pralidoxime (2-PAM)** must be given *before* dealkylation (**aging**) permanently locks the covalent bond, alongside atropine to block muscarinic crisis {1}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call washout alert: Irreversible MAOIs (phenelzine, tranylcypromine) require a **14-day washout** before starting SSRIs or SNRIs — even after plasma drug is gone, monoamine oxidase activity only recovers via new enzyme synthesis {1, 3}."
+          }
+        },
+        {
+          "ul": [
+            "**Consultant perspective — non-cysteine covalent targeting:** Because cysteine is relatively rare in proteomes, next-generation covalent discovery is expanding to **lysine**, **tyrosine**, and **serine** using sulfonyl fluorides (SuFEx) and aryl fluorosulfates, requiring stringent chemoproteomic selectivity profiling to prevent off-target toxicity {2}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "True potency metric for irreversible covalent inhibitors",
+                "Second-order rate constant kinact/KI (NOT single-point IC50) {1, 2}"
+              ],
+              [
+                "What determines duration of action of aspirin or omeprazole",
+                "De novo target protein / platelet resynthesis, not plasma t½ {1, 3}"
+              ],
+              [
+                "Most common warhead in modern covalent kinase inhibitors",
+                "Acrylamide undergoing Michael addition with cysteine {2}"
+              ],
+              [
+                "Point mutation causing resistance to covalent ibrutinib",
+                "BTK C481S (overcome by noncovalent pirtobrutinib) {2}"
+              ],
+              [
+                "Reversible covalent warhead in nirmatrelvir (Paxlovid)",
+                "Nitrile forming a reversible thioimidate with Mpro Cys145 {2}"
+              ],
+              [
+                "Why reversible covalent warheads (cyanoacrylamides) reduce toxicity",
+                "Finite koff prevents permanent off-target protein haptens {2, 5}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Two-step covalent inhibition (E + I ⇌ EI → E–I*)^^ is quantified by ==kinact/KI==; time-dependent IC₅₀ shifts are diagnostic of covalent or slow-off-rate binding {1, 2}.",
+            "^^PD decouples from PK^^ in irreversible covalent drugs: short plasma half-life reduces off-target exposure while target inhibition persists until protein resynthesis {1, 4}.",
+            "^^Mechanism-based (suicide) inactivators^^ (e.g., clavulanate, vigabatrin) require catalytic activation by the target enzyme itself {1, 3}.",
+            "^^Reversible covalent inhibitors^^ (nitriles, boronic acids, cyanoacrylamides) combine long residence time with lower permanent hapten immunogenicity {2, 5}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A medicinal chemistry team evaluates two candidate covalent BTK inhibitors bearing identical acrylamide warheads. Compound A has high intrinsic reactivity with glutathione (GSH t½ = 4 min) and moderate affinity (K_I = 500 nM), whereas Compound B has low GSH reactivity (t½ = 180 min) and high affinity (K_I = 5 nM). Which candidate is superior for clinical advancement?",
+            "options": [
+              "Compound A, because faster intrinsic warhead reactivity guarantees stronger in vivo potency",
+              "Compound B, because high noncovalent affinity (low K_I) paired with low intrinsic reactivity maximizes target selectivity and minimizes off-target hapten toxicity",
+              "Both are equivalent as long as their 30-minute IC50 values match",
+              "Neither, because acrylamides cannot react with cysteine residues at physiological pH"
+            ],
+            "a": 1,
+            "why": "Optimal targeted covalent inhibitors maximize noncovalent recognition (low K_I) while keeping intrinsic electrophilic reactivity low (long GSH t½), ensuring covalent bond formation occurs selectively inside the target active site.",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A 66-year-old patient with chronic lymphocytic leukemia who initially responded to ibrutinib develops progressive lymphocytosis. Genetic sequencing reveals a BTK C481S mutation. Why does this mutation confer resistance to ibrutinib?",
+            "options": [
+              "It increases hepatic CYP3A4 metabolism of ibrutinib",
+              "It replaces the nucleophilic cysteine thiol with a far less nucleophilic serine hydroxyl, preventing Michael addition of the acrylamide warhead",
+              "It locks BTK in an inactive conformation that cannot bind ATP",
+              "It accelerates renal tubular secretion of ibrutinib"
+            ],
+            "a": 1,
+            "why": "Ibrutinib's acrylamide warhead requires the nucleophilic thiol of Cys481 for irreversible Michael addition. Mutating Cys481 to Ser481 abolishes covalent bond formation, requiring a noncovalent BTK inhibitor such as pirtobrutinib.",
+            "cite": [
+              2
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: Drug-target residence time ($\\tau = 1/k_{\\text{off}}$) governs in vivo pharmacodynamic duration for both slow-dissociating noncovalent drugs (e.g., tiotropium at $\\text{M}_3$ receptors) and reversible covalent inhibitors {4, 5}."
+          },
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Singh J, Petter RC, Baillie TA, Whitty A. The resurgence of covalent drugs. *Nat Rev Drug Discov*. 2011;10(4):307–317.",
+      "doi": "10.1038/nrd3410",
+      "title": "The Resurgence of Covalent Drugs",
+      "source": "Nat Rev Drug Discov · 2011"
+    },
+    {
+      "text": "Boike L, Henning NJ, Nomura DK. Advances in covalent drug discovery. *Nat Rev Drug Discov*. 2022;21(12):881–898.",
+      "doi": "10.1038/s41573-022-00542-z",
+      "title": "Advances in Covalent Drug Discovery",
+      "source": "Nat Rev Drug Discov · 2022"
+    },
+    {
+      "text": "Bauer RA. Covalent inhibitors in drug discovery: from accidental discoveries to avoided liabilities and designed therapies. *Drug Discov Today*. 2015;20(9):1061–1073.",
+      "doi": "10.1016/j.drudis.2015.05.005",
+      "title": "Covalent Inhibitors in Drug Discovery",
+      "source": "Drug Discov Today · 2015"
+    },
+    {
+      "text": "Copeland RA, Pompliano DL, Meek TD. Drug-target residence time and its implications for lead optimization. *Nat Rev Drug Discov*. 2006;5(9):730–739.",
+      "doi": "10.1038/nrd2082",
+      "title": "Drug-Target Residence Time in Lead Optimization",
+      "source": "Nat Rev Drug Discov · 2006"
+    },
+    {
+      "text": "Bradshaw JM, McFarland JM, Paavilainen VO, et al. Prolonged and tunable residence time using reversible covalent kinase inhibitors. *Nat Chem Biol*. 2015;11(7):525–531.",
+      "doi": "10.1038/nchembio.1817",
+      "title": "Tunable Residence Time With Reversible Covalent Inhibitors",
+      "source": "Nat Chem Biol · 2015"
+    }
+  ],
+  "glossary": {
+    "tci": [
+      "Targeted covalent inhibitor (TCI)",
+      "Designed inhibitor combining high-affinity noncovalent binding with a mildly reactive electrophilic warhead to selectively modify a specific target residue.",
+      "Pharmacy › Medicinal chemistry"
+    ],
+    "warhead": [
+      "Electrophilic warhead",
+      "Reactive functional group (e.g., acrylamide, nitrile, boronic acid) on a covalent drug that forms a bond with a nucleophilic amino acid residue.",
+      "Pharmacy › Medicinal chemistry"
+    ],
+    "residence-time": [
+      "Drug-target residence time (τ)",
+      "Average lifespan of the binary drug–target complex, defined as the reciprocal of the dissociation rate constant (τ = 1/koff).",
+      "Pharmacy › Pharmacology"
+    ],
+    "reversible-covalent": [
+      "Reversible covalent inhibitor",
+      "Inhibitor that forms a covalent bond with a finite dissociation rate (koff), providing prolonged target occupancy without permanent off-target adducts.",
+      "Pharmacy › Medicinal chemistry"
+    ],
+    "hapten": [
+      "Hapten",
+      "Small molecule that becomes immunogenic only after covalently binding to an endogenous carrier protein, potentially triggering idiosyncratic hypersensitivity.",
+      "Pharmacy › Toxicology"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy medicinal chemistry monograph comparing covalent and noncovalent enzyme inhibitors, warhead chemistry, residence time, and clinical resistance."
+    }
+  ]
+}

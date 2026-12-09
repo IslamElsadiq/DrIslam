@@ -1,0 +1,525 @@
+{
+  "title": "Amorphous solid dispersions and hot-melt extrusion pharmaceutics",
+  "aliases": [
+    "Amorphous solid dispersion",
+    "ASD",
+    "Hot-melt extrusion",
+    "HME",
+    "Spring and parachute",
+    "BCS Class II solubilization"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmaceutics and drug delivery systems"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Amorphous solid dispersions|asd]] (ASDs) molecularly disperse a poorly water-soluble active pharmaceutical ingredient (typically ==BCS Class II==) within an inert hydrophilic polymer carrier to disrupt the crystal lattice and dramatically increase apparent aqueous solubility and dissolution rate {1, 2, 3}."
+        },
+        {
+          "p": "Because amorphous solids possess higher Gibbs free energy than their crystalline counterparts, they are thermodynamically metastable and prone to recrystallization unless stabilized kinetically (high [[glass transition temperature|tg]]) and thermodynamically via specific drug-polymer intermolecular interactions {1, 3, 5}."
+        },
+        {
+          "p": "[[Hot-melt extrusion|hme]] (HME) is a continuous, solvent-free thermal-mechanical manufacturing technology that melts and mixes API and polymer inside a heated twin-screw barrel to produce uniform ASDs, serving as the primary alternative to spray drying for thermally stable compounds {2, 4}."
+        },
+        {
+          "p": "Clinically, ASDs generate a ==\"spring-and-parachute\"== supersaturation profile in gastrointestinal fluids that boosts oral bioavailability of hydrophobic drugs such as ritonavir, itraconazole, venetoclax, and ivacaftor, while requiring strict moisture protection and bioequivalence awareness {1, 3, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "ASDs & HME",
+            "nodes": [
+              {
+                "t": "Thermodynamics",
+                "s": "thermodynamics",
+                "c": [
+                  "No crystal lattice energy",
+                  "Higher Gibbs free energy",
+                  "Spring & parachute kinetics"
+                ]
+              },
+              {
+                "t": "Stabilization",
+                "s": "polymers",
+                "c": [
+                  "Antiplasticization (high Tg)",
+                  "H-bonding & ionic bonds",
+                  "HPMCAS, PVP-VA, Soluplus"
+                ]
+              },
+              {
+                "t": "HME Processing",
+                "s": "hme",
+                "c": [
+                  "Solvent-free twin-screw",
+                  "Kneading zones drive mixing",
+                  "Watch thermal degradation"
+                ]
+              },
+              {
+                "t": "HME vs Spray Drying",
+                "s": "manufacturing",
+                "c": [
+                  "HME: no organic solvents",
+                  "SD: thermolabile / high Tm",
+                  "Both need downstream milling"
+                ]
+              },
+              {
+                "t": "Characterization",
+                "s": "characterization",
+                "c": [
+                  "XRPD: broad amorphous halo",
+                  "DSC: single Tg = miscible",
+                  "FTIR/ssNMR: H-bond shifts"
+                ]
+              },
+              {
+                "t": "Clinical & Stability",
+                "s": "clinical",
+                "c": [
+                  "Moisture plasticizes Tg",
+                  "Desiccant packaging vital",
+                  "Not interchangeable w/ crystal"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "thermodynamics",
+      "title": "Thermodynamics and spring-and-parachute dissolution",
+      "blocks": [
+        {
+          "ul": [
+            "**Crystal lattice barrier:** For hydrophobic BCS Class II drugs, breaking the rigid crystalline lattice requires high fusion enthalpy; converting the drug to an amorphous state eliminates long-range crystal order, raising chemical potential and apparent solubility by 10- to 1000-fold {1, 3}.",
+            "**The \"spring-and-parachute\" phenomenon**",
+            [
+              "**Spring:** Rapid dissolution of the high-energy amorphous drug produces a transient ==supersaturated solution== well above crystalline equilibrium solubility ($C_{eq}$) {1, 5}.",
+              "**Parachute:** Without a crystallization inhibitor, supersaturated drug rapidly nucleates and precipitates back to the poorly soluble crystal; polymers such as [[HPMCAS|hpmcas]] and copovidone adsorb onto crystal nuclei and sustain supersaturation long enough for intestinal absorption {1, 5}."
+            ],
+            "**Glass transition temperature ([[Tg|tg]]) and molecular mobility:** Below Tg, the ASD exists as a rigid glass with restricted molecular mobility; storage at least ==50 °C below Tg== (Tg − Tstorage ≥ 50 °C, the Kauzmann/Hancock rule of thumb) markedly slows nucleation and recrystallization over shelf life {1, 3}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 225\" width=\"600\" role=\"img\" aria-label=\"Spring and parachute dissolution profile comparing crystalline drug, neat amorphous drug, and polymer-stabilized ASD\"><line x1=\"62\" y1=\"185\" x2=\"560\" y2=\"185\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"62\" y1=\"25\" x2=\"62\" y2=\"185\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"311\" y=\"212\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"600\">Time in Gastrointestinal Fluid</text><text x=\"22\" y=\"108\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"600\" transform=\"rotate(-90 22 108)\">Drug Concentration</text><line x1=\"62\" y1=\"152\" x2=\"550\" y2=\"152\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\"/><text x=\"546\" y=\"146\" text-anchor=\"end\" fill=\"#64748b\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Crystalline solubility (Ceq)</text><path d=\"M 62 185 Q 115 154 200 152 L 545 152\" fill=\"none\" stroke=\"#0891b2\" stroke-width=\"2\"/><text x=\"460\" y=\"168\" fill=\"#0891b2\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"600\">Crystalline API</text><g data-tip=\"**Neat amorphous (Spring only):** Rapidly spikes above Ceq but crashes quickly due to unchecked nucleation and precipitation.\"><path d=\"M 62 185 Q 92 42 128 52 Q 175 65 235 142 Q 280 152 545 152\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"162\" y=\"112\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Neat Amorphous (crash)</text></g><g data-tip=\"**ASD (Spring + Parachute):** Polymer carrier (e.g., HPMCAS, PVP-VA) inhibits crystal nucleation and sustains supersaturation across the absorption window.\"><path d=\"M 62 185 Q 96 40 155 44 Q 300 48 450 62 Q 510 70 545 84\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2.6\"/><text x=\"355\" y=\"40\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Polymer-Stabilized ASD (Parachute)</text></g><text x=\"110\" y=\"34\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Spring</text></svg>",
+            "caption": "Spring-and-parachute kinetics: an amorphous solid dispersion rapidly generates supersaturation (spring) and relies on polymer nucleation inhibition (parachute) to sustain elevated concentrations for intestinal absorption {1, 5}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap the green and red curves to compare stabilized ASD versus neat amorphous precipitation"
+          }
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "The Gordon-Taylor equation predicts the Tg of a miscible drug-polymer ASD as a weighted combination of the drug's Tg and the polymer's Tg. Adding a high-Tg polymer raises the system's Tg (antiplasticization), whereas absorbed water (Tg ≈ −135 °C) drastically lowers Tg and triggers recrystallization {1, 3}."
+          }
+        },
+        {
+          "ul": [
+            "**Flory-Huggins interaction parameter (χ):** A negative Flory-Huggins parameter ($\\chi < 0$) indicates thermodynamically favorable drug-polymer miscibility (enthalpically driven by hydrogen bonding or ionic interactions), predicting resistance to amorphous-amorphous phase separation (AAPS) {1, 4}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymers",
+      "title": "Polymer carriers and stabilization mechanisms",
+      "blocks": [
+        {
+          "table": {
+            "title": "Common pharmaceutical polymers for amorphous solid dispersions",
+            "label": "Polymer",
+            "cols": [
+              "Approx. Tg (°C)",
+              "Hygroscopicity & pH behavior",
+              "Key HME / ASD advantages"
+            ],
+            "rows": [
+              {
+                "label": "[[HPMCAS|hpmcas]] (Hypromellose acetate succinate)",
+                "cells": [
+                  "~120 °C",
+                  "Low hygroscopicity; enteric (ionizes at pH 5.5–6.8)",
+                  "==Gold-standard parachute polymer==; amphiphilic succinate/acetyl groups suppress crystal growth in intestinal fluid {1, 5}"
+                ]
+              },
+              {
+                "label": "Copovidone (PVP-VA 64)",
+                "cells": [
+                  "~106 °C",
+                  "Moderate hygroscopicity; pH-independent water soluble",
+                  "Excellent melt extrudability, strong H-bond acceptor, widely used in commercial HME tablets (e.g., ritonavir, venetoclax) {2, 4}"
+                ]
+              },
+              {
+                "label": "HPMC (Hypromellose)",
+                "cells": [
+                  "~170–180 °C",
+                  "Moderate; pH-independent swellable hydrogel",
+                  "High Tg and strong precipitation inhibition, but high melt viscosity makes HME difficult without plasticizers {1, 2}"
+                ]
+              },
+              {
+                "label": "Soluplus (PVCap-PVAc-PEG graft copolymer)",
+                "cells": [
+                  "~70 °C",
+                  "Low; pH-independent amphiphilic",
+                  "Purpose-built for HME with low melt viscosity and self-micellization; lower Tg limits high-temp stability {2, 4}"
+                ]
+              },
+              {
+                "label": "Eudragit E PO (amino methacrylate)",
+                "cells": [
+                  "~48 °C",
+                  "Low; soluble in gastric acid (pH < 5)",
+                  "Forms ionic interactions with weakly acidic APIs; suitable for HME with careful thermal/storage control {1, 2}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Role of plasticizers in HME:** Excipients such as triethyl citrate (TEC), polyethylene glycol (PEG), vitamin E TPGS, or surfactants lower polymer melt viscosity and extrusion torque so heat-sensitive drugs can be processed at lower temperatures — at the trade-off of reducing final $T_g$ {2, 4}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hme",
+      "title": "Hot-melt extrusion (HME) process engineering",
+      "blocks": [
+        {
+          "ul": [
+            "**Core equipment architecture:** A co-rotating ==twin-screw extruder== comprises a gravimetric feeder, modular temperature-controlled barrel zones, conveying and high-shear kneading screw elements, a die plate, and downstream cooling/pelletizing/milling equipment {2, 4}.",
+            "**Mechanistic steps inside the barrel**",
+            [
+              "**Feeding and conveying:** Dry powder blend of API, polymer, and optional plasticizer enters the feed throat.",
+              "**Melting and distributive/dispersive mixing:** Barrel heat plus viscous shear dissipation from kneading blocks dissolves crystalline API into the molten polymer above the drug-polymer solubility temperature {4}.",
+              "**Devolatilization and shaping:** Venting removes residual moisture or air before extrusion through a strand, film, or sheet die {2, 4}.",
+              "**Rapid cooling (quenching):** Cooling the extrudate quickly below $T_g$ kinetically locks the drug in an amorphous single-phase molecular dispersion {1, 4}."
+            ],
+            "**Critical process parameters (CPPs):** Barrel zone temperatures, screw speed (RPM), feed rate (governing specific mechanical energy and residence time distribution), and screw configuration directly control amorphization completeness and thermal degradation {4}."
+          ]
+        },
+        {
+          "ul": [
+            "**Board pearl — thermal degradation mitigation:** If an API has a high melting point ($T_m > 200$ °C) near its degradation temperature, HME can still succeed via ==solubilization below $T_m$== (the drug dissolves into the molten polymer below its neat melting point) or by adding a temporary supercritical CO₂ plasticizer {2, 4}."
+          ],
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "title": "Manufacturing selection: HME versus spray drying",
+      "blocks": [
+        {
+          "table": {
+            "title": "Rational selection between hot-melt extrusion and spray drying for ASDs",
+            "label": "Parameter",
+            "cols": [
+              "Hot-melt extrusion (HME)",
+              "Spray drying (SD)"
+            ],
+            "rows": [
+              {
+                "label": "Driving force",
+                "cells": [
+                  "Thermal energy + mechanical shear (fusion method) {2, 4}",
+                  "Organic solvent evaporation (solvent method) {2}"
+                ]
+              },
+              {
+                "label": "Preferred API profile",
+                "cells": [
+                  "Thermally stable APIs; low organic solvent solubility; moderate $T_m$ {2, 4}",
+                  "Thermolabile APIs or high-$T_m$ \"brick-dust\" drugs soluble in volatile solvents (acetone, methanol, DCM) {2}"
+                ]
+              },
+              {
+                "label": "Residual solvents",
+                "cells": [
+                  "==None== (green, solvent-free, no ICH Q3C solvent drying step) {2, 4}",
+                  "Requires secondary vacuum drying to meet ICH Q3C limits {2}"
+                ]
+              },
+              {
+                "label": "Powder properties",
+                "cells": [
+                  "Dense extrudate → requires cryogenic/mechanical milling; good flow and tabletability {2, 4}",
+                  "Low bulk density, porous particles → rapid dissolution but often needs roller compaction before tableting {2}"
+                ]
+              }
+            ],
+            "cite": [
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Consultant controversy — drug loading vs dissolution collapse:** Pushing drug loading above 30–40% w/w in ASDs minimizes pill burden, but crossing the \"limit of congruency\" (LoC) causes drug-rich amorphous phase separation at the tablet surface during dissolution, collapsing drug release to crystalline rates {1, 5}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "characterization",
+      "title": "Solid-state characterization and stability",
+      "blocks": [
+        {
+          "ul": [
+            "**X-ray powder diffraction ([[XRPD|xrpd]]):** Gold standard to confirm absence of crystallinity; a true ASD displays a broad, featureless ==amorphous halo== with no sharp Bragg diffraction peaks (detection limit typically ~1–5% crystallinity) {1, 4}.",
+            "**Modulated differential scanning calorimetry (mDSC):** Confirms molecular miscibility via a ==single glass transition temperature ($T_g$)== and absence of a crystalline melting endotherm ($T_m$); two distinct $T_g$ signals indicate phase separation {1, 4}.",
+            "**Spectroscopy (FTIR, Raman, solid-state NMR):** Detects peak shifts in carbonyl or hydroxyl stretches confirming specific drug-polymer hydrogen bonding {1, 5}.",
+            "**Accelerated stability stressors:** High relative humidity (e.g., 40 °C / 75% RH) drives water sorption, which acts as a potent plasticizer (Tg ≈ −135 °C), lowering system Tg and inducing crystallization or polymorphic conversion {1, 3}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical pharmacy implications and dispensing",
+      "blocks": [
+        {
+          "ul": [
+            "**Non-interchangeability with conventional crystalline products:** Because ASD formulations achieve markedly higher oral bioavailability and altered food effects (e.g., HME ritonavir tablets vs legacy softgels; HME/ASD itraconazole vs conventional capsules), ==never substitute mg-for-mg== unless FDA-rated AB bioequivalent {2, 3}.",
+            "**Moisture-barrier packaging:** Always dispense ASD tablets in their original high-density polyethylene (HDPE) bottles with desiccants or foil-foil blister packs; transferring hygroscopic ASD tablets into open weekly pillboxes in humid bathrooms can cause water-induced recrystallization and loss of therapeutic efficacy {1, 3}.",
+            "**Gastric pH and enteric ASD polymers:** ASDs formulated with enteric polymers such as [[HPMCAS|hpmcas]] release drug predominantly in the duodenum/jejunum rather than the stomach, reducing gastric precipitation of weakly basic drugs and minimizing acid-suppressant (PPI) interactions {5}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "When counseling patients on ASD medications (e.g., venetoclax, ritonavir, posaconazole delayed-release tablets), emphasize keeping tablets in original moisture-protected packaging with the desiccant intact and checking product-specific food requirements — moisture uptake can quietly recrystallize the drug and lower plasma levels {1, 3, 5}."
+          }
+        },
+        {
+          "ul": [
+            "**Step 2 CK application:** A patient switched from posaconazole oral suspension (crystalline, requires high-fat meal and acidic stomach) to posaconazole delayed-release ASD tablets (HPMCAS-based HME) achieves far more predictable therapeutic trough levels even while taking a proton pump inhibitor {5}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        },
+        {
+          "ul": [
+            "**Intern order-entry check:** Verify exact dosage form on electronic orders (e.g., delayed-release ASD tablet vs oral suspension vs conventional capsule) because bioavailability can differ by > 2-fold; never crush HME-based ASD tablets without checking manufacturer data, as crushing can destroy enteric/sustained-release integrity {3, 5}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident therapeutic drug monitoring:** When a patient on an ASD antifungal or targeted antineoplastic experiences unexpectedly low trough concentrations despite reported adherence, audit storage conditions (humidity exposure), crushing/splitting, and drug-drug interactions alongside adherence {1, 3}."
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call dispensing alert: If a patient cannot swallow an HME-based ASD tablet (e.g., posaconazole DR or ritonavir tablet), do NOT crush it for enteral tube administration without verifying bioequivalence — switch to an approved IV or liquid formulation with appropriate dose adjustment {2, 5}."
+          }
+        },
+        {
+          "ul": [
+            "**On-call acute substitution warning:** During overnight formulary shortages, never substitute an ASD tablet mg-for-mg with a non-ASD capsule or suspension without pharmacokinetic dose conversion (e.g., itraconazole SUBA/ASD capsules vs conventional capsules) {3}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "BCS class most commonly formulated as an amorphous solid dispersion",
+                "BCS Class II (low solubility, high permeability) {1, 3}"
+              ],
+              [
+                "Mechanism of \"spring\" vs \"parachute\" in ASD dissolution",
+                "Spring = rapid amorphous supersaturation; Parachute = polymer inhibition of crystal nucleation {1, 5}"
+              ],
+              [
+                "Target storage temperature rule relative to Tg for physical stability",
+                "Store ≥ 50 °C below Tg to minimize molecular mobility and recrystallization {1, 3}"
+              ],
+              [
+                "XRPD signature confirming a fully amorphous solid dispersion",
+                "Broad featureless amorphous halo (absence of sharp Bragg peaks) {1, 4}"
+              ],
+              [
+                "mDSC finding confirming a single-phase miscible ASD",
+                "Single glass transition temperature (Tg) with no melting endotherm (Tm) {1, 4}"
+              ],
+              [
+                "Main advantage of HME over spray drying",
+                "Continuous, solvent-free processing (no organic solvent recovery or ICH Q3C drying) {2, 4}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Amorphous solids have higher Gibbs free energy^^ than crystals because they lack a crystal lattice, boosting apparent solubility but creating thermodynamic instability {1, 3}.",
+            "^^Water acts as a potent plasticizer (Tg ≈ −135 °C)^^; moisture uptake depresses ASD Tg, increases molecular mobility, and triggers recrystallization {1, 3}.",
+            "^^HPMCAS is a premier parachute polymer^^ due to its amphiphilic chemistry, high Tg (~120 °C), low hygroscopicity, and enteric ionization that suppresses crystal growth in intestinal fluid {1, 5}.",
+            "^^HME suits thermally stable APIs without solvents^^, whereas spray drying is preferred for thermolabile or very high-Tm APIs that dissolve in volatile organic solvents {2, 4}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "An amorphous solid dispersion of a BCS Class II drug in copovidone (initial single Tg = 98 °C) is stored at 40 °C / 75% RH in an unsealed container for 3 months. Subsequent testing shows a drop in Tg to 52 °C, two distinct glass transitions on mDSC, and sharp Bragg peaks on XRPD. What is the primary mechanism behind this failure?",
+            "options": [
+              "Covalent cross-linking of copovidone increasing the matrix Tg",
+              "Moisture-induced plasticization lowering Tg, driving phase separation and drug recrystallization",
+              "Incomplete solvent evaporation from hot-melt extrusion",
+              "Excessive antiplasticization preventing polymer dissolution"
+            ],
+            "a": 1,
+            "why": "Absorbed water has an extremely low Tg (~−135 °C) and acts as a plasticizer, depressing the ASD's Tg, increasing molecular mobility, and disrupting drug-polymer hydrogen bonds. This triggers amorphous-amorphous phase separation (two Tg values) and recrystallization (sharp XRPD Bragg peaks).",
+            "cite": [
+              1,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A poorly water-soluble BCS Class II candidate has a melting point of 265 °C, degrades rapidly above 160 °C, and is freely soluble in acetone/methanol mixtures. Which ASD manufacturing method is most rational?",
+            "options": [
+              "Conventional hot-melt extrusion at 275 °C without plasticizers",
+              "Spray drying from volatile organic solvent followed by secondary drying",
+              "Direct wet granulation with water and crystalline API",
+              "Dry blending with microcrystalline cellulose"
+            ],
+            "a": 1,
+            "why": "Because the API is thermolabile (degrades above 160 °C) with a very high melting point (265 °C) yet dissolves readily in volatile organic solvents, spray drying is the rational solvent-based process to achieve amorphization without thermal degradation.",
+            "cite": [
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In mDSC analysis of an ASD, observing a single Tg intermediate between the drug and polymer confirms a miscible single-phase glass, whereas two separate Tg events warn of amorphous-amorphous phase separation (AAPS) that precedes crystallization {1, 4}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Baghel S, Cathcart H, O'Reilly NJ. Polymeric amorphous solid dispersions: a review of amorphization, crystallization, stabilization, solid-state characterization, and aqueous solubilization of Biopharmaceutical Classification System Class II drugs. *J Pharm Sci*. 2016;105(9):2527–2544.",
+      "doi": "10.1016/j.xphs.2015.10.008",
+      "title": "Polymeric amorphous solid dispersions: review of stabilization and solubilization",
+      "source": "J Pharm Sci · 2016"
+    },
+    {
+      "text": "Vasconcelos T, Marques S, das Neves J, Sarmento B. Amorphous solid dispersions: rational selection of a manufacturing process. *Adv Drug Deliv Rev*. 2016;100:85–101.",
+      "doi": "10.1016/j.addr.2016.01.012",
+      "title": "Amorphous solid dispersions: rational selection of a manufacturing process",
+      "source": "Adv Drug Deliv Rev · 2016"
+    },
+    {
+      "text": "Vo CL-N, Park C, Lee B-J. Current trends and future perspectives of solid dispersions containing poorly water-soluble drugs. *Eur J Pharm Biopharm*. 2013;85(3 Pt B):799–813.",
+      "doi": "10.1016/j.ejpb.2013.09.007",
+      "title": "Current trends and future perspectives of solid dispersions",
+      "source": "Eur J Pharm Biopharm · 2013"
+    },
+    {
+      "text": "Tambe S, Jain D, Meruva SK, et al. A systematic and robust assessment of hot-melt extrusion-based amorphous solid dispersions: theoretical prediction to practical implementation. *Int J Pharm*. 2022;624:121951.",
+      "doi": "10.1016/j.ijpharm.2022.121951",
+      "title": "Systematic assessment of hot-melt extrusion-based amorphous solid dispersions",
+      "source": "Int J Pharm · 2022"
+    },
+    {
+      "text": "Butreddy A. Hydroxypropyl methylcellulose acetate succinate as an exceptional polymer for amorphous solid dispersion formulations: a review from bench to clinic. *Eur J Pharm Biopharm*. 2022;177:289–307.",
+      "doi": "10.1016/j.ejpb.2022.07.010",
+      "title": "HPMCAS as an exceptional polymer for amorphous solid dispersion formulations",
+      "source": "Eur J Pharm Biopharm · 2022"
+    }
+  ],
+  "glossary": {
+    "asd": [
+      "Amorphous solid dispersion (ASD)",
+      "Single-phase molecular dispersion of an amorphous drug within a polymer carrier to enhance solubility and dissolution.",
+      "Pharmacy › Pharmaceutics"
+    ],
+    "hme": [
+      "Hot-melt extrusion (HME)",
+      "Solvent-free continuous manufacturing process using heat and twin-screw shear to disperse API in a molten polymer.",
+      "Pharmacy › Manufacturing"
+    ],
+    "tg": [
+      "Glass transition temperature (Tg)",
+      "Temperature at which an amorphous material transitions between a rigid glassy state and a mobile rubbery state.",
+      "Pharmacy › Solid-State Chemistry"
+    ],
+    "hpmcas": [
+      "Hypromellose acetate succinate (HPMCAS)",
+      "Amphiphilic enteric cellulosic polymer widely used as a crystallization inhibitor in amorphous solid dispersions.",
+      "Pharmacy › Excipients"
+    ],
+    "xrpd": [
+      "X-ray powder diffraction (XRPD)",
+      "Analytical technique distinguishing crystalline solids (sharp Bragg peaks) from amorphous dispersions (broad halo).",
+      "Pharmacy › Pharmaceutical Analysis"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmaceutics monograph covering amorphous solid dispersion thermodynamics, spring-and-parachute kinetics, polymer selection, HME engineering, and clinical stability."
+    }
+  ]
+}

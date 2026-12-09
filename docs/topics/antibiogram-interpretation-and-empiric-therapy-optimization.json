@@ -1,0 +1,556 @@
+{
+  "title": "Antibiogram interpretation and empiric therapy optimization",
+  "aliases": [
+    "Cumulative antibiogram",
+    "CLSI M39",
+    "WISCA",
+    "Syndromic antibiogram",
+    "Combination antibiogram"
+  ],
+  "category": [
+    "Pharmacy",
+    "Infectious diseases and antimicrobial stewardship"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "A [[cumulative antibiogram|cumulative-antibiogram]] is a periodic summary of antimicrobial susceptibility percentages for bacterial isolates recovered at an institution, compiled according to ==CLSI M39 consensus standards== to guide empiric antimicrobial therapy and track local resistance trends {1, 4}."
+        },
+        {
+          "p": "To ensure statistical validity and avoid skewing by chronically colonized or repeatedly cultured patients, CLSI M39 mandates ==annual compilation==, inclusion of only the ==first isolate per patient per species per year== (regardless of specimen source), and a ==minimum threshold of ≥ 30 isolates== per species for routine reporting {1, 4}."
+        },
+        {
+          "p": "Traditional hospital-wide antibiograms suffer from critical blind spots: they cannot predict susceptibility of dual-agent regimens, do not distinguish ICU from outpatient flora, and report by organism rather than clinical syndrome {2, 3}."
+        },
+        {
+          "p": "Modern antimicrobial stewardship overcomes these limits by deploying ==unit-stratified== (e.g., ICU vs ED), ==specimen-specific== (urine vs blood), ==combination antibiograms==, and ==weighted-incidence syndromic combination antibiograms ([[WISCA|wisca]])== to optimize empiric coverage while minimizing unnecessary broad-spectrum exposure {2, 3, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "Antibiogram Optimization",
+            "nodes": [
+              {
+                "t": "CLSI M39 rules",
+                "s": "definitions",
+                "c": [
+                  "Compile at least annually",
+                  "First isolate/pt/species",
+                  "Report if ≥ 30 isolates"
+                ]
+              },
+              {
+                "t": "Interpretation",
+                "s": "interpretation",
+                "c": [
+                  "%S only (exclude I/SDD)",
+                  "No MIC distribution shown",
+                  "Never predict synergy"
+                ]
+              },
+              {
+                "t": "Enhanced tools",
+                "s": "classification",
+                "c": [
+                  "Unit- & site-stratified",
+                  "Combination antibiogram",
+                  "WISCA syndromic model"
+                ]
+              },
+              {
+                "t": "Empiric cutoffs",
+                "s": "management",
+                "c": [
+                  "Septic shock: ≥ 90–95% S",
+                  "Non-severe: ≥ 80–85% S",
+                  "Cystitis TMP-SMX: ≥ 80% S"
+                ]
+              },
+              {
+                "t": "Pitfalls & bias",
+                "s": "pitfalls",
+                "c": [
+                  "Cascade testing skew",
+                  "Patient history > table",
+                  "Inpatient != outpatient"
+                ]
+              },
+              {
+                "t": "Exam & rapid",
+                "s": "rapid",
+                "c": [
+                  "30-isolate minimum rule",
+                  "First isolate dedup rule",
+                  "WISCA links syndrome+bugs"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "CLSI M39 methodology and construction rules",
+      "blocks": [
+        {
+          "ul": [
+            "**Standardized compilation frequency:** Analyze and distribute cumulative susceptibility data ==at least annually== (more often during outbreaks or major formulary shifts) {1, 4}.",
+            "**First-isolate deduplication rule:** Include only the ==first diagnostic isolate of a given species per patient per analysis period==, irrespective of body site or antimicrobial susceptibility pattern, to prevent patients with prolonged hospital stays and repeated resistant cultures from artificially depressing %S {1, 4}.",
+            "**Minimum 30-isolate threshold:** Report species only when ==≥ 30 isolates== are tested; smaller sample sizes produce wide 95% confidence intervals that make empiric prescribing unreliable (if < 30 isolates must be shown for rare pathogens, combine 2–3 years or attach an explicit statistical footnote) {1, 4}.",
+            "**Include diagnostic isolates only:** Exclude surveillance swabs (e.g., routine nasal MRSA or rectal VRE screening cultures), environmental cultures, and quality-control strains {1, 4}.",
+            "**Report % susceptible (%S) only:** Exclude intermediate (`I`) and susceptible dose-dependent (`SDD`) isolates from the numerator when calculating %S {1, 4}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Why does CLSI M39 require ≥ 30 isolates? With 30 isolates and an observed 80% susceptibility, the 95% confidence interval still spans roughly 61% to 92%! Reporting percentages from 8 or 12 isolates creates false precision and can mislead empiric antibiotic selection {1, 4}."
+          }
+        },
+        {
+          "ul": [
+            "**Step 1 biostatistics link:** Binomial 95% confidence intervals widen sharply as denominator *n* falls below 30, while duplicate-isolate inclusion introduces sampling bias (clustering) toward sicker, previously antibiotic-exposed patients {1, 4}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interpretation",
+      "title": "Reading an antibiogram and avoiding common misinterpretations",
+      "blocks": [
+        {
+          "ul": [
+            "**What a traditional antibiogram CAN tell you:** Population-level baseline probability that a *known or suspected* single pathogen is susceptible to a single routinely tested antimicrobial at your institution {1, 4}.",
+            "**What a traditional antibiogram CANNOT tell you**",
+            [
+              "**Combination coverage:** You cannot mathematically add or multiply two single-drug %S values (e.g., 80% cefepime + 85% tobramycin) because resistance traits are frequently co-carried on the same plasmid or efflux pump (**cross-resistance**) {2, 3}.",
+              "**MIC creep and PK/PD attainability:** A drug with 90% S may have isolates clustered right at the breakpoint MIC (requiring extended infusion or higher doses), which %S alone conceals {3, 4}.",
+              "**Clinical efficacy or tissue penetration:** Nitrofurantoin may show 96% S against *E. coli*, yet it is useless for *E. coli* bacteremia or pyelonephritis {4}.",
+              "**Individual patient risk:** A patient's ==prior 90-day microbiology and antibiotic exposures== always supersede the hospital-wide antibiogram {3, 4}."
+            ]
+          ]
+        },
+        {
+          "ul": [
+            "**Step 2 CK clinical reasoning:** Never choose an empiric antibiotic solely from the hospital-wide antibiogram if the patient had a recent positive culture with an ESBL-producing organism or MRSA — patient-specific culture history overrides population averages {3, 4}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "classification",
+      "title": "Enhanced antibiograms: stratified, combination, and WISCA",
+      "blocks": [
+        {
+          "h": "Moving beyond the traditional hospital-wide antibiogram",
+          "cite": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "table": {
+            "title": "Comparison of traditional vs enhanced antimicrobial stewardship antibiograms",
+            "label": "Antibiogram type",
+            "cols": [
+              "Design & data linkage",
+              "Clinical stewardship advantage"
+            ],
+            "rows": [
+              {
+                "label": "Traditional hospital-wide (CLSI M39)",
+                "cells": [
+                  "All diagnostic first isolates across the entire hospital, organism × single drug {1}",
+                  "Baseline annual surveillance; poor precision for ICU sepsis or outpatient UTI {1, 3}"
+                ]
+              },
+              {
+                "label": "Unit- or site-stratified antibiogram",
+                "cells": [
+                  "Segregates ICU vs ward vs ED/outpatient, or blood vs urine vs respiratory isolates {3, 5}",
+                  "Prevents ICU MDR isolates from inflating resistance in ED/outpatient empiric guidelines {3, 5}"
+                ]
+              },
+              {
+                "label": "[[Combination antibiogram|combination-antibiogram]]",
+                "cells": [
+                  "Patient-level isolate analysis calculating % of isolates susceptible to **at least one** agent in a 2-drug regimen {3}",
+                  "Reveals true incremental benefit of adding an aminoglycoside or fluoroquinolone to a beta-lactam for *P. aeruginosa* {3}"
+                ]
+              },
+              {
+                "label": "[[WISCA|wisca]] (Weighted-Incidence Syndromic Combination Antibiogram)",
+                "cells": [
+                  "Links EHR infection syndromes (e.g., urosepsis, HAP) with pathogen incidence weights and single/combination AST {2, 3}",
+                  "Answers the bedside question: *What % of all patients with this syndrome will be covered empirically?* {2, 3}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "flow": {
+            "title": "Empiric therapy optimization workflow using institutional antibiograms",
+            "cols": 3,
+            "nodes": [
+              {
+                "id": "b1",
+                "r": 1,
+                "c": 2,
+                "k": "start",
+                "t": "Empiric Infection Presentation",
+                "items": [
+                  "Identify syndrome & severity",
+                  "Check prior 90-d cultures"
+                ],
+                "s": "interpretation"
+              },
+              {
+                "id": "b2",
+                "r": 2,
+                "c": 1,
+                "k": "warn",
+                "t": "Prior MDR Culture?",
+                "items": [
+                  "Cover prior MDR pathogen",
+                  "Individual data > antibiogram"
+                ]
+              },
+              {
+                "id": "b3",
+                "r": 2,
+                "c": 3,
+                "k": "test",
+                "t": "Select Matched Antibiogram",
+                "items": [
+                  "Unit-stratified (ICU vs ED)",
+                  "WISCA or combination table"
+                ],
+                "s": "classification"
+              },
+              {
+                "id": "b4",
+                "r": 3,
+                "c": 2,
+                "k": "tx",
+                "t": "Apply Severity %S Threshold",
+                "items": [
+                  "Septic shock: target ≥ 90–95%",
+                  "Non-severe: target ≥ 80–85%"
+                ],
+                "s": "management"
+              },
+              {
+                "id": "b5",
+                "r": 4,
+                "c": 2,
+                "k": "ok",
+                "t": "48–72 h De-Escalation",
+                "items": [
+                  "Narrow to definitive AST",
+                  "Verify PK/PD & site entry"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "b1",
+                "b2",
+                "Yes"
+              ],
+              [
+                "b1",
+                "b3",
+                "No prior MDR"
+              ],
+              [
+                "b3",
+                "b4",
+                "Match syndrome"
+              ],
+              [
+                "b2",
+                "b4",
+                "Tailor spectrum"
+              ],
+              [
+                "b4",
+                "b5",
+                "Cultures finalized"
+              ]
+            ],
+            "cite": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "caption": "Structured clinical pharmacy workflow linking patient history, stratified/WISCA antibiograms, and severity-adjusted susceptibility thresholds {2, 3, 4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "Empiric susceptibility thresholds and clinical application",
+      "blocks": [
+        {
+          "ul": [
+            "**Severity-calibrated %S targets for empiric therapy**",
+            [
+              "**Septic shock / critically ill / neutropenic fever:** Target ==≥ 90–95%== likelihood of active coverage; if monotherapy falls below ~85–90% for *P. aeruginosa* in the ICU, use a [[combination antibiogram|combination-antibiogram]] to select a second antipseudomonal agent (often an aminoglycoside rather than a fluoroquinolone due to lower cross-resistance) {3, 4}.",
+              "**Moderately ill hospitalized patient (non-septic):** Target ==≥ 80–85%== coverage while preserving carbapenems and novel beta-lactam/beta-lactamase inhibitors {3, 4}.",
+              "**Outpatient uncomplicated cystitis:** Guidelines endorse empiric TMP-SMX only when local outpatient *E. coli* susceptibility is ==≥ 80%== (resistance < 20%) {4}."
+            ],
+            "**IDSA/SHEA ASP endorsement:** Guidelines strongly recommend developing ==stratified antibiograms== (by hospital unit, age, or clinical syndrome) rather than relying solely on hospital-wide averages to optimize institutional empiric treatment guidelines {5}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "When choosing a second empiric gram-negative agent for ICU *Pseudomonas aeruginosa* septic shock, check the *combination* antibiogram: adding ciprofloxacin to cefepime or piperacillin-tazobactam often adds only 1–3% extra coverage because efflux pumps cause cross-resistance, whereas adding amikacin or tobramycin frequently lifts coverage above 95% {3}."
+          }
+        },
+        {
+          "ul": [
+            "**Intern workflow:** Before ordering empiric antibiotics on admission, always check (1) the patient's microbiology history over the past 90–365 days, (2) the unit-specific antibiogram (ICU vs ward vs ED), and (3) whether the drug actually penetrates the infection site (e.g., CSF, lung, prostate) {3, 4}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident stewardship role:** Pair antibiogram-driven empiric pathways with mandatory 48–72 hour antibiotic time-outs so broad empiric regimens (e.g., dual antipseudomonal coverage selected for a 95% ICU target) are promptly de-escalated once cultures return {3, 5}."
+          ],
+          "lv": [
+            "res"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pitfalls",
+      "title": "Laboratory biases, cascade testing, and on-call traps",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Selective/cascade reporting|cascade-reporting]] bias:** If the laboratory only tests second-line agents (e.g., meropenem, ceftazidime-avibactam, or amikacin) on isolates already resistant to first-line drugs, the raw %S for the second-line drug will look artificially *low* unless clearly footnoted or excluded {1, 4}.",
+            "**Breakpoint updates (CLSI M100 changes):** Sudden drops in %S from one year to the next often reflect lowered CLSI MIC breakpoints (e.g., revised *Enterobacterales* or *P. aeruginosa* piperacillin-tazobactam/fluoroquinolone breakpoints) rather than an actual sudden resistance outbreak {4}.",
+            "**Inpatient vs outpatient skew:** Hospital-wide antibiograms over-represent complicated, recurrent, and healthcare-associated isolates because uncomplicated community infections are rarely cultured {3, 4}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call 3 am trap: An ICU antibiogram lists meropenem susceptibility as 65% for *K. pneumoniae*, whereas ceftriaxone is 82% — how is that possible? Cascade testing! The lab only ran meropenem AST on ceftriaxone-resistant isolates. Always verify the denominator (*n* tested) before assuming a reserve drug has lost activity {1, 4}."
+          }
+        },
+        {
+          "ul": [
+            "**On-call verification rule:** When an antibiogram shows an unexpectedly low %S for a broad-spectrum reserve agent, check the isolate count (`n`) and footnotes for selective/reflex testing before escalating unnecessarily to novel salvage agents {1, 4}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant controversy — Bayesian WISCA and real-time EHR antibiograms:** Traditional annual static PDFs lag behind emerging outbreaks by 6–18 months; contemporary stewardship programs increasingly integrate Bayesian WISCA models and rolling 12-month EHR-embedded dashboards that dynamically update pathogen weights and combination probabilities {2, 3}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "CLSI M39 deduplication rule for cumulative antibiograms",
+                "Include only the first diagnostic isolate per patient per species per year {1, 4}"
+              ],
+              [
+                "CLSI M39 minimum isolate count for routine species reporting",
+                "≥ 30 isolates per species (ensures acceptable confidence interval width) {1, 4}"
+              ],
+              [
+                "How intermediate (I) and SDD isolates are counted in %S",
+                "Excluded from %S numerator (report % susceptible only) {1, 4}"
+              ],
+              [
+                "Why you cannot simply add two single-drug %S values for dual therapy",
+                "Cross-resistance violates independence; requires a combination antibiogram {2, 3}"
+              ],
+              [
+                "Antibiogram tool that weights pathogen frequency by clinical syndrome",
+                "WISCA (Weighted-Incidence Syndromic Combination Antibiogram) {2, 3}"
+              ],
+              [
+                "Apparent low %S for a reserve drug tested only on resistant isolates",
+                "Selective/cascade testing bias — check the denominator (n tested) {1, 4}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^CLSI M39 three core rules:^^ compile at least annually, include only the ^^first isolate per patient per species^^, and require ^^≥ 30 isolates^^ for routine reporting {1, 4}.",
+            "^^Exclude surveillance swabs^^ (e.g., MRSA nares, VRE rectal screens) and exclude `I`/`SDD` from the `%S` calculation {1, 4}.",
+            "^^Combination antibiograms and WISCA^^ account for cross-resistance and syndrome-specific pathogen prevalence, outperforming hospital-wide antibiograms for empiric guidelines {2, 3}.",
+            "^^Patient-specific prior microbiology always overrides the institutional antibiogram^^ {3, 4}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A hospital antimicrobial stewardship pharmacist is compiling the annual cumulative antibiogram per CLSI M39 guidelines. During the year, 18 isolates of Stenotrophomonas maltophilia and 420 isolates of Escherichia coli (including 95 repeat urine cultures from 40 chronically catheterized patients) were recovered. How should these data be handled?",
+            "options": [
+              "Include all 420 E. coli isolates and report S. maltophilia %S without footnotes",
+              "Include only the first E. coli isolate per patient for the year, and omit S. maltophilia (or pool multiple years / add a statistical footnote) because n < 30",
+              "Exclude all urinary E. coli isolates and include intermediate results in %S",
+              "Include MRSA nasal screening swabs to increase isolate denominators"
+            ],
+            "a": 1,
+            "why": "CLSI M39 mandates including only the first diagnostic isolate per patient per species per analysis period to prevent skewing from chronically colonized patients, and requires ≥ 30 isolates for reliable statistical reporting.",
+            "cite": [
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "In an ICU, Pseudomonas aeruginosa shows 78% susceptibility to cefepime and 76% susceptibility to ciprofloxacin on the traditional antibiogram. Why is a combination antibiogram needed before recommending empiric cefepime plus ciprofloxacin for septic shock?",
+            "options": [
+              "Traditional antibiograms overestimate susceptibility by including intermediate isolates",
+              "Resistance to beta-lactams and fluoroquinolones is often correlated (cross-resistance), so actual dual-agent coverage cannot be predicted from single-drug %S",
+              "Cefepime and ciprofloxacin chemically antagonize each other in vitro",
+              "CLSI M39 prohibits using fluoroquinolones in ICU patients"
+            ],
+            "a": 1,
+            "why": "Shared resistance mechanisms (such as upregulated efflux pumps or multidrug-resistant clones) cause cross-resistance across drug classes; only a patient/isolate-level combination antibiogram accurately quantifies the probability that at least one drug is active.",
+            "cite": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In the landmark Hebert et al. (2012) study introducing WISCA, linking EHR diagnoses with weighted pathogen incidences and combination AST enabled clinicians to achieve higher empiric coverage with narrower-spectrum regimens than traditional organism-based antibiograms {2}."
+          }
+        },
+        {
+          "ul": [
+            "**Board guideline standard:** IDSA/SHEA 2016 ASP guidelines recommend developing stratified antibiograms (by unit, age, or infection site) rather than relying solely on facility-wide cumulative antibiograms to tailor empiric therapy protocols {5}."
+          ],
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Hindler JF, Stelling J. Analysis and presentation of cumulative antibiograms: a new consensus guideline from the Clinical and Laboratory Standards Institute. *Clin Infect Dis*. 2007;44(6):867–873.",
+      "doi": "10.1086/511864",
+      "title": "CLSI M39 Consensus Guideline on Cumulative Antibiograms",
+      "source": "Clin Infect Dis · 2007"
+    },
+    {
+      "text": "Hebert C, Ridgway J, Vekhter B, Brown EC, Weber SG, Robicsek A. Demonstration of the weighted-incidence syndromic combination antibiogram: an empiric prescribing decision aid. *Infect Control Hosp Epidemiol*. 2012;33(4):381–388.",
+      "doi": "10.1086/664768",
+      "title": "Weighted-Incidence Syndromic Combination Antibiogram (WISCA)",
+      "source": "Infect Control Hosp Epidemiol · 2012"
+    },
+    {
+      "text": "Klinker KP, Hidayat LK, DeRyke CA, DePestel DD, Motyl M, Bauer KA. Antimicrobial stewardship and antibiograms: importance of moving beyond traditional antibiograms. *Ther Adv Infect Dis*. 2021;8:20499361211011373.",
+      "doi": "10.1177/20499361211011373",
+      "title": "Moving Beyond Traditional Antibiograms in ASP",
+      "source": "Ther Adv Infect Dis · 2021"
+    },
+    {
+      "text": "Truong WR, Hidayat L, Bolaris MA, Nguyen L, Yamaki J. The antibiogram: key considerations for its development and utilization. *JAC Antimicrob Resist*. 2021;3(2):dlab060.",
+      "doi": "10.1093/jacamr/dlab060",
+      "title": "Antibiogram Development and Clinical Utilization",
+      "source": "JAC Antimicrob Resist · 2021"
+    },
+    {
+      "text": "Barlam TF, Cosgrove SE, Abbo LM, et al. Implementing an antibiotic stewardship program: guidelines by the Infectious Diseases Society of America and the Society for Healthcare Epidemiology of America. *Clin Infect Dis*. 2016;62(10):e51–e77.",
+      "doi": "10.1093/cid/ciw118",
+      "title": "IDSA/SHEA Guidelines for Implementing an ASP",
+      "source": "Clin Infect Dis · 2016"
+    }
+  ],
+  "glossary": {
+    "cumulative-antibiogram": [
+      "Cumulative antibiogram",
+      "Periodic institutional report summarizing the percentage of first diagnostic isolates per species susceptible to routinely tested antimicrobials.",
+      "Pharmacy › Antimicrobial Stewardship"
+    ],
+    "wisca": [
+      "Weighted-incidence syndromic combination antibiogram",
+      "Decision aid that weights local pathogen frequencies for a specific clinical syndrome to estimate empiric coverage of single or combination regimens.",
+      "Pharmacy › Antimicrobial Stewardship"
+    ],
+    "combination-antibiogram": [
+      "Combination antibiogram",
+      "Antibiogram reporting the proportion of isolates of a given species susceptible to at least one drug in a two-agent empiric regimen.",
+      "Pharmacy › Antimicrobial Stewardship"
+    ],
+    "cascade-reporting": [
+      "Cascade (selective) reporting",
+      "Microbiology reporting strategy that suppresses broader-spectrum drug susceptibilities unless an isolate is resistant to narrower first-line agents.",
+      "Microbiology › Susceptibility Testing"
+    ],
+    "clsi-m39": [
+      "CLSI M39",
+      "Clinical and Laboratory Standards Institute consensus guideline defining standardized methods for compiling and presenting cumulative antibiograms.",
+      "Microbiology › Standards"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy review covering CLSI M39 cumulative antibiogram rules, stratified and combination antibiograms, WISCA, and empiric therapy optimization."
+    }
+  ]
+}

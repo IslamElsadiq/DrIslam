@@ -1,0 +1,572 @@
+{
+  "title": "Bispecific antibodies: step-up dosing and CRS mitigation protocols",
+  "aliases": [
+    "Bispecific antibodies",
+    "BsAb",
+    "T-cell engagers",
+    "Step-up dosing",
+    "Teclistamab",
+    "Glofitamab",
+    "Epcoritamab"
+  ],
+  "category": [
+    "Pharmacy",
+    "Oncology and hematology pharmacy"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[T-cell-engaging bispecific antibodies|bsab]] simultaneously bind CD3 on endogenous T cells and a tumor-associated antigen (such as CD20 in B-cell lymphomas or BCMA/GPRC5D in multiple myeloma), redirecting T-cell cytotoxicity without ex vivo manufacturing delays {1, 2}."
+        },
+        {
+          "p": "Polyclonal T-cell activation drives predictable acute toxicities — principally [[cytokine release syndrome|crs]] and less frequently [[ICANS|icans]] — concentrated almost exclusively during Cycle 1 priming and the first full target dose {1, 2, 3}."
+        },
+        {
+          "p": "Structured pharmacy mitigation protocols combine ==[[step-up dosing|step-up-dosing]]==, corticosteroid/antihistamine/antipyretic premedication, CD20 debulking (obinutuzumab before glofitamab), mandatory observation windows, and immediate ward availability of [[tocilizumab|tocilizumab]] {1, 2, 4, 5}."
+        },
+        {
+          "p": "Beyond Cycle 1, safe longitudinal delivery demands vigilant infection prophylaxis (antiviral, PJP, and immunoglobulin replacement for hypogammaglobulinemia) and strict adherence to dose-delay restart rules that prevent severe rebound CRS {1, 2}."
+        },
+        {
+          "mindmap": {
+            "root": "Bispecific Antibodies",
+            "nodes": [
+              {
+                "t": "Mechanism & Targets",
+                "s": "mechanism",
+                "c": [
+                  "CD3×CD20 (B-cell NHL)",
+                  "CD3×BCMA & GPRC5D (myeloma)",
+                  "Off-the-shelf T-cell synapse"
+                ]
+              },
+              {
+                "t": "Step-Up Schedules",
+                "s": "schedules",
+                "c": [
+                  "Priming doses blunt IL-6",
+                  "Glofitamab: obinutuzumab first",
+                  "SubQ slows Cmax vs IV"
+                ]
+              },
+              {
+                "t": "Premed & Monitoring",
+                "s": "mitigation",
+                "c": [
+                  "Dexamethasone preferred steroid",
+                  "24–48 h post-dose observation",
+                  "Stock ≥ 2 doses tocilizumab"
+                ]
+              },
+              {
+                "t": "CRS & ICANS Care",
+                "s": "management",
+                "c": [
+                  "Grade 1–2 most common",
+                  "Tocilizumab 8 mg/kg IV",
+                  "Dexamethasone for ICANS"
+                ]
+              },
+              {
+                "t": "Dose-Delay Restarts",
+                "s": "restarts",
+                "c": [
+                  "Prolonged gap → re-prime",
+                  "Agent-specific day cutoffs",
+                  "Prevents rebound CRS"
+                ]
+              },
+              {
+                "t": "Infections & IgG",
+                "s": "supportive",
+                "c": [
+                  "HSV/VZV & PJP prophylaxis",
+                  "IVIG when IgG < 400 mg/dL",
+                  "Monitor CMV & neutropenia"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanism",
+      "title": "Mechanism and agent classes",
+      "blocks": [
+        {
+          "ul": [
+            "**Dual-antigen T-cell redirection:** Bispecific antibodies possess two distinct antigen-binding domains — one targeting **CD3ε** on T cells and the other targeting a tumor surface antigen (**CD20**, **BCMA**, or **GPRC5D**) — forming an MHC-independent cytolytic synapse that releases perforin and granzymes {1, 2}.",
+            "**Why CRS peaks in Cycle 1:** Initial target engagement occurs at maximum tumor burden, triggering a burst of IFN-γ, TNF-α, and macrophage-derived ==IL-6==; rapid early tumor cytoreduction and T-cell tachyphylaxis explain why CRS rarely recurs after Cycle 1 {1, 2}.",
+            "**Formulation pharmacokinetics:** Subcutaneous (SC) administration (e.g., epcoritamab, teclistamab, elranatamab, talquetamab) lowers peak serum concentration (Cmax) and delays time to CRS onset (~20–48 h) compared with IV agents (glofitamab, mosunetuzumab; onset ~12–24 h) {1, 2, 3, 4, 5}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Unlike CAR-T cells, bispecific antibodies are **off-the-shelf** proteins requiring no lymphodepleting chemotherapy or leukapheresis; because cytokine surges are directly tied to each administered dose and initial tumor burden, **step-up dosing** effectively desensitizes the cytokine response {1, 2}."
+          }
+        },
+        {
+          "ul": [
+            "**Molecular format advantage (2:1 vs 1:1 valency):** Glofitamab uses an asymmetric **2:1 CD20:CD3** format with two CD20-binding Fabs and one CD3 Fab, conferring high avidity for CD20+ lymphoma cells and enabling fixed-duration (12-cycle) therapy after single-dose obinutuzumab pretreatment {4}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schedules",
+      "title": "Step-up dosing schedules and agent comparison",
+      "blocks": [
+        {
+          "table": {
+            "title": "Representative FDA/EMA-approved hematology bispecific antibodies and Cycle 1 step-up protocols",
+            "label": "Agent (Target / Route)",
+            "cols": [
+              "Cycle 1 step-up & target dose",
+              "CRS incidence (Any / Grade ≥ 3)",
+              "Key mitigation & hospitalization notes"
+            ],
+            "rows": [
+              {
+                "label": "Glofitamab (CD3×CD20, IV)",
+                "cells": [
+                  "D1 obinutuzumab 1000 mg → D8 2.5 mg → D15 10 mg → C2D1 30 mg q21d (fixed 12 cycles)",
+                  "~63% / ~4% {4}",
+                  "Mandatory single-dose ==obinutuzumab== 7 days prior depletes peripheral B cells; 24 h hospitalization after 2.5 mg dose {1, 4}"
+                ]
+              },
+              {
+                "label": "Epcoritamab (CD3×CD20, SC)",
+                "cells": [
+                  "D1 0.16 mg → D8 0.8 mg → D15 48 mg (first full dose) → weekly C1–3, then q2w/q4w",
+                  "~50% / ~2.5% {5}",
+                  "24 h hospitalization recommended after first full 48 mg dose (D15); 4-day dexamethasone course around step-up doses {1, 5}"
+                ]
+              },
+              {
+                "label": "Mosunetuzumab (CD3×CD20, IV)",
+                "cells": [
+                  "D1 1 mg → D8 2 mg → D15 60 mg → C2D1 60 mg → C3+ 30 mg q21d (fixed 8–17 cycles)",
+                  "~44% / ~2% {1}",
+                  "Lowest severe CRS rate among CD20 BsAbs; routinely delivered outpatient without mandatory hospitalization {1}"
+                ]
+              },
+              {
+                "label": "Teclistamab (CD3×BCMA, SC)",
+                "cells": [
+                  "D1 0.06 mg/kg → D4 0.3 mg/kg → D7 1.5 mg/kg → 1.5 mg/kg weekly (then q2w if CR ≥ 6 mo)",
+                  "~72% / ~0.6% {3}",
+                  "48 h observation after each step-up dose (D1, D4, D7); REMS program; prophylactic tocilizumab studied for outpatient shift {2, 3}"
+                ]
+              },
+              {
+                "label": "Elranatamab / Talquetamab (BCMA or GPRC5D, SC)",
+                "cells": [
+                  "Elranatamab: D1 12 mg → D4 32 mg → D8 76 mg (flat). Talquetamab: 0.01 → 0.06 → 0.4 mg/kg q1w (or 0.8 mg/kg q2w)",
+                  "~58–79% / ~0–2% {2}",
+                  "48 h observation during step-up; talquetamab causes unique GPRC5D on-target oral/skin/nail toxicities (dysgeusia, dry mouth) {2}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Intern order-verification pearl:** Never substitute dose strengths or bypass a priming step — epcoritamab 0.16 mg and 0.8 mg require dedicated dilution vials separate from the 48 mg full-dose vial, and inadvertent administration of the full target dose on Day 1 carries life-threatening Grade 3–4 CRS risk {1, 5}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mitigation",
+      "title": "Premedication, steroid selection, and operational readiness",
+      "blocks": [
+        {
+          "ul": [
+            "**Standard Cycle 1 premedication triad (30–120 min pre-dose)**",
+            [
+              "**Corticosteroid:** ==Dexamethasone== (e.g., 15–20 mg IV/PO for glofitamab/epcoritamab; 16 mg PO/IV for teclistamab) is preferred over prednisone/methylprednisolone because it provides superior CRS reduction without impairing T-cell cytotoxicity {1, 2}.",
+              "**Antipyretic:** Acetaminophen 650–1000 mg PO {1, 2}.",
+              "**Antihistamine:** Diphenhydramine 25–50 mg PO/IV (or equivalent H1 antagonist) {1, 2}."
+            ],
+            "**Hydration and tumor lysis syndrome (TLS) prophylaxis:** Ensure adequate IV/oral hydration during Cycle 1 and initiate allopurinol (or rasburicase in high-bulk lymphoma) when TLS risk is elevated {1}.",
+            "**Pharmacy readiness checklist:** Verify at least **2 doses of tocilizumab** per patient are immediately available on-site before infusing or injecting any step-up dose; confirm REMS enrollment (for BCMA/GPRC5D agents) and patient wallet card education {1, 2}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "**Dexamethasone outperforms prednisone** for CD3×CD20 bispecific premedication: in glofitamab cohorts, switching premedication from prednisolone/methylprednisolone to dexamethasone 20 mg IV substantially reduced both any-grade and Grade ≥ 2 CRS {1, 4}."
+          }
+        },
+        {
+          "ul": [
+            "**Consultant emerging strategy — prophylactic tocilizumab:** Prospective cohorts in multiple myeloma (e.g., MajesTEC-1 expansion) and IMWG 2024 consensus note that a single prophylactic dose of **tocilizumab 8 mg/kg IV** prior to step-up dosing reduces CRS incidence from ~72% to ~25%, facilitating safe outpatient step-up delivery without compromising response rates {2}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "CRS and ICANS management during bispecific therapy",
+      "blocks": [
+        {
+          "flow": {
+            "title": "Bispecific antibody CRS grading (ASTCT) and acute pharmacy intervention",
+            "cols": 3,
+            "cite": [
+              1,
+              2
+            ],
+            "nodes": [
+              {
+                "id": "start",
+                "r": 1,
+                "c": 1,
+                "w": 3,
+                "k": "start",
+                "t": "Fever ≥ 38 °C post-bispecific dose",
+                "items": [
+                  "Rule out sepsis (blood cultures + empiric antibiotics if neutropenic); grade per ASTCT"
+                ]
+              },
+              {
+                "id": "g1",
+                "r": 2,
+                "c": 1,
+                "k": "ok",
+                "t": "Grade 1 CRS",
+                "items": [
+                  "Fever only (no hypotension/hypoxia)",
+                  "Antipyretics + IV hydration",
+                  "Persistent > 24 h or high-risk: tocilizumab 8 mg/kg IV ± dexamethasone"
+                ]
+              },
+              {
+                "id": "g2",
+                "r": 2,
+                "c": 2,
+                "k": "tx",
+                "t": "Grade 2 CRS",
+                "items": [
+                  "Hypotension fluid-responsive OR low-flow O₂ (≤ 6 L/min)",
+                  "Tocilizumab 8 mg/kg IV (max 800 mg)",
+                  "Add dexamethasone 10 mg IV q6–12h if refractory"
+                ]
+              },
+              {
+                "id": "g34",
+                "r": 2,
+                "c": 3,
+                "k": "warn",
+                "t": "Grade 3–4 CRS",
+                "items": [
+                  "Vasopressor(s) OR high-flow O₂ / intubation",
+                  "ICU transfer + tocilizumab 8 mg/kg IV",
+                  "Dexamethasone 10–20 mg IV q6h (or methylprednisolone 1 g/day if G4)"
+                ]
+              },
+              {
+                "id": "icans",
+                "r": 3,
+                "c": 1,
+                "w": 3,
+                "k": "test",
+                "t": "Concurrent or isolated ICANS?",
+                "items": [
+                  "Check ICE score; start dexamethasone 10 mg IV q6h + levetiracetam; avoid tocilizumab alone for isolated ICANS"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "start",
+                "g1",
+                "Fever only"
+              ],
+              [
+                "start",
+                "g2",
+                "Fluids / low-flow O₂"
+              ],
+              [
+                "start",
+                "g34",
+                "Pressors / high-flow O₂"
+              ],
+              [
+                "g1",
+                "icans"
+              ],
+              [
+                "g2",
+                "icans"
+              ],
+              [
+                "g34",
+                "icans"
+              ]
+            ],
+            "caption": "ASTCT-aligned CRS and ICANS pharmacotherapy algorithm for T-cell-engaging bispecific antibodies {1, 2}."
+          }
+        },
+        {
+          "ul": [
+            "**Tocilizumab dosing limits:** Administer ==8 mg/kg IV (max 800 mg/dose)==; may repeat every 8 hours if no clinical improvement, typically up to **3 doses in 24 hours** (max 4 total doses per CRS episode) {1, 2}.",
+            "**ICANS rarity and management:** ICANS occurs in only ~3–8% of bispecific-treated patients (mostly Grade 1–2); manage with ==dexamethasone 10 mg IV every 6 hours== (escalating to high-dose methylprednisolone for Grade 4), seizure prophylaxis (levetiracetam), and neurology evaluation {1, 2}."
+          ]
+        },
+        {
+          "ul": [
+            "**On-call 3 am rule:** Never attribute fever after a bispecific antibody solely to CRS without checking ANC and drawing blood cultures — patients are profoundly B-cell- or plasma-cell-depleted and can deteriorate rapidly from Gram-negative sepsis masquerading as Grade 2 CRS {1, 2}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "If a patient develops **isolated ICANS without CRS** after a bispecific antibody, give **dexamethasone** — do **not** give tocilizumab alone, as tocilizumab does not cross the blood-brain barrier and transiently raises circulating IL-6 levels in the CNS {1, 2}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "restarts",
+      "title": "Dose-delay restart rules",
+      "blocks": [
+        {
+          "ul": [
+            "**Why restart rules matter:** Prolonged treatment interruptions allow malignant B cells or plasma cells to repopulate and T-cell activation sensitivity to reset; resuming directly at the full target dose after a long gap can precipitate severe Grade 3–4 CRS {1, 2}.",
+            "**Agent-specific re-priming examples (always verify current label)**",
+            [
+              "**Teclistamab:** If > 7 days elapse after step-up dose 1 (0.06 mg/kg) or > 28 days after step-up dose 2 (0.3 mg/kg) or any full treatment dose (1.5 mg/kg), **restart the step-up schedule from 0.06 mg/kg** {2, 3}.",
+              "**Epcoritamab:** If > 8 days after 0.16 mg, > 14 days after 0.8 mg, or > 6 weeks between 48 mg doses, **repeat the full Cycle 1 step-up schedule** (0.16 → 0.8 → 48 mg) {1, 5}.",
+              "**Glofitamab:** If > 1 week between obinutuzumab and 2.5 mg (or > 6 weeks between maintenance cycles), repeat obinutuzumab pretreatment and step-up dosing per label {1, 4}."
+            ]
+          ]
+        },
+        {
+          "ul": [
+            "**Step 2 CK / resident takeaway:** Whenever a patient misses scheduled bispecific doses due to infection or hospitalization, always check the exact elapsed day count against the product's restart table before releasing the next maintenance dose {1, 2}."
+          ],
+          "lv": [
+            "ck",
+            "res"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supportive",
+      "title": "Infection prophylaxis, hypogammaglobulinemia, and cytopenias",
+      "blocks": [
+        {
+          "ul": [
+            "**High infectious mortality (especially BCMA BsAbs):** Continuous T-cell redirection depletes normal B cells and plasma cells, causing severe hypogammaglobulinemia and Grade 3–4 infections in ~35–45% of BCMA-treated myeloma patients {2, 3}.",
+            "**Mandatory antimicrobial prophylaxis (IMWG 2024 & CD3×CD20 Consensus)**",
+            [
+              "**HSV/VZV prophylaxis:** Acyclovir 400 mg PO twice daily or valacyclovir 500 mg PO once daily for all patients {1, 2}.",
+              "**PJP prophylaxis:** TMP-SMX (e.g., 1 DS tablet 3×/week) or alternatives (atovaquone, dapsone, pentamidine) — mandatory for all BCMA BsAbs and recommended in high-risk CD20 BsAb patients {1, 2}.",
+              "**Hepatitis B screening:** Screen HBsAg, anti-HBc, and anti-HBs prior to initiation; start entecavir/tenofovir prophylaxis if anti-HBc positive to prevent fatal HBV reactivation {1, 2}."
+            ],
+            "**Immunoglobulin replacement (IVIG/SCIG):** Check baseline and monthly serum IgG (accounting for M-protein in myeloma); initiate monthly ==IVIG 400 mg/kg== (or SCIG equivalent) when polyclonal IgG falls ==< 400 mg/dL== even without prior severe infections in BCMA BsAb recipients {2}.",
+            "**Cytopenias and G-CSF timing:** Grade 3–4 neutropenia is common; administer G-CSF for severe neutropenia, but **avoid G-CSF during active CRS** (as myeloid activation may amplify cytokine release) {1, 2}."
+          ]
+        },
+        {
+          "ul": [
+            "**Board-level nuance — opportunistic viral reactivation:** Unlike CD20 BsAbs, BCMA-targeted bispecifics carry substantial risk of **CMV reactivation**, adenovirus, and progressive multifocal leukoencephalopathy (PML); monitor CMV PCR in unexplained fever, cytopenias, or transaminitis, and evaluate extended dosing intervals (e.g., q2w or q4w) once deep remission is achieved {2}."
+          ],
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Mandatory pretreatment 7 days before glofitamab step-up",
+                "Single-dose obinutuzumab 1000 mg IV to debulk circulating CD20+ B cells {1, 4}"
+              ],
+              [
+                "Preferred corticosteroid for Cycle 1 bispecific premedication",
+                "Dexamethasone (superior CRS reduction vs prednisone/methylprednisolone) {1, 2}"
+              ],
+              [
+                "First-line pharmacotherapy for Grade 2 CRS after teclistamab or epcoritamab",
+                "Tocilizumab 8 mg/kg IV (max 800 mg) ± dexamethasone if refractory {1, 2}"
+              ],
+              [
+                "Patient returns 5 weeks late for weekly teclistamab 1.5 mg/kg maintenance",
+                "Delay > 28 days → must restart Cycle 1 step-up schedule (0.06 → 0.3 → 1.5 mg/kg) {2, 3}"
+              ],
+              [
+                "Primary prevention for hypogammaglobulinemia on BCMA bispecific therapy",
+                "Monthly IVIG 400 mg/kg when polyclonal IgG < 400 mg/dL + HSV/VZV and PJP prophylaxis {2}"
+              ],
+              [
+                "Unique on-target non-CRS toxicities of talquetamab (GPRC5D)",
+                "Dysgeusia, dry mouth, dysphagia, skin peeling, and nail disorders {2}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Step-up dosing + dexamethasone premedication + obinutuzumab (for glofitamab)^^ dramatically lower severe Grade ≥ 3 CRS rates to < 5% {1, 4, 5}.",
+            "^^Subcutaneous bispecifics (epcoritamab, teclistamab)^^ have delayed CRS onset (~20–48 h) compared with IV agents (~12–24 h) due to slower absorption {1, 2}.",
+            "^^Prolonged treatment gaps require full step-up re-priming^^ (e.g., > 28 days for teclistamab, > 6 weeks for epcoritamab) to prevent severe rebound CRS {1, 2, 3, 5}.",
+            "^^BCMA bispecifics carry high infectious mortality^^ — mandate HSV/VZV prophylaxis, PJP prophylaxis, and IVIG when polyclonal IgG < 400 mg/dL {2}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A 66-year-old man with relapsed/refractory multiple myeloma on weekly subcutaneous teclistamab 1.5 mg/kg is hospitalized for pneumonia and misses therapy for 35 days. His infection has fully resolved and his oncologist asks to resume teclistamab. What is the correct pharmacy recommendation?",
+            "options": [
+              "Resume teclistamab 1.5 mg/kg SC immediately without premedication",
+              "Restart the full step-up dosing schedule (0.06 mg/kg, then 0.3 mg/kg, then 1.5 mg/kg) with standard premedication and 48 h observation",
+              "Give half the maintenance dose (0.75 mg/kg) once, then resume 1.5 mg/kg the next week",
+              "Permanently discontinue teclistamab because any gap > 28 days is an absolute contraindication"
+            ],
+            "a": 1,
+            "why": "When more than 28 days elapse after a teclistamab treatment dose, immune tolerance wanes and target antigen re-accumulates; resuming directly at 1.5 mg/kg risks severe rebound CRS. The patient must repeat the full step-up dosing schedule (0.06 → 0.3 → 1.5 mg/kg) with premedication and observation.",
+            "cite": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A 70-year-old woman with relapsed DLBCL is scheduled to begin glofitamab. Which Day 1 pretreatment is specifically required 7 days prior to the first glofitamab step-up dose to mitigate severe CRS?",
+            "options": [
+              "Rituximab 375 mg/m² IV",
+              "Obinutuzumab 1000 mg IV",
+              "Cyclophosphamide 500 mg/m² IV plus fludarabine",
+              "Tocilizumab 8 mg/kg IV"
+            ],
+            "a": 1,
+            "why": "Glofitamab requires a single 1000 mg IV pretreatment dose of obinutuzumab on Cycle 1 Day 1 (7 days before the 2.5 mg glofitamab step-up dose on Day 8) to deplete peripheral and tissue B cells and attenuate acute cytokine release. Lymphodepletion is used for CAR-T, not bispecific antibodies.",
+            "cite": [
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In IMWG 2024 consensus guidelines, **polyclonal IgG < 400 mg/dL** (subtracting the monoclonal paraprotein in IgG myeloma) is an indication to initiate primary prophylactic IVIG in BCMA bispecific recipients without waiting for recurrent life-threatening infections {2}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Crombie JL, Graff T, Falchi L, et al. Consensus recommendations on the management of toxicity associated with CD3×CD20 bispecific antibody therapy. *Blood*. 2024;143(16):1565–1575.",
+      "doi": "10.1182/blood.2023022432",
+      "title": "Consensus Recommendations for CD3×CD20 Bispecific Antibody Toxicity",
+      "source": "Blood · 2024"
+    },
+    {
+      "text": "Rodriguez-Otero P, Usmani S, Cohen AD, et al. International Myeloma Working Group immunotherapy committee consensus guidelines and recommendations for optimal use of T-cell-engaging bispecific antibodies in multiple myeloma. *Lancet Oncol*. 2024;25(5):e205–e216.",
+      "doi": "10.1016/S1470-2045(24)00043-3",
+      "title": "IMWG Consensus Guidelines on Bispecific Antibodies in Multiple Myeloma",
+      "source": "Lancet Oncol · 2024"
+    },
+    {
+      "text": "Moreau P, Garfall AL, van de Donk NWCJ, et al. Teclistamab in Relapsed or Refractory Multiple Myeloma. *N Engl J Med*. 2022;387(6):495–505.",
+      "doi": "10.1056/NEJMoa2203478",
+      "title": "MajesTEC-1: Teclistamab in Relapsed/Refractory Multiple Myeloma",
+      "source": "N Engl J Med · 2022"
+    },
+    {
+      "text": "Dickinson MJ, Carlo-Stella C, Morschhauser F, et al. Glofitamab for Relapsed or Refractory Diffuse Large B-Cell Lymphoma. *N Engl J Med*. 2022;387(24):2220–2231.",
+      "doi": "10.1056/NEJMoa2206913",
+      "title": "Glofitamab in Relapsed or Refractory DLBCL",
+      "source": "N Engl J Med · 2022"
+    },
+    {
+      "text": "Thieblemont C, Phillips T, Ghesquieres H, et al. Epcoritamab, a Novel, Subcutaneous CD3×CD20 Bispecific T-Cell-Engaging Antibody, in Relapsed or Refractory Large B-Cell Lymphoma: Dose Expansion in a Phase I/II Trial. *J Clin Oncol*. 2023;41(12):2238–2247.",
+      "doi": "10.1200/JCO.22.01725",
+      "title": "EPCORE NHL-1: Subcutaneous Epcoritamab in Large B-Cell Lymphoma",
+      "source": "J Clin Oncol · 2023"
+    }
+  ],
+  "glossary": {
+    "bsab": [
+      "Bispecific antibody",
+      "Engineered antibody with two distinct antigen-binding sites that simultaneously engages CD3 on T cells and a tumor antigen (e.g., CD20, BCMA, GPRC5D).",
+      "Oncology Pharmacy › Immunotherapy"
+    ],
+    "crs": [
+      "Cytokine release syndrome",
+      "Systemic hyperinflammatory syndrome triggered by rapid T-cell activation and IL-6 release, presenting with fever, hypotension, and hypoxia.",
+      "Oncology Pharmacy › Toxicities"
+    ],
+    "icans": [
+      "Immune effector cell-associated neurotoxicity syndrome",
+      "Acute encephalopathy caused by T-cell-redirecting immunotherapies, characterized by aphasia, confusion, dysgraphia, seizures, or cerebral edema.",
+      "Oncology Pharmacy › Toxicities"
+    ],
+    "step-up-dosing": [
+      "Step-up dosing",
+      "Graduated administration of small initial priming doses prior to the full target dose to blunt peak cytokine release and reduce severe CRS.",
+      "Oncology Pharmacy › Administration"
+    ],
+    "tocilizumab": [
+      "Tocilizumab",
+      "Humanized anti-IL-6 receptor monoclonal antibody dosed at 8 mg/kg IV (max 800 mg) as first-line targeted therapy for cytokine release syndrome.",
+      "Oncology Pharmacy › Supportive Care"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial oncology pharmacy monograph covering bispecific antibody step-up dosing schedules, CRS/ICANS mitigation, dose-delay restart rules, and infection prophylaxis."
+    }
+  ]
+}

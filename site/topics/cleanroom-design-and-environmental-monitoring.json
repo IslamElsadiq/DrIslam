@@ -1,0 +1,1506 @@
+{
+ "title": "Cleanroom design and environmental monitoring",
+ "category": [
+  "Pharmacy",
+  "Compounding and sterile products"
+ ],
+ "aliases": [
+  "cleanroom",
+  "ISO 7",
+  "ISO 5",
+  "environmental monitoring",
+  "air sampling",
+  "surface sampling",
+  "pressure cascade",
+  "ACPH",
+  "buffer room",
+  "anteroom",
+  "USP 797 monitoring"
+ ],
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A pharmacy cleanroom is a controlled room suite that keeps the air around sterile work clean enough for the hood inside it to do its job. It is built from filtered air, air changes, a pressure cascade and surfaces that can be cleaned. {1, 3, 5}"
+    },
+    {
+     "p": "Design lowers the particle load; monitoring proves it works. Particles are counted at certification, and living organisms are counted every month by air and surface sampling against fixed action levels. {1, 9}"
+    },
+    {
+     "p": "A result over an action level is a signal, not a verdict. The pharmacist identifies the organism, looks at cleaning, garbing, airflow and traffic, checks products made since the last good result, and resamples. {1, 3, 13}"
+    },
+    {
+     "p": "Failures at 3 am are usually simple: a pressure alarm, a door left open, an HVAC setback, a skipped cleaning step. The safe response is to stop, secure open products, and call the designated person. {1, 3}"
+    },
+    {
+     "mindmap": {
+      "root": "Cleanroom design and monitoring",
+      "nodes": [
+       {
+        "t": "Terms and classes",
+        "s": "definitions",
+        "c": [
+         "ISO 5, 7, 8",
+         "HEPA, ACPH, pressure"
+        ]
+       },
+       {
+        "t": "Design",
+        "s": "design",
+        "c": [
+         "Suite layout, pressure cascade",
+         "Surfaces and traffic flow"
+        ]
+       },
+       {
+        "t": "Monitoring plan",
+        "s": "monitoring",
+        "c": [
+         "Particles, air, surfaces",
+         "Frequency and methods"
+        ]
+       },
+       {
+        "t": "Action levels",
+        "s": "limits",
+        "c": [
+         "CFU per m3 and per plate",
+         "Worked examples"
+        ]
+       },
+       {
+        "t": "Excursions",
+        "s": "response",
+        "c": [
+         "Identify, investigate, resample",
+         "Trend the data"
+        ]
+       },
+       {
+        "t": "Hazardous drugs",
+        "s": "hazardous",
+        "c": [
+         "Negative pressure",
+         "C-PEC, wipe sampling"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "Pressure or HVAC failure",
+         "Stop and secure"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Outbreaks, cleanroom studies",
+         "Controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and classes",
+   "blocks": [
+    {
+     "h": "Key terms {1, 3}"
+    },
+    {
+     "ul": [
+      "**Cleanroom suite:** the anteroom plus the buffer room, built to a classified standard",
+      [
+       "**Anteroom:** hand hygiene and garbing happen here",
+       "**Buffer room:** the room that holds the primary engineering control (PEC)"
+      ],
+      "**Segregated compounding area (SCA):** a defined area with a PEC but no ISO room class; Category 1 CSPs only",
+      "**ISO class:** the maximum count of airborne particles of a given size per cubic metre of air",
+      "**HEPA filter:** removes at least 99.97% of particles of 0.3 micrometre",
+      "**Air changes per hour (ACPH):** how many times per hour the full room air volume is replaced with filtered air",
+      "**Pressure differential:** the pressure difference between two adjoining spaces, measured in inches of water column",
+      "**Viable particle:** a particle that carries living microorganisms and can grow on media",
+      "**CFU:** colony-forming unit; one visible colony on a plate, counted as one organism-carrying particle",
+      "**Action level:** a colony count above which the compounder must investigate and act",
+      "**Dynamic (operational) sampling:** sampling while people are working in the room"
+     ]
+    },
+    {
+     "h": "ISO classes used in compounding {1}"
+    },
+    {
+     "table": {
+      "title": "Class",
+      "label": "Class",
+      "cols": [
+       "Max particles ≥ 0.5 µm per m³",
+       "Where used"
+      ],
+      "rows": [
+       {
+        "label": "ISO 5",
+        "cells": [
+         "3,520",
+         "Inside the PEC (hood or isolator)"
+        ]
+       },
+       {
+        "label": "ISO 7",
+        "cells": [
+         "352,000",
+         "Buffer room; anteroom of a cleanroom suite"
+        ]
+       },
+       {
+        "label": "ISO 8",
+        "cells": [
+         "3,520,000",
+         "Anteroom when the buffer room is ISO 7; support areas"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "==The higher the ISO number, the dirtier the air allowed.== Each step down in class lets about ten times more particles through (ISO 5 → ISO 6 → ISO 7)."
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "Sibling pages: [[sterile compounding USP 797|sterile compounding USP 797]], [[primary engineering controls for compounding|primary engineering controls for compounding]], [[environmental cleaning and disinfection|environmental cleaning and disinfection]]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "design",
+   "title": "Cleanroom design",
+   "blocks": [
+    {
+     "h": "Rooms and the pressure cascade {1, 3, 14}"
+    },
+    {
+     "table": {
+      "title": "Area",
+      "label": "Area",
+      "cols": [
+       "Class",
+       "Pressure",
+       "Purpose"
+      ],
+      "rows": [
+       {
+        "label": "PEC interior",
+        "cells": [
+         "ISO 5",
+         "Unidirectional HEPA air",
+         "Open sterile components"
+        ]
+       },
+       {
+        "label": "Buffer room",
+        "cells": [
+         "ISO 7",
+         "Positive to anteroom (at least 0.02 inch WC)",
+         "Houses the PEC"
+        ]
+       },
+       {
+        "label": "Anteroom",
+        "cells": [
+         "ISO 7 or ISO 8",
+         "Positive to the general pharmacy (at least 0.02 inch WC)",
+         "Hand hygiene, garbing, staging"
+        ]
+       },
+       {
+        "label": "General pharmacy",
+        "cells": [
+         "Unclassified",
+         "Lowest pressure",
+         "Order entry, storage"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Air flows from clean to less clean:** buffer room → anteroom → general pharmacy",
+      "**Air changes:** ISO 7 rooms need at least 30 ACPH {1}",
+      "**Supply:** HEPA filters in the ceiling, low wall returns so air sweeps particles downward and out",
+      "**Doors:** keep closed; use interlocking doors or pass-throughs that do not open together",
+      "**Gauges:** a pressure monitor visible from the anteroom, with an alarm; read and log it each shift or continuously per SOP",
+      "**Certification:** a qualified certifier checks HEPA integrity, airflow, particle counts and pressure at least every 6 months and after repair or relocation {1}"
+     ]
+    },
+    {
+     "h": "ACPH from airflow"
+    },
+    {
+     "ul": [
+      "**Formula:** ACPH = airflow (cubic feet per minute) × 60 ÷ room volume (cubic feet)",
+      "**Room volume:** length × width × ceiling height"
+     ]
+    },
+    {
+     "table": {
+      "title": "Worked example",
+      "label": "Worked example",
+      "cols": [
+       "Supply airflow",
+       "Calculation",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Buffer room 15 × 10 × 9 ft",
+        "cells": [
+         "900 cfm",
+         "900 × 60 ÷ 1,350",
+         "40 ACPH; meets at least 30"
+        ]
+       },
+       {
+        "label": "Buffer room 20 × 12 × 9 ft",
+        "cells": [
+         "1,000 cfm",
+         "1,000 × 60 ÷ 2,160",
+         "About 28 ACPH; fails; needs more airflow"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "h": "Surfaces, fixtures and flow {3, 5, 14}"
+    },
+    {
+     "ul": [
+      "**Surfaces**",
+      [
+       "Smooth, non-porous, non-shedding walls, floors and ceilings",
+       "Seamless or sealed joints; coved floor-to-wall corners",
+       "Flush, sealed light fixtures and ceiling panels",
+       "Cleanable and compatible with disinfectants and sporicidal agents"
+      ],
+      "**Fixtures**",
+      [
+       "No sink or floor drain in the buffer room",
+       "Hand-wash sink in the anteroom, away from the PEC",
+       "No cardboard, paper or wood in clean areas"
+      ],
+      "**People flow**",
+      [
+       "One direction: garb in the anteroom, enter, work, leave",
+       "A line of demarcation on the anteroom floor between dirty and clean sides",
+       "Limit the number of people in the buffer room",
+       "Supplies are wiped and staged before they cross the line"
+      ],
+      "**Utilities**",
+      [
+       "Keep the HVAC running; setback modes can drop pressure",
+       "Alarm or building system warns when pressure or temperature drifts"
+      ]
+     ]
+    },
+    {
+     "flow": {
+      "title": "Where can this CSP be made?",
+      "cite": [
+       1,
+       3
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "CSP requested"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Hazardous drug?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "C-PEC in negative-pressure room",
+        "items": [
+         "BSC or CACI",
+         "USP 800 controls"
+        ],
+        "s": "hazardous"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Need Category 2 or longer BUD?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "ISO 7 cleanroom suite",
+        "items": [
+         "Anteroom plus buffer room",
+         "PEC in buffer room"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "ok",
+        "t": "SCA or cleanroom suite",
+        "items": [
+         "Category 1 BUD only",
+         "12 h room temp or 24 h fridge"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "caption": "A segregated compounding area never supports Category 2. Immediate-use CSPs follow their own limits; see the USP 797 page."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A hospital pharmacy has a PEC in a segregated compounding area with no cleanroom suite. A prescriber requests a non-hazardous IV bag that needs 4 days of refrigerated storage. What is the best response?",
+      "options": [
+       "Make it in the SCA and label it with a 4-day BUD",
+       "Make it only in an ISO 7 cleanroom suite with Category 2 controls, or obtain it from an outsourcing facility",
+       "Make it in the anteroom",
+       "Make it in the SCA and add a 0.2 µm filter to extend the BUD",
+       "Prepare it as an immediate-use CSP and store it"
+      ],
+      "a": 1,
+      "why": "Category 2 CSPs need a cleanroom suite. An SCA supports Category 1 CSPs only (BUD 12 hours room temperature or 24 hours refrigerated). Filtration does not change the room requirement, and immediate-use CSPs cannot be stored.",
+      "cite": [
+       1,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "Environmental monitoring program",
+   "blocks": [
+    {
+     "h": "What is monitored, how and how often {1, 3}"
+    },
+    {
+     "table": {
+      "title": "Test",
+      "label": "Test",
+      "cols": [
+       "Method",
+       "Frequency",
+       "Reads"
+      ],
+      "rows": [
+       {
+        "label": "Nonviable particles",
+        "cells": [
+         "Particle counter ≥ 0.5 µm",
+         "At certification, at least every 6 months",
+         "Particles per m³ against ISO class"
+        ]
+       },
+       {
+        "label": "Viable air",
+        "cells": [
+         "Active impaction of at least 1,000 L onto agar",
+         "At least monthly",
+         "CFU per m³"
+        ]
+       },
+       {
+        "label": "Viable surface",
+        "cells": [
+         "Contact plates or swabs",
+         "At least monthly",
+         "CFU per plate"
+        ]
+       },
+       {
+        "label": "Pressure and airflow",
+        "cells": [
+         "Gauges; alarms; certification",
+         "Each shift or continuous; certification every 6 months",
+         "Inches of water column; ACPH"
+        ]
+       },
+       {
+        "label": "Personnel",
+        "cells": [
+         "Gloved fingertip and thumb sampling; media-fill",
+         "Initially, then every 12 months (every 6 months for Category 3)",
+         "CFU per hand; failed or passed media-fill"
+        ]
+       },
+       {
+        "label": "Cleaning",
+        "cells": [
+         "Logs, visual checks; sporicidal at least monthly",
+         "Per schedule",
+         "Completed or not"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       3
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Sample while working:** air and surface samples reflect real activity, not an empty room",
+      "**Surface samples** are best taken at the end of compounding, before cleaning",
+      "**Use media that grow bacteria and fungi:** a bacterial agar such as tryptic soy agar plus a fungal agar; incubate each per the chapter",
+      "**Neutralizers** in surface media offset residual disinfectant that would otherwise suppress growth",
+      "**Choose sites by risk**",
+      [
+       "Inside the PEC work surface",
+       "Pass-through and staging shelves",
+       "Floor near the PEC and at the door",
+       "High-touch surfaces in the buffer room and anteroom"
+      ],
+      "**Record** date, site, sampler, media lot, incubation, count, organism and corrective action {1}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "==Sample the way you work.== A plate set out after a deep clean in an empty room tells you nothing about a busy 3 pm shift."
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Alert levels and trending"
+    },
+    {
+     "ul": [
+      "**Action level** is the chapter limit; crossing it requires investigation {1}",
+      "**Alert level** is a stricter site limit some pharmacies set from their own baseline; it is a local choice, not in the chapter",
+      "**Trend** results monthly by site, room, shift and organism",
+      [
+       "A rising number below the action level is an early warning",
+       "A repeated organism at one site points to a source",
+       "Clusters after a holiday or construction suggest a cause"
+      ],
+      "**Review** the data with the designated person on a schedule and document it {1, 3}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "title": "Action levels and worked examples",
+   "blocks": [
+    {
+     "h": "Recommended action levels {1}"
+    },
+    {
+     "table": {
+      "title": "Action levels",
+      "label": "ISO class",
+      "cols": [
+       "Air (CFU per m³)",
+       "Surface (CFU per contact plate)"
+      ],
+      "rows": [
+       {
+        "label": "ISO 5",
+        "cells": [
+         "More than 1",
+         "More than 3"
+        ]
+       },
+       {
+        "label": "ISO 7",
+        "cells": [
+         "More than 10",
+         "More than 5"
+        ]
+       },
+       {
+        "label": "ISO 8",
+        "cells": [
+         "More than 100",
+         "More than 50"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Confirm the numbers against the current official text before putting them in an SOP; USP revises the chapter {1}"
+     ]
+    },
+    {
+     "h": "CFU per m³ from an impaction sample"
+    },
+    {
+     "ul": [
+      "**Formula:** CFU per m³ = colonies counted ÷ sampled air volume in m³",
+      "**1,000 L of air = 1 m³**"
+     ]
+    },
+    {
+     "table": {
+      "title": "Worked example",
+      "label": "Worked example",
+      "cols": [
+       "Colonies on plate",
+       "Sample volume",
+       "CFU per m³",
+       "Against action level"
+      ],
+      "rows": [
+       {
+        "label": "Inside the PEC (ISO 5)",
+        "cells": [
+         "2",
+         "1,000 L",
+         "2",
+         "Over (more than 1); act"
+        ]
+       },
+       {
+        "label": "Buffer room (ISO 7)",
+        "cells": [
+         "6",
+         "1,000 L",
+         "6",
+         "Under (10 or less); record and trend"
+        ]
+       },
+       {
+        "label": "Anteroom (ISO 8)",
+        "cells": [
+         "120",
+         "1,000 L",
+         "120",
+         "Over (more than 100); act"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "==Action levels differ by class:== ISO 5 air tolerates at most 1 CFU per m³, ISO 7 at most 10, ISO 8 at most 100. The tighter the class, the lower the limit. {1}"
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A monthly 1,000 L impaction sample from the ISO 5 hood grows 2 colonies of Bacillus. The ISO 7 buffer room sample on the same day grows 6 colonies. What is the best interpretation?",
+      "options": [
+       "Both results are acceptable",
+       "The hood result exceeds its action level and needs investigation; the buffer room result does not",
+       "Only the buffer room result exceeds its action level",
+       "Both exceed their action levels",
+       "Neither result matters because counts are low"
+      ],
+      "a": 1,
+      "why": "ISO 5 action level is more than 1 CFU per m³ (2 exceeds it). ISO 7 is more than 10 CFU per m³ (6 does not). The hood result needs identification, a review of technique and cleaning, and resampling.",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "response",
+   "title": "Responding to an excursion",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Result over an action level",
+      "cite": [
+       1,
+       3,
+       13
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Result over action level"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Identify the organism",
+        "items": [
+         "At least to genus level",
+         "Keep the plate"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Organism of concern?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Escalate",
+        "items": [
+         "Quarantine CSPs since last pass",
+         "Tell designated person and prescribers"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Investigate and correct",
+        "items": [
+         "Cleaning, garbing, technique",
+         "Airflow, pressure, traffic",
+         "Re-clean with sporicidal"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Resample after cleaning"
+       },
+       {
+        "id": "g",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Resume when it passes",
+        "items": [
+         "Document and review the trend"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "caption": "Follow the facility SOP and regulator reporting rules. Mold, yeast, Gram-negative rods and coagulase-positive Staphylococcus deserve a prompt risk assessment even at low counts."
+     }
+    },
+    {
+     "h": "Investigation checklist {1, 3, 13}"
+    },
+    {
+     "ul": [
+      "**People**",
+      [
+       "Garbing and hand hygiene observed",
+       "Staff illness, rash or breaks in gloves",
+       "Gloved fingertip results"
+      ],
+      "**Process**",
+      [
+       "Cleaning agent, contact time and wipe technique",
+       "Materials entering the room without wiping",
+       "Work in the PEC: clutter, hands over first air"
+      ],
+      "**Place**",
+      [
+       "Pressure and airflow logs",
+       "HEPA integrity and the last certification report",
+       "Door use, construction nearby, leaks"
+      ],
+      "**Product**",
+      [
+       "List CSPs made since the last passing sample",
+       "Hold, quarantine or recall by risk",
+       "Tell the clinical team if any were given"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Never clean the area before sampling it again. ==Cleaning first destroys the evidence== and hides the source."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hazardous",
+   "title": "Hazardous-drug rooms",
+   "blocks": [
+    {
+     "h": "Differences from non-hazardous rooms {2, 4, 14, 15}"
+    },
+    {
+     "table": {
+      "title": "Feature",
+      "label": "Feature",
+      "cols": [
+       "Non-hazardous suite",
+       "Hazardous-drug suite"
+      ],
+      "rows": [
+       {
+        "label": "Pressure",
+        "cells": [
+         "Positive to adjacent areas (at least 0.02 inch WC)",
+         "Negative to adjacent areas (0.01 to 0.03 inch WC)"
+        ]
+       },
+       {
+        "label": "PEC",
+        "cells": [
+         "LAFW, BSC or CAI",
+         "C-PEC: BSC or CACI"
+        ]
+       },
+       {
+        "label": "Air",
+        "cells": [
+         "Recirculating or supply-based; at least 30 ACPH in ISO 7",
+         "Externally vented where possible; at least 30 ACPH"
+        ]
+       },
+       {
+        "label": "Extra monitoring",
+        "cells": [
+         "Viable air and surface sampling",
+         "Viable sampling plus periodic surface wipe sampling for drug residue"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Do not mix:** keep hazardous and non-hazardous compounding in separate rooms or PECs, as USP 800 directs {2}",
+      "**Wipe sampling** finds drug residue on surfaces; it guides cleaning and CSTD use, not product sterility {14, 15}",
+      "**Negative pressure** shows on a gauge as a minus number; a positive reading is a failure",
+      "**Staff** wear chemotherapy-tested double gloves and gown; see PEC page for details"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "The pressure gauge on a hazardous-drug buffer room reads +0.02 inch of water column to the adjacent corridor. What is the best action?",
+      "options": [
+       "Continue; positive pressure protects the product",
+       "Stop sterile hazardous-drug compounding, treat as a containment failure and call facilities and the designated person",
+       "Open the door to equalize pressure",
+       "Switch to a horizontal laminar airflow workbench",
+       "Reset the gauge to zero and continue"
+      ],
+      "a": 1,
+      "why": "Hazardous-drug rooms must be negative (0.01 to 0.03 inch water column) to adjacent areas so that drug particles do not escape. A positive reading means containment is lost. Stop and investigate.",
+      "cite": [
+       2,
+       4
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Pressure alarm or reversed pressure gauge",
+      "HVAC or power failure; HEPA fan stopped",
+      "Any action-level excursion or a spore-forming organism",
+      "Visible mold, water leak or ceiling damage",
+      "Torn gloves or a garb breach during compounding",
+      "Cluster of unexplained infections in patients given the same CSP lot"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "Stop compounding; close sashes and doors",
+      "Seal and label open CSPs; do not reuse them unless the SOP allows",
+      "Note the time, room and which CSPs are open or in progress",
+      "Call the designated person and the facilities or engineering on-call",
+      "Keep plates and logs; do not clean sampled sites",
+      "List CSPs made since the last good result"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Pressure or HVAC alarm",
+      "cite": [
+       1,
+       3
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Alarm: pressure loss or HVAC off"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Compounding in progress?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Stop and secure",
+        "items": [
+         "Seal open CSPs",
+         "Close doors and sashes"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Call facilities and designated person",
+        "items": [
+         "Record time and readings"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Pressure restored and verified?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Keep room closed",
+        "items": [
+         "Quarantine CSPs at risk",
+         "Escalate to pharmacy manager"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Re-clean, then restart",
+        "items": [
+         "Per SOP; document"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g",
+        "Yes"
+       ]
+      ],
+      "caption": "Restart after an HVAC outage follows the facility SOP: run time, cleaning and, if required, resampling."
+     }
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Bypassing a pressure alarm to finish one more bag",
+      "Holding a door open with a cart",
+      "Using the buffer room for storage because the shelves are full",
+      "Skipping the monthly sporicidal clean because of a busy rota",
+      "Leaving a hand-written pressure log blank",
+      "Giving an immediate-use CSP after more than 4 hours"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "An alarm is data. ==Stopping early costs a dose; ignoring it can cost a patient.== Document the stop time and who you called."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "At 02:30 the buffer room pressure alarm sounds while a pharmacist is mid-batch on an urgent antibiotic. What is the best next step?",
+      "options": [
+       "Silence the alarm and finish the batch",
+       "Stop, seal the open preparation, close doors and call the designated person and facilities",
+       "Move the preparation to the anteroom bench to finish",
+       "Finish the batch and extend the BUD",
+       "Switch off the HEPA fan to equalize pressure"
+      ],
+      "a": 1,
+      "why": "Loss of room pressure means the secondary engineering control has failed. Work stops, open products are secured per SOP and the right people are called. The PEC does not replace a working room.",
+      "cite": [
+       1,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence, guidelines and controversies",
+   "blocks": [
+    {
+     "h": "Key studies {5, 6, 7, 8, 11, 12, 13}"
+    },
+    {
+     "ul": [
+      "**Thomas 2005:** IV admixture contamination was lower in a class 1000 cleanroom than in a traditional site {6}",
+      "**Trissel 2007:** work practice changes altered contamination rates of compounded sterile preparations {7}",
+      "**Morris 2003:** a national survey showed wide variation in quality-assurance practice for compounded sterile preparations {8}",
+      "**Staes 2013:** reviewed outbreaks of health-care-associated infection traced to compounding pharmacies, 2000 to 2012 {13}",
+      "**Kainer 2012 and Smith 2013:** contaminated methylprednisolone from one compounding pharmacy caused a multistate fungal meningitis outbreak {11, 12}",
+      "**Tršan 2019 and 2020:** hospital pharmacy cleanroom studies of environmental monitoring and ATP bioluminescence for surface hygiene {9, 10}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Guideline anchors {1, 2, 3, 4, 5}"
+    },
+    {
+     "table": {
+      "title": "Source",
+      "label": "Source",
+      "cols": [
+       "Role"
+      ],
+      "rows": [
+       {
+        "label": "USP <797>",
+        "cells": [
+         "Sterile compounding: room classes, monitoring, action levels, BUD"
+        ]
+       },
+       {
+        "label": "USP <800>",
+        "cells": [
+         "Hazardous drugs: negative pressure, C-PEC, wipe sampling"
+        ]
+       },
+       {
+        "label": "ASHP guideline on compounding sterile preparations",
+        "cells": [
+         "Practice standard complementing USP 797"
+        ]
+       },
+       {
+        "label": "ASHP guideline on handling hazardous drugs",
+        "cells": [
+         "Controls, PPE, spill management"
+        ]
+       },
+       {
+        "label": "Kastango blueprint",
+        "cells": [
+         "Early practical roadmap for implementing USP 797"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Predictive value:** colony counts show a snapshot; low counts do not prove sterility of a CSP {1, 9}",
+      "**Passive versus active sampling:** impaction samples a known volume; settle plates are cheap but less quantitative",
+      "**ATP bioluminescence:** a rapid check of surface cleanliness being studied; it does not replace culture {10}",
+      "**Frequency and cost:** monthly sampling adds work; value depends on how the results are used and trended",
+      "**Rapid microbial methods:** promise faster results but are not a chapter requirement"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "==Monitoring does not make a room clean.== It checks that cleaning, garbing, airflow and technique are working."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "ISO 5 particle limit (≥ 0.5 µm)",
+        "3,520 per m³; inside the PEC"
+       ],
+       [
+        "ISO 7 particle limit",
+        "352,000 per m³; buffer room"
+       ],
+       [
+        "ISO 8 particle limit",
+        "3,520,000 per m³; anteroom or support area"
+       ],
+       [
+        "ISO 7 air changes",
+        "At least 30 ACPH"
+       ],
+       [
+        "ACPH formula",
+        "Airflow cfm × 60 ÷ room volume in ft³"
+       ],
+       [
+        "Buffer to anteroom pressure",
+        "Positive, at least 0.02 inch WC"
+       ],
+       [
+        "Hazardous-drug room pressure",
+        "Negative, 0.01 to 0.03 inch WC"
+       ],
+       [
+        "Certification interval",
+        "At least every 6 months and after repair or relocation"
+       ],
+       [
+        "Viable air and surface sampling",
+        "At least monthly"
+       ],
+       [
+        "Air action levels (CFU per m³)",
+        "ISO 5 more than 1; ISO 7 more than 10; ISO 8 more than 100"
+       ],
+       [
+        "Surface action levels (CFU per plate)",
+        "ISO 5 more than 3; ISO 7 more than 5; ISO 8 more than 50"
+       ],
+       [
+        "Category 2 CSP in an SCA",
+        "Not allowed; use a cleanroom suite"
+       ],
+       [
+        "Pressure alarm during compounding",
+        "Stop, secure open CSPs, call designated person"
+       ],
+       [
+        "1,000 L impaction volume",
+        "Equals 1 m³; colonies equal CFU per m³"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**Higher ISO number** means a less clean room; ISO 5 is the hood, ISO 7 the buffer room {1}",
+      "**Air flows** from the cleanest to the least clean space; positive pressure to adjoining areas except hazardous-drug rooms {1, 2}",
+      "**ACPH** = cfm × 60 ÷ room volume {1}",
+      "**Viable monitoring** is at least monthly; particle counting and certification at least every 6 months {1}",
+      "**Action levels** are tightest for ISO 5 and looser for ISO 7 and 8 {1}",
+      "**Over an action level:** identify the organism, investigate, review CSPs already made, resample {1, 3}",
+      "**Hazardous drugs:** negative pressure and a C-PEC; never mix with non-hazardous work {2, 4}",
+      "**Category 1** CSPs may be made in an SCA; Category 2 and 3 need a cleanroom suite {1}",
+      "**Related pages:** [[sterile compounding USP 797|sterile compounding USP 797]], [[primary engineering controls for compounding|primary engineering controls for compounding]], [[environmental cleaning and disinfection|environmental cleaning and disinfection]]"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "United States Pharmacopeia. General chapter <797> Pharmaceutical compounding: sterile preparations. *USP-NF*. 2023 revision.",
+   "doi": "10.31003/uspnf_m99925_08_01",
+   "title": "USP <797> sterile compounding",
+   "source": "USP-NF · 2023"
+  },
+  {
+   "text": "United States Pharmacopeia. General chapter <800> Hazardous drugs: handling in healthcare settings. *USP-NF*.",
+   "doi": "10.31003/uspnf_m7808_07_01",
+   "title": "USP <800> hazardous drugs",
+   "source": "USP-NF"
+  },
+  {
+   "text": "American Society of Health-System Pharmacists. ASHP guidelines on compounding sterile preparations. *Am J Health Syst Pharm*. 2014;71:145-66.",
+   "doi": "10.2146/sp140001",
+   "title": "ASHP guidelines on compounding sterile preparations",
+   "source": "Am J Health Syst Pharm · 2014"
+  },
+  {
+   "text": "Power LA, Coyne JW. ASHP guidelines on handling hazardous drugs. *Am J Health Syst Pharm*. 2018;75:1996-2031.",
+   "doi": "10.2146/ajhp180564",
+   "title": "ASHP guidelines on handling hazardous drugs",
+   "source": "Am J Health Syst Pharm · 2018"
+  },
+  {
+   "text": "Kastango ES. Blueprint for implementing USP chapter 797 for compounding sterile preparations. *Am J Health Syst Pharm*. 2005;62:1271-88.",
+   "doi": "10.1093/ajhp/62.12.1271",
+   "title": "Blueprint for implementing USP 797",
+   "source": "Am J Health Syst Pharm · 2005"
+  },
+  {
+   "text": "Thomas M, Sanborn MD, Couldry R. I.V. admixture contamination rates: traditional practice site versus a class 1000 cleanroom. *Am J Health Syst Pharm*. 2005;62:2386-92.",
+   "doi": "10.2146/ajhp050078",
+   "title": "IV admixture contamination, cleanroom vs traditional",
+   "source": "Am J Health Syst Pharm · 2005"
+  },
+  {
+   "text": "Trissel LA, Gentempo JA, Saenz LM, Woodard M. Effect of two work practice changes on the microbial contamination rates of pharmacy-compounded sterile preparations. *Am J Health Syst Pharm*. 2007;64:837-41.",
+   "doi": "10.2146/060199",
+   "title": "Work practice changes and contamination rates",
+   "source": "Am J Health Syst Pharm · 2007"
+  },
+  {
+   "text": "Morris AP, Schneider PJ, Pedersen CA, Mirtallo JM. National survey of quality assurance activities for pharmacy-compounded sterile preparations. *Am J Health Syst Pharm*. 2003;60:2567-76.",
+   "doi": "10.1093/ajhp/60.24.2567",
+   "title": "National survey of QA for compounded sterile preparations",
+   "source": "Am J Health Syst Pharm · 2003"
+  },
+  {
+   "text": "Tršan M, Seme K, Srčič S. The environmental monitoring in hospital pharmacy cleanroom and microbiota catalogue preparation. *Saudi Pharm J*. 2019;27:455-62.",
+   "doi": "10.1016/j.jsps.2019.01.007",
+   "title": "Environmental monitoring in hospital pharmacy cleanroom",
+   "source": "Saudi Pharm J · 2019"
+  },
+  {
+   "text": "Tršan M, Vehovc M, Seme K, Srčič S. Evaluation of ATP bioluminescence for monitoring surface hygiene in a hospital pharmacy cleanroom. *J Microbiol Methods*. 2020;168:105785.",
+   "doi": "10.1016/j.mimet.2019.105785",
+   "title": "ATP bioluminescence in a pharmacy cleanroom",
+   "source": "J Microbiol Methods · 2020"
+  },
+  {
+   "text": "Kainer MA, Reagan DR, Nguyen DB, et al. Fungal infections associated with contaminated methylprednisolone in Tennessee. *N Engl J Med*. 2012;367:2194-203.",
+   "doi": "10.1056/NEJMoa1212972",
+   "title": "Contaminated methylprednisolone, Tennessee",
+   "source": "N Engl J Med · 2012"
+  },
+  {
+   "text": "Smith RM, Schaefer MK, Kainer MA, et al. Fungal infections associated with contaminated methylprednisolone injections. *N Engl J Med*. 2013;369:1598-609.",
+   "doi": "10.1056/NEJMoa1213978",
+   "title": "Contaminated methylprednisolone injections",
+   "source": "N Engl J Med · 2013"
+  },
+  {
+   "text": "Staes C, Jacobs J, Mayer J, Allen J. Description of outbreaks of health-care-associated infections related to compounding pharmacies, 2000-12. *Am J Health Syst Pharm*. 2013;70:1301-12.",
+   "doi": "10.2146/ajhp130049",
+   "title": "Outbreaks related to compounding pharmacies 2000-12",
+   "source": "Am J Health Syst Pharm · 2013"
+  },
+  {
+   "text": "Connor TH, DeBord DG, Pretty JR, et al. Evaluation of antineoplastic drug exposure of health care workers at three university-based US cancer centers. *J Occup Environ Med*. 2010;52:1019-27.",
+   "doi": "10.1097/jom.0b013e3181f72b63",
+   "title": "Antineoplastic drug exposure of health care workers",
+   "source": "J Occup Environ Med · 2010"
+  },
+  {
+   "text": "Sessink PJM, Trahan J, Coyne JW. Reduction in surface contamination with cyclophosphamide in 30 US hospital pharmacies following implementation of a closed-system drug transfer device. *Hosp Pharm*. 2013;48:204-12.",
+   "doi": "10.1310/hpj4803-204",
+   "title": "CSTD and cyclophosphamide surface contamination",
+   "source": "Hosp Pharm · 2013"
+  },
+  {
+   "text": "National Institute for Occupational Safety and Health. NIOSH list of hazardous drugs in healthcare settings, 2024.",
+   "doi": "10.26616/nioshpub2025103",
+   "title": "NIOSH hazardous drug list",
+   "source": "NIOSH · 2024"
+  }
+ ],
+ "glossary": {
+  "iso class": [
+   "ISO class",
+   "Air cleanliness class set by the maximum number of particles per cubic metre (ISO 14644-1).",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "hepa filter": [
+   "HEPA filter",
+   "High-efficiency particulate air filter; removes at least 99.97% of 0.3 micrometre particles.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "acph": [
+   "Air changes per hour (ACPH)",
+   "Number of times per hour the room air volume is replaced with filtered air.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "pressure differential": [
+   "Pressure differential",
+   "Pressure difference between adjoining rooms, in inches of water column; sets the direction of air flow.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "cleanroom suite": [
+   "Cleanroom suite",
+   "Anteroom plus buffer room built to a classified standard for Category 2 and 3 CSPs.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "segregated compounding area": [
+   "Segregated compounding area (SCA)",
+   "Defined area with a PEC but no ISO room class; Category 1 CSPs only.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "buffer room": [
+   "Buffer room",
+   "ISO 7 room that holds the primary engineering control.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "anteroom": [
+   "Anteroom",
+   "Room for hand hygiene, garbing and staging before the buffer room.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "cfu": [
+   "Colony-forming unit (CFU)",
+   "One visible microbial colony on culture media; the unit of viable counts.",
+   "Microbiology › Laboratory methods"
+  ],
+  "action level": [
+   "Action level",
+   "Colony count above which the compounder must investigate and act.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "impaction sampling": [
+   "Impaction air sampling",
+   "Active air sampling that draws a measured volume of air onto agar to count viable particles.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "contact plate": [
+   "Contact plate",
+   "Agar plate pressed onto a surface to count viable organisms in CFU per plate.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "gloved fingertip sampling": [
+   "Gloved fingertip and thumb sampling",
+   "Agar sampling of gloved fingertips to show aseptic technique and hand hygiene.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "media-fill test": [
+   "Media-fill test",
+   "Growth-medium simulation of compounding that tests aseptic technique.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "c-pec": [
+   "Containment PEC (C-PEC)",
+   "Biological safety cabinet or isolator designed to contain hazardous drugs.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "sterile compounding usp 797": [
+   "Sterile compounding USP 797",
+   "Pharmacy page on the chapter that governs compounded sterile preparations.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "primary engineering controls for compounding": [
+   "Primary engineering controls for compounding",
+   "Pharmacy page on hoods, isolators and BSCs.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "environmental cleaning and disinfection": [
+   "Environmental cleaning and disinfection",
+   "Page on cleaning agents, contact time and routines.",
+   "Infection control › Cleaning"
+  ],
+  "sterile compounding usp 797 bud": [
+   "Beyond-use date (BUD)",
+   "Date or hour after which a CSP must not be used.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "sporicidal agent": [
+   "Sporicidal agent",
+   "Disinfectant that kills bacterial spores and mold; used at least monthly in cleanrooms.",
+   "Pharmacy › Compounding and sterile products"
+  ]
+ }
+}

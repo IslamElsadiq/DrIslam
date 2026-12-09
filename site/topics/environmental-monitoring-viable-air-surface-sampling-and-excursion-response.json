@@ -1,0 +1,568 @@
+{
+  "title": "Environmental monitoring: viable air, surface sampling, and excursion response",
+  "aliases": [
+    "Cleanroom environmental monitoring",
+    "Viable air sampling",
+    "Surface sampling",
+    "RODAC plates",
+    "USP 797 action levels",
+    "Cleanroom excursion response"
+  ],
+  "category": [
+    "Pharmacy",
+    "Compounding and sterile preparations"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Environmental monitoring|env_mon]] (EM) verifies that sterile compounding cleanrooms maintain a microbiological state of control through scheduled [[viable air sampling|viable_air]] and [[surface sampling|surface_samp]] across ISO Class 5, 7, and 8 zones {1, 4}."
+        },
+        {
+          "p": "Under USP General Chapter <797>, active volumetric air sampling (≥ 1,000 L per location) is performed at least every 6 months (monthly for Category 3), while surface sampling using contact plates or swabs with neutralizing agar is performed at least monthly (weekly for Category 3) {1, 4}."
+        },
+        {
+          "p": "Any recovery exceeding ISO-specific [[action levels|action_level]]—or recovery of high-risk organisms such as filamentous fungi, Gram-negative rods, or spore-forming bacilli—requires ==genus-level identification==, root-cause investigation, sporicidal remediation, and repeat sampling to confirm return to control {1, 2, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "Environmental Monitoring",
+            "nodes": [
+              {
+                "t": "Sampling Plan",
+                "s": "plan",
+                "c": [
+                  "Risk-based site map",
+                  "Dynamic operating state",
+                  "Cat 1/2 vs Cat 3 cadence"
+                ]
+              },
+              {
+                "t": "Viable Air Sampling",
+                "s": "air",
+                "c": [
+                  "Active impaction ≥ 1,000 L",
+                  "Passive settle plates (no)",
+                  "TSA / MEA dual incubation"
+                ]
+              },
+              {
+                "t": "Surface Sampling",
+                "s": "surface",
+                "c": [
+                  "RODAC contact plates",
+                  "Swabs for irregular areas",
+                  "Polysorbate 80 + lecithin"
+                ]
+              },
+              {
+                "t": "Action Levels",
+                "s": "levels",
+                "c": [
+                  "ISO 5: Air > 1, Surf > 3",
+                  "ISO 7: Air > 10, Surf > 5",
+                  "ISO 8: Air > 100, Surf > 50"
+                ]
+              },
+              {
+                "t": "Excursion Response",
+                "s": "excursion",
+                "c": [
+                  "ID to genus level",
+                  "Root-cause & sporicidal",
+                  "Resample to verify fix"
+                ]
+              },
+              {
+                "t": "Trending & Rapid EM",
+                "s": "trending",
+                "c": [
+                  "Track drift before OOS",
+                  "Contamination rate (USP 1116)",
+                  "Biofluorescent counters"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "Risk-based environmental monitoring plan and frequency",
+      "blocks": [
+        {
+          "ul": [
+            "**Written sampling map:** Every facility must maintain a floor-plan diagram identifying exact air and surface sampling locations in each PEC (ISO 5), buffer room (ISO 7), anteroom (ISO 8 or 7), pass-through, and SCA, targeting high-touch and worst-case airflow zones {1, 4}.",
+            "**Dynamic conditions:** Perform EM during active compounding or immediately after compounding (before routine cleaning) to capture realistic personnel-shed bioburden rather than artificially clean idle rooms {1, 4}.",
+            "**Minimum USP <797> sampling frequencies**",
+            [
+              "**Category 1 and Category 2 CSPs:** Viable air sampling ==at least every 6 months== (typically paired with certification); surface sampling ==at least monthly== {1}.",
+              "**Category 3 CSPs:** Viable air sampling ==at least monthly==; surface sampling ==at least weekly== (and after each batch for certain workflows) {1}.",
+              "**Event-driven sampling:** Mandatory after facility renovations, HVAC failures, water leaks, or excursions {1, 5}."
+            ]
+          ]
+        },
+        {
+          "ul": [
+            "**Biological rationale for dual-media/dual-temperature incubation:** General-purpose tryptic soy agar (TSA) at 30–35 °C for 48–72 h favors human skin and environmental bacteria, whereas malt extract agar (MEA) or Sabouraud dextrose agar (or secondary TSA incubation at 20–25 °C for 5–7 days) recovers slower-growing yeasts and filamentous molds {1, 4}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air",
+      "title": "Viable air sampling methodology",
+      "blocks": [
+        {
+          "ul": [
+            "**Active volumetric impaction (required):** A calibrated impaction air sampler draws a measured air volume (==≥ 1,000 L per location==) through a perforated sieve or slit onto an agar plate; results are reported as colony-forming units per cubic meter (`CFU/m³`) {1, 4}.",
+            "**Passive settle plates (insufficient alone):** Open agar plates exposed to gravity settling cannot quantify air volume and are ==not acceptable as a standalone substitute== for active volumetric air sampling under USP <797> (though used alongside active sampling in EU GMP Annex 1) {1}.",
+            "**Sampler hygiene and calibration:** Disinfect the sampler head with sterile 70% isopropyl alcohol (IPA) before entering the PEC; calibrate airflow rate per manufacturer schedule to avoid under-sampling {1, 4}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Active volumetric air samplers pull ≥ 1,000 L (1 m³) of air across an agar surface so counts map directly to CFU/m³ action levels. Passive settle plates rely on gravity alone and fail USP <797> requirements if used by themselves {1, 4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Surface sampling methodology and disinfectant neutralization",
+      "blocks": [
+        {
+          "ul": [
+            "**Contact plates (RODAC):** Convex 55 mm agar plates (24–30 cm² surface area) pressed gently onto flat surfaces (PEC work deck, staging counter, pass-through floor, buffer room cart) without twisting or sliding {1, 4}.",
+            "**Sterile swabs:** Used for irregular, curved, or recessed surfaces (door handles, IV pole hooks, isolator glove sleeves, keypad seams) over a defined 25 cm² template {1}.",
+            "**Neutralizing agents (critical):** Surface sampling media ==must contain neutralizers==—typically ==lecithin and polysorbate 80==—to inactivate residual quaternary ammonium compounds, alcohol, or sporicidal agents on the surface and prevent false-negative growth suppression {1, 4}.",
+            "**Post-sampling cleanup:** Immediately wipe sampled surfaces with sterile 70% IPA (or sporicidal agent if indicated) after pressing the contact plate to remove nutrient agar residue that would otherwise feed microbial growth {1}."
+          ]
+        },
+        {
+          "ul": [
+            "**Intern/pharmacist sampling technique check:** Always sample **before** routine end-of-shift cleaning (never right after spraying peracetic acid/bleach), wear sterile gloves, avoid touching the agar dome, and wipe off agar residue with sterile 70% IPA immediately afterward {1}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "levels",
+      "title": "USP <797> action levels for viable air and surface sampling",
+      "blocks": [
+        {
+          "table": {
+            "title": "USP <797> microbial action levels by ISO classification",
+            "label": "ISO Class",
+            "cols": [
+              "Viable air action level (CFU/m³)",
+              "Surface sampling action level (CFU/plate or swab)",
+              "Typical facility locations"
+            ],
+            "rows": [
+              {
+                "label": "ISO Class 5",
+                "cells": [
+                  "==> 1==",
+                  "==> 3==",
+                  "PEC work surface, interior walls, staging deck {1}"
+                ]
+              },
+              {
+                "label": "ISO Class 7",
+                "cells": [
+                  "==> 10==",
+                  "==> 5==",
+                  "Buffer room counters, carts, pass-throughs, HD anteroom {1}"
+                ]
+              },
+              {
+                "label": "ISO Class 8",
+                "cells": [
+                  "==> 100==",
+                  "==> 50==",
+                  "Non-HD anteroom counters, clean-side garbing area {1}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Alert levels vs action levels:** Facilities should also establish lower internal **alert levels** (e.g., 50% of the action level or any growth in ISO Class 5) to trigger early trend review before a formal action-level excursion occurs {2, 4}."
+          ]
+        },
+        {
+          "ul": [
+            "**Clinical & risk prioritization:** Even a single colony (1 CFU) of *Aspergillus* or *Pseudomonas* in an ISO Class 5 PEC warrants immediate investigation and sporicidal remediation, regardless of whether the numerical surface threshold (> 3 CFU) was crossed {1, 2}."
+          ],
+          "lv": [
+            "ck",
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "excursion",
+      "title": "Excursion investigation and remediation workflow",
+      "blocks": [
+        {
+          "flow": {
+            "title": "Cleanroom viable environmental monitoring excursion response",
+            "cols": 3,
+            "nodes": [
+              {
+                "id": "e1",
+                "r": 1,
+                "c": 1,
+                "w": 3,
+                "k": "warn",
+                "t": "Viable air or surface count exceeds USP <797> action level",
+                "items": [
+                  "Or high-risk mold / Gram-negative rod recovered in ISO 5"
+                ]
+              },
+              {
+                "id": "e2",
+                "r": 2,
+                "c": 1,
+                "w": 2,
+                "k": "test",
+                "t": "Identify isolate to genus level",
+                "items": [
+                  "Skin flora vs waterborne vs fungal spores"
+                ]
+              },
+              {
+                "id": "e3",
+                "r": 2,
+                "c": 3,
+                "k": "tx",
+                "t": "Assess patient & CSP risk",
+                "items": [
+                  "Evaluate impacted batches & PEC use"
+                ]
+              },
+              {
+                "id": "e4",
+                "r": 3,
+                "c": 1,
+                "w": 3,
+                "k": "tx",
+                "t": "Root-cause investigation & CAPA",
+                "items": [
+                  "Audit cleaning logs, HVAC/ΔP, garbing, & supply staging",
+                  "Perform thorough cleaning + EPA-registered sporicidal disinfection"
+                ]
+              },
+              {
+                "id": "e5",
+                "r": 4,
+                "c": 1,
+                "w": 3,
+                "k": "test",
+                "t": "Repeat viable air and/or surface sampling of affected area"
+              },
+              {
+                "id": "e6",
+                "r": 5,
+                "c": 1,
+                "w": 1,
+                "k": "ok",
+                "t": "Repeat EM within limits",
+                "items": [
+                  "Document CAPA closure & resume normal monitoring"
+                ]
+              },
+              {
+                "id": "e7",
+                "r": 5,
+                "c": 2,
+                "w": 2,
+                "k": "stop",
+                "t": "Persistent excursion",
+                "items": [
+                  "Escalate to microbiologist/certifier; halt PEC/room use until resolved"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "e1",
+                "e2"
+              ],
+              [
+                "e1",
+                "e3"
+              ],
+              [
+                "e2",
+                "e4"
+              ],
+              [
+                "e3",
+                "e4"
+              ],
+              [
+                "e4",
+                "e5"
+              ],
+              [
+                "e5",
+                "e6",
+                "Pass"
+              ],
+              [
+                "e5",
+                "e7",
+                "Fail"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              5
+            ],
+            "caption": "Structured root-cause investigation, genus-level identification, sporicidal remediation, and verification resampling following an environmental monitoring excursion {1, 2, 5}."
+          }
+        },
+        {
+          "ul": [
+            "**Linking organism genus to root cause**",
+            [
+              "**Coagulase-negative *Staphylococcus*, *Micrococcus*, *Corynebacterium*:** Human skin/respiratory flora → audit garbing, hand hygiene, mask fit, and aseptic behavior {1, 4}.",
+              "***Bacillus* spp.:** Spore-forming environmental bacteria → cardboard/unwiped supplies entering buffer room, inadequate sporicidal agent dwell time {1, 5}.",
+              "***Pseudomonas*, *Burkholderia*, *Stenotrophomonas*:** Waterborne Gram-negative rods → sink splash, wet mops, standing water, or contaminated non-sterile cleaning water {1}.",
+              "***Aspergillus*, *Penicillium*, *Cladosporium*:** Filamentous fungi/molds → HVAC/HEPA leak, high humidity (> 60%), ceiling moisture, or porous surfaces {1, 5}."
+            ]
+          ]
+        },
+        {
+          "ul": [
+            "**Resident CAPA review:** Verify that remediation uses an **EPA-registered sporicidal disinfectant** with full manufacturer-specified wet contact time (often 3–10 minutes) rather than 70% IPA alone, because alcohol has zero sporicidal activity against *Bacillus* or fungal spores {1, 5}."
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call escalation:** If an evening lab alert reports mold (*Aspergillus* spp.) on an ISO Class 5 PEC surface plate, immediately take that PEC out of service, notify the designated compounding pharmacist, arrange sporicidal deep-cleaning and engineering humidity/HEPA check, and shift urgent compounding to an unaffected certified PEC {1, 5}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call trap: 70% isopropyl alcohol is NOT sporicidal. Treating a *Bacillus* or mold excursion with extra IPA wipes will fail repeat sampling—an EPA-registered sporicidal agent (e.g., hydrogen peroxide/peracetic acid or sodium hypochlorite) with full wet contact time is mandatory {1, 5}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "trending",
+      "title": "Statistical trending and rapid environmental monitoring",
+      "blocks": [
+        {
+          "ul": [
+            "**Contamination recovery rate (CRR, USP <1116>):** Because low-count cleanroom CFU data follow non-normal zero-inflated distributions, tracking the percentage of samples with any microbial recovery over rolling time windows detects gradual environmental drift earlier than isolated action-level breaches {2}.",
+            "**Statistical excursion trending:** Control-chart and Poisson/negative-binomial trending methods identify subtle upward shifts in viable counts across seasons, staffing changes, or disinfectant rotations before out-of-specification failures occur {2}.",
+            "**Biofluorescent particle counters (BFPC):** Real-time laser-induced fluorescence instruments detect airborne viable biological particles instantaneously during root-cause investigations, eliminating the 2–7 day culture delay when pinpointing transient contamination sources {3}."
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant quality strategy:** Combine compendial culture-based EM with rolling contamination recovery rate (CRR) dashboards and, for complex investigations or high-volume 503B suites, deploy biofluorescent particle counting to correlate real-time personnel movements or door openings with biological shedding events {2, 3}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Three consecutive monthly buffer room surface plates showing 2, 3, and 4 CFU are all technically below the ISO 7 action level (> 5 CFU), yet they reveal a clear upward drift. Proactive trend analysis catches cleaning or HVAC degradation before a compliance failure occurs {2}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "ISO Class 5 viable air and surface action levels",
+                "Air: > 1 CFU/m³; Surface: > 3 CFU/plate {1}"
+              ],
+              [
+                "ISO Class 7 viable air and surface action levels",
+                "Air: > 10 CFU/m³; Surface: > 5 CFU/plate {1}"
+              ],
+              [
+                "ISO Class 8 viable air and surface action levels",
+                "Air: > 100 CFU/m³; Surface: > 50 CFU/plate {1}"
+              ],
+              [
+                "Minimum active viable air sample volume per location",
+                "≥ 1,000 L (1 m³) via volumetric impaction sampler {1, 4}"
+              ],
+              [
+                "Required additives in surface contact plates (RODAC)",
+                "Disinfectant neutralizers (lecithin + polysorbate 80) {1, 4}"
+              ],
+              [
+                "Organism genus pointing to cardboard/sporicidal failure",
+                "*Bacillus* spp. (bacterial spores resistant to 70% IPA) {1, 5}"
+              ]
+            ],
+            "cite": [
+              1,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^USP <797> viable air action levels^^ are > 1 (ISO 5), > 10 (ISO 7), and > 100 (ISO 8) CFU/m³ {1}.",
+            "^^USP <797> surface action levels^^ are > 3 (ISO 5), > 5 (ISO 7), and > 50 (ISO 8) CFU/plate {1}.",
+            "^^RODAC contact plates must contain neutralizing agents^^ (lecithin and polysorbate 80) and surfaces must be wiped with sterile 70% IPA afterward {1, 4}.",
+            "^^Any action-level excursion requires genus-level identification^^, root-cause investigation, sporicidal cleaning, and repeat sampling {1, 2, 5}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "Monthly surface sampling of an ISO Class 7 buffer room staging counter yields 8 CFU of *Bacillus* species on a RODAC plate. Which combination of root cause and corrective action is most appropriate?",
+            "options": [
+              "Normal skin flora below the ISO 7 limit; no action required",
+              "Spore-forming organism exceeding the ISO 7 surface action level (> 5 CFU); audit supply transfer/cardboard exclusion, apply an EPA-registered sporicidal agent with full wet dwell time, and resample",
+              "Waterborne organism; wipe the counter twice with 70% isopropyl alcohol and resume normal monthly schedule",
+              "Lab artifact; discard the result and wait until the next 6-month certification"
+            ],
+            "a": 1,
+            "why": "8 CFU exceeds the ISO Class 7 surface action level (> 5 CFU). *Bacillus* spp. are spore-forming bacteria commonly tracked in on outer packaging or cardboard; 70% IPA does not kill spores, so an EPA-registered sporicidal disinfectant with full contact time, root-cause remediation, and repeat sampling are required.",
+            "cite": [
+              1,
+              5
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A pharmacy proposes replacing its semiannual active volumetric air sampling with 4-hour passive settle plates inside its ISO Class 5 LAFW and ISO Class 7 buffer room to save equipment calibration costs. How should the designated compounding pharmacist respond?",
+            "options": [
+              "Approve the change because settle plates are equivalent to 1,000 L active sampling",
+              "Reject the change because USP <797> requires active volumetric impaction air sampling (≥ 1,000 L) to quantify CFU/m³",
+              "Approve for the ISO Class 7 buffer room only",
+              "Approve only if Malt Extract Agar is used instead of Tryptic Soy Agar"
+            ],
+            "a": 1,
+            "why": "Passive settle plates only capture particles settling by gravity and cannot measure a defined volume of air (CFU/m³). USP <797> requires active volumetric impaction air sampling of at least 1,000 L per location.",
+            "cite": [
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: When evaluating surface sampling media, confirm the Certificate of Analysis includes growth promotion testing AND disinfectant neutralization (lecithin/polysorbate 80). Without neutralizers, residual quaternary ammonium or sporicidal film on cleanroom decks produces falsely reassuring 0 CFU plates {1, 4}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "American Society of Health-System Pharmacists. ASHP Guidelines on Compounding Sterile Preparations. *Am J Health-Syst Pharm*. 2014;71(2):145–166.",
+      "doi": "10.2146/sp140001",
+      "title": "ASHP Guidelines on Compounding Sterile Preparations",
+      "source": "Am J Health-Syst Pharm · 2014"
+    },
+    {
+      "text": "Gurijala KR, Barnett A. Statistical method for trending of excursions in clean room microbiological monitoring data. *PDA J Pharm Sci Technol*. 2021;75(5):431–444.",
+      "doi": "10.5731/pdajpst.2020.011791",
+      "title": "Statistical Trending of Cleanroom EM Excursions",
+      "source": "PDA J Pharm Sci Technol · 2021"
+    },
+    {
+      "text": "Prasad A, Villari P. Practical applications of biofluorescent particle counting in environmental monitoring investigations. *PDA J Pharm Sci Technol*. 2020;74(3):358–369.",
+      "doi": "10.5731/pdajpst.2019.009969",
+      "title": "Biofluorescent Particle Counting in EM Investigations",
+      "source": "PDA J Pharm Sci Technol · 2020"
+    },
+    {
+      "text": "Kastango ES. Blueprint for implementing USP chapter 797 for compounding sterile preparations. *Am J Health-Syst Pharm*. 2005;62(12):1271–1288.",
+      "doi": "10.1093/ajhp/62.12.1271",
+      "title": "Blueprint for Implementing USP Chapter 797",
+      "source": "Am J Health-Syst Pharm · 2005"
+    },
+    {
+      "text": "Kastango ES. Compounding USP <797>: inspection, regulation, and oversight of sterile compounding pharmacies. *JPEN J Parenter Enteral Nutr*. 2012;36(2 Suppl):38S–39S.",
+      "doi": "10.1177/0148607111434779",
+      "title": "Compounding USP <797>: Inspection, Regulation, and Oversight",
+      "source": "JPEN · 2012"
+    }
+  ],
+  "glossary": {
+    "env_mon": [
+      "Environmental monitoring (EM)",
+      "Scheduled microbiological and physical surveillance of cleanroom air and surfaces to verify a state of control.",
+      "Pharmacy › Sterile Compounding"
+    ],
+    "viable_air": [
+      "Viable air sampling",
+      "Active volumetric impaction sampling (≥ 1,000 L) of airborne microorganisms onto nutrient agar reported as CFU/m³.",
+      "Pharmacy › Sterile Compounding"
+    ],
+    "surface_samp": [
+      "Surface sampling",
+      "Recovery of microorganisms from cleanroom surfaces using neutralizing RODAC contact plates or sterile swabs.",
+      "Pharmacy › Sterile Compounding"
+    ],
+    "action_level": [
+      "Action level",
+      "Compendial microbial count threshold (CFU) that triggers mandatory genus-level identification, root-cause investigation, remediation, and resampling.",
+      "Pharmacy › Sterile Compounding"
+    ],
+    "rodac": [
+      "RODAC contact plate",
+      "Replicate Organism Detection and Counting agar plate with a convex meniscus containing disinfectant neutralizers for flat-surface sampling.",
+      "Pharmacy › Sterile Compounding"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy topic covering viable air sampling, RODAC surface sampling, USP <797> action levels, excursion CAPA response, and statistical EM trending."
+    }
+  ]
+}

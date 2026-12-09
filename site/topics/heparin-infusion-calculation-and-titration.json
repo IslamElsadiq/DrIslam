@@ -1,0 +1,1397 @@
+{
+ "title": "Heparin infusion calculation and titration",
+ "category": [
+  "Nursing",
+  "Medication administration and dosage calculation"
+ ],
+ "aliases": [
+  "heparin drip",
+  "UFH infusion",
+  "heparin nomogram",
+  "aPTT titration"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "An **intravenous [[unfractionated heparin|ufh]] infusion** is a fast-acting anticoagulant given as a bolus followed by a continuous rate that is adjusted to blood tests. Doses are weight-based and written in units, not mg {1, 2}."
+    },
+    {
+     "p": "Heparin binds antithrombin and blocks clotting factors Xa and IIa. The effect is quick to start and quick to fade, which makes it easy to titrate and easy to over- or under-dose {1, 9}."
+    },
+    {
+     "p": "The nurse calculates or checks the bolus (units) and the rate (units/h and mL/h), confirms the bag concentration, sends the timed aPTT or anti-Xa, adjusts the rate by the protocol and watches for bleeding, a falling platelet count and high potassium {1, 15}."
+    },
+    {
+     "p": "Heparin is a high-alert drug. Errors come from unit confusion, wrong vial strength and skipped double checks, so every step has a safety check {16, 17}."
+    },
+    {
+     "mindmap": {
+      "root": "Heparin infusion",
+      "nodes": [
+       {
+        "t": "How it works",
+        "s": "mechanism",
+        "c": [
+         "Antithrombin binds Xa and IIa",
+         "Short half-life"
+        ]
+       },
+       {
+        "t": "When to use",
+        "s": "indications",
+        "c": [
+         "VTE, ACS, mechanical devices",
+         "Check bleeding risk first"
+        ]
+       },
+       {
+        "t": "Calculations",
+        "s": "calculations",
+        "c": [
+         "Units/kg to units/h",
+         "units/h to mL/h"
+        ]
+       },
+       {
+        "t": "Titration",
+        "s": "titration",
+        "c": [
+         "Nomogram by aPTT or anti-Xa",
+         "Rebolus, hold, change rate"
+        ]
+       },
+       {
+        "t": "Monitoring",
+        "s": "monitoring",
+        "c": [
+         "Timed labs, platelets, K+",
+         "Bleeding checks"
+        ]
+       },
+       {
+        "t": "Safety",
+        "s": "safety",
+        "c": [
+         "Double checks, pump library",
+         "Units not U"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "Stop, bleeding, protamine",
+         "HIT"
+        ]
+       },
+       {
+        "t": "Rapid and exam",
+        "s": "rapid",
+        "c": [
+         "Key numbers",
+         "Practice questions"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "title": "How heparin works",
+   "blocks": [
+    {
+     "h": "Mechanism {1, 9}"
+    },
+    {
+     "ul": [
+      "**Antithrombin:** heparin binds this natural inhibitor and speeds its action 1,000-fold or more",
+      "**Factor Xa and thrombin (IIa)** are inactivated; the long chains inhibit both",
+      "**Half-life:** about 1 to 1.5 hours at therapeutic doses; effect wears off within hours of stopping",
+      "**Binding to proteins and cells** makes the response vary between patients, so levels must be checked",
+      "**Route:** IV or subcutaneous; not absorbed by mouth"
+     ]
+    },
+    {
+     "ul": [
+      "A high dose saturates clearance, so the half-life lengthens as the dose goes up {9}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "**Not a thrombolytic:** heparin stops clots growing; the body dissolves existing clots over time",
+      "**No effect on platelets directly**, but heparin can cause immune thrombocytopenia (HIT) {5}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Heparin is dosed in units because it is a mixture of chains; mg of heparin do not equal a fixed activity."
+     }
+    }
+   ]
+  },
+  {
+   "id": "indications",
+   "title": "When heparin infusion is used",
+   "blocks": [
+    {
+     "h": "Indications {1, 2, 3, 4, 6}"
+    },
+    {
+     "ul": [
+      "**Venous thromboembolism:** deep vein thrombosis and pulmonary embolism",
+      "**Acute coronary syndrome** (NSTE-ACS) when anticoagulated with UFH",
+      "**Mechanical circulatory support and dialysis circuits** per protocol",
+      "**Bridging** in selected patients with a high thrombotic risk and an interrupted anticoagulant",
+      "**Patients likely to need an urgent procedure,** when a short-acting, reversible anticoagulant is preferred",
+      "**Severe kidney impairment,** where UFH is preferred over low-molecular-weight heparin {1}"
+     ]
+    },
+    {
+     "h": "Check before starting"
+    },
+    {
+     "ul": [
+      "**Active bleeding or recent major bleeding**",
+      "**Platelets, hemoglobin, creatinine and baseline aPTT/INR** (results before the first dose)",
+      "**Known HIT** (heparin is contraindicated)",
+      "**Recent surgery, stroke or lumbar puncture**",
+      "**Weight** measured or confirmed, not guessed",
+      "**Current anticoagulants and antiplatelets**",
+      "**Allergy to pork products or heparin** per local protocol"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Do not start until the baseline blood tests are back, unless the prescriber states the benefit outweighs the risk."
+     }
+    }
+   ]
+  },
+  {
+   "id": "calculations",
+   "title": "Heparin infusion calculations",
+   "blocks": [
+    {
+     "h": "Formulas"
+    },
+    {
+     "ul": [
+      "**Dose in units** = ordered units/kg × weight in kg",
+      "**Rate in units/h** = units/kg/h × weight in kg",
+      "**Rate in mL/h** = units/h ÷ concentration in units/mL",
+      "**Concentration** = units in the bag ÷ mL in the bag",
+      "**Reverse check:** units/kg/h = (mL/h × units/mL) ÷ weight"
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "Standard concentrations (confirm your hospital's stock) {16}"
+    },
+    {
+     "table": {
+      "title": "",
+      "label": "Bag",
+      "cols": [
+       "Concentration"
+      ],
+      "rows": [
+       {
+        "label": "25,000 units in 250 mL",
+        "cells": [
+         "100 units/mL"
+        ]
+       },
+       {
+        "label": "25,000 units in 500 mL",
+        "cells": [
+         "50 units/mL"
+        ]
+       },
+       {
+        "label": "Flush solution (10 or 100 units/mL)",
+        "cells": [
+         "For line patency only; never an infusion or treatment dose"
+        ]
+       }
+      ],
+      "cite": [
+       16
+      ]
+     }
+    },
+    {
+     "h": "VTE regimen and ACS regimen {1, 2, 6, 7}"
+    },
+    {
+     "table": {
+      "title": "",
+      "label": "Indication",
+      "cols": [
+       "Bolus",
+       "Starting infusion"
+      ],
+      "rows": [
+       {
+        "label": "VTE (weight-based nomogram)",
+        "cells": [
+         "80 units/kg",
+         "18 units/kg/h"
+        ]
+       },
+       {
+        "label": "NSTE-ACS",
+        "cells": [
+         "60 units/kg, maximum 4,000 units",
+         "12 units/kg/h, maximum 1,000 units/h"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Always use the dose your organisation's protocol and the prescriber state; the figures above are the commonly published regimens",
+      "Use the protocol's weight (actual or capped) and round to the pump's increment per local policy"
+     ]
+    },
+    {
+     "h": "Worked examples"
+    },
+    {
+     "table": {
+      "title": "",
+      "label": "Patient and order",
+      "cols": [
+       "Calculation",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "VTE, 70 kg, bolus",
+        "cells": [
+         "80 × 70",
+         "5,600 units"
+        ]
+       },
+       {
+        "label": "VTE, 70 kg, start rate",
+        "cells": [
+         "18 × 70 = 1,260 units/h; 1,260 ÷ 100",
+         "12.6 mL/h at 100 units/mL"
+        ]
+       },
+       {
+        "label": "VTE, 90 kg, start rate",
+        "cells": [
+         "18 × 90 = 1,620 units/h; 1,620 ÷ 100",
+         "16.2 mL/h at 100 units/mL"
+        ]
+       },
+       {
+        "label": "ACS, 70 kg",
+        "cells": [
+         "60 × 70 = 4,200 (above the cap); 12 × 70 = 840",
+         "Bolus 4,000 units; 840 units/h = 8.4 mL/h"
+        ]
+       },
+       {
+        "label": "Reverse check: 18 mL/h at 50 units/mL, 75 kg",
+        "cells": [
+         "18 × 50 = 900 units/h; 900 ÷ 75",
+         "12 units/kg/h"
+        ]
+       },
+       {
+        "label": "Bolus from a 5,000 units/mL vial, 6,400 units",
+        "cells": [
+         "6,400 ÷ 5,000",
+         "1.28 mL; round per local policy"
+        ]
+       }
+      ],
+      "cite": [
+       7
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Always write 'units', never 'U', which can be mistaken for a zero {16}"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Three steps: units per kg times kg gives units per hour; divide by units per mL gives mL per hour; then check the answer is sensible."
+     }
+    }
+   ]
+  },
+  {
+   "id": "titration",
+   "title": "Titration by nomogram",
+   "blocks": [
+    {
+     "h": "Weight-based nomogram for VTE (Raschke) {7}"
+    },
+    {
+     "table": {
+      "title": "",
+      "label": "aPTT result",
+      "cols": [
+       "Action"
+      ],
+      "rows": [
+       {
+        "label": "Under 35 s (under 1.2 × control)",
+        "cells": [
+         "Rebolus 80 units/kg; increase rate by 4 units/kg/h"
+        ]
+       },
+       {
+        "label": "35 to 45 s (1.2 to 1.5 × control)",
+        "cells": [
+         "Rebolus 40 units/kg; increase rate by 2 units/kg/h"
+        ]
+       },
+       {
+        "label": "46 to 70 s (1.5 to 2.3 × control)",
+        "cells": [
+         "No change"
+        ]
+       },
+       {
+        "label": "71 to 90 s (2.3 to 3.0 × control)",
+        "cells": [
+         "Decrease rate by 2 units/kg/h"
+        ]
+       },
+       {
+        "label": "Over 90 s (over 3.0 × control)",
+        "cells": [
+         "Hold infusion for 1 hour; decrease rate by 3 units/kg/h"
+        ]
+       }
+      ],
+      "cite": [
+       7
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Hospitals use their own nomograms and reagent-specific aPTT ranges; follow your local protocol {1, 10}",
+      "**Anti-Xa target** 0.3 to 0.7 IU/mL when anti-Xa is used {1}",
+      "**Recheck** about 6 hours after the start or any rate change; once stable, check daily or per protocol {1}"
+     ]
+    },
+    {
+     "calc": {
+      "title": "Nomogram lookup: aPTT band to action (illustration only)",
+      "items": [
+       {
+        "t": "aPTT result band (Raschke VTE nomogram)",
+        "opts": [
+         [
+          "Under 35 s",
+          1
+         ],
+         [
+          "35 to 45 s",
+          2
+         ],
+         [
+          "46 to 70 s",
+          3
+         ],
+         [
+          "71 to 90 s",
+          4
+         ],
+         [
+          "Over 90 s",
+          5
+         ]
+        ]
+       }
+      ],
+      "bands": [
+       {
+        "min": 1,
+        "max": 1,
+        "t": "Rebolus 80 units/kg; increase 4 units/kg/h",
+        "d": "Subtherapeutic. Notify prescriber per protocol; recheck in about 6 hours."
+       },
+       {
+        "min": 2,
+        "max": 2,
+        "t": "Rebolus 40 units/kg; increase 2 units/kg/h",
+        "d": "Subtherapeutic. Recheck in about 6 hours."
+       },
+       {
+        "min": 3,
+        "max": 3,
+        "t": "No change",
+        "d": "In range. Continue and recheck per protocol."
+       },
+       {
+        "min": 4,
+        "max": 4,
+        "t": "Decrease 2 units/kg/h",
+        "d": "Supratherapeutic. Recheck in about 6 hours."
+       },
+       {
+        "min": 5,
+        "t": "Hold 1 hour; decrease 3 units/kg/h",
+        "d": "Markedly high. Assess for bleeding, notify the prescriber and recheck."
+       }
+      ],
+      "cite": [
+       7
+      ]
+     }
+    },
+    {
+     "h": "Worked titrations (70 kg, running at 1,260 units/h)"
+    },
+    {
+     "table": {
+      "title": "",
+      "label": "aPTT",
+      "cols": [
+       "Calculation",
+       "New order"
+      ],
+      "rows": [
+       {
+        "label": "32 s",
+        "cells": [
+         "Rebolus 80 × 70 = 5,600 units; add 4 × 70 = 280 units/h",
+         "1,540 units/h = 15.4 mL/h"
+        ]
+       },
+       {
+        "label": "40 s",
+        "cells": [
+         "Rebolus 40 × 70 = 2,800 units; add 2 × 70 = 140 units/h",
+         "1,400 units/h = 14.0 mL/h"
+        ]
+       },
+       {
+        "label": "60 s",
+        "cells": [
+         "No change",
+         "1,260 units/h = 12.6 mL/h"
+        ]
+       },
+       {
+        "label": "80 s",
+        "cells": [
+         "Subtract 2 × 70 = 140 units/h",
+         "1,120 units/h = 11.2 mL/h"
+        ]
+       },
+       {
+        "label": "95 s",
+        "cells": [
+         "Hold 1 h, then subtract 3 × 70 = 210 units/h",
+         "1,050 units/h = 10.5 mL/h"
+        ]
+       }
+      ],
+      "cite": [
+       7
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Do not give a rebolus or change the rate without an order or an approved nomogram {15}",
+      "If the result is unexpected (very high or very low), check the sample site and timing before changing the rate"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "aPTT and anti-Xa can disagree; ask for anti-Xa when baseline aPTT is long, or when results do not match the clinical picture {1, 10, 11}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 90-kg patient with a new pulmonary embolism is ordered heparin 18 units/kg/h by a weight-based nomogram. The bag contains 25,000 units in 250 mL. At what rate in mL/h should the nurse set the pump?",
+      "options": [
+       "16.2 mL/h",
+       "14.4 mL/h",
+       "18 mL/h",
+       "8.1 mL/h"
+      ],
+      "a": 0,
+      "why": "18 × 90 = 1,620 units/h; at 100 units/mL this is 16.2 mL/h. 14.4 mL/h would be correct for 80 kg; 8.1 mL/h treats the bag as 200 units/mL.",
+      "cite": [
+       1,
+       7
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient weighing 70 kg is receiving 1,260 units/h. The 6-hour aPTT is 95 s. According to the Raschke nomogram, which action is correct?",
+      "options": [
+       "Hold the infusion for 1 hour, then restart at 1,050 units/h",
+       "Give a rebolus of 2,800 units and increase to 1,400 units/h",
+       "Continue at 1,260 units/h",
+       "Decrease to 1,120 units/h without a hold"
+      ],
+      "a": 0,
+      "why": "Over 90 s (over 3 × control) means hold for 1 hour, then reduce by 3 units/kg/h (210 units/h). Rebolus is for low aPTT; the 2 units/kg/h reduction is for 71 to 90 s.",
+      "cite": [
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "Monitoring and escalation",
+   "blocks": [
+    {
+     "h": "Tests and timing {1, 5, 10, 11}"
+    },
+    {
+     "table": {
+      "title": "",
+      "label": "Test",
+      "cols": [
+       "When",
+       "Why"
+      ],
+      "rows": [
+       {
+        "label": "Baseline CBC, aPTT/INR, creatinine",
+        "cells": [
+         "Before the first dose",
+         "Bleeding risk, baseline clotting"
+        ]
+       },
+       {
+        "label": "aPTT or anti-Xa",
+        "cells": [
+         "About 6 h after start and after each change; then daily when stable",
+         "Titration"
+        ]
+       },
+       {
+        "label": "Platelets",
+        "cells": [
+         "Baseline, then every 2 to 3 days from day 4 to 14 when HIT risk is above 1% {5}",
+         "Early detection of HIT"
+        ]
+       },
+       {
+        "label": "Hemoglobin",
+        "cells": [
+         "Daily, or sooner if bleeding is suspected",
+         "Hidden bleeding"
+        ]
+       },
+       {
+        "label": "Potassium",
+        "cells": [
+         "Periodically, especially in kidney disease",
+         "Heparin lowers aldosterone, so K+ can rise"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "h": "Nursing observations"
+    },
+    {
+     "ul": [
+      "**Bleeding**",
+      [
+       "Gums, nose, urine, stool, vomit",
+       "Injection and puncture sites",
+       "Wound or drain output",
+       "New headache, confusion or neurological change"
+      ],
+      "**Clot progression**",
+      [
+       "Worsening limb pain or swelling",
+       "New chest pain or breathlessness"
+      ],
+      "**Vital signs** as per local policy; a fast pulse with low BP may mean hidden bleeding"
+     ]
+    },
+    {
+     "h": "Blood sampling rules"
+    },
+    {
+     "ul": [
+      "Draw from the arm opposite the infusion",
+      "Never draw from a line used for heparin, or flushed with heparin",
+      "Fill the tube to the line and send promptly",
+      "Record the actual time of sampling"
+     ]
+    },
+    {
+     "ul": [
+      "Escalate to the prescriber per protocol for aPTT out of range, falling platelets, bleeding or new neurological signs"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Heparin infusion: start to titration",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Heparin order received",
+        "items": [
+         "Check weight and baseline labs"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Safe to start?",
+        "items": [
+         "No bleeding, platelets OK",
+         "No HIT history"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Hold and call prescriber"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Bolus and infusion",
+        "items": [
+         "Independent double check",
+         "Pump library"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "aPTT or anti-Xa at 6 h",
+        "items": [
+         "Sample from opposite arm"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "In range?"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "tx",
+        "t": "Adjust by nomogram",
+        "items": [
+         "Rebolus, hold or change rate",
+         "Recheck in 6 h"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Continue, check daily",
+        "items": [
+         "Platelets, bleeding checks"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       1,
+       7
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A very high result after a long delay in sampling can be a timing error. Confirm when the dose was changed and when the sample was drawn."
+     }
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "Safety checks and documentation",
+   "blocks": [
+    {
+     "h": "Before starting and at every change {16, 17}"
+    },
+    {
+     "ul": [
+      "**Patient**",
+      [
+       "Two identifiers",
+       "Measured weight and date",
+       "Baseline labs and allergies"
+      ],
+      "**Order**",
+      [
+       "Units written in full",
+       "Bolus in units; infusion in units/h and mL/h",
+       "Bag concentration stated",
+       "Target range (aPTT or anti-Xa) and next test time"
+      ],
+      "**Process**",
+      [
+       "Standard premixed bag if available",
+       "Pump programmed from the drug library",
+       "Independent double check at start, at each rate change and at bag change",
+       "Barcode scan if available {1}"
+      ]
+     ]
+    },
+    {
+     "h": "High-alert risks {16, 17}"
+    },
+    {
+     "ul": [
+      "Children and neonates: follow the pediatric protocol and use preservative-free products {14}",
+      "Heparin is a high-alert medication",
+      "Vials range from 10 to 10,000 units/mL; look-alike labels cause 100- to 1,000-fold errors",
+      "Flushes (10 or 100 units/mL) are never a treatment dose",
+      "Neonatal overdoses from vial confusion are documented {17}"
+     ]
+    },
+    {
+     "h": "Documentation"
+    },
+    {
+     "ul": [
+      "Weight, bolus and infusion in units and mL/h",
+      "Time and result of each aPTT or anti-Xa",
+      "Each rate change: old rate, new rate, order or nomogram step, who checked",
+      "Bleeding checks and platelet results",
+      "Time of any held infusion"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At night, resist 'quick' bolus draws from a vial without a second check. Heparin errors are among the most dangerous."
+     }
+    }
+   ]
+  },
+  {
+   "id": "adverse",
+   "title": "Adverse effects and teaching",
+   "blocks": [
+    {
+     "h": "Adverse effects {1, 5}"
+    },
+    {
+     "ul": [
+      "**Bleeding** (the most common serious problem)",
+      "**Heparin-induced thrombocytopenia (HIT)**",
+      [
+       "Usually 5 to 10 days after starting, earlier if recent exposure",
+       "Platelet fall more than 30 to 50% or new clots",
+       "Needs 4Ts score and PF4 test; stop all heparin if likely; see [[heparin-induced thrombocytopenia|hit]] {5, 12}"
+      ],
+      "**Hyperkalemia** from aldosterone suppression",
+      "**Osteoporosis** with long-term use",
+      "**Skin necrosis** at injection sites in HIT"
+     ]
+    },
+    {
+     "h": "Teaching when heparin is bridged to oral anticoagulation"
+    },
+    {
+     "ul": [
+      "Explain why two blood thinners are given for several days",
+      "Report black stools, vomiting blood, nosebleeds, large bruises, severe headache",
+      "Report leg swelling, chest pain or breathlessness",
+      "Avoid aspirin and NSAIDs unless prescribed",
+      "Use a soft brush and electric razor"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "HIT is a prothrombotic condition: bleeding is not the main danger. The platelet count falls, but the risk is thrombosis."
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency: bleeding, overdose and HIT",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Overt or suspected bleeding on heparin",
+      "Sudden neurological change or severe headache",
+      "Falling blood pressure, rising heart rate",
+      "Platelet fall of 30 to 50% or more",
+      "New limb ischemia, chest pain or breathlessness",
+      "Wrong dose or rate discovered"
+     ]
+    },
+    {
+     "h": "First minutes"
+    },
+    {
+     "ul": [
+      "**Stop or hold the infusion** and call the prescriber and the rapid response team if unstable",
+      "**Airway, breathing, circulation;** apply pressure to bleeding sites",
+      "**Keep the patient flat** and monitor vitals every few minutes",
+      "**Send** CBC, aPTT/anti-Xa, creatinine, group and screen per orders",
+      "**Document** the time the infusion stopped and the last dose"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Bleeding on heparin: nursing response",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "warn",
+        "t": "Bleeding or wrong dose found"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Stop infusion; call help",
+        "items": [
+         "Pressure on site",
+         "ABC and vital signs"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Life-threatening bleed?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Rapid response; prepare reversal",
+        "items": [
+         "Protamine per prescriber",
+         "Blood products per protocol"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Labs and review",
+        "items": [
+         "Hold until reviewed",
+         "Restart only on order"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ]
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Reversal:** protamine sulfate neutralises heparin; dose is based on heparin given in the previous hours (about 1 mg per 100 units, with a maximum single dose and slow IV injection); follow the prescriber and local protocol",
+      "**Protamine risks:** hypotension, bradycardia and anaphylaxis; give slowly and monitor closely",
+      "**Suspected HIT:** stop all heparin including flushes and heparin-coated lines per policy; send PF4 test per protocol; the prescriber starts a non-heparin anticoagulant"
+     ]
+    },
+    {
+     "ul": [
+      "Pitfall at 3 am: restarting a held infusion before review"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "If heparin is running and the patient bleeds, stop the pump first, then call. The effect wears off fast."
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and controversies",
+   "blocks": [
+    {
+     "h": "Key evidence {1, 4, 7, 8, 10, 11}"
+    },
+    {
+     "ul": [
+      "**Weight-based nomogram:** reached therapeutic aPTT faster than a standard-care regimen in a randomized trial of 115 patients {7}",
+      "**ACCP and ASH guidelines** recommend LMWH or DOAC for most VTE, with UFH for severe renal impairment, high bleeding risk or when reversibility matters {2, 3, 4}",
+      "**NSTE-ACS:** UFH 60 units/kg bolus (max 4,000), 12 units/kg/h (max 1,000) targeting aPTT 1.5 to 2.0 times control {6}",
+      "**Monitoring tests:** anti-Xa and aPTT correlate imperfectly; anti-Xa dosing may reduce variability in some settings {10, 11}"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**aPTT versus anti-Xa** as the standard monitoring test {10, 11}",
+      "**Weight cap** for obese patients varies between hospitals",
+      "**Fixed-dose subcutaneous UFH** as treatment in selected patients {8}",
+      "**Whether to use a bolus** in some patients at high bleeding risk"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Know the VTE regimen (80 units/kg, 18 units/kg/h) and the ACS regimen (60/12 with caps); capped ACS doses are a frequent exam trap."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "VTE starting regimen",
+        "80 units/kg bolus, 18 units/kg/h"
+       ],
+       [
+        "ACS starting regimen",
+        "60 units/kg (max 4,000 units), 12 units/kg/h (max 1,000 units/h)"
+       ],
+       [
+        "mL/h from units/h",
+        "Divide by units per mL"
+       ],
+       [
+        "Standard bag",
+        "25,000 units in 250 mL = 100 units/mL"
+       ],
+       [
+        "First lab after start or change",
+        "About 6 hours"
+       ],
+       [
+        "Anti-Xa target",
+        "0.3 to 0.7 IU/mL"
+       ],
+       [
+        "aPTT 71 to 90 s on nomogram",
+        "Decrease by 2 units/kg/h"
+       ],
+       [
+        "aPTT over 90 s",
+        "Hold 1 hour; decrease by 3 units/kg/h"
+       ],
+       [
+        "Platelets fall 30 to 50% or more, day 5 to 10",
+        "Suspect HIT; stop heparin; notify"
+       ],
+       [
+        "Reversal agent",
+        "Protamine sulfate"
+       ],
+       [
+        "Where to draw blood",
+        "Opposite arm, not the heparin line"
+       ],
+       [
+        "Unit abbreviations",
+        "Write 'units', not 'U'"
+       ]
+      ],
+      "cite": [
+       1,
+       5,
+       6,
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**Weight-based doses** are calculated from actual body weight unless the protocol states otherwise {1, 7}",
+      "**Draw aPTT** from the arm opposite the infusion {1}",
+      "**Question orders** that mix units and mg, or vial and flush strengths {16}",
+      "**Antidote:** protamine sulfate {1}"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A nurse is caring for a patient on a heparin infusion. The aPTT drawn from the arm with the IV infusion returns very high. What is the nurse's best action?",
+      "options": [
+       "Reduce the infusion rate by 3 units/kg/h",
+       "Repeat the aPTT from the opposite arm and notify the prescriber if it is still abnormal",
+       "Stop heparin permanently",
+       "Give protamine"
+      ],
+      "a": 1,
+      "why": "Samples from the arm or line used for heparin are contaminated. Redraw correctly before changing the dose. Protamine is for bleeding or overdose, not a single unconfirmed result.",
+      "cite": [
+       1,
+       15
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Which finding in a patient on day 7 of heparin infusion requires the nurse to notify the prescriber immediately?",
+      "options": [
+       "Platelet count has fallen from 260 to 110 and the patient has a painful swollen leg",
+       "Mild bruising at an IV site",
+       "aPTT in the target range",
+       "Potassium 4.2 mmol/L"
+      ],
+      "a": 0,
+      "why": "A platelet fall of more than 50% around day 5 to 10, plus new thrombosis, suggests HIT. Mild bruising and a target aPTT do not need urgent escalation.",
+      "cite": [
+       5,
+       12
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A nurse is about to start a heparin infusion. Which action is the priority for safety?",
+      "options": [
+       "Obtain an independent double check of the bolus, rate and bag concentration",
+       "Flush the line with heparin first",
+       "Ask the patient to estimate their weight",
+       "Start the bolus before confirming labs"
+      ],
+      "a": 0,
+      "why": "Independent double checks reduce high-alert medication errors. Estimating weight or skipping labs is unsafe, and flushing with heparin does not address the risk.",
+      "cite": [
+       16,
+       17
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "If the dose is more than expected, stop and check the units before you give it."
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Garcia DA, Baglin TP, Weitz JI, Samama MM. Parenteral anticoagulants: antithrombotic therapy and prevention of thrombosis, 9th ed: ACCP evidence-based clinical practice guidelines. *Chest*. 2012;141(2 Suppl):e24S-e43S.",
+   "doi": "10.1378/chest.11-2291",
+   "title": "ACCP parenteral anticoagulants",
+   "source": "Chest · 2012"
+  },
+  {
+   "text": "Kearon C, Akl EA, Ornelas J, et al. Antithrombotic therapy for VTE disease: CHEST guideline and expert panel report. *Chest*. 2016;149(2):315-352.",
+   "doi": "10.1016/j.chest.2015.11.026",
+   "title": "CHEST VTE guideline 2016",
+   "source": "Chest · 2016"
+  },
+  {
+   "text": "Stevens SM, Woller SC, Baumann Kreuziger L, et al. Antithrombotic therapy for VTE disease: second update of the CHEST guideline and expert panel report. *Chest*. 2021;160(6):e545-e608.",
+   "doi": "10.1016/j.chest.2021.07.055",
+   "title": "CHEST VTE guideline update 2021",
+   "source": "Chest · 2021"
+  },
+  {
+   "text": "Ortel TL, Neumann I, Ageno W, et al. American Society of Hematology 2020 guidelines for management of venous thromboembolism: treatment of DVT and PE. *Blood Adv*. 2020;4(19):4693-4738.",
+   "doi": "10.1182/bloodadvances.2020001830",
+   "title": "ASH VTE treatment 2020",
+   "source": "Blood Adv · 2020"
+  },
+  {
+   "text": "Cuker A, Arepally GM, Chong BH, et al. American Society of Hematology 2018 guidelines for management of venous thromboembolism: heparin-induced thrombocytopenia. *Blood Adv*. 2018;2(22):3360-3392.",
+   "doi": "10.1182/bloodadvances.2018024489",
+   "title": "ASH HIT 2018",
+   "source": "Blood Adv · 2018"
+  },
+  {
+   "text": "Amsterdam EA, Wenger NK, Brindis RG, et al. 2014 AHA/ACC guideline for the management of patients with non-ST-elevation acute coronary syndromes. *Circulation*. 2014;130(25):e344-e426.",
+   "doi": "10.1161/CIR.0000000000000134",
+   "title": "AHA/ACC NSTE-ACS 2014",
+   "source": "Circulation · 2014"
+  },
+  {
+   "text": "Raschke RA, Reilly BM, Guidry JR, Fontana JR, Srinivas S. The weight-based heparin dosing nomogram compared with a standard care nomogram. *Ann Intern Med*. 1993;119(9):874-881.",
+   "doi": "10.7326/0003-4819-119-9-199311010-00002",
+   "title": "Weight-based heparin nomogram",
+   "source": "Ann Intern Med · 1993"
+  },
+  {
+   "text": "Kearon C, Ginsberg JS, Julian J, et al. Comparison of fixed-dose weight-adjusted unfractionated heparin and low-molecular-weight heparin for acute symptomatic venous thromboembolism. *JAMA*. 2006;296(8):935-942.",
+   "doi": "10.1001/jama.296.8.935",
+   "title": "Fixed-dose SC UFH vs LMWH",
+   "source": "JAMA · 2006"
+  },
+  {
+   "text": "Hirsh J, Warkentin TE, Shaughnessy SG, et al. Heparin and low-molecular-weight heparin: mechanisms of action, pharmacokinetics, dosing, monitoring, efficacy, and safety. *Chest*. 2001;119(1 Suppl):64S-94S.",
+   "doi": "10.1378/chest.119.1_suppl.64S",
+   "title": "Heparin and LMWH review",
+   "source": "Chest · 2001"
+  },
+  {
+   "text": "Guervil DJ, Rosenberg AF, Winterstein AG, et al. Activated partial thromboplastin time versus antifactor Xa heparin assay in monitoring unfractionated heparin. *Ann Pharmacother*. 2011;45(7-8):861-868.",
+   "doi": "10.1345/aph.1q161",
+   "title": "aPTT vs anti-Xa",
+   "source": "Ann Pharmacother · 2011"
+  },
+  {
+   "text": "Vandiver JW, Vondracek TG. Antifactor Xa levels versus activated partial thromboplastin time for monitoring unfractionated heparin. *Pharmacotherapy*. 2012;32(6):546-558.",
+   "doi": "10.1002/j.1875-9114.2011.01049.x",
+   "title": "Anti-Xa vs aPTT review",
+   "source": "Pharmacotherapy · 2012"
+  },
+  {
+   "text": "Lo GK, Juhl D, Warkentin TE, et al. Evaluation of pretest clinical score (4 T's) for the diagnosis of heparin-induced thrombocytopenia. *J Thromb Haemost*. 2006;4(4):759-765.",
+   "doi": "10.1111/j.1538-7836.2006.01787.x",
+   "title": "4Ts score",
+   "source": "J Thromb Haemost · 2006"
+  },
+  {
+   "text": "Warkentin TE, Levine MN, Hirsh J, et al. Heparin-induced thrombocytopenia in patients treated with low-molecular-weight heparin or unfractionated heparin. *N Engl J Med*. 1995;332(20):1330-1335.",
+   "doi": "10.1056/nejm199505183322003",
+   "title": "HIT with LMWH or UFH",
+   "source": "N Engl J Med · 1995"
+  },
+  {
+   "text": "Monagle P, Chan AKC, Goldenberg NA, et al. Antithrombotic therapy in neonates and children: ACCP evidence-based clinical practice guidelines. *Chest*. 2012;141(2 Suppl):e737S-e801S.",
+   "doi": "10.1378/chest.11-2308",
+   "title": "ACCP pediatric antithrombotic therapy",
+   "source": "Chest · 2012"
+  },
+  {
+   "text": "Smythe MA, Priziola J, Dobesh PP, et al. Guidance for the practical management of the heparin anticoagulants in the treatment of venous thromboembolism. *J Thromb Thrombolysis*. 2016;41(1):165-186.",
+   "doi": "10.1007/s11239-015-1315-2",
+   "title": "Practical heparin management",
+   "source": "J Thromb Thrombolysis · 2016"
+  },
+  {
+   "text": "Billstein-Leber M, Carrillo CJD, Cassano AT, Moline K, Robertson JJ. ASHP guidelines on preventing medication errors in hospitals. *Am J Health Syst Pharm*. 2018;75(19):1493-1517.",
+   "doi": "10.2146/ajhp170811",
+   "title": "ASHP medication error guidelines",
+   "source": "Am J Health Syst Pharm · 2018"
+  },
+  {
+   "text": "Arimura J, Poole RL, Jeng M, Rhine W, Sharek P. Neonatal heparin overdose: a multidisciplinary team approach to medication error prevention. *J Pediatr Pharmacol Ther*. 2008;13(2):96-101.",
+   "doi": "10.5863/1551-6776-13.2.96",
+   "title": "Neonatal heparin overdose",
+   "source": "J Pediatr Pharmacol Ther · 2008"
+  }
+ ],
+ "glossary": {
+  "ufh": [
+   "Unfractionated heparin (UFH)",
+   "Mixture of heparin chains given IV or SC; works through antithrombin and is reversible with protamine.",
+   "Pharmacology › Coagulation and bleeding"
+  ],
+  "hit": [
+   "Heparin-induced thrombocytopenia (HIT)",
+   "Immune reaction with a platelet fall and a high risk of clots; see the HIT page.",
+   "Internal medicine › Hematology"
+  ],
+  "aptt": [
+   "Activated partial thromboplastin time (aPTT)",
+   "Clotting test that measures the intrinsic and common pathways and is used to monitor heparin.",
+   "Internal medicine › Hematology"
+  ],
+  "anti-xa": [
+   "Anti-Xa level",
+   "Chromogenic assay of heparin activity; target 0.3 to 0.7 IU/mL for therapeutic UFH.",
+   "Internal medicine › Hematology"
+  ],
+  "nomogram": [
+   "Nomogram",
+   "A table that tells the nurse how to change the infusion rate for each lab result.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "bolus": [
+   "Bolus",
+   "A larger starting dose given quickly to reach an effect before the infusion takes over.",
+   "Pharmacology › General pharmacology"
+  ],
+  "protamine": [
+   "Protamine sulfate",
+   "Antidote that binds heparin; can cause hypotension and anaphylaxis.",
+   "Pharmacology › Coagulation and bleeding"
+  ],
+  "antithrombin": [
+   "Antithrombin",
+   "Natural inhibitor of clotting factors; heparin greatly increases its activity.",
+   "Internal medicine › Hematology"
+  ],
+  "high-alert medication": [
+   "High-alert medication",
+   "Drug with a high risk of serious harm when used in error, for example heparin and insulin.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "nste-acs": [
+   "NSTE-ACS",
+   "Non-ST-elevation acute coronary syndrome; heparin is used in the acute phase.",
+   "Internal medicine › Cardiology"
+  ],
+  "vte": [
+   "Venous thromboembolism",
+   "Deep vein thrombosis and pulmonary embolism; see the DVT page.",
+   "Internal medicine › Cardiology"
+  ],
+  "4ts": [
+   "4Ts score",
+   "Pretest probability score for HIT.",
+   "Internal medicine › Hematology"
+  ],
+  "pf4": [
+   "PF4 antibody",
+   "Platelet factor 4 antibody test used to diagnose HIT.",
+   "Internal medicine › Hematology"
+  ],
+  "lmwh": [
+   "Low-molecular-weight heparin",
+   "Heparin fragment given SC with fixed weight-based dosing; see the LMWH dosing page.",
+   "Pharmacology › Coagulation and bleeding"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

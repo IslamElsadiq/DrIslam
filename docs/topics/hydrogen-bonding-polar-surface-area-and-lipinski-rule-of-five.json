@@ -1,0 +1,488 @@
+{
+  "title": "Hydrogen bonding, polar surface area, and Lipinski rule of five",
+  "aliases": [
+    "Lipinski Rule of Five",
+    "Ro5",
+    "Topological polar surface area",
+    "TPSA",
+    "Veber rules",
+    "Hydrogen bond donors and acceptors",
+    "Beyond rule of 5",
+    "bRo5"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmaceutical chemistry and medicinal chemistry"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "Oral drug absorption across the gastrointestinal epithelium requires balancing aqueous dissolution with passive transcellular diffusion, a trade-off governed by molecular size, lipophilicity, ==hydrogen-bonding capacity==, and ==[[topological polar surface area|tpsa]]== (TPSA) {1, 2, 3}."
+        },
+        {
+          "p": "[[Lipinski's Rule of Five|ro5]] (Ro5) predicts poor oral absorption or permeability when a candidate violates two or more thresholds: molecular weight > 500 Da, cLogP > 5, > 5 hydrogen-bond donors (HBD), or > 10 hydrogen-bond acceptors (HBA) {1}."
+        },
+        {
+          "p": "Complementing Ro5, [[Veber's rules|veber-rules]] show that oral bioavailability correlates strongly with reduced conformational flexibility (≤ 10 rotatable bonds) and limited polar surface area (TPSA ≤ 140 Å², or ≤ 60–90 Å² for CNS penetration) {2, 3}."
+        },
+        {
+          "p": "Over the past two decades, approved oral drugs in ==[[beyond-Rule-of-5|bro5]]== (bRo5) space — including macrocycles, HCV antivirals, and PROTACs — have shown that [[intramolecular hydrogen bonding|imhb]] (chameleonicity) and active transporters allow oral delivery even above MW 500 {4, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "H-Bonding, PSA & Ro5",
+            "nodes": [
+              {
+                "t": "Hydrogen Bonding",
+                "s": "hbonds",
+                "c": [
+                  "HBD: –OH, –NH (costly)",
+                  "HBA: N, O lone pairs",
+                  "Desolvation energy penalty"
+                ]
+              },
+              {
+                "t": "Polar Surface Area",
+                "s": "tpsa",
+                "c": [
+                  "Oral limit: ≤ 140 Å²",
+                  "CNS limit: ≤ 60–90 Å²",
+                  "Fast Ertl fragment TPSA"
+                ]
+              },
+              {
+                "t": "Lipinski Ro5",
+                "s": "lipinski",
+                "c": [
+                  "MW ≤ 500, cLogP ≤ 5",
+                  "HBD ≤ 5, HBA ≤ 10",
+                  "≥ 2 flags → poor absorption"
+                ]
+              },
+              {
+                "t": "Veber & CNS Rules",
+                "s": "veber",
+                "c": [
+                  "Rotatable bonds ≤ 10",
+                  "TPSA ≤ 140 Å² (or ≤ 12 HB)",
+                  "P-gp efflux rises with PSA"
+                ]
+              },
+              {
+                "t": "Beyond Ro5 (bRo5)",
+                "s": "bro5",
+                "c": [
+                  "IMHB chameleonicity",
+                  "Cyclosporine, venetoclax",
+                  "Active transporter bypass"
+                ]
+              },
+              {
+                "t": "Clinical Impact",
+                "s": "clinical",
+                "c": [
+                  "Low-sedation antihistamines",
+                  "P-gp & BBB exclusion",
+                  "Formulation rescue (ASD)"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hbonds",
+      "title": "Hydrogen-bonding energetics and membrane desolvation",
+      "blocks": [
+        {
+          "ul": [
+            "**Donors vs acceptors (Lipinski count):** **Hydrogen-bond donors (HBD)** are counted as the sum of $\\text{-OH}$ and $\\text{-NH}$ groups; **hydrogen-bond acceptors (HBA)** are counted as the sum of nitrogen and oxygen atoms {1}.",
+            "**The desolvation penalty:** To diffuse passively across the hydrophobic core of a phospholipid bilayer, a drug must first break its hydrogen bonds with surrounding water molecules.",
+            [
+              "Each exposed **HBD** exacts a much steeper permeability penalty (~2–3 kcal/mol) than an HBA and strongly increases susceptibility to **P-glycoprotein (P-gp)** efflux {2, 4}.",
+              "Too few polar groups, however, collapses aqueous solubility and increases nonspecific plasma protein binding and CYP/hERG toxicity {4}."
+            ],
+            "**[[Intramolecular hydrogen bonding|imhb]] (IMHB):** Forming a 5- or 6-membered internal ring hydrogen bond shields polarity in nonpolar lipid environments while opening up to hydrogen-bond with water in aqueous solution — a property termed **molecular chameleonicity** {5}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Why does Lipinski allow up to 10 HBAs but only 5 HBDs? Because **hydrogen-bond donors** (–OH, –NH) carry a much larger aqueous desolvation penalty and are prime recognition motifs for P-gp efflux pumps — trimming a single unnecessary HBD often transforms oral and CNS permeability {1, 4}."
+          }
+        },
+        {
+          "ul": [
+            "**Structural chemistry insight:** N-methylating a secondary amide ($\\text{-CONHR} \\rightarrow \\text{-CONMeR}$) removes an HBD and lowers TPSA, frequently boosting passive permeability and blocking P-gp efflux (classic strategy in cyclic peptides like cyclosporine) {5}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tpsa",
+      "title": "Topological polar surface area (TPSA) and permeability thresholds",
+      "blocks": [
+        {
+          "ul": [
+            "**Definition of [[TPSA|tpsa]] (Ertl et al., 2000):** The surface sum (in $\\text{Å}^2$) over all polar atoms — primarily oxygen and nitrogen (and optionally sulfur/phosphorus) together with their attached hydrogens — computed rapidly from 2D fragment contributions without requiring 3D conformer generation {3}.",
+            "**Key permeability cutoffs**",
+            [
+              "**Oral intestinal absorption:** ==TPSA ≤ 140 Å²== predicts good passive gastrointestinal absorption; values > 140 Å² generally correlate with poor transcellular permeability (< 10% absorbed) {2, 3}.",
+              "**Blood-brain barrier (CNS drugs):** ==TPSA ≤ 60–90 Å²== (typically < 70 Å² with HBD ≤ 2) is strongly favored for passive CNS entry and avoidance of brain endothelial P-gp efflux {3, 4}."
+            ]
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 205\" width=\"600\" role=\"img\" aria-label=\"TPSA permeability spectrum from CNS-penetrant drugs to poorly permeable polar compounds alongside Lipinski and Veber limits\"><rect x=\"24\" y=\"34\" width=\"168\" height=\"52\" rx=\"6\" fill=\"#16a34a\" fill-opacity=\"0.16\" stroke=\"#16a34a\" stroke-width=\"1.6\"/><g data-tip=\"**CNS-penetrant zone (TPSA < 60–90 Å²):** Favors passive blood-brain barrier crossing; HBD ≤ 2 minimizes P-gp efflux.\"><text x=\"108\" y=\"56\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">CNS Penetrant</text><text x=\"108\" y=\"74\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">TPSA &lt; 60–90 Å²</text></g><rect x=\"196\" y=\"34\" width=\"184\" height=\"52\" rx=\"6\" fill=\"#2563eb\" fill-opacity=\"0.14\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><g data-tip=\"**Peripheral oral zone (90–140 Å²):** Good GI absorption with reduced BBB penetration (ideal for non-sedating peripheral drugs).\"><text x=\"288\" y=\"56\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Oral / Peripheral</text><text x=\"288\" y=\"74\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">TPSA 90–140 Å²</text></g><rect x=\"384\" y=\"34\" width=\"192\" height=\"52\" rx=\"6\" fill=\"#dc2626\" fill-opacity=\"0.14\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><g data-tip=\"**Poor passive permeability (> 140 Å²):** High desolvation penalty; oral drugs here need transporters, prodrugs, or IMHB chameleonicity.\"><text x=\"480\" y=\"56\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Low Passive Perm.</text><text x=\"480\" y=\"74\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">TPSA &gt; 140 Å²</text></g><line x1=\"24\" y1=\"104\" x2=\"576\" y2=\"104\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"24\" y=\"120\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">0 Å²</text><text x=\"192\" y=\"120\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">90 Å²</text><text x=\"382\" y=\"120\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">140 Å²</text><text x=\"576\" y=\"120\" text-anchor=\"end\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">200+ Å²</text><rect x=\"24\" y=\"138\" width=\"268\" height=\"52\" rx=\"7\" fill=\"#7c3aed\" fill-opacity=\"0.08\" stroke=\"#7c3aed\" stroke-width=\"1.2\"/><text x=\"158\" y=\"158\" text-anchor=\"middle\" fill=\"#7c3aed\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Lipinski Rule of 5 (≤ 1 violation)</text><text x=\"158\" y=\"177\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">MW ≤ 500 · cLogP ≤ 5 · HBD ≤ 5 · HBA ≤ 10</text><rect x=\"308\" y=\"138\" width=\"268\" height=\"52\" rx=\"7\" fill=\"#0891b2\" fill-opacity=\"0.08\" stroke=\"#0891b2\" stroke-width=\"1.2\"/><text x=\"442\" y=\"158\" text-anchor=\"middle\" fill=\"#0891b2\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Veber Oral Bioavailability Rules</text><text x=\"442\" y=\"177\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Rotatable bonds ≤ 10 · TPSA ≤ 140 Å²</text></svg>",
+            "caption": "TPSA permeability zones alongside Lipinski Rule of 5 and Veber oral bioavailability thresholds {1, 2, 3}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap each TPSA zone to compare CNS, peripheral oral, and low-permeability ranges"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lipinski",
+      "title": "Lipinski Rule of Five and key exceptions",
+      "blocks": [
+        {
+          "table": {
+            "title": "Lipinski Rule of Five and Veber parameter thresholds",
+            "label": "Rule set",
+            "cols": [
+              "Parameter threshold",
+              "Physicochemical rationale"
+            ],
+            "rows": [
+              {
+                "group": "Lipinski Rule of Five (2001) — all multiples of 5"
+              },
+              {
+                "label": "Molecular weight (MW)",
+                "cells": [
+                  "≤ 500 Da",
+                  "Larger molecules diffuse slowly through lipid bilayers and show poorer aqueous dissolution {1}"
+                ]
+              },
+              {
+                "label": "Lipophilicity (cLogP / MLogP)",
+                "cells": [
+                  "≤ 5 (MLogP ≤ 4.15)",
+                  "Excess lipophilicity causes poor solubility, high CYP clearance, and off-target toxicity {1}"
+                ]
+              },
+              {
+                "label": "Hydrogen-bond donors (HBD)",
+                "cells": [
+                  "≤ 5 (sum of OH + NH)",
+                  "Excess donors create steep desolvation energy barrier and trigger P-gp efflux {1}"
+                ]
+              },
+              {
+                "label": "Hydrogen-bond acceptors (HBA)",
+                "cells": [
+                  "≤ 10 (sum of N + O)",
+                  "High polarity impairs partitioning into the nonpolar membrane core {1}"
+                ]
+              },
+              {
+                "group": "Veber Rules (2002) — independent of MW"
+              },
+              {
+                "label": "Rotatable bonds (RotB)",
+                "cells": [
+                  "≤ 10",
+                  "High conformational flexibility adds an entropic penalty upon membrane entry {2}"
+                ]
+              },
+              {
+                "label": "Polar surface area (TPSA)",
+                "cells": [
+                  "≤ 140 Å² (or ≤ 12 total H-bonds)",
+                  "Directly captures polar desolvation burden better than raw MW alone {2, 3}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Interpretation rule:** Lipinski's rule is a **warning flag**, not an absolute law — compounds with **≥ 2 violations** have an elevated probability of poor oral absorption, whereas a single violation is routinely tolerated {1}.",
+            "**Explicit Lipinski carve-outs:** Compounds that are substrates for **active biological transporters** (e.g., beta-lactam antibiotics via PEPT1, nucleosides, vitamins, cardiac glycosides, natural-product macrolides) were explicitly excluded from the Ro5 {1}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "veber",
+      "title": "Veber rules, conformational rigidity, and CNS restriction",
+      "blocks": [
+        {
+          "ul": [
+            "**Veber's key finding (2002):** Analyzing > 1100 drug candidates in rats, Veber et al. demonstrated that **reduced molecular flexibility (≤ 10 rotatable bonds)** and **low polar surface area (≤ 140 Å²)** predict good oral bioavailability *independently* of molecular weight {2}.",
+            "**Designing peripherally restricted drugs:** Deliberately pushing TPSA into the **90–140 Å²** range (or adding a zwitterionic carboxylic acid) preserves oral GI absorption while excluding the drug from the brain — the exact mechanism behind **second-generation non-sedating antihistamines** (e.g., cetirizine, fexofenadine vs diphenhydramine TPSA ~12 Å²) {3, 4}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Clinical correlation: **Diphenhydramine** has a tiny TPSA (~12 Å²) and crosses the BBB effortlessly to cause marked sedation and anticholinergic delirium, whereas **fexofenadine** (TPSA ~111 Å², zwitterion, P-gp substrate) remains orally active yet peripherally restricted {3, 4}."
+          }
+        },
+        {
+          "ul": [
+            "**Step 2 CK tie-in:** **Loperamide** is a potent μ-opioid agonist whose CNS entry is blocked by blood-brain barrier **P-glycoprotein (P-gp)** efflux; however, massive supratherapeutic misuse or co-ingestion of potent P-gp inhibitors (e.g., quinidine) overwhelms efflux and causes life-threatening opioid toxicity and torsades de pointes {3}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bro5",
+      "title": "Beyond the Rule of Five (bRo5) and modern oral drug trends",
+      "blocks": [
+        {
+          "ul": [
+            "**Two-decade drift (Shultz, 2019):** Analysis of FDA-approved oral drugs from 1997 to 2017 showed that median MW and HBA have steadily climbed (many modern kinase, HCV, and BCL-2 inhibitors exceed 500 Da), whereas **HBD (median ~1–2) and cLogP** have remained tightly constrained {4}.",
+            "**How [[bRo5|bro5]] drugs succeed orally (Doak et al., 2014)**",
+            [
+              "**Molecular chameleonicity (IMHB):** Macrocycles such as **cyclosporine A** (MW 1203 Da) fold in nonpolar membranes to form internal hydrogen bonds (masking polarity) and unfold in water to maintain solubility {5}.",
+              "**Enabling formulations:** Amorphous solid dispersions (ASDs), lipid self-emulsifying systems, and nanosuspensions rescue dissolution of large hydrophobic bRo5 drugs such as **venetoclax** (MW 868 Da) and **ritonavir** (MW 721 Da) {4, 5}."
+            ]
+          ]
+        },
+        {
+          "ul": [
+            "**Intern dispensing pearl:** Because large bRo5 oral oncology and antiviral agents (e.g., **venetoclax**, **ibrutinib**, **nirmatrelvir/ritonavir**) have low aqueous solubility and high lipophilicity, always counsel patients on **food-effect requirements** — venetoclax must be taken with a meal to boost oral absorption 3- to 5-fold {4, 5}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident formulary note:** When a patient cannot swallow intact tablets of an amorphous solid dispersion (ASD) bRo5 drug (e.g., venetoclax, ledipasvir/sofosbuvir, ritonavir), **never crush or split** without verifying stability — crushing can destroy the polymer matrix, trigger recrystallization, and collapse oral bioavailability {5}."
+          ],
+          "lv": [
+            "res"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical pharmacology and acute-care implications",
+      "blocks": [
+        {
+          "ul": [
+            "**Prodrug masking of excessive HBD/TPSA:** Polar drugs that fail oral absorption (e.g., **oseltamivir carboxylate**, **enalaprilat**, **dabigatran**) are masked as lipophilic esters or carbamates (**oseltamivir**, **enalapril**, **dabigatran etexilate**) to lower TPSA and HBD across the gut wall before esterase cleavage releases the active drug {1, 3}.",
+            "**CNS antibiotic selection:** Highly polar, high-MW antibiotics such as **vancomycin** (MW ~1449 Da, TPSA > 500 Å²) have negligible oral bioavailability (ideal for intraluminal *C. difficile* colitis) and cross the BBB only when meningeal inflammation disrupts tight junctions {1, 5}."
+          ]
+        },
+        {
+          "ul": [
+            "**On-call inpatient check:** Do NOT order **oral vancomycin** for systemic MRSA bacteremia or endocarditis — its massive MW and TPSA (> 500 Å²) prevent GI absorption, restricting oral vancomycin strictly to intraluminal *Clostridioides difficile* infection {1, 5}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call CNS alert: In bacterial meningitis, **oral** or poorly BBB-penetrant high-TPSA agents fail; select IV agents with favorable CNS penetration (e.g., ceftriaxone, meropenem, linezolid) and remember IV vancomycin requires high-target AUC monitoring to achieve therapeutic CSF levels {3, 5}."
+          }
+        },
+        {
+          "ul": [
+            "**Consultant perspective — Ro5 as a heuristic, not a filter:** Rigidly discarding every compound with MW > 500 eliminates productive **bRo5** modalities (macrocycles, targeted protein degraders/PROTACs, PPI inhibitors); modern lead optimization tracks **HBD (ideally ≤ 3)**, **measured LogD**, **chameleonic TPSA**, and **ligand efficiency** rather than mechanical Ro5 counting {4, 5}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Four Lipinski Rule of Five cutoffs",
+                "MW ≤ 500, cLogP ≤ 5, HBD ≤ 5, HBA ≤ 10 (≥ 2 flags = risk) {1}"
+              ],
+              [
+                "Two Veber oral bioavailability cutoffs",
+                "Rotatable bonds ≤ 10 and TPSA ≤ 140 Å² {2}"
+              ],
+              [
+                "Typical TPSA threshold for passive CNS / BBB penetration",
+                "TPSA ≤ 60–90 Å² (and HBD ≤ 2) {3, 4}"
+              ],
+              [
+                "Which parameter is most tightly conserved in modern oral drugs",
+                "Hydrogen-bond donors (HBD) — median ~1–2 even in bRo5 space {4}"
+              ],
+              [
+                "How cyclosporine A (MW 1203) achieves oral absorption",
+                "Intramolecular H-bonding (molecular chameleonicity) shields polarity {5}"
+              ],
+              [
+                "Why oral vancomycin treats C. difficile but not bacteremia",
+                "MW ~1449 Da and TPSA > 500 Å² prevent GI absorption {1, 5}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Lipinski Rule of Five^^ flags poor oral absorption when **≥ 2** limits are exceeded: MW > 500, cLogP > 5, HBD > 5, HBA > 10 {1}.",
+            "^^Veber's rules^^ add **rotatable bonds ≤ 10** and **TPSA ≤ 140 Å²** (or ≤ 12 total H-bonds) as MW-independent predictors of oral bioavailability {2}.",
+            "^^CNS penetration generally requires TPSA ≤ 60–90 Å²^^; raising TPSA into 90–140 Å² creates peripherally restricted oral drugs (e.g., second-generation antihistamines) {3, 4}.",
+            "^^Hydrogen-bond donors (HBD)^^ impose a much larger permeability penalty and P-gp efflux liability than HBAs or MW {4, 5}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "An investigational oral drug candidate has MW 480 Da, cLogP 4.2, 6 hydrogen-bond donors, 11 hydrogen-bond acceptors, 13 rotatable bonds, and a TPSA of 162 Å². How do Lipinski and Veber criteria classify this candidate?",
+            "options": [
+              "Passes both Lipinski and Veber rules with zero violations",
+              "Violates 2 Lipinski rules (HBD > 5, HBA > 10) and both Veber rules (RotB > 10, TPSA > 140 Å²), predicting poor passive oral absorption",
+              "Violates only molecular weight and cLogP",
+              "Meets ideal CNS blood-brain barrier penetration criteria"
+            ],
+            "a": 1,
+            "why": "The compound violates two Lipinski criteria (HBD = 6 > 5; HBA = 11 > 10) and both Veber criteria (RotB = 13 > 10; TPSA = 162 > 140 Å²), strongly predicting poor passive gastrointestinal permeability.",
+            "cite": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "Cyclosporine A has a molecular weight of 1203 Da yet achieves clinically useful oral bioavailability. Which molecular mechanism primarily enables this beyond-Rule-of-5 (bRo5) macrocycle to cross intestinal membranes?",
+            "options": [
+              "Complete permanent ionization at intestinal pH 6.8",
+              "Dynamic intramolecular hydrogen bonding (chameleonicity) that hides polar amide groups in lipid membranes and exposes them in water",
+              "Passive paracellular diffusion through tight junctions",
+              "Cleavage by gastric acid into a 200 Da active fragment"
+            ],
+            "a": 1,
+            "why": "Cyclosporine A is the prototypical molecular chameleon: its cyclic backbone and N-methylated amides fold to form intramolecular hydrogen bonds inside nonpolar membranes (lowering effective PSA) while unfolding in water to remain soluble.",
+            "cite": [
+              5
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In Lipinski's original 2001 paper, the '5' in Rule of Five refers to the fact that all four cutoffs are **multiples of 5** (500, 5, 5, 10) — NOT that there are five rules {1}."
+          },
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Lipinski CA, Lombardo F, Dominy BW, Feeney PJ. Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. *Adv Drug Deliv Rev*. 2001;46(1–3):3–26.",
+      "doi": "10.1016/S0169-409X(00)00129-0",
+      "title": "Lipinski Rule of Five: Solubility and Permeability",
+      "source": "Adv Drug Deliv Rev · 2001"
+    },
+    {
+      "text": "Veber DF, Johnson SR, Cheng HY, Smith BR, Ward KW, Kopple KD. Molecular Properties That Influence the Oral Bioavailability of Drug Candidates. *J Med Chem*. 2002;45(12):2615–2623.",
+      "doi": "10.1021/jm020017n",
+      "title": "Molecular Properties Influencing Oral Bioavailability",
+      "source": "J Med Chem · 2002"
+    },
+    {
+      "text": "Ertl P, Rohde B, Selzer P. Fast Calculation of Molecular Polar Surface Area as a Sum of Fragment-Based Contributions and Its Application to the Prediction of Drug Transport Properties. *J Med Chem*. 2000;43(20):3714–3717.",
+      "doi": "10.1021/jm000942e",
+      "title": "Fast Calculation of Topological Polar Surface Area (TPSA)",
+      "source": "J Med Chem · 2000"
+    },
+    {
+      "text": "Shultz MD. Two Decades under the Influence of the Rule of Five and the Changing Properties of Approved Oral Drugs. *J Med Chem*. 2019;62(4):1701–1714.",
+      "doi": "10.1021/acs.jmedchem.8b00686",
+      "title": "Two Decades Under the Influence of the Rule of Five",
+      "source": "J Med Chem · 2019"
+    },
+    {
+      "text": "Doak BC, Over B, Giordanetto F, Kihlberg J. Oral Druggable Space beyond the Rule of 5: Insights from Drugs and Clinical Candidates. *Chem Biol*. 2014;21(9):1115–1142.",
+      "doi": "10.1016/j.chembiol.2014.08.013",
+      "title": "Oral Druggable Space Beyond the Rule of 5",
+      "source": "Chem Biol · 2014"
+    }
+  ],
+  "glossary": {
+    "ro5": [
+      "Lipinski Rule of Five (Ro5)",
+      "Heuristic predicting poor oral absorption when ≥ 2 limits are exceeded: MW > 500, cLogP > 5, HBD > 5, or HBA > 10.",
+      "Pharmacy › Medicinal chemistry"
+    ],
+    "tpsa": [
+      "Topological polar surface area (TPSA)",
+      "2D fragment-based sum of polar surface area (N, O, and attached H in Å²); ≤ 140 Å² favors oral absorption and ≤ 60–90 Å² favors CNS entry.",
+      "Pharmacy › Medicinal chemistry"
+    ],
+    "veber-rules": [
+      "Veber rules",
+      "Oral bioavailability criteria predicting favorable absorption when rotatable bonds ≤ 10 and polar surface area ≤ 140 Å².",
+      "Pharmacy › Medicinal chemistry"
+    ],
+    "imhb": [
+      "Intramolecular hydrogen bonding (IMHB)",
+      "Internal hydrogen bond within a single molecule that masks polar groups in lipid bilayers while allowing aqueous solvation (chameleonicity).",
+      "Pharmacy › Medicinal chemistry"
+    ],
+    "bro5": [
+      "Beyond the Rule of Five (bRo5)",
+      "Orally bioavailable drugs exceeding classical Lipinski limits (typically MW > 500), such as macrocycles, antivirals, and targeted protein degraders.",
+      "Pharmacy › Medicinal chemistry"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy medicinal chemistry monograph covering hydrogen bonding, TPSA, Lipinski Rule of Five, Veber rules, and beyond-Rule-of-5 oral drugs."
+    }
+  ]
+}

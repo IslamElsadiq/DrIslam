@@ -1,0 +1,524 @@
+{
+  "title": "Area under the curve: trapezoidal rule and bioequivalence 80–125% criteria",
+  "aliases": [
+    "AUC",
+    "Trapezoidal rule",
+    "Linear-log trapezoidal method",
+    "Bioequivalence",
+    "80–125% criteria",
+    "TOST",
+    "ICH M13A"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmacokinetics, pharmacodynamics and TDM"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Area under the curve|auc]] (AUC) quantifies total systemic drug exposure over time by integrating plasma drug concentration from administration to the last measurable sample (AUC₀₋ₜ) or extrapolated to infinity (AUC₀₋∞) {2, 3}."
+        },
+        {
+          "p": "In noncompartmental pharmacokinetic analysis, AUC is computed numerically from discrete blood samples using the ==[[trapezoidal rule|trapezoidal-rule]]==—typically the linear method during rising concentrations and the log-linear method during exponential decline {2, 5}."
+        },
+        {
+          "p": "Regulatory [[bioequivalence|bioequivalence]] of generic immediate-release oral products is established when the ==90% confidence interval (CI)== of the geometric mean test-to-reference ratio for both AUC and Cₘₐₓ falls completely within ==80–125%== using the [[two one-sided tests|tost]] (TOST) procedure {1, 3, 5}."
+        },
+        {
+          "p": "Understanding residual tail extrapolation, narrow therapeutic index tightening, and reference-scaled average bioequivalence for highly variable drugs is essential for formulary evaluation, generic substitution, and therapeutic drug monitoring {3, 4, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "AUC & Bioequivalence",
+            "nodes": [
+              {
+                "t": "AUC definitions",
+                "s": "definitions",
+                "c": [
+                  "Total systemic exposure",
+                  "AUC₀₋ₜ vs AUC₀₋∞",
+                  "Dose / CL at steady state"
+                ]
+              },
+              {
+                "t": "Trapezoidal rule",
+                "s": "trapezoidal",
+                "c": [
+                  "Linear up, log down",
+                  "Tail = C_last / k_el",
+                  "Extrapolated tail < 20%"
+                ]
+              },
+              {
+                "t": "80–125% BE criteria",
+                "s": "bioequivalence",
+                "c": [
+                  "90% CI of GMR in 80–125%",
+                  "Log-transformed AUC & Cₘₐₓ",
+                  "TOST at α = 0.05 each"
+                ]
+              },
+              {
+                "t": "Study design & ICH M13A",
+                "s": "study-design",
+                "c": [
+                  "2×2 crossover fasting",
+                  "Truncated AUC₀₋₇₂ₕ option",
+                  "Fed studies if food effect"
+                ]
+              },
+              {
+                "t": "NTI & HVD exceptions",
+                "s": "special-cases",
+                "c": [
+                  "NTI: tighter 90–111.11%",
+                  "HVD: reference-scaled BE",
+                  "CV_wR ≥ 30% triggers RSABE"
+                ]
+              },
+              {
+                "t": "Clinical pharmacy",
+                "s": "clinical",
+                "c": [
+                  "AB-rated generic switching",
+                  "Vancomycin AUC/MIC dosing",
+                  "Avoid tail > 20% bias"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Definitions and pharmacokinetic significance of AUC",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Area under the curve|auc]] (AUC):** The definite integral of plasma drug concentration versus time (`∫ C(t) dt`), expressed in units of concentration × time (e.g., `mg·h/L` or `ng·h/mL`); reflects the ==extent of systemic drug exposure== {2, 3}.",
+            "**Fundamental relationship to dose and clearance:** For linear (first-order) pharmacokinetics, `AUC₀₋∞ = (F × Dose) / CL`, where `F` is bioavailability and `CL` is total systemic clearance {3}.",
+            "**Steady-state equivalence:** At steady state during repeated dosing with interval `τ`, the AUC over one dosing interval (`AUC₀₋τ,ss`) equals the single-dose `AUC₀₋∞` (`AUC₀₋τ,ss = AUC₀₋∞`) when pharmacokinetics are linear and time-invariant.",
+            "**Key AUC metrics**",
+            [
+              "**AUC₀₋ₜ:** Area from time zero to the last quantifiable concentration (`C_last`) at time `t_last`; primary measure of extent of absorption in bioequivalence studies {3, 5}.",
+              "**AUC₀₋∞:** Total area from time zero to infinity, calculated as `AUC₀₋ₜ + (C_last / k_el)`, where `k_el` is the terminal elimination rate constant {2, 5}.",
+              "**Truncated AUC (AUC₀₋₇₂ₕ):** Accepted by FDA, EMA, and ICH M13A for immediate-release drugs with long elimination half-lives (≥ 24 h) when absorption is complete within 72 hours, avoiding unreliable tail extrapolation {3, 5}."
+            ]
+          ]
+        },
+        {
+          "ul": [
+            "**Step 1 mathematical anchor:** Because `AUC = (F × Dose) / CL`, doubling the dose doubles AUC only under linear kinetics, whereas halving clearance (e.g., in renal or hepatic impairment) doubles AUC even when the dose is unchanged."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trapezoidal",
+      "title": "Trapezoidal rule and residual area extrapolation",
+      "blocks": [
+        {
+          "h": "Linear versus linear-up/log-down trapezoidal integration",
+          "cite": [
+            2,
+            5
+          ]
+        },
+        {
+          "ul": [
+            "**[[Linear trapezoidal rule|trapezoidal-rule]]:** Approximates the area between consecutive measured time points `(tᵢ, Cᵢ)` and `(tᵢ₊₁, Cᵢ₊₁)` as a straight-line trapezoid: `AUCᵢ = [(Cᵢ + Cᵢ₊₁) / 2] × (tᵢ₊₁ − tᵢ)` {2}.",
+            "**Log-linear trapezoidal rule:** Uses logarithmic interpolation during exponential concentration decay (`Cᵢ > Cᵢ₊₁ > 0`): `AUCᵢ = [(Cᵢ − Cᵢ₊₁) / ln(Cᵢ / Cᵢ₊₁)] × (tᵢ₊₁ − tᵢ)` {2}.",
+            "**Hybrid linear-up/log-down method:** Applies the linear rule on the ascending absorption curve (where concentrations rise or equal zero) and the log-linear rule on the descending elimination curve, minimizing the ==systematic overestimation== caused by linear chords over concave exponential decay {2}.",
+            "**Residual tail area (`AUC_t–∞`):** Estimated by integrating the mono-exponential terminal phase from `t_last` to infinity: `AUC_t–∞ = C_last / k_el`, where `k_el` (often denoted `λ_z`) is the negative slope of the terminal log-concentration versus time regression using at least 3–4 terminal points {2, 5}.",
+            "**The 80% coverage rule (≤ 20% extrapolation):** In regulatory single-dose studies, `AUC₀₋ₜ` must capture ==at least 80% of `AUC₀₋∞`== (meaning extrapolated tail `AUC_t–∞` must be < 20% of total AUC); excessive extrapolation indicates insufficient sampling duration {3, 5}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 240\" width=\"600\" role=\"img\" aria-label=\"Trapezoidal rule integration of plasma concentration-time curve showing linear ascending and log-linear descending segments plus extrapolated tail\"><line x1=\"55\" y1=\"195\" x2=\"565\" y2=\"195\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"55\" y1=\"25\" x2=\"55\" y2=\"195\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"310\" y=\"225\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\">Time (h)</text><text x=\"18\" y=\"110\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\" transform=\"rotate(-90 18 110)\">Plasma Concentration (mg/L)</text><polygon points=\"55,195 110,95 165,45 165,195\" fill=\"#2563eb\" fill-opacity=\"0.16\" stroke=\"#2563eb\" stroke-width=\"1.2\" data-tip=\"**Linear-up phase:** Concentrations rise toward Cmax; linear trapezoids accurately capture the ascending absorption phase.\"/><polygon points=\"165,195 165,45 245,82 340,126 445,158 445,195\" fill=\"#0891b2\" fill-opacity=\"0.16\" stroke=\"#0891b2\" stroke-width=\"1.2\" data-tip=\"**Log-down phase:** Exponential elimination is concave upward; log-linear trapezoids prevent overestimation caused by straight chords.\"/><path d=\"M 445 158 Q 500 176 555 188 L 555 195 L 445 195 Z\" fill=\"#ea580c\" fill-opacity=\"0.22\" stroke=\"#ea580c\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\" data-tip=\"**Extrapolated tail (AUC t–∞):** Estimated as C_last / k_el. Must remain under 20% of total AUC0–∞ in single-dose BE studies.\"/><path d=\"M 55 195 L 110 95 L 165 45 Q 245 86 340 128 Q 395 148 445 158\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"/><line x1=\"110\" y1=\"95\" x2=\"110\" y2=\"195\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><line x1=\"165\" y1=\"45\" x2=\"165\" y2=\"195\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><line x1=\"245\" y1=\"82\" x2=\"245\" y2=\"195\" stroke=\"#0891b2\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><line x1=\"340\" y1=\"126\" x2=\"340\" y2=\"195\" stroke=\"#0891b2\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><line x1=\"445\" y1=\"158\" x2=\"445\" y2=\"195\" stroke=\"#ea580c\" stroke-width=\"1.4\"/><circle cx=\"55\" cy=\"195\" r=\"3.5\" fill=\"currentColor\"/><circle cx=\"110\" cy=\"95\" r=\"3.5\" fill=\"#2563eb\"/><circle cx=\"165\" cy=\"45\" r=\"4\" fill=\"#dc2626\"/><circle cx=\"245\" cy=\"82\" r=\"3.5\" fill=\"#0891b2\"/><circle cx=\"340\" cy=\"126\" r=\"3.5\" fill=\"#0891b2\"/><circle cx=\"445\" cy=\"158\" r=\"4\" fill=\"#ea580c\"/><text x=\"165\" y=\"34\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Cmax (tmax)</text><text x=\"112\" y=\"178\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Linear up</text><text x=\"295\" y=\"178\" text-anchor=\"middle\" fill=\"#0891b2\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Log-linear down (AUC0–t)</text><text x=\"502\" y=\"150\" text-anchor=\"middle\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Tail: C_last / k_el</text><text x=\"502\" y=\"164\" text-anchor=\"middle\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"9\">(&lt; 20% of AUC0–∞)</text></svg>",
+            "caption": "Hybrid linear-up/log-down trapezoidal integration of a plasma concentration-time profile. Linear trapezoids capture ascending absorption, log-linear segments prevent chord overestimation during exponential decay, and the residual tail C_last / k_el completes AUC₀₋∞ {2, 5}.",
+            "credit": "Original DrKard diagram",
+            "hint": "Hover or tap the shaded regions to compare linear-up, log-down, and tail extrapolation"
+          }
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Why does the linear trapezoidal rule overestimate AUC during elimination? An exponential decay curve bows downward (concave up), so a straight line connecting two time points always lies above the true curve. Wide sampling gaps amplify this positive bias {2}."
+          }
+        },
+        {
+          "table": {
+            "title": "Comparison of numerical AUC integration methods",
+            "label": "Method",
+            "cols": [
+              "Formula per interval",
+              "Bias profile",
+              "Preferred application"
+            ],
+            "rows": [
+              {
+                "label": "Linear trapezoidal",
+                "cells": [
+                  "`[(C₁ + C₂) / 2] × Δt`",
+                  "Accurate on rising/flat segments; **overestimates** concave exponential decay {2}",
+                  "Ascending phase, sparse steady-state TDM checks, or when `C₂ ≥ C₁`"
+                ]
+              },
+              {
+                "label": "Log-linear trapezoidal",
+                "cells": [
+                  "`[(C₁ − C₂) / ln(C₁ / C₂)] × Δt`",
+                  "Exact for mono-exponential decay; **underestimates** rising phase and fails if `C = 0` or `C₁ = C₂` {2}",
+                  "Post-peak elimination phase (`C₁ > C₂ > 0`)"
+                ]
+              },
+              {
+                "label": "Linear-up / log-down",
+                "cells": [
+                  "Linear if `C₂ ≥ C₁`; log-linear if `C₂ < C₁`",
+                  "Lowest overall error across complete oral absorption-elimination profiles {2}",
+                  "Default in modern noncompartmental analysis (NCA) software"
+                ]
+              }
+            ],
+            "cite": [
+              2,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bioequivalence",
+      "title": "Bioequivalence 80–125% criteria and TOST statistics",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Bioequivalence|bioequivalence]] definition:** Two pharmaceutically equivalent products (same active moiety, dose, dosage form, and route) showing no statistically significant difference in the ==rate (`Cₘₐₓ`) and extent (`AUC`)== of absorption when administered at the same molar dose under similar conditions {3, 5}.",
+            "**Log-transformation rationale:** Pharmacokinetic exposure parameters (`AUC` and `Cₘₐₓ`) follow a right-skewed log-normal distribution; natural log-transformation (`ln AUC`, `ln Cₘₐₓ`) normalizes variance and converts multiplicative ratios (`μ_T / μ_R`) into additive differences (`ln μ_T − ln μ_R`) {1, 3}.",
+            "**Why 80–125% is symmetric:** On the logarithmic scale, `ln(0.8) = −0.2231` and `ln(1.25) = +0.2231`, because `1 / 0.8 = 1.25`. Thus, `80–125%` represents a symmetric ±20% multiplicative equivalence margin around `100%` (ratio `1`) {1, 3}.",
+            "**[[Two one-sided tests|tost]] (TOST) procedure (Schuirmann):** Tests two null hypotheses of bioinequivalence (`μ_T / μ_R ≤ 0.8` and `μ_T / μ_R ≥ 1.25`), each at `α = 0.05`. Rejecting both null hypotheses at `α = 0.05` is mathematically equivalent to showing that the ==90% confidence interval== of the geometric mean ratio (GMR) lies entirely within ==80–125%== {1, 3}.",
+            "**Common misconception corrected:** The 80–125% rule does ==not== mean a generic can vary by 45% from the brand product. Because the entire 90% CI must sit inside 80–125%, the observed point estimate (GMR) of approved FDA generics typically differs from the reference by only ~3–4% on average {3}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "When counseling skeptical patients about generic substitution, explain that 80–125% is the boundary for the 90% confidence interval—not the allowed mean difference. A product whose mean AUC is 82% of the brand will almost always fail bioequivalence because its lower 90% CI bound drops below 80% {1, 3}."
+          }
+        },
+        {
+          "ul": [
+            "**CK decision rule:** If a test product has a GMR of 94% with a 90% CI of 88–101% for AUC and 86–104% for Cₘₐₓ, it ==passes bioequivalence==. If the GMR is 96% but the 90% CI for Cₘₐₓ is 78–118%, it ==fails bioequivalence== despite a point estimate near 100% {1, 3}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "study-design",
+      "title": "Regulatory study design and ICH M13A harmonization",
+      "blocks": [
+        {
+          "ul": [
+            "**Standard design:** Single-dose, randomized, two-period, two-sequence (`2×2`) crossover study in healthy adult volunteers with an adequate washout period (typically ≥ 5 elimination half-lives) to eliminate carryover {3, 5}.",
+            "**Single-dose preference:** Single-dose studies are more sensitive than steady-state studies for detecting differences in formulation release rate (`Cₘₐₓ`) {3, 5}.",
+            "**Fasting versus fed studies under ICH M13A:** Harmonized global guidance specifies fasting studies for low-risk immediate-release products, while high-risk formulations (e.g., complex enabling formulations or drugs labeled to be taken only with food) require fed or both fasting and fed bioequivalence studies {5}.",
+            "**Actual sampling times:** Noncompartmental AUC calculations must use **actual** blood-draw timestamps rather than nominal scheduled times to prevent bias {5}."
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant regulatory perspective (ICH M13A):** ICH M13A harmonizes FDA, EMA, and PMDA bioequivalence expectations for immediate-release oral products—including standardized acceptance of `AUC₀₋₇₂ₕ` for long half-life drugs and aligned criteria for parent drug measurement over active metabolites unless the parent is unmeasurable {3, 5}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "title": "Narrow therapeutic index and highly variable drugs",
+      "blocks": [
+        {
+          "table": {
+            "title": "Modified bioequivalence acceptance criteria for special drug classes",
+            "label": "Drug class",
+            "cols": [
+              "Examples",
+              "Statistical approach",
+              "Acceptance limits"
+            ],
+            "rows": [
+              {
+                "label": "Standard immediate-release drugs",
+                "cells": [
+                  "Amlodipine, metformin, amoxicillin",
+                  "Average bioequivalence (ABE), 2×2 crossover {3, 5}",
+                  "90% CI of GMR within ==80–125%== for AUC and Cₘₐₓ"
+                ]
+              },
+              {
+                "label": "[[Narrow therapeutic index|nti]] (NTI) drugs",
+                "cells": [
+                  "Warfarin, levothyroxine, tacrolimus, phenytoin, digoxin, lithium",
+                  "EMA: tightened fixed ABE; FDA: reference-scaled replicate crossover + within-subject variability comparison {3}",
+                  "EMA: ==90–111.11%== for AUC (and Cₘₐₓ if clinically critical); FDA: scaled limits capped at 80–125% with tighter bounds when reference variability is low {3}"
+                ]
+              },
+              {
+                "label": "[[Highly variable drugs|hvd]] (HVD)",
+                "cells": [
+                  "Atorvastatin, esomeprazole, propafenone, verapamil",
+                  "[[Reference-scaled average bioequivalence|rsabe]] (RSABE) using 3- or 4-period replicate design when within-subject reference CV (`CV_wR`) ≥ 30% {3, 4}",
+                  "Scaled expansion of limits (EMA caps Cₘₐₓ expansion at 69.84–143.19% when `CV_wR ≥ 50%`) + point estimate constrained within ==80–125%== {3, 4}"
+                ]
+              }
+            ],
+            "cite": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Board exam nuance (RSABE):** Even when reference-scaled limits widen for a highly variable drug (`CV_wR ≥ 30%`), both FDA and EMA enforce a **point-estimate constraint** requiring the test-to-reference GMR itself to remain within 80–125%, preventing approval of systematically biased generics {3, 4}."
+          ],
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical pharmacy applications of AUC and bioequivalence",
+      "blocks": [
+        {
+          "ul": [
+            "**Therapeutic drug monitoring (TDM) via trapezoidal AUC:** In vancomycin dosing for serious MRSA infections, two post-distribution concentrations (peak and trough) allow direct log-linear trapezoidal calculation of `AUC₂₄` to target `AUC₂₄/MIC = 400–600 mg·h/L`, reducing nephrotoxicity compared with trough-only monitoring.",
+            "**Generic substitution of NTI drugs:** Although AB-rated generics meet strict bioequivalence criteria, avoid unnecessary switching between multiple generic manufacturers for NTI agents (e.g., levothyroxine, tacrolimus, phenytoin); if a switch occurs, recheck target labs (TSH, trough, or INR) after reaching steady state {3}.",
+            "**Sampling error pitfalls:** Missing the true `Cₘₐₓ` due to sparse early sampling underestimates both `Cₘₐₓ` and linear trapezoidal `AUC₀₋ₜ`, whereas stopping collection too early inflates `AUC_t–∞` beyond 20% and destabilizes `AUC₀₋∞` {2, 5}."
+          ]
+        },
+        {
+          "ul": [
+            "**Intern order-entry & lab-timing check:** When ordering 2-point vancomycin levels for trapezoidal AUC calculation, draw the peak 1–2 hours after the end of infusion (post-distribution) and the trough within 30 minutes before the next dose, and verify actual—not scheduled—draw times in the chart."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident formulary stewardship:** When evaluating a generic switch for an immunosuppressant (e.g., tacrolimus) on hospital formulary, confirm therapeutic equivalence rating, lock a single consistent manufacturer in outpatient transitions, and schedule a trough recheck 5–7 days post-conversion {3}."
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call troubleshooting:** If a patient on a stable levothyroxine or tacrolimus regimen presents with unexpected subtherapeutic or toxic concentrations, verify whether a pharmacy-level generic manufacturer switch occurred before escalating or cutting doses {3}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call alert: Never compute a trapezoidal vancomycin AUC using a peak drawn during or immediately after the infusion—alpha-phase distribution spikes falsely inflate calculated AUC and can lead to dangerous underdosing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Linear trapezoidal rule formula between t₁ and t₂",
+                "`[(C₁ + C₂) / 2] × (t₂ − t₁)`; overestimates concave exponential decay {2}"
+              ],
+              [
+                "Preferred trapezoidal method for oral PK curves",
+                "Linear-up / log-down trapezoidal method {2}"
+              ],
+              [
+                "Residual tail area (AUC t–∞) formula and limit",
+                "`C_last / k_el`; must be < 20% of AUC₀₋∞ (AUC₀₋ₜ ≥ 80% of AUC₀₋∞) {2, 5}"
+              ],
+              [
+                "Standard regulatory bioequivalence acceptance criteria",
+                "90% CI of GMR for log-transformed AUC and Cₘₐₓ within 80–125% (TOST) {1, 3, 5}"
+              ],
+              [
+                "Why 80–125% is symmetric on log scale",
+                "`ln(0.8) = −0.2231` and `ln(1.25) = +0.2231` (`1 / 0.8 = 1.25`) {1, 3}"
+              ],
+              [
+                "Threshold triggering reference-scaled BE for HVDs",
+                "Within-subject reference CV (`CV_wR`) ≥ 30% (replicate design; GMR still in 80–125%) {3, 4}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Bioequivalence requires the entire 90% CI of the GMR—not just the point estimate—to fall within 80–125%^^ for both AUC and Cₘₐₓ {1, 3, 5}.",
+            "^^Linear-up / log-down trapezoidal integration^^ avoids the systematic positive bias of linear chords during exponential elimination {2}.",
+            "^^Extrapolated tail area (`C_last / k_el`) must represent < 20% of `AUC₀₋∞`^^; for long half-life IR drugs, `AUC₀₋₇₂ₕ` may be used {3, 5}.",
+            "^^NTI drugs require tightened limits (e.g., 90–111.11% under EMA)^^, whereas ^^highly variable drugs (`CV_wR ≥ 30%`) use reference-scaled BE^^ with a point-estimate constraint of 80–125% {3, 4}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A single-dose, 2×2 crossover bioequivalence study of a generic immediate-release antihypertensive reports a test-to-reference geometric mean ratio (GMR) of 96% for AUC₀₋ₜ (90% CI: 91–102%) and 108% for Cₘₐₓ (90% CI: 94–127%). Within-subject reference variability for Cₘₐₓ is 18%. Which conclusion is most accurate?",
+            "options": [
+              "Bioequivalence is established because both point estimates lie within 80–125%",
+              "Bioequivalence fails because the upper bound of the 90% CI for Cₘₐₓ exceeds 125%",
+              "Bioequivalence is established using reference-scaled average bioequivalence",
+              "Bioequivalence is established because AUC₀₋ₜ is the only mandatory parameter"
+            ],
+            "a": 1,
+            "why": "Both AUC and Cₘₐₓ must have their entire 90% confidence intervals within 80–125% under the TOST procedure. Because the upper 90% CI bound for Cₘₐₓ is 127% and within-subject reference variability is below 30% (not a highly variable drug), the generic fails bioequivalence.",
+            "cite": [
+              1,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "After an intravenous bolus, plasma drug concentrations are 20 mg/L at 2 h and 10 mg/L at 6 h. Comparing the linear trapezoidal rule to the log-linear trapezoidal rule over this 4-hour interval, which statement is correct?",
+            "options": [
+              "Linear trapezoidal gives 60 mg·h/L, which overestimates the true exponential AUC (~57.7 mg·h/L)",
+              "Linear trapezoidal gives 57.7 mg·h/L, which underestimates the log-linear AUC (60 mg·h/L)",
+              "Both methods yield identical values of 60 mg·h/L during exponential decline",
+              "Log-linear trapezoidal cannot be applied when concentrations decrease over time"
+            ],
+            "a": 0,
+            "why": "Linear trapezoidal area = [(20 + 10) / 2] × (6 − 2) = 60 mg·h/L. Log-linear area = [(20 − 10) / ln(20 / 10)] × 4 = (10 / 0.693) × 4 = 57.7 mg·h/L. Because exponential decay is concave upward, straight-line trapezoids systematically overestimate the true area.",
+            "cite": [
+              2
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In TOST bioequivalence testing, the overall Type I error rate (consumer risk of approving an inequivalent generic) is controlled at α = 0.05—not 0.10—even though a 90% confidence interval is used, because the two one-sided rejection regions are disjoint {1}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Schuirmann DJ. A comparison of the Two One-Sided Tests Procedure and the Power Approach for assessing the equivalence of average bioavailability. *J Pharmacokinet Biopharm*. 1987;15(6):657–680.",
+      "doi": "10.1007/BF01068419",
+      "title": "Two One-Sided Tests Procedure for Bioequivalence",
+      "source": "J Pharmacokinet Biopharm · 1987"
+    },
+    {
+      "text": "Purves RD. Optimum numerical integration methods for estimation of area-under-the-curve (AUC) and area-under-the-moment-curve (AUMC). *J Pharmacokinet Biopharm*. 1992;20(3):211–227.",
+      "doi": "10.1007/BF01062525",
+      "title": "Optimum Numerical Integration Methods for AUC and AUMC",
+      "source": "J Pharmacokinet Biopharm · 1992"
+    },
+    {
+      "text": "Davit BM, Braddy AC, Conner DP, Yu LX. International guidelines for bioequivalence of systemically available orally administered generic drug products: a survey of similarities and differences. *AAPS J*. 2013;15(4):974–990.",
+      "doi": "10.1208/s12248-013-9499-x",
+      "title": "International Guidelines for Bioequivalence of Oral Generic Products",
+      "source": "AAPS J · 2013"
+    },
+    {
+      "text": "Davit BM, Chen ML, Conner DP, et al. Implementation of a reference-scaled average bioequivalence approach for highly variable generic drug products by the US Food and Drug Administration. *AAPS J*. 2012;14(4):915–924.",
+      "doi": "10.1208/s12248-012-9406-x",
+      "title": "FDA Reference-Scaled Average Bioequivalence for Highly Variable Drugs",
+      "source": "AAPS J · 2012"
+    },
+    {
+      "text": "Blume H, Wedemeyer S, Seidlitz A, Beuerle G, Klein S, Bilensoy E. Open Forum Conference on the ICH M13A Bioequivalence Guideline. *Eur J Pharm Sci*. 2024;196:106741.",
+      "doi": "10.1016/j.ejps.2024.106741",
+      "title": "Open Forum Conference on the ICH M13A Bioequivalence Guideline",
+      "source": "Eur J Pharm Sci · 2024"
+    }
+  ],
+  "glossary": {
+    "auc": [
+      "Area under the curve (AUC)",
+      "Definite integral of plasma drug concentration over time, measuring total systemic drug exposure.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "trapezoidal-rule": [
+      "Trapezoidal rule",
+      "Numerical integration method dividing a concentration-time curve into adjacent trapezoids (linear or log-linear) to estimate AUC.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "bioequivalence": [
+      "Bioequivalence",
+      "Absence of a significant difference in the rate (Cmax) and extent (AUC) of absorption between pharmaceutically equivalent products.",
+      "Pharmacy › Biopharmaceutics"
+    ],
+    "tost": [
+      "Two one-sided tests (TOST)",
+      "Schuirmann's statistical procedure testing whether a 90% CI of the test-to-reference GMR falls within 80–125%.",
+      "Pharmacy › Biopharmaceutics"
+    ],
+    "nti": [
+      "Narrow therapeutic index (NTI)",
+      "Drugs with a small margin between minimal effective and minimal toxic concentrations requiring tightened bioequivalence limits.",
+      "Pharmacy › Clinical Pharmacology"
+    ],
+    "hvd": [
+      "Highly variable drug (HVD)",
+      "A drug whose within-subject reference pharmacokinetic variability (CV_wR) is ≥ 30% for AUC or Cmax.",
+      "Pharmacy › Biopharmaceutics"
+    ],
+    "rsabe": [
+      "Reference-scaled average bioequivalence (RSABE)",
+      "Replicate-design statistical framework scaling bioequivalence acceptance limits to the reference product's within-subject variability.",
+      "Pharmacy › Biopharmaceutics"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy pharmacokinetics monograph covering AUC, linear-up/log-down trapezoidal integration, TOST 80–125% bioequivalence, ICH M13A, and NTI/HVD criteria."
+    }
+  ]
+}

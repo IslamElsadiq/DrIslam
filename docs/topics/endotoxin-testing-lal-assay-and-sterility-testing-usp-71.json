@@ -1,0 +1,579 @@
+{
+  "title": "Endotoxin testing (LAL assay) and sterility testing (USP 71)",
+  "aliases": [
+    "USP 85",
+    "USP 71",
+    "Bacterial endotoxins test",
+    "LAL assay",
+    "Recombinant Factor C",
+    "Membrane filtration sterility test",
+    "Pyrogen testing"
+  ],
+  "category": [
+    "Pharmacy",
+    "Compounding and sterile preparations"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "Release testing of high-risk or extended-beyond-use-date compounded sterile preparations (CSPs) relies on two complementary compendial assays: [[bacterial endotoxin testing|endotoxin]] (USP <85>) to detect heat-stable Gram-negative pyrogens, and [[sterility testing|sterility_test]] (USP <71>) to verify absence of viable bacteria and fungi {1, 2, 4}."
+        },
+        {
+          "p": "The [[Limulus amebocyte lysate|lal]] (LAL) assay—available in gel-clot, turbidimetric, and chromogenic formats—and non-animal [[recombinant Factor C|rfc]] (rFC, USP <86>) quantify endotoxin against strict route-specific limits (typically 5 EU/kg/h IV and 0.2 EU/kg/h intrathecal) {4, 5}."
+        },
+        {
+          "p": "USP <71> sterility testing uses ==membrane filtration== (preferred) or ==direct inoculation== into Fluid Thioglycollate Medium (FTM) and Soybean–Casein Digest Medium (SCDM) incubated for ==14 days==, with automated rapid microbiological methods (RMMs) increasingly validated for faster detection {1, 2, 3}."
+        },
+        {
+          "mindmap": {
+            "root": "Endotoxin & Sterility",
+            "nodes": [
+              {
+                "t": "Endotoxin Biology",
+                "s": "endotoxin",
+                "c": [
+                  "Gram-negative LPS lipid A",
+                  "Heat-stable; survives steam",
+                  "IV 5 vs IT 0.2 EU/kg/h"
+                ]
+              },
+              {
+                "t": "LAL & rFC Assays",
+                "s": "lal",
+                "c": [
+                  "Gel-clot (referee method)",
+                  "Turbidimetric & chromogenic",
+                  "rFC: animal-free (USP <86>)"
+                ]
+              },
+              {
+                "t": "Interference & MVD",
+                "s": "interference",
+                "c": [
+                  "Inhibition vs enhancement",
+                  "PPC recovery 50–200%",
+                  "MVD = (EL × C) / λ"
+                ]
+              },
+              {
+                "t": "USP <71> Methods",
+                "s": "sterility",
+                "c": [
+                  "Membrane filtration (0.45 µm)",
+                  "Direct inoculation fallback",
+                  "Method suitability required"
+                ]
+              },
+              {
+                "t": "Media & Incubation",
+                "s": "media",
+                "c": [
+                  "FTM: anaerobes, 30–35 °C",
+                  "SCDM: fungi/aerobes, 20–25 °C",
+                  "Incubate ≥ 14 days"
+                ]
+              },
+              {
+                "t": "OOS & Rapid Methods",
+                "s": "oos",
+                "c": [
+                  "Quarantine & root cause",
+                  "No retest unless lab error",
+                  "BacT/ALERT rapid detection"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "endotoxin",
+      "title": "Bacterial endotoxins and pyrogen limits (USP <85>)",
+      "blocks": [
+        {
+          "ul": [
+            "**Nature of endotoxin:** Lipopolysaccharide (LPS) from the outer membrane of Gram-negative bacteria; the **lipid A** moiety triggers Toll-like receptor 4 (TLR4) on monocytes/macrophages, releasing IL-1, IL-6, and TNF-α to cause fever, hypotension, disseminated intravascular coagulation, and shock {4, 5}.",
+            "**Why sterility does not guarantee pyrogen-freedom:** Standard steam sterilization (121 °C) and 0.22 µm sterilizing filtration kill or remove intact bacteria but ==do not destroy heat-stable endotoxins==; dry-heat depyrogenation (typically 250 °C for ≥ 30 min) is required to achieve ≥ 3-log endotoxin reduction on glassware {1, 4}.",
+            "**Threshold pyrogenic dose (K) and Endotoxin Limit (EL):** Calculated as `EL = K / M`, where `K` is the threshold pyrogenic dose per kg body weight and `M` is the maximum human dose administered per kg in a 1-hour period {1, 4}.",
+            [
+              "**Intravenous / parenteral (non-intrathecal):** `K = 5 EU/kg/h`.",
+              "**Intrathecal administration:** `K = 0.2 EU/kg/h` (25-fold stricter because CSF lacks systemic clearance and triggers severe aseptic meningitis).",
+              "**Radiopharmaceuticals (IV):** `K = 2.5 EU/kg/h` (or 175 EU/V max dose)."
+            ]
+          ]
+        },
+        {
+          "ul": [
+            "**Molecular cascade mechanism:** Endotoxin binds horseshoe crab *Limulus* Factor C (a serine protease zymogen), activating Factor B → proclotting enzyme → clotting enzyme, which cleaves coagulogen into an insoluble coagulin gel (or cleaves a synthetic chromogenic substrate releasing yellow *p*-nitroaniline) {4, 5}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Remember the 25× safety margin for intrathecal injections: IV endotoxin limit K = 5 EU/kg/h vs intrathecal K = 0.2 EU/kg/h. A product that passes IV endotoxin testing can still cause catastrophic pyrogenic meningitis if given intrathecally {1, 4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lal",
+      "title": "LAL assay techniques and recombinant Factor C (USP <86>)",
+      "blocks": [
+        {
+          "table": {
+            "title": "Comparison of compendial bacterial endotoxin testing methods",
+            "label": "Method",
+            "cols": [
+              "Readout & type",
+              "Key strengths",
+              "Limitations & regulatory status"
+            ],
+            "rows": [
+              {
+                "label": "Gel-clot (USP <85>)",
+                "cells": [
+                  "Visual firm gel clot (invert 180°); qualitative / semi-quantitative",
+                  "Simple equipment; ==referee method== in event of dispute {4}",
+                  "Lower sensitivity range (typically 0.03–0.25 EU/mL); labor-intensive"
+                ]
+              },
+              {
+                "label": "Kinetic turbidimetric (USP <85>)",
+                "cells": [
+                  "Optical turbidity increase over time; quantitative",
+                  "High sensitivity (down to 0.001–0.005 EU/mL); automated",
+                  "Interfered with by inherently turbid or colored solutions {5}"
+                ]
+              },
+              {
+                "label": "Kinetic chromogenic (USP <85>)",
+                "cells": [
+                  "Yellow color (*p*-nitroaniline at 405 nm); quantitative",
+                  "Broad linear range; tolerates mild turbidity; high throughput {5}",
+                  "Colored products absorbing near 405 nm may interfere"
+                ]
+              },
+              {
+                "label": "Recombinant Factor C (rFC, USP <86>)",
+                "cells": [
+                  "Fluorescence cleavage by synthetic Factor C; quantitative",
+                  "==Animal-free== (no horseshoe crab blood); ==no Factor G (β-glucan) false positives== {4, 5}",
+                  "Requires product-specific verification; officially adopted in USP <86> and Ph. Eur. 2.6.32 {4, 5}"
+                ]
+              }
+            ],
+            "cite": [
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**False positives from (1→3)-β-D-glucans:** Natural LAL contains Factor G, which is activated by fungal cell wall glucans or cellulose depth-filter leachables; glucan-blocking buffers or switching to rFC (which lacks Factor G) eliminates this interference {4, 5}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interference",
+      "title": "Assay interference, positive product controls, and MVD",
+      "blocks": [
+        {
+          "ul": [
+            "**Inhibition and enhancement testing:** Drug formulations (extreme pH, chelators like EDTA binding divalent Mg²⁺/Ca²⁺, high osmolarity, or proteins) can suppress or falsely amplify the LAL cascade {4, 5}.",
+            "**Positive product control (PPC):** Each sample is spiked with a known concentration of control standard endotoxin; valid photometric assays require ==PPC spike recovery between 50% and 200%== {4, 5}.",
+            "**Maximum valid dilution (MVD):** Dilution in LAL reagent water is the primary strategy to overcome interference without diluting endotoxin below the assay's limit of detection (`λ`): `MVD = (Endotoxin Limit × Product Concentration) / λ` {4}.",
+            "**Low endotoxin recovery (LER):** Certain biologic buffers containing polysorbate surfactants plus citrate or phosphate can mask endotoxin over time in hold-time studies, requiring specialized demasking protocols {5}."
+          ]
+        },
+        {
+          "ul": [
+            "**Intern/pharmacist calculation check:** Before sending a Category 2/3 batch to an external laboratory for USP <85>, verify the batch concentration, maximum hourly clinical dose (`M`), route of administration (IV vs intrathecal), and required sample volume so the lab calculates the correct `EL` and `MVD` {1, 4}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sterility",
+      "title": "USP <71> sterility testing methods and suitability",
+      "blocks": [
+        {
+          "ul": [
+            "**When USP <71> and USP <85> are required under USP <797>:** Required for ==Category 2 CSPs assigned extended BUDs== beyond standard non-tested limits, all ==Category 3 CSPs==, and high-risk sterile batches prepared from non-sterile starting ingredients prior to patient release {1}.",
+            "**Membrane filtration (preferred method):** Aqueous solutions, soluble powders, and filterable oils are passed through a sterile ==≤ 0.45 µm nominal pore-size membrane==; antimicrobial preservatives or antibiotics are rinsed away with sterile diluting fluid before adding culture media {1, 2}.",
+            "**Direct inoculation (alternative method):** Used only when membrane filtration is impossible (e.g., viscous suspensions, non-filterable emulsions, or medical devices); product volume is transferred directly into media (typically ≤ 10% of media volume to dilute antimicrobial effects) {2}.",
+            "**Method suitability (bacteriostasis / fungistasis test):** Mandatory validation proving the specific drug product does not inhibit recovery of < 100 CFU of six compendial challenge organisms (*Staphylococcus aureus*, *Pseudomonas aeruginosa*, *Bacillus subtilis*, *Clostridium sporogenes*, *Candida albicans*, and *Aspergillus brasiliensis*) {2}."
+          ]
+        },
+        {
+          "flow": {
+            "title": "USP <71> sterility testing and release decision workflow",
+            "cols": 3,
+            "nodes": [
+              {
+                "id": "n1",
+                "r": 1,
+                "c": 1,
+                "w": 3,
+                "k": "start",
+                "t": "CSP batch requires USP <71> sterility & USP <85> endotoxin testing",
+                "items": [
+                  "Quarantine batch; verify sample size per USP <71> Table 3"
+                ]
+              },
+              {
+                "id": "n2",
+                "r": 2,
+                "c": 1,
+                "w": 3,
+                "k": "q",
+                "t": "Is the preparation filterable through a ≤ 0.45 µm membrane?"
+              },
+              {
+                "id": "n3",
+                "r": 3,
+                "c": 1,
+                "w": 2,
+                "k": "test",
+                "t": "Membrane filtration (preferred)",
+                "items": [
+                  "Filter sample & rinse inhibitors",
+                  "Transfer membrane to FTM & SCDM"
+                ]
+              },
+              {
+                "id": "n4",
+                "r": 3,
+                "c": 3,
+                "k": "test",
+                "t": "Direct inoculation",
+                "items": [
+                  "Inoculate directly into FTM & SCDM",
+                  "Confirm method suitability"
+                ]
+              },
+              {
+                "id": "n5",
+                "r": 4,
+                "c": 1,
+                "w": 3,
+                "k": "test",
+                "t": "Incubate ≥ 14 days (FTM 30–35 °C; SCDM 20–25 °C) & run LAL/rFC"
+              },
+              {
+                "id": "n6",
+                "r": 5,
+                "c": 1,
+                "w": 1,
+                "k": "ok",
+                "t": "No growth + endotoxin within EL",
+                "items": [
+                  "Release batch from quarantine"
+                ]
+              },
+              {
+                "id": "n7",
+                "r": 5,
+                "c": 2,
+                "w": 2,
+                "k": "warn",
+                "t": "Turbidity/growth OR endotoxin > EL",
+                "items": [
+                  "Reject batch & initiate OOS root-cause investigation",
+                  "Do NOT retest unless lab error is proven"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "n1",
+                "n2"
+              ],
+              [
+                "n2",
+                "n3",
+                "Yes"
+              ],
+              [
+                "n2",
+                "n4",
+                "No"
+              ],
+              [
+                "n3",
+                "n5"
+              ],
+              [
+                "n4",
+                "n5"
+              ],
+              [
+                "n5",
+                "n6",
+                "Pass"
+              ],
+              [
+                "n5",
+                "n7",
+                "Fail"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              4
+            ],
+            "caption": "Compendial USP <71> sterility testing and USP <85> endotoxin release workflow for sterile compounding batches {1, 2, 4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Culture media, incubation, and sampling statistics",
+      "blocks": [
+        {
+          "ul": [
+            "**Dual-medium incubation for ≥ 14 days** {1, 2}",
+            [
+              "**Fluid Thioglycollate Medium (FTM):** Primarily detects ==anaerobic bacteria== (and also supports aerobes); incubated at ==30–35 °C==.",
+              "**Soybean–Casein Digest Medium (SCDM / TSB):** Detects ==fungi (yeasts/molds) and aerobic bacteria==; incubated at ==20–25 °C==."
+            ],
+            "**Statistical limitation of USP <71>:** Because sterility testing is destructive and inspects only a small sample (e.g., 10–20 units per batch per USP <71> Table 3), a lot with a 1% contamination rate has an ~82% chance of passing a 20-unit test (`0.99²⁰ = 0.818`); therefore, ==sterility cannot be tested into a product==—it must be built in via validated aseptic processing and terminal sterilization {1, 2}."
+          ]
+        },
+        {
+          "ul": [
+            "**Clinical & operational judgment:** Never release a quarantined Category 2/3 batch prior to receiving the final 14-day USP <71> report unless an explicit emergency-release risk protocol applies (rarely appropriate for routine batches), because slow-growing molds and fastidious anaerobes frequently turn turbid between days 7 and 14 {1, 2}."
+          ],
+          "lv": [
+            "ck",
+            "board"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Passing a 20-unit USP <71> sterility test only proves those 20 units showed no detectable growth—it misses low-level sporadic contamination. Environmental monitoring, media-fill qualification, and validated sterilization remain the true pillars of sterility assurance {1, 2}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "oos",
+      "title": "Out-of-specification (OOS) investigations and rapid microbiological methods",
+      "blocks": [
+        {
+          "ul": [
+            "**Strict retesting prohibition:** A failed USP <71> sterility test is ==valid and requires batch rejection== unless a documented laboratory investigation conclusively proves an analytical/environmental laboratory error (e.g., failed negative control, isolator breach in the testing lab, and genetic mismatch between isolate and production environment) {1, 2}.",
+            "**Microbial identification:** Any positive sterility test isolate must be identified to species level (e.g., MALDI-TOF or 16S/ITS sequencing) to trace whether the source is human skin flora, waterborne Gram-negatives, or environmental fungi {2}.",
+            "**Rapid microbiological methods (RMMs):** Automated growth-based systems (such as BacT/ALERT Dual-T and BACTEC FX detecting CO₂ production) and solid-phase cytometry shorten time-to-detection from 14 days to 3–7 days while matching or exceeding USP <71> sensitivity when validated per USP <1223> {2, 3}."
+          ]
+        },
+        {
+          "ul": [
+            "**Resident investigation checklist:** When notified of a positive USP <71> result, immediately verify whether any units from the batch (or concurrent batches compounded by the same operator/PEC) left quarantine, initiate a recall if dispensed, review operator gloved fingertip/media-fill status, and trend recent cleanroom EM isolates {1, 2}."
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call recall trigger:** If a reference lab calls after hours reporting turbidity in a sterility test bottle for a batch that was inadvertently distributed or released under urgent clinical exception, immediately alert the pharmacy director, quarantine remaining hospital stock, notify clinicians caring for exposed patients, and initiate blood cultures if clinically indicated {1, 2}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant regulatory outlook:** While BacT/ALERT Dual-T showed rapid detection of most contaminants in comparative NIH/FDA evaluations, certain slow-growing molds and fastidious organisms still benefit from dual-temperature incubation and validated growth-promotion protocols; similarly, USP <86> now enables animal-free rFC adoption without full alternative-method equivalence studies when product suitability is verified {2, 4, 5}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call rule: Never authorize a 'repeat sterility test to pass' after a positive USP <71> culture. Under compendial and regulatory standards, retesting into compliance is strictly prohibited unless an assignable testing-laboratory error invalidates the original assay {1, 2}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Endotoxin threshold pyrogenic dose (K): IV vs intrathecal",
+                "IV: 5 EU/kg/h; Intrathecal: 0.2 EU/kg/h {1, 4}"
+              ],
+              [
+                "Referee bacterial endotoxin method under USP <85>",
+                "Gel-clot LAL assay {4}"
+              ],
+              [
+                "Animal-free endotoxin reagent that avoids β-glucan false positives",
+                "Recombinant Factor C (rFC, USP <86>) {4, 5}"
+              ],
+              [
+                "Acceptable Positive Product Control (PPC) spike recovery",
+                "50–200% {4, 5}"
+              ],
+              [
+                "Preferred USP <71> sterility testing technique",
+                "Membrane filtration (≤ 0.45 µm filter) with rinse to remove inhibitors {1, 2}"
+              ],
+              [
+                "USP <71> media and 14-day incubation temperatures",
+                "FTM (anaerobes) at 30–35 °C; SCDM (fungi/aerobes) at 20–25 °C {1, 2}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Steam sterilization kills bacteria but does not destroy heat-stable LPS endotoxins^^; dry heat (250 °C ≥ 30 min) is required for depyrogenation {1, 4}.",
+            "^^MVD = (Endotoxin Limit × Concentration) / λ^^ determines the maximum dilution allowed to resolve LAL inhibition/enhancement {4}.",
+            "^^USP <71> mandates 14-day incubation^^ in both FTM (30–35 °C) and SCDM (20–25 °C) {1, 2}.",
+            "^^Recombinant Factor C (rFC)^^ eliminates horseshoe crab harvesting and Factor G-mediated (1→3)-β-D-glucan false positives {4, 5}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A compounding pharmacy prepares a batch of preservative-free intrathecal morphine sulfate 10 mg/mL (maximum hourly dose 0.05 mg/kg/h). Using K = 0.2 EU/kg/h for intrathecal products, what is the endotoxin limit (EL) per mg of morphine?",
+            "options": [
+              "0.2 EU/mg",
+              "4 EU/mg",
+              "25 EU/mg",
+              "100 EU/mg"
+            ],
+            "a": 1,
+            "why": "Endotoxin Limit (EL) = K / M = (0.2 EU/kg/h) / (0.05 mg/kg/h) = 4 EU/mg. Using the IV K value of 5 EU/kg/h would dangerously overestimate the allowable endotoxin by 25-fold.",
+            "cite": [
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A sterile compounding facility submits an aqueous vancomycin batch for USP <71> sterility testing. Which method and preparatory requirement are most appropriate?",
+            "options": [
+              "Direct inoculation into FTM only for 7 days at 35 °C",
+              "Membrane filtration (≤ 0.45 µm) with validated rinsing to remove antimicrobial activity, followed by 14-day incubation in FTM (30–35 °C) and SCDM (20–25 °C)",
+              "LAL chromogenic assay alone, which replaces USP <71> for antibiotics",
+              "Membrane filtration without rinsing, incubated at 25 °C for 5 days"
+            ],
+            "a": 1,
+            "why": "Antibiotics like vancomycin inhibit bacterial growth and cause false-negative sterility tests unless removed via membrane filtration and validated rinsing (proven by method suitability testing), followed by full 14-day incubation in both FTM and SCDM.",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In a kinetic chromogenic LAL assay, a Positive Product Control (PPC) recovery of 32% indicates assay inhibition (risk of false-negative endotoxin results). The test is invalid and must be repeated at a higher dilution (not exceeding the MVD) or with pH/cation adjustment until PPC recovery is 50–200% {4, 5}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "American Society of Health-System Pharmacists. ASHP Guidelines on Compounding Sterile Preparations. *Am J Health-Syst Pharm*. 2014;71(2):145–166.",
+      "doi": "10.2146/sp140001",
+      "title": "ASHP Guidelines on Compounding Sterile Preparations",
+      "source": "Am J Health-Syst Pharm · 2014"
+    },
+    {
+      "text": "England MR, Stock F, Gebo JET, Frank KM, Lau AF. Comprehensive evaluation of compendial USP<71>, BacT/Alert Dual-T, and Bactec FX for detection of product sterility testing contaminants. *J Clin Microbiol*. 2019;57(2):e01548-18.",
+      "doi": "10.1128/JCM.01548-18",
+      "title": "Evaluation of USP <71>, BacT/Alert Dual-T, and Bactec FX",
+      "source": "J Clin Microbiol · 2019"
+    },
+    {
+      "text": "Jimenez L, Rana N, Amalraj J, Walker K, Travers K. Validation of the BacT/ALERT 3D system for rapid sterility testing of biopharmaceutical samples. *PDA J Pharm Sci Technol*. 2012;66(1):38–54.",
+      "doi": "10.5731/pdajpst.2012.00790",
+      "title": "Validation of BacT/ALERT 3D for Rapid Sterility Testing",
+      "source": "PDA J Pharm Sci Technol · 2012"
+    },
+    {
+      "text": "Bolden J, Smith K. Application of recombinant Factor C reagent for the detection of bacterial endotoxins in pharmaceutical products. *PDA J Pharm Sci Technol*. 2017;71(5):405–412.",
+      "doi": "10.5731/pdajpst.2017.007849",
+      "title": "Recombinant Factor C for Bacterial Endotoxin Detection",
+      "source": "PDA J Pharm Sci Technol · 2017"
+    },
+    {
+      "text": "Marius M, Vacher F, Bonnevay T. Comparison of Limulus amoebocyte lysate and recombinant Factor C assays for endotoxin detection in four human vaccines with complex matrices. *PDA J Pharm Sci Technol*. 2020;74(4):394–407.",
+      "doi": "10.5731/pdajpst.2019.010389",
+      "title": "Comparison of LAL and Recombinant Factor C Assays",
+      "source": "PDA J Pharm Sci Technol · 2020"
+    }
+  ],
+  "glossary": {
+    "endotoxin": [
+      "Bacterial endotoxin",
+      "Heat-stable lipopolysaccharide (LPS) component of Gram-negative bacterial outer membranes that induces fever and shock if injected.",
+      "Pharmacy › Sterile Compounding"
+    ],
+    "sterility_test": [
+      "USP <71> sterility testing",
+      "Compendial 14-day culture assay using membrane filtration or direct inoculation in FTM and SCDM to detect viable microbial contamination.",
+      "Pharmacy › Sterile Compounding"
+    ],
+    "lal": [
+      "Limulus amebocyte lysate (LAL)",
+      "Aqueous extract of horseshoe crab blood cells that reacts enzymatically with bacterial endotoxin via Factor C.",
+      "Pharmacy › Sterile Compounding"
+    ],
+    "rfc": [
+      "Recombinant Factor C (rFC)",
+      "Synthetic, animal-free endotoxin detection reagent under USP <86> that eliminates Factor G-mediated β-glucan false positives.",
+      "Pharmacy › Sterile Compounding"
+    ],
+    "mvd": [
+      "Maximum valid dilution (MVD)",
+      "Highest allowable dilution of a drug product at which the endotoxin limit can still be detected by an assay of sensitivity λ.",
+      "Pharmacy › Sterile Compounding"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy topic covering bacterial endotoxin testing (USP <85>/<86>, LAL, rFC, MVD) and compendial sterility testing (USP <71>, membrane filtration, OOS investigations, rapid methods)."
+    }
+  ]
+}

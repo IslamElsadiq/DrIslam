@@ -1,0 +1,1339 @@
+{
+ "title": "Drug-receptor binding forces",
+ "category": [
+  "Pharmacy",
+  "Medicinal chemistry"
+ ],
+ "aliases": [
+  "drug-receptor interactions",
+  "binding forces",
+  "intermolecular forces",
+  "non-covalent interactions",
+  "hydrogen bond",
+  "ionic bond",
+  "van der Waals",
+  "Kd"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A drug works by binding a target, usually a protein receptor or enzyme. The binding is built from a set of non-covalent forces (ionic, hydrogen bonds, [[hydrophobic effect|hydrophobic effect]], [[van der Waals|van der waals]], aromatic and metal interactions), and occasionally a [[covalent bond|covalent bond]]. {1, 2}"
+    },
+    {
+     "p": "Each force has different strength, distance and direction requirements. Affinity is the sum of favorable contacts minus the cost of removing water and constraining the ligand, which is why potency rises with a good fit and not just with more atoms. {1, 3}"
+    },
+    {
+     "p": "The type of bond also sets the clinical behavior: reversible binding follows plasma concentration, slow dissociation prolongs action, and covalent binding lasts until the target is replaced. This explains washout times, antidote choices and many interactions. {4, 12, 13}"
+    },
+    {
+     "p": "For the pharmacist, the practical questions are: is binding reversible, how long does it last, which groups are essential for binding, and what happens if those groups change (metabolism, ionization, [[stereochemistry|stereochemistry]], mutation)? {1, 12}"
+    },
+    {
+     "mindmap": {
+      "root": "Drug-receptor binding forces",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Affinity, Kd, occupancy",
+         "Selectivity"
+        ]
+       },
+       {
+        "t": "Forces",
+        "s": "forces",
+        "c": [
+         "Ionic, hydrogen bond",
+         "Hydrophobic, van der Waals"
+        ]
+       },
+       {
+        "t": "Aromatic and metal",
+        "s": "special",
+        "c": [
+         "pi-pi, cation-pi",
+         "Metal coordination, halogen"
+        ]
+       },
+       {
+        "t": "Energetics",
+        "s": "thermo",
+        "c": [
+         "Delta G = RT ln Kd",
+         "Residence time"
+        ]
+       },
+       {
+        "t": "Covalent binding",
+        "s": "covalent",
+        "c": [
+         "Irreversible, targeted",
+         "Duration set by turnover"
+        ]
+       },
+       {
+        "t": "Design",
+        "s": "design",
+        "c": [
+         "Bioisosteres, ligand efficiency",
+         "Fluorine, halogen bond"
+        ]
+       },
+       {
+        "t": "Practice",
+        "s": "practice",
+        "c": [
+         "Washout, duration",
+         "Chelation, stereochemistry"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Antidotes by bond type",
+         "Organophosphates"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Affinity:** how tightly a drug binds its target, measured by the dissociation constant Kd",
+      [
+       "Lower Kd means tighter binding",
+       "Kd equals the ligand concentration at 50% target occupancy",
+       "Related measures: Ki (inhibitor), IC50 (assay-dependent), EC50 (functional)"
+      ],
+      "**Efficacy:** the ability of the bound drug to produce a response (see agonists and antagonists)",
+      "**Potency:** concentration or dose needed for an effect; depends on affinity and efficacy",
+      "**Selectivity:** preferential binding to one target over others; no drug is perfectly selective",
+      "**Specificity:** the same idea at the level of a single action",
+      "**Reversible binding:** non-covalent; drug comes off, and effect follows concentration",
+      "**Irreversible binding:** covalent, or so tight that dissociation is negligible; effect lasts until new target is made",
+      "**[[Pharmacophore|pharmacophore]]:** the arrangement of groups essential for binding and activity",
+      "**Ligand:** any molecule that binds the target"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Occupancy and Kd"
+    },
+    {
+     "ul": [
+      "**Equation:** fractional occupancy = [L] ÷ ([L] + Kd) for a simple one-site reversible system",
+      [
+       "Kd = koff ÷ kon (dissociation rate over association rate)",
+       "Details of response curves are in the dose-response page"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Occupancy (%)"
+      ],
+      "rows": [
+       {
+        "label": "0.1 × Kd",
+        "cells": [
+         "9"
+        ]
+       },
+       {
+        "label": "1 × Kd",
+        "cells": [
+         "50"
+        ]
+       },
+       {
+        "label": "10 × Kd",
+        "cells": [
+         "91"
+        ]
+       },
+       {
+        "label": "100 × Kd",
+        "cells": [
+         "99"
+        ]
+       }
+      ],
+      "label": "Worked example"
+     }
+    }
+   ]
+  },
+  {
+   "id": "forces",
+   "title": "Binding forces",
+   "blocks": [
+    {
+     "h": "The non-covalent interactions {1, 2}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Typical strength and features",
+       "Drug example"
+      ],
+      "rows": [
+       {
+        "label": "Ionic bond (salt bridge)",
+        "cells": [
+         "Opposite charges (protonated amine with Asp or Glu; carboxylate with Arg or Lys); a few kcal/mol in water, stronger when buried; acts at longer range",
+         "Protonated amines of many receptor ligands bind a receptor carboxylate; quaternary ammoniums bind the choline site"
+        ]
+       },
+       {
+        "label": "Hydrogen bond",
+        "cells": [
+         "Donor (OH, NH) and acceptor (C=O, ring N, ether O); about 1 to 5 kcal/mol; needs the right geometry; costs desolvation",
+         "Kinase inhibitor hinge binders; amide drugs binding backbone groups"
+        ]
+       },
+       {
+        "label": "Ion-dipole and dipole-dipole",
+        "cells": [
+         "Charge or partial charge aligning with a dipole such as C=O; weaker than ionic",
+         "Carbonyl groups of many drugs"
+        ]
+       },
+       {
+        "label": "Hydrophobic effect",
+        "cells": [
+         "Non-polar surfaces are buried and ordered water is released, which is entropy-driven; no directionality",
+         "Statins in the HMG-CoA reductase pocket; steroid ligands in nuclear receptors"
+        ]
+       },
+       {
+        "label": "van der Waals (dispersion)",
+        "cells": [
+         "Very weak per contact; large total in a snug fit; needs shape complementarity",
+         "Alkyl and aryl groups filling lipophilic pockets"
+        ]
+       },
+       {
+        "label": "Aromatic stacking (pi-pi)",
+        "cells": [
+         "Face-to-face offset or edge-to-face contacts between aromatic rings; modest, but common",
+         "Flat heteroaromatic drugs between Phe, Tyr, Trp"
+        ]
+       },
+       {
+        "label": "Cation-pi",
+        "cells": [
+         "Positive charge over an aromatic face; can be comparable to an [[ionic bond|ionic bond]]",
+         "Quaternary ammonium recognition in an aromatic box (acetylcholine, nicotine) {9}"
+        ]
+       },
+       {
+        "label": "Metal coordination",
+        "cells": [
+         "Donor atom binding Zn, Fe or Mg in the active site; strong and directional",
+         "ACE inhibitors binding zinc; azole antifungals binding heme iron; sulfonamides binding zinc in carbonic anhydrase {10}"
+        ]
+       },
+       {
+        "label": "Halogen bond",
+        "cells": [
+         "Cl, Br or I (sigma-hole) with a carbonyl oxygen or similar acceptor",
+         "Used in modern design to add affinity {8}"
+        ]
+       }
+      ],
+      "label": "Force",
+      "cite": [
+       1,
+       2,
+       8,
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "h": "What makes a strong, selective fit"
+    },
+    {
+     "ul": [
+      "Several complementary contacts add up; one strong ionic bond alone is rarely enough",
+      "Directional forces (hydrogen, metal, halogen) drive selectivity because wrong geometry loses them",
+      "Polar groups must replace the water bonds they break (desolvation cost) {1, 11}",
+      "Rigid ligands lose less entropy when they bind",
+      "Charged state depends on pH and pKa: ionization changes which forces are available",
+      "Enantiomers can differ greatly because only one fits the three-dimensional site"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "flow": {
+      "title": "From functional group to likely binding force",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Functional group on drug"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Charged at pH 7.4?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Ionic or cation-pi",
+        "items": [
+         "Amine: Asp or Glu, aromatic box",
+         "Carboxylate: Arg or Lys"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Polar N-H, O-H or C=O?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Hydrogen bonds",
+        "items": [
+         "Direction matters",
+         "Costs desolvation"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Chelating or heteroatom donor?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Metal coordination",
+        "items": [
+         "Zn, Fe, Mg sites",
+         "Also chelates cations in gut"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Hydrophobic and van der Waals",
+        "items": [
+         "Aryl, alkyl, halogens",
+         "Fit and shape complementarity"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       1,
+       2
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A tertiary amine drug (pKa about 9.5) is found to bind a conserved aspartate in a receptor's transmembrane region. At physiological pH, which interaction most likely anchors the drug?",
+      "options": [
+       "Covalent bond",
+       "Ionic bond between the protonated amine and the carboxylate",
+       "Halogen bond",
+       "Hydrophobic effect alone",
+       "Metal coordination"
+      ],
+      "a": 1,
+      "why": "At pH 7.4 the amine is mostly protonated and carries a positive charge, which pairs with the negative aspartate carboxylate (ionic bond or charge-assisted hydrogen bond). Hydrophobic contacts may help but do not explain the aspartate dependence. {1, 2}",
+      "cite": [
+       1,
+       2
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Aromatic, metal and halogen interactions",
+   "blocks": [
+    {
+     "h": "Less obvious but important {8, 9, 10}"
+    },
+    {
+     "ul": [
+      "**Pi-pi:** aromatic ring stacking; common in kinase inhibitors and many CNS drugs",
+      "**[[Cation-pi|cation-pi]]:** a cation interacts with the electron-rich face of Trp, Tyr or Phe {9}",
+      [
+       "Acetylcholinesterase and nicotinic receptor use an aromatic box to hold the quaternary ammonium of acetylcholine"
+      ],
+      "**[[Metal coordination|metal coordination]]:** thiols, carboxylates, hydroxamates, sulfonamides and azole nitrogens bind metals",
+      [
+       "Captopril: thiol binds zinc in ACE; enalaprilat and lisinopril use a carboxylate {10}",
+       "Azoles: ring nitrogen binds heme iron of fungal CYP51"
+      ],
+      "**[[Halogen bond|halogen bond]]:** sigma-hole on Cl, Br or I donates to an acceptor; geometry is near linear {8}",
+      "**Fluorine:** rarely a strong bond, but changes pKa, lipophilicity and metabolic stability {6, 7}"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thermo",
+   "title": "Energetics and kinetics",
+   "blocks": [
+    {
+     "h": "Thermodynamics {3}"
+    },
+    {
+     "ul": [
+      "**Binding free energy:** ΔG = RT ln Kd (Kd in mol/L, standard state 1 M); more negative is tighter",
+      "**Components:** ΔG = ΔH − TΔS",
+      [
+       "ΔH: favorable contacts such as hydrogen and ionic bonds",
+       "−TΔS: entropy; hydrophobic effect helps, loss of ligand freedom hurts"
+      ],
+      "**Compensation:** adding a favorable contact often costs entropy, so gains are smaller than expected {3}",
+      "**Rule of thumb at 25 C:** each 10-fold change in Kd is about 1.4 kcal/mol (RT ln 10 = 1.36)"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "ΔG (kcal/mol)"
+      ],
+      "rows": [
+       {
+        "label": "1 mM",
+        "cells": [
+         "−4.1"
+        ]
+       },
+       {
+        "label": "1 μM",
+        "cells": [
+         "−8.2"
+        ]
+       },
+       {
+        "label": "1 nM",
+        "cells": [
+         "−12.3"
+        ]
+       },
+       {
+        "label": "1 pM",
+        "cells": [
+         "−16.4"
+        ]
+       }
+      ],
+      "label": "Worked examples (RT = 0.593 kcal/mol at 298 K)",
+      "cite": [
+       3
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "h": "Kinetics and residence time {4}"
+    },
+    {
+     "ul": [
+      "**[[Residence time|residence time]]** = 1 ÷ koff; the average time a drug stays bound",
+      "**Kinetic selectivity:** two targets with the same Kd can differ in koff, so effect lasts longer at one",
+      "**Clinical link:** a long residence time can prolong effect beyond the plasma half-life, if rebinding or tissue effects matter {4}",
+      "**Caution:** residence time matters most when drug is cleared quickly and target must stay blocked"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Residence time"
+      ],
+      "rows": [
+       {
+        "label": "10⁻²",
+        "cells": [
+         "100 s (about 1.7 min)"
+        ]
+       },
+       {
+        "label": "10⁻³",
+        "cells": [
+         "1,000 s (about 17 min)"
+        ]
+       },
+       {
+        "label": "10⁻⁴",
+        "cells": [
+         "10,000 s (about 2.8 h)"
+        ]
+       },
+       {
+        "label": "10⁻⁵",
+        "cells": [
+         "100,000 s (about 28 h)"
+        ]
+       }
+      ],
+      "label": "Worked examples",
+      "cite": [
+       4
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Think of binding as a sum: many weak, well-placed contacts beat one strong contact. Ionic and hydrogen bonds give direction and selectivity, while hydrophobic and van der Waals contacts supply bulk affinity. {1, 2}"
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Affinity and residence time are separate properties. Kd = koff ÷ kon, so two drugs with the same Kd can differ greatly in duration of target engagement. {4}"
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Compound A binds its target with Kd 1 μM and compound B with Kd 10 nM, measured at 25 C. About how much more favorable is the binding free energy of B?",
+      "options": [
+       "0.6 kcal/mol",
+       "1.4 kcal/mol",
+       "2.7 kcal/mol",
+       "5.5 kcal/mol",
+       "8.2 kcal/mol"
+      ],
+      "a": 2,
+      "why": "B binds 100-fold tighter. Each 10-fold change in Kd is about 1.36 kcal/mol (RT ln 10 at 298 K), so a 100-fold change is about 2.7 kcal/mol. {3}",
+      "cite": [
+       3
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "covalent",
+   "title": "Covalent and irreversible binding",
+   "blocks": [
+    {
+     "h": "Types {12, 13}"
+    },
+    {
+     "ul": [
+      "**Irreversible covalent:** the drug becomes part of the target; recovery needs new protein",
+      [
+       "Aspirin acetylates a serine in cyclooxygenase",
+       "Beta-lactams acylate the serine of penicillin-binding proteins",
+       "Proton pump inhibitors form disulfide bonds with cysteine of the proton pump",
+       "Clopidogrel's active metabolite binds a cysteine of the platelet P2Y12 receptor",
+       "Organophosphates phosphorylate serine of acetylcholinesterase {17}"
+      ],
+      "**Targeted covalent inhibitors:** a reversible binding scaffold plus a weak electrophile",
+      [
+       "Acrylamide warheads: ibrutinib (BTK cysteine), osimertinib (EGFR Cys797)",
+       "Reversible covalent: boronic acids (bortezomib), nitriles (nirmatrelvir) {13}"
+      ],
+      "**Alkylating agents:** covalent modification of DNA (nitrogen mustards)"
+     ]
+    },
+    {
+     "h": "Why it matters"
+    },
+    {
+     "ul": [
+      "**Duration follows target turnover,** not drug half-life",
+      [
+       "Aspirin: platelet COX-1 recovers as new platelets enter circulation, over several days",
+       "Irreversible MAO inhibitors: enzyme recovery needs new synthesis, hence a labeled washout of about 14 days before starting a serotonergic drug",
+       "PPIs: effect continues until new pumps are made"
+      ],
+      "**Selectivity risk:** reactive groups can modify off-target proteins and cause toxicity or immune reactions {12, 13}",
+      "**Reactive metabolites** are a related problem, and are covered in the reactive metabolites page"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient stable on tranylcypromine (an irreversible MAO inhibitor) must switch to sertraline because of intolerance. Which is the best pharmacist advice?",
+      "options": [
+       "Start sertraline the next day at the lowest dose",
+       "Stop tranylcypromine and wait about 14 days before starting sertraline",
+       "Add sertraline and taper tranylcypromine over 3 days",
+       "Start sertraline after 12 hours",
+       "No washout is needed because they act at different sites"
+      ],
+      "a": 1,
+      "why": "Irreversible MAO inhibition lasts until new enzyme is synthesized, so serotonergic drugs are started only after a washout, about 14 days per labeling. Overlap risks serotonin syndrome. {12, 13}",
+      "cite": [
+       12,
+       13
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "design",
+   "title": "Design principles",
+   "blocks": [
+    {
+     "h": "How binding knowledge guides drug design {1, 5, 14, 15, 16}"
+    },
+    {
+     "ul": [
+      "**Structure-activity relationships:** change one group and measure the effect on affinity (see the SAR page)",
+      "**Bioisosteres:** replace a group with another of similar shape and electronics to tune potency, metabolism and properties {14, 15}",
+      [
+       "Carboxylic acid with tetrazole",
+       "Hydrogen with fluorine; carbonyl with oxime or sulfonamide in some series"
+      ],
+      "**[[Ligand efficiency|ligand efficiency]] (LE):** binding energy per heavy atom; LE = 1.37 × pKd ÷ heavy atom count (kcal/mol per atom) {5}",
+      [
+       "A guide to avoid adding atoms that add little affinity",
+       "Compare compounds on LE and on properties, not potency alone"
+      ],
+      "**Fluorine and halogens:** adjust basicity, lipophilicity and metabolic stability; halogen bonds add directional contacts {6, 7, 8}",
+      "**Target-focused kinetics:** optimize koff for duration when appropriate {4, 16}"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "pKd",
+       "Heavy atoms",
+       "LE (kcal/mol per atom)"
+      ],
+      "rows": [
+       {
+        "label": "Hit A",
+        "cells": [
+         "7.0",
+         "20",
+         "0.48"
+        ]
+       },
+       {
+        "label": "Lead B",
+        "cells": [
+         "8.0",
+         "30",
+         "0.37"
+        ]
+       },
+       {
+        "label": "Candidate C",
+        "cells": [
+         "9.0",
+         "45",
+         "0.27"
+        ]
+       }
+      ],
+      "label": "Worked example",
+      "cite": [
+       5
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "p": "Potency rises from A to C, but efficiency falls, which flags a risk of large lipophilic molecules with poor properties. {5}"
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Clinical and pharmacy relevance",
+   "blocks": [
+    {
+     "h": "What binding behavior predicts"
+    },
+    {
+     "table": {
+      "cols": [
+       "Practical consequence",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "Reversible, competitive",
+        "cells": [
+         "Effect follows plasma level; offset follows half-life; surmountable by more [[agonist|agonist]]",
+         "Naloxone, atropine, beta-blockers"
+        ]
+       },
+       {
+        "label": "Slow dissociation",
+        "cells": [
+         "Effect can outlast plasma half-life {4}",
+         "Long-acting receptor antagonists"
+        ]
+       },
+       {
+        "label": "Covalent, irreversible",
+        "cells": [
+         "Duration set by target turnover; washout periods",
+         "Aspirin, PPIs, MAO inhibitors, clopidogrel"
+        ]
+       },
+       {
+        "label": "Metal coordination (chelation)",
+        "cells": [
+         "Fluoroquinolones and tetracyclines bind Ca, Mg, Fe and Al in the gut; separate doses",
+         "Antacids, iron, dairy"
+        ]
+       },
+       {
+        "label": "Stereoselective binding",
+        "cells": [
+         "Different enantiomers have different potency or effects",
+         "Escitalopram, levothyroxine"
+        ]
+       },
+       {
+        "label": "Target mutation",
+        "cells": [
+         "A mutation near the binding site lowers affinity and causes resistance",
+         "EGFR T790M and first-generation inhibitors; covalent inhibitors can restore binding {13}"
+        ]
+       },
+       {
+        "label": "Selectivity",
+        "cells": [
+         "Off-target binding explains adverse effects",
+         "Non-selective beta-blockers and bronchospasm"
+        ]
+       }
+      ],
+      "label": "Feature",
+      "cite": [
+       4,
+       13
+      ]
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "When a drug keeps working after it has left the plasma, think covalent or slow-offset binding. That is why aspirin, PPIs and MAO inhibitors are dosed and washed out by target turnover, not by half-life. {12, 13}"
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Counselling and verification tips",
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "ul": [
+      "Explain that some drugs keep working after the last dose (irreversible binding)",
+      "Check washout periods for irreversible enzyme inhibitors",
+      "Separate chelating drugs from polyvalent cations by the labeled interval",
+      "Do not swap enantiomers or racemates without checking the product",
+      "Expect slower offset when kidneys or liver clear the drug slowly, but not for irreversible agents"
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Binding and antidotes in emergencies",
+   "blocks": [
+    {
+     "h": "Using bond type to choose an antidote {17}",
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "ul": [
+      "**Competitive reversible agent:** give a competing antagonist, or raise agonist",
+      [
+       "Opioids: naloxone; benzodiazepines: flumazenil (seizure risk); muscarinic toxicity: atropine"
+      ],
+      "**Irreversible enzyme inhibitor:** reactivate if possible, and treat effects",
+      [
+       "Organophosphates: atropine for muscarinic effects; oximes (pralidoxime) can reactivate the enzyme only before aging {17}",
+       "Aging is dealkylation that makes the phosphorylated enzyme resistant to oximes; the time varies by compound"
+      ],
+      "**Covalent platelet inhibitors:** effect lasts the platelet lifetime; reversal needs platelet transfusion or time",
+      "**Tight protein or tissue binding:** dialysis may not remove the drug"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Antidote strategy by binding type",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Toxic binding to a target"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Reversible and competitive?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Competing antagonist",
+        "items": [
+         "Naloxone, flumazenil, atropine",
+         "Repeat doses; watch recurrence"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Irreversible covalent bond?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Reactivate early if possible",
+        "items": [
+         "Pralidoxime before aging",
+         "Treat effects, ICU support"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Supportive care",
+        "items": [
+         "Remove drug, enhance clearance",
+         "Call poison center"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "cite": [
+       17
+      ]
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Atropine reverses the muscarinic signs of organophosphate poisoning (competitive block), but it does nothing for the nicotinic muscle weakness. Reactivating the enzyme requires an oxime early. {17}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A farmer arrives 2 hours after organophosphate ingestion with miosis, salivation and bradycardia. A colleague asks why early pralidoxime matters. Which statement is correct?",
+      "options": [
+       "Pralidoxime competes reversibly with the pesticide at the receptor",
+       "Phosphorylated acetylcholinesterase becomes oxime-resistant after aging, so reactivation works best early",
+       "Pralidoxime replaces atropine",
+       "Pralidoxime prevents all muscarinic effects",
+       "Aging increases the effect of oximes"
+      ],
+      "a": 1,
+      "why": "Organophosphates covalently phosphorylate serine in acetylcholinesterase. With time the complex ages and cannot be reactivated by oximes, so early oxime therapy plus atropine for muscarinic signs is standard. {17}",
+      "cite": [
+       17
+      ]
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Controversies and limits",
+   "blocks": [
+    {
+     "ul": [
+      "**Residence time:** useful concept, but in vivo benefit depends on target turnover, rebinding and tissue distribution {4, 16}",
+      "**Covalent drugs:** revived by targeted covalent inhibitors; safety depends on selectivity and reactive metabolites {12, 13}",
+      "**Enthalpy-entropy compensation:** limits simple rules such as optimizing only enthalpy {3}",
+      "**Textbook energies are approximate:** real strength depends on environment, solvent and geometry {1, 2}",
+      "**Halogen bonds and fluorine effects** are context dependent and hard to predict {7, 8}",
+      "**Ligand efficiency** is useful but depends on the formula, and fails for large or peptidic drugs {5}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Protonated amine binding an Asp",
+        "Ionic bond"
+       ],
+       [
+        "Release of ordered water on binding",
+        "Hydrophobic effect (entropy-driven)"
+       ],
+       [
+        "Positive charge over aromatic ring",
+        "Cation-pi (acetylcholine, nicotine)"
+       ],
+       [
+        "Thiol or carboxylate on ACE inhibitor",
+        "Metal (zinc) coordination"
+       ],
+       [
+        "Azole antifungal binding CYP",
+        "Ring nitrogen to heme iron"
+       ],
+       [
+        "ΔG relation",
+        "ΔG = RT ln Kd; 10-fold Kd is about 1.4 kcal/mol"
+       ],
+       [
+        "Occupancy when ligand = Kd",
+        "50%"
+       ],
+       [
+        "Residence time",
+        "1 ÷ koff"
+       ],
+       [
+        "Aspirin and platelets",
+        "Irreversible COX-1 acetylation; effect lasts platelet lifespan"
+       ],
+       [
+        "Irreversible MAOI washout",
+        "About 14 days before serotonergic drug"
+       ],
+       [
+        "Organophosphates",
+        "Covalent phosphorylation; pralidoxime before aging, atropine"
+       ],
+       [
+        "Ligand efficiency",
+        "1.37 × pKd ÷ heavy atoms"
+       ],
+       [
+        "Tetracycline or quinolone with antacid",
+        "Chelation; separate doses"
+       ]
+      ],
+      "cite": [
+       1,
+       3,
+       4,
+       5,
+       9,
+       10,
+       12,
+       13,
+       17
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^Ionic bonds need opposite charges at pH 7.4; amine drugs are protonated, acids are anionic.^^ {1}",
+      "^^Hydrophobic binding is entropy-driven (water release); hydrogen bonds are directional.^^ {1, 2}",
+      "^^ACE inhibitors bind zinc; azoles bind heme iron; sulfonamides bind zinc in carbonic anhydrase.^^ {10}",
+      "^^ΔG = RT ln Kd; 10-fold change in Kd is about 1.36 kcal/mol at 25 C.^^ {3}",
+      "^^Kd = koff ÷ kon; residence time is 1 ÷ koff.^^ {4}",
+      "^^Covalent binding: duration set by target turnover (aspirin, PPIs, clopidogrel, MAOIs).^^ {12, 13}",
+      "^^Organophosphate poisoning: atropine plus pralidoxime before aging.^^ {17}",
+      "^^Ligand efficiency adjusts potency for molecular size.^^ {5}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Bissantz C, Kuhn B, Stahl M. A Medicinal Chemist’s Guide to Molecular Interactions. *Journal of Medicinal Chemistry*. 2010;53:5061-5084.",
+   "doi": "10.1021/jm100112j",
+   "title": "Guide to molecular interactions",
+   "source": "Journal of Medicinal Chemistry · 2010"
+  },
+  {
+   "text": "Ferreira de Freitas R, Schapira M. A systematic analysis of atomic protein–ligand interactions in the PDB. *MedChemComm*. 2017;8:1970-1981.",
+   "doi": "10.1039/C7MD00381A",
+   "title": "Protein-ligand atomic interactions in the PDB",
+   "source": "MedChemComm · 2017"
+  },
+  {
+   "text": "Chodera JD, Mobley DL. Entropy-Enthalpy Compensation: Role and Ramifications in Biomolecular Ligand Recognition and Design. *Annual Review of Biophysics*. 2013;42:121-142.",
+   "doi": "10.1146/annurev-biophys-083012-130318",
+   "title": "Entropy-enthalpy compensation",
+   "source": "Annual Review of Biophysics · 2013"
+  },
+  {
+   "text": "Copeland RA. The drug–target residence time model: a 10-year retrospective. *Nature Reviews Drug Discovery*. 2015;15:87-95.",
+   "doi": "10.1038/nrd.2015.18",
+   "title": "Drug-target residence time",
+   "source": "Nature Reviews Drug Discovery · 2015"
+  },
+  {
+   "text": "Hopkins AL, Groom CR, Alex A. Ligand efficiency: a useful metric for lead selection. *Drug Discovery Today*. 2004;9:430-431.",
+   "doi": "10.1016/S1359-6446(04)03069-7",
+   "title": "Ligand efficiency",
+   "source": "Drug Discovery Today · 2004"
+  },
+  {
+   "text": "Müller K, Faeh C, Diederich F. Fluorine in Pharmaceuticals: Looking Beyond Intuition. *Science*. 2007;317:1881-1886.",
+   "doi": "10.1126/science.1131943",
+   "title": "Fluorine in pharmaceuticals",
+   "source": "Science · 2007"
+  },
+  {
+   "text": "Böhm H, Banner D, Bendels S, Kansy M, Kuhn B, Müller K, et al. Fluorine in Medicinal Chemistry. *ChemBioChem*. 2004;5:637-643.",
+   "doi": "10.1002/cbic.200301023",
+   "title": "Fluorine in medicinal chemistry",
+   "source": "ChemBioChem · 2004"
+  },
+  {
+   "text": "Wilcken R, Zimmermann MO, Lange A, Joerger AC, Boeckler FM. Principles and Applications of Halogen Bonding in Medicinal Chemistry and Chemical Biology. *Journal of Medicinal Chemistry*. 2013;56:1363-1388.",
+   "doi": "10.1021/jm3012068",
+   "title": "Halogen bonding in medicinal chemistry",
+   "source": "Journal of Medicinal Chemistry · 2013"
+  },
+  {
+   "text": "Dougherty DA. The Cation−π Interaction. *Accounts of Chemical Research*. 2012;46:885-893.",
+   "doi": "10.1021/ar300265y",
+   "title": "Cation-pi interaction",
+   "source": "Accounts of Chemical Research · 2012"
+  },
+  {
+   "text": "Cushman DW, Ondetti MA. Design of angiotensin converting enzyme inhibitors. *Nature Medicine*. 1999;5:1110-1112.",
+   "doi": "10.1038/13423",
+   "title": "Design of ACE inhibitors",
+   "source": "Nature Medicine · 1999"
+  },
+  {
+   "text": "Chen D, Oezguen N, Urvil P, Ferguson C, Dann SM, Savidge TC. Regulation of protein-ligand binding affinity by hydrogen bond pairing. *Science Advances*. 2016;2.",
+   "doi": "10.1126/sciadv.1501240",
+   "title": "Hydrogen bond pairing and affinity",
+   "source": "Science Advances · 2016"
+  },
+  {
+   "text": "Singh J, Petter RC, Baillie TA, Whitty A. The resurgence of covalent drugs. *Nature Reviews Drug Discovery*. 2011;10:307-317.",
+   "doi": "10.1038/nrd3410",
+   "title": "Resurgence of covalent drugs",
+   "source": "Nature Reviews Drug Discovery · 2011"
+  },
+  {
+   "text": "Baillie TA. Targeted Covalent Inhibitors for Drug Design. *Angewandte Chemie International Edition*. 2016;55:13408-13421.",
+   "doi": "10.1002/anie.201601091",
+   "title": "Targeted covalent inhibitors",
+   "source": "Angewandte Chemie International Edition · 2016"
+  },
+  {
+   "text": "Meanwell NA. Synopsis of Some Recent Tactical Application of Bioisosteres in Drug Design. *Journal of Medicinal Chemistry*. 2011;54:2529-2591.",
+   "doi": "10.1021/jm1013693",
+   "title": "Bioisostere applications",
+   "source": "Journal of Medicinal Chemistry · 2011"
+  },
+  {
+   "text": "Patani GA, LaVoie EJ. Bioisosterism: A Rational Approach in Drug Design. *Chemical Reviews*. 1996;96:3147-3176.",
+   "doi": "10.1021/cr950066q",
+   "title": "Bioisosterism review",
+   "source": "Chemical Reviews · 1996"
+  },
+  {
+   "text": "Swinney DC. Biochemical mechanisms of drug action: what does it take for success?. *Nature Reviews Drug Discovery*. 2004;3:801-808.",
+   "doi": "10.1038/nrd1500",
+   "title": "Biochemical mechanisms of drug action",
+   "source": "Nature Reviews Drug Discovery · 2004"
+  },
+  {
+   "text": "Eddleston M, Buckley NA, Eyer P, Dawson AH. Management of acute organophosphorus pesticide poisoning. *The Lancet*. 2008;371:597-607.",
+   "doi": "10.1016/S0140-6736(07)61202-1",
+   "title": "Organophosphorus poisoning management",
+   "source": "The Lancet · 2008"
+  }
+ ],
+ "glossary": {
+  "affinity": [
+   "Affinity",
+   "Tightness of drug binding to its target, measured by Kd.",
+   "Pharmacy › Pharmacodynamics"
+  ],
+  "kd": [
+   "Kd (dissociation constant)",
+   "Concentration of ligand at which half the targets are occupied.",
+   "Pharmacy › Pharmacodynamics"
+  ],
+  "ionic bond": [
+   "Ionic bond",
+   "Attraction between opposite charges, such as protonated amine and carboxylate.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "hydrogen bond": [
+   "Hydrogen bond",
+   "Directional interaction between a donor (OH, NH) and an acceptor (C=O, N).",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "hydrophobic effect": [
+   "Hydrophobic effect",
+   "Entropy-driven burial of non-polar surfaces as water is released.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "van der waals": [
+   "Van der Waals forces",
+   "Weak dispersion forces between close atoms.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "cation-pi": [
+   "Cation-pi interaction",
+   "Attraction between a cation and an aromatic ring face.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "metal coordination": [
+   "Metal coordination",
+   "Donor atom binding a metal ion in an active site.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "halogen bond": [
+   "Halogen bond",
+   "Directional attraction from the sigma-hole of Cl, Br or I to an acceptor.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "covalent bond": [
+   "Covalent bond",
+   "Shared-electron bond; permanent drug-target binding.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "residence time": [
+   "Residence time",
+   "Average time a drug stays bound: 1 divided by koff.",
+   "Pharmacy › Pharmacodynamics"
+  ],
+  "ligand efficiency": [
+   "Ligand efficiency",
+   "Binding energy per heavy atom.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "bioisostere": [
+   "Bioisostere",
+   "Group swapped for another of similar properties to tune a drug.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "pharmacophore": [
+   "Pharmacophore",
+   "Arrangement of groups needed for binding and activity.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "irreversible inhibitor": [
+   "Irreversible inhibitor",
+   "Drug that covalently inactivates its target.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "organophosphate poisoning": [
+   "Organophosphate poisoning",
+   "Cholinergic toxicity from covalent acetylcholinesterase inhibition.",
+   "Emergency medicine › Toxicology"
+  ],
+  "stereochemistry": [
+   "Stereochemistry",
+   "Three-dimensional arrangement of atoms; see the stereochemistry page.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "structure-activity relationship": [
+   "Structure-activity relationship (SAR)",
+   "How structural changes alter activity; see the SAR page.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "agonist": [
+   "Agonist",
+   "Ligand that binds and activates a receptor; see the agonist and antagonist page.",
+   "Pharmacy › Pharmacodynamics"
+  ],
+  "competitive antagonist": [
+   "Competitive antagonist",
+   "Reversible blocker that competes with the agonist at the same site.",
+   "Pharmacy › Pharmacodynamics"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

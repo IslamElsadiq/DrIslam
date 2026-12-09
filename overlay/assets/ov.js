@@ -155,13 +155,28 @@
       }
       return out;
     }
+    /* Titles win outright: if any topic title contains every word of the query, only
+       those topics are returned and the article text is not searched at all. */
+    function titleHits(toks, list, limit) {
+      var out = [];
+      (list || []).forEach(function (tp, i) {
+        var ttl = String((tp && tp[1]) || '').toLowerCase();
+        if (!ttl) return;
+        for (var k = 0; k < toks.length; k++) { if (ttl.indexOf(toks[k]) < 0) return; }
+        out.push({ t: i, slug: tp[0], title: tp[1], cat: tp[2] || [], sec: '', sectionTitle: '', text: '', score: 1000, byTitle: true });
+      });
+      if (limit && out.length > limit) out = out.slice(0, limit);
+      return out;
+    }
     function search(q, opts) {
       opts = opts || {};
       var toks = tokens(q);
-      if (!toks.length) return Promise.resolve([]);
+      if (!toks.length) return Promise.resolve({ tier: 'text', hits: [] });
       var need = toks.length;
       return Promise.all([metaLoad(), topicsLoad()].concat(toks.map(function (t) { return shard(keyOf(t)); }))).then(function (res) {
         meta = res[0]; topics = res[1];
+        var titles = titleHits(toks, topics, opts.limit ? opts.limit * 4 : 200);
+        if (titles.length) return { tier: 'title', hits: titles };
         var tables = res.slice(2);
         var counts = {};
         toks.forEach(function (t, i) {
@@ -170,7 +185,7 @@
           l.forEach(function (id) { if (!seen[id]) { seen[id] = 1; counts[id] = (counts[id] || 0) + 1; } });
         });
         var ids = Object.keys(counts);
-        if (!ids.length) return [];
+        if (!ids.length) return { tier: 'text', hits: [] };
         var hits = ids.map(function (id) { return { id: +id, n: counts[id] }; });
         var anyAnd = hits.some(function (h) { return h.n === need; });
         if (anyAnd) hits = hits.filter(function (h) { return h.n === need; });
@@ -198,7 +213,7 @@
             out.push({ t: tIdx, slug: tp[0], title: tp[1], cat: tp[2] || [], sec: secId, sectionTitle: secTitle, text: text, score: score });
           });
           out.sort(function (a, b) { return b.score - a.score; });
-          return out;
+          return { tier: 'text', hits: out };
         });
       });
     }
@@ -225,7 +240,7 @@
 
   /* ---------- search dialog ---------- */
   var dlg = null, dlgInput = null, dlgRes = null, dlgTimer = null, dlgSeq = 0;
-  var HINT = 'Searches the full text of every article and shows the topic and section of each hit.';
+  var HINT = 'Looks at the topic titles first. If no title matches, it searches the full text of every article and shows the topic and section of each hit.';
 
   function buildDialog() {
     if (dlg) return dlg;
@@ -238,7 +253,7 @@
         '<div class="dk-phead"><h2>Search every article</h2>' +
           '<button class="dk-x" type="button" aria-label="Close search">&times;</button></div>' +
         '<div class="dk-find"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
-          '<input id="dksq" type="search" placeholder="A word or phrase from inside the articles" autocomplete="off" spellcheck="false" aria-label="Search every article"></div>' +
+          '<input id="dksq" type="search" placeholder="A topic title, or a word from inside the articles" autocomplete="off" spellcheck="false" aria-label="Search the articles"></div>' +
         '<div class="dk-res" id="dksr"><p class="dk-empty">' + HINT + '</p></div>' +
       '</div>';
     document.body.appendChild(dlg);
@@ -278,10 +293,20 @@
     if (!toks.length) { dlgRes.innerHTML = '<p class="dk-empty">' + HINT + '</p>'; return; }
     var seq = ++dlgSeq;
     dlgRes.innerHTML = '<p class="dk-empty">Searching\u2026</p>';
-    Search.search(q, { limit: 40 }).then(function (hits) {
+    Search.search(q, { limit: 40 }).then(function (res) {
       if (seq !== dlgSeq) return;
+      var hits = (res && res.hits) || [];
       if (!hits.length) {
-        dlgRes.innerHTML = '<p class="dk-empty">No article text matches <b>' + esc(q) + '</b>. Check the spelling, or try a shorter word.</p>';
+        dlgRes.innerHTML = '<p class="dk-empty">No topic title or article text matches <b>' + esc(q) + '</b>. Check the spelling, or try a shorter word.</p>';
+        return;
+      }
+      if (res.tier === 'title') {
+        var thtml = '<p class="dk-count">' + hits.length + ' topic' + (hits.length === 1 ? '' : 's') + ' match in the title</p>';
+        hits.forEach(function (h) {
+          thtml += '<div class="dk-topic"><a href="' + topicUrl(h.slug) + '">' + esc(h.title) + '</a>' +
+            (h.cat.length ? '<small>' + esc(h.cat.join(' \u00b7 ')) + '</small>' : '') + '</div>';
+        });
+        dlgRes.innerHTML = thtml;
         return;
       }
       var groups = [], index = {};
@@ -321,11 +346,14 @@
       $$('.dk-sugg', sugg).forEach(function (n) { n.remove(); });
       if (v.length < 2) { last = []; return; }
       timer = setTimeout(function () {
-        Search.search(v, { limit: 6 }).then(function (hits) {
+        Search.search(v, { limit: 6 }).then(function (res) {
           if (q.value.trim() !== v) return;
-          last = hits;
+          var hits = (res && res.hits) || [];
+          last = res && res.tier === 'title' ? [] : hits;
           $$('.dk-sugg', sugg).forEach(function (n) { n.remove(); });
-          if (!hits.length) return;
+          /* Title matches are already in the site's own suggestion list, and a title
+             match means the article text is not searched at all. */
+          if (!hits.length || res.tier === 'title') return;
           var groups = [], index = {};
           hits.forEach(function (h) {
             if (!index[h.t]) { index[h.t] = { title: h.title, slug: h.slug, hits: [] }; groups.push(index[h.t]); }

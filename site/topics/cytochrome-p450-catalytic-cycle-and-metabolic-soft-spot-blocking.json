@@ -1,0 +1,468 @@
+{
+  "title": "Cytochrome P450 catalytic cycle and metabolic soft-spot blocking",
+  "aliases": [
+    "CYP450 catalytic cycle",
+    "Compound I",
+    "Metabolic soft spot",
+    "Metabolic blocking",
+    "Fluorine blocking",
+    "Deuterium kinetic isotope effect",
+    "Phase I oxidation"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmaceutical chemistry and medicinal chemistry"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Cytochrome P450|cyp450]] (CYP) monooxygenases are heme-thiolate enzymes responsible for ~75% of Phase I oxidative drug metabolism, converting lipophilic xenobiotics into more polar metabolites via insertion of one oxygen atom from molecular $\\text{O}_2$ {1, 2}."
+        },
+        {
+          "p": "The catalytic cycle uses two sequential electrons from NADPH–CYP reductase and two protons to cleave $\\text{O}_2$ and generate the hyper-reactive ferryl-oxo porphyrin radical cation ==[[Compound I|compound-i]]== ($\\text{Fe}^{\\text{IV}}\\text{=O Por}^{\\bullet +}$), which oxidizes unactivated C–H bonds via a hydrogen-atom abstraction and oxygen-rebound mechanism {1, 2}."
+        },
+        {
+          "p": "Medicinal chemists identify labile ==[[metabolic soft spots|soft-spot]]== (benzylic/allylic carbons, N-/O-alkyl groups, electron-rich aryl rings) and block rapid clearance through strategic fluorination, steric shielding, lipophilicity reduction, or [[deuteration|deuteration]] exploiting the kinetic isotope effect {3, 4, 5}."
+        },
+        {
+          "p": "Understanding CYP chemistry also explains bioactivation of reactive toxicants (e.g., acetaminophen NAPQI) and mechanism-based CYP inactivation that causes clinically dangerous drug-drug interactions {3}."
+        },
+        {
+          "mindmap": {
+            "root": "CYP450 & Soft Spots",
+            "nodes": [
+              {
+                "t": "Heme Active Site",
+                "s": "structure",
+                "c": [
+                  "Fe-protoporphyrin IX",
+                  "Axial Cys thiolate ligand",
+                  "NADPH + O2 + 2H+ input"
+                ]
+              },
+              {
+                "t": "Catalytic Cycle",
+                "s": "cycle",
+                "c": [
+                  "Fe3+ low → high spin",
+                  "2 e- + O-O cleavage",
+                  "Compound I H-rebound"
+                ]
+              },
+              {
+                "t": "Soft-Spot Motifs",
+                "s": "softspots",
+                "c": [
+                  "Benzylic & allylic C-H",
+                  "N-methyl & O-methyl groups",
+                  "Electron-rich aryl rings"
+                ]
+              },
+              {
+                "t": "Blocking Tactics",
+                "s": "blocking",
+                "c": [
+                  "C-H → C-F bond strength",
+                  "Deuterium KIE (C-D bond)",
+                  "Lower LogP & steric block"
+                ]
+              },
+              {
+                "t": "Bioactivation Risk",
+                "s": "toxicology",
+                "c": [
+                  "NAPQI quinone imine",
+                  "Aromatic epoxide adducts",
+                  "Mechanism-based CYP loss"
+                ]
+              },
+              {
+                "t": "Clinical Drugs",
+                "s": "clinical",
+                "c": [
+                  "Ezetimibe (2x F-block)",
+                  "Deutetrabenazine (C-D)",
+                  "Celecoxib controlled spot"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "title": "Heme-thiolate architecture and overall stoichiometry",
+      "blocks": [
+        {
+          "ul": [
+            "**Prosthetic group:** All human [[CYP450|cyp450]] isoforms contain **iron protoporphyrin IX (heme $b$)** anchored on the proximal side by a conserved **cysteine thiolate** ligand ($\text{Cys–S}^-$); the strong electron-donating 'push' of this thiolate is essential for O–O bond cleavage and gives the CO-bound $\text{Fe}^{\text{II}}$ complex its diagnostic **450 nm** Soret absorption peak {1, 2}.",
+            "**Overall monooxygenase stoichiometry:** $$\\text{RH} + \\text{O}_2 + \\text{NADPH} + \\text{H}^+ \\xrightarrow{\\text{CYP450}} \\text{ROH} + \\text{H}_2\\text{O} + \\text{NADP}^+$$ {1, 2}.",
+            "**Electron-transfer partners:** Microsomal (ER-bound) CYPs receive electrons sequentially from **NADPH–cytochrome P450 reductase (POR)** (with optional second-electron transfer from cytochrome $b_5$), whereas mitochondrial CYPs use adrenodoxin/adrenodoxin reductase {1}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "The axial **cysteine thiolate** is what separates CYP450 from hemoglobin and myoglobin (which use axial histidine): thiolate electron donation ('push effect') enables heterolytic O–O cleavage to forge the hyper-oxidizing Compound I ferryl-oxo species {1, 2}."
+          }
+        },
+        {
+          "ul": [
+            "**Major drug-metabolizing isoforms:** **CYP3A4/5** (~30–40% of clinical drugs; huge flexible active site), **CYP2D6** (~20%; prefers basic amines interacting with Asp301/Glu216), **CYP2C9** (~15%; prefers weak acids), **CYP2C19**, and **CYP1A2** (planar polyaromatic substrates) {1, 3}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cycle",
+      "title": "The cytochrome P450 catalytic cycle and oxygen rebound",
+      "blocks": [
+        {
+          "ul": [
+            "**Step 1 — Substrate binding & spin shift:** Resting low-spin hexa-coordinate $\\text{Fe}^{\\text{III}}$ (with an axial water ligand) binds lipophilic substrate (RH), displacing water to form high-spin penta-coordinate $\\text{Fe}^{\\text{III}}$ and raising its redox potential to allow reduction {1, 2}.",
+            "**Step 2 — First electron reduction:** NADPH–CYP reductase transfers the first electron, reducing $\\text{Fe}^{\\text{III}}$ to ferrous $\\text{Fe}^{\\text{II}}$ {2}.",
+            "**Step 3 — Dioxygen binding:** Molecular $\\text{O}_2$ binds $\\text{Fe}^{\\text{II}}$ to form the oxy-ferrous ($\text{Fe}^{\\text{II}}\\text{–O}_2$ / $\\text{Fe}^{\\text{III}}\\text{–O}_2^{\\bullet -}$) complex (carbon monoxide competes here) {2}.",
+            "**Step 4 — Second electron & protonation:** A second electron yields the peroxo-ferric anion ($\\text{Fe}^{\\text{III}}\\text{–OO}^{2-}$), which is rapidly protonated to the hydroperoxo species (**Compound 0**, $\\text{Fe}^{\\text{III}}\\text{–OOH}$) {1, 2}.",
+            "**Step 5 — Heterolytic O–O cleavage:** A second proton triggers release of $\\text{H}_2\\text{O}$ and forms ==[[Compound I|compound-i]]== ($\\text{Fe}^{\\text{IV}}\\text{=O Por}^{\\bullet +}$), the primary active oxidant {1, 2}.",
+            "**Step 6 — Hydrogen-atom abstraction & oxygen rebound:** Compound I abstracts a hydrogen atom from substrate C–H to yield a carbon radical ($\\text{R}^\\bullet$) and $\\text{Fe}^{\\text{IV}}\\text{–OH}$ (**Compound II**); rapid radical recombination (**oxygen rebound**) delivers the hydroxylated product (ROH) and regenerates resting $\\text{Fe}^{\\text{III}}$ {1, 2}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 240\" width=\"600\" role=\"img\" aria-label=\"Cytochrome P450 catalytic cycle from resting ferric heme to Compound I and oxygen rebound\"><circle cx=\"300\" cy=\"120\" r=\"78\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\" opacity=\"0.45\"/><g data-tip=\"**1. Resting Fe(III)-H2O:** Low-spin resting state; substrate RH displaces water, shifting Fe(III) to high-spin.\"><rect x=\"235\" y=\"12\" width=\"130\" height=\"36\" rx=\"7\" fill=\"#2563eb\" fill-opacity=\"0.14\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"300\" y=\"28\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">1. Fe(III)–H₂O + RH</text><text x=\"300\" y=\"42\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Substrate binds (spin shift)</text></g><g data-tip=\"**2. Ferrous Fe(II)–RH:** First electron from NADPH-CYP reductase enables O2 binding.\"><rect x=\"420\" y=\"52\" width=\"145\" height=\"36\" rx=\"7\" fill=\"#0891b2\" fill-opacity=\"0.14\" stroke=\"#0891b2\" stroke-width=\"1.5\"/><text x=\"492\" y=\"68\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">2. Fe(II)–RH → O₂</text><text x=\"492\" y=\"82\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">1st e⁻ then dioxygen binds</text></g><g data-tip=\"**3. Compound 0 (Fe(III)-OOH):** Second electron + H+ forms ferric hydroperoxo intermediate.\"><rect x=\"415\" y=\"148\" width=\"155\" height=\"36\" rx=\"7\" fill=\"#ea580c\" fill-opacity=\"0.14\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text x=\"492\" y=\"164\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">3. Compound 0 (Fe–OOH)</text><text x=\"492\" y=\"178\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">2nd e⁻ + H⁺</text></g><g data-tip=\"**4. Compound I (Fe(IV)=O Por•+):** Heterolytic O–O cleavage releases H2O and creates the hyper-reactive ferryl-oxo oxidant.\"><rect x=\"218\" y=\"192\" width=\"164\" height=\"38\" rx=\"7\" fill=\"#dc2626\" fill-opacity=\"0.16\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><text x=\"300\" y=\"209\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">4. Compound I (FeIV=O•⁺)</text><text x=\"300\" y=\"223\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">+ H⁺ → −H₂O (O–O cleave)</text></g><g data-tip=\"**5. Oxygen Rebound:** Compound I abstracts H• from RH (forming R• + Fe(IV)-OH), then transfers OH to yield ROH.\"><rect x=\"26\" y=\"100\" width=\"160\" height=\"42\" rx=\"7\" fill=\"#16a34a\" fill-opacity=\"0.14\" stroke=\"#16a34a\" stroke-width=\"1.6\"/><text x=\"106\" y=\"118\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">5. H-Abstraction &amp; Rebound</text><text x=\"106\" y=\"134\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">R• + FeIV–OH → ROH release</text></g><text x=\"300\" y=\"116\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">CYP450 Heme-Thiolate</text><text x=\"300\" y=\"132\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">RH + O₂ + NADPH + H⁺ → ROH + H₂O</text></svg>",
+            "caption": "Simplified cytochrome P450 catalytic cycle highlighting substrate-induced spin shift, Compound 0, Compound I formation, and hydrogen-abstraction oxygen rebound {1, 2}.",
+            "credit": "Original DrKard diagram",
+            "hint": "Hover or tap each catalytic intermediate for mechanistic details"
+          }
+        }
+      ]
+    },
+    {
+      "id": "softspots",
+      "title": "Common metabolic soft spots in drug molecules",
+      "blocks": [
+        {
+          "ul": [
+            "**What is a [[metabolic soft spot|soft-spot]]?** A site within a drug molecule with a low C–H bond dissociation energy (BDE) or high electron density that is rapidly oxidized by CYP450, causing high hepatic intrinsic clearance ($CL_{\\text{int}}$), short half-life, and poor oral bioavailability {3, 4}.",
+            "**High-liability structural motifs**",
+            [
+              "**Benzylic and allylic C–H bonds:** Stabilized carbon radicals lower BDE (~85–90 kcal/mol), inviting rapid hydroxylation (e.g., tolbutamide methyl group, celecoxib tolyl methyl).",
+              "**N-alkyl, O-alkyl, and S-alkyl groups:** α-Hydroxylation adjacent to N, O, or S yields unstable hemiaminals or hemiacetals that spontaneously collapse into ==N-/O-dealkylated== metabolites (e.g., codeine O-demethylation to morphine via CYP2D6) {1}.",
+              "**Electron-rich aromatic rings:** Para-hydroxylation of unsubstituted phenyl rings and epoxidation of furans/thiophenes {3, 4}.",
+              "**Tertiary aliphatic C–H bonds and terminal alkynes/alkenes:** Prone to hydroxylation or epoxidation {1}."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blocking",
+      "title": "Medicinal chemistry strategies for metabolic soft-spot blocking",
+      "blocks": [
+        {
+          "table": {
+            "title": "Tactical approaches to block CYP450 metabolic soft spots",
+            "label": "Strategy",
+            "cols": [
+              "Chemical mechanism",
+              "Representative example & caveat"
+            ],
+            "rows": [
+              {
+                "label": "Fluorine substitution (C–H → C–F or –CF₃)",
+                "cells": [
+                  "Strong C–F bond (~116 kcal/mol) resists Compound I H-abstraction; inductively deactivates adjacent aromatic rings {4}",
+                  "Ezetimibe uses two para-fluorophenyl rings to block aromatic hydroxylation; avoid over-raising LogP {4}"
+                ]
+              },
+              {
+                "label": "[[Deuteration|deuteration]] (C–H → C–D)",
+                "cells": [
+                  "Primary ==kinetic isotope effect (KIE)==: lower zero-point energy of C–D slows C–H cleavage up to 6–10× {5}",
+                  "Deutetrabenazine (CD₃ replaces OCH₃) slows CYP2D6 O-demethylation, reducing dosing frequency and peaks; watch for metabolic switching {5}"
+                ]
+              },
+              {
+                "label": "Steric blocking & cyclization",
+                "cells": [
+                  "Gem-dimethyl, cyclopropyl, or bulky flanking groups physically hinder access to Compound I",
+                  "Replacing a linear N-methyl or methylene with a cyclopropyl or morpholine ring reduces N-dealkylation {4}"
+                ]
+              },
+              {
+                "label": "Lowering overall lipophilicity (LogP)",
+                "cells": [
+                  "CYP active sites are hydrophobic; replacing phenyl with pyridine or adding polar heteroatoms lowers enzyme affinity",
+                  "Often the most reliable fix because blocking one soft spot on a lipophilic drug can trigger ==[[metabolic switching|metabolic-switching]]== to a second site {4, 5}"
+                ]
+              },
+              {
+                "label": "Replacing with electron-poor heterocycles",
+                "cells": [
+                  "Pyrimidine, pyrazine, or nitrile-substituted rings resist electrophilic Compound I attack",
+                  "Preserves aromaticity while shutting down para-hydroxylation and epoxide formation {4}"
+                ]
+              }
+            ],
+            "cite": [
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Clinical example of precision deuteration: **Deutetrabenazine** substitutes six deuterium atoms on the methoxy groups of tetrabenazine, slowing CYP2D6-mediated O-demethylation so patients with Huntington chorea or tardive dyskinesia experience smoother plasma levels, less somnolence, and twice-daily instead of thrice-daily dosing {5}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "toxicology",
+      "title": "CYP bioactivation, reactive metabolites, and mechanism-based inactivation",
+      "blocks": [
+        {
+          "ul": [
+            "**Bioactivation to electrophilic toxicants:** CYP oxidation can convert benign scaffolds into reactive electrophiles that deplete glutathione (GSH) and covalently damage cellular proteins {3}.",
+            [
+              "**Acetaminophen → NAPQI:** CYP2E1 oxidizes acetaminophen to *N*-acetyl-*p*-benzoquinone imine; blocking or saturating GSH causes centrilobular hepatic necrosis {3}.",
+              "**Furan, thiophene, and aniline alerts:** Oxidized to epoxides, cis-enedials, or nitroso/quinone-imine intermediates linked to idiosyncratic liver injury {3}."
+            ],
+            "**Mechanism-based inactivation (MBI / time-dependent inhibition):** Certain motifs (methylenedioxyphenyl groups like paroxetine, terminal alkynes like ethinylestradiol, macrolides like clarithromycin) are oxidized by CYP into reactive intermediates that covalently bind the heme or apoprotein, causing ==irreversible CYP loss== lasting days until new enzyme is synthesized {3}."
+          ]
+        },
+        {
+          "ul": [
+            "**Step 2 CK clinical correlation:** Because **paroxetine** is a mechanism-based inactivator of CYP2D6, co-administering it with **tamoxifen** blocks CYP2D6 conversion of tamoxifen into its active metabolite **endoxifen**, increasing breast cancer recurrence risk — switch to venlafaxine or escitalopram {3}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        },
+        {
+          "ul": [
+            "**Intern drug-interaction check:** When discontinuing a mechanism-based CYP3A4 inactivator (e.g., **clarithromycin**, **ritonavir**) or CYP2D6 inactivator (**paroxetine**), remember that enzyme inhibition persists for 3–7 days after stopping the culprit drug while new hepatic CYP enzyme is synthesized {3}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call toxicology protocol (acetaminophen overdose):** Administer **N-acetylcysteine (NAC)** promptly (ideally within 8 hours of ingestion) to replenish hepatic glutathione stores and directly detoxify CYP2E1-generated NAPQI {3}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call alert: Chronic heavy alcohol use induces **CYP2E1**, accelerating acetaminophen conversion to NAPQI once ethanol clears — lowering the hepatotoxic threshold and requiring heightened vigilance when interpreting borderline Rumack-Matthew nomogram levels {3}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Designed soft spots and translational pharmacology",
+      "blocks": [
+        {
+          "ul": [
+            "**Intentional soft spots (controlled half-life):** **Celecoxib** intentionally retains a *para*-tolyl methyl group so CYP2C9 can oxidize it to a carboxylic acid, giving a practical ~11-hour half-life (its chloro-blocked predecessor had a half-life > 100 hours) {4}.",
+            "**Prodrug activation via CYP soft spots:** **Clopidogrel** requires two-step CYP2C19-mediated thiophene oxidation to expose its active thiol; **codeine** requires CYP2D6 O-demethylation to morphine {1, 3}."
+          ]
+        },
+        {
+          "ul": [
+            "**Resident pharmacogenomics note:** Patients with *CYP2C19* loss-of-function alleles (*2/*3) cannot execute the oxidative soft-spot activation of clopidogrel; after percutaneous coronary intervention, substitute **prasugrel** or **ticagrelor** {3}."
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant perspective — why deuteration often fails to extend half-life:** In vivo, if a drug's clearance is governed by hepatic blood flow (high extraction ratio), non-CYP pathways, or rapid ==metabolic switching== to an undeuterated C–H site on the same molecule, C–D substitution produces little or no clinical PK benefit despite a strong in vitro KIE {5}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Active hyper-oxidizing intermediate in the CYP450 cycle",
+                "Compound I (Fe(IV)=O porphyrin radical cation) {1, 2}"
+              ],
+              [
+                "Axial heme ligand essential for CYP O–O bond cleavage",
+                "Cysteine thiolate (gives 450 nm CO absorption peak) {1, 2}"
+              ],
+              [
+                "Most classic atomic substitution to block aryl C–H oxidation",
+                "C–H → C–F (strong C–F bond, minimal steric penalty; e.g., ezetimibe) {4}"
+              ],
+              [
+                "Mechanism behind deutetrabenazine's longer half-life",
+                "Deuterium kinetic isotope effect (stronger C–D bond slows CYP2D6) {5}"
+              ],
+              [
+                "Why blocking one soft spot sometimes fails to cut clearance",
+                "Metabolic switching to another C–H site (lower LogP instead) {4, 5}"
+              ],
+              [
+                "CYP isoform generating hepatotoxic NAPQI from acetaminophen",
+                "CYP2E1 (detoxified by glutathione / N-acetylcysteine) {3}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Compound I ($\\text{Fe}^{\\text{IV}}\\text{=O Por}^{\\bullet +}$)^^ oxidizes C–H bonds via **hydrogen-atom abstraction followed by oxygen rebound** {1, 2}.",
+            "^^C–F bond strength (~116 kcal/mol)^^ prevents Compound I hydrogen abstraction, making *para*-fluorination a frontline soft-spot block {4}.",
+            "^^Deuterium substitution (C–D)^^ slows rate-limiting C–H cleavage via the **primary kinetic isotope effect**, but can be defeated by **metabolic switching** {5}.",
+            "^^Mechanism-based CYP inactivators^^ (paroxetine, clarithromycin, ritonavir) irreversibly destroy CYP enzymes, requiring days of de novo synthesis to resolve {3}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "In the cytochrome P450 catalytic cycle, which iron-oxygen intermediate directly abstracts a hydrogen atom from a drug's benzylic C–H bond prior to oxygen rebound?",
+            "options": [
+              "Resting low-spin ferric water complex (FeIII–H2O)",
+              "Oxy-ferrous complex (FeII–O2)",
+              "Compound I (ferryl-oxo porphyrin π-cation radical, FeIV=O Por•+)",
+              "Ferrous heme bound to carbon monoxide (FeII–CO)"
+            ],
+            "a": 2,
+            "why": "Following two sequential electron transfers and heterolytic O–O cleavage of Compound 0 (releasing water), Compound I (FeIV=O Por•+) acts as the potent oxidant that performs hydrogen-atom abstraction and oxygen rebound.",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A medicinal chemist replaces three hydrogen atoms on an O-methyl soft spot with deuterium (–OCD3) to slow CYP2D6 O-demethylation, yet hepatic microsomal clearance remains unchanged and a new para-hydroxylated metabolite appears. What phenomenon explains this result?",
+            "options": [
+              "Inverse kinetic isotope effect",
+              "Metabolic switching to an alternative accessible C–H oxidation site",
+              "Spontaneous conversion of deuterium to fluorine in microsomes",
+              "Complete loss of NADPH–CYP reductase activity"
+            ],
+            "a": 1,
+            "why": "When deuteration slows oxidation at the primary soft spot without reducing the drug's affinity for the CYP active site, Compound I simply oxidizes an alternative accessible C–H bond on the molecule — a phenomenon known as metabolic switching.",
+            "cite": [
+              5
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: Complete metabolic stability is NOT always desirable — an ultra-long half-life delays steady state and complicates adverse-effect washout. Celecoxib was purposefully engineered with a metabolizable *para*-methyl group to achieve an ~11-hour half-life {4}."
+          },
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Guengerich FP. Mechanisms of Cytochrome P450-Catalyzed Oxidations. *ACS Catal*. 2018;8(12):10964–10976.",
+      "doi": "10.1021/acscatal.8b03401",
+      "title": "Mechanisms of Cytochrome P450-Catalyzed Oxidations",
+      "source": "ACS Catal · 2018"
+    },
+    {
+      "text": "Meunier B, de Visser SP, Shaik S. Mechanism of Oxidation Reactions Catalyzed by Cytochrome P450 Enzymes. *Chem Rev*. 2004;104(9):3947–3980.",
+      "doi": "10.1021/cr020443g",
+      "title": "Mechanism of Oxidation Reactions Catalyzed by CYP450",
+      "source": "Chem Rev · 2004"
+    },
+    {
+      "text": "Guengerich FP. Cytochrome P450 and Chemical Toxicology. *Chem Res Toxicol*. 2008;21(1):70–83.",
+      "doi": "10.1021/tx700079z",
+      "title": "Cytochrome P450 and Chemical Toxicology",
+      "source": "Chem Res Toxicol · 2008"
+    },
+    {
+      "text": "Gillis EP, Eastman KJ, Hill MD, Donnelly DJ, Meanwell NA. Applications of Fluorine in Medicinal Chemistry. *J Med Chem*. 2015;58(21):8315–8359.",
+      "doi": "10.1021/acs.jmedchem.5b00258",
+      "title": "Applications of Fluorine in Medicinal Chemistry",
+      "source": "J Med Chem · 2015"
+    },
+    {
+      "text": "Pirali T, Serafini M, Cargnin S, Genazzani AA. Applications of Deuterium in Medicinal Chemistry. *J Med Chem*. 2019;62(11):5276–5297.",
+      "doi": "10.1021/acs.jmedchem.8b01808",
+      "title": "Applications of Deuterium in Medicinal Chemistry",
+      "source": "J Med Chem · 2019"
+    }
+  ],
+  "glossary": {
+    "cyp450": [
+      "Cytochrome P450 (CYP)",
+      "Superfamily of heme-thiolate monooxygenase enzymes catalyzing oxidative Phase I metabolism of endogenous substrates and most clinical drugs.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "compound-i": [
+      "Compound I",
+      "Hyper-reactive ferryl-oxo porphyrin π-cation radical (FeIV=O Por•+) intermediate in the CYP450 cycle that abstracts C–H hydrogens.",
+      "Pharmacy › Medicinal chemistry"
+    ],
+    "soft-spot": [
+      "Metabolic soft spot",
+      "Chemically labile site within a drug molecule (e.g., benzylic C–H, N-methyl) preferentially oxidized by CYP enzymes, driving rapid clearance.",
+      "Pharmacy › Medicinal chemistry"
+    ],
+    "deuteration": [
+      "Precision deuteration",
+      "Strategic replacement of hydrogen with deuterium (²H) at a metabolic soft spot to exploit the kinetic isotope effect and slow CYP oxidation.",
+      "Pharmacy › Medicinal chemistry"
+    ],
+    "metabolic-switching": [
+      "Metabolic switching",
+      "Redirection of CYP450 oxidation from a blocked or deuterated soft spot to an alternative accessible site on the same molecule.",
+      "Pharmacy › Medicinal chemistry"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy medicinal chemistry monograph covering the CYP450 catalytic cycle, Compound I oxygen rebound, metabolic soft-spot blocking, fluorination, and deuteration."
+    }
+  ]
+}

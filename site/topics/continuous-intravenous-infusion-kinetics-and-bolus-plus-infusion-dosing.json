@@ -1,0 +1,472 @@
+{
+  "title": "Continuous intravenous infusion kinetics and bolus-plus-infusion dosing",
+  "aliases": [
+    "Continuous IV infusion",
+    "Bolus plus infusion",
+    "Loading dose",
+    "Zero-order infusion",
+    "Steady-state concentration",
+    "Two-step infusion"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmacokinetics, pharmacodynamics and TDM"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Continuous intravenous infusion|continuous-infusion]] delivers drug at a constant zero-order rate (`R₀`) while linear first-order elimination removes drug proportionally to concentration, asymptotically approaching a flat [[steady-state concentration|steady-state]] (`C_ss = R₀ / CL`) {1, 2}."
+        },
+        {
+          "p": "Without a loading strategy, reaching ≥ 90% of `C_ss` requires ==3.32 elimination half-lives== (and ~97% requires 5 half-lives), creating a dangerous therapeutic delay in acute care {1, 2}."
+        },
+        {
+          "p": "Combining an intravenous [[loading dose|loading-dose]] (`D_L = C_ss × V_d`) with a simultaneous continuous infusion (`R₀ = C_ss × CL`) achieves immediate plateau concentrations in a one-compartment model, though ==two-compartment distribution== can produce transient early dips unless accounted for {1, 2, 3}."
+        },
+        {
+          "p": "In contemporary critical care pharmacy, bolus-plus-continuous-infusion regimens optimize time-dependent β-lactam pharmacodynamics (`fT > MIC`), smooth vancomycin `AUC₂₄` exposure, and stabilize narrow-therapeutic-index infusions such as heparin, lidocaine, and theophylline {2, 3, 4, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "Continuous IV Infusion",
+            "nodes": [
+              {
+                "t": "Infusion kinetics",
+                "s": "kinetics",
+                "c": [
+                  "C(t) = (R₀/CL)(1 − e⁻ᵏᵗ)",
+                  "C_ss = R₀ / CL (no V_d)",
+                  "4–5 t½ to steady state"
+                ]
+              },
+              {
+                "t": "Bolus + infusion",
+                "s": "bolus-infusion",
+                "c": [
+                  "LD = C_target × V_d",
+                  "MD rate R₀ = C_ss × CL",
+                  "Sum = flat C_ss plateau"
+                ]
+              },
+              {
+                "t": "2-compartment dip",
+                "s": "multicompartment",
+                "c": [
+                  "Rapid α redistribution",
+                  "Transient trough dip",
+                  "Wagner 2-step infusion"
+                ]
+              },
+              {
+                "t": "Rate changes & washout",
+                "s": "rate-changes",
+                "c": [
+                  "New C_ss takes 4–5 t½",
+                  "Partial load bridges gap",
+                  "Post-stop: mono-exponential"
+                ]
+              },
+              {
+                "t": "Critical care uses",
+                "s": "clinical-uses",
+                "c": [
+                  "β-lactams (BLING III)",
+                  "Vancomycin CI (25–30 mg/kg)",
+                  "Lidocaine, heparin, theo"
+                ]
+              },
+              {
+                "t": "Bedside safety",
+                "s": "safety",
+                "c": [
+                  "Smart-pump guardrails",
+                  "Dedicated lumen / compat",
+                  "Do not sample off infusing line"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kinetics",
+      "title": "One-compartment continuous intravenous infusion kinetics",
+      "blocks": [
+        {
+          "ul": [
+            "**Plasma concentration during constant infusion:** With zero-order input rate `R₀` (mg/h) and first-order elimination rate constant `k = CL / V_d`, plasma concentration at time `t` is ==`C(t) = (R₀ / CL) × (1 − e^(−k·t))`== {1, 2}.",
+            "**[[Steady-state concentration|steady-state]] (`C_ss`):** Reached when rate of infusion equals rate of elimination (`R₀ = CL × C_ss`), yielding ==`C_ss = R₀ / CL`==. Notice that `C_ss` depends only on `R₀` and `CL`—never on `V_d` {2}.",
+            "**Time to steady state (`t_ss`):** Depends ==solely on elimination half-life (`t½`)== and is completely independent of the infusion rate `R₀`: doubling `R₀` doubles `C_ss`, but does NOT shorten the time required to reach `C_ss` {1, 2}.",
+            [
+              "`1 × t½` → **50%** of `C_ss`",
+              "`2 × t½` → **75%** of `C_ss`",
+              "`3.32 × t½` → **90%** of `C_ss`",
+              "`4 × t½` → **93.75%** of `C_ss`",
+              "`5 × t½` → **96.88%** of `C_ss` (practical steady state)"
+            ],
+            "**Post-infusion decay:** Once the infusion stops at time `T`, plasma concentration decays mono-exponentially: `C(t_post) = C(T) × e^(−k·t_post)`."
+          ]
+        },
+        {
+          "ul": [
+            "**Step 1 anchor:** `t½` is the ONLY determinant of how fast a continuous infusion reaches steady state, whereas `R₀` and `CL` determine the height of the plateau (`C_ss = R₀ / CL`)."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bolus-infusion",
+      "title": "Bolus-plus-infusion dosing for immediate steady state",
+      "blocks": [
+        {
+          "ul": [
+            "**Principle of superposition:** Giving an IV [[loading dose|loading-dose]] (`D_L`) at `t = 0` simultaneously with a constant infusion (`R₀`) yields the algebraic sum of bolus decay and infusion accumulation: ==`C(t) = (D_L / V_d)·e^(−k·t) + (R₀ / CL)·(1 − e^(−k·t))`== {1, 2}.",
+            "**Exact loading dose formula:** Setting `D_L = C_ss × V_d = R₀ / k` causes the exponential terms to cancel identically, producing ==`C(t) = C_ss` instantaneously== from `t = 0` onward {1, 2}.",
+            "**Loading dose in renal or hepatic impairment:** Because `D_L = C_target × V_d` depends on volume of distribution rather than clearance, loading doses are ==generally NOT reduced== in CKD or cirrhosis (unless `V_d` itself changes, e.g., severe volume overload or dehydration), whereas maintenance infusion rates (`R₀ = C_ss × CL`) MUST be reduced {3, 4}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 235\" width=\"600\" role=\"img\" aria-label=\"Superposition of IV bolus decay and continuous infusion accumulation producing an immediate flat steady-state plateau\"><line x1=\"58\" y1=\"190\" x2=\"560\" y2=\"190\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"58\" y1=\"25\" x2=\"58\" y2=\"190\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"310\" y=\"220\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\">Time (in elimination half-lives, t½)</text><text x=\"18\" y=\"108\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\" transform=\"rotate(-90 18 108)\">Plasma Concentration</text><line x1=\"58\" y1=\"58\" x2=\"550\" y2=\"58\" stroke=\"#16a34a\" stroke-width=\"2.8\" data-tip=\"**Bolus + Continuous Infusion:** Exact loading dose (DL = Css × Vd) plus maintenance infusion (R0 = Css × CL) maintains a flat plateau from t = 0.\"/><text x=\"340\" y=\"46\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Combined Bolus + Infusion = Constant Css</text><path d=\"M 58 58 Q 160 124 260 156 T 550 185\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-dasharray=\"5,3\" data-tip=\"**IV Bolus Component:** Decays exponentially as (DL / Vd) × e^(-kt).\"/><text x=\"155\" y=\"138\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Bolus decay</text><path d=\"M 58 190 Q 160 124 260 92 T 550 63\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\" data-tip=\"**Continuous Infusion Alone:** Approaches Css asymptotically as (R0 / CL) × (1 − e^(-kt)); reaches 50% at 1 t½ and ~97% at 5 t½.\"/><text x=\"395\" y=\"104\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Infusion alone (no bolus)</text><line x1=\"156\" y1=\"58\" x2=\"156\" y2=\"190\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2,3\" opacity=\"0.4\"/><text x=\"156\" y=\"204\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">1 t½</text><line x1=\"254\" y1=\"58\" x2=\"254\" y2=\"190\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2,3\" opacity=\"0.4\"/><text x=\"254\" y=\"204\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">2 t½</text><line x1=\"352\" y1=\"58\" x2=\"352\" y2=\"190\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2,3\" opacity=\"0.4\"/><text x=\"352\" y=\"204\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">3 t½</text><line x1=\"450\" y1=\"58\" x2=\"450\" y2=\"190\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2,3\" opacity=\"0.4\"/><text x=\"450\" y=\"204\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">4 t½</text><line x1=\"548\" y1=\"58\" x2=\"548\" y2=\"190\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2,3\" opacity=\"0.4\"/><text x=\"548\" y=\"204\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">5 t½</text><text x=\"46\" y=\"62\" text-anchor=\"end\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Css</text></svg>",
+            "caption": "Superposition of an IV loading bolus (red dashed) and a simultaneous continuous IV infusion (blue) yields an immediate constant steady-state plasma concentration (green) in a one-compartment model {1, 2}.",
+            "credit": "Original DrKard diagram",
+            "hint": "Hover or tap each curve to view the mathematical component"
+          }
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "If the loading dose is too small (D_L < C_ss × V_d), concentration starts below C_ss and slowly climbs over 4–5 half-lives; if the loading dose is too large, concentration starts above C_ss (risking acute toxicity) and decays down to C_ss over 4–5 half-lives {1}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "multicompartment",
+      "title": "Two-compartment distribution dip and Wagner two-step infusions",
+      "blocks": [
+        {
+          "ul": [
+            "**The [[two-compartment model|two-compartment]] trap:** Many IV drugs (e.g., lidocaine, vancomycin, digoxin, propofol) distribute rapidly into a central compartment (`V_c`) and more slowly into peripheral tissues (`V_p`, total `V_ss = V_c + V_p`) {1, 3}.",
+            "**Risk of full `V_ss` bolus:** Giving a single rapid bolus based on `V_ss` (`C_target × V_ss`) floods the smaller central compartment `V_c`, risking transient peak toxicity (e.g., lidocaine seizures or hypotension) {1}.",
+            "**Risk of `V_c`-only bolus (therapeutic dip):** Conversely, giving a smaller bolus based on `V_c` avoids initial peak toxicity, but rapid α-phase redistribution into peripheral tissues causes plasma concentration to **dip transiently below the therapeutic range** (e.g., recurrent ventricular arrhythmias 20–40 minutes after a single lidocaine bolus) before the maintenance infusion catches up {1}.",
+            "**[[Wagner two-step infusion|wagner-infusion]] (or mini-bolus strategy):** Administer a fast loading infusion (`Q₁`) over a defined duration `T` followed by a slower maintenance infusion (`Q₂ = C_ss × CL`), or administer divided mini-boluses (e.g., lidocaine 1–1.5 mg/kg then 0.5–0.75 mg/kg every 5–10 min up to 3 mg/kg) while running the continuous infusion {1}."
+          ]
+        },
+        {
+          "ul": [
+            "**Board exam pearl (Wagner 1974):** Wagner's two-consecutive-infusion method (`Q₁` for duration `T`, then `Q₂`) smoothly fills both central and peripheral compartments without the high central-compartment peaks of a rapid IV push or the subtherapeutic dip of an under-loaded bolus {1}."
+          ],
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rate-changes",
+      "title": "Mid-infusion rate adjustments and supplemental boluses",
+      "blocks": [
+        {
+          "ul": [
+            "**Changing infusion rate alone:** Adjusting the infusion rate from `R₁` to `R₂` requires another ==4–5 elimination half-lives== to reach the new steady state (`C_ss,new = R₂ / CL`) {2}.",
+            "**Incremental (partial) loading dose:** To jump immediately from a subtherapeutic current concentration (`C_current`) to a higher target (`C_target`), administer a supplemental bolus: ==`D_supplement = (C_target − C_current) × V_d`== and simultaneously increase the infusion rate to `R_new = C_target × CL` {2}.",
+            "**Stepping down from supratherapeutic levels:** When concentration exceeds target (`C_current > C_target`), simply lowering `R₀` takes 4–5 half-lives to fall; instead, **hold the infusion** for `t_hold = ln(C_current / C_target) / k` before restarting at the reduced rate `R_new`."
+          ]
+        },
+        {
+          "ul": [
+            "**CK management application:** A patient on an IV heparin or aminophylline infusion has a subtherapeutic level; simply increasing the infusion rate without a re-bolus leaves the patient under-treated for hours—pair a partial re-bolus with the upward rate change per protocol {2}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical-uses",
+      "title": "Critical care and clinical pharmacy applications",
+      "blocks": [
+        {
+          "table": {
+            "title": "Evidence-based bolus-plus-continuous-infusion regimens in acute care",
+            "label": "Agent / class",
+            "cols": [
+              "Loading strategy",
+              "Continuous maintenance infusion",
+              "Pharmacokinetic / clinical rationale"
+            ],
+            "rows": [
+              {
+                "label": "β-lactams (piperacillin-tazobactam, meropenem)",
+                "cells": [
+                  "Standard full first dose over 30 min (mandatory before CI) {3, 5}",
+                  "Continuous infusion over 24 h (e.g., meropenem 3 g/24 h or pip-tazo 13.5–18 g/24 h adjusted for renal function)",
+                  "Maximizes `fT > MIC`; BLING III trial (2024) showed higher clinical cure and favorable 90-day mortality signal in sepsis {3, 5}"
+                ]
+              },
+              {
+                "label": "Vancomycin (CI option)",
+                "cells": [
+                  "20–35 mg/kg IV loading dose (typical 25–30 mg/kg; max 3000 mg) {4}",
+                  "Continuous infusion targeting steady-state `C_ss = 20–25 mg/L` (`AUC₂₄ = 480–600 mg·h/L`) {4}",
+                  "Single random level after ≥ 24 h directly yields `AUC₂₄ = C_ss × 24`; less nephrotoxicity than aggressive trough dosing {4}"
+                ]
+              },
+              {
+                "label": "Lidocaine (ventricular arrhythmias)",
+                "cells": [
+                  "1–1.5 mg/kg IV bolus (+ 0.5–0.75 mg/kg repeat if needed to counter 2-compartment dip) {1}",
+                  "1–4 mg/min IV (reduce 30–50% in heart failure or cirrhosis due to ↓ `Q_H`) {1}",
+                  "Rapid antiarrhythmic onset; prevents α-redistribution dip {1}"
+                ]
+              },
+              {
+                "label": "Theophylline / aminophylline",
+                "cells": [
+                  "5 mg/kg theophylline (~6 mg/kg aminophylline, `S = 0.8`) over 20–30 min if theophylline-naive {2}",
+                  "0.4–0.5 mg/kg/h (lower in heart failure/cirrhosis; higher in smokers) {2}",
+                  "Classic Mitenko–Ogilvie bolus-plus-infusion regimen targeting 10–15 mg/L {2}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "In septic shock, aggressive fluid resuscitation and capillary leak expand extracellular V_d for hydrophilic antibiotics (β-lactams, vancomycin), while augmented renal clearance (ARC, CrCl > 130 mL/min) accelerates CL—requiring full loading doses even in early AKI and frequent TDM reassessment {3, 4}."
+          }
+        },
+        {
+          "ul": [
+            "**Consultant evidence synthesis (BLING III, 2024):** In the 7,031-patient BLING III randomized trial, continuous vs intermittent β-lactam infusion in critically ill sepsis patients yielded 24.9% vs 26.8% 90-day mortality (not statistically significant alone, `P = 0.08`), significantly higher clinical cure (55.7% vs 50.0%), and a companion meta-analysis demonstrating reduced 90-day mortality—supporting bolus-plus-continuous-infusion β-lactams in septic ICU patients {5}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Bedside administration and TDM safety checks",
+      "blocks": [
+        {
+          "ul": [
+            "**Dedicated IV lumen and Y-site compatibility:** Continuous infusions of β-lactams, vancomycin, or heparin require verified Y-site compatibility or a dedicated lumen; never flush a carrier line containing a concentrated vasoactive or antiarrhythmic infusion.",
+            "**Stability limits:** Confirm room-temperature stability before ordering 24-hour bags (e.g., meropenem degrades rapidly at room temperature and typically requires bag changes every 8 hours, whereas piperacillin-tazobactam is stable for 24 hours) {5}.",
+            "**Sampling error prevention:** Never draw a TDM blood sample from the same lumen or proximal to the continuous infusion site—line contamination produces falsely extreme concentrations."
+          ]
+        },
+        {
+          "ul": [
+            "**Intern order-entry check:** Always link a mandatory **loading dose** order to start *before* any continuous β-lactam or vancomycin infusion, and confirm that smart-pump dose-error-reduction libraries are active for high-alert infusions."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident TDM calculation:** For a vancomycin continuous infusion at steady state (≥ 24 h after loading), a single serum concentration of `22 mg/L` directly equals `AUC₂₄ = 22 × 24 = 528 mg·h/L` (within the 400–600 mg·h/L target) {4}."
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call troubleshooting:** If a continuous vancomycin infusion level returns absurdly high (e.g., > 80 mg/L) without clinical toxicity or AKI, verify whether the phlebotomist drew from the infusing line before holding therapy."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call pitfall: Starting a continuous β-lactam or vancomycin infusion in septic shock WITHOUT a loading dose leaves the patient subtherapeutic for the first 4–12 hours—always verify that the loading dose was administered immediately before the continuous bag {3, 4, 5}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Steady-state concentration during continuous IV infusion",
+                "`C_ss = R₀ / CL` (independent of `V_d`) {2}"
+              ],
+              [
+                "Time to reach steady state without a loading dose",
+                "4–5 elimination half-lives (3.32 t½ for 90%); depends ONLY on `t½` {1, 2}"
+              ],
+              [
+                "Loading dose (bolus) formula for immediate plateau",
+                "`D_L = C_target × V_d` (generally unchanged in CKD) {1, 2}"
+              ],
+              [
+                "Incremental loading dose to raise `C_current` to `C_target`",
+                "`D_supplement = (C_target − C_current) × V_d` + increase `R₀` {2}"
+              ],
+              [
+                "Two-compartment bolus-plus-infusion hazard",
+                "Rapid α-phase redistribution causes transient dip (e.g., lidocaine); use mini-boluses or Wagner 2-step infusion {1}"
+              ],
+              [
+                "Vancomycin continuous infusion `AUC₂₄` shortcut",
+                "`AUC₂₄ = C_ss × 24` (target `C_ss = 20–25 mg/L` → `AUC₂₄ = 480–600 mg·h/L`) {4}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^`C_ss = R₀ / CL`^^; doubling the infusion rate doubles `C_ss` but does ==not== shorten time to steady state (always 4–5 `t½`) {1, 2}.",
+            "^^Loading dose (`D_L = C_target × V_d`) depends on `V_d`, NOT clearance^^—do not routinely cut loading doses in renal failure {3, 4}.",
+            "^^Superposition: exact bolus (`C_ss × V_d`) + maintenance infusion (`C_ss × CL`)^^ achieves flat `C_ss` from `t = 0` in a one-compartment model {1, 2}.",
+            "^^Continuous β-lactam infusion in sepsis requires an initial loading dose^^ and maximizes `fT > MIC` {3, 5}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A 70 kg adult with acute bronchospasm requires IV theophylline (V_d = 35 L, CL = 2.8 L/h) to immediately achieve and maintain a steady-state concentration of 12 mg/L. Which bolus-plus-infusion regimen is most appropriate?",
+            "options": [
+              "Loading dose 420 mg IV (over 20–30 min), followed by 33.6 mg/h continuous infusion",
+              "Loading dose 33.6 mg IV, followed by 420 mg/h continuous infusion",
+              "Loading dose 210 mg IV, followed by 33.6 mg/h continuous infusion",
+              "No loading dose; start 67.2 mg/h continuous infusion to reach steady state twice as fast"
+            ],
+            "a": 0,
+            "why": "Loading dose D_L = C_target × V_d = 12 mg/L × 35 L = 420 mg (infused over 20–30 min to avoid central-compartment toxicity). Maintenance infusion rate R₀ = C_ss × CL = 12 mg/L × 2.8 L/h = 33.6 mg/h. Doubling the infusion rate doubles C_ss to 24 mg/L (toxic) without shortening time to steady state.",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A critically ill patient with MRSA bacteremia is receiving continuous-infusion vancomycin after a 25 mg/kg loading dose. At 30 hours (steady state), a correctly drawn peripheral venous concentration is 22 mg/L. What is the patient's estimated 24-hour vancomycin AUC (AUC₂₄)?",
+            "options": [
+              "264 mg·h/L",
+              "440 mg·h/L",
+              "528 mg·h/L",
+              "660 mg·h/L"
+            ],
+            "a": 2,
+            "why": "During a continuous IV infusion at steady state, plasma concentration is flat, so AUC₂₄ = C_ss × 24 h = 22 mg/L × 24 h = 528 mg·h/L, which sits squarely inside the 400–600 mg·h/L target range for serious MRSA infections.",
+            "cite": [
+              4
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: When converting a patient from an IV aminophylline infusion to oral theophylline, remember the salt factor S = 0.8 (100 mg aminophylline = 80 mg anhydrous theophylline), so `Daily oral theophylline dose = (Aminophylline mg/h × 24 × 0.8) / F` {2}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Wagner JG. A safe method for rapidly achieving plasma concentration plateaus. *Clin Pharmacol Ther*. 1974;16(4):691–700.",
+      "doi": "10.1002/cpt1974164691",
+      "title": "A Safe Method for Rapidly Achieving Plasma Concentration Plateaus",
+      "source": "Clin Pharmacol Ther · 1974"
+    },
+    {
+      "text": "Mitenko PA, Ogilvie RI. Rational intravenous doses of theophylline. *N Engl J Med*. 1973;289(12):600–603.",
+      "doi": "10.1056/NEJM197309202891202",
+      "title": "Rational Intravenous Doses of Theophylline",
+      "source": "N Engl J Med · 1973"
+    },
+    {
+      "text": "Roberts JA, Lipman J. Antibacterial dosing in intensive care: pharmacokinetics, degree of disease and pharmacodynamics of sepsis. *Clin Pharmacokinet*. 2006;45(8):755–773.",
+      "doi": "10.2165/00003088-200645080-00001",
+      "title": "Antibacterial Dosing in Intensive Care: PK/PD of Sepsis",
+      "source": "Clin Pharmacokinet · 2006"
+    },
+    {
+      "text": "Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious methicillin-resistant *Staphylococcus aureus* infections: a revised consensus guideline and review. *Am J Health Syst Pharm*. 2020;77(11):835–864.",
+      "doi": "10.1093/ajhp/zxaa036",
+      "title": "ASHP/IDSA/PIDS/SIDP 2020 Revised Vancomycin Consensus Guideline",
+      "source": "Am J Health Syst Pharm · 2020"
+    },
+    {
+      "text": "Dulhunty JM, Brett SJ, De Waele JJ, et al. Continuous vs intermittent β-lactam antibiotic infusions in critically ill patients with sepsis: the BLING III randomized clinical trial. *JAMA*. 2024;332(8):629–637.",
+      "doi": "10.1001/jama.2024.9779",
+      "title": "BLING III Trial: Continuous vs Intermittent β-Lactam Infusions in Sepsis",
+      "source": "JAMA · 2024"
+    }
+  ],
+  "glossary": {
+    "continuous-infusion": [
+      "Continuous intravenous infusion",
+      "Constant zero-order intravenous drug administration designed to maintain a stable steady-state plasma concentration.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "steady-state": [
+      "Steady-state concentration (C_ss)",
+      "Equilibrium plasma drug concentration reached when the rate of drug input equals the rate of drug elimination (R₀ / CL).",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "loading-dose": [
+      "Loading dose (D_L)",
+      "Initial higher dose (C_target × V_d) administered to rapidly fill the volume of distribution and achieve target concentrations without waiting 4–5 half-lives.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "two-compartment": [
+      "Two-compartment model",
+      "Pharmacokinetic model dividing the body into a rapidly equilibrated central compartment (V_c) and a slower peripheral tissue compartment (V_p).",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "wagner-infusion": [
+      "Wagner two-step infusion",
+      "Sequential fast loading infusion followed by a slower maintenance infusion to reach steady-state plateaus rapidly without bolus peak toxicity.",
+      "Pharmacy › Pharmacokinetics"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy pharmacokinetics monograph covering continuous IV infusion kinetics, loading bolus superposition, two-compartment dips, and ICU antibiotic/antiarrhythmic infusions."
+    }
+  ]
+}

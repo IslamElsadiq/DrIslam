@@ -1,0 +1,460 @@
+{
+  "title": "Evidence-based medicine: hierarchy of clinical studies and guidelines",
+  "aliases": [
+    "Evidence-based medicine",
+    "EBM",
+    "GRADE",
+    "CONSORT",
+    "PRISMA",
+    "Evidence hierarchy",
+    "Clinical practice guidelines"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmacy practice, ethics and evidence appraisal"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Evidence-based medicine|ebm]] integrates the best available external clinical research with individual clinical expertise and patient values to optimize pharmacotherapy decisions {1}."
+        },
+        {
+          "p": "While traditional study hierarchies rank [[systematic reviews|systematic-review]] and [[randomized controlled trials|rct]] above observational designs for therapeutic efficacy, modern appraisal evaluates methodological certainty rather than study label alone {2, 5}."
+        },
+        {
+          "p": "The ==[[GRADE|grade]] framework== separates certainty of evidence (high, moderate, low, very low) from strength of clinical recommendations (strong vs conditional/weak), explicitly incorporating benefits, harms, patient preferences, and resource use {2}."
+        },
+        {
+          "p": "Standardized reporting guidelines — including ==[[CONSORT|consort]]== for RCTs and ==[[PRISMA|prisma]]== for systematic reviews — together with Cochrane [[RoB 2|rob-2]] risk-of-bias tools allow pharmacists to detect selective reporting, flawed randomization, and spin before changing patient care {3, 4, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "Evidence-Based Medicine",
+            "nodes": [
+              {
+                "t": "EBM Triad & PICO",
+                "s": "definitions",
+                "c": [
+                  "Evidence + expertise + values",
+                  "Structured PICO question",
+                  "Not cookbook medicine"
+                ]
+              },
+              {
+                "t": "Study Hierarchy",
+                "s": "hierarchy",
+                "c": [
+                  "SR/MA & RCTs for therapy",
+                  "Cohort/case-control for harms",
+                  "Quality overrides design label"
+                ]
+              },
+              {
+                "t": "GRADE Framework",
+                "s": "grade",
+                "c": [
+                  "4 certainty tiers (High–VLow)",
+                  "5 downgrade, 3 upgrade rules",
+                  "Strong vs conditional recs"
+                ]
+              },
+              {
+                "t": "CONSORT & RoB 2",
+                "s": "reporting-standards",
+                "c": [
+                  "Allocation concealment check",
+                  "Blinding & ITT analysis",
+                  "5 domains of Cochrane RoB 2"
+                ]
+              },
+              {
+                "t": "PRISMA & Meta-Analysis",
+                "s": "systematic-reviews",
+                "c": [
+                  "PRISMA 2020 27-item checklist",
+                  "Heterogeneity (I²) & funnel",
+                  "Avoid garbage-in pooling"
+                ]
+              },
+              {
+                "t": "Guideline Application",
+                "s": "clinical-application",
+                "c": [
+                  "Check COI & evidence dates",
+                  "Apply to patient exclusions",
+                  "Handle weak recs via SDM"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Core EBM principles and structured clinical questions",
+      "blocks": [
+        {
+          "ul": [
+            "**Foundational definition (Sackett 1996):** The conscientious, explicit, and judicious use of current best evidence in making decisions about the care of individual patients — blending external research, clinical expertise, and patient values {1}.",
+            "**What EBM is NOT:** EBM is neither 'cookbook medicine' (rigidly applying guidelines without patient context) nor restricted solely to randomized trials (diagnostic tests, prognosis, and rare drug toxicities often require observational or cross-sectional designs) {1}.",
+            "**Structured PICO(T) formulation for drug information queries**",
+            [
+              "**P (Patient/Population):** Age, disease severity, renal/hepatic function, comorbidities.",
+              "**I (Intervention):** Specific drug, dose, route, and regimen.",
+              "**C (Comparison):** Active standard of care or placebo.",
+              "**O (Outcome):** Patient-important clinical endpoints (mortality, stroke, hospitalization) over surrogates (biomarkers) {1, 2}.",
+              "**T (Time/Type):** Relevant follow-up horizon and optimal study design."
+            ]
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "The best study design depends on the **clinical question**: **RCTs** for drug efficacy, **cohort/case-control studies** for rare or long-term adverse drug reactions, **cross-sectional studies** for diagnostic test accuracy, and **inception cohorts** for prognosis {1}."
+          }
+        },
+        {
+          "ul": [
+            "**Why randomization beats matching (s1):** Random sequence generation balances both *known* and *unknown* prognostic confounders across treatment arms on average, whereas observational matching can only adjust for measured variables {3, 5}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hierarchy",
+      "title": "Modern hierarchy of clinical evidence",
+      "blocks": [
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 245\" width=\"600\" role=\"img\" aria-label=\"Modern evidence pyramid showing study designs with wavy GRADE-adjusted boundaries and systematic reviews as a lens\"><g data-tip=\"**Systematic Reviews &amp; Meta-Analyses:** Synthesize all eligible primary studies; act as a magnifying lens rather than guaranteeing high certainty if included trials are flawed.\"><polygon points=\"300,16 225,62 375,62\" fill=\"#7c3aed\" fill-opacity=\"0.18\" stroke=\"#7c3aed\" stroke-width=\"1.6\"/><text x=\"300\" y=\"49\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">SR / MA</text></g><g data-tip=\"**Randomized Controlled Trials (RCTs):** Start at High certainty in GRADE for therapy questions, but can be downgraded for risk of bias, inconsistency, indirectness, or imprecision.\"><polygon points=\"225,66 375,66 420,108 180,108\" fill=\"#2563eb\" fill-opacity=\"0.15\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"300\" y=\"91\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Randomized Controlled Trials</text></g><g data-tip=\"**Cohort &amp; Case-Control Studies:** Start at Low certainty in GRADE, but can be upgraded for large effect sizes, dose-response gradients, or residual confounding working against the effect.\"><polygon points=\"180,112 420,112 470,156 130,156\" fill=\"#0891b2\" fill-opacity=\"0.14\" stroke=\"#0891b2\" stroke-width=\"1.6\"/><text x=\"300\" y=\"138\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Cohort &amp; Case-Control Studies</text></g><g data-tip=\"**Case Series, Case Reports &amp; Mechanistic Data:** Hypothesis-generating and vital for early pharmacovigilance signals, but lowest certainty for causal efficacy.\"><polygon points=\"130,160 470,160 525,204 75,204\" fill=\"#ea580c\" fill-opacity=\"0.12\" stroke=\"#ea580c\" stroke-width=\"1.6\"/><text x=\"300\" y=\"186\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Case Series, Case Reports &amp; Expert Opinion</text></g><path d=\"M 535 190 L 535 35\" stroke=\"#16a34a\" stroke-width=\"2\" fill=\"none\"/><polygon points=\"535,28 530,37 540,37\" fill=\"#16a34a\"/><text x=\"556\" y=\"114\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\" transform=\"rotate(-90 556 114)\">Internal Validity ↑</text><text x=\"300\" y=\"228\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">Modern GRADE view: Rigorous observational studies can outrank biased or underpowered RCTs</text></svg>",
+            "caption": "Clinical evidence hierarchy: internal validity generally rises from case reports to RCTs and systematic reviews, but GRADE allows upgrading or downgrading certainty based on study rigor {2, 4, 5}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap each tier of the pyramid to inspect GRADE certainty rules"
+          }
+        },
+        {
+          "ul": [
+            "**Filtered (synthesized) vs unfiltered (primary) literature:** Clinical practice guidelines, systematic reviews, and evidence synopses filter primary studies; however, pharmacists must still verify the quality of the underlying primary trials {1, 4}.",
+            "**Why boundaries are fluid:** A poorly concealed, open-label RCT with 35% loss to follow-up can drop from High to Low certainty, whereas a rigorous cohort study showing a massive, dose-dependent drug toxicity can rise from Low to Moderate or High certainty {2, 5}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grade",
+      "title": "GRADE framework: certainty of evidence vs strength of recommendation",
+      "blocks": [
+        {
+          "table": {
+            "title": "GRADE certainty of evidence ratings and modifying factors",
+            "label": "GRADE dimension",
+            "cols": [
+              "Criteria / categories",
+              "Clinical guideline meaning"
+            ],
+            "rows": [
+              {
+                "label": "Starting certainty",
+                "cells": [
+                  "RCTs start **High**; observational studies start **Low** {2}",
+                  "Baseline confidence before domain-by-domain appraisal"
+                ]
+              },
+              {
+                "label": "Five factors that DOWNGRADE certainty",
+                "cells": [
+                  "==Risk of bias, Inconsistency, Indirectness, Imprecision, Publication bias== {2}",
+                  "Each serious limitation drops certainty by 1 level (or 2 if very serious)"
+                ]
+              },
+              {
+                "label": "Three factors that UPGRADE observational evidence",
+                "cells": [
+                  "==Large magnitude of effect== (e.g., RR > 2 or < 0.5), ==dose-response gradient==, plausible residual confounding reducing effect {2}",
+                  "Allows strong causal inference when RCTs are unethical or infeasible"
+                ]
+              },
+              {
+                "label": "Strong recommendation (Grade 1: 'We recommend')",
+                "cells": [
+                  "Desirable effects clearly outweigh undesirable effects (or vice versa) {2}",
+                  "Applies to most patients; appropriate basis for quality measures"
+                ]
+              },
+              {
+                "label": "Conditional / weak recommendation (Grade 2: 'We suggest')",
+                "cells": [
+                  "Close balance of benefit vs harm, uncertainty, or variable patient values {2}",
+                  "Requires ==shared decision-making== tailored to patient preferences {2}"
+                ]
+              }
+            ],
+            "cite": [
+              2
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "**Certainty ≠ Strength:** A guideline can issue a **Strong recommendation** despite **Low-certainty evidence** (e.g., epinephrine for anaphylaxis or avoiding a lethal drug interaction) — and conversely a **Conditional recommendation** despite **High-certainty evidence** when benefits and harms are tightly balanced (e.g., aspirin for primary CV prevention) {2}."
+          }
+        },
+        {
+          "ul": [
+            "**Step 2 CK application (ck):** On clinical scenarios citing a 'Conditional / Weak (Grade 2)' guideline recommendation, the best next step is **shared decision-making** discussing trade-offs with the patient, rather than mandating a uniform therapy {2}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reporting-standards",
+      "title": "Appraising RCTs: CONSORT 2010 and Cochrane RoB 2",
+      "blocks": [
+        {
+          "ul": [
+            "**[[CONSORT|consort]] 2010 Statement:** 25-item checklist and participant flow diagram ensuring transparent reporting of enrollment, allocation, follow-up, and analysis in parallel-group RCTs {3}.",
+            "**Critical RCT validity checkpoints ([[RoB 2|rob-2]] five domains)**",
+            [
+              "**Randomization process:** Verify true random sequence generation AND ==allocation concealment== (centralized/interactive web system so investigators cannot predict the next assignment) {3, 5}.",
+              "**Deviations from intended interventions:** Assess blinding of patients and clinicians, protocol adherence, and whether ==intention-to-treat (ITT)== analysis was used {3, 5}.",
+              "**Missing outcome data:** High (> 20%) or differential attrition between arms threatens validity even if baseline randomization was sound {5}.",
+              "**Measurement of the outcome:** Blinded outcome adjudication is critical for subjective or clinical endpoints (e.g., bleeding severity, heart failure hospitalization) {5}.",
+              "**Selection of the reported result:** Cross-check the published primary endpoint against the prespecified trial registry (e.g., ClinicalTrials.gov) to detect outcome switching {3, 5}."
+            ]
+          ]
+        },
+        {
+          "ul": [
+            "**Intern journal club workflow:** Always read the **CONSORT flow diagram** (Figure 1) before the Results text: check how many screened patients were excluded (external validity) and how many randomized patients were lost to follow-up in each arm (attrition bias) {3}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systematic-reviews",
+      "title": "Systematic reviews, meta-analyses, and PRISMA 2020",
+      "blocks": [
+        {
+          "ul": [
+            "**[[PRISMA|prisma]] 2020 Statement:** 27-item reporting standard requiring a prespecified protocol (e.g., PROSPERO), comprehensive multi-database search strategy, duplicate independent study selection/data extraction, and risk-of-bias assessment of each included trial {4}.",
+            "**Heterogeneity (I² statistic):** Quantifies the percentage of variability across pooled trials attributable to true clinical or methodological heterogeneity rather than chance (rough guide: < 25% low, 25–50% moderate, > 75% high — high I² warns against blindly trusting a single pooled estimate) {4}.",
+            "**Publication bias:** Small negative studies are less likely to be published; inspect **funnel plot asymmetry** (missing small studies in the bottom-left/null quadrant) and check for grey literature or trial registry searches {2, 4}."
+          ],
+          "lv": [
+            "res",
+            "board",
+            "cons"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: A meta-analysis cannot fix flawed primary studies ('garbage in, garbage out'). Under GRADE, a meta-analysis pooling high-risk-of-bias RCTs with severe heterogeneity (I² > 75%) and funnel plot asymmetry can be rated **Very Low certainty** {2, 4, 5}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "clinical-application",
+      "title": "Applying guidelines at the bedside and on call",
+      "blocks": [
+        {
+          "ul": [
+            "**On-call guideline check:** When an acute clinical scenario falls outside a guideline's core trial population (e.g., CrCl < 15 mL/min, pregnancy, extreme obesity, or active bleeding), check the guideline's **exclusion criteria and special-populations table** rather than blindly applying a Grade 1A dose {1, 2}.",
+            "**Guideline trustworthiness check:** Verify (1) multidisciplinary panel with managed financial conflicts of interest, (2) systematic literature search date, (3) explicit GRADE evidence-to-decision tables, and (4) external peer review {2}."
+          ],
+          "lv": [
+            "oncall",
+            "cons"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On call, if two major guidelines disagree (e.g., ESC vs ACC/AHA on a drug threshold), check the **evidence cutoff date** and **GRADE strength**: disagreements most often reflect a newly published pivotal trial or a Conditional (Grade 2) area where local protocol and patient risk profile decide {2}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Three pillars of evidence-based medicine",
+                "Best external evidence + clinical expertise + patient values {1}"
+              ],
+              [
+                "GRADE five downgrade domains for RCTs",
+                "Risk of bias, inconsistency, indirectness, imprecision, publication bias {2}"
+              ],
+              [
+                "GRADE three upgrade domains for observational studies",
+                "Large effect size, dose-response gradient, confounding toward null {2}"
+              ],
+              [
+                "Standard reporting checklist for parallel-group RCTs",
+                "CONSORT 2010 Statement (25 items + flow diagram) {3}"
+              ],
+              [
+                "Standard reporting checklist for systematic reviews",
+                "PRISMA 2020 Statement (27 items + flow diagram) {4}"
+              ],
+              [
+                "Tool for evaluating internal validity of an RCT",
+                "Cochrane RoB 2 (5 bias domains, including allocation concealment & outcome switching) {5}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Allocation concealment prevents selection bias at enrollment^^ and is distinct from blinding (which prevents performance and detection bias after enrollment) {3, 5}.",
+            "^^GRADE separates evidence certainty (High–Very Low) from recommendation strength (Strong vs Conditional)^^ {2}.",
+            "^^High-certainty evidence can still produce a Conditional recommendation^^ if benefits and harms are closely balanced or patient values vary widely {2}.",
+            "^^Funnel plot asymmetry suggests publication bias or small-study effects^^ in a meta-analysis {4}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A clinical practice guideline issues a Conditional (Weak) recommendation based on High-certainty RCT evidence suggesting low-dose aspirin may be considered for primary cardiovascular prevention in selected adults aged 40–59 years. Why is the recommendation Conditional despite High-certainty evidence?",
+            "options": [
+              "GRADE prohibits issuing Strong recommendations for cardiovascular medications",
+              "The guideline panel failed to use PRISMA 2020 during its literature search",
+              "Desirable ischemic reductions and undesirable major bleeding harms are closely balanced, making patient values and preferences decisive",
+              "High-certainty evidence automatically becomes Low certainty when applied to primary prevention"
+            ],
+            "a": 2,
+            "why": "In GRADE, strength of recommendation reflects not just certainty of evidence, but also the balance between benefits and harms, patient values/preferences, and resource considerations. Close trade-offs warrant a Conditional recommendation and shared decision-making.",
+            "cite": [
+              2
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "While appraising an open-label RCT comparing two anticoagulants, a pharmacist discovers that study coordinators kept an unsealed list of upcoming treatment assignments on their desk and occasionally skipped enrolling high-bleeding-risk patients when the next slot was the experimental drug. Which bias domain is directly compromised?",
+            "options": [
+              "Publication bias",
+              "Allocation concealment (selection bias during randomization)",
+              "Recall bias",
+              "Immortal time bias"
+            ],
+            "a": 1,
+            "why": "Predictable upcoming assignments break allocation concealment, enabling selective enrollment that destroys prognostic balance between groups before treatment even begins. This is a critical domain in both CONSORT 2010 and Cochrane RoB 2.",
+            "cite": [
+              3,
+              5
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Sackett DL, Rosenberg WM, Gray JA, Haynes RB, Richardson WS. Evidence based medicine: what it is and what it isn't. *BMJ*. 1996;312(7023):71–72.",
+      "doi": "10.1136/bmj.312.7023.71",
+      "title": "Evidence based medicine: what it is and what it isn't",
+      "source": "BMJ · 1996"
+    },
+    {
+      "text": "Guyatt GH, Oxman AD, Vist GE, et al. GRADE: an emerging consensus on rating quality of evidence and strength of recommendations. *BMJ*. 2008;336(7650):924–926.",
+      "doi": "10.1136/bmj.39489.470347.AD",
+      "title": "GRADE: rating quality of evidence and strength of recommendations",
+      "source": "BMJ · 2008"
+    },
+    {
+      "text": "Schulz KF, Altman DG, Moher D; CONSORT Group. CONSORT 2010 Statement: updated guidelines for reporting parallel group randomised trials. *BMJ*. 2010;340:c332.",
+      "doi": "10.1136/bmj.c332",
+      "title": "CONSORT 2010 Statement: reporting parallel group randomised trials",
+      "source": "BMJ · 2010"
+    },
+    {
+      "text": "Page MJ, McKenzie JE, Bossuyt PM, et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. *BMJ*. 2021;372:n71.",
+      "doi": "10.1136/bmj.n71",
+      "title": "The PRISMA 2020 statement for reporting systematic reviews",
+      "source": "BMJ · 2021"
+    },
+    {
+      "text": "Sterne JAC, Savović J, Page MJ, et al. RoB 2: a revised tool for assessing risk of bias in randomised trials. *BMJ*. 2019;366:l4898.",
+      "doi": "10.1136/bmj.l4898",
+      "title": "RoB 2: a revised tool for assessing risk of bias in randomised trials",
+      "source": "BMJ · 2019"
+    }
+  ],
+  "glossary": {
+    "ebm": [
+      "Evidence-based medicine (EBM)",
+      "Clinical decision-making framework integrating best available external research evidence with clinical expertise and patient values.",
+      "Pharmacy › Evidence Appraisal"
+    ],
+    "systematic-review": [
+      "Systematic review",
+      "Structured literature synthesis using explicit, reproducible search, selection, and appraisal methods to answer a focused clinical question.",
+      "Pharmacy › Evidence Appraisal"
+    ],
+    "rct": [
+      "Randomized controlled trial (RCT)",
+      "Experimental clinical study in which participants are randomly allocated to intervention or control arms to minimize confounding.",
+      "Pharmacy › Study Design"
+    ],
+    "grade": [
+      "GRADE",
+      "Grading of Recommendations Assessment, Development and Evaluation; international framework separating certainty of evidence from strength of clinical recommendations.",
+      "Pharmacy › Guidelines"
+    ],
+    "consort": [
+      "CONSORT",
+      "Consolidated Standards of Reporting Trials; evidence-based checklist and flow diagram for transparent reporting of randomized trials.",
+      "Pharmacy › Reporting Standards"
+    ],
+    "prisma": [
+      "PRISMA",
+      "Preferred Reporting Items for Systematic Reviews and Meta-Analyses; reporting guideline for systematic reviews.",
+      "Pharmacy › Reporting Standards"
+    ],
+    "rob-2": [
+      "Cochrane RoB 2",
+      "Revised Cochrane Risk-of-Bias tool for randomized trials evaluating five bias domains from randomization through selective reporting.",
+      "Pharmacy › Evidence Appraisal"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy evidence-appraisal topic covering EBM principles, study hierarchy, GRADE, CONSORT 2010, PRISMA 2020, and Cochrane RoB 2."
+    }
+  ]
+}

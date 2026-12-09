@@ -1,0 +1,1421 @@
+{
+ "title": "Hepatic clearance and extraction ratio",
+ "category": [
+  "Pharmacy",
+  "Pharmacokinetics and TDM"
+ ],
+ "aliases": [
+  "Hepatic extraction",
+  "Extraction ratio",
+  "Well-stirred model",
+  "First-pass",
+  "Hepatic dosing",
+  "E",
+  "CLH"
+ ],
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "**Hepatic clearance** is the volume of blood the liver clears of drug per unit time. It is the product of liver blood flow and the **extraction ratio**, the fraction removed in one pass. {1}"
+    },
+    {
+     "p": "The extraction ratio depends on blood flow, the unbound fraction and the liver's metabolic capacity (intrinsic clearance). When extraction is high, flow limits clearance. When it is low, binding and enzyme activity limit it. {1, 2, 4}"
+    },
+    {
+     "p": "This one idea explains why oral first-pass loss, enzyme inhibitors, protein-binding changes, heart failure and cirrhosis each hit some drugs hard and others barely at all. {1, 5, 7}"
+    },
+    {
+     "p": "The pharmacist uses it to predict which drugs accumulate in liver disease, which oral doses need a cut, and which interactions will matter. Doses still follow the label and the Child-Pugh class. {7, 8}"
+    },
+    {
+     "mindmap": {
+      "root": "Hepatic clearance",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "CL = Q × E",
+         "Intrinsic clearance, unbound fraction"
+        ]
+       },
+       {
+        "t": "Models",
+        "s": "models",
+        "c": [
+         "Well-stirred model",
+         "Parallel-tube model"
+        ]
+       },
+       {
+        "t": "High, low, intermediate E",
+        "s": "categories",
+        "c": [
+         "Flow-limited vs capacity-limited",
+         "Examples"
+        ]
+       },
+       {
+        "t": "Worked numbers",
+        "s": "worked",
+        "c": [
+         "Three drugs, three changes",
+         "Oral vs IV exposure"
+        ]
+       },
+       {
+        "t": "What changes clearance",
+        "s": "changes",
+        "c": [
+         "Flow, enzymes, binding",
+         "Transporters"
+        ]
+       },
+       {
+        "t": "Liver disease",
+        "s": "disease",
+        "c": [
+         "Shunting and lower CLint",
+         "Child-Pugh and labels"
+        ]
+       },
+       {
+        "t": "Practice",
+        "s": "practice",
+        "c": [
+         "Dose adjustment steps",
+         "Monitoring"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Accumulation toxicity",
+         "Lidocaine in low flow"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Key papers",
+         "Controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Clearance (CL):** volume of blood or plasma cleared of drug per unit time",
+      [
+       "Units: L/h or mL/min",
+       "Rate of elimination = CL × concentration"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "**Hepatic blood flow (Q):** about 1.5 L/min, about 90 L/h, in a healthy adult {1}",
+      "**Extraction ratio (E):** fraction of drug removed during one pass through the liver",
+      [
+       "E = (C in − C out) ÷ C in",
+       "Range 0 to 1"
+      ],
+      "**Hepatic clearance:** CLH = Q × E {1}",
+      "**Unbound fraction (fu):** free drug ÷ total drug; only free drug crosses to the enzyme",
+      "**Intrinsic clearance (CLint):** the liver's ability to remove unbound drug if flow and binding were not limiting {1, 6}",
+      [
+       "Reflects enzyme and transporter activity and liver mass",
+       "Cannot be measured directly in a patient; estimated in vitro or from oral clearance"
+      ],
+      "**Hepatic bioavailability:** FH = 1 − E",
+      [
+       "Oral F = fraction absorbed × gut-wall survival × FH {1}"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Clearance is a property of the organ and the drug together. Half-life changes when Vd or CL changes, but only CL tells you about the organ."
+     }
+    }
+   ]
+  },
+  {
+   "id": "models",
+   "title": "Models of hepatic clearance",
+   "blocks": [
+    {
+     "h": "Well-stirred model {1}"
+    },
+    {
+     "ul": [
+      "The whole liver is treated as one mixed compartment",
+      "Drug concentration in liver blood equals the concentration leaving the liver",
+      "**CLH = Q × fu × CLint ÷ (Q + fu × CLint)**",
+      "**E = fu × CLint ÷ (Q + fu × CLint)**",
+      "Most widely used for dose-adjustment reasoning and for scaling in vitro data {6}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Parallel-tube model {3}"
+    },
+    {
+     "ul": [
+      "The liver is treated as parallel sinusoids with a gradient of concentration along them",
+      "**CLH = Q × (1 − exp(−fu × CLint ÷ Q))**",
+      [
+       "Same limits as the well-stirred model at the extremes",
+       "Predicts a higher clearance than the well-stirred model for intermediate and high extraction"
+      ],
+      "Dispersion and other models sit between the two; none fits every drug {3, 4}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Limiting cases"
+    },
+    {
+     "table": {
+      "title": "Condition",
+      "label": "Condition",
+      "cols": [
+       "Rule",
+       "Clearance depends on"
+      ],
+      "rows": [
+       {
+        "label": "High extraction (fu × CLint ≫ Q)",
+        "cells": [
+         "CLH ≈ Q",
+         "Liver blood flow"
+        ]
+       },
+       {
+        "label": "Low extraction (fu × CLint ≪ Q)",
+        "cells": [
+         "CLH ≈ fu × CLint",
+         "Binding and enzyme activity, not flow"
+        ]
+       },
+       {
+        "label": "Intermediate",
+        "cells": [
+         "Both terms matter",
+         "Flow, binding and enzyme activity"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Flow or fu-times-CLint: whichever is smaller sets the clearance."
+     }
+    }
+   ]
+  },
+  {
+   "id": "categories",
+   "title": "High, low and intermediate extraction",
+   "blocks": [
+    {
+     "table": {
+      "title": "Extraction group",
+      "label": "Extraction group",
+      "cols": [
+       "Typical E",
+       "What limits clearance",
+       "Example drugs",
+       "Oral bioavailability"
+      ],
+      "rows": [
+       {
+        "label": "High",
+        "cells": [
+         "Above about 0.7",
+         "Hepatic blood flow",
+         "Propranolol, lidocaine, morphine, verapamil, nitroglycerin",
+         "Low, and very sensitive to shunting"
+        ]
+       },
+       {
+        "label": "Intermediate",
+        "cells": [
+         "About 0.3–0.7",
+         "Flow, binding and enzymes",
+         "Many drugs sit here",
+         "Moderate"
+        ]
+       },
+       {
+        "label": "Low",
+        "cells": [
+         "Below about 0.3",
+         "Binding and enzyme activity",
+         "Warfarin, diazepam, phenytoin, theophylline",
+         "High if absorbed"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Cut-offs are conventions:** sources differ slightly on where intermediate begins and ends",
+      "**Examples are approximate:** E also varies between people and with disease",
+      "Always check an extraction estimate against the product information or a primary source before relying on it"
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "What the category predicts"
+    },
+    {
+     "table": {
+      "title": "Change",
+      "label": "Change",
+      "cols": [
+       "High-E drug (IV)",
+       "High-E drug (oral)",
+       "Low-E drug (IV or oral)"
+      ],
+      "rows": [
+       {
+        "label": "Liver blood flow falls",
+        "cells": [
+         "CL falls in proportion",
+         "AUC unchanged (oral AUC depends on fu × CLint)",
+         "Little effect"
+        ]
+       },
+       {
+        "label": "Enzyme induction",
+        "cells": [
+         "Small fall in AUC",
+         "Large fall in AUC",
+         "Large fall in AUC"
+        ]
+       },
+       {
+        "label": "Enzyme inhibition",
+        "cells": [
+         "Small rise in AUC",
+         "Large rise in AUC",
+         "Large rise in AUC"
+        ]
+       },
+       {
+        "label": "Unbound fraction rises",
+        "cells": [
+         "CL unchanged (flow-limited); unbound concentration rises",
+         "Total AUC falls; unbound AUC unchanged",
+         "Total concentration falls; unbound concentration unchanged at steady state"
+        ]
+       },
+       {
+        "label": "Portosystemic shunting",
+        "cells": [
+         "Little effect",
+         "Marked rise in F and AUC",
+         "Little effect on F"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Enzyme inhibitors change IV exposure of a high-extraction drug very little but can change oral exposure a lot, because oral AUC follows fu × CLint, not flow."
+     }
+    }
+   ]
+  },
+  {
+   "id": "worked",
+   "title": "Worked examples",
+   "blocks": [
+    {
+     "p": "Assume Q = 90 L/h, well-stirred model, absorption and gut-wall survival of 1, and plasma-based numbers treated as blood-based. Intrinsic clearance is given as fu × CLint. {1}"
+    },
+    {
+     "table": {
+      "title": "Drug",
+      "label": "Drug",
+      "cols": [
+       "fu × CLint (L/h)",
+       "CLH (L/h)",
+       "E",
+       "FH (1 − E)"
+      ],
+      "rows": [
+       {
+        "label": "A: low extraction",
+        "cells": [
+         "9",
+         "8.2",
+         "0.09",
+         "0.91"
+        ]
+       },
+       {
+        "label": "B: intermediate",
+        "cells": [
+         "90",
+         "45",
+         "0.50",
+         "0.50"
+        ]
+       },
+       {
+        "label": "C: high extraction",
+        "cells": [
+         "900",
+         "81.8",
+         "0.91",
+         "0.09"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "h": "What happens when the liver changes"
+    },
+    {
+     "table": {
+      "title": "Scenario",
+      "label": "Scenario",
+      "cols": [
+       "Drug A (low E)",
+       "Drug B (intermediate)",
+       "Drug C (high E)"
+      ],
+      "rows": [
+       {
+        "label": "Enzyme inhibitor halves CLint: CLH",
+        "cells": [
+         "4.3 L/h (down 48%)",
+         "30 L/h (down 33%)",
+         "75 L/h (down 8%)"
+        ]
+       },
+       {
+        "label": "Enzyme inhibitor halves CLint: IV AUC",
+        "cells": [
+         "about 1.9 times higher",
+         "1.5 times higher",
+         "about 1.1 times higher"
+        ]
+       },
+       {
+        "label": "Enzyme inhibitor halves CLint: oral AUC",
+        "cells": [
+         "2 times higher",
+         "2 times higher",
+         "2 times higher"
+        ]
+       },
+       {
+        "label": "Hepatic blood flow halves (Q = 45): CLH",
+        "cells": [
+         "7.5 L/h (down 8%)",
+         "30 L/h (down 33%)",
+         "42.9 L/h (down 48%)"
+        ]
+       },
+       {
+        "label": "fu doubles: CLH",
+        "cells": [
+         "15 L/h (up 83%)",
+         "60 L/h (up 33%)",
+         "85.7 L/h (up 5%)"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Oral AUC** = dose × F ÷ CL, and with the well-stirred model FH ÷ CLH = 1 ÷ (fu × CLint)",
+      [
+       "So oral AUC does not depend on liver flow",
+       "It depends on fu × CLint alone (when absorption is complete)"
+      ],
+      "**IV AUC** = dose ÷ CLH, so it follows flow for drug C and enzymes for drug A",
+      "Step to reproduce: compute fu × CLint, then CLH = Q × (fu × CLint) ÷ (Q + fu × CLint), then E = CLH ÷ Q"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "changes",
+   "title": "What changes hepatic clearance",
+   "blocks": [
+    {
+     "h": "Blood flow"
+    },
+    {
+     "ul": [
+      "Heart failure, shock and hypovolemia reduce hepatic blood flow",
+      "Some drugs reduce flow",
+      [
+       "Beta-blockers lower cardiac output and hepatic flow",
+       "Propranolol lowers its own clearance this way {1}"
+      ],
+      "High-E drugs given IV (lidocaine) fall in clearance when flow falls {10}"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Enzymes and transporters"
+    },
+    {
+     "ul": [
+      "**Induction:** CLint rises, so exposure falls",
+      [
+       "Examples: rifampin, carbamazepine, phenytoin, St John's wort",
+       "Onset and offset take days to weeks"
+      ],
+      "**Inhibition:** CLint falls, so exposure rises",
+      [
+       "Examples: azole antifungals, clarithromycin, some protease inhibitors",
+       "Onset can be within days"
+      ],
+      "**Uptake and efflux transporters** in the sinusoidal and canalicular membrane can set the rate for some drugs {13}",
+      [
+       "The extended clearance concept adds uptake and efflux steps to CLint",
+       "Statins show it: hepatic uptake transporters affect exposure"
+      ]
+     ],
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Protein binding {5}"
+    },
+    {
+     "ul": [
+      "Albumin binds acidic drugs; alpha-1-acid glycoprotein binds basic drugs",
+      "Binding falls in cirrhosis, nephrotic syndrome, pregnancy and critical illness",
+      "**Low-E, highly bound drug (phenytoin, warfarin):** CL rises, total concentration falls, unbound concentration is unchanged at steady state",
+      [
+       "Do not raise the dose to correct a low total level",
+       "Measure free concentration when it matters (phenytoin)"
+      ],
+      "**High-E drug:** clearance follows flow, so binding changes matter little for IV dosing",
+      "Changes in binding rarely matter for dosing; they matter most when a high-E drug is given IV and when a drug has a narrow index {5}"
+     ],
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Genes, age and other factors"
+    },
+    {
+     "ul": [
+      "CYP2D6, CYP2C19 and CYP2C9 polymorphisms change CLint",
+      "Neonates and older adults have a lower CLint for many drugs",
+      "Smoking induces CYP1A2",
+      "Alcohol, diet and obesity change enzyme activity"
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "disease",
+   "title": "Liver disease and drug clearance",
+   "blocks": [
+    {
+     "h": "Why cirrhosis changes exposure {7, 8, 9}"
+    },
+    {
+     "ul": [
+      "**Fewer functional hepatocytes:** CLint falls",
+      "**Capillarization of the sinusoids:** drug reaches hepatocytes less easily",
+      "**Portosystemic shunts:** blood bypasses the liver, so first-pass loss falls",
+      [
+       "Oral F of high-E drugs rises sharply",
+       "Oral exposure can rise several-fold for some drugs"
+      ],
+      "**Low albumin:** fu rises for highly bound drugs",
+      "**Reduced hepatic blood flow** in advanced disease",
+      "**Ascites and edema:** larger Vd for water-soluble drugs",
+      "**Renal impairment** often co-exists (hepatorenal physiology), and creatinine overestimates GFR because of low muscle mass {12}"
+     ],
+     "lv": [
+      "s1",
+      "res"
+     ]
+    },
+    {
+     "h": "Enzymes are not equally affected"
+    },
+    {
+     "ul": [
+      "The fall in CYP activity is uneven across isoforms and between drugs {7, 9}",
+      "Glucuronidation is often relatively preserved until advanced disease; this is why lorazepam, oxazepam and temazepam are preferred benzodiazepines when one is needed {7}",
+      "Biliary excretion and cholestasis can slow elimination of drugs excreted in bile",
+      "Routine liver tests (ALT, AST) do not measure drug-metabolizing capacity {7, 8}"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Grading severity for dosing"
+    },
+    {
+     "calc": {
+      "title": "Child-Pugh score",
+      "cite": [
+       11
+      ],
+      "items": [
+       {
+        "group": "Bilirubin (mg/dL)"
+       },
+       {
+        "t": "Bilirubin",
+        "opts": [
+         [
+          "Below 2",
+          1
+         ],
+         [
+          "2–3",
+          2
+         ],
+         [
+          "Above 3",
+          3
+         ]
+        ]
+       },
+       {
+        "group": "Albumin (g/dL)"
+       },
+       {
+        "t": "Albumin",
+        "opts": [
+         [
+          "Above 3.5",
+          1
+         ],
+         [
+          "2.8–3.5",
+          2
+         ],
+         [
+          "Below 2.8",
+          3
+         ]
+        ]
+       },
+       {
+        "group": "INR"
+       },
+       {
+        "t": "INR",
+        "opts": [
+         [
+          "Below 1.7",
+          1
+         ],
+         [
+          "1.7–2.3",
+          2
+         ],
+         [
+          "Above 2.3",
+          3
+         ]
+        ]
+       },
+       {
+        "group": "Ascites"
+       },
+       {
+        "t": "Ascites",
+        "opts": [
+         [
+          "None",
+          1
+         ],
+         [
+          "Mild, or controlled with diuretics",
+          2
+         ],
+         [
+          "Moderate to severe, or refractory",
+          3
+         ]
+        ]
+       },
+       {
+        "group": "Encephalopathy"
+       },
+       {
+        "t": "Encephalopathy",
+        "opts": [
+         [
+          "None",
+          1
+         ],
+         [
+          "Grade 1–2, or controlled with medication",
+          2
+         ],
+         [
+          "Grade 3–4, or refractory",
+          3
+         ]
+        ]
+       }
+      ],
+      "bands": [
+       {
+        "max": 6,
+        "t": "Class A (5–6): mild",
+        "d": "Many labels need no change or a modest reduction; start low for high-extraction oral drugs."
+       },
+       {
+        "min": 7,
+        "max": 9,
+        "t": "Class B (7–9): moderate",
+        "d": "Many labels advise a reduced dose, a longer interval or caution."
+       },
+       {
+        "min": 10,
+        "t": "Class C (10–15): severe",
+        "d": "Many labels advise avoiding the drug or give a much lower dose."
+       }
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Product labels often use Child-Pugh class, but the evidence behind class-specific doses is limited for many drugs {7, 8}",
+      "MELD is a better predictor of survival; labels rarely use it",
+      "A drug with no hepatic-impairment advice in its label is a reason to look it up, not a reason to assume safety"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "In cirrhosis, \"start low and go slow\" applies most to high-extraction oral drugs (opioids, beta-blockers, calcium-channel blockers), because shunting raises oral exposure far more than half-life suggests."
+     }
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Pharmacist approach to dosing in liver disease",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Adjusting a drug for liver disease or an interaction",
+      "cite": [
+       1,
+       6,
+       7,
+       8
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Liver disease, low flow or enzyme change"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Is the drug mainly cleared by the liver?",
+        "items": [
+         "Check label and fe"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "ok",
+        "t": "Little change expected",
+        "items": [
+         "Adjust for renal function instead"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "High or low extraction?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "High extraction, oral",
+        "items": [
+         "Cut the starting dose",
+         "Titrate slowly",
+         "Watch for sedation or hypotension"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Low extraction",
+        "items": [
+         "Lower dose or longer interval",
+         "Check binding",
+         "Use free levels if narrow index"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "Child-Pugh C or encephalopathy risk",
+        "items": [
+         "Avoid sedatives if possible",
+         "Seek specialist advice"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "High"
+       ],
+       [
+        "d",
+        "f",
+        "Low"
+       ],
+       [
+        "f",
+        "g",
+        "Severe disease"
+       ]
+      ],
+      "caption": "Always check the label for Child-Pugh dosing and monitor response."
+     }
+    },
+    {
+     "h": "Steps"
+    },
+    {
+     "ul": [
+      "Identify liver disease severity (Child-Pugh) and kidney function",
+      "Check the label for hepatic dosing and for contraindications",
+      "Classify the drug: high or low extraction, route, binding, active metabolites",
+      "Prefer drugs with less hepatic metabolism or with preserved pathways (for example glucuronidation) when there is a choice",
+      "Lower the starting dose and extend the interval for high-E oral drugs; titrate to effect",
+      "Monitor response and toxicity more often (sedation, blood pressure, heart rate, bleeding, INR)",
+      "Use drug levels when the index is narrow (phenytoin free level, digoxin, theophylline)",
+      "Avoid hepatotoxic drugs, sedatives that can trigger encephalopathy, and NSAIDs in decompensated cirrhosis {12}"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Order verification examples"
+    },
+    {
+     "table": {
+      "title": "Situation",
+      "label": "Situation",
+      "cols": [
+       "Check",
+       "Typical action"
+      ],
+      "rows": [
+       {
+        "label": "Oral morphine, cirrhosis with shunting",
+        "cells": [
+         "High-E drug, F rises",
+         "Lower dose, longer interval, monitor sedation"
+        ]
+       },
+       {
+        "label": "Propranolol start in cirrhosis",
+        "cells": [
+         "High-E drug, F rises",
+         "Start low; titrate to heart rate and blood pressure"
+        ]
+       },
+       {
+        "label": "Phenytoin, albumin 2.1 g/dL",
+        "cells": [
+         "Low E, high fu",
+         "Do not dose-increase on total level; measure free level"
+        ]
+       },
+       {
+        "label": "Warfarin with new azole",
+        "cells": [
+         "Low E, CLint inhibited",
+         "Reduce dose; check INR within days"
+        ]
+       },
+       {
+        "label": "Lidocaine infusion, low cardiac output",
+        "cells": [
+         "High E, flow-limited",
+         "Reduce rate; monitor levels and neurologic signs"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       7,
+       10
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient with cirrhosis and portosystemic shunting is prescribed oral propranolol, a high-extraction drug, at the usual starting dose. What is the most appropriate recommendation?",
+      "options": [
+       "Use the usual dose because the half-life is unchanged",
+       "Start at a lower dose and titrate to heart rate and blood pressure",
+       "Increase the dose because albumin is low",
+       "Switch to an IV dose of the same size",
+       "Give the usual dose and check the INR"
+      ],
+      "a": 1,
+      "why": "Shunting bypasses first-pass extraction, so oral bioavailability of a high-extraction drug rises and exposure can be much higher than expected. Start low and titrate. Low albumin affects binding, but it is not the main issue for a high-E drug. {1, 7, 8}",
+      "cite": [
+       1,
+       7,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "New sedation or confusion after usual doses of opioids or benzodiazepines in cirrhosis",
+      "Hypotension or bradycardia after a beta-blocker or calcium-channel blocker in liver disease",
+      "Seizures, tremor or arrhythmia on lidocaine in heart failure or shock",
+      "Rising INR or bleeding after a new interacting drug in a patient on warfarin",
+      "Acute fall in clearance after shock liver (ischemic hepatitis) or acute liver failure"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "Stop or pause the infusion; hold the next dose",
+      "Check airway, breathing, circulation, glucose and level of consciousness",
+      "Send drug levels where available (lidocaine, phenytoin, digoxin, theophylline), liver tests, INR, creatinine",
+      "Use the antidote per local protocol (naloxone for opioids, flumazenil with caution for benzodiazepines)",
+      "Plan for effect to last longer than usual because clearance is reduced",
+      "Call the senior pharmacist, intensivist or poison centre for ongoing toxicity"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Repeating a dose because \"it did not work\" when the half-life is prolonged",
+      "Raising a phenytoin dose from a low total level with low albumin",
+      "Using creatinine clearance in cirrhosis without noting that it overestimates GFR {12}",
+      "Assuming normal liver tests mean normal drug clearance"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "When a patient with liver disease is over-sedated, assume accumulation: hold the drug, support the patient, and expect a long recovery rather than a short one."
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key papers and controversies",
+   "blocks": [
+    {
+     "h": "Key papers"
+    },
+    {
+     "ul": [
+      "**Wilkinson and Shand 1975:** the well-stirred model and the link between flow, binding and intrinsic clearance {1}",
+      "**Rowland, Benet and Graham 1973:** the clearance concept as an organ property {2}",
+      "**Pang and Rowland 1977:** well-stirred versus parallel-tube models {3}",
+      "**Benet and Hoener 2002:** why protein-binding changes rarely alter dosing {5}",
+      "**Houston 1994:** scaling in vitro metabolism to in vivo clearance {6}",
+      "**Thomson 1973:** lidocaine clearance falls in heart failure and liver disease {10}",
+      "**Johnson 2010:** a model of cirrhosis effects on clearance for different drugs {9}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Which model describes the liver best is still debated",
+      "Child-Pugh is simple but crude; physiologic models are more precise and not routine",
+      "Whether extraction ratio categories should guide dose changes beyond the label",
+      "Transporter-mediated clearance can break the simple rules above {13}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Hepatic clearance equals?",
+        "Q × E (liver blood flow times extraction ratio)"
+       ],
+       [
+        "High-E drug, what limits clearance?",
+        "Hepatic blood flow"
+       ],
+       [
+        "Low-E drug, what limits clearance?",
+        "fu × CLint (binding and enzyme activity)"
+       ],
+       [
+        "Oral bioavailability from the liver",
+        "FH = 1 − E"
+       ],
+       [
+        "Well-stirred equation",
+        "CLH = Q·fu·CLint ÷ (Q + fu·CLint)"
+       ],
+       [
+        "Enzyme inhibitor and an oral high-E drug",
+        "Large rise in AUC despite little change in IV clearance"
+       ],
+       [
+        "Low albumin and phenytoin",
+        "Total level falls; free level is what to treat"
+       ],
+       [
+        "Cirrhosis with shunting and oral propranolol",
+        "Higher bioavailability: start low"
+       ],
+       [
+        "Lidocaine infusion in heart failure",
+        "Reduce the rate: clearance follows hepatic flow"
+       ],
+       [
+        "Does ALT measure drug clearance?",
+        "No; Child-Pugh is the label tool"
+       ],
+       [
+        "Preferred benzodiazepines in liver disease",
+        "Lorazepam, oxazepam, temazepam (glucuronidation)"
+       ],
+       [
+        "Creatinine in cirrhosis",
+        "Overestimates GFR"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       7,
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "CLH = Q × E; E = fu × CLint ÷ (Q + fu × CLint) {1}",
+      "High-E: CL ≈ Q, flow-dependent, low oral F {1}",
+      "Low-E: CL ≈ fu × CLint, binding and enzyme dependent {1}",
+      "Oral AUC depends on fu × CLint, not on flow {1, 2}",
+      "Protein-binding displacement rarely changes unbound steady-state levels {5}",
+      "Cirrhosis: shunting raises oral F of high-E drugs {7, 9}",
+      "Child-Pugh: bilirubin, albumin, INR, ascites, encephalopathy; A 5–6, B 7–9, C 10–15 {11}",
+      "Prefer glucuronidated benzodiazepines in liver disease {7}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient on a stable dose of a highly protein-bound, low-extraction drug develops hypoalbuminemia. The total concentration falls by 40% and there are no new symptoms. What is the best interpretation?",
+      "options": [
+       "Unbound concentration has probably not changed; do not raise the dose on the total level alone",
+       "The patient is under-dosed and the dose should rise by 40%",
+       "Hepatic blood flow has fallen",
+       "The drug is now a high-extraction drug",
+       "Clearance has fallen"
+      ],
+      "a": 0,
+      "why": "For a low-extraction restrictive drug, higher fu increases clearance and lowers the total concentration, but the unbound concentration at steady state stays about the same. Treat the unbound level or the clinical effect. {5}",
+      "cite": [
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient with acute decompensated heart failure and low cardiac output is on a lidocaine infusion for ventricular arrhythmia. Which change in clearance is expected, and what is the best action?",
+      "options": [
+       "Clearance falls with hepatic flow; reduce the infusion rate and watch for neurologic toxicity",
+       "Clearance rises; increase the rate",
+       "No change, because lidocaine is renally cleared",
+       "Clearance falls only if albumin is low",
+       "Clearance is unaffected by hepatic flow because lidocaine is low-extraction"
+      ],
+      "a": 0,
+      "why": "Lidocaine is a high-extraction drug, so clearance follows hepatic blood flow, which falls in low-output states. The infusion rate should be reduced and signs of toxicity watched for. {1, 10}",
+      "cite": [
+       1,
+       10
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient has bilirubin 2.5 mg/dL, albumin 2.9 g/dL, INR 1.9, ascites controlled with diuretics and grade 1 hepatic encephalopathy. What is the Child-Pugh class?",
+      "options": [
+       "A",
+       "B",
+       "C",
+       "Cannot be calculated without MELD",
+       "D"
+      ],
+      "a": 2,
+      "why": "Each of the five items scores 2, so the total is 10, which is Child-Pugh class C (10–15). {11}",
+      "cite": [
+       11
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Wilkinson GR, Shand DG. A physiological approach to hepatic drug clearance. *Clin Pharmacol Ther*. 1975;18(4):377–390.",
+   "doi": "10.1002/cpt1975184377",
+   "title": "Physiological approach to hepatic clearance",
+   "source": "Clin Pharmacol Ther · 1975"
+  },
+  {
+   "text": "Rowland M, Benet LZ, Graham GG. Clearance concepts in pharmacokinetics. *J Pharmacokinet Biopharm*. 1973;1(2):123–136.",
+   "doi": "10.1007/BF01059626",
+   "title": "Clearance concepts",
+   "source": "J Pharmacokinet Biopharm · 1973"
+  },
+  {
+   "text": "Pang KS, Rowland M. Hepatic clearance of drugs. I. Theoretical considerations of a \"well-stirred\" model and a \"parallel tube\" model. *J Pharmacokinet Biopharm*. 1977;5(6):625–653.",
+   "doi": "10.1007/BF01059688",
+   "title": "Well-stirred vs parallel tube",
+   "source": "J Pharmacokinet Biopharm · 1977"
+  },
+  {
+   "text": "Benet LZ. Clearance (née Rowland) concepts: a downdate and an update. *J Pharmacokinet Pharmacodyn*. 2010;37(6):529–539.",
+   "doi": "10.1007/s10928-010-9187-8",
+   "title": "Clearance concepts: downdate and update",
+   "source": "J Pharmacokinet Pharmacodyn · 2010"
+  },
+  {
+   "text": "Benet LZ, Hoener BA. Changes in plasma protein binding have little clinical relevance. *Clin Pharmacol Ther*. 2002;71(3):115–121.",
+   "doi": "10.1067/mcp.2002.121829",
+   "title": "Protein binding and clinical relevance",
+   "source": "Clin Pharmacol Ther · 2002"
+  },
+  {
+   "text": "Houston JB. Utility of in vitro drug metabolism data in predicting in vivo metabolic clearance. *Biochem Pharmacol*. 1994;47(9):1469–1479.",
+   "doi": "10.1016/0006-2952(94)90520-7",
+   "title": "In vitro to in vivo clearance",
+   "source": "Biochem Pharmacol · 1994"
+  },
+  {
+   "text": "Verbeeck RK. Pharmacokinetics and dosage adjustment in patients with hepatic dysfunction. *Eur J Clin Pharmacol*. 2008;64(12):1147–1161.",
+   "doi": "10.1007/s00228-008-0553-z",
+   "title": "Dosage adjustment in hepatic dysfunction",
+   "source": "Eur J Clin Pharmacol · 2008"
+  },
+  {
+   "text": "Delcò F, Tchambaz L, Schlienger R, Drewe J, Krähenbühl S. Dose adjustment in patients with liver disease. *Drug Saf*. 2005;28(6):529–545.",
+   "doi": "10.2165/00002018-200528060-00005",
+   "title": "Dose adjustment in liver disease",
+   "source": "Drug Saf · 2005"
+  },
+  {
+   "text": "Johnson TN, Boussery K, Rowland-Yeo K, Tucker GT, Rostami-Hodjegan A. A semi-mechanistic model to predict the effects of liver cirrhosis on drug clearance. *Clin Pharmacokinet*. 2010;49(3):189–206.",
+   "doi": "10.2165/11318160-000000000-00000",
+   "title": "Cirrhosis and drug clearance model",
+   "source": "Clin Pharmacokinet · 2010"
+  },
+  {
+   "text": "Thomson PD, Melmon KL, Richardson JA, et al. Lidocaine pharmacokinetics in advanced heart failure, liver disease, and renal failure in humans. *Ann Intern Med*. 1973;78(4):499–508.",
+   "doi": "10.7326/0003-4819-78-4-499",
+   "title": "Lidocaine kinetics in heart failure and liver disease",
+   "source": "Ann Intern Med · 1973"
+  },
+  {
+   "text": "Pugh RNH, Murray-Lyon IM, Dawson JL, Pietroni MC, Williams R. Transection of the oesophagus for bleeding oesophageal varices. *Br J Surg*. 1973;60(8):646–649.",
+   "doi": "10.1002/bjs.1800600817",
+   "title": "Child-Pugh score",
+   "source": "Br J Surg · 1973"
+  },
+  {
+   "text": "European Association for the Study of the Liver. EASL clinical practice guidelines for the management of patients with decompensated cirrhosis. *J Hepatol*. 2018;69(2):406–460.",
+   "doi": "10.1016/j.jhep.2018.03.024",
+   "title": "EASL decompensated cirrhosis guideline",
+   "source": "J Hepatol · 2018"
+  },
+  {
+   "text": "Giacomini KM, Huang SM, Tweedie DJ, et al. Membrane transporters in drug development. *Nat Rev Drug Discov*. 2010;9(3):215–236.",
+   "doi": "10.1038/nrd3028",
+   "title": "Membrane transporters in drug development",
+   "source": "Nat Rev Drug Discov · 2010"
+  }
+ ],
+ "glossary": {
+  "clearance": [
+   "Clearance",
+   "Volume of blood or plasma cleared of drug per unit time; elimination rate divided by concentration.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "extraction ratio": [
+   "Extraction ratio",
+   "Fraction of drug removed by an organ in one pass; 0 to 1.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "intrinsic clearance": [
+   "Intrinsic clearance",
+   "Maximal ability of the liver to remove unbound drug, free of flow and binding limits.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "unbound fraction": [
+   "Unbound fraction",
+   "Share of drug in blood that is not protein-bound (fu).",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "hepatic blood flow": [
+   "Hepatic blood flow",
+   "Blood supplied to the liver, about 1.5 L/min in a healthy adult.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "well-stirred model": [
+   "Well-stirred model",
+   "Liver treated as one mixed compartment; CL = Q·fu·CLint ÷ (Q + fu·CLint).",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "parallel-tube model": [
+   "Parallel-tube model",
+   "Liver treated as parallel sinusoids with a concentration gradient along them.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "first-pass effect": [
+   "First-pass effect",
+   "Loss of an oral drug in gut wall and liver before it reaches the systemic circulation.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "bioavailability": [
+   "Bioavailability",
+   "Fraction of a dose that reaches the systemic circulation unchanged.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "protein binding": [
+   "Protein binding",
+   "Reversible binding to albumin or alpha-1-acid glycoprotein; only unbound drug is active.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "cytochrome p450": [
+   "Cytochrome P450",
+   "Family of liver enzymes that perform most phase I drug metabolism.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "glucuronidation": [
+   "Glucuronidation",
+   "Phase II conjugation with glucuronic acid, often relatively preserved in cirrhosis.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "child-pugh score": [
+   "Child-Pugh score",
+   "Five-item score of liver function used to grade cirrhosis and label hepatic dosing.",
+   "Gastroenterology › Liver disease"
+  ],
+  "cirrhosis": [
+   "Cirrhosis",
+   "Chronic liver fibrosis with portal hypertension and portosystemic shunting.",
+   "Gastroenterology › Liver disease"
+  ],
+  "portosystemic shunt": [
+   "Portosystemic shunt",
+   "Channel that lets portal blood bypass the liver, reducing first-pass extraction.",
+   "Gastroenterology › Liver disease"
+  ],
+  "hepatic encephalopathy": [
+   "Hepatic encephalopathy",
+   "Brain dysfunction from liver failure or shunting; worsened by sedatives.",
+   "Gastroenterology › Liver disease"
+  ],
+  "drug-clearance": [
+   "Drug clearance",
+   "Overview of renal, hepatic and total clearance and their use in dosing.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "enzyme induction": [
+   "Enzyme induction",
+   "Increase in enzyme amount or activity, lowering exposure to substrates.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "enzyme inhibition": [
+   "Enzyme inhibition",
+   "Reduction of enzyme activity, raising exposure to substrates.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "therapeutic drug monitoring": [
+   "Therapeutic drug monitoring",
+   "Measuring drug concentrations to individualise dosing.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ]
+ }
+}

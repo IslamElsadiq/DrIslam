@@ -1,0 +1,389 @@
+{
+ "title": "Bipolar disorder pharmacotherapy",
+ "aliases": ["HLA-B*15:02", "Bipolar drugs", "Mood stabilizers", "Mania treatment", "Bipolar depression treatment", "Lithium dosing", "Valproate in bipolar", "Lamotrigine titration", "Quetiapine bipolar", "Lurasidone", "Cariprazine", "BD", "BPAD", "Manic depression"],
+ "category": ["Pharmacy", "Psychiatric pharmacotherapy"],
+ "updated": "2026-12-09",
+ "sections": [
+  {"id": "summary", "title": "Summary", "blocks": [
+   {"p": "Drug therapy for [[bipolar disorder]] has three jobs: end an acute manic or mixed episode, lift bipolar depression without causing a switch, and prevent relapse for years. Diagnosis and course are on the medical page; this page covers drug choice, dosing, monitoring and safety. {1, 17}"},
+   {"p": "==Lithium, valproate and several second-generation antipsychotics== treat mania. Quetiapine, lurasidone, lamotrigine, lithium, cariprazine and lumateperone treat bipolar depression. Lithium has the best evidence for relapse prevention and for lowering suicide risk. {1, 4, 5}"},
+   {"p": "Antidepressant monotherapy is avoided in bipolar I disorder because it can trigger mania or rapid cycling. The STEP-BD trial found no added benefit of adjunctive antidepressants over a mood stabilizer alone. {3}"},
+   {"p": "Pharmacist tasks: confirm the diagnosis and the episode, check kidney, thyroid and pregnancy status before lithium or valproate, give the right titration for lamotrigine, run the interaction check (NSAIDs, ACE inhibitors, thiazides, carbapenems, contraceptives), set the monitoring plan and counsel about toxicity and suicide safety. {1, 11}"},
+   {"mindmap": {"root": "Bipolar pharmacotherapy", "nodes": [
+    {"t": "Mechanism", "s": "pathophysiology", "c": ["Episode type drives drug", "Switch risk"]},
+    {"t": "Goals", "s": "goals", "c": ["Acute control", "Prevent relapse, suicide"]},
+    {"t": "Algorithm", "s": "algorithm", "c": ["Mania path", "Depression path"]},
+    {"t": "Drug choice", "s": "choice", "c": ["Lithium, valproate", "Antipsychotics, lamotrigine"]},
+    {"t": "Dosing", "s": "dosing", "c": ["Label doses", "Renal, hepatic, titration"]},
+    {"t": "Interactions", "s": "interactions", "c": ["NSAIDs, ACE inhibitors", "Valproate and lamotrigine"]},
+    {"t": "Monitoring", "s": "monitoring", "c": ["Levels, TSH, eGFR", "Metabolic panel"]},
+    {"t": "Counselling and safety", "s": "counselling", "c": ["Toxicity signs", "Suicide risk plan"]},
+    {"t": "Emergencies", "s": "acute", "c": ["Lithium toxicity", "Agitation, SJS"]}
+   ]}}
+  ]},
+  {"id": "pathophysiology", "title": "Pathophysiology that drives drug choice", "blocks": [
+   {"ul": [
+    "**Polarity matters**",
+    ["Mania and mixed states need antimanic drugs", "Depression needs drugs with antidepressant activity that do not cause a switch", "Maintenance drugs are chosen by the polarity of past relapses"],
+    "**Switch risk**",
+    ["Antidepressants can cause mania, mixed states or faster cycling", "Risk is higher in bipolar I, rapid cycling or mixed features"],
+    "**Mechanisms of the main drugs**",
+    ["Lithium inhibits inositol and GSK-3 pathways and is a stabilizing cation", "Valproate raises GABA and blocks sodium channels", "Lamotrigine blocks sodium channels and reduces glutamate release", "Atypical antipsychotics block dopamine D2 and serotonin 5-HT2A receptors", "Carbamazepine blocks sodium channels and induces CYP3A4"]
+   ], "lv": ["s1"]},
+   {"table": {"title": "Pharmacokinetic features that matter", "label": "Drug", "cols": ["Key feature", "Practical effect"], "rows": [
+    {"label": "Lithium", "cells": ["Renally cleared, not protein bound, narrow therapeutic index", "Kidney function and sodium status set the level"]},
+    {"label": "Valproate", "cells": ["Highly protein bound, hepatic metabolism, enzyme inhibitor", "Free level rises in low albumin; raises lamotrigine"]},
+    {"label": "Lamotrigine", "cells": ["Glucuronidation; half-life changes with valproate or inducers", "Dose depends on co-medication"]},
+    {"label": "Carbamazepine", "cells": ["Autoinduction and CYP3A4 induction", "Lowers many other drugs including contraceptives"]},
+    {"label": "Quetiapine, olanzapine", "cells": ["CYP3A4 and CYP1A2 respectively", "Smoking lowers olanzapine levels"]},
+    {"label": "Lurasidone", "cells": ["CYP3A4 substrate; needs food", "Avoid strong inhibitors and inducers"]},
+    {"label": "Cariprazine", "cells": ["Active metabolite with a long half-life", "Effects and adverse events appear and fade slowly"]}
+   ], "cite": [1, 11]}},
+   {"pearl": {"kind": "student", "text": "Lithium behaves like sodium in the kidney. Anything that makes the kidney hold more sodium (dehydration, thiazides, NSAIDs, ACE inhibitors) raises lithium and the risk of toxicity."}}
+  ]},
+  {"id": "goals", "title": "Goals of therapy", "blocks": [
+   {"ul": [
+    "**Acute mania**",
+    ["Control agitation and psychosis safely", "Protect sleep and prevent harm"],
+    "**Bipolar depression**",
+    ["Remission of depressive symptoms", "Avoid switch to mania"],
+    "**Maintenance**",
+    ["Prevent mania and depression", "Lower suicide risk", "Keep a regimen the patient will take for years"],
+    "**Safety**",
+    ["Avoid toxicity and teratogenicity", "Monitor metabolic and organ effects"],
+    "**Function**",
+    ["Work, relationships and sleep rhythm"]
+   ]},
+   {"pearl": {"kind": "clinical", "text": "Ask about the last mood episodes and which polarity they were. The best maintenance drug often matches the polarity that relapsed. {1}"}}
+  ]},
+  {"id": "algorithm", "title": "Treatment algorithm", "blocks": [
+   {"h": "Screen before starting an antidepressant {15}"},
+   {"calc": {"title": "Mood Disorder Questionnaire (MDQ), question 1: count the yes answers", "cite": [15], "items": [
+    {"group": "Was there ever a period when you were not your usual self and..."},
+    {"t": "You felt so good or so hyper that others thought you were not your normal self, or you got into trouble", "p": 1},
+    {"t": "You were so irritable that you shouted at people or started fights", "p": 1},
+    {"t": "You felt much more self-confident than usual", "p": 1},
+    {"t": "You got much less sleep and did not miss it", "p": 1},
+    {"t": "You were much more talkative or spoke much faster", "p": 1},
+    {"t": "Thoughts raced through your head or you could not slow your mind down", "p": 1},
+    {"t": "You were so easily distracted that you had trouble concentrating", "p": 1},
+    {"t": "You had much more energy than usual", "p": 1},
+    {"t": "You were much more active or did many more things than usual", "p": 1},
+    {"t": "You were much more social or outgoing", "p": 1},
+    {"t": "You were much more interested in sex than usual", "p": 1},
+    {"t": "You did things that were unusual for you or that others thought were excessive, foolish or risky", "p": 1},
+    {"t": "Spending money got you or your family into trouble", "p": 1}
+   ], "bands": [
+    {"max": 6, "t": "Below the symptom cut-off", "d": "Under 7 yes answers: screen is negative on this item, though history still matters."},
+    {"min": 7, "t": "Possible bipolar spectrum", "d": "7 or more yes answers. The screen is positive only if several symptoms occurred in the same period and caused moderate or serious problems. Refer for a full assessment before an antidepressant."}
+   ]}},
+   {"h": "Acute mania path {1, 4}"},
+   {"flow": {"title": "Acute mania or mixed episode", "cols": 3, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "Manic or mixed episode", "items": ["Stop antidepressants", "Check for substances and medical causes"]},
+    {"id": "b", "r": 2, "c": 2, "k": "q", "t": "Already on a mood stabilizer?"},
+    {"id": "c", "r": 2, "c": 3, "k": "test", "t": "Check level and adherence", "items": ["Optimize dose first"]},
+    {"id": "d", "r": 3, "c": 2, "k": "q", "t": "Severe mania, psychosis, or agitation?"},
+    {"id": "e", "r": 3, "c": 3, "k": "tx", "t": "Combine", "items": ["Lithium or valproate plus an antipsychotic", "Short-term benzodiazepine for sleep"]},
+    {"id": "f", "r": 4, "c": 2, "k": "tx", "t": "Monotherapy", "items": ["Lithium, valproate, quetiapine", "Or aripiprazole, risperidone, cariprazine, olanzapine"]},
+    {"id": "g", "r": 5, "c": 2, "k": "q", "t": "Response by 2 to 4 weeks?"},
+    {"id": "h", "r": 5, "c": 3, "k": "test", "t": "Switch or add", "items": ["Switch to another first-line agent", "Add a second agent"]},
+    {"id": "i", "r": 6, "c": 2, "k": "ok", "t": "Continue into maintenance", "items": ["Plan long-term drug and monitoring"]}
+   ], "edges": [["a", "b"], ["b", "c", "Yes"], ["b", "d", "No"], ["d", "e", "Yes"], ["d", "f", "No"], ["f", "g"], ["g", "h", "No"], ["g", "i", "Yes"]], "cite": [1, 4]}},
+   {"h": "Bipolar depression path {1, 7}"},
+   {"flow": {"title": "Bipolar I depression", "cols": 3, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "Bipolar depression", "items": ["Assess suicide risk", "Review current drugs"]},
+    {"id": "b", "r": 2, "c": 2, "k": "q", "t": "On a mood stabilizer at a good level?"},
+    {"id": "c", "r": 2, "c": 3, "k": "tx", "t": "Optimize it", "items": ["Check level and adherence"]},
+    {"id": "d", "r": 3, "c": 2, "k": "tx", "t": "First-line", "items": ["Quetiapine 300 mg at bedtime", "Or lurasidone, lamotrigine, lithium", "Or cariprazine, lumateperone"]},
+    {"id": "e", "r": 4, "c": 2, "k": "q", "t": "Response by 6 to 8 weeks?"},
+    {"id": "f", "r": 4, "c": 3, "k": "tx", "t": "Combine", "items": ["Lithium or valproate plus lurasidone or lamotrigine", "Olanzapine plus fluoxetine"]},
+    {"id": "g", "r": 5, "c": 2, "k": "ok", "t": "Continue and plan maintenance"},
+    {"id": "h", "r": 5, "c": 3, "k": "warn", "t": "Still depressed", "items": ["Review diagnosis and adherence", "Specialist, ECT or other options"]}
+   ], "edges": [["a", "b"], ["b", "c", "Yes"], ["b", "d", "No"], ["d", "e"], ["e", "f", "No"], ["e", "g", "Yes"], ["f", "h"]], "cite": [1, 3, 7]}},
+   {"mcq": {"q": "A 27-year-old with bipolar I disorder has major depression. She is on no medicines. A prescriber starts sertraline 50 mg alone. What is the best recommendation?", "options": ["Approve; sertraline is first-line", "Recommend quetiapine, lurasidone, lamotrigine or lithium instead, and avoid antidepressant monotherapy", "Add valproate and a benzodiazepine", "Switch to bupropion alone", "Start carbamazepine"], "a": 1, "why": "Antidepressant monotherapy in bipolar I risks switch to mania and is not recommended. First-line options with antidepressant effect that also stabilize mood include quetiapine, lurasidone (with or without lithium or valproate), lamotrigine and lithium.", "cite": [1, 3]}, "lv": ["ck", "intern"]}
+  ]},
+  {"id": "choice", "title": "Drug choice", "blocks": [
+   {"table": {"title": "Choosing a drug by episode", "label": "Situation", "cols": ["Options", "Pharmacist points"], "rows": [
+    {"group": "Acute"},
+    {"label": "Mania", "cells": ["Lithium, valproate, quetiapine, aripiprazole, risperidone, cariprazine, olanzapine, asenapine", "Antipsychotics work in days; lithium takes about a week"]},
+    {"label": "Severe agitation", "cells": ["IM olanzapine, ziprasidone or haloperidol with a benzodiazepine as per protocol", "Avoid IM olanzapine with parenteral benzodiazepines close together"]},
+    {"label": "Depression", "cells": ["Quetiapine, lurasidone, lamotrigine, lithium, cariprazine, lumateperone", "Avoid antidepressant monotherapy"]},
+    {"group": "Maintenance"},
+    {"label": "After mania", "cells": ["Lithium, valproate, quetiapine, aripiprazole, olanzapine, long-acting injectables", "Continue the drug that worked in the acute phase"]},
+    {"label": "After depression", "cells": ["Lithium, lamotrigine, quetiapine, lurasidone", "Lamotrigine mainly prevents depression"]},
+    {"label": "Rapid cycling", "cells": ["Valproate, lithium, quetiapine", "Remove antidepressants and treat thyroid and substance issues"]},
+    {"group": "Special"},
+    {"label": "Women who may become pregnant", "cells": ["Lamotrigine, quetiapine, olanzapine; lithium with planning", "Avoid valproate and carbamazepine"]},
+    {"label": "Metabolic risk or obesity", "cells": ["Lithium, lamotrigine, aripiprazole, lurasidone, cariprazine", "Avoid olanzapine and quetiapine when possible"]},
+    {"label": "Poor adherence", "cells": ["Long-acting injectable antipsychotic", "Discuss patient preference"]}
+   ], "cite": [1, 13, 17]}},
+   {"h": "Antidepressant use {1, 3}"},
+   {"ul": [
+    "Avoid antidepressant monotherapy in bipolar I",
+    "Use only with an antimanic drug on board if used at all",
+    "Stop if mixed features, rapid cycling or a switch appear",
+    "Bupropion and SSRIs have lower switch risk than tricyclics or venlafaxine in guideline reviews"
+   ], "lv": ["cons"]}
+  ]},
+  {"id": "dosing", "title": "Dosing and adjustments", "blocks": [
+   {"h": "Adult doses per label or guideline"},
+   {"table": {"title": "Usual adult doses", "label": "Drug", "cols": ["Mania", "Depression or maintenance"], "rows": [
+    {"label": "Lithium", "cells": ["Start about 300 mg two to three times daily; level 0.8 to 1.2 mmol/L", "Maintenance level usually 0.6 to 0.8 mmol/L (up to 1.0)"]},
+    {"label": "Divalproex (valproate)", "cells": ["Per label: start 750 mg daily in divided doses, titrate to response; usual level 50 to 125 mcg/mL", "Maintenance at the lowest effective level"]},
+    {"label": "Quetiapine", "cells": ["Label: day 1 100 mg, then up to 400 mg by day 4, maximum 800 mg a day", "Depression: day 1 50 mg, day 2 100 mg, day 3 200 mg, day 4 300 mg once at bedtime"]},
+    {"label": "Lamotrigine", "cells": ["Not for acute mania", "Target 200 mg a day by week 6 (titration below)"]},
+    {"label": "Lurasidone", "cells": ["Not approved for mania", "Start 20 mg with 350 kcal or more; range 20 to 120 mg a day"]},
+    {"label": "Cariprazine", "cells": ["Day 1 1.5 mg, day 2 3 mg; range 3 to 6 mg a day", "Depression: 1.5 mg a day, up to 3 mg"]},
+    {"label": "Olanzapine", "cells": ["10 to 15 mg once daily, maximum 20 mg", "Maintenance 5 to 20 mg; with fluoxetine for depression per label"]},
+    {"label": "Aripiprazole", "cells": ["15 mg once daily (monotherapy); maximum 30 mg", "Maintenance as in mania"]},
+    {"label": "Risperidone", "cells": ["2 to 3 mg once daily; range 1 to 6 mg", "Maintenance per local protocol"]}
+   ], "cite": [1, 11]}, "lv": ["intern", "res"]},
+   {"h": "Lamotrigine titration (not on valproate or an enzyme inducer)"},
+   {"table": {"title": "Lamotrigine titration for bipolar disorder (per label)", "label": "Weeks", "cols": ["Alone or with non-interacting drugs", "With valproate", "With carbamazepine or other inducers"], "rows": [
+    {"label": "Weeks 1 and 2", "cells": ["25 mg daily", "25 mg every other day", "50 mg daily"]},
+    {"label": "Weeks 3 and 4", "cells": ["50 mg daily", "25 mg daily", "100 mg daily in divided doses"]},
+    {"label": "Week 5", "cells": ["100 mg daily", "50 mg daily", "200 mg daily in divided doses"]},
+    {"label": "Week 6", "cells": ["200 mg daily (target)", "100 mg daily (target)", "300 mg daily in divided doses"]},
+    {"label": "Week 7", "cells": ["Target maintained", "Up to 200 mg daily", "Up to 400 mg daily in divided doses"]}
+   ], "cite": [6]}, "lv": ["res", "board"]},
+   {"ul": [
+    "If lamotrigine is missed for more than 5 half-lives, restart the titration",
+    "Estrogen-containing contraceptives can halve lamotrigine levels",
+    "Rash appearing in the first 8 weeks needs urgent review"
+   ], "lv": ["res"]},
+   {"h": "Adjustments"},
+   {"ul": [
+    "**Lithium**",
+    ["Check eGFR before starting; avoid or use special monitoring at low eGFR", "Lower doses and targets in older adults", "Level taken 12 hours after the last dose, after about 5 days on a stable dose"],
+    "**Valproate**",
+    ["Check LFTs and platelets", "In low albumin, free level is higher than the total suggests"],
+    "**Quetiapine and others**",
+    ["Slower titration in older adults and in hepatic impairment", "Renal impairment rarely needs a change"],
+    "**Smoking**",
+    ["Stopping smoking raises olanzapine levels; starting lowers them"]
+   ], "lv": ["res"]},
+   {"mcq": {"q": "A 35-year-old on lamotrigine 200 mg daily for bipolar I missed all doses for 9 days because she ran out. She wants to restart at 200 mg. What is the best recommendation?", "options": ["Restart at 200 mg", "Restart at 100 mg", "Restart the titration from the starting dose as for a new patient", "Restart at 50 mg and double weekly", "Switch to valproate"], "a": 2, "why": "The label advises restarting the initial titration when lamotrigine has been missed for more than 5 half-lives, because rash risk, including SJS, is linked to rapid titration. Nine days is well beyond that in most patients.", "cite": [6, 1]}, "lv": ["res", "board"]}
+  ]},
+  {"id": "interactions", "title": "Interactions and pharmacist checks", "blocks": [
+   {"table": {"title": "Interactions that change the order", "label": "Drug", "cols": ["Interacting drug", "Effect and action"], "rows": [
+    {"label": "Lithium", "cells": ["NSAIDs, ACE inhibitors, ARBs, thiazides", "Level rises; avoid or reduce dose and recheck the level in about 5 days"]},
+    {"label": "Lithium", "cells": ["Dehydration, low-salt diet, vomiting, diarrhea", "Level rises; hold and review"]},
+    {"label": "Lithium", "cells": ["Metronidazole, tetracyclines", "Level may rise; monitor"]},
+    {"label": "Lithium", "cells": ["Caffeine, theophylline, acetazolamide", "Level falls"]},
+    {"label": "Lithium", "cells": ["Serotonergic drugs, antipsychotics", "Rare serotonin syndrome or neurotoxicity; counsel"]},
+    {"label": "Valproate", "cells": ["Lamotrigine", "Lamotrigine level rises about two-fold; use the lower titration"]},
+    {"label": "Valproate", "cells": ["Carbapenems (meropenem, ertapenem)", "Valproate level falls sharply; avoid the combination"]},
+    {"label": "Valproate", "cells": ["Aspirin, warfarin (protein binding)", "Free level or INR may rise; monitor"]},
+    {"label": "Carbamazepine", "cells": ["Oral contraceptives, warfarin, many antiretrovirals and antipsychotics", "Levels of the other drug fall; add alternatives"]},
+    {"label": "Quetiapine, lurasidone", "cells": ["Strong CYP3A4 inhibitors or inducers", "Dose change or avoid; per label"]},
+    {"label": "Antipsychotics", "cells": ["QT-prolonging drugs", "Check ECG and electrolytes"]}
+   ], "cite": [1, 11, 16]}, "lv": ["res"]},
+   {"pearl": {"kind": "oncall", "text": "An order for ibuprofen, an ACE inhibitor or a thiazide in a patient on lithium needs a call. Recheck the lithium level in about 5 days if the combination goes ahead. {11, 16}"}},
+   {"pearl": {"kind": "board", "text": "Valproate plus a carbapenem and valproate plus lamotrigine are two classic exam interactions: one drops valproate, the other raises lamotrigine. {1}"}}
+  ]},
+  {"id": "monitoring", "title": "Monitoring", "blocks": [
+   {"table": {"title": "Monitoring plan", "label": "Drug", "cols": ["Baseline", "Follow-up"], "rows": [
+    {"label": "Lithium", "cells": ["eGFR, creatinine, electrolytes, calcium, TSH, ECG if over 40 or cardiac risk, weight, pregnancy test", "Level 5 days after any change; then every 3 to 6 months; eGFR, TSH and calcium every 6 to 12 months"]},
+    {"label": "Valproate", "cells": ["LFTs, CBC with platelets, weight, pregnancy test", "Level and LFTs periodically; platelets; ammonia if confused or vomiting"]},
+    {"label": "Carbamazepine", "cells": ["CBC, sodium, LFTs, HLA-B∗15:02 in at-risk ancestry", "CBC, sodium, levels, per local protocol"]},
+    {"label": "Lamotrigine", "cells": ["Skin history, contraceptive review", "Rash check; level only if interacting drugs change"]},
+    {"label": "Second-generation antipsychotics", "cells": ["Weight, waist, BP, fasting glucose or HbA1c, lipids", "Weight at 4, 8 and 12 weeks then every 3 months; glucose and lipids at 12 weeks then yearly"]}
+   ], "cite": [1, 11, 18]}, "lv": ["res"]},
+   {"ul": [
+    "**Mood**",
+    ["Symptoms, sleep, function, adherence", "Suicidal thoughts at every visit"],
+    "**Adverse effects**",
+    ["Tremor, thirst, polyuria", "Sedation, akathisia, weight gain", "Rash, mouth sores, fever"]
+   ]}
+  ]},
+  {"id": "counselling", "title": "Patient counselling and safety", "blocks": [
+   {"ul": [
+    "**Lithium**",
+    ["Keep a steady intake of fluids and salt", "Do not take ibuprofen or naproxen without asking us", "Call if vomiting, diarrhea or fever, and hold doses per plan", "Warning signs: coarse tremor, vomiting, unsteady walking, confusion, slurred speech", "Take at the same time each day; blood tests 12 hours after the last dose"],
+    "**Valproate**",
+    ["Needs reliable contraception; major birth defect risk", "Report abdominal pain, vomiting, bruising or yellow eyes"],
+    "**Lamotrigine**",
+    ["Any new rash: stop and call the same day", "Do not restart after a missed gap without advice"],
+    "**Antipsychotics**",
+    ["Weight, sugar and cholesterol checks", "Sedation: be careful with driving", "Take lurasidone with a meal"],
+    "**Safety**",
+    ["Never stop mood stabilizers suddenly", "Share a crisis plan with family", "Call a crisis line or emergency services if thinking of self-harm"]
+   ], "lv": ["intern"]},
+   {"h": "Risk assessment and safety {5}"},
+   {"ul": [
+    "Ask directly about suicidal thoughts, plans and access to means",
+    "Lithium is dangerous in overdose; supply limits may be needed during high-risk periods",
+    "Mania increases risk-taking, financial and legal harm",
+    "Coordinate with the prescriber and mental health team for any high-risk disclosure",
+    "Lithium reduces suicide risk in mood disorders; protecting adherence is a safety measure"
+   ], "lv": ["oncall"]},
+   {"mcq": {"q": "A patient on lithium 900 mg daily with a level of 0.7 mmol/L is prescribed ibuprofen 600 mg three times daily for a knee injury. What is the best recommendation?", "options": ["Dispense; ibuprofen does not affect lithium", "Suggest acetaminophen if possible; if an NSAID is needed, monitor lithium level in about 5 days and counsel on toxicity signs", "Double the lithium dose", "Stop lithium immediately", "Add a thiazide diuretic"], "a": 1, "why": "NSAIDs reduce renal lithium clearance and can raise levels into the toxic range. Acetaminophen is preferred. If an NSAID cannot be avoided, check the level in about 5 days and warn the patient about toxicity signs.", "cite": [11, 16]}, "lv": ["ck", "intern"]}
+  ]},
+  {"id": "special", "title": "Special populations", "blocks": [
+   {"ul": [
+    "**Pregnancy**",
+    ["Valproate: avoid; neural tube defects and lower IQ", "Carbamazepine: avoid; neural tube defects", "Lithium: small absolute increase in cardiac malformations, dose-related; weigh against relapse risk {8, 14}", "Lithium levels fall in pregnancy and rise sharply after delivery; plan frequent levels", "Lamotrigine, quetiapine and olanzapine are commonly used options", "Postpartum relapse risk is high; plan before delivery"],
+    "**Breastfeeding**",
+    ["Lithium passes into milk; infant monitoring is needed if used", "Lamotrigine levels in infants can be notable; monitor for rash and sedation", "Decide with the family and the specialist"],
+    "**Older adults**",
+    ["Lower lithium targets and more frequent levels", "Higher risk of lithium toxicity with drug interactions and dehydration", "Antipsychotic boxed warning for increased mortality in dementia"],
+    "**CKD**",
+    ["Lithium needs special caution or avoidance as eGFR falls", "Valproate and lamotrigine need less change"],
+    "**Children and adolescents**",
+    ["Lithium, aripiprazole, risperidone, quetiapine, olanzapine and asenapine have age-limited labels", "Weight and metabolic monitoring is more important"],
+    "**Hepatic disease**",
+    ["Avoid valproate in significant liver disease", "Lower doses of quetiapine and others"]
+   ], "lv": ["res"]}
+  ]},
+  {"id": "evidence", "title": "Key trials, guideline recommendations and controversies", "blocks": [
+   {"h": "Key trials"},
+   {"ul": [
+    "**BALANCE:** lithium plus valproate was better than valproate alone for relapse prevention; lithium alone was nearly as good {2}",
+    "**STEP-BD antidepressant trial:** adding bupropion or paroxetine to a mood stabilizer did not improve recovery over placebo {3}",
+    "**Cipriani meta-analysis:** haloperidol, risperidone and olanzapine were among the most effective antimanic drugs; tolerability varied {4}",
+    "**Cipriani lithium and suicide:** lithium was associated with lower suicide and self-harm rates {5}",
+    "**Lamotrigine pooled analysis:** delayed time to depressive relapse more than to manic relapse {6}",
+    "**Lurasidone trial:** monotherapy improved bipolar I depression over placebo {7}",
+    "**Patorno 2017:** first-trimester lithium exposure carried a small, dose-related increase in cardiac malformations {8}",
+    "**EXTRIP:** consensus on hemodialysis for lithium poisoning {9}"
+   ], "lv": ["cons", "board"]},
+   {"h": "Guideline recommendations"},
+   {"table": {"title": "CANMAT and ISBD 2018 positions (summary)", "label": "Setting", "cols": ["First-line choices"], "rows": [
+    {"label": "Acute mania", "cells": ["Lithium, quetiapine, divalproex, asenapine, aripiprazole, paliperidone, risperidone, cariprazine; combinations of lithium or divalproex with an antipsychotic"]},
+    {"label": "Bipolar I depression", "cells": ["Quetiapine, lurasidone, lamotrigine, lithium, and selected combinations"]},
+    {"label": "Maintenance", "cells": ["Lithium, quetiapine, divalproex, lamotrigine, asenapine, aripiprazole"]},
+    {"label": "Antidepressant monotherapy", "cells": ["Not recommended in bipolar I"]}
+   ], "cite": [1, 17]}, "lv": ["cons", "board"]},
+   {"h": "Controversies"},
+   {"ul": [
+    "**Antidepressants:** adjunctive use in selected patients is debated; risk of switch versus benefit",
+    "**Lithium versus newer drugs:** lithium has strong evidence but needs monitoring, so use falls in many systems",
+    "**Valproate in women:** warnings limit use; alternatives are often better",
+    "**Metabolic risk:** the benefits of olanzapine and quetiapine are weighed against weight gain and diabetes",
+    "**Long-term lithium and kidney function:** modest eGFR decline in some patients, with risk reduced by level control {12}"
+   ], "lv": ["cons"]}
+  ]},
+  {"id": "acute", "title": "Emergency, ICU and on-call", "blocks": [
+   {"h": "Red flags"},
+   {"ul": [
+    "Coarse tremor, vomiting, diarrhea, unsteady gait, confusion on lithium → toxicity",
+    "Seizure, coma, arrhythmia in a lithium patient → severe toxicity",
+    "Rash with fever or mouth sores on lamotrigine, carbamazepine or valproate → SJS or DRESS",
+    "Vomiting, abdominal pain, lethargy on valproate → pancreatitis or hyperammonemia",
+    "Fever, rigidity, confusion on an antipsychotic → neuroleptic malignant syndrome",
+    "Agitated mania with violence or exhaustion",
+    "Suicidal thoughts with a plan"
+   ], "lv": ["oncall"]},
+   {"h": "First 10 minutes"},
+   {"ul": [
+    "ABC and vital signs, glucose, ECG",
+    "Send lithium level, electrolytes, creatinine, calcium, TSH, LFTs, ammonia, CBC, CK as relevant",
+    "Stop the suspect drug",
+    "Give IV isotonic saline for lithium toxicity unless there is volume overload",
+    "Keep the patient safe from self-harm and harm to others"
+   ], "lv": ["oncall"]},
+   {"h": "Treatment and doses"},
+   {"ul": [
+    "**Lithium toxicity**",
+    ["Isotonic saline; avoid sodium load in nephrogenic diabetes insipidus without monitoring sodium", "EXTRIP: hemodialysis is recommended when the level is above 4.0 mmol/L with impaired kidney function, or with decreased consciousness, seizures or life-threatening arrhythmia at any level {9}", "Hemodialysis is suggested for level above 5.0, significant confusion, or when the expected time to reach below 1.0 is over 36 hours {9}", "Repeat levels because of rebound; lithium is not removed by activated charcoal"],
+    "**Acute agitation in mania (per local protocol)**",
+    ["IM olanzapine 10 mg (label) or IM ziprasidone", "Haloperidol with lorazepam is a common alternative", "Avoid IM olanzapine with parenteral benzodiazepines in close time"],
+    "**Valproate overdose or hyperammonemia**",
+    ["Supportive care; L-carnitine per toxicology advice", "Hemodialysis for severe cases per local protocol"],
+    "**SJS or DRESS**",
+    ["Stop all suspect drugs; burn unit or dermatology; supportive care"],
+    "**Neuroleptic malignant syndrome**",
+    ["Stop antipsychotic; cooling, fluids; benzodiazepines; ICU"]
+   ], "lv": ["oncall"]},
+   {"flow": {"title": "Suspected lithium toxicity", "cols": 3, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "Tremor, vomiting, confusion on lithium"},
+    {"id": "b", "r": 2, "c": 2, "k": "test", "t": "Stop lithium; send level", "items": ["Electrolytes, creatinine, ECG"]},
+    {"id": "c", "r": 3, "c": 2, "k": "q", "t": "Seizure, coma, arrhythmia, or level above 4.0 with poor kidneys?"},
+    {"id": "d", "r": 3, "c": 3, "k": "warn", "t": "Nephrology for dialysis", "items": ["ICU", "Poison center"]},
+    {"id": "e", "r": 4, "c": 2, "k": "tx", "t": "IV isotonic saline", "items": ["Treat cause (dehydration, drug)", "Repeat levels"]},
+    {"id": "f", "r": 5, "c": 2, "k": "q", "t": "Level and symptoms falling?"},
+    {"id": "g", "r": 5, "c": 3, "k": "warn", "t": "Reassess for dialysis", "items": ["Expected time to under 1.0 over 36 hours"]},
+    {"id": "h", "r": 6, "c": 2, "k": "ok", "t": "Observe, then review drug plan"}
+   ], "edges": [["a", "b"], ["b", "c"], ["c", "d", "Yes"], ["c", "e", "No"], ["e", "f"], ["f", "g", "No"], ["f", "h", "Yes"]], "cite": [9, 10]}},
+   {"h": "Common pitfalls at 3 am"},
+   {"ul": [
+    "Reading a level taken soon after a dose as steady state",
+    "Giving an NSAID or ACE inhibitor to a lithium patient for pain or blood pressure",
+    "Starting a carbapenem in a valproate patient",
+    "Giving lamotrigine at full dose after a long gap",
+    "Treating confusion in a lithium patient as a psychiatric relapse"
+   ], "lv": ["oncall"]},
+   {"pearl": {"kind": "oncall", "text": "A lithium level is only reliable about 12 hours after the last dose. Chronic toxicity can cause severe symptoms at only mildly raised levels because brain levels lag. {10}"}}
+  ]},
+  {"id": "rapid", "title": "Rapid review", "blocks": [
+   {"rapid": {"rows": [
+    ["Bipolar I depression, no medicines", "Quetiapine, lurasidone, lamotrigine or lithium; avoid antidepressant monotherapy"],
+    ["Acute mania first-line", "Lithium, valproate, or an atypical antipsychotic; combine if severe"],
+    ["Best-evidence maintenance and suicide protection", "Lithium"],
+    ["Lithium target", "0.8 to 1.2 mmol/L in acute mania; 0.6 to 0.8 in maintenance"],
+    ["Lithium level timing", "12 hours after last dose, steady state about 5 days"],
+    ["Lithium plus NSAID, ACE inhibitor or thiazide", "Level rises; avoid or monitor"],
+    ["Lithium hemodialysis criteria", "Level over 4.0 with poor kidneys, or coma, seizure, arrhythmia"],
+    ["Valproate in pregnancy", "Avoid; neural tube defects and lower IQ"],
+    ["Valproate plus lamotrigine", "Halve the lamotrigine titration"],
+    ["Valproate plus carbapenem", "Avoid; valproate level falls"],
+    ["Lamotrigine missed for over 5 half-lives", "Restart the titration"],
+    ["Lurasidone", "Take with 350 kcal or more"],
+    ["Rash on lamotrigine", "Stop; call the same day"],
+    ["Antipsychotic metabolic monitoring", "Weight, BP, glucose, lipids at baseline, 12 weeks and yearly"]
+   ], "cite": [1, 6, 9, 11]}}
+  ]},
+  {"id": "exam", "title": "High-yield exam points", "blocks": [
+   {"ul": [
+    "Lithium: best evidence for maintenance and suicide prevention {5, 12}",
+    "Lithium adverse effects: tremor, polyuria, hypothyroidism, hyperparathyroidism, weight gain {11}",
+    "Lithium interactions: NSAIDs, ACE inhibitors, ARBs, thiazides {16}",
+    "Valproate: teratogenic, hepatotoxic, causes pancreatitis and hyperammonemia {1}",
+    "Lamotrigine: slow titration; SJS risk; doubles with valproate {6}",
+    "Carbamazepine: HLA-B∗15:02, CYP3A4 induction {1}",
+    "Antidepressant monotherapy: avoid in bipolar I {3}",
+    "Metabolic monitoring for second-generation antipsychotics {18}"
+   ], "lv": ["board", "cons"]},
+   {"pearl": {"kind": "board", "text": "If a stem lists polyuria, tremor and a recent NSAID in a patient on a mood stabilizer, think lithium. If it lists a new antibiotic and breakthrough seizure or mania in a patient on valproate, think carbapenem. {1, 16}"}},
+   {"mcq": {"q": "A 40-year-old woman on valproate 1500 mg a day for bipolar I is admitted with a urinary infection and started on meropenem. Two days later she is agitated and a valproate level is far below the usual range. What is the best explanation and action?", "options": ["Non-adherence; increase valproate", "Carbapenems sharply lower valproate levels; change to a non-carbapenem antibiotic and recheck levels", "Valproate toxicity; stop valproate", "Lithium interaction", "Lamotrigine interaction"], "a": 1, "why": "Carbapenems can drop valproate concentrations within a day or two, and raising the valproate dose usually does not overcome the effect. Switching to an alternative antibiotic and checking levels is the correct step; consider a bridging antimanic drug if needed.", "cite": [1, 11]}, "lv": ["board", "res"]}
+  ]}
+ ],
+ "references": [
+  {"text": "Yatham LN, Kennedy SH, Parikh SV, et al. Canadian Network for Mood and Anxiety Treatments (CANMAT) and International Society for Bipolar Disorders (ISBD) 2018 guidelines for the management of patients with bipolar disorder. *Bipolar Disord*. 2018;20(2):97-170.", "doi": "10.1111/bdi.12609", "title": "CANMAT and ISBD 2018 bipolar guidelines", "source": "Bipolar Disorders · 2018"},
+  {"text": "BALANCE investigators and collaborators. Lithium plus valproate combination therapy versus monotherapy for relapse prevention in bipolar I disorder (BALANCE): a randomised open-label trial. *Lancet*. 2010;375(9712):385-395.", "doi": "10.1016/S0140-6736(09)61828-6", "title": "BALANCE trial", "source": "Lancet · 2010"},
+  {"text": "Sachs GS, Nierenberg AA, Calabrese JR, et al. Effectiveness of adjunctive antidepressant treatment for bipolar depression. *N Engl J Med*. 2007;356(17):1711-1722.", "doi": "10.1056/NEJMoa064135", "title": "STEP-BD adjunctive antidepressants", "source": "New England Journal of Medicine · 2007"},
+  {"text": "Cipriani A, Barbui C, Salanti G, et al. Comparative efficacy and acceptability of antimanic drugs in acute mania: a multiple-treatments meta-analysis. *Lancet*. 2011;378(9799):1306-1315.", "doi": "10.1016/S0140-6736(11)60873-8", "title": "Antimanic drugs network meta-analysis", "source": "Lancet · 2011"},
+  {"text": "Cipriani A, Hawton K, Stockton S, Geddes JR. Lithium in the prevention of suicide in mood disorders: updated systematic review and meta-analysis. *BMJ*. 2013;346:f3646.", "doi": "10.1136/bmj.f3646", "title": "Lithium and suicide prevention", "source": "BMJ · 2013"},
+  {"text": "Goodwin GM, Bowden CL, Calabrese JR, et al. A pooled analysis of 2 placebo-controlled 18-month trials of lamotrigine and lithium maintenance in bipolar I disorder. *J Clin Psychiatry*. 2004;65(3):432-441.", "doi": "10.4088/jcp.v65n0321", "title": "Lamotrigine and lithium maintenance", "source": "Journal of Clinical Psychiatry · 2004"},
+  {"text": "Loebel A, Cucchiaro J, Silva R, et al. Lurasidone monotherapy in the treatment of bipolar I depression: a randomized, double-blind, placebo-controlled study. *Am J Psychiatry*. 2014;171(2):160-168.", "doi": "10.1176/appi.ajp.2013.13070984", "title": "Lurasidone monotherapy trial", "source": "American Journal of Psychiatry · 2014"},
+  {"text": "Patorno E, Huybrechts KF, Bateman BT, et al. Lithium use in pregnancy and the risk of cardiac malformations. *N Engl J Med*. 2017;376(23):2245-2254.", "doi": "10.1056/NEJMoa1612222", "title": "Lithium in pregnancy and cardiac malformations", "source": "New England Journal of Medicine · 2017"},
+  {"text": "Decker BS, Goldfarb DS, Dargan PI, et al. Extracorporeal treatment for lithium poisoning: systematic review and recommendations from the EXTRIP Workgroup. *Clin J Am Soc Nephrol*. 2015;10(5):875-887.", "doi": "10.2215/CJN.10021014", "title": "EXTRIP lithium recommendations", "source": "Clinical Journal of the American Society of Nephrology · 2015"},
+  {"text": "McKnight RF, Adida M, Budge K, Stockton S, Goodwin GM, Geddes JR. Lithium toxicity profile: a systematic review and meta-analysis. *Lancet*. 2012;379(9817):721-728.", "doi": "10.1016/S0140-6736(11)61516-X", "title": "Lithium toxicity profile", "source": "Lancet · 2012"},
+  {"text": "Tondo L, Alda M, Bauer M, et al. Clinical use of lithium salts: guide for users and prescribers. *Int J Bipolar Disord*. 2019;7(1):16.", "doi": "10.1186/s40345-019-0151-2", "title": "Clinical use of lithium salts", "source": "International Journal of Bipolar Disorders · 2019"},
+  {"text": "Geddes JR, Burgess S, Hawton K, Jamison K, Goodwin GM. Long-term lithium therapy for bipolar disorder: systematic review and meta-analysis of randomized controlled trials. *Am J Psychiatry*. 2004;161(2):217-222.", "doi": "10.1176/appi.ajp.161.2.217", "title": "Long-term lithium meta-analysis", "source": "American Journal of Psychiatry · 2004"},
+  {"text": "Miura T, Noma H, Furukawa TA, et al. Comparative efficacy and tolerability of pharmacological treatments in the maintenance treatment of bipolar disorder: a systematic review and network meta-analysis. *Lancet Psychiatry*. 2014;1(5):351-359.", "doi": "10.1016/S2215-0366(14)70314-1", "title": "Maintenance treatment network meta-analysis", "source": "Lancet Psychiatry · 2014"},
+  {"text": "Munk-Olsen T, Liu X, Viktorin A, et al. Maternal and infant outcomes associated with lithium use in pregnancy: an international collaborative meta-analysis of six cohort studies. *Lancet Psychiatry*. 2018;5(8):644-652.", "doi": "10.1016/S2215-0366(18)30180-9", "title": "Lithium in pregnancy cohort meta-analysis", "source": "Lancet Psychiatry · 2018"},
+  {"text": "Hirschfeld RMA, Williams JBW, Spitzer RL, et al. Development and validation of a screening instrument for bipolar spectrum disorder: the Mood Disorder Questionnaire. *Am J Psychiatry*. 2000;157(11):1873-1875.", "doi": "10.1176/appi.ajp.157.11.1873", "title": "Mood Disorder Questionnaire", "source": "American Journal of Psychiatry · 2000"},
+  {"text": "Juurlink DN, Mamdani MM, Kopp A, Rochon PA, Shulman KI, Redelmeier DA. Drug-induced lithium toxicity in the elderly: a population-based study. *J Am Geriatr Soc*. 2004;52(5):794-798.", "doi": "10.1111/j.1532-5415.2004.52221.x", "title": "Drug-induced lithium toxicity in the elderly", "source": "Journal of the American Geriatrics Society · 2004"},
+  {"text": "Grande I, Berk M, Birmaher B, Vieta E. Bipolar disorder. *Lancet*. 2016;387(10027):1561-1572.", "doi": "10.1016/S0140-6736(15)00241-X", "title": "Bipolar disorder review", "source": "Lancet · 2016"},
+  {"text": "American Diabetes Association, American Psychiatric Association, American Association of Clinical Endocrinologists, North American Association for the Study of Obesity. Consensus development conference on antipsychotic drugs and obesity and diabetes. *Diabetes Care*. 2004;27(2):596-601.", "doi": "10.2337/diacare.27.2.596", "title": "Antipsychotics, obesity and diabetes consensus", "source": "Diabetes Care · 2004"}
+ ],
+ "glossary": {
+  "bipolar disorder": ["Bipolar disorder", "Mood disorder with manic or hypomanic episodes and often depression; see the medical topic page.", "Psychiatry › Mood disorders"],
+  "lithium": ["Lithium", "Mood stabilizer with a narrow therapeutic index; see the drug topic page.", "Pharmacology › Neurologic and psychiatric drugs"],
+  "lithium toxicity": ["Lithium toxicity", "Tremor, vomiting, ataxia and confusion from excess lithium; may need dialysis.", "Pharmacology › Neurologic and psychiatric drugs"],
+  "valproate": ["Valproate", "Anticonvulsant and mood stabilizer; teratogenic and hepatotoxic.", "Pharmacology › Neurologic and psychiatric drugs"],
+  "lamotrigine": ["Lamotrigine", "Anticonvulsant used in bipolar maintenance; slow titration lowers rash risk.", "Pharmacology › Neurologic and psychiatric drugs"],
+  "antipsychotics": ["Antipsychotics", "Dopamine-blocking drugs used in psychosis and mania; see the drug topic page.", "Pharmacology › Neurologic and psychiatric drugs"],
+  "mania": ["Mania", "Elevated or irritable mood with increased energy, reduced need for sleep and impaired judgment.", "Psychiatry › Mood disorders"],
+  "bipolar depression": ["Bipolar depression", "Depressive episodes in bipolar disorder; treated differently from unipolar depression.", "Pharmacy › Psychiatric pharmacotherapy"],
+  "switch": ["Switch to mania", "Shift from depression to mania or hypomania, sometimes triggered by an antidepressant.", "Psychiatry › Mood disorders"],
+  "rapid cycling": ["Rapid cycling", "Four or more mood episodes in a year.", "Psychiatry › Mood disorders"],
+  "mood disorder questionnaire": ["Mood Disorder Questionnaire", "Screening tool for bipolar spectrum disorder.", "Psychiatry › Mood disorders"],
+  "stevens-johnson syndrome": ["Stevens-Johnson syndrome", "Severe skin and mucosal drug reaction; a rare effect of lamotrigine and carbamazepine.", "Dermatology › Drug reactions"],
+  "neuroleptic malignant syndrome": ["Neuroleptic malignant syndrome", "Fever, rigidity, confusion and autonomic instability caused by antipsychotics.", "Psychiatry › Psychiatric emergencies"],
+  "chronic kidney disease pharmacotherapy": ["Chronic kidney disease pharmacotherapy", "Drug dosing and safety in CKD.", "Pharmacy › Renal and electrolyte pharmacotherapy"],
+  "pharmacotherapy during pregnancy": ["Pharmacotherapy during pregnancy", "Principles of drug choice and counselling in pregnancy.", "Pharmacy › Special populations"]
+ },
+ "changes": [{"date": "2026-12-09", "text": "First version: one fact per line, flowcharts, calculators and practice questions"}]
+}

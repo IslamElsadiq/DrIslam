@@ -1,0 +1,478 @@
+{
+  "title": "Randomized controlled trial critical appraisal: bias, blinding, and ITT analysis",
+  "aliases": [
+    "RCT appraisal",
+    "Cochrane RoB 2",
+    "CONSORT 2025",
+    "Intention-to-treat",
+    "Per-protocol analysis",
+    "Allocation concealment",
+    "Blinding"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmacy practice, ethics and evidence appraisal"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "Critical appraisal of a [[randomized controlled trial|rct]] (RCT) evaluates internal validity—whether observed treatment effects reflect true causal efficacy rather than systematic error (bias)—before applying results to formulary or bedside pharmacotherapy decisions {1, 2, 3}."
+        },
+        {
+          "p": "The ==[[Cochrane RoB 2|rob2]]== tool structures bias assessment into five domains: randomization process (including ==[[allocation concealment|allocation-concealment]]==), deviations from intended interventions, missing outcome data, outcome measurement, and selective reporting {1}."
+        },
+        {
+          "p": "Preserving the prognostic balance created by randomization requires ==[[intention-to-treat|itt]] (ITT) analysis==—analyzing every participant in their originally assigned arm regardless of adherence or crossover—whereas naive ==[[per-protocol|per-protocol]]== analyses break randomization and introduce confounding, though they remain essential complements in non-inferiority trials {4, 5}."
+        },
+        {
+          "p": "Modern reporting standards led by ==[[CONSORT 2025|consort]]== (updating CONSORT 2010) require transparent reporting of random sequence generation, concealment, exact blinding roles, participant flow, exact analysis populations, and handling of missing data {2, 3}."
+        },
+        {
+          "mindmap": {
+            "root": "RCT Critical Appraisal",
+            "nodes": [
+              {
+                "t": "Randomization",
+                "s": "randomization",
+                "c": [
+                  "Sequence generation",
+                  "Allocation concealment",
+                  "Prevents selection bias"
+                ]
+              },
+              {
+                "t": "Blinding (Masking)",
+                "s": "blinding",
+                "c": [
+                  "Patients & clinicians",
+                  "Outcome adjudicators",
+                  "Objective vs subjective"
+                ]
+              },
+              {
+                "t": "Cochrane RoB 2",
+                "s": "rob2",
+                "c": [
+                  "5 structured bias domains",
+                  "Low / Some / High risk",
+                  "Outcome-specific rating"
+                ]
+              },
+              {
+                "t": "ITT vs Per-Protocol",
+                "s": "itt",
+                "c": [
+                  "ITT preserves balance",
+                  "PP breaks randomization",
+                  "Non-inferiority uses both"
+                ]
+              },
+              {
+                "t": "CONSORT & Attrition",
+                "s": "consort",
+                "c": [
+                  "CONSORT 2025 checklist",
+                  "Missing data & MAR/MNAR",
+                  "Selective reporting check"
+                ]
+              },
+              {
+                "t": "External Validity",
+                "s": "applicability",
+                "c": [
+                  "ARR, NNT, and NNH",
+                  "Surrogate vs clinical",
+                  "P&T formulary decisions"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "randomization",
+      "title": "Randomization and allocation concealment",
+      "blocks": [
+        {
+          "ul": [
+            "**Random sequence generation:** Uses an unpredictable method (computer-generated random numbers, permuted blocks, stratified randomization) to distribute both ==known and unknown confounders== equally across treatment arms {1, 3}.",
+            "**[[Allocation concealment|allocation-concealment]]:** Prevents enrolling investigators from knowing or predicting the next participant's group assignment *prior to* enrollment (e.g., central interactive web/voice response system [IWRS], sequentially numbered opaque sealed envelopes) {1, 3}.",
+            "**Why concealment differs from blinding:** Allocation concealment occurs ==before== randomization to prevent ==selection bias== (it is *always* feasible, even in surgical or open-label drug trials); blinding occurs ==after== randomization to prevent performance and detection bias {1, 3}.",
+            "**Checking Table 1 properly:** Do not judge randomization success solely by *p*-values in Table 1 (in a truly randomized trial, any baseline difference is by definition due to chance); instead inspect the randomization and concealment methods and look for clinically meaningful baseline imbalances {1}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "**Allocation concealment** happens *before* group assignment (prevents selection bias and is always possible). **Blinding** happens *after* group assignment (prevents performance and detection bias, and is not always possible) {1, 3}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "blinding",
+      "title": "Blinding (masking) and bias types",
+      "blocks": [
+        {
+          "ul": [
+            "**Explicit role-based reporting (CONSORT):** Avoid ambiguous terms like 'double-blind' alone; specify exactly who was blinded—participants, care providers, data collectors, outcome adjudicators, and statisticians {2, 3}.",
+            "**Biases prevented by blinding**",
+            [
+              "**Performance bias:** Systematic differences in ancillary care, co-interventions, or adherence between groups due to knowledge of treatment assignment (mitigated by blinding patients and clinicians) {1}.",
+              "**Detection (ascertainment) bias:** Systematic differences in how outcomes are assessed or recorded (mitigated by blinding outcome assessors, e.g., independent Clinical Events Committee in open-label PROBE trials) {1}."
+            ],
+            "**Outcome susceptibility:** Hard, objective endpoints (e.g., all-cause mortality) are minimally affected by lack of blinding, whereas subjective patient-reported endpoints (pain scores, fatigue, dyspnea) and investigator-adjudicated soft endpoints are highly vulnerable to exaggeration when unblinded {1}."
+          ]
+        },
+        {
+          "ul": [
+            "**Mechanistic study-design note (s1):** Open-label trials using a **PROBE** design (Prospective Randomized Open, Blinded Endpoint) intentionally preserve blinding of the endpoint adjudication committee when blinding patients is impractical (e.g., warfarin INR titration vs fixed-dose DOAC), protecting against detection bias though not fully eliminating performance bias {1}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rob2",
+      "title": "Cochrane RoB 2 five-domain risk-of-bias framework",
+      "blocks": [
+        {
+          "table": {
+            "title": "Cochrane RoB 2 domains, key signaling questions, and bias mechanisms",
+            "label": "RoB 2 Domain",
+            "cols": [
+              "Core appraisal focus",
+              "Red flags raising risk of bias"
+            ],
+            "rows": [
+              {
+                "label": "1. Randomization process",
+                "cells": [
+                  "Random sequence generation + allocation concealment {1}",
+                  "Alternating dates/chart numbers, unsealed envelopes, large unexplained baseline prognostic imbalances {1}"
+                ]
+              },
+              {
+                "label": "2. Deviations from intended interventions",
+                "cells": [
+                  "Blinding of participants/personnel, protocol deviations, and ITT vs per-protocol analysis {1}",
+                  "Unbalanced co-interventions, high crossover, post-randomization exclusions from ITT analysis {1, 4}"
+                ]
+              },
+              {
+                "label": "3. Missing outcome data",
+                "cells": [
+                  "Completeness of follow-up and reasons for attrition {1}",
+                  "High dropout (> 15–20%), differential attrition between arms, dropout linked to toxicity or lack of efficacy {1}"
+                ]
+              },
+              {
+                "label": "4. Measurement of the outcome",
+                "cells": [
+                  "Appropriateness of measurement tool and assessor blinding {1}",
+                  "Unblinded assessment of subjective endpoints or different diagnostic intensity between arms {1}"
+                ]
+              },
+              {
+                "label": "5. Selection of the reported result",
+                "cells": [
+                  "Concordance with prespecified protocol / ClinicalTrials.gov registry {1}",
+                  "Switched primary endpoint, unadjusted multiple subgroup claims, omitted negative secondary outcomes {1, 2}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 210\" width=\"600\" role=\"img\" aria-label=\"Timeline of an RCT mapped to the five Cochrane RoB 2 bias domains\"><line x1=\"30\" y1=\"105\" x2=\"570\" y2=\"105\" stroke=\"currentColor\" stroke-width=\"2\"/><g data-tip=\"**Domain 1 (Randomization):** Sequence generation + allocation concealment prevent selection bias.\"><rect x=\"18\" y=\"22\" width=\"104\" height=\"64\" rx=\"7\" fill=\"#2563eb\" fill-opacity=\"0.14\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"70\" y=\"42\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">1. Randomize</text><text x=\"70\" y=\"57\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">Concealment</text><text x=\"70\" y=\"71\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">Selection bias</text><circle cx=\"70\" cy=\"105\" r=\"5\" fill=\"#2563eb\"/></g><g data-tip=\"**Domain 2 (Deviations):** Blinding + ITT analysis protect against performance bias and post-randomization confounding.\"><rect x=\"132\" y=\"124\" width=\"108\" height=\"64\" rx=\"7\" fill=\"#0891b2\" fill-opacity=\"0.14\" stroke=\"#0891b2\" stroke-width=\"1.6\"/><text x=\"186\" y=\"144\" text-anchor=\"middle\" fill=\"#0891b2\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">2. Intervene</text><text x=\"186\" y=\"159\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">Blinding &amp; ITT</text><text x=\"186\" y=\"173\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">Performance bias</text><circle cx=\"186\" cy=\"105\" r=\"5\" fill=\"#0891b2\"/></g><g data-tip=\"**Domain 3 (Missing Data):** Differential loss to follow-up introduces attrition bias.\"><rect x=\"248\" y=\"22\" width=\"104\" height=\"64\" rx=\"7\" fill=\"#ea580c\" fill-opacity=\"0.14\" stroke=\"#ea580c\" stroke-width=\"1.6\"/><text x=\"300\" y=\"42\" text-anchor=\"middle\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">3. Follow-Up</text><text x=\"300\" y=\"57\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">Missing data</text><text x=\"300\" y=\"71\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">Attrition bias</text><circle cx=\"300\" cy=\"105\" r=\"5\" fill=\"#ea580c\"/></g><g data-tip=\"**Domain 4 (Measurement):** Blinded outcome adjudication prevents detection bias.\"><rect x=\"362\" y=\"124\" width=\"108\" height=\"64\" rx=\"7\" fill=\"#7c3aed\" fill-opacity=\"0.14\" stroke=\"#7c3aed\" stroke-width=\"1.6\"/><text x=\"416\" y=\"144\" text-anchor=\"middle\" fill=\"#7c3aed\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">4. Measure</text><text x=\"416\" y=\"159\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">Assessor blind</text><text x=\"416\" y=\"173\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">Detection bias</text><circle cx=\"416\" cy=\"105\" r=\"5\" fill=\"#7c3aed\"/></g><g data-tip=\"**Domain 5 (Reporting):** Compare published outcomes against prespecified trial registry to catch selective reporting.\"><rect x=\"478\" y=\"22\" width=\"104\" height=\"64\" rx=\"7\" fill=\"#dc2626\" fill-opacity=\"0.14\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><text x=\"530\" y=\"42\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">5. Report</text><text x=\"530\" y=\"57\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">Protocol match</text><text x=\"530\" y=\"71\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">Reporting bias</text><circle cx=\"530\" cy=\"105\" r=\"5\" fill=\"#dc2626\"/></g></svg>",
+            "caption": "RCT lifecycle mapped to the five Cochrane RoB 2 domains. An overall rating of 'High risk' is triggered if even a single domain is rated high risk {1}.",
+            "credit": "Original DrKard diagram",
+            "hint": "Hover or tap any domain box for specific bias mechanisms"
+          }
+        }
+      ]
+    },
+    {
+      "id": "itt",
+      "title": "Intention-to-treat (ITT), modified ITT, and per-protocol analysis",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Intention-to-treat|itt]] (ITT) principle:** 'Once randomized, always analyzed'—all participants are analyzed in the group to which they were originally randomized regardless of nonadherence, protocol deviations, or treatment crossover {4, 5}.",
+            [
+              "**Why ITT is the gold standard for superiority trials:** Preserves prognostic balance of randomization, prevents selection bias from excluding non-adherers (who often have worse baseline prognosis, as classically demonstrated in the Coronary Drug Project placebo arm), and produces a ==conservative== estimate reflecting real-world effectiveness {4, 5}."
+            ],
+            "**Modified ITT (mITT):** Excludes a subset of randomized patients (e.g., those who never received ≥ 1 dose or lacked post-baseline assessment). Because 'mITT' has no single standardized definition, ==CONSORT 2025== explicitly advises authors to avoid vague labels and state the exact inclusion criteria for every analysis set {2, 4}.",
+            "**[[Per-protocol|per-protocol]] (PP) and as-treated analyses:** Include only participants who strictly adhered to their assigned regimen. Naive PP analysis ==breaks randomization== and reintroduces confounding; estimating true causal per-protocol effects requires adjusting for post-randomization time-varying confounders (e.g., inverse probability weighting) {5}.",
+            "**Superiority vs non-inferiority trials:** In ==superiority trials==, ITT is conservative (dilutes differences toward the null). In ==non-inferiority trials==, ITT can *falsely favor non-inferiority* by diluting a true inferiority signal—therefore non-inferiority trials require concordant results in ==both ITT and per-protocol analyses== {4, 5}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "In a **non-inferiority trial**, never accept a claim of non-inferiority based on ITT alone—high nonadherence or crossover dilutes differences toward zero and can make an inferior drug look non-inferior. Always verify that **both ITT and per-protocol** analyses meet the non-inferiority margin {4, 5}."
+          }
+        },
+        {
+          "ul": [
+            "**Step 2 CK / biostatistics exam pearl:** Excluding nonadherent patients in a superiority RCT typically ==overestimates== treatment benefit (bias away from the null), because patients who adhere to therapy—even placebo—have systematically healthier behaviors and better outcomes {4, 5}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consort",
+      "title": "CONSORT 2025 reporting, missing data, and trial transparency",
+      "blocks": [
+        {
+          "ul": [
+            "**[[CONSORT 2025|consort]] updates (updating CONSORT 2010):** Adds explicit open-science items (trial registration, protocol/statistical analysis plan access, data sharing, funding/conflicts of interest), patient/public involvement, transparent reporting of ==harms==, and precise definitions of ==analysis populations and missing-data handling== rather than vague 'mITT' labels {2, 3}.",
+            "**Evaluating attrition and missing data:** Inspect the CONSORT flow diagram for total dropout rate and differential loss between arms; single-imputation methods like Last Observation Carried Forward (LOCF) often distort variance and bias estimates, whereas multiple imputation or mixed-effects models under sensitivity analyses (MAR vs MNAR) are preferred {1, 2}."
+          ]
+        },
+        {
+          "ul": [
+            "**Intern journal club checklist:** Before presenting an RCT at journal club, pull the original **ClinicalTrials.gov** registry entry and compare its prespecified primary outcome and timeframe against the published paper—silent outcome switching is one of the highest-yield RoB 2 Domain 5 findings {1, 2}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident P&T formulary appraisal:** Always check the **Fragility Index** (how many event flips in the treatment arm would turn *p* < 0.05 into *p* ≥ 0.05) alongside loss-to-follow-up; if more patients were lost to follow-up than the fragility index, statistical significance is highly unstable {1, 2}."
+          ],
+          "lv": [
+            "res"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "applicability",
+      "title": "Translating trial results to clinical pharmacy decisions",
+      "blocks": [
+        {
+          "ul": [
+            "**Absolute vs relative effect sizes:** Pharmaceutical promotions often highlight impressive Relative Risk Reduction (RRR); pharmacists must compute ==Absolute Risk Reduction (ARR)== and ==Number Needed to Treat (NNT = 1 / ARR)== alongside ==Number Needed to Harm (NNH)== over the trial's exact follow-up duration {2, 3}.",
+            "**Surrogate vs patient-oriented outcomes:** Distinguish biomarkers (HbA1c, LDL-C, tumor response rate) from clinically meaningful endpoints (all-cause mortality, stroke, hospitalization, quality of life); inspect composite endpoints to ensure the result is not driven solely by the least clinically important component {1, 2}.",
+            "**External validity (generalizability):** Compare the trial's inclusion/exclusion criteria (age, eGFR, hepatic function, pregnancy, run-in periods that pre-exclude intolerant patients) against your actual patient before extrapolating benefit {2}."
+          ]
+        },
+        {
+          "ul": [
+            "**On-call bedside evidence check:** When asked overnight whether to adopt a newly published 'positive' RCT for an acutely ill patient, perform a 2-minute triage: (1) Was the primary endpoint clinical or surrogate? (2) Was it analyzed by ITT with low attrition? (3) Would this patient have been excluded from the trial (e.g., CrCl < 30 mL/min, hemodynamic instability)? {1, 2}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "Rapid bedside RCT sanity check: If a trial claims a '50% relative risk reduction' but baseline risk is 2% → 1%, the ARR is only **1% (NNT = 100)**—always weigh NNT against NNH and patient-specific exclusion criteria before changing acute therapy {2, 3}."
+          }
+        },
+        {
+          "ul": [
+            "**Consultant methodological debate — Estimands & causal per-protocol effects:** Under ICH E9(R1) and Hernán & Robins (2017), ITT answers the *effect of assignment* (policy question), whereas patients and clinicians often want the *effect of adhering* (causal per-protocol estimand). Rather than discarding per-protocol analyses or running biased naive PP comparisons, modern pragmatic trials apply g-methods (inverse probability weighting) to estimate unbiased adherence-adjusted effects alongside ITT {5}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Method preventing selection bias BEFORE group assignment",
+                "Allocation concealment (e.g., central IWRS, opaque sealed envelopes) {1, 3}"
+              ],
+              [
+                "Biases prevented by blinding AFTER group assignment",
+                "Performance bias (patients/clinicians) and detection bias (outcome assessors) {1}"
+              ],
+              [
+                "Five domains of Cochrane RoB 2",
+                "Randomization, deviations, missing data, outcome measurement, selective reporting {1}"
+              ],
+              [
+                "Primary analysis required for superiority RCTs",
+                "Intention-to-treat (ITT) — preserves randomization, conservative estimate {4, 5}"
+              ],
+              [
+                "Analyses required for non-inferiority RCTs",
+                "Both ITT AND per-protocol (ITT alone can falsely favor non-inferiority) {4, 5}"
+              ],
+              [
+                "CONSORT 2025 guidance on 'modified ITT' terminology",
+                "Avoid vague labels; explicitly specify who was included and how missing data were handled {2}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Allocation concealment^^ prevents selection bias prior to enrollment and is ALWAYS feasible, even in open-label trials {1, 3}.",
+            "^^Intention-to-treat (ITT)^^ analyzes all randomized patients in their originally assigned arms; it preserves prognostic balance and yields a conservative estimate in superiority trials {4, 5}.",
+            "^^Non-inferiority trials^^ must demonstrate non-inferiority in BOTH ITT and per-protocol analyses because nonadherence in ITT biases toward no difference {4, 5}.",
+            "^^Cochrane RoB 2^^ rates overall risk of bias as 'High' if even a single domain (randomization, deviations, missing data, measurement, or selective reporting) is high risk {1}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A pharmaceutical sponsor conducts a randomized non-inferiority trial comparing a new oral antibiotic against standard therapy for community-acquired pneumonia. Twenty-five percent of participants in the new-drug arm discontinue therapy early due to GI intolerance and are switched to standard therapy. The ITT analysis shows a risk difference of -1.2% (within the prespecified -5% non-inferiority margin), whereas the per-protocol analysis shows -7.4% (crossing the margin). How should a clinical pharmacist interpret this trial?",
+            "options": [
+              "Conclude non-inferiority because ITT is always the sole gold standard for every RCT",
+              "Do NOT conclude non-inferiority because high crossover diluted the ITT difference, and the per-protocol analysis failed the non-inferiority margin",
+              "Conclude superiority of the new antibiotic based on the ITT point estimate",
+              "Exclude all patients with GI intolerance and re-run a superiority test"
+            ],
+            "a": 1,
+            "why": "In non-inferiority trials, nonadherence and crossover toward standard therapy make the two arms appear more similar in an ITT analysis, falsely favoring non-inferiority. Both ITT and per-protocol analyses must agree before concluding non-inferiority.",
+            "cite": [
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "An open-label RCT compares a pharmacist-led anticoagulation titration protocol versus usual care for preventing major bleeding. Group assignment is performed via an automated central web portal after patient consent, and all suspected bleeding events are reviewed by an independent committee unaware of treatment arm. Which bias is MOST effectively minimized by the central web portal, and which by the independent committee?",
+            "options": [
+              "Detection bias (web portal) and selection bias (committee)",
+              "Selection bias (web portal) and detection bias (committee)",
+              "Attrition bias (web portal) and reporting bias (committee)",
+              "Performance bias (web portal) and confounding by indication (committee)"
+            ],
+            "a": 1,
+            "why": "The central web portal provides allocation concealment prior to enrollment, preventing selection bias. The blinded independent adjudication committee (PROBE design) prevents detection (ascertainment) bias during outcome measurement.",
+            "cite": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In a **run-in period** before randomization (e.g., active drug run-in where intolerant or nonadherent patients are excluded prior to day 0), **internal validity is preserved** (randomization occurs after run-in), but **external validity (generalizability) is reduced** and real-world adverse-event rates are underestimated {2, 3}."
+          }
+        },
+        {
+          "ul": [
+            "**Board exam nuance — Subgroup analyses:** Credible subgroup effects must be (1) prespecified before unblinding, (2) supported by a statistically significant **test for interaction ($p_{\\text{interaction}} < 0.05$)** rather than merely *p* < 0.05 in one subgroup and *p* > 0.05 in another, (3) biologically plausible, and (4) consistent across trials {2, 3}."
+          ],
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Sterne JAC, Savović J, Page MJ, et al. RoB 2: a revised tool for assessing risk of bias in randomised trials. *BMJ*. 2019;366:l4898.",
+      "doi": "10.1136/bmj.l4898",
+      "title": "RoB 2: Revised Cochrane Risk-of-Bias Tool for Randomised Trials",
+      "source": "BMJ · 2019"
+    },
+    {
+      "text": "Hopewell S, Chan AW, Collins GS, et al. CONSORT 2025 statement: updated guideline for reporting randomised trials. *BMJ*. 2025;389:e081123.",
+      "doi": "10.1136/bmj-2024-081123",
+      "title": "CONSORT 2025 Statement for Reporting Randomised Trials",
+      "source": "BMJ · 2025"
+    },
+    {
+      "text": "Schulz KF, Altman DG, Moher D; CONSORT Group. CONSORT 2010 Statement: updated guidelines for reporting parallel group randomised trials. *BMJ*. 2010;340:c332.",
+      "doi": "10.1136/bmj.c332",
+      "title": "CONSORT 2010 Statement for Parallel Group Randomised Trials",
+      "source": "BMJ · 2010"
+    },
+    {
+      "text": "Hollis S, Campbell F. What is meant by intention to treat analysis? Survey of published randomised controlled trials. *BMJ*. 1999;319(7211):670–674.",
+      "doi": "10.1136/bmj.319.7211.670",
+      "title": "What Is Meant by Intention to Treat Analysis?",
+      "source": "BMJ · 1999"
+    },
+    {
+      "text": "Hernán MA, Robins JM. Per-protocol analyses of pragmatic trials. *N Engl J Med*. 2017;377(14):1391–1398.",
+      "doi": "10.1056/NEJMsm1605385",
+      "title": "Per-Protocol Analyses of Pragmatic Trials",
+      "source": "NEJM · 2017"
+    }
+  ],
+  "glossary": {
+    "rct": [
+      "Randomized controlled trial (RCT)",
+      "Experimental clinical study randomly assigning participants to intervention or control arms to minimize confounding and evaluate causal treatment effects.",
+      "Pharmacy › Evidence-based medicine"
+    ],
+    "rob2": [
+      "Cochrane RoB 2",
+      "Five-domain structured framework for evaluating risk of bias in randomized trials at the level of a specific outcome.",
+      "Pharmacy › Evidence-based medicine"
+    ],
+    "allocation-concealment": [
+      "Allocation concealment",
+      "Procedure shielding the upcoming randomization sequence from enrolling investigators prior to participant assignment to prevent selection bias.",
+      "Pharmacy › Clinical research"
+    ],
+    "itt": [
+      "Intention-to-treat (ITT) analysis",
+      "Analytical principle analyzing all randomized participants in their originally assigned groups regardless of adherence, withdrawal, or crossover.",
+      "Pharmacy › Biostatistics"
+    ],
+    "per-protocol": [
+      "Per-protocol analysis",
+      "Analysis restricted to trial participants who adhered strictly to the assigned protocol; complements ITT in non-inferiority trials but risks confounding.",
+      "Pharmacy › Biostatistics"
+    ],
+    "consort": [
+      "CONSORT statement",
+      "Consolidated Standards of Reporting Trials; international evidence-based checklist and flow diagram governing transparent RCT reporting.",
+      "Pharmacy › Evidence-based medicine"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy topic covering RCT critical appraisal, Cochrane RoB 2, allocation concealment, blinding, ITT vs per-protocol analysis, and CONSORT 2025."
+    }
+  ]
+}

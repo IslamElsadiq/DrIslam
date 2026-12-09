@@ -1,0 +1,986 @@
+{
+ "title": "Drug-likeness and Lipinski rule of five",
+ "category": [
+  "Pharmacy",
+  "Medicinal chemistry"
+ ],
+ "aliases": [
+  "Ro5",
+  "Lipinski",
+  "rule of 5",
+  "Lipinski's rule of five",
+  "drug-likeness",
+  "Veber rules"
+ ],
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Drug-likeness is the idea that molecules that become oral drugs share a typical range of size, lipophilicity and polarity. The best-known filter is Lipinski's [[rule of five|rule of five]]: poor absorption or permeation is more likely when a compound has more than 5 hydrogen-bond donors, a molecular weight above 500, a calculated logP above 5, or more than 10 hydrogen-bond acceptors. {1, 2}"
+    },
+    {
+     "p": "The reason is physical. To be absorbed, a drug must dissolve in gut fluid and then cross the lipid membrane of the enterocyte. Large, very polar or very greasy molecules fail one of these two steps. Extra filters (rotatable bonds, [[polar surface area|tpsa]], aromatic ring count) refine the picture. {3, 14}"
+    },
+    {
+     "p": "The rules are guides, not laws. They apply to passive oral absorption. Transporter substrates, natural products, antibiotics, cardiac glycosides, and a growing group of 'beyond rule of five' drugs break them and still work. Injectables and biologics are outside their scope. {1, 6}"
+    },
+    {
+     "p": "The pharmacist uses the same ideas to explain bioavailability, food effects, formulation choice, CNS penetration, interactions with P-glycoprotein and CYP3A4, and why some drugs can only be given by injection. {5, 9}"
+    },
+    {
+     "mindmap": {
+      "root": "Drug-likeness",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Rule of five",
+         "Oral absorption filter"
+        ]
+       },
+       {
+        "t": "The rule of five",
+        "s": "ro5",
+        "c": [
+         "Four cut-offs, 1 violation allowed",
+         "Counting donors and acceptors"
+        ]
+       },
+       {
+        "t": "Other filters",
+        "s": "filters",
+        "c": [
+         "Veber, Ghose, CNS MPO",
+         "Rule of three for leads"
+        ]
+       },
+       {
+        "t": "Exceptions",
+        "s": "exceptions",
+        "c": [
+         "Transporter substrates",
+         "Beyond rule of five"
+        ]
+       },
+       {
+        "t": "Pharmacy use",
+        "s": "practice",
+        "c": [
+         "Bioavailability and food",
+         "Formulation, route, CNS access"
+        ]
+       },
+       {
+        "t": "Examples",
+        "s": "ro5",
+        "c": [
+         "Aspirin, ibuprofen",
+         "Atorvastatin, cyclosporine"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Rules are not laws",
+         "Lipophilicity creep"
+        ]
+       },
+       {
+        "t": "Rapid review",
+        "s": "rapid",
+        "c": [
+         "Cut-offs to remember"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Drug-likeness:** how closely a molecule's properties resemble those of known oral drugs {1, 5}",
+      [
+       "It is a probability, not a yes or no",
+       "It says nothing about potency or safety"
+      ],
+      "**Lipinski rule of five (Ro5):** a set of four cut-offs that flag compounds likely to be poorly absorbed after oral dosing {1}",
+      [
+       "Named because each cut-off is a multiple of 5"
+      ],
+      "**Lipophilicity:** preference for lipid over water; measured as logP (neutral form) or logD (at a stated pH)",
+      "**Hydrogen-bond donor (HBD):** an OH or NH group",
+      "**Hydrogen-bond acceptor (HBA):** an N or O atom (Lipinski counting)",
+      "**Polar surface area (PSA/TPSA):** surface of polar atoms, in square angstroms; a proxy for membrane permeability {15}",
+      "**Lead-like:** a smaller, simpler starting molecule that is allowed to grow during optimization {16}",
+      "**Beyond rule of five (bRo5):** orally active compounds that sit outside Ro5 limits {6}"
+     ]
+    },
+    {
+     "h": "Four cut-offs of the rule of five {1}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Flag when",
+       "How it is counted"
+      ],
+      "rows": [
+       {
+        "label": "Molecular weight",
+        "cells": [
+         "Above 500",
+         "Daltons"
+        ]
+       },
+       {
+        "label": "Lipophilicity",
+        "cells": [
+         "Calculated logP above 5",
+         "Octanol-water partition of the neutral form"
+        ]
+       },
+       {
+        "label": "H-bond donors",
+        "cells": [
+         "More than 5",
+         "Sum of OH and NH groups"
+        ]
+       },
+       {
+        "label": "H-bond acceptors",
+        "cells": [
+         "More than 10",
+         "Sum of N and O atoms"
+        ]
+       }
+      ],
+      "label": "Property",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Poor absorption is more likely with **two or more** of these flags {1}",
+      "One flag alone is usually tolerated",
+      "The original paper exempted classes known to use transporters: some antibiotics, antifungals, vitamins and cardiac glycosides {1}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Mnemonic (original): all four numbers are multiples of 5, and the acceptor limit is double the donor limit."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ro5",
+   "title": "Rule of five in detail",
+   "blocks": [
+    {
+     "h": "Why the cut-offs matter {1, 2}"
+    },
+    {
+     "ul": [
+      "**Molecular weight above 500**",
+      [
+       "Larger molecules diffuse more slowly",
+       "Bigger cavity needed to cross the membrane"
+      ],
+      "**logP above 5**",
+      [
+       "Very greasy compounds dissolve poorly in gut fluid",
+       "They stick to membranes and proteins and show variable absorption"
+      ],
+      "**Too many donors or acceptors**",
+      [
+       "Each hydrogen bond to water must be broken to enter the lipid bilayer",
+       "Costly in energy, so permeability falls"
+      ]
+     ]
+    },
+    {
+     "h": "Counting example"
+    },
+    {
+     "table": {
+      "cols": [
+       "Formula",
+       "MW (approx.)",
+       "HBD",
+       "HBA (N+O)",
+       "Flags"
+      ],
+      "rows": [
+       {
+        "label": "Aspirin",
+        "cells": [
+         "C9H8O4",
+         "180",
+         "1",
+         "4",
+         "0"
+        ]
+       },
+       {
+        "label": "Ibuprofen",
+        "cells": [
+         "C13H18O2",
+         "206",
+         "1",
+         "2",
+         "0"
+        ]
+       },
+       {
+        "label": "Atorvastatin",
+        "cells": [
+         "C33H35FN2O5",
+         "559",
+         "4",
+         "7",
+         "MW above 500"
+        ]
+       },
+       {
+        "label": "Cyclosporine",
+        "cells": [
+         "C62H111N11O12",
+         "1203",
+         "5",
+         "23",
+         "MW and HBA"
+        ]
+       }
+      ],
+      "label": "Drug",
+      "cite": [
+       1,
+       6
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Atorvastatin breaks Ro5 on size yet is an oral drug; it is absorbed and relies on transporters and hepatic uptake {6}",
+      "Cyclosporine is far beyond Ro5; it reaches blood only because of a flexible, internally hydrogen-bonded shape and a special oral formulation {6}"
+     ]
+    },
+    {
+     "calc": {
+      "title": "Rule of five flag count",
+      "items": [
+       {
+        "t": "Molecular weight above 500",
+        "p": 1
+       },
+       {
+        "t": "Calculated logP above 5",
+        "p": 1
+       },
+       {
+        "t": "More than 5 H-bond donors",
+        "p": 1
+       },
+       {
+        "t": "More than 10 H-bond acceptors",
+        "p": 1
+       }
+      ],
+      "bands": [
+       {
+        "min": 0,
+        "max": 1,
+        "t": "0 to 1 flag: passes",
+        "d": "Passive oral absorption is not predicted to be limited by these four properties."
+       },
+       {
+        "min": 2,
+        "t": "2 or more flags: Ro5 fail",
+        "d": "Poor absorption or permeation is more likely. Look for exceptions (transporters, bRo5 design, special formulation) before concluding."
+       }
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A discovery team lists a compound with MW 610, cLogP 3.2, 3 donors and 8 acceptors. Which statement is best?",
+      "options": [
+       "It fails the rule of five and cannot be an oral drug",
+       "It has one Ro5 flag, so poor absorption is not strongly predicted",
+       "It has two flags and will certainly have low bioavailability",
+       "The rule of five does not apply to any compound above MW 500",
+       "It is a lead-like molecule"
+      ],
+      "a": 1,
+      "why": "Only molecular weight exceeds a cut-off. The rule flags likely problems when two or more criteria are broken, and it is a probability guide, not a law. Many marketed oral drugs have one flag.",
+      "cite": [
+       1,
+       6
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "filters",
+   "title": "Other drug-likeness filters",
+   "blocks": [
+    {
+     "h": "Common filters {3, 4, 7, 16}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Properties and limits",
+       "Main use"
+      ],
+      "rows": [
+       {
+        "label": "Veber",
+        "cells": [
+         "Rotatable bonds 10 or fewer, and TPSA 140 square angstroms or less (or HBD plus HBA 12 or fewer)",
+         "Oral bioavailability in the rat; flexibility and polarity matter as much as size {3}"
+        ]
+       },
+       {
+        "label": "Ghose",
+        "cells": [
+         "MW 160 to 480, logP -0.4 to 5.6, molar refractivity 40 to 130, 20 to 70 atoms",
+         "Library design from known-drug distributions {4}"
+        ]
+       },
+       {
+        "label": "Rule of three",
+        "cells": [
+         "MW 300 or less, logP 3 or less, HBD 3 or less, HBA 3 or less, rotatable bonds 3 or less",
+         "Fragment and lead selection; leaves room for growth {16}"
+        ]
+       },
+       {
+        "label": "CNS MPO",
+        "cells": [
+         "Six properties scored 0 to 6 in total (ClogP, ClogD, MW, TPSA, HBD, most basic pKa); 4 or more is desirable",
+         "Brain-penetrant drug design {7}"
+        ]
+       },
+       {
+        "label": "QED",
+        "cells": [
+         "One 0 to 1 score combining eight properties",
+         "Ranks 'chemical beauty' of drugs {8}"
+        ]
+       }
+      ],
+      "label": "Filter",
+      "cite": [
+       3,
+       4,
+       7,
+       8,
+       16
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Absorption models:** polar surface area plus logP can also be plotted to define an 'absorbed' zone {13}",
+      "**Aromatic ring count:** more aromatic rings go with lower solubility and weaker developability {14}",
+      "**Lipophilicity creep:** optimization tends to add size and logP over time, which raises attrition {5, 10}",
+      "**Amidon BCS:** classifies drugs by solubility and permeability, which links drug-likeness to dissolution and absorption {9}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A drug with high lipophilicity and low solubility is a prime candidate for a food effect, so check whether the label says to take it with a meal."
+     },
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exceptions",
+   "title": "Exceptions and beyond rule of five",
+   "blocks": [
+    {
+     "ul": [
+      "**Transporter substrates**",
+      [
+       "Uptake or efflux transporters can move polar or large drugs across membranes {1}",
+       "Examples include nucleoside analogues, some statins, and many antibiotics"
+      ],
+      "**Natural-product-derived drugs**",
+      [
+       "Macrolides, cyclosporine, rifamycins and cardiac glycosides break the limits {6}"
+      ],
+      "**Designed bRo5 drugs**",
+      [
+       "Flexible molecules that hide polarity by internal hydrogen bonds or folding {6}",
+       "Often complex and require enabling formulations (lipid, amorphous dispersion) {6}",
+       "Many HIV protease inhibitors and newer kinase and BCL-2 inhibitors sit here {6}"
+      ],
+      "**Parenteral and biologic drugs**",
+      [
+       "Absorption rules do not apply: they bypass the gut",
+       "Peptides and antibodies are given by injection because of size"
+      ]
+     ]
+    },
+    {
+     "h": "Where oral bRo5 drugs show up in practice {6}"
+    },
+    {
+     "ul": [
+      "Large, lipophilic, CYP3A4 and P-glycoprotein substrates are frequent",
+      "Expect more interaction risk with strong inhibitors and inducers",
+      "Variable absorption, food effects and formulation non-interchangeability are common"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Oral druggable space extends beyond Ro5, but the chance of oral bioavailability still falls as size and polarity rise; the highest success is when polarity is controlled and lipophilicity kept in range. {6}"
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Pharmacist's use of drug-likeness",
+   "blocks": [
+    {
+     "h": "Linking properties to bedside decisions"
+    },
+    {
+     "ul": [
+      "**Bioavailability and formulation**",
+      [
+       "Poor solubility → enhanced formulations (micronization, salt, lipid, amorphous dispersion) {9}",
+       "Product-specific bioavailability means brands may not be interchangeable per local protocol"
+      ],
+      "**Food effect**",
+      [
+       "Lipophilic, poorly soluble drugs often absorb better with fatty meals",
+       "Always follow the product label for fed or fasted dosing"
+      ],
+      "**CNS access**",
+      [
+       "Lower TPSA and fewer donors favor brain penetration {7}",
+       "Explains why some antihistamines sedate and others do not"
+      ],
+      "**Volume of distribution and removal**",
+      [
+       "Lipophilic, widely distributed drugs are poorly removed by dialysis",
+       "See [[enhanced elimination of poisons|enhanced elimination]]"
+      ],
+      "**Interactions**",
+      [
+       "Large lipophilic compounds are often substrates of [[P-glycoprotein|pgp]] and CYP3A4",
+       "Check inhibitors and inducers on every order"
+      ]
+     ]
+    },
+    {
+     "h": "Process: judging a molecule"
+    },
+    {
+     "flow": {
+      "title": "Judging oral drug-likeness",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "New molecule or drug"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Parenteral or biologic only?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "Ro5 not relevant",
+        "items": [
+         "Absorption rules skipped"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Two or more Ro5 flags?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "Known transporter, natural product or bRo5 design?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "ok",
+        "t": "Oral absorption plausible",
+        "items": [
+         "Check Veber and solubility"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Review in detail",
+        "items": [
+         "Formulation, transporters, food effect"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Decide route and dosing",
+        "items": [
+         "Per label and local protocol"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "Yes"
+       ],
+       [
+        "g",
+        "h"
+       ],
+       [
+        "f",
+        "h"
+       ]
+      ],
+      "caption": "Use as a thinking aid. The label and clinical data decide the route.",
+      "cite": [
+       1,
+       6
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Overdose of a very lipophilic drug: expect a large volume of distribution and poor dialysis removal; call poison control early. {10}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A pharmacist is asked why an oral anti-infective with MW above 700 still has good bioavailability. Which is the best explanation?",
+      "options": [
+       "The rule of five was repealed",
+       "It is probably a transporter substrate or a designed beyond-rule-of-five compound",
+       "Higher molecular weight always raises absorption",
+       "It must be a biologic",
+       "Lipophilicity above 5 improves permeability"
+      ],
+      "a": 1,
+      "why": "Ro5 describes passive absorption. Transporters, natural-product shapes and special formulations explain many exceptions.",
+      "cite": [
+       1,
+       6
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which property pair, in addition to size and logP, did Veber find to be key for rat oral bioavailability?",
+      "options": [
+       "Rotatable bond count and polar surface area",
+       "Boiling point and pKa",
+       "Color and crystal habit",
+       "Number of chiral centers and charge",
+       "Plasma half-life and clearance"
+      ],
+      "a": 0,
+      "why": "Veber showed that 10 or fewer rotatable bonds and TPSA 140 square angstroms or less (or HBD plus HBA 12 or fewer) predict good oral bioavailability independent of size.",
+      "cite": [
+       3
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "**Rules treated as laws**",
+      [
+       "Many approved oral drugs fail Ro5 {6, 11}",
+       "Use rules as a risk flag, not a stop sign {11}"
+      ],
+      "**Counting differences**",
+      [
+       "Software logP values differ",
+       "HBD and HBA depend on the counting scheme"
+      ],
+      "**Not about potency or safety**",
+      [
+       "A drug-like compound may still be toxic",
+       "Higher lipophilicity is linked to promiscuity and more toxicity findings {12, 10}"
+      ],
+      "**Absorption only**",
+      [
+       "Ro5 does not model metabolism, efflux, distribution or excretion {2}"
+      ],
+      "**Thinking since 1997**",
+      [
+       "The paper changed discovery culture but its cut-offs came from a set of compounds in clinical development at the time {1, 11}"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Do not tell a prescriber a drug 'cannot work orally' from molecular weight alone; check the label and bioavailability data."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "MW above 500",
+        "Ro5 flag; poorer passive absorption likely"
+       ],
+       [
+        "logP above 5",
+        "Ro5 flag; poor solubility and promiscuity"
+       ],
+       [
+        "More than 5 donors",
+        "Ro5 flag; high desolvation cost"
+       ],
+       [
+        "More than 10 acceptors",
+        "Ro5 flag"
+       ],
+       [
+        "Two or more flags",
+        "Poor absorption more likely; check exceptions"
+       ],
+       [
+        "Rotatable bonds above 10 or TPSA above 140",
+        "Veber: lower oral bioavailability"
+       ],
+       [
+        "Rule of three (lead-like)",
+        "MW 300 or less, logP 3 or less, 3 or fewer donors, acceptors and rotatable bonds"
+       ],
+       [
+        "CNS MPO 4 or more",
+        "Better chance of brain penetration"
+       ],
+       [
+        "Cyclosporine, macrolides",
+        "Beyond Ro5 yet oral (formulation, shape)"
+       ],
+       [
+        "Transporter substrates",
+        "Exempt from Ro5 logic"
+       ],
+       [
+        "Biologics, peptides",
+        "Injected; Ro5 not applicable"
+       ]
+      ],
+      "cite": [
+       1,
+       3,
+       6,
+       7,
+       16
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Ro5 numbers: 500, 5, 5, 10 {1}",
+      "Two or more violations → poor absorption more likely {1}",
+      "Rule applies to oral absorption, not to injectables {1}",
+      "Exceptions: transporter substrates, natural products, bRo5 drugs {1, 6}",
+      "Veber: 10 rotatable bonds, TPSA 140 {3}",
+      "CNS MPO: score range 0 to 6, desirable 4 or more {7}",
+      "BCS combines solubility and permeability {9}",
+      "Lipophilicity creep raises attrition and toxicity {5, 10}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Lipinski CA, Lombardo F, Dominy BW, Feeney PJ. Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. *Adv Drug Deliv Rev*. 1997;23:3-25.",
+   "doi": "10.1016/S0169-409X(96)00423-1",
+   "title": "Lipinski rule of five (original)",
+   "source": "Adv Drug Deliv Rev · 1997"
+  },
+  {
+   "text": "Lipinski CA. Lead- and drug-like compounds: the rule-of-five revolution. *Drug Discov Today Technol*. 2004;1:337-41.",
+   "doi": "10.1016/j.ddtec.2004.11.007",
+   "title": "Rule-of-five revolution",
+   "source": "Drug Discov Today Technol · 2004"
+  },
+  {
+   "text": "Veber DF, Johnson SR, Cheng HY, et al. Molecular properties that influence the oral bioavailability of drug candidates. *J Med Chem*. 2002;45:2615-23.",
+   "doi": "10.1021/jm020017n",
+   "title": "Veber oral bioavailability",
+   "source": "J Med Chem · 2002"
+  },
+  {
+   "text": "Ghose AK, Viswanadhan VN, Wendoloski JJ. A knowledge-based approach in designing combinatorial or medicinal chemistry libraries for drug discovery. *J Comb Chem*. 1999;1:55-68.",
+   "doi": "10.1021/cc9800071",
+   "title": "Ghose filter",
+   "source": "J Comb Chem · 1999"
+  },
+  {
+   "text": "Leeson PD, Springthorpe B. The influence of drug-like concepts on decision-making in medicinal chemistry. *Nat Rev Drug Discov*. 2007;6:881-90.",
+   "doi": "10.1038/nrd2445",
+   "title": "Drug-like concepts and decisions",
+   "source": "Nat Rev Drug Discov · 2007"
+  },
+  {
+   "text": "Doak BC, Over B, Giordanetto F, Kihlberg J. Oral druggable space beyond the rule of 5: insights from drugs and clinical candidates. *Chem Biol*. 2014;21:1115-42.",
+   "doi": "10.1016/j.chembiol.2014.08.013",
+   "title": "Beyond rule of 5",
+   "source": "Chem Biol · 2014"
+  },
+  {
+   "text": "Wager TT, Hou X, Verhoest PR, Villalobos A. Moving beyond rules: the development of a central nervous system multiparameter optimization (CNS MPO) approach. *ACS Chem Neurosci*. 2010;1:435-49.",
+   "doi": "10.1021/cn100008c",
+   "title": "CNS MPO",
+   "source": "ACS Chem Neurosci · 2010"
+  },
+  {
+   "text": "Bickerton GR, Paolini GV, Besnard J, Muresan S, Hopkins AL. Quantifying the chemical beauty of drugs. *Nat Chem*. 2012;4:90-8.",
+   "doi": "10.1038/nchem.1243",
+   "title": "QED",
+   "source": "Nat Chem · 2012"
+  },
+  {
+   "text": "Amidon GL, Lennernas H, Shah VP, Crison JR. A theoretical basis for a biopharmaceutic drug classification. *Pharm Res*. 1995;12:413-20.",
+   "doi": "10.1023/A:1016212804288",
+   "title": "Biopharmaceutics classification",
+   "source": "Pharm Res · 1995"
+  },
+  {
+   "text": "Waring MJ, Arrowsmith J, Leach AR, et al. An analysis of the attrition of drug candidates from four major pharmaceutical companies. *Nat Rev Drug Discov*. 2015;14:475-86.",
+   "doi": "10.1038/nrd4609",
+   "title": "Attrition analysis",
+   "source": "Nat Rev Drug Discov · 2015"
+  },
+  {
+   "text": "Shultz MD. Two decades under the influence of the rule of five and the changing properties of approved oral drugs. *J Med Chem*. 2019;62:1701-14.",
+   "doi": "10.1021/acs.jmedchem.8b00686",
+   "title": "Two decades of the rule of five",
+   "source": "J Med Chem · 2019"
+  },
+  {
+   "text": "Gleeson MP. Generation of a set of simple, interpretable ADMET rules of thumb. *J Med Chem*. 2008;51:817-34.",
+   "doi": "10.1021/jm701122q",
+   "title": "ADMET rules of thumb",
+   "source": "J Med Chem · 2008"
+  },
+  {
+   "text": "Egan WJ, Merz KM, Baldwin JJ. Prediction of drug absorption using multivariate statistics. *J Med Chem*. 2000;43:3867-77.",
+   "doi": "10.1021/jm000292e",
+   "title": "Egan absorption model",
+   "source": "J Med Chem · 2000"
+  },
+  {
+   "text": "Ritchie TJ, Macdonald SJ. The impact of aromatic ring count on compound developability: are too many aromatic rings a liability in drug design? *Drug Discov Today*. 2009;14:1011-20.",
+   "doi": "10.1016/j.drudis.2009.07.014",
+   "title": "Aromatic ring count",
+   "source": "Drug Discov Today · 2009"
+  },
+  {
+   "text": "Ertl P, Rohde B, Selzer P. Fast calculation of molecular polar surface area as a sum of fragment-based contributions. *J Med Chem*. 2000;43:3714-7.",
+   "doi": "10.1021/jm000942e",
+   "title": "Topological polar surface area",
+   "source": "J Med Chem · 2000"
+  },
+  {
+   "text": "Congreve M, Carr R, Murray C, Jhoti H. A 'rule of three' for fragment-based lead discovery? *Drug Discov Today*. 2003;8:876-7.",
+   "doi": "10.1016/S1359-6446(03)02831-9",
+   "title": "Rule of three",
+   "source": "Drug Discov Today · 2003"
+  }
+ ],
+ "glossary": {
+  "rule of five": [
+   "Lipinski rule of five",
+   "Four cut-offs (500, 5, 5, 10) that flag poor oral absorption.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "polar surface area": [
+   "Topological polar surface area",
+   "Sum of polar atom surfaces; proxy for permeability.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "tpsa": [
+   "TPSA",
+   "Topological polar surface area in square angstroms.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "logp": [
+   "logP",
+   "Log of the octanol-water partition coefficient of the neutral form.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "bcs": [
+   "Biopharmaceutics Classification System",
+   "Classes I to IV by solubility and permeability.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "pgp": [
+   "P-glycoprotein",
+   "Efflux transporter that limits absorption and brain entry of many drugs.",
+   "Pharmacy › Pharmacokinetics"
+  ],
+  "enhanced elimination": [
+   "Enhanced elimination of poisons",
+   "Medical page on dialysis and charcoal for poisoning.",
+   "Emergency medicine › Toxicology"
+  ],
+  "cyp3a4": [
+   "CYP3A4",
+   "Major drug-metabolizing enzyme; substrate of many large lipophilic drugs.",
+   "Pharmacy › Pharmacokinetics"
+  ],
+  "bro5": [
+   "Beyond rule of five",
+   "Orally active drugs outside Ro5 limits.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "lead-like": [
+   "Lead-like",
+   "Small starting molecule with room to grow.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "bioavailability": [
+   "Bioavailability",
+   "Fraction of a dose reaching the circulation unchanged.",
+   "Pharmacy › Pharmacokinetics"
+  ],
+  "food effect": [
+   "Food effect",
+   "Change in drug absorption caused by food.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "hbd": [
+   "Hydrogen-bond donor",
+   "An OH or NH group.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "hba": [
+   "Hydrogen-bond acceptor",
+   "An N or O atom in Lipinski counting.",
+   "Pharmacy › Medicinal chemistry"
+  ]
+ }
+}

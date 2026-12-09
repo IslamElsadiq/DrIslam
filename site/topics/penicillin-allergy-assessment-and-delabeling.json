@@ -1,0 +1,342 @@
+{
+ "title": "Penicillin allergy assessment and delabeling",
+ "aliases": ["Penicillin allergy", "PCN allergy", "Penicillin delabeling", "Penicillin allergy label", "PEN-FAST", "Amoxicillin challenge", "Direct oral challenge", "Beta-lactam allergy", "Penicillin skin test", "Penicillin allergy testing"],
+ "category": ["Pharmacy", "Infectious diseases pharmacotherapy"],
+ "updated": "2026-12-09",
+ "sections": [
+  {"id": "summary", "title": "Summary", "blocks": [
+   {"p": "About 1 in 10 people carry a penicillin allergy label, but when they are tested, more than 9 in 10 are not allergic. The label is often a childhood rash, a stomach upset or a family story. {1, 2}"},
+   {"p": "A wrong label has a cost. Patients get broader or less effective antibiotics such as fluoroquinolones, clindamycin and vancomycin, with more C. difficile, resistance and longer hospital stays. {2, 5}"},
+   {"p": "==Assess the history, score the risk, then act.== The PEN-FAST rule sorts patients into very low, low, moderate and high risk. Low-risk patients can often have a direct oral amoxicillin challenge without skin testing, and a negative challenge allows the label to be removed. {1, 3, 4}"},
+   {"p": "Pharmacist tasks: take a structured allergy history, apply PEN-FAST, choose a safe antibiotic today, run or support a delabeling pathway, update the allergy record, and tell the patient and the next clinician. Drug properties are on the [[penicillins]] page; stewardship is on the [[antimicrobial stewardship]] page. {1, 11}"},
+   {"mindmap": {"root": "Penicillin allergy delabeling", "nodes": [
+    {"t": "Reaction types", "s": "pathophysiology", "c": ["Immediate IgE", "Delayed, severe cutaneous"]},
+    {"t": "Goals", "s": "goals", "c": ["Right antibiotic now", "Remove false labels"]},
+    {"t": "Assessment", "s": "algorithm", "c": ["History, PEN-FAST", "Challenge pathway"]},
+    {"t": "Testing choice", "s": "choice", "c": ["Direct oral challenge", "Skin test, cross-reactivity"]},
+    {"t": "Protocol", "s": "dosing", "c": ["Challenge steps", "Epinephrine doses"]},
+    {"t": "Documentation", "s": "monitoring", "c": ["Update the record", "Inform the patient"]},
+    {"t": "Counselling", "s": "counselling", "c": ["What a negative test means", "When to seek help"]},
+    {"t": "Evidence", "s": "evidence", "c": ["PALACE, PEN-FAST", "Controversies"]},
+    {"t": "Emergencies", "s": "acute", "c": ["Anaphylaxis", "Severe skin reaction"]}
+   ]}}
+  ]},
+  {"id": "pathophysiology", "title": "Reaction types that drive the assessment", "blocks": [
+   {"table": {"title": "Reaction types and what to do", "label": "Type", "cols": ["Typical features", "Delabeling approach"], "rows": [
+    {"label": "Immediate IgE-mediated", "cells": ["Within about 1 to 6 hours: hives, swelling, wheeze, low blood pressure", "Risk-stratify; skin test or challenge per risk"]},
+    {"label": "Delayed benign rash", "cells": ["Days after start: flat or raised rash, no mucosal or organ involvement", "Often low risk; direct challenge if remote"]},
+    {"label": "Severe cutaneous adverse reaction (SCAR)", "cells": ["SJS or TEN, DRESS, AGEP: blisters, mucosal sores, fever, organ injury", "Do not test or challenge; avoid permanently"]},
+    {"label": "Organ-specific reactions", "cells": ["Hepatitis, interstitial nephritis, hemolytic anemia, serum sickness-like", "Avoid the drug; specialist advice"]},
+    {"label": "Non-allergic intolerance", "cells": ["Nausea, diarrhea, headache, thrush", "Not an allergy; remove the label"]},
+    {"label": "Unknown or very remote", "cells": ["Cannot recall the drug or reaction", "Use PEN-FAST; usually low risk"]}
+   ], "cite": [1, 8]}, "lv": ["s1"]},
+   {"h": "Mechanism in brief {1, 6}"},
+   {"ul": [
+    "**IgE-mediated**",
+    ["The penicillin ring binds proteins and forms haptens", "Specific IgE sits on mast cells", "Re-exposure releases histamine and other mediators"],
+    "**T cell mediated**",
+    ["Delayed rashes and severe skin reactions", "Skin and challenge tests cannot rule out these reactions as well"],
+    "**IgE fades over time**",
+    ["Most patients lose sensitivity within 10 years", "So an old reaction usually means low risk"]
+   ], "lv": ["s1"]},
+   {"pearl": {"kind": "student", "text": "A rash that begins on day 5 of amoxicillin in a child with a virus is usually not an IgE allergy. The label sticks even though the cause was often the viral illness."}}
+  ]},
+  {"id": "goals", "title": "Goals of delabeling", "blocks": [
+   {"ul": [
+    "**Choose a safe, effective antibiotic today**",
+    ["Prefer beta-lactams when they are the best drug", "Avoid unneeded fluoroquinolones, clindamycin or vancomycin"],
+    "**Remove false labels**",
+    ["Use a protocol so the same steps are used for every patient", "Delabel after a negative challenge or after history shows no allergy"],
+    "**Keep true allergies**",
+    ["Record the reaction type, the date and the drug", "Keep SCAR and organ reactions as permanent warnings"],
+    "**Communicate clearly**",
+    ["Update the allergy list", "Tell the patient and the primary care team"]
+   ]},
+   {"pearl": {"kind": "clinical", "text": "Delabeling is a safety and stewardship intervention, not a favour. Do it in every setting where a patient has time and a safe place for an observation period."}}
+  ]},
+  {"id": "algorithm", "title": "Assessment algorithm", "blocks": [
+   {"h": "Structured history {1, 8}"},
+   {"ul": [
+    "**Which drug**",
+    ["Penicillin V, amoxicillin, amoxicillin-clavulanate, ampicillin, other"],
+    "**When**",
+    ["Age and years ago"],
+    "**What happened**",
+    ["Hives or swelling", "Breathing difficulty or low blood pressure", "Rash type and timing", "Blisters, mouth sores, peeling skin", "Fever, organ involvement"],
+    "**Treatment needed**",
+    ["Antihistamine, steroid, epinephrine, hospital, ICU"],
+    "**Since then**",
+    ["Any penicillin or cephalosporin taken without problems?"],
+    "**Other**",
+    ["Beta-blocker use", "Asthma control", "Pregnancy"]
+   ], "lv": ["intern"]},
+   {"h": "PEN-FAST risk score {3}"},
+   {"calc": {"title": "PEN-FAST penicillin allergy rule", "cite": [3], "items": [
+    {"t": "Five years or less since the reaction", "p": 2},
+    {"t": "Anaphylaxis or angioedema, or a severe cutaneous adverse reaction", "p": 2},
+    {"t": "Treatment was required for the reaction (include unknown treatment)", "p": 1}
+   ], "bands": [
+    {"max": 0, "t": "Very low risk", "d": "Under 1% chance of a positive penicillin allergy test. Candidate for direct delabeling or direct oral challenge."},
+    {"min": 1, "max": 2, "t": "Low risk", "d": "About 5% chance of a positive test. Direct oral amoxicillin challenge is reasonable per local protocol."},
+    {"min": 3, "max": 3, "t": "Moderate risk", "d": "About 20% chance of a positive test. Skin testing or allergist-led challenge is advised."},
+    {"min": 4, "t": "High risk", "d": "About 50% chance of a positive test. Refer to allergy; do not give a direct challenge outside specialist settings."}
+   ]}},
+   {"h": "Assessment and delabeling flow"},
+   {"flow": {"title": "From allergy label to action", "cols": 3, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "Penicillin allergy label", "items": ["Take a structured history"]},
+    {"id": "b", "r": 2, "c": 2, "k": "q", "t": "Severe skin, organ or recent anaphylaxis?", "items": ["SJS, TEN, DRESS, AGEP"]},
+    {"id": "c", "r": 2, "c": 3, "k": "warn", "t": "Keep label", "items": ["Avoid penicillins", "Specialist referral"]},
+    {"id": "d", "r": 3, "c": 2, "k": "q", "t": "Only intolerance or unknown remote history?"},
+    {"id": "e", "r": 3, "c": 3, "k": "ok", "t": "Remove label", "items": ["Document the reason"]},
+    {"id": "f", "r": 4, "c": 2, "k": "test", "t": "Calculate PEN-FAST"},
+    {"id": "g", "r": 5, "c": 2, "k": "q", "t": "Score under 3?"},
+    {"id": "h", "r": 5, "c": 3, "k": "test", "t": "Allergist: skin test then challenge", "items": ["Moderate or high risk"]},
+    {"id": "i", "r": 6, "c": 2, "k": "tx", "t": "Direct oral amoxicillin challenge", "items": ["Per local protocol", "Observe, epinephrine ready"]},
+    {"id": "j", "r": 7, "c": 2, "k": "dx", "t": "Challenge tolerated", "items": ["Delabel and document", "Tell the patient and prescriber"]}
+   ], "edges": [["a", "b"], ["b", "c", "Yes"], ["b", "d", "No"], ["d", "e", "Yes"], ["d", "f", "No"], ["f", "g"], ["g", "h", "No"], ["g", "i", "Yes"], ["i", "j"]], "cite": [1, 3, 4]}},
+   {"mcq": {"q": "A 54-year-old man reports hives after amoxicillin 20 years ago. He took an antihistamine at home and has avoided penicillins since. He has no asthma and takes no beta-blocker. What is the PEN-FAST result and best next step?", "options": ["Score 0; give no testing and keep the label", "Score 1 (treatment required only): low risk; offer a direct oral amoxicillin challenge per protocol", "Score 3: refer for skin testing only", "Score 5: contraindicated to test", "Score 1; start desensitization"], "a": 1, "why": "The reaction was more than 5 years ago (0), was not anaphylaxis or a severe skin reaction (0), but treatment was needed (1), so the score is 1 and the risk is low. Guidelines support direct oral challenge in low-risk histories, and a negative challenge allows delabeling. Desensitization is for patients who will keep the label and need the drug.", "cite": [1, 3, 4]}, "lv": ["ck", "intern"]}
+  ]},
+  {"id": "choice", "title": "Choosing the test and the alternative antibiotic", "blocks": [
+   {"h": "Test options {1, 4}"},
+   {"table": {"title": "Test options", "label": "Option", "cols": ["Who it suits", "Notes"], "rows": [
+    {"label": "History only", "cells": ["Intolerance, non-allergic symptoms, family history only", "Remove the label and record why"]},
+    {"label": "Direct oral amoxicillin challenge", "cells": ["Low risk, such as PEN-FAST under 3", "Single or two-step dose; observation period; per local protocol"]},
+    {"label": "Skin test (penicilloyl polylysine, penicillin G, others) then challenge", "cells": ["Moderate or high risk, or recent anaphylaxis", "Allergist-run; high negative predictive value"]},
+    {"label": "No testing, permanent avoidance", "cells": ["SCAR or organ reaction", "Never rechallenge"]},
+    {"label": "Desensitization", "cells": ["Proven allergy and penicillin is essential (for example syphilis in pregnancy)", "Specialist, monitored setting"]}
+   ], "cite": [1, 15]}},
+   {"h": "Which antibiotic can I give now {1, 7}"},
+   {"ul": [
+    "**Non-anaphylactic penicillin history**",
+    ["Any cephalosporin can be used without testing", "Cefazolin is fine for surgical prophylaxis", "Carbapenems can be used without testing"],
+    "**History of anaphylaxis to penicillin**",
+    ["Cephalosporins with dissimilar side chains can usually be used (for example ceftriaxone, cefazolin)", "Avoid cephalosporins that share a side chain with the culprit unless tested", "Carbapenems can be used"],
+    "**Aztreonam**",
+    ["No cross-reactivity with penicillins", "Shares a side chain with ceftazidime"],
+    "**SCAR to a penicillin**",
+    ["Avoid all penicillins", "Seek advice before cephalosporins"]
+   ], "lv": ["res"]},
+   {"table": {"title": "Side chain pairs to remember", "label": "Penicillin", "cols": ["Similar cephalosporins"], "rows": [
+    {"label": "Amoxicillin", "cells": ["Cefadroxil, cefprozil"]},
+    {"label": "Ampicillin", "cells": ["Cephalexin, cefaclor"]},
+    {"label": "Penicillin G, penicillin V", "cells": ["Few close matches; check a side chain table"]}
+   ], "cite": [1, 7]}, "lv": ["board", "cons"]},
+   {"pearl": {"kind": "board", "text": "Cephalosporin cross-reactivity depends on side chains (R1), not on the beta-lactam ring. Matching the side chain, not the class, decides risk. {7}"}}
+  ]},
+  {"id": "dosing", "title": "Protocol, doses and precautions", "blocks": [
+   {"h": "Direct oral challenge: pharmacist checklist {1, 4}"},
+   {"ul": [
+    "**Before**",
+    ["Confirm low risk by PEN-FAST and history", "Exclude SCAR, organ reaction, recent anaphylaxis", "Check asthma control and that the patient is well", "Check beta-blocker use and note it", "Hold antihistamines per local protocol", "Obtain consent", "Have epinephrine, oxygen and monitoring ready"],
+    "**During**",
+    ["Amoxicillin as a single or two-step dose per local protocol", "Observe for about 60 minutes or as per protocol", "Check vital signs and skin at set times"],
+    "**After**",
+    ["Review for delayed reactions at 24 to 72 hours or per protocol", "Update the allergy record", "Give the patient a written result"]
+   ], "lv": ["intern", "res"]},
+   {"h": "Treat a reaction during testing {9}"},
+   {"table": {"title": "Emergency doses", "label": "Drug", "cols": ["Dose", "Notes"], "rows": [
+    {"label": "Epinephrine IM (1 mg/mL)", "cells": ["0.01 mg/kg; adult maximum 0.5 mg, child maximum 0.3 mg", "Anterolateral thigh; repeat every 5 to 15 minutes if needed"]},
+    {"label": "Oxygen, IV fluids, albuterol", "cells": ["Per local protocol", "For airway, shock and bronchospasm"]},
+    {"label": "H1 antihistamine, steroid", "cells": ["Per local protocol", "Adjuncts only; never replace epinephrine"]}
+   ], "cite": [9]}, "lv": ["intern", "oncall"]},
+   {"h": "Precautions"},
+   {"ul": [
+    "**Beta-blockers**",
+    ["May blunt the response to epinephrine; plan glucagon access per protocol"],
+    "**Uncontrolled asthma or unstable cardiac disease**",
+    ["Delay the challenge until stable"],
+    "**Skin testing**",
+    ["Antihistamines can give false negatives; hold as advised"],
+    "**Pregnancy**",
+    ["Testing is advised before delivery in patients with a label; use specialist-led protocols"]
+   ], "lv": ["res"]},
+   {"mcq": {"q": "A pharmacist is asked to cover a patient who is on metoprolol and has a low-risk penicillin history for a direct oral challenge. What is the best action?", "options": ["Refuse any testing because of beta-blocker use", "Proceed, but flag beta-blocker use, confirm epinephrine and glucagon access, and follow local protocol", "Give the challenge dose and discharge without observation", "Stop metoprolol the same day without medical input", "Use intravenous penicillin G instead"], "a": 1, "why": "Beta-blockers can make anaphylaxis harder to treat but are not an absolute bar when the pre-test risk is low. The team should flag it, prepare rescue treatment, and follow protocol; abrupt beta-blocker withdrawal can be harmful.", "cite": [1, 9]}, "lv": ["res", "board"]}
+  ]},
+  {"id": "monitoring", "title": "Documentation and follow-up", "blocks": [
+   {"ul": [
+    "**Update the allergy field**",
+    ["Remove or edit the label", "Record the date, test, and result (for example: tolerated amoxicillin challenge)", "Record any true reaction with type and date"],
+    "**Tell the patient**",
+    ["Give a written note or wallet card", "Explain what the result means"],
+    "**Tell the team**",
+    ["Inform the prescriber, the primary care clinician and the community pharmacy", "Use the same wording in all records"],
+    "**Follow up**",
+    ["Check for delayed rash after challenge", "Track outcomes for stewardship audits (labels removed, later beta-lactam use)"]
+   ], "lv": ["res"]},
+   {"pearl": {"kind": "clinical", "text": "A delabel that is not written in every record does not exist. Update the hospital chart, the community pharmacy profile and the patient's own copy. {11}"}}
+  ]},
+  {"id": "counselling", "title": "Patient counselling", "blocks": [
+   {"ul": [
+    "**Before the test**",
+    ["Most people with a label are not allergic", "The test is done under observation", "Tell us if you take beta-blockers or have asthma"],
+    "**After a negative test**",
+    ["You can use penicillins and cephalosporins in future", "A late mild rash is possible and does not usually mean allergy; call us if it happens", "Ask that your record be updated"],
+    "**After a positive test or a SCAR history**",
+    ["Avoid the drug; carry a card", "Ask about safe alternatives"],
+    "**When to get help now**",
+    ["Swelling of the lips or face", "Trouble breathing", "Fainting", "Blistering rash or mouth sores"]
+   ], "lv": ["intern"]},
+   {"mcq": {"q": "A patient tolerates a supervised amoxicillin challenge. She asks if she must still tell the dentist about penicillin allergy. What is the best advice?", "options": ["Yes; the allergy remains", "No; the test was negative so the label should be removed from all records, and she can say she tolerated amoxicillin on a given date", "Only for cephalosporins", "Only when pregnant", "Yes, because testing is unreliable"], "a": 1, "why": "A negative supervised challenge removes the label. The patient and all record holders should be told, and the record should state what happened so the history is clear. Unverified labels persist when records are not updated.", "cite": [1, 11]}, "lv": ["ck", "intern"]}
+  ]},
+  {"id": "special", "title": "Special populations", "blocks": [
+   {"ul": [
+    "**Children**",
+    ["Most rashes during infections are not allergy", "A graded oral challenge is safe and accurate in low-risk children", "Pediatric protocols and allergist advice apply"],
+    "**Pregnancy**",
+    ["Group B streptococcus prophylaxis works best with penicillin or ampicillin; ACOG advises assessing the allergy label early", "Syphilis in pregnancy with a true allergy needs desensitization and penicillin"],
+    "**Older adults**",
+    ["Remote reactions are common; many are low risk", "Check frailty, beta-blockers and ability to be observed"],
+    "**CKD and dialysis**",
+    ["Delabeling avoids vancomycin exposure", "Challenge dose uses a standard amoxicillin dose with observation; adjust later dosing for renal function"],
+    "**Surgical patients**",
+    ["Delabeling before surgery improves prophylaxis choice and can lower infection risk", "Cefazolin prophylaxis is acceptable for non-severe penicillin histories"],
+    "**Immunocompromised and oncology**",
+    ["Delabel early so empiric therapy can use beta-lactams"]
+   ], "lv": ["res"]}
+  ]},
+  {"id": "evidence", "title": "Key trials, guideline recommendations and controversies", "blocks": [
+   {"h": "Key studies"},
+   {"ul": [
+    "**PEN-FAST derivation and validation:** a three-item rule that identifies low-risk patients; a score under 3 has a low chance of a positive allergy test {3}",
+    "**PALACE trial:** direct oral amoxicillin challenge in low-risk patients (PEN-FAST under 3) was noninferior to skin testing first, with only mild reactions {4}",
+    "**Macy and Contreras cohort:** penicillin allergy labels were linked to more resistant organisms, more C. difficile infection and longer stays {5}",
+    "**Trubiano 2017:** a large share of labels disappear because IgE sensitivity falls with time {6}",
+    "**Picard meta-analyses:** cross-reactivity between penicillins and cephalosporins is low and tied to side chains; carbapenem cross-reactivity is very low {7}",
+    "**Mill 2016 (children):** a graded oral challenge confirmed that most children with mild reactions are not allergic {12}",
+    "**Delabeling program (Chua):** a hospital-wide program removed labels safely {11}",
+    "**Krishna 2017:** spurious labels are a major driver of broad-spectrum use {13}"
+   ], "lv": ["cons", "board"]},
+   {"h": "Guideline recommendations"},
+   {"table": {"title": "Practice parameter and BSACI positions", "label": "Topic", "cols": ["Position"], "rows": [
+    {"label": "History of benign remote reaction", "cells": ["Direct oral challenge without prior skin test is appropriate"]},
+    {"label": "Isolated non-allergic symptoms or family history only", "cells": ["Remove the label without testing"]},
+    {"label": "History of anaphylaxis or recent severe reaction", "cells": ["Allergist assessment, skin test, then challenge"]},
+    {"label": "SCAR", "cells": ["Do not test or challenge"]},
+    {"label": "Non-severe penicillin history and cephalosporin need", "cells": ["Give the cephalosporin without testing"]},
+    {"label": "Carbapenems in penicillin allergy", "cells": ["May be given without testing or special precautions"]}
+   ], "cite": [1, 8]}, "lv": ["cons", "board"]},
+   {"h": "Controversies"},
+   {"ul": [
+    "**Direct challenge versus skin test first:** trials support direct challenge in low risk; some centers still test first for moderate risk",
+    "**Anaphylaxis more than 5 years ago:** skin testing is often preferred; direct challenge approaches are still being studied",
+    "**Children:** unclear when a single-step dose is better than a two-step dose",
+    "**Re-sensitization after a negative test:** rare, and still debated whether a repeat test is needed",
+    "**Who runs the service:** pharmacist-led programs are growing, but local laws and credentialing differ"
+   ], "lv": ["cons"]}
+  ]},
+  {"id": "acute", "title": "Emergency, ICU and on-call", "blocks": [
+   {"h": "Red flags"},
+   {"ul": [
+    "Hives with wheeze, stridor or voice change → anaphylaxis",
+    "Low blood pressure, fainting, confusion",
+    "Vomiting and abdominal pain soon after the dose",
+    "Blisters, mouth or eye sores, peeling → SCAR",
+    "Fever with facial swelling and rash days later → DRESS",
+    "Jaundice or low urine days later → organ reaction"
+   ], "lv": ["oncall"]},
+   {"h": "First 10 minutes"},
+   {"ul": [
+    "Stop the drug and call for help",
+    "Give IM epinephrine 0.01 mg/kg (maximum 0.5 mg adult) into the outer thigh",
+    "Lay the patient flat with legs raised; sit up if breathing is hard",
+    "Give oxygen; start monitoring",
+    "Place IV access and give fluids per local protocol",
+    "Repeat epinephrine every 5 to 15 minutes if no response",
+    "Send serum tryptase per local protocol"
+   ], "lv": ["oncall"]},
+   {"h": "ICU-level care and who to call {9}"},
+   {"ul": [
+    "Refractory shock: epinephrine infusion per local protocol",
+    "Airway swelling: senior anesthetist or ICU early",
+    "On beta-blockers and not responding: glucagon per local protocol",
+    "SCAR: burns or dermatology unit; stop all suspect drugs",
+    "Observe after anaphylaxis for a period set by local protocol, because biphasic reactions occur",
+    "Allergy referral before any future penicillin use"
+   ], "lv": ["oncall"]},
+   {"flow": {"title": "Reaction during an amoxicillin challenge", "cols": 3, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "Symptoms after challenge dose"},
+    {"id": "b", "r": 2, "c": 2, "k": "q", "t": "Airway, breathing, or blood pressure involved?"},
+    {"id": "c", "r": 2, "c": 3, "k": "warn", "t": "Anaphylaxis", "items": ["IM epinephrine now", "Call emergency team"]},
+    {"id": "d", "r": 3, "c": 2, "k": "q", "t": "Hives or rash only?"},
+    {"id": "e", "r": 3, "c": 3, "k": "tx", "t": "Stop challenge", "items": ["Antihistamine per protocol", "Observe closely"]},
+    {"id": "f", "r": 4, "c": 2, "k": "ok", "t": "Continue observation", "items": ["Document and review at 24 to 72 hours"]},
+    {"id": "g", "r": 5, "c": 3, "k": "stop", "t": "Positive: keep label", "items": ["Document reaction", "Allergy referral"]}
+   ], "edges": [["a", "b"], ["b", "c", "Yes"], ["b", "d", "No"], ["d", "e", "Yes"], ["d", "f", "No"], ["e", "g"]], "cite": [9]}},
+   {"h": "Common pitfalls at 3 am"},
+   {"ul": [
+    "Giving antihistamine first and delaying epinephrine",
+    "Starting a challenge without rescue equipment",
+    "Treating a SCAR history as low risk because the rash was long ago",
+    "Withholding all beta-lactams in a septic patient with a vague label (check cephalosporin and carbapenem rules)",
+    "Forgetting to update the allergy record after the event"
+   ], "lv": ["oncall"]},
+   {"pearl": {"kind": "oncall", "text": "In anaphylaxis, epinephrine is the first drug and the thigh is the first site. Antihistamines and steroids do not stop airway swelling or shock. {9}"}}
+  ]},
+  {"id": "rapid", "title": "Rapid review", "blocks": [
+   {"rapid": {"rows": [
+    ["Share of labeled patients who are truly allergic", "Fewer than 1 in 10 on formal evaluation"],
+    ["PEN-FAST items", "Five years or less (2), anaphylaxis/angioedema or SCAR (2), treatment required (1)"],
+    ["PEN-FAST under 3", "Low risk; direct oral amoxicillin challenge is reasonable"],
+    ["PEN-FAST 3 or more", "Allergist assessment and skin test"],
+    ["History of SJS, TEN or DRESS", "Do not test; avoid permanently"],
+    ["Rash in childhood during a virus", "Low risk; candidate for delabeling"],
+    ["Stomach upset after amoxicillin", "Intolerance; remove the label"],
+    ["Cefazolin in a non-severe penicillin history", "Give it; unique side chain; no testing needed"],
+    ["Cephalosporin cross-reactivity", "Driven by side chain similarity, not the ring"],
+    ["Aztreonam in penicillin allergy", "No cross-reactivity; shares a side chain with ceftazidime"],
+    ["Carbapenems in penicillin allergy", "May be given without testing"],
+    ["Anaphylaxis first drug", "IM epinephrine 0.01 mg/kg, maximum 0.5 mg adults"],
+    ["Pregnant patient with syphilis and true allergy", "Desensitize and treat with penicillin"],
+    ["Negative challenge", "Remove the label and tell patient and prescriber"]
+   ], "cite": [1, 3, 9]}}
+  ]},
+  {"id": "exam", "title": "High-yield exam points", "blocks": [
+   {"ul": [
+    "Most penicillin allergy labels are wrong {1, 2}",
+    "PEN-FAST: F (5 years), A/S (anaphylaxis, angioedema, SCAR), T (treatment) {3}",
+    "Direct oral amoxicillin challenge in low risk {1, 4}",
+    "SCAR means no testing and no rechallenge {1}",
+    "Cefazolin has unique side chains {7}",
+    "Epinephrine IM is first line for anaphylaxis {9}",
+    "A wrong label raises C. difficile, MRSA and cost {5}"
+   ], "lv": ["board", "cons"]},
+   {"pearl": {"kind": "board", "text": "Board questions often pair a childhood rash with a surgical prophylaxis choice. The answer is usually cefazolin, not vancomycin or clindamycin. {1, 7}"}},
+   {"mcq": {"q": "A 30-year-old woman had a flat rash 12 years ago when she took amoxicillin for sinusitis. She now needs cefazolin for cesarean prophylaxis. What is the best recommendation?", "options": ["Give clindamycin", "Give vancomycin", "Give cefazolin as planned; no testing is needed", "Delay the surgery for skin testing", "Give cefazolin only after a test dose in the ICU"], "a": 2, "why": "A remote non-severe rash is low risk, and cefazolin has a unique side chain with minimal cross-reactivity. Using clindamycin or vancomycin leads to worse prophylaxis. Delabeling can be offered after delivery.", "cite": [1, 7]}, "lv": ["board", "ck"]}
+  ]}
+ ],
+ "references": [
+  {"text": "Khan DA, Banerji A, Blumenthal KG, et al. Drug allergy: a 2022 practice parameter update. *J Allergy Clin Immunol*. 2022;150(6):1333-1393.", "doi": "10.1016/j.jaci.2022.08.028", "title": "Drug allergy 2022 practice parameter", "source": "Journal of Allergy and Clinical Immunology · 2022"},
+  {"text": "Shenoy ES, Macy E, Rowe T, Blumenthal KG. Evaluation and management of penicillin allergy: a review. *JAMA*. 2019;321(2):188-199.", "doi": "10.1001/jama.2018.19283", "title": "Penicillin allergy review", "source": "JAMA · 2019"},
+  {"text": "Trubiano JA, Vogrin S, Chua KYL, et al. Development and validation of a penicillin allergy clinical decision rule. *JAMA Intern Med*. 2020;180(5):745-752.", "doi": "10.1001/jamainternmed.2020.0403", "title": "PEN-FAST decision rule", "source": "JAMA Internal Medicine · 2020"},
+  {"text": "Copaescu AM, Vogrin S, James F, et al. Efficacy of a clinical decision rule to enable direct oral challenge in patients with low-risk penicillin allergy: the PALACE randomized clinical trial. *JAMA Intern Med*. 2023;183(9):944-952.", "doi": "10.1001/jamainternmed.2023.2986", "title": "PALACE direct oral challenge trial", "source": "JAMA Internal Medicine · 2023"},
+  {"text": "Macy E, Contreras R. Health care use and serious infection prevalence associated with penicillin allergy in hospitalized patients: a cohort study. *J Allergy Clin Immunol*. 2014;133(3):790-796.", "doi": "10.1016/j.jaci.2013.09.021", "title": "Penicillin allergy label and health care use", "source": "Journal of Allergy and Clinical Immunology · 2014"},
+  {"text": "Trubiano JA, Adkinson NF, Phillips EJ. Penicillin allergy is not necessarily forever. *JAMA*. 2017;318(1):82-83.", "doi": "10.1001/jama.2017.6510", "title": "Penicillin allergy is not necessarily forever", "source": "JAMA · 2017"},
+  {"text": "Picard M, Robitaille G, Karam F, et al. Cross-reactivity to cephalosporins and carbapenems in penicillin-allergic patients: two systematic reviews and meta-analyses. *J Allergy Clin Immunol Pract*. 2019;7(8):2722-2738.", "doi": "10.1016/j.jaip.2019.05.038", "title": "Cephalosporin and carbapenem cross-reactivity", "source": "Journal of Allergy and Clinical Immunology: In Practice · 2019"},
+  {"text": "Mirakian R, Leech SC, Krishna MT, et al. Management of allergy to penicillins and other beta-lactams. *Clin Exp Allergy*. 2015;45(2):300-327.", "doi": "10.1111/cea.12468", "title": "BSACI guideline on penicillin and beta-lactam allergy", "source": "Clinical & Experimental Allergy · 2015"},
+  {"text": "Shaker MS, Wallace DV, Golden DBK, et al. Anaphylaxis: a 2020 practice parameter update, systematic review, and GRADE analysis. *J Allergy Clin Immunol*. 2020;145(4):1082-1123.", "doi": "10.1016/j.jaci.2020.01.017", "title": "Anaphylaxis 2020 practice parameter", "source": "Journal of Allergy and Clinical Immunology · 2020"},
+  {"text": "Blumenthal KG, Li Y, Banerji A, et al. Penicillin allergy testing should be performed routinely in patients with self-reported penicillin allergy. *J Allergy Clin Immunol Pract*. 2017;5(3):576-581.", "doi": "10.1016/j.jaip.2016.12.010", "title": "Penicillin allergy testing routinely", "source": "Journal of Allergy and Clinical Immunology: In Practice · 2017"},
+  {"text": "Chua KYL, Vogrin S, Bury S, et al. The penicillin allergy delabeling program: a multicenter whole-of-hospital health services intervention and comparative effectiveness study. *Clin Infect Dis*. 2021;73(3):487-496.", "doi": "10.1093/cid/ciaa653", "title": "Penicillin Allergy Delabeling Program", "source": "Clinical Infectious Diseases · 2021"},
+  {"text": "Mill C, Primeau MN, Medoff E, et al. Assessing the diagnostic properties of a graded oral provocation challenge for the diagnosis of immediate and nonimmediate reactions to amoxicillin in children. *JAMA Pediatr*. 2016;170(6):e160033.", "doi": "10.1001/jamapediatrics.2016.0033", "title": "Graded oral challenge in children", "source": "JAMA Pediatrics · 2016"},
+  {"text": "Krishna MT, Huissoon AP, Li M, et al. Enhancing antibiotic stewardship by tackling spurious penicillin allergy. *Clin Exp Allergy*. 2017;47(11):1362-1373.", "doi": "10.1111/cea.13044", "title": "Spurious penicillin allergy and stewardship", "source": "Clinical & Experimental Allergy · 2017"},
+  {"text": "ACOG Committee Opinion No. 797. Prevention of group B streptococcal early-onset disease in newborns. *Obstet Gynecol*. 2020;135(2):e51-e72.", "doi": "10.1097/AOG.0000000000003668", "title": "ACOG GBS prevention", "source": "Obstetrics & Gynecology · 2020"},
+  {"text": "Workowski KA, Bachmann LH, Chan PA, et al. Sexually transmitted infections treatment guidelines, 2021. *MMWR Recomm Rep*. 2021;70(4):1-187.", "doi": "10.15585/mmwr.rr7004a1", "title": "CDC STI treatment guidelines 2021", "source": "MMWR · 2021"}
+ ],
+ "glossary": {
+  "penicillins": ["Penicillins", "Beta-lactam antibiotics including penicillin, amoxicillin and piperacillin; see the drug topic page.", "Pharmacy › Infectious diseases pharmacotherapy"],
+  "antimicrobial stewardship": ["Antimicrobial stewardship", "Programs that promote the right antibiotic, dose, duration and route.", "Pharmacy › Infectious diseases pharmacotherapy"],
+  "anaphylaxis": ["Anaphylaxis", "Rapid, life-threatening allergic reaction with airway, breathing or circulation involvement; see the medical topic page.", "Emergency medicine › Allergy and immunology"],
+  "pen-fast": ["PEN-FAST", "Three-item rule: five years or less, anaphylaxis/angioedema or severe skin reaction, treatment required.", "Pharmacy › Infectious diseases pharmacotherapy"],
+  "direct oral challenge": ["Direct oral challenge", "Supervised oral dose of amoxicillin without prior skin test to test for allergy.", "Pharmacy › Infectious diseases pharmacotherapy"],
+  "delabeling": ["Delabeling", "Removing an incorrect allergy label after assessment.", "Pharmacy › Infectious diseases pharmacotherapy"],
+  "ige": ["IgE", "Antibody class that triggers immediate allergic reactions by activating mast cells.", "Immunology › Hypersensitivity"],
+  "severe cutaneous adverse reaction": ["Severe cutaneous adverse reaction (SCAR)", "Group of serious drug reactions: SJS/TEN, DRESS and AGEP.", "Dermatology › Drug reactions"],
+  "stevens-johnson syndrome": ["Stevens-Johnson syndrome", "Severe skin and mucosal drug reaction with blistering and skin detachment.", "Dermatology › Drug reactions"],
+  "dress": ["DRESS", "Drug reaction with eosinophilia and systemic symptoms: rash, fever, organ involvement, days to weeks after exposure.", "Dermatology › Drug reactions"],
+  "cephalosporins": ["Cephalosporins", "Beta-lactam antibiotics; cross-reactivity with penicillins depends on side chains.", "Pharmacy › Infectious diseases pharmacotherapy"],
+  "side chain": ["R1 side chain", "Chemical group on a beta-lactam that predicts cross-reactivity between drugs.", "Pharmacy › Infectious diseases pharmacotherapy"],
+  "epinephrine": ["Epinephrine", "First-line drug for anaphylaxis; IM 0.01 mg/kg of 1 mg/mL.", "Emergency medicine › Allergy and immunology"],
+  "clostridioides difficile": ["Clostridioides difficile infection", "Antibiotic-associated colitis; more common with broad-spectrum use.", "Infectious diseases › Bacterial infections"],
+  "group b streptococcus": ["Group B streptococcus", "Bacterium that can infect newborns; intrapartum penicillin prophylaxis is standard.", "Obstetrics and gynecology › Infections"]
+ },
+ "changes": [{"date": "2026-12-09", "text": "First version: one fact per line, flowcharts, calculators and practice questions"}]
+}

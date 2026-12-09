@@ -1,0 +1,805 @@
+{
+  "title": "12-lead ECG acquisition, anatomical lead placement, and ischemia surveillance nursing",
+  "aliases": [
+    "12-lead ECG",
+    "EKG",
+    "ECG lead placement",
+    "precordial leads",
+    "ECG artifact",
+    "limb lead reversal",
+    "right-sided ECG",
+    "posterior ECG",
+    "ST-segment monitoring",
+    "telemetry nursing"
+  ],
+  "category": [
+    "Nursing",
+    "Nursing assessment and diagnostics"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "The standard [[12-lead ECG|ecg]] is the cornerstone rapid bedside diagnostic tool for identifying acute [[myocardial ischemia|myocardial-ischemia]], [[ST-elevation myocardial infarction|stemi]], conduction blocks, and life-threatening arrhythmias. In patients presenting with acute chest pain or anginal equivalents, international guidelines mandate ECG acquisition and clinician interpretation within ==10 minutes== of arrival {3}."
+        },
+        {
+          "p": "Diagnostic accuracy depends directly on nursing technique: precise palpation of the [[angle of Louis|angle-of-louis]] and intercostal spaces, proper skin preparation, correct supine positioning, and verification of limb and precordial electrode placement {1, 2}. Even a single intercostal space error or limb-lead swap can create pseudo-infarction Q waves, mask anterior ST elevation, or mimic acute ischemia {1}."
+        },
+        {
+          "p": "Beyond initial acquisition, bedside nurses lead continuous [[ST-segment monitoring|st-segment-monitoring]], serial ECG surveillance, and artifact troubleshooting {2}. Recognizing the difference between true myocardial injury, posterior or right ventricular involvement, and mechanical or electrical [[ECG artifact|ecg-artifact]] prevents both missed reperfusion windows and inappropriate invasive interventions {2, 4, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "12-lead ECG nursing",
+            "nodes": [
+              {
+                "t": "Standards & goals",
+                "s": "definitions",
+                "c": [
+                  "Door-to-ECG ≤ 10 min",
+                  "25 mm/s & 10 mm/mV",
+                  "Serial ECG every 15–30 min"
+                ]
+              },
+              {
+                "t": "Electrocardiology",
+                "s": "pathophysiology",
+                "c": [
+                  "Frontal & horizontal planes",
+                  "Contiguous lead territories",
+                  "Mason-Likar distortion"
+                ]
+              },
+              {
+                "t": "Lead placement",
+                "s": "assessment",
+                "c": [
+                  "Angle of Louis → 2nd ICS",
+                  "V1–V6 anatomical landmarks",
+                  "V4R & V7–V9 extra leads"
+                ]
+              },
+              {
+                "t": "Nursing scope",
+                "s": "management",
+                "c": [
+                  "Skin prep & hair clipping",
+                  "Independent vs provider orders",
+                  "QTc & antiarrhythmic safety"
+                ]
+              },
+              {
+                "t": "Ischemia surveillance",
+                "s": "monitoring",
+                "c": [
+                  "J-point ST measurement",
+                  "Alarm fatigue mitigation",
+                  "Immediate STEMI escalation"
+                ]
+              },
+              {
+                "t": "Artifacts & errors",
+                "s": "complications",
+                "c": [
+                  "RA/LA swap mimics dextrocardia",
+                  "Baseline wander & tremor",
+                  "Electrode contact dermatitis"
+                ]
+              },
+              {
+                "t": "Education & chart",
+                "s": "education",
+                "c": [
+                  "Lie still & breathe normally",
+                  "Label modified placements",
+                  "Document symptoms & time"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Definitions and clinical standards",
+      "blocks": [
+        {
+          "h": "Core ECG acquisition standards {1, 3}"
+        },
+        {
+          "ul": [
+            "**Standard 12-lead ECG:** A surface recording using 10 physical electrodes (4 limb electrodes and 6 precordial electrodes) to generate 12 electrical views: 3 bipolar limb leads (I, II, III), 3 augmented unipolar limb leads (aVR, aVL, aVF), and 6 unipolar precordial leads (V1–V6) {1}.",
+            "**Standard calibration:** Paper speed of ^^25 mm/s^^ (1 small 1-mm box = 0.04 s; 1 large 5-mm box = 0.20 s) and voltage gain of ^^10 mm/mV^^ (10 mm deflection = 1.0 mV), confirmed by a rectangular calibration pulse at the start or end of the tracing {1}.",
+            "**Filter bandwidth:** AHA/ACCF/HRS standards recommend a diagnostic high-frequency cutoff of at least ==150 Hz== in adults (250 Hz in infants and children) and a low-frequency cutoff of 0.05 Hz (or 0.67 Hz with linear-phase digital filtering) to avoid distorting ST segments {1}.",
+            "**Door-to-ECG benchmark:** In patients with suspected [[acute coronary syndrome|acs]], acquire and ensure immediate clinician review of the initial 12-lead ECG within ==10 minutes== of emergency department arrival or inpatient symptom onset {3}.",
+            "**Serial ECGs:** When the initial ECG is nondiagnostic but clinical suspicion for ACS remains high or symptoms persist/recur, repeat 12-lead ECGs every **15–30 minutes** (or immediately with any change in chest pain, diaphoresis, or hemodynamics) {3, 4}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Always check the calibration box on the left margin before interpreting amplitude. If the machine automatically switched to half-standard (5 mm/mV) because of tall QRS complexes, a 1-mm ST elevation actually represents 2 mm of true ST deviation!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pathophysiology",
+      "title": "Pathophysiology and electrocardiology principles",
+      "blocks": [
+        {
+          "h": "Electrical planes and ischemic vectors {1, 4, 5}"
+        },
+        {
+          "ul": [
+            "**Frontal plane (limb leads I, II, III, aVR, aVL, aVF):** Views superior–inferior and right–left electrical forces across the heart; limb electrodes are placed distally on the wrists and ankles for standard resting diagnostic ECGs {1}.",
+            "**Horizontal (transverse) plane (precordial leads V1–V6):** Views anterior–posterior and right–left forces relative to [[Wilson central terminal|wilson-central-terminal]]; R-wave amplitude normally progresses smoothly from V1 to V5–V6 {1}.",
+            "**Transmural injury current:** Acute occlusion of an epicardial coronary artery creates a systolic/diastolic injury current that manifests as [[ST-segment elevation|st-elevation]] in leads directly overlying the ischemic territory and reciprocal ST depression in anatomically opposite leads {4, 5}.",
+            "**Contiguous leads:** Myocardial injury criteria require ST-segment changes in at least **two anatomically contiguous leads** (e.g., V1–V4 for anterior, II/III/aVF for inferior, I/aVL/V5–V6 for lateral) {4, 5}."
+          ]
+        },
+        {
+          "p": "**Physiologic mechanism of Mason-Likar torso distortion:** Moving limb electrodes from the distal extremities onto the torso (the [[Mason-Likar modification|mason-likar]] used in exercise stress testing and continuous telemetry) shifts the frontal QRS axis rightward by up to 30°, increases inferior R-wave amplitude, and can ==mask inferior Q waves or create false-positive lateral Q waves==. Therefore, torso-placed limb leads must **never** be assumed interchangeable with a standard distal-limb diagnostic 12-lead ECG without explicit labeling {1, 2}.",
+          "lv": [
+            "s1"
+          ]
+        },
+        {
+          "h": "Coronary territories and supplemental lead indications {4, 5}"
+        },
+        {
+          "table": {
+            "title": "Anatomical ECG territories and nursing surveillance actions",
+            "cols": [
+              "Contiguous leads",
+              "Likely culprit vessel",
+              "Nursing surveillance priority"
+            ],
+            "rows": [
+              {
+                "label": "Septal / Anterior",
+                "cells": [
+                  "V1–V4",
+                  "Left anterior descending (LAD)",
+                  "Monitor for cardiogenic shock, new RBBB/LBBB, and ventricular arrhythmias; high risk of pump failure {4, 5}."
+                ]
+              },
+              {
+                "label": "Lateral / High lateral",
+                "cells": [
+                  "I, aVL, V5–V6",
+                  "Left circumflex (LCx) or diagonal branch",
+                  "Check for reciprocal ST depression in III and aVF; assess for mitral regurgitation murmur {4, 5}."
+                ]
+              },
+              {
+                "label": "Inferior",
+                "cells": [
+                  "II, III, aVF",
+                  "Right coronary artery (RCA, ~80%) or LCx",
+                  "==Acquire right-sided V4R immediately== to screen for RV infarction before giving nitrates; monitor for bradycardia and AV block {3, 4}."
+                ]
+              },
+              {
+                "label": "Right ventricular (RV)",
+                "cells": [
+                  "V4R (right 5th ICS, midclavicular line)",
+                  "Proximal RCA",
+                  "Preload-dependent: hold vasodilators/nitrates pending provider review; prepare isotonic IV fluid bolus if hypotensive {4, 5}."
+                ]
+              },
+              {
+                "label": "Posterior",
+                "cells": [
+                  "V7, V8, V9 (plus ST depression V1–V3)",
+                  "LCx or posterior descending artery",
+                  "Triggered by horizontal ST depression ≥ 0.5 mm and tall R waves in V1–V3; ST elevation ≥ 0.5 mm in V7–V9 confirms posterior STEMI {4}."
+                ]
+              }
+            ],
+            "cite": [
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "assessment",
+      "title": "Pre-procedure assessment and anatomical lead placement",
+      "blocks": [
+        {
+          "h": "Pre-acquisition patient assessment {1, 2}"
+        },
+        {
+          "ul": [
+            "**Symptom and hemodynamic check:** Assess chest pain quality/radiation, dyspnea, diaphoresis, blood pressure, heart rate, SpO2, and mental status before and during recording; never delay an emergency ECG for routine administrative tasks {3}.",
+            "**Body position:** Place the patient supine (or note the exact semi-Fowler angle if orthopneic, as sitting upright shifts the heart and alters QRS/ST vectors); keep arms relaxed at the sides and legs uncrossed {1}.",
+            "**Skin integrity and preparation:** Inspect for diaphoresis, lotions, dressings, chest hair, pacemakers/ICDs, or skin fragility. Cleanse oily or diaphoretic skin with alcohol or mild soap and water, dry thoroughly, and lightly abrade the stratum corneum if needed to reduce skin-electrode impedance {1, 2}.",
+            "**Hair management:** Clip (do **not** dry-shave with a razor, which causes micro-abrasions and infection risk) dense chest hair at electrode sites to ensure flush gel-to-skin contact {2}."
+          ]
+        },
+        {
+          "h": "Exact anatomical landmarks for precordial and supplemental leads {1, 4}"
+        },
+        {
+          "ul": [
+            "**Palpate the [[angle of Louis|angle-of-louis]] (sternal angle):** Slide fingers laterally off the sternal ridge to identify the **2nd rib**; the space immediately below it is the **2nd intercostal space (ICS)**. Count down methodically to the 4th and 5th ICS rather than estimating visually {1}.",
+            "**V1:** ^^4th ICS, right sternal border^^ {1}.",
+            "**V2:** ^^4th ICS, left sternal border^^ {1}.",
+            "**V4:** ^^5th ICS, left midclavicular line^^ (place V4 **before** V3 so V3 is accurately centered) {1}.",
+            "**V3:** Midway on a straight line between V2 and V4 {1}.",
+            "**V5:** Same horizontal plane as V4 at the **left anterior axillary line** (do not curve upward along the rib) {1}.",
+            "**V6:** Same horizontal plane as V4 and V5 at the **left midaxillary line** {1}.",
+            "**Breast tissue placement:** Place V3–V6 **under** the left breast (inframammary fold) directly over the anatomical chest wall landmarks; AHA/ACCF/HRS standards note that placing electrodes over breast tissue causes inconsistent positioning, whereas under-breast placement preserves reproducibility {1}.",
+            "**Right-sided leads (V4R):** Mirror V4 at the **5th ICS, right midclavicular line** (clearly label the printout \"RIGHT-SIDED / V4R\") {1, 4}.",
+            "**Posterior leads (V7–V9):** Keep the same horizontal plane as V4–V6: **V7** at the left posterior axillary line, **V8** at the left midscapular line (tip of scapula), and **V9** at the left paraspinal border (label \"POSTERIOR V7–V9\") {1, 4}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 320\" width=\"600\"><defs><style>.lbl{font:11px system-ui,-apple-system,sans-serif;fill:currentColor}.hd{font:600 13px system-ui,-apple-system,sans-serif;fill:currentColor}.sm{font:10px system-ui,-apple-system,sans-serif;fill:currentColor;opacity:.8}.dot{stroke:currentColor;stroke-width:1.4}</style></defs><text x=\"18\" y=\"22\" class=\"hd\">Anatomical precordial (V1–V6) and supplemental (V4R) landmarks</text><path d=\"M165,55 Q235,45 305,55 L325,115 L315,280 Q235,290 155,280 L145,115 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".35\"/><rect x=\"226\" y=\"72\" width=\"18\" height=\"118\" rx=\"7\" fill=\"#2563eb\" fill-opacity=\".14\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"226\" y1=\"96\" x2=\"244\" y2=\"96\" stroke=\"#ea580c\" stroke-width=\"2.2\"/><text x=\"65\" y=\"99\" class=\"sm\">Angle of Louis (2nd rib)</text><line x1=\"185\" y1=\"96\" x2=\"223\" y2=\"96\" stroke=\"#ea580c\" stroke-width=\"1\" stroke-dasharray=\"3,2\"/><line x1=\"160\" y1=\"138\" x2=\"310\" y2=\"138\" stroke=\"currentColor\" stroke-width=\".8\" stroke-dasharray=\"4,4\" opacity=\".4\"/><text x=\"102\" y=\"141\" class=\"sm\">4th ICS</text><line x1=\"160\" y1=\"178\" x2=\"345\" y2=\"178\" stroke=\"currentColor\" stroke-width=\".8\" stroke-dasharray=\"4,4\" opacity=\".4\"/><text x=\"102\" y=\"181\" class=\"sm\">5th ICS</text><line x1=\"282\" y1=\"60\" x2=\"282\" y2=\"240\" stroke=\"#0891b2\" stroke-width=\".9\" stroke-dasharray=\"3,3\" opacity=\".6\"/><text x=\"265\" y=\"255\" class=\"sm\">MCL</text><line x1=\"312\" y1=\"60\" x2=\"312\" y2=\"240\" stroke=\"#0891b2\" stroke-width=\".9\" stroke-dasharray=\"3,3\" opacity=\".6\"/><text x=\"300\" y=\"255\" class=\"sm\">AAL</text><line x1=\"338\" y1=\"60\" x2=\"338\" y2=\"240\" stroke=\"#0891b2\" stroke-width=\".9\" stroke-dasharray=\"3,3\" opacity=\".6\"/><text x=\"328\" y=\"255\" class=\"sm\">MAL</text><g data-tip=\"**V4R (Right 5th ICS, right MCL):** Acquire in inferior STEMI to detect right ventricular infarction before nitrate administration.\"><circle cx=\"188\" cy=\"178\" r=\"9\" fill=\"#7c3aed\" fill-opacity=\".25\" class=\"dot\"/><text x=\"178\" y=\"182\" class=\"sm\">4R</text></g><g data-tip=\"**V1 (4th ICS, right sternal border):** Avoid placing too high (2nd–3rd ICS), which produces pseudo-rSr' or Brugada-like patterns.\"><circle cx=\"215\" cy=\"138\" r=\"9\" fill=\"#dc2626\" fill-opacity=\".28\" class=\"dot\"/><text x=\"208\" y=\"142\" class=\"sm\">V1</text></g><g data-tip=\"**V2 (4th ICS, left sternal border):** Directly opposite V1 across the sternum.\"><circle cx=\"255\" cy=\"138\" r=\"9\" fill=\"#ea580c\" fill-opacity=\".28\" class=\"dot\"/><text x=\"248\" y=\"142\" class=\"sm\">V2</text></g><g data-tip=\"**V3 (Midway between V2 and V4):** Place V4 first so V3 sits accurately on the diagonal.\"><circle cx=\"268\" cy=\"158\" r=\"9\" fill=\"#16a34a\" fill-opacity=\".28\" class=\"dot\"/><text x=\"261\" y=\"162\" class=\"sm\">V3</text></g><g data-tip=\"**V4 (5th ICS, left midclavicular line):** Anchor point for the horizontal plane of V4–V6.\"><circle cx=\"282\" cy=\"178\" r=\"9\" fill=\"#2563eb\" fill-opacity=\".28\" class=\"dot\"/><text x=\"275\" y=\"182\" class=\"sm\">V4</text></g><g data-tip=\"**V5 (Left anterior axillary line):** Same horizontal level as V4 — do not follow the upward rib slope.\"><circle cx=\"312\" cy=\"178\" r=\"9\" fill=\"#0891b2\" fill-opacity=\".28\" class=\"dot\"/><text x=\"305\" y=\"182\" class=\"sm\">V5</text></g><g data-tip=\"**V6 (Left midaxillary line):** Same horizontal level as V4 and V5; views lateral left ventricle.\"><circle cx=\"338\" cy=\"178\" r=\"9\" fill=\"#7c3aed\" fill-opacity=\".28\" class=\"dot\"/><text x=\"331\" y=\"182\" class=\"sm\">V6</text></g><rect x=\"380\" y=\"62\" width=\"202\" height=\"186\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\".06\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\".5\"/><text x=\"392\" y=\"84\" class=\"hd\">Limb lead color check (AHA)</text><text x=\"392\" y=\"108\" class=\"lbl\">RA (White): Right distal wrist</text><text x=\"392\" y=\"130\" class=\"lbl\">LA (Black): Left distal wrist</text><text x=\"392\" y=\"152\" class=\"lbl\">RL (Green): Right distal ankle</text><text x=\"392\" y=\"174\" class=\"lbl\">LL (Red): Left distal ankle</text><line x1=\"392\" y1=\"190\" x2=\"568\" y2=\"190\" stroke=\"currentColor\" stroke-width=\".8\" opacity=\".3\"/><text x=\"392\" y=\"210\" class=\"hd\">Posterior leads (horizontal V4)</text><text x=\"392\" y=\"232\" class=\"sm\">V7 post. axillary · V8 midscapular · V9 paraspinal</text><text x=\"18\" y=\"306\" class=\"sm\">Hover or tap any electrode circle for clinical placement guidance. MCL = midclavicular; AAL = anterior axillary; MAL = midaxillary.</text></svg>",
+            "caption": "Anatomical landmarks for standard precordial (V1–V6), right-sided (V4R), limb, and posterior (V7–V9) ECG leads.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap each electrode marker to inspect placement pearls."
+          }
+        },
+        {
+          "pearl": {
+            "kind": "mnemonic",
+            "text": "**\"White on Right, Smoke over Fire, Snow over Grass\"** (AHA limb colors): Right Arm = **White** (snow) above Right Leg = **Green** (grass); Left Arm = **Black** (smoke) above Left Leg = **Red** (fire). Always verify printed labels (RA, LA, RL, LL) rather than relying on color alone, because IEC cables use a different color scheme."
+          }
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "Nursing interventions, scope of practice, and medication safety",
+      "blocks": [
+        {
+          "h": "Independent nursing interventions vs prescribed provider scope {2, 3, 4}"
+        },
+        {
+          "ul": [
+            "**Independent nursing actions:**",
+            [
+              "Acquire a stat 12-lead ECG immediately for any new chest pain, unexplained dyspnea, syncope, palpitations, or hemodynamic change per standing institutional triage protocols {3}.",
+              "Verify technical quality (calibration, paper speed, baseline stability, normal P-wave polarity in lead I and aVR) before leaving the bedside {1}.",
+              "Acquire supplemental right-sided (V4R) leads when inferior ST elevation is visible, and posterior leads (V7–V9) when horizontal V1–V3 ST depression is present, clearly labeling the tracings {3, 4}.",
+              "Initiate continuous cardiac telemetry/ST-segment monitoring, obtain bilateral vital signs, establish peripheral IV access if indicated, and present the tracing directly to the physician or provider for immediate signature/interpretation {2, 3}."
+            ],
+            "**Prescribed / provider-directed scope:**",
+            [
+              "Formal diagnostic ECG interpretation, STEMI activation/catheterization lab mobilization, fibrinolytic administration, and antiplatelet/anticoagulant prescribing {3, 4}.",
+              "Ordering specific antiarrhythmic infusions, vasoactive agents, or electrolyte replacement protocols based on ECG findings {2}."
+            ]
+          ]
+        },
+        {
+          "h": "Medication safety linked to ECG findings {2, 4}"
+        },
+        {
+          "ul": [
+            "**Nitrates in inferior/RV infarction:** Before administering prescribed sublingual or IV nitroglycerin for chest pain, check the 12-lead ECG for inferior ST elevation (II, III, aVF) and V4R elevation; ==nitrates can precipitate profound refractory hypotension== in preload-dependent RV infarction — clarify with the provider before administration {4}.",
+            "**QTc surveillance with QT-prolonging drugs:** Measure baseline and serial [[corrected QT interval|qtc]] whenever administering Class IA/III antiarrhythmics (e.g., amiodarone, sotalol, dofetilide), IV haloperidol, ondansetron, fluoroquinolones, or macrolides; hold the next dose and notify the provider if **QTc > 500 ms** or increases by **> 60 ms** from baseline {2}.",
+            "**Beta-blockers and nodal blockers:** Hold prescribed beta-blockers, diltiazem, verapamil, or digoxin and escalate to the provider if the ECG demonstrates new **PR prolongation > 200 ms with symptomatic bradycardia**, Mobitz II second-degree AV block, or complete heart block {2}."
+          ]
+        },
+        {
+          "p": "**Next-best-step prioritization:** When a hospitalized patient develops sudden crushing substernal chest pain and diaphoresis, obtaining a stat 12-lead ECG within 10 minutes takes priority over waiting for serum troponin results, because immediate reperfusion eligibility (primary PCI or fibrinolysis) is determined by the ECG rather than delayed biomarker elevation {3, 4}.",
+          "lv": [
+            "ck"
+          ]
+        },
+        {
+          "p": "**Intern bedside checklist:** When handed a 12-lead ECG by the bedside nurse, immediately compare it against the patient's **prior baseline ECG**, verify the timestamp and patient identifiers, confirm calibration (25 mm/s, 10 mm/mV), and inspect lead aVR (should be negative) to rule out RA/LA reversal before activating the cath lab or changing orders {1, 3}.",
+          "lv": [
+            "intern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monitoring",
+      "title": "Continuous ischemia surveillance, deterioration, and escalation",
+      "blocks": [
+        {
+          "h": "AHA Practice Standards for hospital ECG and ST-segment monitoring {2}"
+        },
+        {
+          "ul": [
+            "**Continuous ST-segment monitoring:** Indicated for patients with suspected or confirmed ACS, post-PCI re-occlusion surveillance, variant (vasospastic) angina, and high-risk cardiac surgery; use a 5-electrode or derived 12-lead monitoring system with leads **III and V3** (or the patient's known ischemic \"fingerprint\" lead) actively displayed {2}.",
+            "**J-point measurement:** Set automated ST-segment measurement at **60–80 ms after the [[J-point|j-point]]** (60 ms if heart rate > 120/min) relative to the isoelectric PR segment {2, 5}.",
+            "**Alarm threshold:** Configure ST alarms to trigger at **± 1 mm** (0.1 mV) in high-risk ACS patients and **± 2 mm** in lower-risk patients, lasting at least 1 minute to filter transient positional shifts {2}.",
+            "**Electrode maintenance & alarm fatigue:** Replace disposable gel electrodes every **24–48 hours** (or sooner if diaphoretic or dried) and customize non-lethal arrhythmia alarms per AHA Practice Standards to prevent desensitization and missed lethal events {2}."
+          ]
+        },
+        {
+          "h": "Acute ischemia and arrhythmia escalation pathway {2, 3, 4}"
+        },
+        {
+          "flow": {
+            "title": "Bedside nursing workflow for suspected acute ischemia or critical ECG change",
+            "cols": 3,
+            "nodes": [
+              {
+                "id": "start",
+                "r": 1,
+                "c": 2,
+                "k": "start",
+                "t": "Chest pain, anginal equivalent, or ST alarm",
+                "items": [
+                  "Assess ABCs & vitals immediately",
+                  "Acquire 12-lead ECG ≤ 10 min"
+                ]
+              },
+              {
+                "id": "tech",
+                "r": 2,
+                "c": 2,
+                "k": "q",
+                "t": "Tracing technically valid?",
+                "items": [
+                  "25 mm/s, 10 mm/mV, aVR negative",
+                  "No severe artifact or lead swap"
+                ]
+              },
+              {
+                "id": "fix",
+                "r": 2,
+                "c": 1,
+                "k": "tx",
+                "t": "Correct & repeat immediately",
+                "items": [
+                  "Verify limb & V1–V6 sites",
+                  "Prep skin & calm tremor"
+                ],
+                "s": "complications"
+              },
+              {
+                "id": "stemi",
+                "r": 3,
+                "c": 2,
+                "k": "q",
+                "t": "STEMI, STEMI equivalent, or unstable arrhythmia?"
+              },
+              {
+                "id": "esc",
+                "r": 4,
+                "c": 1,
+                "k": "warn",
+                "t": "Immediate escalation",
+                "items": [
+                  "Hand ECG to provider NOW",
+                  "V4R if inferior; V7–V9 if V1–V3↓",
+                  "Defibrillator & IV access ready"
+                ]
+              },
+              {
+                "id": "serial",
+                "r": 4,
+                "c": 3,
+                "k": "tx",
+                "t": "Serial surveillance",
+                "items": [
+                  "Repeat ECG q15–30 min",
+                  "Continuous ST monitoring",
+                  "Compare to prior baseline"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "start",
+                "tech"
+              ],
+              [
+                "tech",
+                "fix",
+                "No"
+              ],
+              [
+                "fix",
+                "tech",
+                "Repeat",
+                {
+                  "bend": "t"
+                }
+              ],
+              [
+                "tech",
+                "stemi",
+                "Yes"
+              ],
+              [
+                "stemi",
+                "esc",
+                "Yes"
+              ],
+              [
+                "stemi",
+                "serial",
+                "Nondiagnostic"
+              ]
+            ],
+            "cite": [
+              2,
+              3,
+              4
+            ],
+            "caption": "Rapid nursing decision pathway from initial symptom or ST-alarm recognition to technical verification and escalation."
+          }
+        },
+        {
+          "h": "Red flags requiring immediate escalation {2, 4}"
+        },
+        {
+          "ul": [
+            "**ST-elevation criteria (Fourth Universal Definition):** New ST elevation at the J-point in ≥ 2 contiguous leads: **≥ 1 mm** in all leads except V2–V3, where cutpoints are **≥ 2 mm** in men ≥ 40 years, **≥ 2.5 mm** in men < 40 years, and **≥ 1.5 mm** in women regardless of age {4}.",
+            "**High-risk STEMI equivalents:** New or presumed-new left bundle branch block (LBBB) with discordant/concordant Sgarbossa criteria, diffuse ST depression with ST elevation in aVR (left main/multivessel ischemia), or deep symmetric anterior T-wave inversions (Wellens pattern) {3, 4}.",
+            "**Lethal or pre-arrest rhythms:** Ventricular fibrillation, pulseless or unstable ventricular tachycardia, torsades de pointes, Mobitz II or complete heart block with hypotension, and symptomatic bradycardia with altered mental status {2}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "When a telemetry monitor alarms \"V-Tach\" at 3 AM, **look at the patient first, then inspect the strip**. True ventricular tachycardia shows wide, regular QRS complexes with hemodynamic compromise or absent palpable pulse; toothbrushing or shivering artifact reveals normal native QRS complexes marching regularly through the chaotic baseline."
+          }
+        },
+        {
+          "p": "**On-call rapid triage:** If an inpatient has dynamic ST elevation or new horizontal V1–V3 ST depression with active chest pain, stay at the bedside, bring the crash cart/defibrillator to the room, ensure two working IV lines, and have a colleague summon the rapid response team or on-call physician immediately while recording a full 12-lead ECG (plus V4R or V7–V9 if indicated) {2, 3}.",
+          "lv": [
+            "oncall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "complications",
+      "title": "Complications, lead-placement errors, and artifact troubleshooting",
+      "blocks": [
+        {
+          "h": "Common lead-placement errors and artifacts {1, 2}"
+        },
+        {
+          "table": {
+            "title": "Recognizing and correcting ECG artifacts and lead reversals",
+            "cols": [
+              "ECG clue",
+              "Root cause",
+              "Immediate nursing correction"
+            ],
+            "rows": [
+              {
+                "label": "RA–LA limb reversal",
+                "cells": [
+                  "==Inverted P, QRS, and T waves in lead I== with upright P/QRS in aVR; normal precordial R-wave progression (rules out true dextrocardia) {1}.",
+                  "Right arm and left arm electrodes swapped.",
+                  "Verify RA/LA cable labels, correct limb placement, and repeat tracing immediately {1}."
+                ]
+              },
+              {
+                "label": "High V1/V2 placement (2nd–3rd ICS)",
+                "cells": [
+                  "Inverted P waves in V1–V2, rSr' pattern, or saddleback/coved ST elevation mimicking Brugada syndrome or anterior septal MI {1}.",
+                  "Counting from clavicle instead of angle of Louis.",
+                  "Re-palpate angle of Louis → 2nd ICS → 4th ICS at sternal borders and re-record {1}."
+                ]
+              },
+              {
+                "label": "Somatic tremor (60–100+ Hz)",
+                "cells": [
+                  "Fine, irregular, fuzzy baseline oscillations that can mimic atrial fibrillation or flutter.",
+                  "Shivering, anxiety, Parkinsonian tremor, or cold room.",
+                  "Warm the patient with a blanket, support limbs on the bed (never dangling), encourage relaxation; avoid lowering filter below 150 Hz unless diagnostic clarity requires it (and note filter change) {1, 2}."
+                ]
+              },
+              {
+                "label": "60 Hz (or 50 Hz) AC interference",
+                "cells": [
+                  "Uniform, thick, rapid sinusoidal baseline fuzz across multiple leads.",
+                  "Unshielded electrical beds, IV pumps, dried gel, or broken lead wire.",
+                  "Unplug non-essential bedside electronics or run ECG machine on battery, straighten cables away from power cords, and replace dried electrodes {1}."
+                ]
+              },
+              {
+                "label": "Wandering baseline",
+                "cells": [
+                  "Slow undulating drift of the isoelectric line up and down across the paper.",
+                  "Deep respirations, diaphoresis, lotions, or loose electrode adhesion.",
+                  "Cleanse and dry skin, replace electrodes, and coach the patient to take shallow, steady breaths without talking {1, 2}."
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "h": "Skin and monitoring complications {2}"
+        },
+        {
+          "ul": [
+            "**Medical adhesive-related skin injury (MARSI) and contact dermatitis:** Prolonged electrode adhesion causes erythema, blistering, or skin tears, especially in older adults and neonates; rotate electrode sites slightly (within anatomical limits for telemetry) during routine 24–48 hour changes and use hypoallergenic hydrogel electrodes {2}.",
+            "**False-positive STEMI activation:** Unrecognized lead swap, high V1–V2 placement, or excessive low-frequency filtering can trigger unnecessary emergency catheterization; systematic nursing verification prevents avoidable procedural harm {1}."
+          ]
+        },
+        {
+          "p": "**Resident diagnostic nuance:** When evaluating apparent dextrocardia (negative lead I, positive aVR), inspect precordial leads V1–V6 immediately: **normal R-wave progression** across V1–V6 proves an **RA–LA limb-lead reversal**, whereas **reverse R-wave progression** (diminishing R waves from V1 to V6) confirms true dextrocardia {1}.",
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "If an ECG shows a completely flat line in lead II (with normal complexes in other leads), suspect an **RA–RL (ground) limb-lead reversal** — because lead II measures the potential difference between RA and LL, swapping RA with the RL ground causes near-zero voltage in lead II."
+          }
+        },
+        {
+          "p": "**Board-level filter artifact principle:** AHA/ACCF/HRS Part I standards emphasize that raising the high-pass (low-frequency) filter above 0.05 Hz in non-linear-phase analog or older digital systems introduces **phase distortion that artificially elevates or depresses the ST segment**, potentially producing false-positive or false-negative ischemia readings {1}.",
+          "lv": [
+            "board"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "AHA/ACCF/HRS Part I mandates a minimum high-frequency cutoff of **150 Hz** for adult diagnostic ECGs (250 Hz for pediatrics) so that narrow pacemaker spikes, notched QRS complexes, and high-frequency Q-wave amplitudes are not attenuated {1}."
+          }
+        },
+        {
+          "p": "**Consultant-level guideline context:** The 2017 AHA Practice Standards (Class I/IIa recommendations) distinguish **diagnostic resting 12-lead ECGs** (distal limb electrodes, 0.05–150 Hz bandwidth) from **continuous hospital telemetry/ST-segment monitoring** (modified torso electrodes, automated J+60/80 ms tracking) and explicitly endorse institution-wide alarm management committees to reduce non-actionable alarm burden without compromising ischemia detection {2}.",
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "title": "Patient education and clinical documentation",
+      "blocks": [
+        {
+          "h": "Patient teaching before and during recording {1, 2}"
+        },
+        {
+          "ul": [
+            "**Reassurance:** Explain that the 12-lead ECG is completely painless, records only the heart's natural electrical activity, and delivers no electrical current.",
+            "**Cooperation during acquisition:** Instruct the patient to lie still, keep arms and legs uncrossed, avoid talking, and breathe calmly for the 10-second capture window to prevent somatic tremor and baseline wander {1}.",
+            "**Privacy and dignity:** Drape the chest appropriately, explain breast displacement neutrally and respectfully before placing V3–V6, and offer a chaperone per institutional policy.",
+            "**Telemetry alarm education:** Teach monitored inpatients to report chest pain, dizziness, or palpitations immediately rather than silencing or removing leads, and to notify staff before showering so leads can be re-applied accurately {2}."
+          ]
+        },
+        {
+          "h": "Essential nursing documentation {1, 2, 3}"
+        },
+        {
+          "ul": [
+            "**Core metadata:** Confirm two patient identifiers, exact date and time of acquisition (critical for door-to-ECG quality audits), and the patient's clinical status (e.g., \"Active 7/10 substernal chest pain\" vs \"Pain-free post-nitroglycerin\") {3}.",
+            "**Modifications:** Explicitly document and hand-label any non-standard placement — **right-sided (V4R)**, **posterior (V7–V9)**, **torso/Mason-Likar limb placement**, or **semi-Fowler positioning** — so subsequent clinicians interpret serial comparisons accurately {1, 2}.",
+            "**Communication loop:** Record the exact time the ECG was reviewed by the provider, the provider's name, and all interventions initiated in response."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Chest pain or anginal equivalent on arrival",
+                "Acquire and obtain clinician review of 12-lead ECG within **10 minutes** {3}."
+              ],
+              [
+                "Inverted P/QRS/T in lead I + positive aVR + normal V1–V6 progression",
+                "**RA–LA limb-lead reversal** — verify cable labels and repeat ECG {1}."
+              ],
+              [
+                "Inferior STEMI (ST elevation in II, III, aVF)",
+                "Acquire **right-sided V4R** immediately; hold nitrates if RV infarction suspected {3, 4}."
+              ],
+              [
+                "Horizontal ST depression ≥ 0.5 mm + tall R waves in V1–V3",
+                "Suspect **posterior STEMI** — record posterior leads **V7, V8, V9** {4}."
+              ],
+              [
+                "Exact anatomical landmarks for V1, V2, and V4",
+                "Palpate **angle of Louis** (2nd rib) → V1/V2 at **4th ICS** sternal borders; V4 at **5th ICS left MCL** {1}."
+              ],
+              [
+                "Nondiagnostic initial ECG with persistent chest pain",
+                "Repeat **serial 12-lead ECGs q15–30 min** and start continuous ST monitoring {2, 3}."
+              ],
+              [
+                "High-frequency fuzzy baseline during shivering",
+                "**Somatic tremor artifact** — warm patient, support limbs, keep diagnostic 150 Hz filter {1, 2}."
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Door-to-ECG target is ≤ 10 minutes^^ for any patient with suspected ACS; never wait for troponin levels before obtaining the tracing {3}.",
+            "Place **V4 (5th ICS, left midclavicular line)** before V3, and place **V5 and V6 in the same horizontal plane as V4** rather than following the upward curve of the 5th rib {1}.",
+            "Always inspect **lead I and aVR** immediately after printing: an inverted lead I with an upright aVR and normal precordial R-wave progression indicates an **RA–LA lead swap**, not dextrocardia {1}.",
+            "When inferior ST elevation (II, III, aVF) appears, immediately obtain **V4R** and clarify prescribed **nitroglycerin** with the provider to prevent severe hypotension from RV infarction {3, 4}.",
+            "Always **assess the patient before treating the monitor** when a telemetry alarm sounds for ventricular tachycardia or asystole {2}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A 62-year-old man arrives in the emergency department with 30 minutes of substernal chest pressure and diaphoresis. The nurse acquires a 12-lead ECG within 6 minutes showing 2.5 mm ST-segment elevation in leads II, III, and aVF. His blood pressure is 98/62 mm Hg and heart rate is 58/min. Which nursing action is the highest priority before administering prescribed sublingual nitroglycerin?",
+            "options": [
+              "Acquire a right-sided ECG (lead V4R) and notify the provider before giving nitroglycerin",
+              "Administer sublingual nitroglycerin immediately and recheck blood pressure in 5 minutes",
+              "Place the patient in high-Fowler position and repeat the standard 12-lead ECG",
+              "Wait for the initial high-sensitivity troponin result to confirm myocardial infarction"
+            ],
+            "a": 0,
+            "why": "ST elevation in leads II, III, and aVF indicates an acute inferior STEMI, which frequently involves the right ventricle. Right ventricular infarction is preload-dependent, so nitroglycerin can cause severe, refractory hypotension. Acquiring a right-sided V4R lead and clarifying nitrate orders with the provider is the priority {3, 4}.",
+            "cite": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A nurse prints a resting 12-lead ECG for a 54-year-old woman prior to surgery. Lead I shows a completely inverted P wave, QRS complex, and T wave, while lead aVR shows an upright P wave and QRS complex. Precordial leads V1 through V6 demonstrate normal R-wave progression. What is the most appropriate next nursing action?",
+            "options": [
+              "Activate the rapid response team for acute lateral myocardial infarction",
+              "Document congenital dextrocardia in the electronic health record",
+              "Inspect the right arm (RA) and left arm (LA) electrodes for reversal and repeat the ECG",
+              "Lower the high-frequency filter setting to 40 Hz and reprint the tracing"
+            ],
+            "a": 2,
+            "why": "An inverted P-QRS-T complex in lead I paired with an upright aVR and normal precordial R-wave progression is the classic signature of RA–LA limb-lead reversal. True dextrocardia would also show reverse R-wave progression across V1–V6. Verifying and correcting the limb leads and repeating the ECG resolves the error {1}.",
+            "cite": [
+              1
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "While preparing to record a standard 12-lead ECG on a patient with recurrent chest pain, the nurse palpates the angle of Louis to locate precordial landmarks. Which placement correctly positions leads V4, V5, and V6?",
+            "options": [
+              "V4 at the 4th ICS left midclavicular line; V5 and V6 curving upward along the 4th rib",
+              "V4 at the 5th ICS left midclavicular line; V5 at the anterior axillary line and V6 at the midaxillary line on the same horizontal plane as V4",
+              "V4 over the left breast apex; V5 at the midaxillary line and V6 at the posterior axillary line",
+              "V4 at the 5th ICS left sternal border; V5 at the midclavicular line and V6 at the anterior axillary line"
+            ],
+            "a": 1,
+            "why": "AHA/ACCF/HRS standards define V4 at the 5th intercostal space in the left midclavicular line, with V5 (left anterior axillary line) and V6 (left midaxillary line) placed along the same horizontal plane as V4 rather than following the upward curve of the rib. Electrodes are placed under breast tissue to ensure reproducibility {1}.",
+            "cite": [
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Kligfield P, Gettes LS, Bailey JJ, et al. Recommendations for the standardization and interpretation of the electrocardiogram: part I: the electrocardiogram and its technology. *Circulation*. 2007;115(10):1306–1324.",
+      "doi": "10.1161/CIRCULATIONAHA.106.180200",
+      "title": "AHA/ACCF/HRS ECG Standardization Part I",
+      "source": "Circulation · 2007"
+    },
+    {
+      "text": "Sandau KE, Funk M, Auerbach A, et al. Update to practice standards for electrocardiographic monitoring in hospital settings: a scientific statement from the American Heart Association. *Circulation*. 2017;136(19):e273–e344.",
+      "doi": "10.1161/CIR.0000000000000527",
+      "title": "AHA Practice Standards for ECG Monitoring",
+      "source": "Circulation · 2017"
+    },
+    {
+      "text": "Gulati M, Levy PD, Mukherjee D, et al. 2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR guideline for the evaluation and diagnosis of chest pain. *Circulation*. 2021;144(22):e368–e454.",
+      "doi": "10.1161/CIR.0000000000001029",
+      "title": "2021 AHA/ACC Chest Pain Guideline",
+      "source": "Circulation · 2021"
+    },
+    {
+      "text": "Thygesen K, Alpert JS, Jaffe AS, et al. Fourth universal definition of myocardial infarction (2018). *Circulation*. 2018;138(20):e618–e651.",
+      "doi": "10.1161/CIR.0000000000000617",
+      "title": "Fourth Universal Definition of MI",
+      "source": "Circulation · 2018"
+    },
+    {
+      "text": "Wagner GS, Macfarlane P, Wellens H, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: part VI: acute ischemia/infarction. *J Am Coll Cardiol*. 2009;53(11):1003–1011.",
+      "doi": "10.1016/j.jacc.2008.12.016",
+      "title": "AHA/ACCF/HRS ECG Part VI: Acute Ischemia",
+      "source": "JACC · 2009"
+    }
+  ],
+  "glossary": {
+    "ecg": [
+      "12-lead electrocardiogram",
+      "A standardized surface recording of cardiac electrical activity from 10 electrodes generating 12 anatomical views.",
+      "Nursing › Diagnostics"
+    ],
+    "myocardial-ischemia": [
+      "Myocardial ischemia",
+      "Insufficient coronary oxygen delivery relative to myocardial demand, causing reversible electrical and mechanical dysfunction.",
+      "Cardiology › Pathophysiology"
+    ],
+    "stemi": [
+      "ST-elevation myocardial infarction",
+      "Acute transmural myocardial injury characterized by persistent ST-segment elevation in ≥ 2 contiguous leads requiring urgent reperfusion.",
+      "Cardiology › Acute coronary syndrome"
+    ],
+    "angle-of-louis": [
+      "Angle of Louis (sternal angle)",
+      "Palpable horizontal ridge at the manubriosternal junction where the 2nd costal cartilage attaches, used to count intercostal spaces.",
+      "Anatomy › Thorax"
+    ],
+    "st-segment-monitoring": [
+      "Continuous ST-segment monitoring",
+      "Real-time computerized tracking of ST-segment deviation at 60–80 ms after the J-point to detect silent or recurrent myocardial ischemia.",
+      "Nursing › Critical care"
+    ],
+    "ecg-artifact": [
+      "ECG artifact",
+      "Non-cardiac electrical interference (such as tremor, AC current, or motion) that distorts the ECG waveform and can mimic arrhythmias.",
+      "Nursing › Diagnostics"
+    ],
+    "acs": [
+      "Acute coronary syndrome",
+      "Spectrum of acute myocardial ischemia including unstable angina, NSTEMI, and STEMI.",
+      "Cardiology › Emergencies"
+    ],
+    "wilson-central-terminal": [
+      "Wilson central terminal",
+      "Virtual reference point created by averaging the electrical potentials of the right arm, left arm, and left leg electrodes for precordial leads.",
+      "Cardiology › Electrophysiology"
+    ],
+    "st-elevation": [
+      "ST-segment elevation",
+      "Upward displacement of the ST segment above the isoelectric PR baseline, hallmark of acute transmural myocardial injury.",
+      "Cardiology › Diagnostics"
+    ],
+    "mason-likar": [
+      "Mason-Likar modification",
+      "Placement of limb electrodes on the torso rather than distal extremities to reduce motion artifact during telemetry or stress testing.",
+      "Cardiology › Diagnostics"
+    ],
+    "qtc": [
+      "Corrected QT interval",
+      "Heart-rate-adjusted duration of ventricular depolarization and repolarization; prolongation > 500 ms increases torsades de pointes risk.",
+      "Cardiology › Electrophysiology"
+    ],
+    "j-point": [
+      "J-point",
+      "Junction where the QRS complex ends and the ST segment begins, used as the reference landmark for measuring ST deviation.",
+      "Cardiology › Diagnostics"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial DrIslam v2 nursing topic covering 12-lead ECG acquisition, anatomical lead placement, artifact troubleshooting, and continuous ischemia surveillance."
+    }
+  ]
+}

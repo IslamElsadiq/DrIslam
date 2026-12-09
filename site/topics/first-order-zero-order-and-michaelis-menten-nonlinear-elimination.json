@@ -1,0 +1,482 @@
+{
+  "title": "First-order, zero-order, and Michaelis-Menten nonlinear elimination",
+  "aliases": [
+    "First-order elimination",
+    "Zero-order elimination",
+    "Michaelis-Menten kinetics",
+    "Nonlinear pharmacokinetics",
+    "Capacity-limited elimination",
+    "Phenytoin kinetics"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmacokinetics, pharmacodynamics and TDM"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "Drug elimination obeys either linear [[first-order kinetics|first-order]] (constant fraction removed per unit time, constant `CL` and `t½`) or saturable [[Michaelis-Menten kinetics|michaelis-menten]] (capacity-limited elimination that transitions toward [[zero-order kinetics|zero-order]] as enzymes saturate) {1, 4}."
+        },
+        {
+          "p": "In the Michaelis-Menten equation (`Rate = V_max × C / (K_m + C)`), elimination is first-order when `C ≪ K_m`, mixed-order when `C ≈ K_m`, and zero-order (constant maximal amount `V_max` per unit time) when `C ≫ K_m` {1, 2, 4}."
+        },
+        {
+          "p": "Clinically, nonlinear elimination means that ==clearance falls and apparent half-life lengthens as concentration rises==, so modest dose increases can trigger ==disproportionately large spikes== in steady-state concentration and toxicity {1, 2, 3}."
+        },
+        {
+          "p": "Classic drugs exhibiting capacity-limited elimination within or near therapeutic ranges include **phenytoin, ethanol, high-dose salicylates, voriconazole, and high-dose theophylline**, demanding small cautious dose increments and prolonged monitoring intervals {1, 3, 4}."
+        },
+        {
+          "mindmap": {
+            "root": "Elimination Kinetics",
+            "nodes": [
+              {
+                "t": "First-order (linear)",
+                "s": "first-order",
+                "c": [
+                  "Constant fraction / time",
+                  "Constant CL and t½",
+                  "Dose ∝ C_ss and AUC"
+                ]
+              },
+              {
+                "t": "Zero-order (saturated)",
+                "s": "zero-order",
+                "c": [
+                  "Constant amount / time",
+                  "CL ↓ as C ↑; t½ ↑ with C",
+                  "Linear C vs time plot"
+                ]
+              },
+              {
+                "t": "Michaelis-Menten",
+                "s": "michaelis-menten",
+                "c": [
+                  "Rate = Vmax·C / (Km + C)",
+                  "Km = C at 50% Vmax",
+                  "Mixed-order near Km"
+                ]
+              },
+              {
+                "t": "Prototype drugs",
+                "s": "drugs",
+                "c": [
+                  "Phenytoin (Km ~4 mg/L)",
+                  "Ethanol (ADH saturation)",
+                  "Salicylates & voriconazole"
+                ]
+              },
+              {
+                "t": "Phenytoin TDM",
+                "s": "phenytoin-tdm",
+                "c": [
+                  "Small steps (30–50 mg)",
+                  "Wait 7–28 d for new C_ss",
+                  "Ludden / Bayesian method"
+                ]
+              },
+              {
+                "t": "Toxicity & on-call",
+                "s": "clinical",
+                "c": [
+                  "Long washout if toxic",
+                  "Hold doses, watch nystagmus",
+                  "CYP2C9 inhibitors → spike"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-order",
+      "title": "First-order (linear) elimination",
+      "blocks": [
+        {
+          "ul": [
+            "**[[First-order kinetics|first-order]] definition:** Metabolic enzymes and transporters are far below saturation (`C ≪ K_m`), so elimination rate is directly proportional to plasma concentration: ==`−dC/dt = k × C`== {1}.",
+            "**Constant pharmacokinetic parameters:** Clearance (`CL = V_max / K_m`), elimination rate constant (`k`), and half-life (`t½ = 0.693 / k`) remain ==constant regardless of dose or concentration== {1}.",
+            "**Dose proportionality:** Doubling the maintenance dose doubles `C_ss` and `AUC` predictably; time to steady state stays fixed at 4–5 `t½`.",
+            "**Graphical signature:** Plasma concentration versus time is an exponential curve on a linear y-axis and a **straight line** on a semilogarithmic (`ln C` vs `t`) plot."
+          ]
+        },
+        {
+          "ul": [
+            "**Step 1 anchor:** Over 95% of clinical drugs obey first-order kinetics at therapeutic doses—memorize the handful of capacity-limited exceptions (phenytoin, ethanol, high-dose aspirin/salicylates, voriconazole, fluoxetine) {1, 4}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-order",
+      "title": "Zero-order (capacity-limited) elimination",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Zero-order kinetics|zero-order]] definition:** Eliminating enzymes are fully saturated (`C ≫ K_m`), so a ==constant absolute amount== of drug is removed per unit time independent of concentration: ==`−dC/dt = k₀`== (or `Rate = V_max`) {1, 4}.",
+            "**Concentration-dependent clearance and half-life:** Because `CL = Rate / C = V_max / C`, clearance **decreases** as concentration rises, and apparent half-life (`t½ = 0.5 × C₀ / k₀`) **lengthens** with higher initial concentrations {1, 4}.",
+            "**No true steady state if input exceeds `V_max`:** If daily dosing rate `R` exceeds `V_max`, plasma concentration rises indefinitely until toxicity occurs {1}.",
+            "**Graphical signature:** Plasma concentration versus time is a **straight line** on a linear y-axis (slope `= −k₀`), and curves downward (concave down) on a semilogarithmic plot.",
+            "**Ethanol prototype:** Alcohol dehydrogenase (`ADH`) has a very low `K_m` (~8–10 mg/dL or ~0.01 g/dL), so at typical blood alcohol concentrations (50–300 mg/dL) ethanol exhibits pseudo-zero-order elimination at ~15–20 mg/dL/h (~7–10 g/h), shifting back to first-order only when BAC falls below ~20 mg/dL {4, 5}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "michaelis-menten",
+      "title": "Michaelis-Menten nonlinear elimination model",
+      "blocks": [
+        {
+          "h": "Mathematical framework and steady-state behavior",
+          "cite": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ul": [
+            "**[[Michaelis-Menten equation|michaelis-menten]]:** ==`Rate of elimination = (V_max × C) / (K_m + C)`==, where [[V_max|vmax]] is the maximal metabolic rate (`mg/day` or `mg/kg/day`) and [[K_m|km]] is the Michaelis constant—the plasma concentration at which elimination runs at exactly ==50% of `V_max`== {1, 2, 3}.",
+            "**Steady-state dosing rate (`R` = `S × F × Dose / τ`):** At steady state (`R = Rate of elimination`), solving for `C_ss` gives ==`C_ss = (K_m × R) / (V_max − R)`== {1, 2}.",
+            "**Why small dose increases cause toxic spikes:** As dosing rate `R` approaches `V_max`, the denominator `(V_max − R)` shrinks toward zero, causing `C_ss` to shoot upward asymptotically (hockey-stick curve) {1, 2}.",
+            "**Prolonged time to steady state:** Under Michaelis-Menten kinetics, time to reach 90% of a new steady state is NOT fixed at 3.32 `t½`; it lengthens markedly as `R` approaches `V_max` (often ==14–28 days== for phenytoin near the upper therapeutic range) {1}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 235\" width=\"600\" role=\"img\" aria-label=\"Steady-state plasma concentration versus daily dose comparing linear first-order kinetics and Michaelis-Menten nonlinear hockey-stick kinetics\"><line x1=\"62\" y1=\"190\" x2=\"558\" y2=\"190\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"62\" y1=\"25\" x2=\"62\" y2=\"190\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"310\" y=\"220\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\">Daily Maintenance Dosing Rate (mg/day)</text><text x=\"18\" y=\"108\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\" transform=\"rotate(-90 18 108)\">Steady-State Concentration, Css (mg/L)</text><rect x=\"62\" y=\"92\" width=\"496\" height=\"44\" fill=\"#16a34a\" fill-opacity=\"0.12\" data-tip=\"**Phenytoin therapeutic window (10–20 mg/L):** Sits directly on the steep upward inflection of the Michaelis-Menten curve.\"/><text x=\"138\" y=\"110\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Therapeutic window</text><text x=\"138\" y=\"124\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"9\">(e.g., 10–20 mg/L)</text><line x1=\"62\" y1=\"190\" x2=\"520\" y2=\"86\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-dasharray=\"5,3\" data-tip=\"**First-order (linear) drug:** Css rises strictly proportionally with daily dose across all doses.\"/><text x=\"460\" y=\"115\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">First-order (linear)</text><path d=\"M 62 190 Q 220 176 310 144 Q 368 118 395 68 L 412 28\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.8\" data-tip=\"**Michaelis-Menten nonlinear drug (phenytoin):** As dose approaches Vmax, small increments cause steep, disproportionate spikes in Css.\"/><line x1=\"435\" y1=\"25\" x2=\"435\" y2=\"190\" stroke=\"#ea580c\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/><text x=\"443\" y=\"42\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Asymptote: R → Vmax</text><text x=\"443\" y=\"56\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"9\">(No steady state if R ≥ Vmax)</text><circle cx=\"338\" cy=\"130\" r=\"4\" fill=\"#dc2626\"/><circle cx=\"384\" cy=\"86\" r=\"4\" fill=\"#dc2626\"/><text x=\"308\" y=\"166\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Small ΔDose →</text><text x=\"308\" y=\"178\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Huge ΔCss</text></svg>",
+            "caption": "Steady-state concentration (C_ss) versus daily dosing rate for a linear first-order drug (blue dashed) compared with a Michaelis-Menten drug such as phenytoin (red). Near V_max, small dose increases cause disproportionate spikes in C_ss {1, 2}.",
+            "credit": "Original DrKard diagram",
+            "hint": "Hover or tap the curves and therapeutic band to compare linear versus nonlinear accumulation"
+          }
+        },
+        {
+          "table": {
+            "title": "Comparison of first-order, zero-order, and Michaelis-Menten elimination",
+            "label": "Feature",
+            "cols": [
+              "First-order (C ≪ K_m)",
+              "Michaelis-Menten (C ≈ K_m)",
+              "Zero-order (C ≫ K_m)"
+            ],
+            "rows": [
+              {
+                "label": "Elimination rate",
+                "cells": [
+                  "Proportional to `C` (`k × C`)",
+                  "`(V_max × C) / (K_m + C)` {1}",
+                  "Constant maximal rate (`V_max`) {1, 4}"
+                ]
+              },
+              {
+                "label": "Clearance (`CL`)",
+                "cells": [
+                  "Constant (`V_max / K_m`)",
+                  "Decreases as `C` increases (`V_max / (K_m + C)`) {1}",
+                  "Inversely proportional to `C` (`V_max / C`)"
+                ]
+              },
+              {
+                "label": "Half-life (`t½`)",
+                "cells": [
+                  "Constant",
+                  "Increases with dose and `C` {1}",
+                  "Directly proportional to `C` (`0.5 × C₀ / k₀`)"
+                ]
+              },
+              {
+                "label": "Dose vs `C_ss` / `AUC`",
+                "cells": [
+                  "Strictly proportional (linear)",
+                  "Supraproportional (hockey-stick curve) {1, 2}",
+                  "No steady state if `R ≥ V_max`"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "drugs",
+      "title": "Prototype nonlinear drugs in clinical pharmacy",
+      "blocks": [
+        {
+          "ul": [
+            "**Phenytoin:** Classic Michaelis-Menten drug metabolized by CYP2C9 and CYP2C19; typical adult population values are `V_max ≈ 7 mg/kg/day` (~450–500 mg/day) and `K_m ≈ 4 mg/L` (range 1–15 mg/L)—well below the therapeutic range of 10–20 mg/L, guaranteeing saturable kinetics at therapeutic concentrations {1, 2, 3}.",
+            "**Ethanol:** Oxidized by hepatic alcohol dehydrogenase (`ADH`, `K_m ≈ 8–10 mg/dL`); zero-order clearance over nearly all intoxicating concentrations, with fed state and gastric emptying altering bioavailability {4, 5}.",
+            "**Salicylates (aspirin):** Glycine conjugation (salicyluric acid) and phenolic glucuronidation saturate at anti-inflammatory doses (> 3–4 g/day), prolonging half-life from ~2–3 h (low-dose antiplatelet) to ==15–30 h== in overdose {1}.",
+            "**Voriconazole:** Saturable CYP2C19-mediated hepatic metabolism in adults causes supraproportional increases in exposure when escalating from 200 mg to 300 mg twice daily, necessitating trough TDM (target 1–5.5 mg/L) {1}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Why does phenytoin turn toxic so easily? Its average K_m (~4 mg/L) is LESS than half of its lower therapeutic limit (10 mg/L). By the time a patient reaches 12–15 mg/L, hepatic CYP2C9 is already 75–80% saturated—so bumping the daily dose from 300 mg to 400 mg (+33%) can more than double the steady-state level! {1, 2, 3}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "phenytoin-tdm",
+      "title": "Individualizing phenytoin dosing and Ludden estimation",
+      "blocks": [
+        {
+          "ul": [
+            "**Empirical cautious dose-escalation rule:** When total steady-state phenytoin is < 7 mg/L, increase by ≤ 100 mg/day; when 7–12 mg/L, increase by ==≤ 50–60 mg/day==; when > 12 mg/L, increase by ==≤ 30 mg/day== (using 30 mg capsules or 50 mg chewable tablets) {1, 2}.",
+            "**Salt factor (`S`):** Phenytoin sodium capsules and IV/fosphenytoin have `S = 0.92` (100 mg phenytoin sodium = 92 mg phenytoin acid), whereas chewable tablets and oral suspension are free acid (`S = 1`)—switching from capsules to suspension without accounting for `S` delivers an ~8.7% dose increase that can push a saturated patient into toxicity {1, 3}.",
+            "**Ludden graphical/algebraic method (two steady-state pairs):** Rearranging the steady-state equation yields `R = V_max − K_m × (R / C_ss)`. Plotting `R` versus `R / C_ss` across two verified steady-state dosing regimens yields `−K_m` as the slope and `V_max` as the y-intercept, enabling individualized dose calculation {2}.",
+            "**Single-level Bayesian / orbit-graph estimation:** When only one steady-state concentration is available, population Bayesian software (grounded in Grasela–Sheiner population priors) estimates individualized `V_max` and `K_m` far more reliably than linear proportioning {3}."
+          ]
+        },
+        {
+          "ul": [
+            "**CK management decision:** A patient on phenytoin 300 mg/day has a steady-state level of 11 mg/L and breakthrough seizures. Do NOT double the dose or jump to 400 mg/day; instead, increase cautiously by 30–50 mg/day and recheck a steady-state level in 2–4 weeks {1, 2}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        },
+        {
+          "ul": [
+            "**Board exam pearl (formulation salt-factor trap):** Switching a stable patient on phenytoin sodium 300 mg/day capsules (`S = 0.92`, 276 mg acid) to phenytoin suspension 300 mg/day (`S = 1`, 300 mg acid) increases effective acid delivery by 8.7%—enough to raise `C_ss` by > 30–50% in a patient operating near `V_max` {1, 3}."
+          ],
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical pharmacy management of nonlinear toxicity",
+      "blocks": [
+        {
+          "ul": [
+            "**Prolonged washout in toxicity:** When phenytoin reaches toxic concentrations (> 25–30 mg/L, presenting with nystagmus, ataxia, dysarthria, and lethargy), elimination is near zero-order (`V_max`), so plasma levels decline slowly by only ~2–4 mg/L per day; hold phenytoin and monitor serial levels rather than assuming a 24-hour half-life {1}.",
+            "**Drug interactions with CYP2C9 inhibitors:** Adding fluconazole, amiodarone, valproate, or sulfamethoxazole lowers `V_max` (or raises apparent `K_m`), abruptly pushing a previously stable phenytoin regimen past its saturation asymptote {1}."
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant clinical pharmacology:** In patients with *CYP2C9* reduced-function alleles (*2, *3) or *CYP2C19* poor-metabolizer status, `V_max` for phenytoin or voriconazole is substantially lower, narrowing the dosing margin before saturation—CPIC guidelines recommend 25–50% lower initial maintenance doses and early TDM {1, 3}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        },
+        {
+          "ul": [
+            "**Intern order-entry check:** Never use simple linear rule-of-three scaling (`New Dose = Old Dose × Target / Current`) to titrate phenytoin or voriconazole—always use small fixed increments (30–50 mg/day for phenytoin) or Bayesian PK software {1, 2}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident monitoring schedule:** After any phenytoin dose increase, avoid drawing a 'steady-state' level on day 3–4 (which underestimates the true eventual plateau and tempts premature re-escalation); wait at least 7–14 days (and up to 3–4 weeks near upper range) unless toxicity is suspected {1}."
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call toxicity management:** If a patient presents with ataxia, horizontal nystagmus, and a total phenytoin of 34 mg/L, hold all phenytoin doses, check free phenytoin and albumin, screen for newly added CYP2C9 inhibitors, and do not restart maintenance dosing until levels fall safely below 20 mg/L {1}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "When switching a hospitalized patient from phenytoin capsules to enteral tube suspension, not only does the salt factor jump from 0.92 to 1, but continuous tube feeds also bind phenytoin and cut absorption—hold tube feeds 1–2 hours before and after each dose and monitor levels closely {1, 3}."
+          }
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call alert: Never apply linear proportionality to adjust phenytoin or voriconazole! A 25% dose increase in a patient with phenytoin at 14 mg/L can catapult steady-state concentration above 30 mg/L with severe cerebellar toxicity {1, 2}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "First-order elimination hallmark",
+                "Constant fraction eliminated per unit time; constant `CL` and `t½` {1}"
+              ],
+              [
+                "Zero-order elimination hallmark",
+                "Constant amount eliminated per unit time (`V_max`); `CL` ↓ and `t½` ↑ as `C` rises {1, 4}"
+              ],
+              [
+                "Michaelis-Menten rate and steady-state equations",
+                "`Rate = V_max·C / (K_m + C)`; `C_ss = K_m·R / (V_max − R)` {1, 2}"
+              ],
+              [
+                "Prototype capacity-limited (nonlinear) drugs",
+                "Phenytoin, ethanol, high-dose salicylates, voriconazole {1, 4}"
+              ],
+              [
+                "Typical adult phenytoin `V_max` and `K_m`",
+                "`V_max ≈ 7 mg/kg/day`, `K_m ≈ 4 mg/L` (saturates inside 10–20 mg/L window) {1, 3}"
+              ],
+              [
+                "Safe phenytoin dose increment when `C_ss` is 10–12 mg/L",
+                "Small steps (30–50 mg/day); wait 2–4 weeks for true steady state {1, 2}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^First-order = constant fraction/time (constant `t½`)^^; ^^zero-order = constant amount/time (`t½` increases with concentration)^^ {1, 4}.",
+            "^^Michaelis-Menten: `K_m` is the concentration at 50% `V_max`^^; when `C ≪ K_m` → first-order; when `C ≫ K_m` → zero-order {1}.",
+            "^^Phenytoin (`K_m ≈ 4 mg/L`) saturates inside its therapeutic range (10–20 mg/L)^^—small dose increases yield disproportionate `C_ss` spikes and longer time to steady state {1, 2, 3}.",
+            "^^Ethanol (`K_m ≈ 8–10 mg/dL`) obeys zero-order elimination^^ across intoxicating blood levels due to ADH saturation {4, 5}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "An adult patient has individualized phenytoin Michaelis-Menten parameters of V_max = 450 mg/day (as phenytoin acid) and K_m = 4 mg/L. His current steady-state phenytoin acid dosing rate is 300 mg/day (giving C_ss = 8 mg/L). If his dosing rate is increased by 25% to 375 mg/day, what will his new steady-state concentration (C_ss) be?",
+            "options": [
+              "10 mg/L",
+              "12 mg/L",
+              "16 mg/L",
+              "20 mg/L"
+            ],
+            "a": 3,
+            "why": "Using C_ss = (K_m × R) / (V_max − R): at R = 300 mg/day, C_ss = (4 × 300) / (450 − 300) = 1200 / 150 = 8 mg/L. Increasing R by only 25% to 375 mg/day yields C_ss = (4 × 375) / (450 − 375) = 1500 / 75 = 20 mg/L—a 150% surge in concentration!",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A 54-year-old man stable on oral phenytoin sodium 300 mg/day (steady-state total level 14 mg/L) is started on oral fluconazole 200 mg daily for esophageal candidiasis. Which pharmacokinetic change best explains his subsequent presentation with ataxia and a phenytoin level of 31 mg/L?",
+            "options": [
+              "Fluconazole induced CYP2C9, accelerating phenytoin clearance",
+              "Fluconazole inhibited CYP2C9, reducing V_max so his fixed dosing rate approached or exceeded saturable elimination capacity",
+              "Fluconazole reduced phenytoin volume of distribution by 50%",
+              "Fluconazole increased renal glomerular filtration of unchanged phenytoin"
+            ],
+            "a": 1,
+            "why": "Fluconazole is a potent CYP2C9 and CYP2C19 inhibitor that reduces phenytoin's maximal metabolic capacity (V_max). Because phenytoin already operates near saturation at 14 mg/L, lowering V_max causes a steep, disproportionate surge in steady-state concentration and cerebellar toxicity.",
+            "cite": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: Because phenytoin time to steady state lengthens as R approaches V_max, checking a level 4 days after a dose increase frequently captures only 40–50% of the ultimate plateau—re-escalating on that premature level is a classic cause of iatrogenic phenytoin intoxication {1, 2}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Ludden TM. Nonlinear pharmacokinetics: clinical implications. *Clin Pharmacokinet*. 1991;20(6):429–446.",
+      "doi": "10.2165/00003088-199120060-00001",
+      "title": "Nonlinear Pharmacokinetics: Clinical Implications",
+      "source": "Clin Pharmacokinet · 1991"
+    },
+    {
+      "text": "Ludden TM, Allen JP, Valutsky WA, et al. Individualization of phenytoin dosage regimens. *Clin Pharmacol Ther*. 1977;21(3):287–293.",
+      "doi": "10.1002/cpt1977213287",
+      "title": "Individualization of Phenytoin Dosage Regimens",
+      "source": "Clin Pharmacol Ther · 1977"
+    },
+    {
+      "text": "Grasela TH Jr, Sheiner LB, Rambeck B, et al. Steady-state pharmacokinetics of phenytoin from routinely collected patient data. *Clin Pharmacokinet*. 1983;8(4):355–364.",
+      "doi": "10.2165/00003088-198308040-00006",
+      "title": "Steady-State Pharmacokinetics of Phenytoin From Routine Patient Data",
+      "source": "Clin Pharmacokinet · 1983"
+    },
+    {
+      "text": "Norberg A, Jones AW, Hahn RG, Gabrielsson JL. Role of variability in explaining ethanol pharmacokinetics: research and forensic applications. *Clin Pharmacokinet*. 2003;42(1):1–31.",
+      "doi": "10.2165/00003088-200342010-00001",
+      "title": "Role of Variability in Explaining Ethanol Pharmacokinetics",
+      "source": "Clin Pharmacokinet · 2003"
+    },
+    {
+      "text": "Büsker S, Jones AW, Hahn RG, et al. Population pharmacokinetics as a tool to reevaluate the complex disposition of ethanol in the fed and fasted states. *J Clin Pharmacol*. 2023;63(6):681–694.",
+      "doi": "10.1002/jcph.2205",
+      "title": "Population Pharmacokinetics of Ethanol in Fed and Fasted States",
+      "source": "J Clin Pharmacol · 2023"
+    }
+  ],
+  "glossary": {
+    "first-order": [
+      "First-order kinetics",
+      "Linear elimination process in which a constant fraction of drug is removed per unit time, with constant clearance and half-life.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "zero-order": [
+      "Zero-order kinetics",
+      "Saturated elimination process in which a constant absolute amount of drug is removed per unit time regardless of plasma concentration.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "michaelis-menten": [
+      "Michaelis-Menten kinetics",
+      "Saturable enzyme-mediated elimination model described by Rate = (V_max × C) / (K_m + C), transitioning from first-order to zero-order as C rises.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "vmax": [
+      "V_max",
+      "Maximum theoretical rate of enzymatic drug metabolism (e.g., mg/day) achieved at complete enzyme saturation.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "km": [
+      "K_m (Michaelis constant)",
+      "Plasma drug concentration at which the rate of saturable enzymatic elimination equals exactly 50% of V_max.",
+      "Pharmacy › Pharmacokinetics"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy pharmacokinetics monograph covering first-order, zero-order, and Michaelis-Menten nonlinear elimination, phenytoin TDM, and ethanol kinetics."
+    }
+  ]
+}

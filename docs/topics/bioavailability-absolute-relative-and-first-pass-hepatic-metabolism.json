@@ -1,0 +1,496 @@
+{
+  "title": "Bioavailability: absolute, relative, and first-pass hepatic metabolism",
+  "aliases": [
+    "Bioavailability",
+    "Absolute bioavailability",
+    "Relative bioavailability",
+    "First-pass metabolism",
+    "Presystemic extraction",
+    "F = Fa × Fg × Fh"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmacokinetics, pharmacodynamics and TDM"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Bioavailability|bioavailability]] (`F`) is the fraction of an administered drug dose that reaches the systemic circulation unchanged, together with the rate at which it enters circulation {1, 2}."
+        },
+        {
+          "p": "[[Absolute bioavailability|absolute-bioavailability]] compares an extravascular dose to an intravenous reference (`F_IV = 1`), whereas [[relative bioavailability|relative-bioavailability]] compares two extravascular formulations or routes without requiring an intravenous benchmark {1, 2}."
+        },
+        {
+          "p": "Oral bioavailability is governed sequentially by three multiplicative barriers—fraction absorbed across the gut wall (`Fₐ`), fraction escaping enterocyte metabolism (`F_g`), and fraction escaping [[first-pass hepatic metabolism|first-pass-metabolism]] (`F_h`)—such that ==`F = Fₐ × F_g × F_h`== {1, 3, 4}."
+        },
+        {
+          "p": "Understanding presystemic extraction is essential for safe IV-to-oral conversion, anticipating dramatic exposure spikes in cirrhosis or CYP3A4/P-gp inhibition, and choosing non-portal routes (sublingual, transdermal, inhaled) for high-extraction drugs {1, 3, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "Bioavailability & First-Pass",
+            "nodes": [
+              {
+                "t": "Absolute vs relative F",
+                "s": "definitions",
+                "c": [
+                  "F_abs vs IV (F = 1)",
+                  "F_rel: test vs reference",
+                  "Dose-normalized AUC ratio"
+                ]
+              },
+              {
+                "t": "Three oral barriers",
+                "s": "mechanisms",
+                "c": [
+                  "F = Fₐ × F_g × F_h",
+                  "Gut CYP3A4 & P-gp efflux",
+                  "Portal vein → liver E_H"
+                ]
+              },
+              {
+                "t": "High-extraction drugs",
+                "s": "first-pass",
+                "c": [
+                  "F_h = 1 − E_H",
+                  "Propranolol, morphine, NTG",
+                  "Large PO vs IV dose gap"
+                ]
+              },
+              {
+                "t": "Clinical modifiers",
+                "s": "modifiers",
+                "c": [
+                  "Cirrhosis shunting ↑↑ F",
+                  "Grapefruit inhibits gut 3A4",
+                  "Food alters dissolution/Q_H"
+                ]
+              },
+              {
+                "t": "Bypassing first-pass",
+                "s": "routes",
+                "c": [
+                  "Sublingual & buccal",
+                  "Transdermal & inhaled",
+                  "Rectal (~50% bypass)"
+                ]
+              },
+              {
+                "t": "IV-to-PO stewardship",
+                "s": "clinical",
+                "c": [
+                  "1:1 switch if F > 80%",
+                  "Divide IV dose by F",
+                  "Prodrugs need activation"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Absolute versus relative bioavailability",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Absolute bioavailability|absolute-bioavailability]] (`F` or `F_abs`):** Measures systemic availability of an extravascular route (oral, IM, SC, transdermal) against an intravenous dose (where `F_IV = 1` or 100%) using dose-normalized `AUC₀₋∞`: ==`F_abs = (AUC_extravasc / AUC_IV) × (Dose_IV / Dose_extravasc)`== {1, 2}.",
+            "**[[Relative bioavailability|relative-bioavailability]] (`F_rel`):** Compares one extravascular formulation (e.g., tablet or suspension) to a reference extravascular formulation (e.g., oral solution or brand tablet): ==`F_rel = (AUC_test / AUC_ref) × (Dose_ref / Dose_test)`== {2}.",
+            "**Key distinction:** `F_abs` is always ≤ 1 (0–100%), whereas `F_rel` can exceed 100% if the test formulation is better absorbed than the reference formulation.",
+            "**Salt factor (`S`):** When comparing a prodrug or salt form (e.g., aminophylline vs theophylline, `S = 0.8`), multiply dose by `S` so only active moiety doses are compared (`Active amount = S × F × Dose`)."
+          ]
+        },
+        {
+          "ul": [
+            "**Step 1 formula check:** If a 200 mg oral dose yields `AUC = 40 mg·h/L` and a 50 mg IV dose yields `AUC = 25 mg·h/L`, then `F_abs = (40 / 25) × (50 / 200) = 1.6 × 0.25 = 0.4` (40%)."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanisms",
+      "title": "Sequential barriers to oral bioavailability",
+      "blocks": [
+        {
+          "ul": [
+            "**Multiplicative bioavailability model:** Total oral bioavailability is the product of three sequential survival fractions: ==`F = Fₐ × F_g × F_h`== {3, 4}.",
+            "**1. Fraction absorbed (`Fₐ`):** Fraction of the oral dose that dissolves in gastrointestinal fluids, survives luminal acid/enzymes, and crosses the apical enterocyte membrane into the gut wall {3}.",
+            [
+              "Limited by poor aqueous solubility (BCS Class II/IV), poor membrane permeability (BCS Class III/IV), gastric acid degradation (e.g., penicillin G), or chelation (e.g., fluoroquinolones or tetracyclines with divalent cations Ca²⁺, Mg²⁺, Fe²⁺, Al³⁺)."
+            ],
+            "**2. Gut-wall availability (`F_g`):** Fraction escaping presystemic metabolism and active efflux inside enterocytes before entering the portal vein {3, 4}.",
+            [
+              "**Enterocyte [[CYP3A4|cyp3a4]]** accounts for ~80% of small-intestinal CYP content and extensively metabolizes substrates such as midazolam, cyclosporine, tacrolimus, felodipine, and simvastatin {3, 4}.",
+              "**Apical [[P-glycoprotein|p-gp]] (ABCB1)** actively pumps absorbed drug back into the intestinal lumen, increasing repeated exposure to enterocyte CYP3A4 {3}."
+            ],
+            "**3. Hepatic availability (`F_h`):** Fraction escaping [[first-pass hepatic metabolism|first-pass-metabolism]] during initial transit from the portal vein through hepatic sinusoids to the hepatic veins {1, 5}.",
+            [
+              "Mathematically: ==`F_h = 1 − E_H`==, where `E_H` is the hepatic extraction ratio (`CL_H / Q_H`) {1, 2, 5}."
+            ]
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 220\" width=\"600\" role=\"img\" aria-label=\"Sequential presystemic barriers showing oral dose passing through gut lumen Fa, enterocyte Fg, and liver Fh into systemic circulation\"><rect x=\"18\" y=\"62\" width=\"92\" height=\"64\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.12\" stroke=\"#2563eb\" stroke-width=\"1.6\" data-tip=\"**Oral dose (100%):** Must disintegrate and dissolve in GI fluids before absorption.\"/><text x=\"64\" y=\"90\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Oral Dose</text><text x=\"64\" y=\"108\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"10\">100% in lumen</text><path d=\"M 110 94 L 146 94\" stroke=\"currentColor\" stroke-width=\"1.8\"/><polygon points=\"150,94 142,89 142,99\" fill=\"currentColor\"/><text x=\"130\" y=\"84\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Fa</text><rect x=\"152\" y=\"52\" width=\"118\" height=\"84\" rx=\"8\" fill=\"#0891b2\" fill-opacity=\"0.12\" stroke=\"#0891b2\" stroke-width=\"1.6\" data-tip=\"**Enterocyte barrier (Fg):** Intestinal CYP3A4 metabolism and apical P-gp efflux reduce drug entering the portal vein.\"/><text x=\"211\" y=\"78\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Enterocyte</text><text x=\"211\" y=\"96\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Gut CYP3A4</text><text x=\"211\" y=\"112\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">P-gp efflux</text><text x=\"211\" y=\"128\" text-anchor=\"middle\" fill=\"#0891b2\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Survives: Fg</text><path d=\"M 270 94 L 310 94\" stroke=\"currentColor\" stroke-width=\"1.8\"/><polygon points=\"314,94 306,89 306,99\" fill=\"currentColor\"/><text x=\"292\" y=\"84\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Portal vein</text><rect x=\"316\" y=\"52\" width=\"124\" height=\"84\" rx=\"8\" fill=\"#ea580c\" fill-opacity=\"0.14\" stroke=\"#ea580c\" stroke-width=\"1.6\" data-tip=\"**Hepatic first-pass (Fh = 1 - EH):** High-extraction drugs lose > 70% of oral dose before reaching systemic circulation.\"/><text x=\"378\" y=\"78\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Liver</text><text x=\"378\" y=\"96\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Hepatic CYPs &amp; UGTs</text><text x=\"378\" y=\"112\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Biliary excretion</text><text x=\"378\" y=\"128\" text-anchor=\"middle\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"9.5\" font-weight=\"700\">Fh = 1 − EH</text><path d=\"M 440 94 L 474 94\" stroke=\"currentColor\" stroke-width=\"1.8\"/><polygon points=\"478,94 470,89 470,99\" fill=\"currentColor\"/><rect x=\"480\" y=\"62\" width=\"104\" height=\"64\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.14\" stroke=\"#16a34a\" stroke-width=\"1.6\" data-tip=\"**Systemic availability:** Total oral bioavailability equals the product F = Fa × Fg × Fh.\"/><text x=\"532\" y=\"88\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"700\">Systemic</text><text x=\"532\" y=\"104\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10\">Circulation</text><text x=\"532\" y=\"119\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">F = Fa × Fg × Fh</text><path d=\"M 64 126 L 64 166\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/><text x=\"64\" y=\"180\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9\">Unabsorbed</text><text x=\"64\" y=\"192\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9\">in feces (1−Fa)</text><path d=\"M 211 136 L 211 166\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/><text x=\"211\" y=\"180\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9\">Gut loss</text><text x=\"211\" y=\"192\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9\">(1−Fg)</text><path d=\"M 378 136 L 378 166\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/><text x=\"378\" y=\"180\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9\">Hepatic loss</text><text x=\"378\" y=\"192\" text-anchor=\"middle\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"9\">(EH)</text></svg>",
+            "caption": "Sequential presystemic extraction cascade for an oral drug. Even with complete absorption (Fₐ = 1), extensive intestinal (1 − F_g) or hepatic (E_H) extraction produces low systemic bioavailability {1, 3, 4}.",
+            "credit": "Original DrIslam diagram",
+            "hint": "Hover or tap each barrier box to inspect presystemic loss mechanisms"
+          }
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Complete absorption does NOT guarantee high bioavailability. Propranolol and morphine are > 90% absorbed across the intestinal mucosa (Fₐ > 0.9), yet their oral bioavailability is only ~25–35% because the liver extracts most of the dose on first pass {1}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-pass",
+      "title": "First-pass hepatic metabolism and high-extraction drugs",
+      "blocks": [
+        {
+          "ul": [
+            "**Maximum theoretical oral bioavailability (`F_max`):** When absorption and gut-wall survival are complete (`Fₐ = F_g = 1`), `F_max = 1 − E_H = 1 − (CL_H / Q_H)` {1, 2, 5}.",
+            "**Large oral-to-IV dose discrepancy:** High hepatic extraction ratio drugs (`E_H > 0.7`) require substantially higher oral than intravenous doses to achieve equivalent systemic exposure (e.g., oral morphine 30 mg ≈ IV morphine 10 mg; oral propranolol 40–80 mg vs IV 1–3 mg) {1}.",
+            "**Saturation of first-pass metabolism:** For drugs like propranolol, verapamil, or hydralazine, higher single oral doses can transiently saturate hepatic enzymes during portal transit, causing ==supraproportional increases in oral bioavailability== and AUC {1}."
+          ]
+        },
+        {
+          "table": {
+            "title": "Prototype drugs with high first-pass metabolism and clinical dosing impact",
+            "label": "Drug",
+            "cols": [
+              "Typical oral F",
+              "Primary presystemic site",
+              "Clinical pharmacy implication"
+            ],
+            "rows": [
+              {
+                "label": "Nitroglycerin",
+                "cells": [
+                  "< 1–5%",
+                  "Hepatic glutathione-organic nitrate reductase",
+                  "Oral immediate-release ineffective; administer **sublingually, IV, or transdermally** {1}"
+                ]
+              },
+              {
+                "label": "Lidocaine",
+                "cells": [
+                  "~35% (high toxic metabolite load)",
+                  "Hepatic CYP1A2 / CYP3A4",
+                  "Not given orally for arrhythmias due to variable F and CNS-toxic metabolites (MEGX/GX); give **IV** {1}"
+                ]
+              },
+              {
+                "label": "Propranolol",
+                "cells": [
+                  "~25–30%",
+                  "Hepatic CYP2D6 / CYP1A2 / UGT",
+                  "Oral dose is 10–40× IV dose; bioavailability rises sharply in cirrhosis or with food-increased portal flow {1}"
+                ]
+              },
+              {
+                "label": "Morphine",
+                "cells": [
+                  "~25–35%",
+                  "Hepatic UGT2B7 glucuronidation",
+                  "Standard equianalgesic ratio is **3:1 oral-to-IV** (e.g., 30 mg PO ≈ 10 mg IV) {1}"
+                ]
+              },
+              {
+                "label": "Midazolam / Felodipine",
+                "cells": [
+                  "~30–40% / ~15%",
+                  "Both **intestinal (F_g)** and **hepatic (F_h)** CYP3A4 {4}",
+                  "Grapefruit juice inhibits intestinal CYP3A4 and can multiply oral AUC 2–5× {3, 4}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              3,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "modifiers",
+      "title": "Disease, food, and drug-interaction modifiers of bioavailability",
+      "blocks": [
+        {
+          "ul": [
+            "**Cirrhosis and portosystemic shunting:** Intrahepatic and extrahepatic shunts allow portal blood to bypass functional hepatocytes, causing `E_H` to fall and `F_h = 1 − E_H` to surge dramatically. For a drug with `E_H = 0.9` (`F = 0.1`), reducing `E_H` to `0.5` (`F = 0.5`) ==quintuples oral exposure==—requiring aggressive oral dose reductions for propranolol, carvedilol, morphine, and midazolam {1, 5}.",
+            "**Intestinal CYP3A4 inhibition (grapefruit juice):** Furanocoumarins in grapefruit juice irreversibly inhibit ==enterocyte CYP3A4== without substantially inhibiting hepatic CYP3A4, selectively increasing `F_g` of oral substrates (e.g., felodipine, simvastatin, oral midazolam) while leaving IV clearance essentially unchanged {3, 4}.",
+            "**Food effects:** High-fat meals increase splanchnic blood flow (`Q_H`), transiently reducing hepatic extraction of high-`E_H` drugs (e.g., propranolol, metoprolol), and enhance bile-salt solubilization of lipophilic drugs (e.g., rivaroxaban 15–20 mg, posaconazole) {1}.",
+            "**Prodrugs:** First-pass metabolism is ==beneficial== for prodrugs requiring hepatic bioactivation (e.g., enalapril → enalaprilat, clopidogrel → active thiol, codeine → morphine via CYP2D6); severe hepatic impairment or enzyme inhibition reduces efficacy rather than causing parent-drug toxicity."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "When switching a patient with decompensated cirrhosis from IV to oral opioids or beta-blockers, remember that portosystemic shunting eliminates the protective first-pass barrier—standard 3:1 oral-to-IV morphine ratios can cause severe oversedation and respiratory depression {1, 5}."
+          }
+        },
+        {
+          "ul": [
+            "**Board nuance (intestinal vs hepatic CYP3A4):** IV midazolam clearance reflects hepatic CYP3A4 alone, whereas oral midazolam clearance (`CL/F`) reflects both gut and hepatic CYP3A4. Grapefruit juice raises oral midazolam AUC markedly while barely changing IV midazolam AUC {4}."
+          ],
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "routes",
+      "title": "Bypassing first-pass metabolism via alternative routes",
+      "blocks": [
+        {
+          "ul": [
+            "**Sublingual and buccal routes:** Venous drainage enters the superior vena cava directly, bypassing both enterocyte and hepatic first-pass metabolism (e.g., sublingual nitroglycerin, buprenorphine, fentanyl lozenges) {1}.",
+            "**Transdermal and inhaled routes:** Deliver drug directly into systemic or pulmonary circulation without portal transit (e.g., nitroglycerin patches, fentanyl patches, inhaled corticosteroids/bronchodilators) {1}.",
+            "**Rectal route:** Inferior and middle hemorrhoidal veins drain into the inferior vena cava (bypassing the liver), whereas the superior hemorrhoidal vein drains into the portal vein—yielding ==partial (~50%) first-pass bypass== with variable absorption depending on suppository placement {1}.",
+            "**Intravenous route:** Achieves 100% bioavailability (`F = 1`) instantaneously by definition {2}."
+          ]
+        },
+        {
+          "ul": [
+            "**CK management pearl:** A patient with acute angina receives sublingual nitroglycerin rather than an oral tablet because sublingual venous drainage bypasses extensive hepatic nitrate reductase first-pass clearance (`F_oral < 5%`) {1}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical pharmacy: IV-to-oral conversion and stewardship",
+      "blocks": [
+        {
+          "ul": [
+            "**High-bioavailability 1:1 IV-to-PO switches (`F > 80–90%`):** Fluoroquinolones (levofloxacin, moxifloxacin), linezolid, metronidazole, fluconazole, voriconazole, doxycycline, and clindamycin achieve near-identical systemic exposure orally, enabling early antimicrobial stewardship conversion once the GI tract is functional.",
+            "**Low-to-moderate bioavailability conversions:** Convert using `Dose_PO = Dose_IV / F` (accounting for salt factor `S`). For example, oral furosemide (`F ≈ 0.5`, range 0.1–0.9) typically requires ==2× the IV dose== (e.g., 40 mg IV ≈ 80 mg PO), whereas oral torsemide or bumetanide (`F ≈ 0.8–0.9`) converts near 1:1.",
+            "**Enteral feeding tube and chelation traps:** Separate fluoroquinolones, tetracyclines, and levothyroxine by ≥ 2–4 hours from polyvalent cations (calcium, iron, magnesium, sucralfate, tube feeds) to avoid precipitous drops in `Fₐ`."
+          ]
+        },
+        {
+          "ul": [
+            "**Intern conversion check:** Before converting IV levofloxacin or linezolid to PO, verify the patient has a functioning gut (no ileus, high-output NG suction, or severe malabsorption) and is not receiving concurrent cation-containing antacids or iron with fluoroquinolones."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Resident diuretic conversion:** In hospitalized heart failure with bowel wall edema, oral furosemide bioavailability becomes erratic; switching to torsemide or bumetanide (higher, more consistent `F ≈ 80%`) reduces readmissions from diuretic failure."
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call alert:** Never convert an IV beta-blocker or IV opioid 1:1 to oral—or vice versa! Giving 30 mg IV morphine instead of 30 mg PO morphine (3× overdose due to bypassed first-pass) is a classic high-alert medication error {1}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "High-alert safety check: Oral-to-IV and IV-to-oral conversions for high first-pass drugs (morphine, hydromorphone, propranolol, verapamil, labetalol) require explicit equianalgesic or bioavailability adjustment—never transcribe the same milligram dose across routes {1}."
+          }
+        },
+        {
+          "ul": [
+            "**Consultant clinical pharmacology:** In patients receiving strong dual CYP3A4/P-gp inhibitors (e.g., ritonavir, itraconazole) alongside drugs with low `F_g × F_h` (e.g., oral midazolam, simvastatin, tacrolimus), presystemic inhibition multiplies AUC far more than systemic clearance reduction alone—often requiring 50–90% dose reduction or contraindication {3, 4}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Absolute bioavailability (F_abs) equation",
+                "`(AUC_non-IV / AUC_IV) × (Dose_IV / Dose_non-IV)`; always ≤ 1 {1, 2}"
+              ],
+              [
+                "Relative bioavailability (F_rel) equation",
+                "`(AUC_test / AUC_ref) × (Dose_ref / Dose_test)`; can exceed 100% {2}"
+              ],
+              [
+                "Sequential oral bioavailability product",
+                "`F = Fₐ × F_g × F_h`, where `F_h = 1 − E_H` {1, 3, 4}"
+              ],
+              [
+                "Effect of cirrhosis / portosystemic shunting on high-E_H oral drugs",
+                "Dramatic ↑ in F and oral AUC (e.g., propranolol, morphine, midazolam) {1, 5}"
+              ],
+              [
+                "Mechanism of grapefruit juice interaction with felodipine / midazolam",
+                "Irreversible inhibition of enterocyte CYP3A4 (↑ F_g) with minimal IV effect {3, 4}"
+              ],
+              [
+                "Routes that bypass hepatic first-pass metabolism",
+                "IV, sublingual/buccal, transdermal, inhaled; rectal bypasses ~50% {1}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^`F = Fₐ × F_g × F_h`^^; a drug with complete gut absorption (`Fₐ = 1`) still has low oral bioavailability if `E_H` is high (`F_h = 1 − E_H`) {1, 3}.",
+            "^^Absolute bioavailability always uses IV as the reference (`F = 1`)^^; relative bioavailability compares two non-IV dosage forms {2}.",
+            "^^Portosystemic shunting in cirrhosis disproportionately elevates oral exposure of high-extraction drugs^^ (propranolol, morphine, carvedilol, verapamil) {1, 5}.",
+            "^^Enterocyte CYP3A4 + P-gp efflux act synergistically^^ to lower `F_g`; grapefruit juice selectively inhibits intestinal CYP3A4 {3, 4}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A new oral drug is administered as a 100 mg IV bolus yielding an AUC₀₋∞ of 50 mg·h/L, and in a crossover period as a 250 mg oral tablet yielding an AUC₀₋∞ of 45 mg·h/L. What is the absolute oral bioavailability (F) of the tablet?",
+            "options": [
+              "18%",
+              "36%",
+              "45%",
+              "90%"
+            ],
+            "a": 1,
+            "why": "F_abs = (AUC_PO / AUC_IV) × (Dose_IV / Dose_PO) = (45 / 50) × (100 / 250) = 0.9 × 0.4 = 0.36 (36%).",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "An oral drug is 100% absorbed from the gut lumen (Fₐ = 1) with negligible enterocyte metabolism (F_g = 1), and has a hepatic extraction ratio (E_H) of 0.8 in healthy adults. If a patient develops cirrhosis with portosystemic shunting that lowers E_H to 0.4, by what factor will oral bioavailability (F) increase?",
+            "options": [
+              "1.5-fold",
+              "2-fold",
+              "3-fold",
+              "5-fold"
+            ],
+            "a": 2,
+            "why": "Using F_h = 1 − E_H, baseline F = 1 − 0.8 = 0.2 (20%). With E_H reduced to 0.4, F increases to 1 − 0.4 = 0.6 (60%), which is a 3-fold increase in oral bioavailability (0.6 / 0.2 = 3).",
+            "cite": [
+              1,
+              5
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: Because oral AUC = (Fₐ × F_g × F_h × Dose) / CL_H, for a high-extraction drug in cirrhosis, oral exposure increases from BOTH increased bioavailability (↑ F_h) and reduced hepatic clearance (↓ CL_H)—producing a multiplicative surge in steady-state concentration {1, 5}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Pond SM, Tozer TN. First-pass elimination: basic concepts and clinical consequences. *Clin Pharmacokinet*. 1984;9(1):1–25.",
+      "doi": "10.2165/00003088-198409010-00001",
+      "title": "First-Pass Elimination: Basic Concepts and Clinical Consequences",
+      "source": "Clin Pharmacokinet · 1984"
+    },
+    {
+      "text": "Rowland M. Influence of route of administration on drug availability. *J Pharm Sci*. 1972;61(1):70–74.",
+      "doi": "10.1002/jps.2600610111",
+      "title": "Influence of Route of Administration on Drug Availability",
+      "source": "J Pharm Sci · 1972"
+    },
+    {
+      "text": "Thummel KE, Kunze KL, Shen DD. Enzyme-catalyzed processes of first-pass hepatic and intestinal drug extraction. *Adv Drug Deliv Rev*. 1997;27(2–3):99–127.",
+      "doi": "10.1016/S0169-409X(97)00039-2",
+      "title": "Enzyme-Catalyzed Processes of First-Pass Hepatic and Intestinal Drug Extraction",
+      "source": "Adv Drug Deliv Rev · 1997"
+    },
+    {
+      "text": "Thummel KE, O'Shea D, Paine MF, et al. Oral first-pass elimination of midazolam involves both gastrointestinal and hepatic CYP3A-mediated metabolism. *Clin Pharmacol Ther*. 1996;59(5):491–502.",
+      "doi": "10.1016/S0009-9236(96)90177-0",
+      "title": "Oral First-Pass Elimination of Midazolam by Gut and Hepatic CYP3A",
+      "source": "Clin Pharmacol Ther · 1996"
+    },
+    {
+      "text": "Wilkinson GR, Shand DG. A physiological approach to hepatic drug clearance. *Clin Pharmacol Ther*. 1975;18(4):377–390.",
+      "doi": "10.1002/cpt1975184377",
+      "title": "A Physiological Approach to Hepatic Drug Clearance",
+      "source": "Clin Pharmacol Ther · 1975"
+    }
+  ],
+  "glossary": {
+    "bioavailability": [
+      "Bioavailability (F)",
+      "Fraction and rate at which an administered drug reaches the systemic circulation in unchanged active form.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "absolute-bioavailability": [
+      "Absolute bioavailability",
+      "Systemic availability of an extravascular drug dose relative to an intravenous reference dose (F_IV = 1).",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "relative-bioavailability": [
+      "Relative bioavailability",
+      "Systemic availability of a test extravascular formulation relative to a reference extravascular formulation.",
+      "Pharmacy › Biopharmaceutics"
+    ],
+    "first-pass-metabolism": [
+      "First-pass hepatic metabolism",
+      "Presystemic extraction of an orally absorbed drug by the liver during portal transit prior to reaching systemic circulation.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "cyp3a4": [
+      "CYP3A4",
+      "Cytochrome P450 3A4, the predominant drug-metabolizing enzyme in both human enterocytes and hepatocytes.",
+      "Pharmacy › Drug Metabolism"
+    ],
+    "p-gp": [
+      "P-glycoprotein (P-gp / ABCB1)",
+      "ATP-dependent apical efflux transporter in enterocytes that pumps absorbed xenobiotics back into the gut lumen.",
+      "Pharmacy › Drug Transporters"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy pharmacokinetics monograph covering absolute and relative bioavailability, F = Fa × Fg × Fh, first-pass hepatic extraction, and IV-to-PO conversion."
+    }
+  ]
+}

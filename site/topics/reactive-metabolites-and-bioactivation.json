@@ -1,0 +1,1554 @@
+{
+ "title": "Reactive metabolites and bioactivation",
+ "category": [
+  "Pharmacy",
+  "Medicinal chemistry"
+ ],
+ "aliases": [
+  "reactive metabolites",
+  "bioactivation",
+  "structural alerts",
+  "NAPQI",
+  "toxic metabolites"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Most drugs are made safer by metabolism, because it turns them into water-soluble products that are excreted. In a few cases the enzymes make a chemically reactive intermediate. This is called bioactivation. These electrophiles can bind to proteins and DNA {1, 7, 8}."
+    },
+    {
+     "p": "Reactive metabolites are the link between a lipophilic drug and several harms: direct liver necrosis (acetaminophen), immune reactions (halothane hepatitis, hypersensitivity), blood toxicity, genotoxicity, and irreversible inactivation of CYP enzymes {1, 7, 8}."
+    },
+    {
+     "p": "The body protects itself with glutathione and other detoxifying enzymes. Harm happens when formation outruns detoxification, for example in overdose, after glutathione depletion, or with enzyme induction."
+    },
+    {
+     "p": "Medicinal chemists look for structural alerts and trapping assays to design out bioactivation. Pharmacists need the concepts to explain overdose antidotes, dose limits, interactions and idiosyncratic reactions."
+    },
+    {
+     "mindmap": {
+      "root": "Reactive metabolites",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Electrophiles from metabolism",
+         "Bioactivation vs detoxification"
+        ]
+       },
+       {
+        "t": "Formation",
+        "s": "formation",
+        "c": [
+         "CYP450 oxidation",
+         "Acyl glucuronides, nitroso, quinones"
+        ]
+       },
+       {
+        "t": "Detoxification",
+        "s": "detox",
+        "c": [
+         "Glutathione conjugation",
+         "Epoxide hydrolase, UGT, NQO1"
+        ]
+       },
+       {
+        "t": "Toxicity",
+        "s": "toxicity",
+        "c": [
+         "Direct, immune, genotoxic",
+         "Enzyme inactivation"
+        ]
+       },
+       {
+        "t": "Examples",
+        "s": "examples",
+        "c": [
+         "Acetaminophen, halothane",
+         "Cyclophosphamide, dapsone"
+        ]
+       },
+       {
+        "t": "Drug design",
+        "s": "design",
+        "c": [
+         "Structural alerts",
+         "Trapping assays, dose, logP"
+        ]
+       },
+       {
+        "t": "Clinical use",
+        "s": "clinical",
+        "c": [
+         "Counselling, monitoring",
+         "Antidotes: NAC, mesna"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Overdose and hypersensitivity",
+         "Stop drug, antidote"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Bioactivation:** metabolic conversion of a drug to a more reactive or more toxic species",
+      "**Reactive metabolite:** a short-lived, usually electrophilic product that reacts with nucleophiles in cells {1}",
+      "**Nucleophiles in the cell**",
+      [
+       "Thiols (cysteine, glutathione)",
+       "Amines (lysine)",
+       "DNA bases"
+      ],
+      "**Electrophile types**",
+      [
+       "Epoxides and arene oxides",
+       "Quinones and quinone imines",
+       "Nitrenium and iminium ions",
+       "Acyl halides and acyl glucuronides",
+       "Michael acceptors (alpha,beta-unsaturated carbonyls)"
+      ],
+      "**Covalent adduct:** a drug-derived group stuck to a protein, which can damage it or trigger an immune response {5}",
+      "**Structural alert:** a chemical group that is often bioactivated, such as an unsubstituted aniline, thiophene, furan or hydrazine {2, 4}",
+      "**Bioactivation is not always bad:** prodrugs are activated on purpose, e.g. clopidogrel, codeine, cyclophosphamide"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Electrophile means electron-loving. Cells defend with nucleophiles such as glutathione; reactive metabolites that win the race bind proteins."
+     }
+    }
+   ]
+  },
+  {
+   "id": "formation",
+   "title": "How reactive metabolites form",
+   "blocks": [
+    {
+     "h": "Phase I oxidation"
+    },
+    {
+     "ul": [
+      "**CYP450 oxidation** is the main route {7}",
+      "**Aromatic rings** form epoxides, then arene oxides or quinones",
+      "**Aromatic amines** form hydroxylamines and nitroso compounds",
+      "**Thiophenes and furans** form S-oxides or epoxides that open to reactive species",
+      "**Hydrazines** form radicals and reactive acylating species",
+      "**Halogenated hydrocarbons** form acyl halides, e.g. halothane to trifluoroacetyl chloride",
+      "**Tertiary amines and alkylamines** form iminium ions"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Phase II conjugation can also activate"
+    },
+    {
+     "ul": [
+      "**Acyl glucuronides** from carboxylic acids can bind proteins",
+      "**Sulfation** of benzylic alcohols can make reactive sulfate esters",
+      "**Peroxidases and myeloperoxidase** in white cells can oxidize drugs such as clozapine"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Fate of a bioactivated drug",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Lipophilic drug"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Phase I oxidation (CYP450)"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "warn",
+        "t": "Reactive electrophile",
+        "items": [
+         "Epoxide, quinone, acyl halide"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Detoxification keeps up?",
+        "s": "detox"
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 1,
+        "k": "ok",
+        "t": "Safe excretion",
+        "items": [
+         "Glutathione conjugate",
+         "Mercapturic acid in urine"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "Binds macromolecules",
+        "items": [
+         "Proteins, DNA, enzymes",
+         "Oxidative stress"
+        ],
+        "s": "toxicity"
+       },
+       {
+        "id": "g",
+        "r": 6,
+        "c": 3,
+        "k": "warn",
+        "t": "Injury",
+        "items": [
+         "Necrosis, immune reaction",
+         "Mutation, enzyme loss"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       1,
+       7,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "detox",
+   "title": "Detoxification",
+   "blocks": [
+    {
+     "ul": [
+      "**Glutathione (GSH) conjugation**",
+      [
+       "Glutathione S-transferases attach GSH to electrophiles {12}",
+       "Product is processed to a mercapturic acid and excreted"
+      ],
+      "**Epoxide hydrolase:** converts epoxides to dihydrodiols",
+      "**UGT and sulfotransferases:** conjugate hydroxylated metabolites",
+      "**NQO1 (quinone reductase):** reduces quinones to hydroquinones without redox cycling",
+      "**Aldehyde dehydrogenase:** clears aldehydes",
+      "**Antioxidant enzymes:** superoxide dismutase, catalase, glutathione peroxidase"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Why detoxification can fail"
+    },
+    {
+     "ul": [
+      "**High dose or overdose:** GSH is used up",
+      "**Fasting, malnutrition, chronic alcohol use:** low GSH stores",
+      "**Enzyme induction:** more reactive metabolite per dose, e.g. CYP2E1 induction by ethanol or isoniazid",
+      "**Genetic variants** in GST, NAT2 or UGT {8}",
+      "**Liver disease and co-medications** that compete for the same pathways"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toxicity",
+   "title": "Mechanisms of toxicity",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "How it causes harm",
+       "Typical example"
+      ],
+      "rows": [
+       {
+        "label": "Direct covalent binding",
+        "cells": [
+         "Adducts on mitochondrial and cellular proteins; GSH depletion; necrosis",
+         "Acetaminophen (NAPQI) {9, 10}"
+        ]
+       },
+       {
+        "label": "Immune (hapten) reaction",
+        "cells": [
+         "Modified protein is seen as foreign; T-cell or antibody response",
+         "Halothane hepatitis; sulfamethoxazole hypersensitivity {8}"
+        ]
+       },
+       {
+        "label": "HLA-linked reactions",
+        "cells": [
+         "Specific HLA allele presents drug or altered peptide",
+         "Abacavir with HLA-B∗57:01; carbamazepine with HLA-B∗15:02 {17, 18}"
+        ]
+       },
+       {
+        "label": "Mechanism-based enzyme inactivation",
+        "cells": [
+         "Reactive metabolite binds the CYP enzyme and destroys it",
+         "Clarithromycin, erythromycin, paroxetine {15}"
+        ]
+       },
+       {
+        "label": "Genotoxicity",
+        "cells": [
+         "DNA adducts; mutations",
+         "Aflatoxin B1; benzene metabolites"
+        ]
+       },
+       {
+        "label": "Oxidative stress and redox cycling",
+        "cells": [
+         "Quinones generate reactive oxygen species",
+         "Quinone metabolites, e.g. of some NSAIDs and amodiaquine {11}"
+        ]
+       },
+       {
+        "label": "Mitochondrial injury",
+        "cells": [
+         "Metabolite inhibits respiration or beta-oxidation",
+         "Valproate metabolites (with carnitine loss)"
+        ]
+       }
+      ],
+      "label": "Mechanism",
+      "cite": [
+       8,
+       9,
+       10,
+       11,
+       15,
+       17,
+       18
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "ul": [
+      "**Dose-dependent and predictable:** acetaminophen overdose; reproducible in animals",
+      "**Idiosyncratic:** rare, unpredictable, not obviously dose-related at first sight, but risk still rises with daily dose {13, 14}",
+      "**Rule of two:** daily dose of 100 mg or more plus high lipophilicity (logP 3 or more) carries more risk of liver injury {14}",
+      "**Low daily doses** limit the amount of reactive metabolite and are less often implicated {13}",
+      "**Not every immune reaction needs a reactive metabolite:** abacavir works through HLA-B∗57:01 and altered peptide presentation {17}"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Idiosyncratic is not the same as random. High daily dose and high lipophilicity raise the odds, so be extra careful with large-dose lipophilic drugs."
+     }
+    }
+   ]
+  },
+  {
+   "id": "examples",
+   "title": "Key examples",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Reactive intermediate",
+       "Consequence and pharmacist angle"
+      ],
+      "rows": [
+       {
+        "label": "Acetaminophen",
+        "cells": [
+         "NAPQI (CYP2E1, 1A2, 3A4)",
+         "Centrilobular liver necrosis in overdose; N-acetylcysteine replaces GSH {9, 10, 20}"
+        ]
+       },
+       {
+        "label": "Cyclophosphamide",
+        "cells": [
+         "Acrolein (with phosphoramide mustard)",
+         "Haemorrhagic cystitis; mesna binds acrolein; hydration"
+        ]
+       },
+       {
+        "label": "Ifosfamide",
+        "cells": [
+         "Chloroacetaldehyde",
+         "Neurotoxicity and nephrotoxicity; mesna for bladder"
+        ]
+       },
+       {
+        "label": "Dapsone",
+        "cells": [
+         "Hydroxylamine metabolite",
+         "Methemoglobinaemia and haemolysis (check G6PD)"
+        ]
+       },
+       {
+        "label": "Sulfamethoxazole",
+        "cells": [
+         "Hydroxylamine and nitroso metabolites",
+         "Hypersensitivity, rash; avoid again after a reaction"
+        ]
+       },
+       {
+        "label": "Halothane",
+        "cells": [
+         "Trifluoroacetyl chloride (CYP2E1)",
+         "Immune-mediated hepatitis on re-exposure"
+        ]
+       },
+       {
+        "label": "Isoniazid",
+        "cells": [
+         "Acetylhydrazine, hydrazine (slow acetylators at risk)",
+         "Hepatotoxicity; monitor liver enzymes"
+        ]
+       },
+       {
+        "label": "Valproate",
+        "cells": [
+         "4-ene and 2,4-diene metabolites",
+         "Liver injury, especially young children and POLG disease"
+        ]
+       },
+       {
+        "label": "Felbamate",
+        "cells": [
+         "Atropaldehyde",
+         "Aplastic anaemia and liver failure; restricted use"
+        ]
+       },
+       {
+        "label": "Carbamazepine and phenytoin",
+        "cells": [
+         "Arene oxide or epoxide",
+         "SJS/TEN and DRESS; HLA-B∗15:02 testing in at-risk ancestry; cross-reactivity among aromatic anticonvulsants"
+        ]
+       },
+       {
+        "label": "Clozapine",
+        "cells": [
+         "Nitrenium ion (proposed)",
+         "Neutropenia and agranulocytosis; follow ANC monitoring"
+        ]
+       },
+       {
+        "label": "Troglitazone, nefazodone",
+        "cells": [
+         "Quinone and quinone-imine metabolites (proposed)",
+         "Withdrawn or limited because of liver injury"
+        ]
+       },
+       {
+        "label": "Clopidogrel",
+        "cells": [
+         "Thiol active metabolite (intended)",
+         "CYP2C19 loss-of-function lowers activation"
+        ]
+       }
+      ],
+      "label": "Drug",
+      "cite": [
+       1,
+       7,
+       8,
+       9,
+       10,
+       20
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "ul": [
+      "**Aflatoxin B1:** CYP-formed epoxide forms DNA adducts and links to liver cancer",
+      "**Benzene:** metabolites such as hydroquinone and benzoquinone damage bone marrow",
+      "**Mechanism-based CYP inactivators:** clarithromycin, erythromycin, diltiazem, verapamil, paroxetine, ritonavir; effects last days after stopping because new enzyme must be made {15}"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "design",
+   "title": "Detection and drug design",
+   "blocks": [
+    {
+     "h": "Structural alerts and mitigation {2, 3, 4}"
+    },
+    {
+     "ul": [
+      "**Alerts to avoid or block**",
+      [
+       "Unsubstituted aniline",
+       "Thiophene, furan",
+       "Hydrazine, nitroaromatic",
+       "Catechol or hydroquinone",
+       "Terminal alkyne, methylenedioxyphenyl"
+      ],
+      "**Design fixes**",
+      [
+       "Block the site of metabolism (e.g. fluorine or methyl)",
+       "Replace the ring with a bioisostere",
+       "Lower lipophilicity (logP)",
+       "Lower the dose by increasing potency",
+       "Add a safer, alternative clearance route"
+      ]
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Laboratory detection"
+    },
+    {
+     "ul": [
+      "**GSH trapping:** microsomes + NADPH + GSH, then LC-MS/MS to find adducts",
+      "**Cyanide trapping:** catches iminium ions",
+      "**Methoxylamine or semicarbazide trapping:** catches aldehydes",
+      "**Radiolabel covalent binding:** how much drug sticks to protein {5}",
+      "**Time-dependent CYP inhibition (IC50 shift):** flags mechanism-based inhibitors {15}",
+      "**MIST principle:** human metabolites above about 10% of drug-related exposure need safety coverage {16}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Candidate with a structural alert",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Lead compound with alert"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "GSH trapping and covalent binding"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "ok",
+        "t": "Negative or low",
+        "items": [
+         "Check dose and logP",
+         "Proceed with monitoring"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "Adducts found: can the site be blocked?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Redesign",
+        "items": [
+         "Block site or swap ring",
+         "Lower logP"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "q",
+        "t": "Low dose and clear benefit?"
+       },
+       {
+        "id": "i",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Advance with caution",
+        "items": [
+         "Alternative clearance",
+         "Liver monitoring plan"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 3,
+        "k": "stop",
+        "t": "Stop or restrict",
+        "items": [
+         "Weigh against safer options"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Negative"
+       ],
+       [
+        "b",
+        "e",
+        "Positive"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "i"
+       ],
+       [
+        "g",
+        "i",
+        "Yes"
+       ],
+       [
+        "g",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical relevance for the pharmacist",
+   "blocks": [
+    {
+     "ul": [
+      "**Acetaminophen:** keep within daily limits; extra care with alcohol misuse, fasting or liver disease",
+      "**Isoniazid:** baseline and periodic liver tests; teach symptoms of hepatitis",
+      "**Anticonvulsants:** report rash, fever, mouth ulcers; stop and refer",
+      "**Allergy records:** document the reactive-metabolite reaction; avoid re-challenge",
+      "**HLA testing:** abacavir (HLA-B∗57:01) before starting; carbamazepine (HLA-B∗15:02) in at-risk ancestry {17, 18}",
+      "**Cyclophosphamide and ifosfamide:** ensure mesna and hydration are ordered",
+      "**Dapsone and primaquine:** check G6PD",
+      "**CYP-inactivating drugs:** plan for interactions that persist after stopping",
+      "**Prodrugs:** understand that low activation causes treatment failure (clopidogrel, codeine)"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "Assessing a suspected adverse drug reaction"
+    },
+    {
+     "calc": {
+      "title": "Naranjo adverse drug reaction probability scale",
+      "items": [
+       {
+        "t": "Previous conclusive reports of this reaction?",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Did the event appear after the suspected drug was given?",
+        "opts": [
+         [
+          "Yes",
+          2
+         ],
+         [
+          "No",
+          -1
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Did it improve when the drug was stopped or an antagonist was given?",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Did it reappear when the drug was given again?",
+        "opts": [
+         [
+          "Yes",
+          2
+         ],
+         [
+          "No",
+          -1
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Are there alternative causes?",
+        "opts": [
+         [
+          "Yes",
+          -1
+         ],
+         [
+          "No",
+          2
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Did it reappear with placebo?",
+        "opts": [
+         [
+          "Yes",
+          -1
+         ],
+         [
+          "No",
+          1
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Was the drug found in blood at toxic concentration?",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Was it more severe at higher dose or less severe at lower dose?",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Similar reaction to the same or similar drug before?",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Confirmed by objective evidence?",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       }
+      ],
+      "bands": [
+       {
+        "max": 0,
+        "t": "Doubtful"
+       },
+       {
+        "min": 1,
+        "max": 4,
+        "t": "Possible"
+       },
+       {
+        "min": 5,
+        "max": 8,
+        "t": "Probable"
+       },
+       {
+        "min": 9,
+        "t": "Definite"
+       }
+      ],
+      "cite": [
+       19
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 6-year-old on valproate for epilepsy has vomiting, lethargy and jaundice. Which statement about the drug's liver toxicity is most accurate?",
+      "options": [
+       "It is caused by a harmless parent drug",
+       "Reactive metabolites and mitochondrial injury contribute; the risk is higher in young children and POLG disease",
+       "It is only a dose-dependent effect with no individual risk factors",
+       "It is prevented by taking the drug with food",
+       "It never occurs after one year of use"
+      ],
+      "a": 1,
+      "why": "Valproate bioactivation produces metabolites linked to mitochondrial injury and carnitine depletion. Young age and POLG variants are known risk factors.",
+      "cite": [
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "ALT or AST above 3 times normal with symptoms, or bilirubin raised",
+      "Rash with fever, mucosal ulcers or skin pain",
+      "Methaemoglobinaemia: cyanosis not corrected by oxygen",
+      "Acetaminophen ingestion of unknown time",
+      "Confusion or coagulopathy"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "Airway, breathing, circulation and glucose",
+      "Ask what, how much, and when; check co-ingestants",
+      "Send liver tests, INR, creatinine, lactate, acetaminophen level (if relevant)",
+      "Stop the suspected drug"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "Specific treatments {9, 10, 20}"
+    },
+    {
+     "ul": [
+      "**Acetaminophen poisoning:** N-acetylcysteine per protocol; the label IV regimen is 150 mg/kg over 60 minutes, then 50 mg/kg over 4 hours, then 100 mg/kg over 16 hours; see the acetaminophen overdose page",
+      "**Hypersensitivity syndromes (DRESS, SJS/TEN):** stop the drug, urgent medical review; no re-challenge",
+      "**Methaemoglobinaemia:** methylene blue per protocol (not in G6PD deficiency)",
+      "**Haemorrhagic cystitis from cyclophosphamide:** hydration, mesna, urology"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Suspected reactive-metabolite injury",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Unexpected injury on a drug"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Acetaminophen overdose?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Acetylcysteine",
+        "items": [
+         "Per local protocol",
+         "Use treatment nomogram"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Rash, fever, mucosal ulcers?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Stop drug",
+        "items": [
+         "Hospital review",
+         "Think DRESS or SJS/TEN"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Liver enzymes above 3 x normal?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Stop suspect drug",
+        "items": [
+         "Causality, e.g. Naranjo or RUCAM",
+         "Hepatology advice"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Look for other causes"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       9,
+       10,
+       20
+      ]
+     }
+    },
+    {
+     "h": "3 am pitfalls"
+    },
+    {
+     "ul": [
+      "**Acetaminophen level drawn before 4 hours** after ingestion can mislead",
+      "**Staggered or repeated supratherapeutic ingestion** needs a different approach than a single dose",
+      "**Combination products** hide acetaminophen",
+      "**Restarting a drug** that caused a reaction because it was not recorded",
+      "**Giving methylene blue** to a G6PD-deficient patient"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "When a patient reports acetaminophen overdose, treat first if the time is unknown or presentation is late. Do not wait for results in a patient with symptoms."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient receiving cyclophosphamide develops visible haematuria. Which reactive metabolite is responsible, and what protects the bladder?",
+      "options": [
+       "Phosphoramide mustard; allopurinol",
+       "Acrolein; mesna",
+       "NAPQI; N-acetylcysteine",
+       "Chloroacetaldehyde; methylene blue",
+       "Atropaldehyde; carnitine"
+      ],
+      "a": 1,
+      "why": "Acrolein formed from cyclophosphamide damages the urothelium. Mesna binds acrolein in the urinary tract.",
+      "cite": [
+       1,
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Concepts, trade-offs and controversies",
+   "blocks": [
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Structural alerts over-predict:** many safe, widely used drugs carry alerts or form reactive metabolites {3, 4}",
+      "**Dose matters:** a low daily dose and alternative clearance route can make an alert acceptable {13}",
+      "**Trapping is qualitative:** adduct detection does not give clinical risk without exposure and covalent binding burden {5, 6}",
+      "**Idiosyncratic DILI mechanisms are multifactorial:** reactive metabolites, mitochondrial injury, immune and bile-acid effects interact {8}",
+      "**Unproven items** (e.g. nitrenium ion for clozapine, quinone imine for nefazodone) are mechanisms proposed in the literature, not settled"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Key papers"
+    },
+    {
+     "ul": [
+      "**Dahlin 1984:** identified NAPQI as the toxic acetaminophen metabolite {10}",
+      "**Lammert 2008 and Chen 2013:** daily dose and lipophilicity relate to DILI risk {13, 14}",
+      "**Mallal 2008:** HLA-B∗57:01 screening prevented abacavir hypersensitivity {17}",
+      "**Chung 2004:** HLA-B∗15:02 and carbamazepine SJS in Han Chinese {18}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Acetaminophen overdose liver injury",
+        "NAPQI binds proteins after GSH is depleted; give N-acetylcysteine"
+       ],
+       [
+        "Antidote that replenishes glutathione",
+        "N-acetylcysteine"
+       ],
+       [
+        "Haemorrhagic cystitis after cyclophosphamide",
+        "Acrolein; give mesna and fluids"
+       ],
+       [
+        "Dapsone with cyanosis not fixed by oxygen",
+        "Methaemoglobinaemia; methylene blue unless G6PD deficient"
+       ],
+       [
+        "Halothane hepatitis on second exposure",
+        "Immune reaction to trifluoroacetylated proteins"
+       ],
+       [
+        "Abacavir hypersensitivity",
+        "Test HLA-B∗57:01 before starting"
+       ],
+       [
+        "Carbamazepine SJS in Han Chinese ancestry",
+        "HLA-B∗15:02 test"
+       ],
+       [
+        "Mechanism-based CYP3A4 inhibitor",
+        "Clarithromycin; effect lasts after stopping"
+       ],
+       [
+        "Structural alert examples",
+        "Aniline, thiophene, furan, hydrazine, catechol"
+       ],
+       [
+        "Rule of two for DILI",
+        "100 mg/day or more plus logP 3 or more"
+       ],
+       [
+        "GSH trapping assay",
+        "Detects soft electrophiles"
+       ],
+       [
+        "Clopidogrel",
+        "Intended bioactivation by CYP2C19"
+       ]
+      ],
+      "cite": [
+       9,
+       14,
+       17,
+       18
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^NAPQI^^ is the toxic acetaminophen metabolite; GSH detoxifies it; ==N-acetylcysteine== treats overdose {9, 10}",
+      "==Alcohol and isoniazid== induce CYP2E1 and increase NAPQI formation",
+      "Mesna binds ^^acrolein^^ from cyclophosphamide and ifosfamide",
+      "Dapsone hydroxylamine causes methaemoglobinaemia and haemolysis",
+      "HLA tests: abacavir HLA-B∗57:01; carbamazepine HLA-B∗15:02 {17, 18}",
+      "Mechanism-based inactivators: erythromycin, clarithromycin, diltiazem, verapamil, paroxetine, ritonavir {15}",
+      "Not all bioactivation is toxic: prodrugs such as clopidogrel and cyclophosphamide need it",
+      "Idiosyncratic DILI risk rises with daily dose and lipophilicity {13, 14}"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A medicinal chemist finds a GSH-adduct from a thiophene ring in a candidate. The compound is potent at a 5 mg daily dose and has an alternative clearance route. What is the most reasonable next step?",
+      "options": [
+       "Always terminate the programme",
+       "Weigh the alert against dose, covalent binding and clearance routes, and consider blocking the site",
+       "Ignore the finding because trapping is irrelevant",
+       "Increase the planned dose",
+       "Assume idiosyncratic risk is zero"
+      ],
+      "a": 1,
+      "why": "Structural alerts and trapping results are one input. Dose, lipophilicity, covalent binding and alternative clearance routes modulate risk.",
+      "cite": [
+       3,
+       4,
+       13
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A pharmacist is asked about the safety of acetaminophen for a person who drinks heavily and is fasting. Which mechanism explains the added risk?",
+      "options": [
+       "Increased renal excretion of NAPQI",
+       "Low glutathione stores and CYP2E1 induction increase toxic metabolite exposure",
+       "Reduced absorption of acetaminophen",
+       "Direct toxicity of the parent drug on hepatocytes",
+       "Increased UGT activity"
+      ],
+      "a": 1,
+      "why": "Fasting and chronic alcohol use reduce GSH, and ethanol induces CYP2E1, which increases NAPQI production.",
+      "cite": [
+       9,
+       10
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Park BK, Boobis A, Clarke S, et al. Managing the challenge of chemically reactive metabolites in drug development. *Nat Rev Drug Discov*. 2011;10(4):292–306.",
+   "doi": "10.1038/nrd3408",
+   "title": "Reactive metabolites in drug development",
+   "source": "Nat Rev Drug Discov · 2011"
+  },
+  {
+   "text": "Stepan AF, Walker DP, Bauman J, et al. Structural alert/reactive metabolite concept as applied in medicinal chemistry to mitigate the risk of idiosyncratic drug toxicity: a perspective based on the critical examination of trends in the top 200 drugs marketed in the United States. *Chem Res Toxicol*. 2011;24(9):1345–1410.",
+   "doi": "10.1021/tx200168d",
+   "title": "Structural alert concept",
+   "source": "Chem Res Toxicol · 2011"
+  },
+  {
+   "text": "Walsh JS, Miwa GT. Bioactivation of drugs: risk and drug design. *Annu Rev Pharmacol Toxicol*. 2011;51:145–167.",
+   "doi": "10.1146/annurev-pharmtox-010510-100514",
+   "title": "Bioactivation of drugs",
+   "source": "Annu Rev Pharmacol Toxicol · 2011"
+  },
+  {
+   "text": "Kalgutkar AS, Gardner I, Obach RS, et al. A comprehensive listing of bioactivation pathways of organic functional groups. *Curr Drug Metab*. 2005;6(3):161–225.",
+   "doi": "10.2174/1389200054021799",
+   "title": "Bioactivation pathways of functional groups",
+   "source": "Curr Drug Metab · 2005"
+  },
+  {
+   "text": "Evans DC, Watt AP, Nicoll-Griffith DA, Baillie TA. Drug-protein adducts: an industry perspective on minimizing the potential for drug bioactivation in drug discovery and development. *Chem Res Toxicol*. 2004;17(1):3–16.",
+   "doi": "10.1021/tx034170b",
+   "title": "Drug-protein adducts",
+   "source": "Chem Res Toxicol · 2004"
+  },
+  {
+   "text": "Thompson RA, Isin EM, Ogese MO, Mettetal JT, Williams DP. Reactive metabolites: current and emerging risk and hazard assessments. *Chem Res Toxicol*. 2016;29(4):505–533.",
+   "doi": "10.1021/acs.chemrestox.5b00410",
+   "title": "Reactive metabolite risk assessment",
+   "source": "Chem Res Toxicol · 2016"
+  },
+  {
+   "text": "Guengerich FP. Mechanisms of drug toxicity and relevance to pharmaceutical development. *Drug Metab Pharmacokinet*. 2011;26(1):3–14.",
+   "doi": "10.2133/dmpk.dmpk-10-rv-062",
+   "title": "Mechanisms of drug toxicity",
+   "source": "Drug Metab Pharmacokinet · 2011"
+  },
+  {
+   "text": "Uetrecht J, Naisbitt DJ. Idiosyncratic adverse drug reactions: current concepts. *Pharmacol Rev*. 2013;65(2):779–808.",
+   "doi": "10.1124/pr.113.007450",
+   "title": "Idiosyncratic adverse drug reactions",
+   "source": "Pharmacol Rev · 2013"
+  },
+  {
+   "text": "Nelson SD. Mechanisms of the formation and disposition of reactive metabolites that can cause acute liver injury. *Drug Metab Rev*. 1995;27(1–2):147–177.",
+   "doi": "10.3109/03602539509029821",
+   "title": "Reactive metabolites and liver injury",
+   "source": "Drug Metab Rev · 1995"
+  },
+  {
+   "text": "Dahlin DC, Miwa GT, Lu AY, Nelson SD. N-acetyl-p-benzoquinone imine: a cytochrome P-450-mediated oxidation product of acetaminophen. *Proc Natl Acad Sci USA*. 1984;81(5):1327–1331.",
+   "doi": "10.1073/pnas.81.5.1327",
+   "title": "NAPQI discovery",
+   "source": "PNAS · 1984"
+  },
+  {
+   "text": "Bolton JL, Trush MA, Penning TM, Dryhurst G, Monks TJ. Role of quinones in toxicology. *Chem Res Toxicol*. 2000;13(3):135–160.",
+   "doi": "10.1021/tx9902082",
+   "title": "Quinones in toxicology",
+   "source": "Chem Res Toxicol · 2000"
+  },
+  {
+   "text": "Hayes JD, Flanagan JU, Jowsey IR. Glutathione transferases. *Annu Rev Pharmacol Toxicol*. 2005;45:51–88.",
+   "doi": "10.1146/annurev.pharmtox.45.120403.095857",
+   "title": "Glutathione transferases",
+   "source": "Annu Rev Pharmacol Toxicol · 2005"
+  },
+  {
+   "text": "Lammert C, Einarsson S, Saha C, et al. Relationship between daily dose of oral medications and idiosyncratic drug-induced liver injury: search for signals. *Hepatology*. 2008;47(6):2003–2009.",
+   "doi": "10.1002/hep.22272",
+   "title": "Daily dose and DILI",
+   "source": "Hepatology · 2008"
+  },
+  {
+   "text": "Chen M, Borlak J, Tong W. High lipophilicity and high daily dose of oral medications are associated with significant risk for drug-induced liver injury. *Hepatology*. 2013;58(1):388–396.",
+   "doi": "10.1002/hep.26208",
+   "title": "Lipophilicity, dose and DILI",
+   "source": "Hepatology · 2013"
+  },
+  {
+   "text": "Orr STM, Ripp SL, Ballard TE, et al. Mechanism-based inactivation (MBI) of cytochrome P450 enzymes: structure-activity relationships and discovery strategies to mitigate drug-drug interaction risks. *J Med Chem*. 2012;55(11):4896–4933.",
+   "doi": "10.1021/jm300065h",
+   "title": "Mechanism-based CYP inactivation",
+   "source": "J Med Chem · 2012"
+  },
+  {
+   "text": "Smith DA, Obach RS. Metabolites in safety testing (MIST): considerations of mechanisms of toxicity with dose, abundance, and duration of treatment. *Chem Res Toxicol*. 2009;22(2):267–279.",
+   "doi": "10.1021/tx800415j",
+   "title": "MIST considerations",
+   "source": "Chem Res Toxicol · 2009"
+  },
+  {
+   "text": "Mallal S, Phillips E, Carosi G, et al. HLA-B*5701 screening for hypersensitivity to abacavir. *N Engl J Med*. 2008;358(6):568–579.",
+   "doi": "10.1056/NEJMoa0706135",
+   "title": "HLA-B*5701 screening",
+   "source": "NEJM · 2008"
+  },
+  {
+   "text": "Chung WH, Hung SI, Hong HS, et al. A marker for Stevens-Johnson syndrome. *Nature*. 2004;428(6982):486.",
+   "doi": "10.1038/428486a",
+   "title": "HLA-B*1502 and SJS",
+   "source": "Nature · 2004"
+  },
+  {
+   "text": "Naranjo CA, Busto U, Sellers EM, et al. A method for estimating the probability of adverse drug reactions. *Clin Pharmacol Ther*. 1981;30(2):239–245.",
+   "doi": "10.1038/clpt.1981.154",
+   "title": "Naranjo scale",
+   "source": "Clin Pharmacol Ther · 1981"
+  },
+  {
+   "text": "Dart RC, Mullins ME, Matoushek T, et al. Management of acetaminophen poisoning in the US and Canada: a consensus statement. *JAMA Netw Open*. 2023;6(8):e2327739.",
+   "doi": "10.1001/jamanetworkopen.2023.27739",
+   "title": "Acetaminophen poisoning consensus",
+   "source": "JAMA Netw Open · 2023"
+  }
+ ],
+ "glossary": {
+  "bioactivation": [
+   "Bioactivation",
+   "Metabolic conversion of a drug into a reactive or more toxic product; sometimes intended, as with prodrugs.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "electrophile": [
+   "Electrophile",
+   "Electron-poor molecule that reacts with nucleophiles such as thiols and amines.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "glutathione": [
+   "Glutathione",
+   "Tripeptide thiol that traps electrophiles; depleted in acetaminophen overdose.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "napqi": [
+   "NAPQI",
+   "N-acetyl-p-benzoquinone imine, the toxic acetaminophen metabolite.",
+   "Pharmacy › Toxicology and antidotes"
+  ],
+  "n-acetylcysteine": [
+   "N-acetylcysteine",
+   "Antidote for acetaminophen poisoning that restores glutathione; see the acetaminophen overdose page.",
+   "Pharmacy › Toxicology and antidotes"
+  ],
+  "cyp450": [
+   "Cytochrome P450",
+   "Family of oxidative drug-metabolising enzymes.",
+   "Pharmacy › Pharmacokinetics"
+  ],
+  "structural alert": [
+   "Structural alert",
+   "Chemical group often linked to bioactivation and toxicity.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "hapten": [
+   "Hapten",
+   "Small molecule that becomes immunogenic after binding a protein.",
+   "Immunology › Hypersensitivity"
+  ],
+  "mechanism-based inhibitor": [
+   "Mechanism-based inhibitor",
+   "Drug whose metabolite irreversibly inactivates the CYP enzyme.",
+   "Pharmacy › Pharmacokinetics"
+  ],
+  "idiosyncratic reaction": [
+   "Idiosyncratic drug reaction",
+   "Rare, unpredictable adverse reaction that depends on the host.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "prodrug": [
+   "Prodrug",
+   "Inactive drug that is activated in the body; see the prodrugs page.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "drug-induced liver injury": [
+   "Drug-induced liver injury",
+   "Liver damage caused by a drug or its metabolites; see the DILI page.",
+   "Gastroenterology › Liver"
+  ],
+  "mesna": [
+   "Mesna",
+   "Thiol that binds acrolein in urine to prevent haemorrhagic cystitis.",
+   "Pharmacy › Toxicology and antidotes"
+  ],
+  "methaemoglobinaemia": [
+   "Methaemoglobinaemia",
+   "Oxidised haemoglobin that cannot carry oxygen.",
+   "Haematology › Haemoglobin disorders"
+  ],
+  "hla": [
+   "HLA",
+   "Human leukocyte antigen; some alleles predict hypersensitivity to specific drugs.",
+   "Immunology › Genetics"
+  ],
+  "naranjo scale": [
+   "Naranjo scale",
+   "Ten-question score for probability that a drug caused a reaction.",
+   "Pharmacy › Pharmacovigilance"
+  ],
+  "logp": [
+   "logP",
+   "Octanol-water partition coefficient; a measure of lipophilicity.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "gst": [
+   "Glutathione S-transferase",
+   "Enzyme that attaches glutathione to electrophiles.",
+   "Pharmacy › Medicinal chemistry"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

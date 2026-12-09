@@ -1,0 +1,601 @@
+{
+  "title": "Atrial fibrillation anticoagulation: CHA2DS2-VASc and DOAC dose reduction",
+  "aliases": [
+    "AFib anticoagulation",
+    "CHA2DS2-VASc",
+    "CHA2DS2-VA",
+    "DOAC dose reduction",
+    "Apixaban renal dosing",
+    "Rivaroxaban AFib dosing"
+  ],
+  "category": [
+    "Pharmacy",
+    "Cardiovascular pharmacotherapy"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "Oral anticoagulation is the cornerstone of thromboembolic stroke prevention in [[atrial fibrillation|afib]], guided by validated stroke-risk stratification scores such as [[CHA2DS2-VASc|cha2ds2vasc]] (2023 ACC/AHA) and sex-neutral CHA2DS2-VA (2024 ESC) {1, 2}."
+        },
+        {
+          "p": "In eligible patients without mechanical heart valves or moderate-to-severe rheumatic mitral stenosis, [[direct oral anticoagulants|doac]] (apixaban, rivaroxaban, edoxaban, dabigatran) are preferred over warfarin because they provide comparable or superior stroke protection with ~50% lower intracranial hemorrhage {1, 2, 3, 4, 5}."
+        },
+        {
+          "p": "Accurate pharmacy verification of agent-specific **DOAC dose-reduction criteria** (using Cockcroft-Gault [[creatinine clearance|crcl]], age, body weight, serum creatinine, and P-gp/CYP3A4 drug interactions) is critical to prevent both fatal bleeding from overdosing and preventable ischemic stroke from inappropriate underdosing {1, 2, 3}."
+        },
+        {
+          "p": "Clinical anticoagulation stewardship also integrates modifiable bleeding-risk optimization (e.g., stopping unnecessary aspirin or NSAIDs), annual renal reassessment, and structured perioperative interruption without routine heparin bridging {1, 2}."
+        },
+        {
+          "mindmap": {
+            "root": "AFib Anticoagulation",
+            "nodes": [
+              {
+                "t": "Stroke risk scoring",
+                "s": "risk",
+                "c": [
+                  "CHA2DS2-VASc (ACC/AHA)",
+                  "CHA2DS2-VA (2024 ESC)",
+                  "Class I: ≥ 2% annual risk"
+                ]
+              },
+              {
+                "t": "DOAC vs warfarin",
+                "s": "selection",
+                "c": [
+                  "DOACs 1st-line nonvalvular",
+                  "Warfarin: mech valve/MS",
+                  "~50% less ICH vs warfarin"
+                ]
+              },
+              {
+                "t": "Apixaban & Rivarox",
+                "s": "dosing",
+                "c": [
+                  "Apixaban: ≥ 2 of 3 ABC",
+                  "Rivaroxaban: CrCl ≤ 50",
+                  "Rivaroxaban WITH food"
+                ]
+              },
+              {
+                "t": "Dabigatran & Edox",
+                "s": "dosing",
+                "c": [
+                  "Dabigatran: CrCl 15–30 → 75",
+                  "Edoxaban: avoid CrCl > 95",
+                  "Use Cockcroft-Gault CrCl"
+                ]
+              },
+              {
+                "t": "Interactions & PK",
+                "s": "interactions",
+                "c": [
+                  "P-gp + CYP3A4 inhibitors",
+                  "Strong inducers: avoid all",
+                  "Stop concomitant NSAIDs"
+                ]
+              },
+              {
+                "t": "Bleed & periop",
+                "s": "management",
+                "c": [
+                  "No routine heparin bridge",
+                  "Idarucizumab / 4F-PCC",
+                  "Never off-label underdose"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "title": "Thromboembolic risk stratification: CHA2DS2-VASc and CHA2DS2-VA",
+      "blocks": [
+        {
+          "calc": {
+            "title": "CHA2DS2-VASc stroke risk calculator (2023 ACC/AHA/ACCP/HRS)",
+            "cite": [
+              1,
+              2
+            ],
+            "items": [
+              {
+                "t": "Congestive heart failure or LV systolic dysfunction (LVEF ≤ 40%)",
+                "p": 1
+              },
+              {
+                "t": "Hypertension (history or on antihypertensive therapy)",
+                "p": 1
+              },
+              {
+                "t": "Age",
+                "opts": [
+                  [
+                    "< 65 years",
+                    0
+                  ],
+                  [
+                    "65–74 years",
+                    1
+                  ],
+                  [
+                    "≥ 75 years",
+                    2
+                  ]
+                ]
+              },
+              {
+                "t": "Diabetes mellitus",
+                "p": 1
+              },
+              {
+                "t": "Prior stroke, TIA, or systemic thromboembolism",
+                "p": 2
+              },
+              {
+                "t": "Vascular disease (prior MI, peripheral artery disease, or aortic plaque)",
+                "p": 1
+              },
+              {
+                "t": "Sex category (female — risk modifier, not standalone indication)",
+                "p": 1
+              }
+            ],
+            "bands": [
+              {
+                "max": 0,
+                "t": "Score 0 (low risk)",
+                "d": "No oral anticoagulation recommended (do not substitute aspirin for stroke prevention)."
+              },
+              {
+                "min": 1,
+                "max": 1,
+                "t": "Score 1 (male: intermediate; female: low risk)",
+                "d": "Female with score 1 (sex alone): no OAC. Male with score 1 (~1% annual risk): consider OAC (Class IIa) after shared decision-making."
+              },
+              {
+                "min": 2,
+                "max": 2,
+                "t": "Score 2 (male: high; female: intermediate)",
+                "d": "Male ≥ 2: OAC strongly recommended (Class I). Female with score 2 (1 non-sex factor): consider OAC (Class IIa)."
+              },
+              {
+                "min": 3,
+                "t": "Score ≥ 3 (high stroke risk — ≥ 2% annual)",
+                "d": "Oral anticoagulation strongly recommended (Class I); DOAC preferred over warfarin unless mechanical valve or moderate-to-severe rheumatic mitral stenosis."
+              }
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**2023 ACC/AHA/ACCP/HRS thresholds:** Class I recommendation for OAC when annual thromboembolic risk is ≥ 2% (CHA2DS2-VASc ≥ 2 in men, ≥ 3 in women); Class IIa when annual risk is 1–2% (score 1 in men, 2 in women) {1}.",
+            "**2024 ESC CHA2DS2-VA update:** Removes the female sex point to simplify risk estimation — Class I OAC for ==CHA2DS2-VA ≥ 2==, Class IIa for CHA2DS2-VA = 1 {2}.",
+            "**Aspirin is NOT a substitute for anticoagulation:** Antiplatelet monotherapy is ineffective for AF stroke prevention while still carrying substantial bleeding risk {1, 2}."
+          ]
+        },
+        {
+          "ul": [
+            "**Step 1 mechanism of DOAC targets:** [[Direct oral anticoagulants|doac]] selectively and reversibly inhibit a single serine protease in the final common coagulation pathway — **Factor Xa** (apixaban, rivaroxaban, edoxaban) or **Factor IIa / thrombin** (dabigatran) — yielding predictable pharmacokinetics without routine INR monitoring {1, 3, 4, 5}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Both **CHA2DS2-VASc** and **CHA2DS2-VA** weight **Age ≥ 75** and **Prior Stroke/TIA** at **2 points** each — a single history of ischemic stroke or age ≥ 75 immediately crosses the Class I anticoagulation threshold {1, 2}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection",
+      "title": "DOAC versus warfarin selection and pivotal trial profile",
+      "blocks": [
+        {
+          "ul": [
+            "**DOACs preferred first-line (Class I):** Across pivotal trials (ARISTOTLE, ROCKET AF, RE-LY, ENGAGE AF-TIMI 48), DOACs demonstrated noninferior or superior stroke/systemic embolism prevention with ~50% lower intracranial hemorrhage compared with warfarin {1, 2, 3, 4, 5}.",
+            "**Mandatory warfarin indications (DOACs contraindicated):** ==Mechanical heart valves== and ==moderate-to-severe rheumatic mitral stenosis== {1, 2}.",
+            "**Agent-level clinical differentiation**",
+            [
+              "**Apixaban (ARISTOTLE):** Superior to warfarin for stroke/SE, major bleeding, and all-cause mortality; lowest renal clearance (~27%) and lowest GI bleeding rate among DOACs {3}.",
+              "**Rivaroxaban (ROCKET AF):** Once-daily convenience; higher GI bleeding than warfarin; ==15 mg and 20 mg doses must be taken with food== (evening meal) to achieve ~80–100% bioavailability {4}.",
+              "**Dabigatran (RE-LY):** 150 mg BID was superior to warfarin for ischemic stroke; highest renal dependence (~80%), higher dyspepsia/GI bleeding, and specific monoclonal reversal agent ([[idarucizumab|idarucizumab]]) {5}."
+            ]
+          ]
+        },
+        {
+          "ul": [
+            "**Step 2 CK choice:** For a patient with nonvalvular AF and CHA2DS2-VASc ≥ 2 (men) or ≥ 3 (women), choose a **DOAC** over warfarin or aspirin; if the patient has a history of GI bleeding or moderate CKD, **apixaban** is generally favored {1, 3}."
+          ],
+          "lv": [
+            "ck",
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dosing",
+      "title": "DOAC standard dosing and exact dose-reduction criteria",
+      "blocks": [
+        {
+          "h": "Agent-specific AFib dosing and Cockcroft-Gault renal cutoffs",
+          "cite": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "table": {
+            "title": "FDA/EMA-aligned DOAC dosing and dose-reduction rules in atrial fibrillation",
+            "label": "DOAC",
+            "cols": [
+              "Standard AF dose",
+              "Reduced dose & exact criteria (Cockcroft-Gault CrCl)"
+            ],
+            "rows": [
+              {
+                "label": "Apixaban",
+                "cells": [
+                  "==5 mg PO BID==",
+                  "==2.5 mg PO BID== ONLY if **≥ 2 of 3** criteria: **Age ≥ 80 yr**, **Weight ≤ 60 kg**, **SCr ≥ 1.5 mg/dL** (or CrCl 15–29 mL/min in EMA label) {1, 2, 3}"
+                ]
+              },
+              {
+                "label": "Rivaroxaban",
+                "cells": [
+                  "==20 mg PO daily== WITH evening meal",
+                  "==15 mg PO daily== WITH evening meal if **CrCl ≤ 50 mL/min** (15–50 mL/min); avoid if CrCl < 15 mL/min {1, 2, 4}"
+                ]
+              },
+              {
+                "label": "Dabigatran",
+                "cells": [
+                  "==150 mg PO BID==",
+                  "US FDA: ==75 mg PO BID== if **CrCl 15–30 mL/min** (or CrCl 30–50 + P-gp inhibitor dronedarone/ketoconazole); avoid CrCl < 15. EMA/ESC: 110 mg BID if age ≥ 80, verapamil, or high bleed risk; avoid CrCl < 30 {1, 2, 5}"
+                ]
+              },
+              {
+                "label": "Edoxaban",
+                "cells": [
+                  "==60 mg PO daily==",
+                  "==30 mg PO daily== if **CrCl 15–50 mL/min** (EMA also reduces for weight ≤ 60 kg or potent P-gp inhibitor). ==Avoid if CrCl > 95 mL/min== (↓ efficacy) or CrCl < 15 mL/min {1, 2}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "flow": {
+            "title": "Pharmacy verification workflow for apixaban dose reduction (ABC rule)",
+            "cols": 3,
+            "cite": [
+              1,
+              3
+            ],
+            "nodes": [
+              {
+                "id": "start",
+                "r": 1,
+                "c": 1,
+                "w": 3,
+                "k": "start",
+                "t": "Verify apixaban dose for nonvalvular AF",
+                "items": [
+                  "Check 3 criteria: Age ≥ 80 yr, Body weight ≤ 60 kg, Serum Cr ≥ 1.5 mg/dL"
+                ]
+              },
+              {
+                "id": "zero",
+                "r": 2,
+                "c": 1,
+                "k": "ok",
+                "t": "0 or 1 criterion met",
+                "items": [
+                  "Dispense 5 mg PO BID",
+                  "Do NOT reduce for age 82 alone"
+                ]
+              },
+              {
+                "id": "two",
+                "r": 2,
+                "c": 2,
+                "k": "tx",
+                "t": "≥ 2 of 3 criteria met",
+                "items": [
+                  "Reduce to 2.5 mg PO BID",
+                  "Verify no strong dual CYP3A4/P-gp inhibitor"
+                ]
+              },
+              {
+                "id": "ddi",
+                "r": 2,
+                "c": 3,
+                "k": "warn",
+                "t": "Strong dual CYP3A4 + P-gp inhibitor",
+                "items": [
+                  "If on 5 mg BID → reduce to 2.5 mg BID",
+                  "If already on 2.5 mg BID → avoid combination"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "start",
+                "zero",
+                "0–1 criteria"
+              ],
+              [
+                "start",
+                "two",
+                "≥ 2 criteria"
+              ],
+              [
+                "start",
+                "ddi",
+                "Ketoconazole/ritonavir"
+              ]
+            ],
+            "caption": "Inappropriate off-label apixaban underdosing (meeting only 1 of 3 criteria) significantly increases ischemic stroke without reducing major bleeding {1, 3}."
+          }
+        },
+        {
+          "ul": [
+            "**Intern order-entry checklist:** Always calculate **Cockcroft-Gault CrCl** using actual body weight (not automated lab eGFR) because all pivotal DOAC trials used Cockcroft-Gault {1}. Never dispense apixaban 2.5 mg BID for a single criterion (e.g., age 81 alone with weight 72 kg and SCr 1.1 mg/dL) — off-label underdosing increases stroke risk without improving safety {1, 2}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant nuance (extreme obesity & bariatric surgery):** Per 2023 ACC/AHA and ISTH guidance, standard-dose **apixaban** or **rivaroxaban** is reasonable in patients with BMI > 40 kg/m² or weight > 120 kg, whereas dabigatran and edoxaban are generally avoided due to sparse data. Following Roux-en-Y gastric bypass or gastrectomy, absorption of DOACs (especially rivaroxaban) may be impaired — warfarin is preferred initially, or obtain peak/trough anti-Xa levels if a DOAC is used {1}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interactions",
+      "title": "Drug-drug interactions and bleeding risk optimization",
+      "blocks": [
+        {
+          "ul": [
+            "**Strong P-gp and CYP3A4 inducers (avoid with ALL DOACs):** Rifampin, carbamazepine, phenytoin, phenobarbital, and St. John's wort markedly lower DOAC plasma concentrations and cause treatment failure/stroke {1, 2}.",
+            "**Strong dual CYP3A4 + P-gp inhibitors (ketoconazole, itraconazole, ritonavir, clarithromycin):** Avoid with rivaroxaban; with apixaban, reduce 5 mg BID to 2.5 mg BID (or avoid if already on 2.5 mg BID) {1}.",
+            "**P-gp inhibitors (amiodarone, dronedarone, verapamil, diltiazem):** Dabigatran and edoxaban are most sensitive to P-gp inhibition; avoid dronedarone with dabigatran when CrCl < 50 mL/min (or reduce dabigatran to 75 mg BID in US if CrCl 30–50 mL/min) {1}.",
+            "**Modifiable bleeding risk factors:** Address uncontrolled hypertension, discontinue unnecessary concomitant aspirin/NSAIDs, limit alcohol excess, and add a PPI in patients with prior GI bleeding {1, 2}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Rivaroxaban 15 mg and 20 mg tablets exhibit markedly lower absorption when taken on an empty stomach (~66% vs ~80–100% with food). Always counsel patients to take **rivaroxaban with their largest meal** to prevent subtherapeutic levels and stroke {1, 4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "Perioperative interruption and major bleeding reversal",
+      "blocks": [
+        {
+          "ul": [
+            "**Perioperative DOAC interruption (PAUSE protocol):** Hold Factor Xa inhibitors (apixaban, rivaroxaban, edoxaban) for ==1 full day== before low/moderate bleeding-risk procedures and ==2 full days== before high bleeding-risk procedures; dabigatran requires longer holds (up to 3–4 days) when CrCl < 50 mL/min {1, 2}.",
+            "**Do NOT bridge DOACs with heparin:** Rapid DOAC offset and onset eliminate the need for parenteral heparin bridging, which only increases perioperative major bleeding {1, 2}.",
+            "**Emergency DOAC reversal for life-threatening bleeding**",
+            [
+              "**Dabigatran:** ==[[Idarucizumab|idarucizumab]] 5 g IV== (two consecutive 2.5 g infusions) provides immediate, specific reversal {1, 2}.",
+              "**Factor Xa inhibitors (apixaban, rivaroxaban, edoxaban):** ==4-factor prothrombin complex concentrate (4F-PCC)== (e.g., 25–50 units/kg or fixed 2,000 units per institutional protocol) or ==andexanet alfa== where available and indicated {1, 2}."
+            ]
+          ]
+        },
+        {
+          "ul": [
+            "**Resident monitoring schedule:** Check renal function (Cockcroft-Gault CrCl), CBC, and liver panel at baseline and at least **annually** — increase frequency to every 3–6 months if age ≥ 75 years, frailty, or baseline CrCl < 60 mL/min {1, 2}."
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "ul": [
+            "**On-call emergency bleeding check:** When a patient on a DOAC presents with intracranial hemorrhage or hemodynamic instability, immediately document the **exact time of last dose**, obtain CrCl, CBC, PT/aPTT (normal aPTT/thrombin time helps exclude significant dabigatran; anti-Xa assay quantifies Factor Xa inhibitors), hold the DOAC, give activated charcoal if ingestion was within 2–4 hours, and administer targeted reversal (idarucizumab for dabigatran; 4F-PCC or andexanet alfa for Xa inhibitors) {1, 2}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "Unlike warfarin, **vitamin K and fresh frozen plasma (FFP) do NOT reverse DOACs**. For life-threatening bleeding on apixaban or rivaroxaban, administer **4F-PCC** (or andexanet alfa per protocol); for dabigatran, give **idarucizumab 5 g IV** {1, 2}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "82-year-old man, weight 75 kg, SCr 1.1 mg/dL, nonvalvular AF",
+                "Apixaban 5 mg PO BID (only 1 of 3 ABC criteria met — do NOT reduce to 2.5 mg) {1, 3}"
+              ],
+              [
+                "81-year-old woman, weight 56 kg, SCr 1.2 mg/dL, nonvalvular AF",
+                "Apixaban 2.5 mg PO BID (2 of 3 criteria met: age ≥ 80 + weight ≤ 60 kg) {1, 3}"
+              ],
+              [
+                "Nonvalvular AF with CrCl 42 mL/min prescribed rivaroxaban",
+                "Rivaroxaban 15 mg PO once daily WITH evening meal {1, 4}"
+              ],
+              [
+                "Nonvalvular AF with CrCl 112 mL/min considered for edoxaban",
+                "Avoid edoxaban (FDA boxed warning: reduced efficacy when CrCl > 95 mL/min) {1}"
+              ],
+              [
+                "AF patient with moderate-to-severe rheumatic mitral stenosis",
+                "Warfarin (target INR 2–3); DOACs are contraindicated {1, 2}"
+              ],
+              [
+                "Life-threatening GI hemorrhage on dabigatran 150 mg BID",
+                "Idarucizumab 5 g IV (two 2.5 g boluses) {1, 2}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Apixaban dose reduction to 2.5 mg BID requires ≥ 2 of 3 criteria^^: Age ≥ 80 years, Body weight ≤ 60 kg, or Serum Creatinine ≥ 1.5 mg/dL {1, 3}.",
+            "^^Rivaroxaban 15 mg and 20 mg must be taken with food^^; reduce from 20 mg to 15 mg daily when Cockcroft-Gault CrCl is ≤ 50 mL/min {1, 4}.",
+            "^^Edoxaban is contraindicated in AF when CrCl > 95 mL/min^^ due to increased ischemic stroke risk compared with warfarin {1}.",
+            "^^Strong CYP3A4/P-gp inducers (rifampin, carbamazepine, phenytoin, St. John's wort)^^ contraindicate all DOACs {1, 2}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "An 83-year-old man (weight 78 kg, SCr 1.2 mg/dL, Cockcroft-Gault CrCl 54 mL/min) with hypertension and newly diagnosed nonvalvular atrial fibrillation (CHA2DS2-VASc = 3) is being started on apixaban. Which dose is most appropriate?",
+            "options": [
+              "Apixaban 2.5 mg PO twice daily because he is older than 80 years",
+              "Apixaban 5 mg PO twice daily",
+              "Apixaban 2.5 mg PO once daily",
+              "Aspirin 81 mg PO daily instead of apixaban"
+            ],
+            "a": 1,
+            "why": "Apixaban dose reduction to 2.5 mg twice daily requires at least TWO of the following three criteria: age ≥ 80 years, weight ≤ 60 kg, or SCr ≥ 1.5 mg/dL. This patient meets only one criterion (age ≥ 80), so full-dose 5 mg PO twice daily is indicated.",
+            "cite": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A 70-year-old woman (weight 68 kg, SCr 1.4 mg/dL, Cockcroft-Gault CrCl 39 mL/min) with persistent nonvalvular atrial fibrillation (CHA2DS2-VASc = 4) prefers a once-daily oral anticoagulant. Which regimen and counseling point are most appropriate?",
+            "options": [
+              "Rivaroxaban 20 mg PO daily on an empty stomach",
+              "Rivaroxaban 15 mg PO once daily taken with the evening meal",
+              "Dabigatran 150 mg PO once daily",
+              "Edoxaban 60 mg PO once daily"
+            ],
+            "a": 1,
+            "why": "For nonvalvular AF with Cockcroft-Gault CrCl 15–50 mL/min, rivaroxaban is reduced to 15 mg PO once daily and MUST be taken with food (evening meal) to ensure adequate bioavailability. Edoxaban would also require reduction to 30 mg daily at CrCl 39 mL/min, and dabigatran is dosed twice daily.",
+            "cite": [
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: The 2024 ESC AF guidelines replaced CHA2DS2-VASc with **CHA2DS2-VA** (removing female sex as a point), recommending OAC at **CHA2DS2-VA ≥ 2 (Class I)** and considering OAC at **CHA2DS2-VA = 1 (Class IIa)** {2}."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. *Circulation*. 2024;149(1):e1–e156.",
+      "doi": "10.1161/CIR.0000000000001193",
+      "title": "2023 ACC/AHA/ACCP/HRS Atrial Fibrillation Guideline",
+      "source": "Circulation · 2024"
+    },
+    {
+      "text": "Van Gelder IC, Rienstra M, Bunting KV, et al. 2024 ESC Guidelines for the management of atrial fibrillation developed in collaboration with EACTS. *Eur Heart J*. 2024;45(36):3314–3414.",
+      "doi": "10.1093/eurheartj/ehae176",
+      "title": "2024 ESC Guidelines for Atrial Fibrillation",
+      "source": "Eur Heart J · 2024"
+    },
+    {
+      "text": "Granger CB, Alexander JH, McMurray JJV, et al. Apixaban versus warfarin in patients with atrial fibrillation (ARISTOTLE). *N Engl J Med*. 2011;365(11):981–992.",
+      "doi": "10.1056/NEJMoa1107039",
+      "title": "ARISTOTLE Trial: Apixaban vs Warfarin in AF",
+      "source": "N Engl J Med · 2011"
+    },
+    {
+      "text": "Patel MR, Mahaffey KW, Garg J, et al. Rivaroxaban versus warfarin in nonvalvular atrial fibrillation (ROCKET AF). *N Engl J Med*. 2011;365(10):883–891.",
+      "doi": "10.1056/NEJMoa1009638",
+      "title": "ROCKET AF Trial: Rivaroxaban vs Warfarin in AF",
+      "source": "N Engl J Med · 2011"
+    },
+    {
+      "text": "Connolly SJ, Ezekowitz MD, Yusuf S, et al. Dabigatran versus warfarin in patients with atrial fibrillation (RE-LY). *N Engl J Med*. 2009;361(12):1139–1151.",
+      "doi": "10.1056/NEJMoa0905561",
+      "title": "RE-LY Trial: Dabigatran vs Warfarin in AF",
+      "source": "N Engl J Med · 2009"
+    }
+  ],
+  "glossary": {
+    "afib": [
+      "Atrial fibrillation",
+      "Supraventricular tachyarrhythmia characterized by uncoordinated atrial activation that promotes left atrial appendage thrombus formation.",
+      "Cardiology › Arrhythmias"
+    ],
+    "cha2ds2vasc": [
+      "CHA2DS2-VASc score",
+      "Clinical stroke risk score incorporating CHF, hypertension, age, diabetes, prior stroke/TIA, vascular disease, and sex category.",
+      "Cardiology › Risk Scores"
+    ],
+    "doac": [
+      "Direct oral anticoagulant",
+      "Target-specific oral anticoagulant inhibiting Factor Xa (apixaban, rivaroxaban, edoxaban) or Factor IIa/thrombin (dabigatran).",
+      "Pharmacy › Anticoagulants"
+    ],
+    "crcl": [
+      "Creatinine clearance (Cockcroft-Gault)",
+      "Estimated renal clearance calculated from age, actual body weight, sex, and serum creatinine; standard equation used for DOAC dosing.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "idarucizumab": [
+      "Idarucizumab",
+      "Humanized monoclonal antibody fragment that specifically binds and reverses dabigatran within minutes during life-threatening hemorrhage.",
+      "Pharmacy › Antidotes"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy topic covering CHA2DS2-VASc / CHA2DS2-VA risk scoring, DOAC selection, exact dose-reduction rules, interactions, and bleeding reversal."
+    }
+  ]
+}

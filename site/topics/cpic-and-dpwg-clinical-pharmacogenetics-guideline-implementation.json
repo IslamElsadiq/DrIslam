@@ -1,0 +1,487 @@
+{
+  "title": "CPIC and DPWG clinical pharmacogenetics guideline implementation",
+  "aliases": [
+    "CPIC guidelines",
+    "DPWG guidelines",
+    "Clinical pharmacogenetics implementation",
+    "PREPARE trial",
+    "Pharmacogenomic CDS"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmacogenomics and precision medicine"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "The [[Clinical Pharmacogenetics Implementation Consortium|cpic]] (CPIC) and the [[Dutch Pharmacogenetics Working Group|dpwg]] (DPWG) publish peer-reviewed, evidence-based guidelines that translate laboratory pharmacogenetic test results into actionable prescribing decisions {2, 3, 4}."
+        },
+        {
+          "p": "Rather than mandating whether to order a genetic test, CPIC guidelines focus on ==how to optimize drug selection and dosing when genotype data are already available==, whereas DPWG also assigns clinical implication scores indicating when testing should be considered {2, 3}."
+        },
+        {
+          "p": "The landmark 2023 [[PREPARE trial|prepare]] demonstrated that preemptive 12-gene panel testing paired with DPWG-guided prescribing reduced clinically relevant adverse drug reactions by ==30%== across diverse European healthcare settings {1}."
+        },
+        {
+          "p": "Successful clinical pharmacy implementation relies on ==preemptive panel testing==, standardized genotype-to-phenotype translation, structured discrete results stored in the electronic health record (EHR), and point-of-care [[clinical decision support|cds]] alerts {1, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "CPIC & DPWG Implementation",
+            "nodes": [
+              {
+                "t": "Core Consortia",
+                "s": "definitions",
+                "c": [
+                  "CPIC: international, NIH-backed",
+                  "DPWG: KNMP Dutch pharmacy",
+                  "Actionable drug-gene pairs"
+                ]
+              },
+              {
+                "t": "CPIC vs DPWG",
+                "s": "classification",
+                "c": [
+                  "High therapeutic concordance",
+                  "DPWG adds test-priority score",
+                  "Harmonized CYP2D6 scoring"
+                ]
+              },
+              {
+                "t": "PREPARE Evidence",
+                "s": "clinical",
+                "c": [
+                  "6,944 patients, 12-gene panel",
+                  "30% fewer clinically relevant ADRs",
+                  "Real-world multi-country RCT"
+                ]
+              },
+              {
+                "t": "Testing Models",
+                "s": "diagnostics",
+                "c": [
+                  "Preemptive multi-gene panels",
+                  "Reactive single-gene tests",
+                  "Discrete EHR lab storage"
+                ]
+              },
+              {
+                "t": "EHR & CDS Design",
+                "s": "management",
+                "c": [
+                  "Interruptive high-risk alerts",
+                  "Best-practice alternatives",
+                  "Prevent alert fatigue"
+                ]
+              },
+              {
+                "t": "Barriers & Pitfalls",
+                "s": "complications",
+                "c": [
+                  "Phenoconversion by drugs",
+                  "Unmapped rare star alleles",
+                  "Turnaround time delays"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Overview of CPIC and DPWG",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Clinical Pharmacogenetics Implementation Consortium|cpic]] (CPIC):** Established in 2009 as a shared project of PharmGKB and the Pharmacogenomics Research Network; publishes freely available, peer-reviewed guidelines indexed in PubMed and updated as new evidence emerges {2}.",
+            "**[[Dutch Pharmacogenetics Working Group|dpwg]] (DPWG):** Established in 2005 by the Royal Dutch Pharmacists Association (KNMP); develops pharmacogenetic recommendations directly integrated into national Dutch electronic prescribing and pharmacy dispensing systems {3, 4}.",
+            "**Core clinical premise:** Both organizations bridge the gap between genomic discovery and bedside prescribing by converting complex [[star-allele|star-allele]] diplotypes into standardized metabolizer phenotypes and specific dose or drug-substitution orders {2, 3}.",
+            "**Evidence grading:** CPIC assigns recommendation strength as ==Strong==, ==Moderate==, or ==Optional== based on evidence quality and clinical risk-benefit balance, and categorizes gene-drug pairs into Levels A through D (Levels A and B have prescribing actionability) {2}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "CPIC guidelines intentionally assume the patient's genotype is already known—they answer 'how do I use this genetic result?' rather than 'should I order the test?' DPWG additionally provides a Clinical Implication Score (Essential, Beneficial, or Potentially Beneficial) to help clinicians decide when to test {2, 3}."
+          }
+        },
+        {
+          "ul": [
+            "**Foundational pharmacology concept:** Actionable pharmacogenetic guidelines target two mechanistic pathways—==pharmacokinetic (PK) genes== affecting drug activation or clearance (e.g., *CYP2C19*, *CYP2D6*, *CYP2C9*, *TPMT*, *NUDT15*, *DPYD*, *SLCO1B1*) and ==pharmacodynamic (PD) or immune-mediated genes== affecting drug targets or hypersensitivity (e.g., *VKORC1*, *HLA-B*57:01*, *HLA-B*15:02*, *RYR1*) {1, 2}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "classification",
+      "title": "Comparison and harmonization of CPIC and DPWG",
+      "blocks": [
+        {
+          "h": "Key similarities and differences between CPIC and DPWG",
+          "cite": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "table": {
+            "label": "Feature",
+            "cols": [
+              "CPIC",
+              "DPWG"
+            ],
+            "rows": [
+              {
+                "label": "Primary scope",
+                "cells": [
+                  "How to use existing genotype data to optimize prescribing {2}",
+                  "How to use genotype data AND whether testing is recommended (Clinical Implication Score) {3, 4}"
+                ]
+              },
+              {
+                "label": "Target users & EHR integration",
+                "cells": [
+                  "Global clinicians; provides EHR implementation tables and example CDS alert language {2}",
+                  "Directly embedded in Dutch national pharmacy and physician prescribing databases {3, 4}"
+                ]
+              },
+              {
+                "label": "Evidence & actionability tiers",
+                "cells": [
+                  "CPIC Levels A–D (A/B = actionable); recommendation strength: Strong, Moderate, Optional {2}",
+                  "6-point clinical relevance scale (AA–F) and 0–4 quality of evidence score {3, 4}"
+                ]
+              },
+              {
+                "label": "Concordance across shared pairs",
+                "cells": [
+                  "Substantial agreement on major drug-gene pairs (e.g., abacavir/*HLA-B*57:01*, thiopurines/*TPMT*, clopidogrel/*CYP2C19*) {3}",
+                  "Occasional differences in dose-reduction percentages (e.g., 50% vs alternative drug) or intermediate metabolizer thresholds {3}"
+                ]
+              },
+              {
+                "label": "Harmonization initiatives",
+                "cells": [
+                  "Joint CPIC–DPWG consensus standardized *CYP2D6* activity-score translation (e.g., *10 value set to 0.25) {2, 3}",
+                  "Ongoing alignment of phenotype terminology and allele function tables via PharmGKB/PharmVar {3}"
+                ]
+              }
+            ],
+            "cite": [
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Reconciling guideline discrepancies:** When CPIC and DPWG differ (for example, recommending a 50% dose reduction versus switching to an alternative agent for a *CYP2C19* intermediate metabolizer), institutional Pharmacy and Therapeutics (P&T) committees should select a single consistent local standard, document the rationale, and monitor clinical outcomes {3}."
+          ],
+          "lv": [
+            "res",
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Landmark implementation evidence: the PREPARE trial",
+      "blocks": [
+        {
+          "ul": [
+            "**Trial design ([[PREPARE trial|prepare]], *Lancet* 2023):** Open-label, multicenter, cluster-randomized crossover implementation study across 7 European countries enrolling ==6,944 patients== starting one of 42 index drugs covered by DPWG guidelines {1}.",
+            "**Intervention:** Preemptive genotyping with a ==12-gene pharmacogenetic panel== (*CYP2B6*, *CYP2C9*, *CYP2C19*, *CYP2D6*, *CYP3A5*, *DPYD*, *F5*, *HLA-B*, *SLCO1B1*, *TPMT*, *UGT1A1*, *VKORC1*) with results delivered via a safety-code card and EHR integration to guide DPWG-compliant prescribing {1}.",
+            "**Primary outcome (actionable variant carriers):** Clinically relevant adverse drug reactions occurred in ==21% (152/725)== of patients in the genotype-guided arm versus ==27.7% (231/833)== in the standard-care arm (odds ratio ==0.70==, 95% CI 0.54–0.91; *P* = 0.0075) {1}.",
+            "**Overall cohort benefit:** Even across all enrolled patients regardless of carrier status, clinically relevant adverse drug reactions decreased by ~30% (OR 0.70, 95% CI 0.61–0.79; *P* < 0.0001), confirming real-world feasibility and clinical utility of preemptive panel testing {1}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In PREPARE (2023), ~93.5% of genotyped patients carried at least one actionable pharmacogenetic variant across the 12-gene panel, demonstrating that actionable pharmacogene variation is the norm rather than the exception {1}."
+          },
+          "lv": [
+            "board"
+          ]
+        },
+        {
+          "ul": [
+            "**Critical appraisal for consultants:** PREPARE was open-label and relied on patient-reported plus clinician-verified ADR causality (Liverpool ADR tool), yet sensitivity analyses restricted to severe ADRs and hospitalization-related events remained directionally consistent, strengthening the case for health-system preemptive panels {1}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "title": "Testing models: preemptive versus reactive pharmacogenomics",
+      "blocks": [
+        {
+          "ul": [
+            "**Reactive (point-of-care) testing:** Ordering a single gene or small panel when a high-risk medication is contemplated (e.g., *HLA-B*57:01* before abacavir, *DPYD* before fluoropyrimidines, *TPMT*/*NUDT15* before thiopurines) {1, 5}.",
+            [
+              "**Limitation:** Turnaround times of 3–14 days often delay urgent therapy (e.g., acute coronary syndrome antiplatelet therapy or acute oncology regimens) {5}."
+            ],
+            "**Preemptive panel testing:** Genotyping a broad panel of pharmacogenes once (e.g., during primary care enrollment or prior to elective procedures) and storing discrete results in the EHR for lifelong reuse whenever an actionable drug is prescribed {1, 5}.",
+            [
+              "**Advantage:** Eliminates turnaround delay at the moment of prescribing and achieves high reuse across multiple therapeutic classes (cardiology, psychiatry, oncology, pain, infectious diseases) {1, 5}."
+            ],
+            "**Laboratory standards:** Clinical pharmacogenetic testing must be performed in accredited molecular laboratories (e.g., CLIA/CAP or ISO 15189) reporting both diplotype and standardized CPIC/DPWG phenotype, along with the exact alleles interrogated so clinicians know what a *1/*1 ('default normal') result actually ruled out {2, 5}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 220\" width=\"600\" role=\"img\" aria-label=\"Preemptive pharmacogenetic clinical decision support workflow in the electronic health record\"><rect x=\"18\" y=\"26\" width=\"122\" height=\"58\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.12\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"79\" y=\"49\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">1. Panel Genotyping</text><text x=\"79\" y=\"65\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Preemptive DNA test</text><text x=\"79\" y=\"77\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">(e.g., 12-gene panel)</text><path d=\"M 140 55 L 166 55\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"170,55 162,50 162,60\" fill=\"currentColor\"/><rect x=\"170\" y=\"26\" width=\"130\" height=\"58\" rx=\"8\" fill=\"#0891b2\" fill-opacity=\"0.12\" stroke=\"#0891b2\" stroke-width=\"1.6\"/><text x=\"235\" y=\"49\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">2. EHR Discrete Data</text><text x=\"235\" y=\"65\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Diplotype → Phenotype</text><text x=\"235\" y=\"77\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">CPIC/DPWG translation</text><path d=\"M 300 55 L 326 55\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"330,55 322,50 322,60\" fill=\"currentColor\"/><g data-tip=\"**Active CDS Alert:** Fires only when a patient with a high-risk phenotype is ordered an actionable drug, offering one-click alternative orders.\"><rect x=\"330\" y=\"26\" width=\"122\" height=\"58\" rx=\"8\" fill=\"#ea580c\" fill-opacity=\"0.14\" stroke=\"#ea580c\" stroke-width=\"1.8\"/><text x=\"391\" y=\"49\" text-anchor=\"middle\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">3. Active EHR CDS</text><text x=\"391\" y=\"65\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Order-entry trigger</text><text x=\"391\" y=\"77\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">Actionable drug + gene</text></g><path d=\"M 452 55 L 478 55\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"482,55 474,50 474,60\" fill=\"currentColor\"/><rect x=\"482\" y=\"26\" width=\"100\" height=\"58\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.12\" stroke=\"#16a34a\" stroke-width=\"1.6\"/><text x=\"532\" y=\"49\" text-anchor=\"middle\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">4. Safe Order</text><text x=\"532\" y=\"65\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9\">Adjust dose or</text><text x=\"532\" y=\"77\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"8.5\">switch therapy</text><path d=\"M 391 84 L 391 130\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\" fill=\"none\"/><polygon points=\"391,134 386,126 396,126\" fill=\"currentColor\"/><rect x=\"125\" y=\"135\" width=\"350\" height=\"54\" rx=\"8\" fill=\"#7c3aed\" fill-opacity=\"0.10\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"300\" y=\"156\" text-anchor=\"middle\" fill=\"#7c3aed\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Pharmacist Verification &amp; Phenoconversion Check</text><text x=\"300\" y=\"173\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Verify concomitant CYP inhibitors/inducers, organ function, and patient counseling</text><text x=\"300\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Discrete structured storage prevents scanned-PDF silos and enables lifelong CDS reuse</text></svg>",
+            "caption": "End-to-end preemptive pharmacogenetic implementation workflow from panel genotyping to EHR clinical decision support (CDS) and pharmacist phenoconversion review {1, 2, 5}.",
+            "credit": "Original DrKard diagram",
+            "hint": "Hover or tap the Active EHR CDS box for alert design details"
+          }
+        },
+        {
+          "ul": [
+            "**Step 2 CK testing principle:** When a patient has a high-risk pharmacogenetic result already documented in their chart (e.g., *HLA-B*57:01* positive or *CYP2D6* ultrarapid metabolizer), immediately apply the guideline recommendation (select an alternative agent) without waiting for repeat testing {2, 5}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "Clinical pharmacy workflow and EHR decision support",
+      "blocks": [
+        {
+          "h": "Designing high-signal clinical decision support (CDS)",
+          "cite": [
+            2,
+            5
+          ]
+        },
+        {
+          "ul": [
+            "**Discrete data storage:** Never bury pharmacogenetic results in scanned PDF reports; store structured diplotype, phenotype, and standardized problem-list or genomic-indicator entries so automated rules fire reliably {5}.",
+            "**Pre-test versus post-test alerts**",
+            [
+              "**Pre-test alert:** Fires when a clinician orders a high-risk drug (e.g., abacavir, carbamazepine in high-risk ancestry, fluorouracil/capecitabine, azathioprine) without a documented genetic result on file.",
+              "**Post-test (active) alert:** Fires when an actionable phenotype already exists in the EHR and a discordant drug or dose is ordered, presenting concise clinical risk, guideline citation, and one-click alternative orders {2, 5}."
+            ],
+            "**Preventing alert fatigue:** Restrict hard-stop or interruptive alerts to ==CPIC Level A / high-severity safety risks== (e.g., *HLA-B*57:01* + abacavir, *DPYD* poor metabolizer + 5-FU, *CYP2D6* ultrarapid metabolizer + codeine) and use passive banners or pharmacist queues for lower-acuity advisories {2, 5}.",
+            "**Pharmacist consultation service:** Clinical pharmacists lead pharmacogenomics consult services by interpreting multi-gene panels, reconciling drug-drug-gene interactions ([[phenoconversion|phenoconversion]]), documenting lifetime patient-friendly summaries, and coordinating with prescribers {5}."
+          ]
+        },
+        {
+          "ul": [
+            "**Intern order-entry checklist:** Before overriding a pharmacogenetic CDS alert, verify (1) the patient's documented diplotype/phenotype, (2) whether an active drug inhibitor is causing phenoconversion, and (3) whether an automated alternative order is available; contact the clinical pharmacist if an override is being considered for a Level A warning {2, 5}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Always check the date and assay version of historical pharmacogenetic results: older panels may not have tested key ancestry-specific alleles (such as *CYP2C9* *5/*6/*8/*11 or *NUDT15* *3), meaning a reported *1/*1 genotype does not exclude reduced enzyme function in underrepresented populations {2, 5}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "complications",
+      "title": "Implementation pitfalls, phenoconversion, and urgent triage",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Phenoconversion|phenoconversion]]:** A patient's observed clinical metabolizer status shifts away from their genotype-predicted phenotype due to strong enzyme inhibitors (e.g., fluoxetine or bupropion converting a *CYP2D6* normal metabolizer into a functional poor metabolizer), inducers, inflammation, or hepatic impairment {2, 5}.",
+            "**Scanned-PDF silos:** External direct-to-consumer or reference-lab PDFs are invisible to EHR CDS engines; without structured transcription and validation, high-risk drug orders bypass safety checks {5}.",
+            "**Ancestry-driven false negatives:** Targeted genotyping panels built primarily on European allele frequencies miss clinically important variants in African, East Asian, and South Asian populations {2, 5}.",
+            "**Result reinterpretation over time:** As PharmVar and CPIC update allele function assignments (for example, downgrading *CYP2D6* *10 activity score from 0.5 to 0.25), health systems must periodically re-translate stored diplotypes into updated phenotypes {2, 3}."
+          ]
+        },
+        {
+          "ul": [
+            "**On-call triage for unexpected severe drug toxicity:** If a patient presents acutely with severe drug toxicity (e.g., unexplained profound neutropenia after starting azathioprine or 5-fluorouracil, opioid respiratory depression on codeine/tramadol, or Stevens-Johnson syndrome on carbamazepine/allopurinol), immediately hold the offending agent, stabilize the patient, check the EHR for prior pharmacogenetic results, and flag the drug in the allergy/intolerance module to prevent re-exposure {1, 2}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "On-call red flag: Never rechallenge a patient with abacavir (*HLA-B*57:01*), carbamazepine (*HLA-B*15:02*), or allopurinol (*HLA-B*58:01*) after suspected hypersensitivity, and do not wait for reactive genotyping to hold a suspected culprit drug during acute life-threatening toxicity {1, 2}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Core mission of CPIC guidelines",
+                "Translate existing genotype results into actionable prescribing orders (Levels A–B actionable) {2}"
+              ],
+              [
+                "Key distinction of DPWG vs CPIC",
+                "DPWG also assigns Clinical Implication Scores on whether to order testing and integrates into Dutch national EHRs {3, 4}"
+              ],
+              [
+                "PREPARE trial (Lancet 2023) primary finding",
+                "Preemptive 12-gene panel guided by DPWG reduced clinically relevant ADRs by 30% (OR 0.70) {1}"
+              ],
+              [
+                "Best practice for EHR pharmacogenetic storage",
+                "Discrete structured diplotype/phenotype fields linked to active CDS alerts (never scanned PDFs alone) {5}"
+              ],
+              [
+                "Genotype normal metabolizer taking strong CYP inhibitor",
+                "Phenoconversion to functional poor metabolizer; adjust therapy accordingly {2, 5}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^CPIC vs DPWG^^: Both provide peer-reviewed gene-drug prescribing guidelines with high concordance; CPIC assumes genotype is already available, whereas DPWG also grades whether genotyping is essential or beneficial {2, 3}.",
+            "^^PREPARE trial (2023)^^: Prospective cluster-randomized implementation study of 6,944 patients showing a 30% relative reduction in clinically relevant ADRs using a preemptive 12-gene panel {1}.",
+            "^^Preemptive panel testing^^ eliminates turnaround-time delays at prescribing and enables lifelong CDS reuse across multiple drug classes {1, 5}.",
+            "^^Phenoconversion^^ caused by concomitant strong CYP inhibitors can override a normal genotype and must be evaluated alongside genetic test results {2, 5}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A hospital Pharmacy and Therapeutics committee is building an electronic health record pharmacogenomics program. Which design choice best prevents missed safety alerts while minimizing clinician alert fatigue?",
+            "options": [
+              "Upload pharmacogenetic laboratory reports as scanned PDFs and rely on clinicians to search the media tab",
+              "Store discrete structured diplotype and phenotype data and trigger interruptive alerts only for high-severity actionable gene-drug pairs with one-click alternatives",
+              "Trigger hard-stop interruptive alerts for every CPIC Level C and Level D gene-drug pair",
+              "Wait until an adverse drug reaction occurs before performing reactive genotyping for all medications"
+            ],
+            "a": 1,
+            "why": "Storing discrete structured genomic data enables automated CDS rules, and restricting interruptive alerts to high-severity actionable pairs (CPIC Level A) with direct alternative orders maximizes safety while avoiding alert fatigue.",
+            "cite": [
+              2,
+              5
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "In the 2023 PREPARE cluster-randomized crossover implementation trial, what was the primary clinical impact of preemptive 12-gene pharmacogenetic panel testing guided by DPWG recommendations?",
+            "options": [
+              "No significant difference in adverse drug reactions compared with standard care",
+              "A 30% reduction in clinically relevant adverse drug reactions among actionable variant carriers and the overall cohort",
+              "Elimination of all medication-related hospitalizations exclusively in oncology patients",
+              "Increased adverse drug reactions due to delayed medication initiation"
+            ],
+            "a": 1,
+            "why": "PREPARE (Swen et al., Lancet 2023) enrolled 6,944 patients across 7 European countries and showed a 30% reduction in clinically relevant ADRs (OR 0.70) both among actionable variant carriers and across the entire cohort.",
+            "cite": [
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Swen JJ, van der Wouden CH, Manson LE, et al. A 12-gene pharmacogenetic panel to prevent adverse drug reactions: an open-label, multicentre, controlled, cluster-randomised crossover implementation study. *Lancet*. 2023;401(10374):347–356.",
+      "doi": "10.1016/S0140-6736(22)01841-4",
+      "title": "PREPARE 12-Gene Pharmacogenetic Panel Trial",
+      "source": "Lancet · 2023"
+    },
+    {
+      "text": "Relling MV, Klein TE, Gammal RS, Whirl-Carrillo M, Hoffman JM, Caudle KE. The Clinical Pharmacogenetics Implementation Consortium: 10 years later. *Clin Pharmacol Ther*. 2020;107(1):171–175.",
+      "doi": "10.1002/cpt.1651",
+      "title": "CPIC: 10 Years Later",
+      "source": "Clin Pharmacol Ther · 2020"
+    },
+    {
+      "text": "Bank PCD, Caudle KE, Swen JJ, et al. Comparison of the guidelines of the Clinical Pharmacogenetics Implementation Consortium and the Dutch Pharmacogenetics Working Group. *Clin Pharmacol Ther*. 2018;103(4):599–618.",
+      "doi": "10.1002/cpt.762",
+      "title": "Comparison of CPIC and DPWG Guidelines",
+      "source": "Clin Pharmacol Ther · 2018"
+    },
+    {
+      "text": "Swen JJ, Nijenhuis M, de Boer A, et al. Pharmacogenetics: from bench to byte—an update of guidelines. *Clin Pharmacol Ther*. 2011;89(5):662–673.",
+      "doi": "10.1038/clpt.2011.34",
+      "title": "DPWG Pharmacogenetics Guidelines Update",
+      "source": "Clin Pharmacol Ther · 2011"
+    },
+    {
+      "text": "Dunnenberger HM, Crews KR, Hoffman JM, et al. Preemptive clinical pharmacogenetics implementation: current programs in five US medical centers. *Annu Rev Pharmacol Toxicol*. 2015;55:89–106.",
+      "doi": "10.1146/annurev-pharmtox-010814-124835",
+      "title": "Preemptive Clinical Pharmacogenetics Implementation",
+      "source": "Annu Rev Pharmacol Toxicol · 2015"
+    }
+  ],
+  "glossary": {
+    "cpic": [
+      "Clinical Pharmacogenetics Implementation Consortium (CPIC)",
+      "International consortium that publishes peer-reviewed, evidence-based guidelines for translating pharmacogenetic test results into prescribing actions.",
+      "Pharmacy › Pharmacogenomics"
+    ],
+    "dpwg": [
+      "Dutch Pharmacogenetics Working Group (DPWG)",
+      "Multidisciplinary committee of the Royal Dutch Pharmacists Association (KNMP) that develops pharmacogenetic prescribing guidelines integrated into clinical systems.",
+      "Pharmacy › Pharmacogenomics"
+    ],
+    "prepare": [
+      "PREPARE trial",
+      "Multicenter European cluster-randomized crossover study (Lancet 2023) showing a 30% reduction in clinically relevant ADRs using a preemptive 12-gene pharmacogenetic panel.",
+      "Pharmacy › Pharmacogenomics"
+    ],
+    "cds": [
+      "Clinical decision support (CDS)",
+      "Automated electronic health record alerts, order sets, and guidance that integrate patient-specific genomic data at the point of prescribing.",
+      "Pharmacy › Informatics"
+    ],
+    "star-allele": [
+      "Star-allele nomenclature",
+      "Standardized haplotype naming system (e.g., *1, *2, *3) used by PharmVar and CPIC to represent combinations of genetic variants in pharmacogenes.",
+      "Pharmacy › Pharmacogenomics"
+    ],
+    "phenoconversion": [
+      "Phenoconversion",
+      "Discordance between a patient's genotype-predicted metabolizer phenotype and actual clinical enzyme activity caused by concomitant drugs, inflammation, or organ dysfunction.",
+      "Pharmacy › Pharmacogenomics"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy topic covering CPIC and DPWG guideline frameworks, PREPARE trial evidence, preemptive testing models, and EHR clinical decision support implementation."
+    }
+  ]
+}

@@ -1,0 +1,1726 @@
+{
+ "title": "Choosing a statistical test",
+ "category": [
+  "Pharmacy",
+  "Biostatistics and pharmacoeconomics"
+ ],
+ "aliases": [
+  "which statistical test",
+  "t-test",
+  "ANOVA",
+  "chi-square",
+  "Fisher exact",
+  "Mann-Whitney",
+  "Wilcoxon",
+  "Kruskal-Wallis",
+  "log-rank",
+  "biostatistics",
+  "test selection"
+ ],
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "The right statistical test depends on four questions: what type of outcome was measured (continuous, ordinal, binary, time to event), how many groups are compared, whether the groups are independent or paired, and whether the assumptions of the test hold. Most choices in pharmacy research and journal appraisal follow from those answers."
+    },
+    {
+     "p": "Continuous outcomes in two groups use a t-test (Welch version by default) or a rank test if the data are skewed. Three or more groups use ANOVA or Kruskal-Wallis, followed by adjusted pairwise tests. Binary outcomes use chi-square or Fisher exact tests, and McNemar for paired data."
+    },
+    {
+     "p": "Time-to-event outcomes need Kaplan-Meier curves, the log-rank test and Cox regression, because censoring breaks ordinary tests. Adjusting for confounders or predicting an outcome calls for regression: linear, logistic, Poisson or Cox. Report an effect size with a confidence interval, not only a p-value {1, 16}."
+    },
+    {
+     "p": "The pharmacist uses this to read trials and cohort studies, to design a drug-use evaluation or quality project, and to catch common errors: paired data analysed as independent, many tests without adjustment, a t-test on skewed costs, or a chi-square with tiny cells. See also [[hypothesis testing and p-values|hypothesis testing and p-values]], [[confidence intervals|confidence intervals]] and [[descriptive statistics for pharmacists|descriptive statistics for pharmacists]]."
+    },
+    {
+     "mindmap": {
+      "root": "Choosing a statistical test",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Variable types",
+         "Paired or independent"
+        ]
+       },
+       {
+        "t": "Steps",
+        "s": "steps",
+        "c": [
+         "Outcome, groups, pairing",
+         "Check assumptions"
+        ]
+       },
+       {
+        "t": "Choice tables",
+        "s": "choice",
+        "c": [
+         "Means, ranks, proportions",
+         "Association, agreement"
+        ]
+       },
+       {
+        "t": "Assumptions",
+        "s": "assumptions",
+        "c": [
+         "Normality, variance",
+         "Expected counts"
+        ]
+       },
+       {
+        "t": "Effect measures",
+        "s": "effect",
+        "c": [
+         "Mean difference, RR, OR, HR",
+         "NNT"
+        ]
+       },
+       {
+        "t": "Regression and survival",
+        "s": "regression",
+        "c": [
+         "Linear, logistic, Cox",
+         "Kaplan-Meier, log-rank"
+        ]
+       },
+       {
+        "t": "Multiple testing",
+        "s": "multiplicity",
+        "c": [
+         "Bonferroni, Holm",
+         "Post hoc tests"
+        ]
+       },
+       {
+        "t": "Worked examples",
+        "s": "worked",
+        "c": [
+         "Pharmacy scenarios",
+         "2 by 2 table"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Wrong test, wrong pairing",
+         "P-hacking"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "h": "Variable types"
+    },
+    {
+     "table": {
+      "title": "Type",
+      "label": "Type",
+      "cols": [
+       "Meaning",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "Continuous",
+        "cells": [
+         "Numeric, any value in a range",
+         "Serum creatinine, blood pressure, AUC"
+        ]
+       },
+       {
+        "label": "Discrete count",
+        "cells": [
+         "Whole-number counts",
+         "Number of hospital admissions"
+        ]
+       },
+       {
+        "label": "Ordinal",
+        "cells": [
+         "Ordered categories, unequal gaps",
+         "Pain score 0 to 10, NYHA class, Likert item"
+        ]
+       },
+       {
+        "label": "Nominal",
+        "cells": [
+         "Unordered categories",
+         "Drug class, ethnicity"
+        ]
+       },
+       {
+        "label": "Binary",
+        "cells": [
+         "Two categories",
+         "Died or survived, relapse or not"
+        ]
+       },
+       {
+        "label": "Time to event",
+        "cells": [
+         "Time until an event, some not yet seen (censored)",
+         "Time to relapse, time to death"
+        ]
+       }
+      ],
+      "cite": [
+       15
+      ]
+     }
+    },
+    {
+     "h": "Design terms"
+    },
+    {
+     "ul": [
+      "**Independent groups:** different people in each group (parallel trial, cohort)",
+      "**Paired or repeated data:** the same people measured twice, or matched pairs (before and after, crossover)",
+      "**Parametric test:** assumes a distribution (usually normal) and uses means",
+      "**Non-parametric test:** uses ranks; fewer distribution assumptions {15}",
+      "**Null hypothesis:** no difference or no association; the test asks how surprising the data are under it {1}",
+      "**Censoring:** the event has not happened by the end of follow-up or the patient is lost; the patient still contributes information {7}",
+      "**Two-sided test:** the default; tests for a difference in either direction"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "==Outcome type first, then groups, then pairing.== Those three answers pick the test for most questions."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "title": "Steps to choose a test",
+   "blocks": [
+    {
+     "ul": [
+      "**1. Name the outcome and its type** (continuous, ordinal, binary, time to event)",
+      "**2. Count the groups** (one sample against a value, two, three or more)",
+      "**3. Decide: independent or paired?**",
+      "**4. Look at the data:** shape, outliers, sample size, expected counts",
+      "**5. Pick the test and write it down before looking at results** (pre-specified analysis)",
+      "**6. Check assumptions** (plots first; formal tests second) {3}",
+      "**7. Report** effect size, 95% confidence interval and p-value, and the number analysed {1, 16}"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Which family of tests?",
+      "cite": [
+       1,
+       15
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "What is the outcome?"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Time to an event, with censoring?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Survival methods",
+        "items": [
+         "Kaplan-Meier curves",
+         "Log-rank, Cox model"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Categories (binary or nominal)?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Proportion tests",
+        "items": [
+         "Chi-square or Fisher",
+         "McNemar if paired"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Numeric, roughly normal or n large?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Mean-based tests",
+        "items": [
+         "t-test, ANOVA",
+         "Linear regression"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Rank-based tests",
+        "items": [
+         "Mann-Whitney, Wilcoxon",
+         "Kruskal-Wallis, Spearman"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "caption": "Ordinal data and strongly skewed continuous data usually go down the rank-based path."
+     }
+    },
+    {
+     "flow": {
+      "title": "Continuous outcome, two groups",
+      "cite": [
+       3,
+       4,
+       5,
+       15
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Continuous outcome, two groups"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Same people measured twice?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Paired methods",
+        "items": [
+         "Paired t-test",
+         "Wilcoxon signed-rank if skewed"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Roughly normal, or large n?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Welch t-test",
+        "items": [
+         "Default for unpaired data",
+         "No equal-variance assumption"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Mann-Whitney U",
+        "items": [
+         "Skewed, ordinal or small n",
+         "Compares rank distributions"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "caption": "Student t-test with pooled variance is only needed when variances are truly equal; Welch loses little when they are."
+     }
+    },
+    {
+     "flow": {
+      "title": "Continuous outcome, three or more groups",
+      "cite": [
+       15,
+       17
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Three or more groups"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Same people repeated?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Repeated measures",
+        "items": [
+         "Repeated-measures ANOVA or mixed model",
+         "Friedman if skewed"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Roughly normal, or large n?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "One-way ANOVA",
+        "items": [
+         "Then Tukey or Dunnett",
+         "Welch ANOVA if SDs differ"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Kruskal-Wallis",
+        "items": [
+         "Then Dunn post hoc",
+         "Adjust the p-values"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "caption": "Do not run many t-tests instead of ANOVA: the false-positive rate rises with each extra test."
+     }
+    },
+    {
+     "mcq": {
+      "q": "Two independent groups of ICU patients receive drug A or drug B. The outcome is change in mean arterial pressure, which is roughly normal, but the standard deviations differ (8 versus 14 mmHg). Which test is best?",
+      "options": [
+       "Paired t-test",
+       "Welch t-test",
+       "Mann-Whitney U test",
+       "Chi-square test",
+       "One-way ANOVA with three groups"
+      ],
+      "a": 1,
+      "why": "The outcome is continuous and roughly normal in two independent groups, so a t-test is suitable. With unequal SDs the Welch version avoids the equal-variance assumption and is a sound default. A paired test is wrong because the groups are different people, and a chi-square test is for categories.",
+      "cite": [
+       4,
+       5
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choice",
+   "title": "Choice tables",
+   "blocks": [
+    {
+     "h": "Comparing groups {15, 19}"
+    },
+    {
+     "table": {
+      "title": "Outcome and design",
+      "label": "Outcome and design",
+      "cols": [
+       "Parametric choice",
+       "Non-parametric or other choice"
+      ],
+      "rows": [
+       {
+        "label": "One sample vs a known value",
+        "cells": [
+         "One-sample t-test",
+         "Wilcoxon signed-rank (one sample)"
+        ]
+       },
+       {
+        "label": "Two independent groups",
+        "cells": [
+         "Welch or Student t-test",
+         "Mann-Whitney U (Wilcoxon rank-sum)"
+        ]
+       },
+       {
+        "label": "Two paired groups",
+        "cells": [
+         "Paired t-test",
+         "Wilcoxon signed-rank; sign test"
+        ]
+       },
+       {
+        "label": "Three or more independent groups",
+        "cells": [
+         "One-way ANOVA",
+         "Kruskal-Wallis"
+        ]
+       },
+       {
+        "label": "Three or more repeated measures",
+        "cells": [
+         "Repeated-measures ANOVA, mixed model",
+         "Friedman test"
+        ]
+       },
+       {
+        "label": "Two independent proportions",
+        "cells": [
+         "Chi-square test (expected counts 5 or more)",
+         "Fisher exact test (small expected counts)"
+        ]
+       },
+       {
+        "label": "Two paired proportions",
+        "cells": [
+         "McNemar test",
+         "Exact McNemar for few discordant pairs"
+        ]
+       },
+       {
+        "label": "Three or more proportions or ordered categories",
+        "cells": [
+         "Chi-square; chi-square for trend",
+         "Fisher-Freeman-Halton exact test"
+        ]
+       },
+       {
+        "label": "Stratified 2 by 2 tables",
+        "cells": [
+         "Mantel-Haenszel",
+         "Logistic regression with strata"
+        ]
+       }
+      ],
+      "cite": [
+       4,
+       5,
+       6,
+       15,
+       19
+      ]
+     }
+    },
+    {
+     "h": "Association, agreement and diagnostic tests {10}"
+    },
+    {
+     "table": {
+      "title": "Question",
+      "label": "Question",
+      "cols": [
+       "Method",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "Linear association, both continuous",
+        "cells": [
+         "Pearson correlation",
+         "Linear, roughly normal; sensitive to outliers"
+        ]
+       },
+       {
+        "label": "Monotonic association or ordinal data",
+        "cells": [
+         "Spearman rank correlation",
+         "Uses ranks; robust to outliers"
+        ]
+       },
+       {
+        "label": "Predict a continuous outcome",
+        "cells": [
+         "Linear regression",
+         "Gives slope and confidence interval; check residuals"
+        ]
+       },
+       {
+        "label": "Agreement of two measurement methods",
+        "cells": [
+         "Bland-Altman plot, limits of agreement",
+         "Correlation does not show agreement {10}"
+        ]
+       },
+       {
+        "label": "Reliability of continuous ratings",
+        "cells": [
+         "Intraclass correlation coefficient",
+         "Choose the form by design"
+        ]
+       },
+       {
+        "label": "Agreement of two raters on categories",
+        "cells": [
+         "Cohen kappa",
+         "Corrects for chance agreement"
+        ]
+       },
+       {
+        "label": "Accuracy of a test",
+        "cells": [
+         "Sensitivity, specificity, ROC curve and area under it",
+         "Cut-off chosen for purpose"
+        ]
+       }
+      ],
+      "cite": [
+       10
+      ]
+     }
+    },
+    {
+     "h": "Time to event {7, 8, 11, 18}"
+    },
+    {
+     "ul": [
+      "**Kaplan-Meier:** describes survival over time and handles censoring {7}",
+      "**Log-rank test:** compares survival curves; tests equal hazards over follow-up {8}",
+      "**Cox proportional hazards model:** adjusts for covariates and gives a hazard ratio; assumes the hazard ratio is steady over time {11}",
+      "**Competing risks and non-proportional hazards:** ask a statistician; restricted mean survival time is one alternative {18}"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "In a randomized pilot, 1 of 20 patients on drug A and 6 of 20 on drug B developed an adverse event. Which test is most appropriate?",
+      "options": [
+       "Paired t-test",
+       "Fisher exact test",
+       "Mann-Whitney U",
+       "Log-rank test",
+       "McNemar test"
+      ],
+      "a": 1,
+      "why": "The outcome is binary in two independent groups. Seven events in 40 patients gives an expected count of 3.5 in the smallest cell, below 5, so the chi-square approximation is unreliable and Fisher exact test is preferred. McNemar is for paired binary data, and the log-rank test is for time to event.",
+      "cite": [
+       6,
+       19
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assumptions",
+   "title": "Assumptions and how to check them",
+   "blocks": [
+    {
+     "table": {
+      "title": "Test",
+      "label": "Test",
+      "cols": [
+       "Key assumptions",
+       "If violated"
+      ],
+      "rows": [
+       {
+        "label": "t-test",
+        "cells": [
+         "Independent observations; outcome (or differences) roughly normal; no extreme outliers",
+         "Welch for unequal SD; rank test or transformation for skew; bootstrap for small odd samples"
+        ]
+       },
+       {
+        "label": "ANOVA",
+        "cells": [
+         "Independence, roughly normal residuals, similar variances",
+         "Welch ANOVA; Kruskal-Wallis; transform"
+        ]
+       },
+       {
+        "label": "Mann-Whitney U",
+        "cells": [
+         "Independent observations; similar shape if you want to compare medians",
+         "Report which hypothesis was tested; consider a different effect measure {4}"
+        ]
+       },
+       {
+        "label": "Chi-square",
+        "cells": [
+         "Independent observations; expected cell counts large enough",
+         "Fisher exact test {6, 19}"
+        ]
+       },
+       {
+        "label": "Pearson correlation",
+        "cells": [
+         "Linear relation; no outliers; roughly bivariate normal",
+         "Spearman"
+        ]
+       },
+       {
+        "label": "Linear regression",
+        "cells": [
+         "Linear, independent errors, constant variance, normal residuals",
+         "Transform, robust methods, mixed model for clusters"
+        ]
+       },
+       {
+        "label": "Log-rank and Cox",
+        "cells": [
+         "Non-informative censoring; proportional hazards",
+         "Stratify, time-varying terms, alternatives {11, 18}"
+        ]
+       }
+      ],
+      "cite": [
+       3,
+       4,
+       6,
+       11,
+       18,
+       19
+      ]
+     }
+    },
+    {
+     "h": "Normality in practice {3}"
+    },
+    {
+     "ul": [
+      "**Look at the data:** histogram or Q-Q plot, not only a test",
+      "**Shapiro-Wilk and similar tests** have little power in small samples and flag trivial departures in large ones",
+      "**Large samples:** means are approximately normal by the central limit theorem, so t-tests are robust",
+      "**Heavy skew** (costs, length of stay, drug levels): use ranks or log-transform and say so",
+      "**Test the differences,** not the raw values, for paired data"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Do not choose the test by running several and keeping the smallest p-value. ==Pre-specify the test, then check assumptions with plots.== {2, 3}"
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Welch by default:** studies of the unequal-variance t-test favour using it routinely rather than testing variance equality first {5}",
+      "**Mann-Whitney is not a test of medians in general;** it tests whether one group tends to have larger values, and compares medians only under a location shift {4}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "effect",
+   "title": "Effect measures",
+   "blocks": [
+    {
+     "h": "Which number to report {14, 16}"
+    },
+    {
+     "table": {
+      "title": "Measure",
+      "label": "Measure",
+      "cols": [
+       "Used for",
+       "How to read it"
+      ],
+      "rows": [
+       {
+        "label": "Mean difference",
+        "cells": [
+         "Continuous outcome",
+         "Same unit as the outcome; clinical importance judged against a minimal important difference"
+        ]
+       },
+       {
+        "label": "Standardized mean difference (Cohen d)",
+        "cells": [
+         "Compare outcomes on different scales",
+         "Unit-free; about 0.2 small, 0.5 medium, 0.8 large (rough convention) {16}"
+        ]
+       },
+       {
+        "label": "Risk difference (ARR)",
+        "cells": [
+         "Binary outcome",
+         "Absolute change in risk"
+        ]
+       },
+       {
+        "label": "Relative risk (RR)",
+        "cells": [
+         "Binary outcome, cohorts and trials",
+         "Ratio of risks; below 1 means lower risk"
+        ]
+       },
+       {
+        "label": "Odds ratio (OR)",
+        "cells": [
+         "Case-control, logistic regression",
+         "Ratio of odds; overstates RR when the outcome is common"
+        ]
+       },
+       {
+        "label": "Hazard ratio (HR)",
+        "cells": [
+         "Time to event",
+         "Ratio of event rates over time; below 1 means lower rate"
+        ]
+       },
+       {
+        "label": "NNT",
+        "cells": [
+         "Binary outcome",
+         "1 / ARR, rounded up; time period must be stated {14}"
+        ]
+       }
+      ],
+      "cite": [
+       14,
+       16
+      ]
+     }
+    },
+    {
+     "h": "Confidence intervals and p-values {1, 12}"
+    },
+    {
+     "ul": [
+      "**A 95% confidence interval that excludes the null value** (0 for differences, 1 for ratios) corresponds to p under 0.05 {12}",
+      "**The interval shows precision and plausible effect sizes;** the p-value does not",
+      "**Statistical significance is not clinical significance:** compare the whole interval with a clinically important difference {16}",
+      "**Non-inferiority:** the interval limit is compared with a margin set before the study {13}"
+     ]
+    },
+    {
+     "h": "Worked example: 2 by 2 table"
+    },
+    {
+     "table": {
+      "title": "Group",
+      "label": "Group",
+      "cols": [
+       "Event",
+       "No event",
+       "Total"
+      ],
+      "rows": [
+       {
+        "label": "Treatment",
+        "cells": [
+         "30",
+         "70",
+         "100"
+        ]
+       },
+       {
+        "label": "Control",
+        "cells": [
+         "45",
+         "55",
+         "100"
+        ]
+       }
+      ],
+      "cite": [
+       14,
+       19
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Risks:** 30/100 = 0.30 (treatment) and 45/100 = 0.45 (control)",
+      "**Relative risk:** 0.30 / 0.45 = 0.67",
+      "**Odds ratio:** (30 × 55) / (70 × 45) = 1650 / 3150 = 0.52",
+      "**ARR:** 0.45 − 0.30 = 0.15, so **NNT** = 1 / 0.15 = 6.7, rounded up to 7",
+      "**Chi-square:** expected counts 37.5 and 62.5 in each row; sum of (O−E)²/E = 1.5 + 0.9 + 1.5 + 0.9 = 4.8 with 1 degree of freedom; p is about 0.03"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regression",
+   "title": "Regression and multivariable analysis",
+   "blocks": [
+    {
+     "table": {
+      "title": "Outcome",
+      "label": "Outcome",
+      "cols": [
+       "Model",
+       "Effect measure"
+      ],
+      "rows": [
+       {
+        "label": "Continuous",
+        "cells": [
+         "Linear regression",
+         "Mean difference per unit or group"
+        ]
+       },
+       {
+        "label": "Binary",
+        "cells": [
+         "Logistic regression",
+         "Odds ratio"
+        ]
+       },
+       {
+        "label": "Count or rate",
+        "cells": [
+         "Poisson or negative binomial regression",
+         "Rate ratio"
+        ]
+       },
+       {
+        "label": "Time to event",
+        "cells": [
+         "Cox regression",
+         "Hazard ratio"
+        ]
+       },
+       {
+        "label": "Ordinal",
+        "cells": [
+         "Ordinal logistic regression",
+         "Odds ratio for being in a higher category"
+        ]
+       },
+       {
+        "label": "Repeated or clustered",
+        "cells": [
+         "Mixed models; generalized estimating equations",
+         "Depends on the outcome"
+        ]
+       }
+      ],
+      "cite": [
+       11,
+       15
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Purpose decides the model:** adjust for confounders in an observational study, or predict an outcome",
+      "**Randomized trials:** adjust for pre-specified baseline factors (for example stratification variables) to gain precision",
+      "**Too many predictors for the number of events** gives unstable results",
+      "**Correlation of observations** (several admissions per patient, patients within a ward) needs a mixed model or robust errors",
+      "**Do not dichotomize a continuous predictor** without reason; information is lost"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A study follows 300 patients on a new anticoagulant and records time to first bleed. Many patients are still event-free at the end of the study. Which analysis is most appropriate for comparing with usual care?",
+      "options": [
+       "Unpaired t-test on mean time to bleed in those who bled",
+       "Chi-square test on bleed yes or no",
+       "Kaplan-Meier curves with a log-rank test, and Cox regression for adjustment",
+       "Pearson correlation between treatment and time",
+       "Mann-Whitney U on follow-up duration"
+      ],
+      "a": 2,
+      "why": "Time to event with censored patients needs survival methods: Kaplan-Meier estimation, log-rank comparison and Cox regression for adjusted hazard ratios. A t-test on only those who bled discards censored patients and biases the result. A chi-square test ignores timing.",
+      "cite": [
+       7,
+       8,
+       11
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multiplicity",
+   "title": "Multiple comparisons",
+   "blocks": [
+    {
+     "ul": [
+      "**Problem:** with k independent tests at alpha 0.05, the chance of at least one false positive rises with k",
+      "**Bonferroni:** use alpha / k for each test; simple and conservative. Five comparisons: 0.05 / 5 = 0.01 {9}",
+      "**Holm:** step-down version of Bonferroni, always at least as powerful",
+      "**False discovery rate (Benjamini-Hochberg):** controls the expected share of false findings; used when there are many tests, such as in omics studies",
+      "**Post hoc tests after ANOVA:** Tukey for all pairwise comparisons; Dunnett for each against a control; Scheffe for complex contrasts {17}",
+      "**Primary endpoint:** pre-specify one; treat secondary and subgroup findings as hypothesis-generating",
+      "**Interim looks and composite endpoints** also need adjustment or pre-planning"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "h": "Multiple testing: practical rules"
+    },
+    {
+     "ul": [
+      "Declare the number of comparisons in the plan",
+      "Adjust p-values, not only the threshold, when reporting",
+      "A subgroup effect needs an interaction test, not separate p-values in each subgroup",
+      "Treat an unadjusted p of 0.04 among 20 exploratory tests as weak evidence"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A trial compares one dose of drug X with placebo on 6 pre-specified secondary outcomes. Using Bonferroni, what is the threshold for each test to keep the overall alpha at 0.05?",
+      "options": [
+       "0.05",
+       "0.025",
+       "0.0083",
+       "0.01",
+       "0.0005"
+      ],
+      "a": 2,
+      "why": "Bonferroni divides alpha by the number of comparisons: 0.05 / 6 = 0.0083. Holm gives a less strict threshold for the later steps and has equal or better power.",
+      "cite": [
+       9
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worked",
+   "title": "Worked scenarios",
+   "blocks": [
+    {
+     "h": "Pharmacy questions and the test to use"
+    },
+    {
+     "table": {
+      "title": "Scenario",
+      "label": "Scenario",
+      "cols": [
+       "Test",
+       "Why"
+      ],
+      "rows": [
+       {
+        "label": "Compare mean systolic BP between two antihypertensives in separate patients",
+        "cells": [
+         "Welch t-test",
+         "Continuous, two independent groups"
+        ]
+       },
+       {
+        "label": "Same patients' HbA1c before and after a pharmacist clinic",
+        "cells": [
+         "Paired t-test (Wilcoxon signed-rank if skewed)",
+         "Paired continuous data"
+        ]
+       },
+       {
+        "label": "Serum creatinine rise with three doses of a drug",
+        "cells": [
+         "One-way ANOVA, then Dunnett or Tukey",
+         "Three groups, continuous"
+        ]
+       },
+       {
+        "label": "ICU length of stay or drug cost between two protocols",
+        "cells": [
+         "Mann-Whitney U, or log-transform",
+         "Skewed continuous data"
+        ]
+       },
+       {
+        "label": "C. difficile recurrence in 12 of 100 versus 25 of 100",
+        "cells": [
+         "Chi-square",
+         "Binary outcome, expected counts above 5"
+        ]
+       },
+       {
+        "label": "Rash in 1 of 20 versus 6 of 20",
+        "cells": [
+         "Fisher exact",
+         "Small expected counts"
+        ]
+       },
+       {
+        "label": "Patients who were adherent before versus after an intervention (same people)",
+        "cells": [
+         "McNemar",
+         "Paired binary data"
+        ]
+       },
+       {
+        "label": "Time to first relapse for two maintenance drugs",
+        "cells": [
+         "Kaplan-Meier, log-rank, Cox",
+         "Time to event with censoring"
+        ]
+       },
+       {
+        "label": "Pain score 0 to 10 in three treatment groups",
+        "cells": [
+         "Kruskal-Wallis",
+         "Ordinal data, three groups"
+        ]
+       },
+       {
+        "label": "Compare a point-of-care and a laboratory drug assay",
+        "cells": [
+         "Bland-Altman plot",
+         "Agreement, not correlation"
+        ]
+       },
+       {
+        "label": "Predict acute kidney injury (yes or no) from age, dose and weight",
+        "cells": [
+         "Logistic regression",
+         "Binary outcome, several predictors"
+        ]
+       },
+       {
+        "label": "Relationship between dose and drug level",
+        "cells": [
+         "Linear regression or Spearman",
+         "Association of two numeric variables"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       4,
+       6,
+       7,
+       8,
+       10,
+       15
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Drug-use evaluation audit:** define the outcome and the denominator first, then choose the test",
+      "**Therapeutic drug monitoring studies:** see [[vancomycin therapeutic drug monitoring|vancomycin therapeutic drug monitoring]] for typical outcomes (AKI proportion, target attainment)",
+      "**Bioequivalence:** uses equivalence testing on log-transformed pharmacokinetic measures; equivalence designs are reported against a pre-set margin {13}"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls and quick appraisal",
+   "blocks": [
+    {
+     "h": "Common errors {1, 2}"
+    },
+    {
+     "ul": [
+      "**Paired data analysed as independent** (loses power or gives wrong inference)",
+      "**Independent data analysed as paired**",
+      "**Many t-tests instead of ANOVA**",
+      "**Chi-square with small expected counts**",
+      "**T-test on strongly skewed data** with small samples",
+      "**Dichotomizing continuous data** to chase a p-value",
+      "**Treating p above 0.05 as proof of no effect** {1}",
+      "**Reporting only p-values** with no effect size or interval",
+      "**Correlation read as agreement** between two methods {10}",
+      "**Ignoring censoring** in follow-up data {7}"
+     ]
+    },
+    {
+     "h": "Urgent question: quick appraisal of a reported result {1, 2, 16}"
+    },
+    {
+     "ul": [
+      "**State the outcome and design** in one line (RCT, cohort, per-protocol or intention-to-treat)",
+      "**Find the effect size and its 95% confidence interval,** not only the p-value",
+      "**Check that the test fits** the outcome type and the pairing",
+      "**Check the number of tests** and whether the result was a primary endpoint",
+      "**Ask whether the effect is clinically important** and whether the interval includes harm",
+      "**If unsure,** say what you have checked and what needs a statistician; do not guess a recommendation"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "When asked for an urgent opinion on a trial, ==read the confidence interval, the primary endpoint and the analysis population first.== A single p-value is not enough. {1, 2, 16}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Researchers measured serum drug concentration with a new point-of-care device and the laboratory assay in 40 patients. Pearson r was 0.96. Which conclusion is best?",
+      "options": [
+       "The methods agree, so the device can replace the assay",
+       "A Bland-Altman analysis is still needed to show agreement and bias",
+       "A t-test on the two sets of values proves they are equal",
+       "Spearman correlation proves agreement",
+       "No further analysis is needed"
+      ],
+      "a": 1,
+      "why": "A high correlation shows association, not agreement: two methods can correlate perfectly yet differ by a constant bias. Bland-Altman analysis plots differences against means and gives the bias and limits of agreement. A non-significant paired t-test does not prove equivalence.",
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Guidance and controversies",
+   "blocks": [
+    {
+     "h": "Key statements {1, 2, 13, 16}"
+    },
+    {
+     "table": {
+      "title": "Source",
+      "label": "Source",
+      "cols": [
+       "Message"
+      ],
+      "rows": [
+       {
+        "label": "ASA statement on p-values {1}",
+        "cells": [
+         "A p-value is not the probability the hypothesis is true; do not base conclusions only on p below 0.05"
+        ]
+       },
+       {
+        "label": "Greenland et al. {2}",
+        "cells": [
+         "A guide to misinterpretations of tests, p-values, confidence intervals and power"
+        ]
+       },
+       {
+        "label": "CONSORT extension for non-inferiority {13}",
+        "cells": [
+         "Non-inferiority margin pre-specified; interpret with the confidence interval and the analysis population"
+        ]
+       },
+       {
+        "label": "Sullivan and Feinn {16}",
+        "cells": [
+         "Always report an effect size with the p-value"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2,
+       13,
+       16
+      ]
+     }
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Pre-testing assumptions:** testing normality or equal variance first changes the error rates; default robust methods (Welch) are favoured by some {5}",
+      "**Rank tests and medians:** often described as median tests, which is only correct under assumptions {4}",
+      "**Fixed alpha of 0.05:** many statisticians advise reporting the interval and the exact p-value instead of a pass or fail {1}",
+      "**Chi-square versus Fisher:** exact tests are conservative; a corrected chi-square can be preferable when expected counts are at least 1 {6}",
+      "**Proportional hazards:** frequently assumed, often untested; alternative summaries exist {18}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Two independent normal means",
+        "Welch (or Student) t-test"
+       ],
+       [
+        "Two paired means",
+        "Paired t-test"
+       ],
+       [
+        "Skewed, two independent groups",
+        "Mann-Whitney U"
+       ],
+       [
+        "Skewed, paired",
+        "Wilcoxon signed-rank"
+       ],
+       [
+        "Three or more means",
+        "One-way ANOVA, then Tukey or Dunnett"
+       ],
+       [
+        "Three or more skewed groups",
+        "Kruskal-Wallis"
+       ],
+       [
+        "Two proportions, large counts",
+        "Chi-square"
+       ],
+       [
+        "Two proportions, expected count under 5",
+        "Fisher exact"
+       ],
+       [
+        "Paired proportions",
+        "McNemar"
+       ],
+       [
+        "Time to event with censoring",
+        "Kaplan-Meier, log-rank, Cox"
+       ],
+       [
+        "Two numeric variables, linear",
+        "Pearson (Spearman if monotonic or skewed)"
+       ],
+       [
+        "Agreement between methods",
+        "Bland-Altman, not correlation"
+       ],
+       [
+        "Bonferroni threshold",
+        "alpha / number of tests"
+       ],
+       [
+        "NNT",
+        "1 / ARR, rounded up"
+       ]
+      ],
+      "cite": [
+       4,
+       6,
+       7,
+       9,
+       10,
+       14
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**Continuous, two independent groups:** t-test; skewed data: Mann-Whitney {4, 15}",
+      "**Paired data:** paired t-test or Wilcoxon signed-rank {15}",
+      "**Three or more groups:** ANOVA first, never repeated t-tests {17}",
+      "**Small expected counts:** Fisher exact test {19}",
+      "**Paired binary data:** McNemar {15}",
+      "**Censored time-to-event data:** Kaplan-Meier, log-rank, Cox {7, 8, 11}",
+      "**Correlation is not agreement:** use Bland-Altman {10}",
+      "**Bonferroni:** alpha / k {9}",
+      "**NNT = 1 / ARR** {14}",
+      "**95% CI excluding 1 for ratios** means p under 0.05 {12}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Wasserstein RL, Lazar NA. The ASA statement on p-values: context, process, and purpose. *Am Stat*. 2016;70:129-33.",
+   "doi": "10.1080/00031305.2016.1154108",
+   "title": "ASA statement on p-values",
+   "source": "Am Stat · 2016"
+  },
+  {
+   "text": "Greenland S, Senn SJ, Rothman KJ, et al. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. *Eur J Epidemiol*. 2016;31:337-50.",
+   "doi": "10.1007/s10654-016-0149-3",
+   "title": "Guide to misinterpretations",
+   "source": "Eur J Epidemiol · 2016"
+  },
+  {
+   "text": "Ghasemi A, Zahediasl S. Normality tests for statistical analysis: a guide for non-statisticians. *Int J Endocrinol Metab*. 2012;10:486-9.",
+   "doi": "10.5812/ijem.3505",
+   "title": "Normality tests guide",
+   "source": "Int J Endocrinol Metab · 2012"
+  },
+  {
+   "text": "Fagerland MW, Sandvik L. The Wilcoxon-Mann-Whitney test under scrutiny. *Stat Med*. 2009;28:1487-97.",
+   "doi": "10.1002/sim.3561",
+   "title": "Wilcoxon-Mann-Whitney under scrutiny",
+   "source": "Stat Med · 2009"
+  },
+  {
+   "text": "Delacre M, Lakens D, Leys C. Why psychologists should by default use Welch's t-test instead of Student's t-test. *Int Rev Soc Psychol*. 2017;30:92-101.",
+   "doi": "10.5334/irsp.82",
+   "title": "Welch t-test by default",
+   "source": "Int Rev Soc Psychol · 2017"
+  },
+  {
+   "text": "Campbell I. Chi-squared and Fisher-Irwin tests of two-by-two tables with small sample recommendations. *Stat Med*. 2007;26:3661-75.",
+   "doi": "10.1002/sim.2832",
+   "title": "Chi-squared and Fisher tests",
+   "source": "Stat Med · 2007"
+  },
+  {
+   "text": "Bland JM, Altman DG. Survival probabilities (the Kaplan-Meier method). *BMJ*. 1998;317:1572.",
+   "doi": "10.1136/bmj.317.7172.1572",
+   "title": "Kaplan-Meier method",
+   "source": "BMJ · 1998"
+  },
+  {
+   "text": "Bland JM, Altman DG. The logrank test. *BMJ*. 2004;328:1073.",
+   "doi": "10.1136/bmj.328.7447.1073",
+   "title": "The logrank test",
+   "source": "BMJ · 2004"
+  },
+  {
+   "text": "Bland JM, Altman DG. Multiple significance tests: the Bonferroni method. *BMJ*. 1995;310:170.",
+   "doi": "10.1136/bmj.310.6973.170",
+   "title": "Bonferroni method",
+   "source": "BMJ · 1995"
+  },
+  {
+   "text": "Bland JM, Altman DG. Statistical methods for assessing agreement between two methods of clinical measurement. *Lancet*. 1986;1:307-10.",
+   "doi": "10.1016/S0140-6736(86)90837-8",
+   "title": "Bland-Altman agreement",
+   "source": "Lancet · 1986"
+  },
+  {
+   "text": "Cox DR. Regression models and life-tables. *J R Stat Soc B*. 1972;34:187-202.",
+   "doi": "10.1111/j.2517-6161.1972.tb00899.x",
+   "title": "Cox regression",
+   "source": "J R Stat Soc B · 1972"
+  },
+  {
+   "text": "Altman DG, Bland JM. How to obtain the P value from a confidence interval. *BMJ*. 2011;343:d2304.",
+   "doi": "10.1136/bmj.d2304",
+   "title": "P value from a confidence interval",
+   "source": "BMJ · 2011"
+  },
+  {
+   "text": "Piaggio G, Elbourne DR, Pocock SJ, et al. Reporting of noninferiority and equivalence randomized trials: extension of the CONSORT 2010 statement. *JAMA*. 2012;308:2594-604.",
+   "doi": "10.1001/jama.2012.87802",
+   "title": "CONSORT non-inferiority extension",
+   "source": "JAMA · 2012"
+  },
+  {
+   "text": "Laupacis A, Sackett DL, Roberts RS. An assessment of clinically useful measures of the consequences of treatment. *N Engl J Med*. 1988;318:1728-33.",
+   "doi": "10.1056/NEJM198806303182605",
+   "title": "Clinically useful measures (NNT)",
+   "source": "N Engl J Med · 1988"
+  },
+  {
+   "text": "Nahm FS. Nonparametric statistical tests for the continuous data: the basic concept and the practical use. *Korean J Anesthesiol*. 2016;69:8-14.",
+   "doi": "10.4097/kjae.2016.69.1.8",
+   "title": "Nonparametric tests basics",
+   "source": "Korean J Anesthesiol · 2016"
+  },
+  {
+   "text": "Sullivan GM, Feinn R. Using effect size, or why the P value is not enough. *J Grad Med Educ*. 2012;4:279-82.",
+   "doi": "10.4300/JGME-D-12-00156.1",
+   "title": "Effect size and the p-value",
+   "source": "J Grad Med Educ · 2012"
+  },
+  {
+   "text": "Lee S, Lee DK. What is the proper way to apply the multiple comparison test? *Korean J Anesthesiol*. 2018;71:353-60.",
+   "doi": "10.4097/kja.d.18.00242",
+   "title": "Multiple comparison tests",
+   "source": "Korean J Anesthesiol · 2018"
+  },
+  {
+   "text": "Schober P, Vetter TR. Survival analysis and interpretation of time-to-event data: the tortoise and the hare. *Anesth Analg*. 2018;127:792-8.",
+   "doi": "10.1213/ANE.0000000000003653",
+   "title": "Survival analysis interpretation",
+   "source": "Anesth Analg · 2018"
+  },
+  {
+   "text": "Kim HY. Statistical notes for clinical researchers: chi-squared test and Fisher's exact test. *Restor Dent Endod*. 2017;42:152-5.",
+   "doi": "10.5395/rde.2017.42.2.152",
+   "title": "Chi-squared and Fisher exact",
+   "source": "Restor Dent Endod · 2017"
+  }
+ ],
+ "glossary": {
+  "hypothesis testing and p-values": [
+   "Hypothesis testing and p-values",
+   "Pharmacy page on null hypotheses, p-values and errors.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "confidence intervals": [
+   "Confidence intervals",
+   "Pharmacy page on interval estimates and precision.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "descriptive statistics for pharmacists": [
+   "Descriptive statistics for pharmacists",
+   "Pharmacy page on means, medians, spread and distributions.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "vancomycin therapeutic drug monitoring": [
+   "Vancomycin therapeutic drug monitoring",
+   "Pharmacy page on vancomycin dosing and monitoring.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "parametric test": [
+   "Parametric test",
+   "Test that assumes a distribution, usually normal, and compares means.",
+   "Biostatistics › Inference"
+  ],
+  "non-parametric test": [
+   "Non-parametric test",
+   "Test based on ranks with fewer distribution assumptions.",
+   "Biostatistics › Inference"
+  ],
+  "paired data": [
+   "Paired data",
+   "Observations linked in pairs (same person twice, matched pairs).",
+   "Biostatistics › Design"
+  ],
+  "censoring": [
+   "Censoring",
+   "Follow-up ends before the event occurs; the patient still contributes time.",
+   "Biostatistics › Survival analysis"
+  ],
+  "kaplan-meier": [
+   "Kaplan-Meier estimate",
+   "Step-wise estimate of survival over time that handles censoring.",
+   "Biostatistics › Survival analysis"
+  ],
+  "log-rank test": [
+   "Log-rank test",
+   "Compares survival curves between groups.",
+   "Biostatistics › Survival analysis"
+  ],
+  "hazard ratio": [
+   "Hazard ratio",
+   "Ratio of event rates between groups over time; from Cox regression.",
+   "Biostatistics › Survival analysis"
+  ],
+  "cox regression": [
+   "Cox proportional hazards model",
+   "Regression for time-to-event data giving hazard ratios.",
+   "Biostatistics › Survival analysis"
+  ],
+  "anova": [
+   "ANOVA",
+   "Analysis of variance: compares means of three or more groups.",
+   "Biostatistics › Inference"
+  ],
+  "post hoc test": [
+   "Post hoc test",
+   "Pairwise comparison after an overall test (Tukey, Dunnett, Dunn).",
+   "Biostatistics › Inference"
+  ],
+  "fisher exact test": [
+   "Fisher exact test",
+   "Exact test for 2 by 2 tables, used when expected counts are small.",
+   "Biostatistics › Inference"
+  ],
+  "mcnemar test": [
+   "McNemar test",
+   "Test for paired binary data.",
+   "Biostatistics › Inference"
+  ],
+  "bland-altman": [
+   "Bland-Altman plot",
+   "Plot of differences against means to show agreement between two methods.",
+   "Biostatistics › Measurement"
+  ],
+  "odds ratio": [
+   "Odds ratio",
+   "Ratio of odds of an event between groups.",
+   "Biostatistics › Effect measures"
+  ],
+  "nnt": [
+   "Number needed to treat",
+   "1 divided by the absolute risk reduction, rounded up.",
+   "Biostatistics › Effect measures"
+  ],
+  "bonferroni": [
+   "Bonferroni correction",
+   "Divide alpha by the number of tests to control the family-wise error rate.",
+   "Biostatistics › Inference"
+  ],
+  "central limit theorem": [
+   "Central limit theorem",
+   "Sample means approach a normal distribution as sample size grows.",
+   "Biostatistics › Inference"
+  ],
+  "logistic regression": [
+   "Logistic regression",
+   "Regression for a binary outcome giving odds ratios.",
+   "Biostatistics › Regression"
+  ]
+ }
+}

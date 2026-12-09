@@ -1,0 +1,1491 @@
+{
+ "title": "Root cause analysis of medication errors",
+ "category": [
+  "Pharmacy",
+  "Medication safety"
+ ],
+ "aliases": [
+  "RCA",
+  "root cause analysis",
+  "medication error review",
+  "sentinel event",
+  "FMEA",
+  "NCC MERP",
+  "just culture",
+  "5 whys",
+  "fishbone",
+  "event analysis"
+ ],
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Root cause analysis (RCA) is a structured review of a serious medication event that asks how the system allowed it, not who made the slip. Its product is a short list of causes and a set of actions that make the same event less likely. {1, 3, 4}"
+    },
+    {
+     "p": "A good RCA builds a timeline, maps the process, finds contributing factors at each step of medication use, and writes causal statements that link cause to effect. {5, 8, 11}"
+    },
+    {
+     "p": "Actions are ranked by strength. Forcing functions, standardization and removing hazards beat education, policies and double checks. Every action needs an owner, a date and a measure. {5, 6, 7}"
+    },
+    {
+     "p": "The pharmacist helps lead RCAs, secures evidence, classifies the event by the NCC MERP index, supports disclosure and reporting, and cares for the staff involved. {11, 12}"
+    },
+    {
+     "mindmap": {
+      "root": "RCA of medication errors",
+      "nodes": [
+       {
+        "t": "Definitions and classes",
+        "s": "definitions",
+        "c": [
+         "RCA, FMEA, sentinel event",
+         "NCC MERP index"
+        ]
+       },
+       {
+        "t": "When to do an RCA",
+        "s": "when",
+        "c": [
+         "Triggers",
+         "Time limits"
+        ]
+       },
+       {
+        "t": "Process",
+        "s": "process",
+        "c": [
+         "Team, timeline, causes",
+         "Actions and measures"
+        ]
+       },
+       {
+        "t": "Causes by stage",
+        "s": "causes",
+        "c": [
+         "Prescribing to monitoring",
+         "Human factors"
+        ]
+       },
+       {
+        "t": "Worked example",
+        "s": "example",
+        "c": [
+         "Weekly drug given daily",
+         "Causal statements"
+        ]
+       },
+       {
+        "t": "Action strength",
+        "s": "actions",
+        "c": [
+         "Strong, intermediate, weak",
+         "Pharmacy examples"
+        ]
+       },
+       {
+        "t": "Culture and reporting",
+        "s": "culture",
+        "c": [
+         "Just culture, disclosure",
+         "Reporting systems"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "First hour after an error",
+         "Evidence"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Reason, RCA critiques",
+         "Controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and classification",
+   "blocks": [
+    {
+     "h": "Key terms {1, 11}"
+    },
+    {
+     "ul": [
+      "**Medication error:** a preventable failure in the medication-use process that may or may not harm",
+      "**Near miss:** an error caught before it reaches the patient",
+      "**Sentinel event:** a patient safety event causing death, permanent harm or severe temporary harm",
+      "**Root cause analysis (RCA):** retrospective review of one event to find system causes",
+      "**FMEA:** proactive review of a process to find failure points before harm occurs",
+      "**Active failure:** an unsafe act at the sharp end (a wrong pick, a mis-keyed dose)",
+      "**Latent condition:** a hidden weakness in design, staffing or software that waits for a trigger {1}",
+      "**Swiss cheese model:** harm occurs when holes in several defenses line up {1}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "==Every active failure has a latent condition behind it.== Fix the condition and the next person will not make the same slip. {1}"
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "NCC MERP index of error severity"
+    },
+    {
+     "table": {
+      "title": "Category",
+      "label": "Category",
+      "cols": [
+       "Meaning"
+      ],
+      "rows": [
+       {
+        "label": "A",
+        "cells": [
+         "Circumstances with the capacity to cause error"
+        ]
+       },
+       {
+        "label": "B",
+        "cells": [
+         "Error occurred but did not reach the patient"
+        ]
+       },
+       {
+        "label": "C",
+        "cells": [
+         "Reached the patient; no harm"
+        ]
+       },
+       {
+        "label": "D",
+        "cells": [
+         "Reached the patient; monitoring or intervention needed to confirm or preclude harm"
+        ]
+       },
+       {
+        "label": "E",
+        "cells": [
+         "Temporary harm needing intervention"
+        ]
+       },
+       {
+        "label": "F",
+        "cells": [
+         "Temporary harm needing hospitalization or longer stay"
+        ]
+       },
+       {
+        "label": "G",
+        "cells": [
+         "Permanent harm"
+        ]
+       },
+       {
+        "label": "H",
+        "cells": [
+         "Intervention needed to sustain life"
+        ]
+       },
+       {
+        "label": "I",
+        "cells": [
+         "Death"
+        ]
+       }
+      ],
+      "cite": [
+       11
+      ]
+     }
+    },
+    {
+     "flow": {
+      "title": "Classifying an event by NCC MERP",
+      "cite": [
+       11
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Medication event found"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Did it reach the patient?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "Category A or B",
+        "items": [
+         "A: circumstances only",
+         "B: caught first"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Did it cause harm?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "ok",
+        "t": "Category C or D",
+        "items": [
+         "C: no harm",
+         "D: monitoring needed"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "warn",
+        "t": "Category E to I",
+        "items": [
+         "E, F: temporary harm",
+         "G to I: permanent, life-sustaining, death"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ]
+      ],
+      "caption": "Categories E and above usually trigger a formal review. Local policy sets the exact trigger."
+     }
+    },
+    {
+     "ul": [
+      "Related pages: [[medication errors types and causes|medication errors types and causes]], [[patient safety|patient safety]], [[error-prone abbreviations|error-prone abbreviations]]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "title": "When to do an RCA",
+   "blocks": [
+    {
+     "ul": [
+      "**RCA is for** sentinel events, serious harm and events with a high risk of recurrence {4, 11}",
+      "**Aggregate review** suits many low-harm events or near misses with a common theme",
+      "**FMEA** suits a new or high-risk process before launch (for example a new pump library) {9}",
+      "**Time limit:** in US hospitals accredited by the Joint Commission, a comprehensive analysis and action plan are expected within 45 business days of becoming aware of a sentinel event",
+      "**Team:** about 4 to 6 people, including a pharmacist, a frontline user, a safety lead and someone not involved in the event",
+      "**Independence:** people closest to the event give facts; they should not run the analysis",
+      "**Reporting rules vary** by country and state; check local law"
+     ]
+    },
+    {
+     "table": {
+      "title": "Tool",
+      "label": "Tool",
+      "cols": [
+       "Use"
+      ],
+      "rows": [
+       {
+        "label": "RCA",
+        "cells": [
+         "Why did this event happen?"
+        ]
+       },
+       {
+        "label": "FMEA",
+        "cells": [
+         "How could this process fail?"
+        ]
+       },
+       {
+        "label": "Aggregate review",
+        "cells": [
+         "What patterns appear across many events?"
+        ]
+       },
+       {
+        "label": "Case review",
+        "cells": [
+         "Learning without a full analysis for low-harm events"
+        ]
+       }
+      ],
+      "cite": [
+       4,
+       5,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "process",
+   "title": "The RCA process",
+   "blocks": [
+    {
+     "flow": {
+      "title": "RCA workflow",
+      "cite": [
+       5,
+       6,
+       11
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Serious event or sentinel event"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Secure patient and evidence",
+        "items": [
+         "Care first",
+         "Keep drugs, labels, pumps, records"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Form the team",
+        "items": [
+         "4 to 6 people",
+         "Include frontline staff"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Timeline and process map",
+        "items": [
+         "Interviews without blame",
+         "Compare work as done and as planned"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Find causes",
+        "items": [
+         "Fishbone, barrier analysis",
+         "Write causal statements"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 6,
+        "c": 2,
+        "k": "tx",
+        "t": "Choose strong actions",
+        "items": [
+         "Owner, date, measure"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 7,
+        "c": 2,
+        "k": "ok",
+        "t": "Measure and share",
+        "items": [
+         "Feed back to staff",
+         "Track for sustained change"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "caption": "Allow time to complete the analysis and action plan within the local deadline."
+     }
+    },
+    {
+     "h": "Tools"
+    },
+    {
+     "ul": [
+      "**Timeline:** minute-by-minute sequence from order to administration",
+      "**Process map:** shows how work is actually done, including workarounds",
+      "**Fishbone (Ishikawa):** groups causes by category",
+      [
+       "Patient factors",
+       "Task and process",
+       "Staff and teamwork",
+       "Equipment and software",
+       "Environment and workload",
+       "Organization and policy"
+      ],
+      "**Barrier analysis:** which defenses should have caught the error and why they failed",
+      "**5 whys:** keep asking why; stop at a cause the organization can change; the method can oversimplify and find one cause only {8}",
+      "**Interviews:** open, non-blaming, one person at a time"
+     ]
+    },
+    {
+     "h": "Five rules for causal statements"
+    },
+    {
+     "ul": [
+      "Show the cause-and-effect link clearly: cause → effect → event",
+      "Use specific words; avoid \"poor\", \"inadequate\", \"failed\"",
+      "Human error must have a preceding cause",
+      "A procedure violation is not a root cause; ask why it happened",
+      "Failure to act is causal only when a duty to act existed"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A causal statement that blames a person is ==an unfinished sentence.== Add why the system let that person fail."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "causes",
+   "title": "Contributing factors by stage of medication use",
+   "blocks": [
+    {
+     "table": {
+      "title": "Stage",
+      "label": "Stage",
+      "cols": [
+       "Typical contributing factors"
+      ],
+      "rows": [
+       {
+        "label": "Prescribing",
+        "cells": [
+         "Default frequency or dose in order set; Missing weight, renal function or indication; Look-alike names in drop-down lists; Unclear abbreviations"
+        ]
+       },
+       {
+        "label": "Verification and dispensing",
+        "cells": [
+         "Alert fatigue; Interruptions and workload; Look-alike, sound-alike products stored together; No access to indication or labs"
+        ]
+       },
+       {
+        "label": "Compounding and labeling",
+        "cells": [
+         "Wrong concentration stocked; Label design; Weak independent check"
+        ]
+       },
+       {
+        "label": "Administration",
+        "cells": [
+         "Pump library not used or bypassed; Barcode workaround; Interruptions {14}; Similar vials in the same pocket"
+        ]
+       },
+       {
+        "label": "Monitoring and transitions",
+        "cells": [
+         "No lab follow-up plan; Incomplete medication reconciliation at discharge; Patient not taught with teach-back"
+        ]
+       }
+      ],
+      "cite": [
+       13,
+       14,
+       17
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Interruptions** are linked to more and more serious administration errors {14}",
+      "**Systems analysis** of adverse drug events found that most arise from system faults such as drug knowledge dissemination and dose checking {3}",
+      "**Concentrated products** (heparin, potassium chloride, opioids) have repeatedly caused severe harm; neonatal heparin overdoses are a classic case {16}"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "example",
+   "title": "Worked example",
+   "blocks": [
+    {
+     "h": "Weekly methotrexate dispensed as daily {15}"
+    },
+    {
+     "ul": [
+      "**Event:** an older adult was discharged on oral methotrexate and took it daily; admitted with pancytopenia and mucositis",
+      "**Category:** F on the NCC MERP index (temporary harm with hospitalization)",
+      "**Timeline findings**",
+      [
+       "The discharge order set offered \"daily\" as the default frequency",
+       "The pharmacist's screen showed no indication or day of the week",
+       "Education was a printed leaflet without teach-back",
+       "No lab follow-up was booked"
+      ]
+     ]
+    },
+    {
+     "table": {
+      "title": "Causal statement",
+      "label": "Causal statement",
+      "cols": [
+       "Why it is written well"
+      ],
+      "rows": [
+       {
+        "label": "The default \"daily\" frequency in the oral methotrexate order set increased the likelihood that a weekly drug would be prescribed daily, which led to the overdose",
+        "cells": [
+         "Names a specific cause and effect"
+        ]
+       },
+       {
+        "label": "Missing indication and dosing-day fields on the verification screen reduced the pharmacist's ability to detect the error, which allowed it to reach the patient",
+        "cells": [
+         "Describes a lost defense"
+        ]
+       },
+       {
+        "label": "Education without teach-back limited the patient's ability to catch the error",
+        "cells": [
+         "Specific and testable"
+        ]
+       }
+      ],
+      "cite": [
+       8,
+       11
+      ]
+     }
+    },
+    {
+     "table": {
+      "title": "Action",
+      "label": "Action",
+      "cols": [
+       "Strength",
+       "Measure"
+      ],
+      "rows": [
+       {
+        "label": "Remove daily dosing option for oral methotrexate; require a weekly day-of-week entry (forcing function)",
+        "cells": [
+         "Strong",
+         "Number of daily methotrexate orders; target zero"
+        ]
+       },
+       {
+        "label": "Display indication on verification screen; pharmacist counseling with teach-back at discharge",
+        "cells": [
+         "Intermediate",
+         "Percent of discharges with documented teach-back"
+        ]
+       },
+       {
+        "label": "Memo reminding prescribers",
+        "cells": [
+         "Weak",
+         "Not used as the main action"
+        ]
+       }
+      ],
+      "cite": [
+       5,
+       6,
+       11
+      ]
+     }
+    },
+    {
+     "h": "FMEA worked example {9}"
+    },
+    {
+     "ul": [
+      "**Risk priority number (RPN)** = severity × occurrence × detectability, each scored 1 to 10",
+      "**A high RPN** guides which failure to fix first"
+     ]
+    },
+    {
+     "table": {
+      "title": "Failure mode",
+      "label": "Failure mode",
+      "cols": [
+       "Severity",
+       "Occurrence",
+       "Detectability",
+       "RPN"
+      ],
+      "rows": [
+       {
+        "label": "Wrong heparin vial selected",
+        "cells": [
+         "9",
+         "4",
+         "6",
+         "216"
+        ]
+       },
+       {
+        "label": "Label prints wrong strength",
+        "cells": [
+         "7",
+         "3",
+         "3",
+         "63"
+        ]
+       }
+      ],
+      "cite": [
+       9
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A review of an event finds: \"The nurse failed to follow the policy to scan the barcode.\" Which revision best follows the rules for causal statements?",
+      "options": [
+       "The nurse was careless",
+       "Slow barcode scanners on the unit increased the likelihood of scanning workarounds, which led to the wrong product being given",
+       "The nurse needs re-education",
+       "Staff were inattentive",
+       "The policy was poorly written"
+      ],
+      "a": 1,
+      "why": "A procedure violation is not a root cause. A good statement names a specific cause (slow scanners), the effect (workarounds) and the event.",
+      "cite": [
+       8,
+       11
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions",
+   "title": "Choosing actions",
+   "blocks": [
+    {
+     "h": "Action hierarchy {5, 6, 11}"
+    },
+    {
+     "table": {
+      "title": "Strength",
+      "label": "Strength",
+      "cols": [
+       "Examples",
+       "Pharmacy examples"
+      ],
+      "rows": [
+       {
+        "label": "Stronger",
+        "cells": [
+         "Forcing functions, physical changes, simplify, standardize",
+         "Remove concentrated KCl from floor stock; premixed standard concentrations; hard stop for weekly drug frequency"
+        ]
+       },
+       {
+        "label": "Intermediate",
+        "cells": [
+         "Redundancy, software enhancements, checklists, decrease workload, reduce distractions",
+         "Tall man lettering; smart pump limits; separate storage of look-alikes; quiet zone for verification"
+        ]
+       },
+       {
+        "label": "Weaker",
+        "cells": [
+         "Double checks, warnings, new policies, training",
+         "Reminder emails; \"read label carefully\" signs"
+        ]
+       }
+      ],
+      "cite": [
+       5,
+       6,
+       11
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Weak actions alone** rarely change outcomes; use them to support a stronger action",
+      "**Double checks** are not reliably effective in reducing administration errors {10}",
+      "**Every action needs** an owner, a due date and a measure of success",
+      "**Process measures** (scan rates, order set use) and **outcome measures** (event rates) both help",
+      "**Feed back** to the staff who reported the event; silence kills reporting"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "After a near-fatal potassium chloride concentrate error, which action is the strongest?",
+      "options": [
+       "Retrain all nurses",
+       "Add a policy that two nurses must check",
+       "Remove concentrated potassium chloride from patient care areas and supply premixed bags",
+       "Post a warning sign",
+       "Send a memo"
+      ],
+      "a": 2,
+      "why": "Removing the hazard and standardizing the product is a strong, system-level action. Education, policies, warnings and double checks are weaker.",
+      "cite": [
+       5,
+       6,
+       11
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "culture",
+   "title": "Just culture, disclosure and reporting",
+   "blocks": [
+    {
+     "h": "Just culture"
+    },
+    {
+     "table": {
+      "title": "Behavior",
+      "label": "Behavior",
+      "cols": [
+       "Response"
+      ],
+      "rows": [
+       {
+        "label": "Human error",
+        "cells": [
+         "Console; fix the system"
+        ]
+       },
+       {
+        "label": "At-risk behavior",
+        "cells": [
+         "Coach; remove the incentive for the shortcut"
+        ]
+       },
+       {
+        "label": "Reckless behavior",
+        "cells": [
+         "Disciplinary action per policy"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       12
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Example:** a technician bypasses barcode scanning because scanners are slow and everyone does it → at-risk behavior: coach and fix the scanners {1}",
+      "**Second victims:** staff involved in an error may suffer guilt and distress; offer peer support {12}"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Disclosure"
+    },
+    {
+     "ul": [
+      "Tell the patient or family promptly and honestly",
+      "Express regret; explain what is known",
+      "Describe the plan to care for the patient and prevent a repeat",
+      "Follow the organization's policy and involve the physician and risk management",
+      "Document the disclosure conversation"
+     ]
+    },
+    {
+     "h": "Reporting"
+    },
+    {
+     "ul": [
+      "Internal event reporting system for all events and near misses",
+      "Voluntary external systems such as ISMP MERP and FDA MedWatch for product-related issues",
+      "State or national mandatory reporting for serious events where required",
+      "UK and Saudi systems exist (for example the Learn from Patient Safety Events service and the MHRA Yellow Card scheme in the UK; the SFDA in Saudi Arabia); check local rules",
+      "Patient safety work product may be protected under the US Patient Safety and Quality Improvement Act when reported to a patient safety organization; rules vary"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Patient symptoms after a dose that look like overdose (sedation, low glucose, bleeding, bradycardia)",
+      "A drug given by the wrong route",
+      "A high-alert drug given at the wrong concentration or rate",
+      "A wrong patient or wrong drug event",
+      "Pump, bag or label found wrong"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "Check the patient: airway, breathing, circulation, vital signs, glucose",
+      "Stop the infusion or hold the next dose",
+      "Call the physician and the rapid response team if unstable",
+      "Contact poison control or the toxicologist for an overdose",
+      "Keep bags, syringes, vials, labels, pump settings and order screens exactly as they are",
+      "Do not alter or back-date any record",
+      "Tell the supervisor and the medication safety officer"
+     ],
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Serious medication error found",
+      "cite": [
+       11,
+       12
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Serious medication error found"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Patient at risk now?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Treat first",
+        "items": [
+         "Antidote, monitoring",
+         "Call physician and rapid response"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Secure the evidence",
+        "items": [
+         "Bags, vials, labels, pumps",
+         "Do not edit records"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Notify and disclose",
+        "items": [
+         "Supervisor, prescriber",
+         "Patient and family per policy"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Report and start review",
+        "items": [
+         "Event report",
+         "Formal RCA if serious"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "caption": "Care for the patient comes before the paperwork."
+     }
+    },
+    {
+     "h": "Common antidotes after errors {16}"
+    },
+    {
+     "table": {
+      "title": "Error",
+      "label": "Error",
+      "cols": [
+       "Antidote or action"
+      ],
+      "rows": [
+       {
+        "label": "Opioid overdose",
+        "cells": [
+         "Naloxone; support ventilation"
+        ]
+       },
+       {
+        "label": "Insulin overdose",
+        "cells": [
+         "Dextrose; frequent glucose checks"
+        ]
+       },
+       {
+        "label": "Heparin overdose",
+        "cells": [
+         "Protamine per protocol"
+        ]
+       },
+       {
+        "label": "Methotrexate overdose",
+        "cells": [
+         "Leucovorin; glucarpidase in specific cases; hydration"
+        ]
+       },
+       {
+        "label": "Digoxin toxicity",
+        "cells": [
+         "Digoxin immune Fab"
+        ]
+       },
+       {
+        "label": "Acetaminophen overdose",
+        "cells": [
+         "N-acetylcysteine per nomogram"
+        ]
+       },
+       {
+        "label": "Intrathecal vincristine",
+        "cells": [
+         "Neurosurgical emergency; call at once"
+        ]
+       }
+      ],
+      "cite": [
+       16
+      ]
+     }
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Discarding the bag or syringe before it is secured",
+      "Editing the record to \"fix\" it",
+      "Blaming the last person who touched the drug",
+      "Delaying disclosure until the morning",
+      "Skipping the event report because the patient looks fine",
+      "Not telling the pharmacy leader"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Never clean up. ==Leave the bag, pump and label as found,== photograph them and call the supervisor. The scene is the evidence."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 10-fold insulin overdose was given. The error reached the patient; hourly glucose checks were needed and dextrose was started, but no hypoglycemia occurred. What is the NCC MERP category?",
+      "options": [
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "a": 2,
+      "why": "The error reached the patient (not B), caused no harm (so not E to I) and required monitoring and intervention to preclude harm: category D.",
+      "cite": [
+       11
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence, guidelines and controversies",
+   "blocks": [
+    {
+     "h": "Key sources {1, 2, 3, 4, 5, 9, 10, 13}"
+    },
+    {
+     "ul": [
+      "**Leape 1994 and Reason 2000:** errors come from system design; focus on systems, not individuals {1, 2}",
+      "**Leape 1995:** systems analysis of adverse drug events found system failures behind most {3}",
+      "**Wu 2008:** reviewed the effectiveness and efficiency of RCA and found limited evidence of effectiveness {4}",
+      "**Percarpio 2008:** a literature review of RCA effectiveness {5}",
+      "**DeRosier 2002:** healthcare FMEA process of the VA National Center for Patient Safety {9}",
+      "**Koyama 2019:** systematic review of double checking; evidence of benefit is limited {10}",
+      "**ASHP 2018:** guideline on preventing medication errors in hospitals {11}",
+      "**Keers 2013:** systematic review of causes of administration errors {13}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies {6, 7, 8}"
+    },
+    {
+     "ul": [
+      "**Does RCA work?** Critics argue RCAs are slow, vary in quality and often end in weak actions {6, 7}",
+      "**One root cause or many?** The \"root\" idea can hide multiple contributing factors {6, 8}",
+      "**5 whys** can oversimplify complex events {8}",
+      "**Hindsight bias** makes errors look obvious after the outcome is known",
+      "**Reporting culture:** fear of blame reduces reporting; just culture aims to fix this {12, 17}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Exam rule: ==stronger actions change the system; weaker actions rely on memory and vigilance.== Education, policies and double checks are weak. {5, 6}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "RCA purpose",
+        "Find system causes of one event and prevent recurrence"
+       ],
+       [
+        "FMEA purpose",
+        "Proactively find failure points in a process"
+       ],
+       [
+        "Sentinel event",
+        "Death, permanent harm or severe temporary harm"
+       ],
+       [
+        "Joint Commission analysis time",
+        "Within 45 business days of awareness"
+       ],
+       [
+        "NCC MERP B vs C",
+        "B: did not reach the patient; C: reached, no harm"
+       ],
+       [
+        "NCC MERP D",
+        "Reached the patient; monitoring or intervention to confirm or preclude harm"
+       ],
+       [
+        "NCC MERP I",
+        "Death"
+       ],
+       [
+        "Strongest actions",
+        "Forcing functions, removing hazards, standardizing"
+       ],
+       [
+        "Weak actions",
+        "Education, policies, warnings, double checks"
+       ],
+       [
+        "Causal statement rule",
+        "Cause → effect → event; avoid vague or blaming words"
+       ],
+       [
+        "Violation of procedure",
+        "Never the root cause; ask why"
+       ],
+       [
+        "Just culture: at-risk behavior",
+        "Coach"
+       ],
+       [
+        "FMEA RPN",
+        "Severity × occurrence × detectability"
+       ],
+       [
+        "After a serious error",
+        "Treat patient, secure evidence, notify, disclose, report"
+       ]
+      ],
+      "cite": [
+       1,
+       5,
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**Swiss cheese model:** harm needs several holes to align {1}",
+      "**RCA is retrospective;** FMEA is prospective {9}",
+      "**NCC MERP:** A and B no reach; C and D reach without harm; E to I harm; I death {11}",
+      "**Action hierarchy:** strong, intermediate, weak {5, 6}",
+      "**Just culture:** console, coach, discipline {1, 12}",
+      "**Disclosure:** prompt, honest, with a plan",
+      "**Preserve evidence** and never alter records",
+      "**Related pages:** [[medication errors types and causes|medication errors types and causes]], [[patient safety|patient safety]], [[heparin-induced thrombocytopenia|heparin-induced thrombocytopenia]]"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Reason J. Human error: models and management. *BMJ*. 2000;320:768-70.",
+   "doi": "10.1136/bmj.320.7237.768",
+   "title": "Human error: models and management",
+   "source": "BMJ · 2000"
+  },
+  {
+   "text": "Leape LL. Error in medicine. *JAMA*. 1994;272:1851-7.",
+   "doi": "10.1001/jama.1994.03520230061039",
+   "title": "Error in medicine",
+   "source": "JAMA · 1994"
+  },
+  {
+   "text": "Leape LL, Bates DW, Cullen DJ, et al. Systems analysis of adverse drug events. *JAMA*. 1995;274:35-43.",
+   "doi": "10.1001/jama.1995.03530010049034",
+   "title": "Systems analysis of adverse drug events",
+   "source": "JAMA · 1995"
+  },
+  {
+   "text": "Wu AW, Lipshutz AKM, Pronovost PJ. Effectiveness and efficiency of root cause analysis in medicine. *JAMA*. 2008;299:685-7.",
+   "doi": "10.1001/jama.299.6.685",
+   "title": "Effectiveness of root cause analysis",
+   "source": "JAMA · 2008"
+  },
+  {
+   "text": "Percarpio KB, Watts BV, Weeks WB. The effectiveness of root cause analysis: what does the literature tell us? *Jt Comm J Qual Patient Saf*. 2008;34:391-8.",
+   "doi": "10.1016/S1553-7250(08)34049-5",
+   "title": "Effectiveness of RCA literature",
+   "source": "Jt Comm J Qual Patient Saf · 2008"
+  },
+  {
+   "text": "Peerally MF, Carr S, Waring J, Dixon-Woods M. The problem with root cause analysis. *BMJ Qual Saf*. 2017;26:417-22.",
+   "doi": "10.1136/bmjqs-2016-005511",
+   "title": "The problem with root cause analysis",
+   "source": "BMJ Qual Saf · 2017"
+  },
+  {
+   "text": "Kellogg KM, Hettinger Z, Shah M, et al. Our current approach to root cause analysis: is it contributing to our failure to improve patient safety? *BMJ Qual Saf*. 2017;26:381-7.",
+   "doi": "10.1136/bmjqs-2016-005991",
+   "title": "Current approach to RCA",
+   "source": "BMJ Qual Saf · 2017"
+  },
+  {
+   "text": "Card AJ. The problem with '5 whys'. *BMJ Qual Saf*. 2017;26:671-7.",
+   "doi": "10.1136/bmjqs-2016-005849",
+   "title": "The problem with 5 whys",
+   "source": "BMJ Qual Saf · 2017"
+  },
+  {
+   "text": "DeRosier J, Stalhandske E, Bagian JP, Nudell T. Using health care failure mode and effect analysis: the VA National Center for Patient Safety's prospective risk analysis system. *Jt Comm J Qual Improv*. 2002;28:248-67.",
+   "doi": "10.1016/s1070-3241(02)28025-6",
+   "title": "Healthcare FMEA",
+   "source": "Jt Comm J Qual Improv · 2002"
+  },
+  {
+   "text": "Koyama AK, Maddox CSS, Li L, Bucknall T, Westbrook JI. Effectiveness of double checking to reduce medication administration errors: a systematic review. *BMJ Qual Saf*. 2020;29:595-603.",
+   "doi": "10.1136/bmjqs-2019-009552",
+   "title": "Double checking systematic review",
+   "source": "BMJ Qual Saf · 2020"
+  },
+  {
+   "text": "Billstein-Leber M, Carrillo CJD, Cassano AT, Moline K, Robertson JJ. ASHP guidelines on preventing medication errors in hospitals. *Am J Health Syst Pharm*. 2018;75:1493-517.",
+   "doi": "10.2146/ajhp170811",
+   "title": "ASHP guidelines on preventing medication errors",
+   "source": "Am J Health Syst Pharm · 2018"
+  },
+  {
+   "text": "Wu AW. Medical error: the second victim. *BMJ*. 2000;320:726-7.",
+   "doi": "10.1136/bmj.320.7237.726",
+   "title": "Medical error: the second victim",
+   "source": "BMJ · 2000"
+  },
+  {
+   "text": "Keers RN, Williams SD, Cooke J, Ashcroft DM. Causes of medication administration errors in hospitals: a systematic review. *Drug Saf*. 2013;36:1045-67.",
+   "doi": "10.1007/s40264-013-0090-2",
+   "title": "Causes of medication administration errors",
+   "source": "Drug Saf · 2013"
+  },
+  {
+   "text": "Westbrook JI, Woods A, Rob MI, Dunsmuir WT, Day RO. Association of interruptions with an increased risk and severity of medication administration errors. *Arch Intern Med*. 2010;170:683-90.",
+   "doi": "10.1001/archinternmed.2010.65",
+   "title": "Interruptions and medication administration errors",
+   "source": "Arch Intern Med · 2010"
+  },
+  {
+   "text": "Moore TJ, Walsh CS, Cohen MR. Reported medication errors associated with methotrexate. *Am J Health Syst Pharm*. 2004;61:1380-4.",
+   "doi": "10.1093/ajhp/61.13.1380",
+   "title": "Methotrexate medication errors",
+   "source": "Am J Health Syst Pharm · 2004"
+  },
+  {
+   "text": "Arimura J, Poole RL, Jeng M, Rhine W, Sharek P. Neonatal heparin overdose: a multidisciplinary team approach to medication error prevention. *J Pediatr Pharmacol Ther*. 2008;13:96-8.",
+   "doi": "10.5863/1551-6776-13.2.96",
+   "title": "Neonatal heparin overdose",
+   "source": "J Pediatr Pharmacol Ther · 2008"
+  },
+  {
+   "text": "Bates DW, Singh H. Two decades since To Err Is Human: an assessment of progress and emerging priorities in patient safety. *Health Aff*. 2018;37:1736-43.",
+   "doi": "10.1377/hlthaff.2018.0738",
+   "title": "Two decades since To Err Is Human",
+   "source": "Health Aff · 2018"
+  }
+ ],
+ "glossary": {
+  "root cause analysis": [
+   "Root cause analysis (RCA)",
+   "Retrospective, team-based review of one event to find system causes and actions.",
+   "Pharmacy › Medication safety"
+  ],
+  "fmea": [
+   "Failure mode and effects analysis (FMEA)",
+   "Prospective review that scores failure modes by severity, occurrence and detectability.",
+   "Pharmacy › Medication safety"
+  ],
+  "sentinel event": [
+   "Sentinel event",
+   "Patient safety event causing death, permanent harm or severe temporary harm.",
+   "Pharmacy › Medication safety"
+  ],
+  "near miss": [
+   "Near miss",
+   "Error caught before it reaches the patient.",
+   "Pharmacy › Medication safety"
+  ],
+  "ncc merp index": [
+   "NCC MERP index",
+   "Nine-category scale (A to I) for error severity.",
+   "Pharmacy › Medication safety"
+  ],
+  "swiss cheese model": [
+   "Swiss cheese model",
+   "Harm happens when holes in several layers of defense line up.",
+   "Pharmacy › Medication safety"
+  ],
+  "latent condition": [
+   "Latent condition",
+   "Hidden system weakness that enables errors.",
+   "Pharmacy › Medication safety"
+  ],
+  "active failure": [
+   "Active failure",
+   "Unsafe act by a person at the sharp end.",
+   "Pharmacy › Medication safety"
+  ],
+  "forcing function": [
+   "Forcing function",
+   "Design feature that makes the error impossible or very hard.",
+   "Pharmacy › Medication safety"
+  ],
+  "just culture": [
+   "Just culture",
+   "Framework that separates human error, at-risk behavior and reckless behavior.",
+   "Pharmacy › Medication safety"
+  ],
+  "causal statement": [
+   "Causal statement",
+   "Sentence linking a cause to an effect to the event.",
+   "Pharmacy › Medication safety"
+  ],
+  "fishbone diagram": [
+   "Fishbone diagram",
+   "Cause-and-effect diagram that groups contributing factors.",
+   "Pharmacy › Medication safety"
+  ],
+  "second victim": [
+   "Second victim",
+   "Clinician harmed emotionally by involvement in an error.",
+   "Pharmacy › Medication safety"
+  ],
+  "high-alert medication": [
+   "High-alert medication",
+   "Drug with a high risk of serious harm if used in error.",
+   "Pharmacy › Medication safety"
+  ],
+  "medication errors types and causes": [
+   "Medication errors types and causes",
+   "Pharmacy page on error types and causes.",
+   "Pharmacy › Medication safety"
+  ],
+  "patient safety": [
+   "Patient safety",
+   "General page on patient safety.",
+   "Public health › Quality and safety"
+  ],
+  "error-prone abbreviations": [
+   "Error-prone abbreviations",
+   "Page on dangerous abbreviations.",
+   "Pharmacy › Medication safety"
+  ],
+  "heparin-induced thrombocytopenia": [
+   "Heparin-induced thrombocytopenia",
+   "Medical page on HIT.",
+   "Hematology › Platelet disorders"
+  ]
+ }
+}

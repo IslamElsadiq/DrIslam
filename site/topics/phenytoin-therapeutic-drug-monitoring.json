@@ -1,0 +1,460 @@
+{
+  "title": "Phenytoin therapeutic drug monitoring: Winter-Tozer and Michaelis-Menten kinetics",
+  "aliases": [
+    "Phenytoin TDM",
+    "Sheiner-Tozer equation",
+    "Winter-Tozer correction",
+    "Free phenytoin",
+    "Fosphenytoin dosing"
+  ],
+  "category": [
+    "Pharmacy",
+    "Pharmacokinetics, pharmacodynamics and TDM"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Phenytoin|phenytoin]] is a voltage-gated sodium channel blocker anticonvulsant with a narrow therapeutic index, high serum albumin binding (~90%), and ==capacity-limited ([[Michaelis-Menten|michaelis-menten]]) nonlinear hepatic elimination== {1, 2}."
+        },
+        {
+          "p": "Because hepatic [[CYP2C9|cyp2c9]]/CYP2C19 enzymes saturate near therapeutic concentrations (Km ~4 mg/L), small maintenance dose increases can trigger ==disproportionately large spikes in serum concentration== and cerebellar neurotoxicity {1, 3}."
+        },
+        {
+          "p": "Only ==unbound (free) phenytoin== (target 1–2 mg/L; total target 10–20 mg/L) crosses the blood-brain barrier to exert therapeutic and toxic effects; in hypoalbuminemia, uremia, or concurrent valproate therapy, total phenytoin underestimates true free exposure {2}."
+        },
+        {
+          "p": "Clinical pharmacy TDM relies on direct free phenytoin assays whenever available (or cautious use of the [[Sheiner-Tozer equation|sheiner-tozer]] when free levels are unavailable), careful IV administration safety (preferring [[fosphenytoin|fosphenytoin]] to prevent purple glove syndrome), and *CYP2C9* / *HLA-B*15:02* pharmacogenomics {2, 3, 4}."
+        },
+        {
+          "mindmap": {
+            "root": "Phenytoin TDM",
+            "nodes": [
+              {
+                "t": "Nonlinear PK",
+                "s": "pathophysiology",
+                "c": [
+                  "Michaelis-Menten saturation",
+                  "Small dose ↑ → huge level ↑",
+                  "Time to steady state 7–21 d"
+                ]
+              },
+              {
+                "t": "Free vs total levels",
+                "s": "diagnostics",
+                "c": [
+                  "Total: 10–20 mg/L",
+                  "Free: 1–2 mg/L (preferred)",
+                  "Sheiner-Tozer limitations"
+                ]
+              },
+              {
+                "t": "Loading & maint",
+                "s": "management",
+                "c": [
+                  "Load 15–20 mg PE/kg",
+                  "Max IV phenytoin 50 mg/min",
+                  "Maint 4–7 mg/kg/day"
+                ]
+              },
+              {
+                "t": "Salt forms & tube",
+                "s": "formulations",
+                "c": [
+                  "Sodium salt = 92% base (S=0.92)",
+                  "Hold enteral feeds 1–2 h",
+                  "Fosphenytoin: mg PE"
+                ]
+              },
+              {
+                "t": "Interactions & PGx",
+                "s": "interactions",
+                "c": [
+                  "Valproate displaces & inhibits",
+                  "HLA-B*15:02 → SJS/TEN",
+                  "CYP2C9 PM → ↓ dose 50%"
+                ]
+              },
+              {
+                "t": "Toxicity & on-call",
+                "s": "safety",
+                "c": [
+                  "Nystagmus > 20; ataxia > 30",
+                  "Purple glove syndrome",
+                  "Hypotension & arrhythmias"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pathophysiology",
+      "title": "Michaelis-Menten nonlinear pharmacokinetics",
+      "blocks": [
+        {
+          "ul": [
+            "**Capacity-limited hepatic metabolism:** > 90% of phenytoin is hydroxylated by ==CYP2C9== (primary) and CYP2C19 (minor) to inactive *p*-HPPH {1, 3}.",
+            "**Michaelis-Menten equation:** `Rate of elimination = (Vmax × C) / (Km + C)`, where typical adult `Vmax` ≈ 7 mg/kg/day (range 5–10) and `Km` ≈ 4 mg/L (range 1–15) {1}.",
+            "**Clinical consequences of enzyme saturation**",
+            [
+              "At therapeutic total concentrations (10–20 mg/L), concentration greatly exceeds `Km` → clearance drops as concentration rises.",
+              "Increasing a daily dose by just 50–100 mg can double or triple steady-state serum levels {1}.",
+              "**No fixed half-life:** Apparent half-life lengthens from ~12–24 hours at low levels to > 60–100 hours in toxicity; steady state requires ==7–14 days (up to 3–4 weeks)== after a dose change {1}."
+            ]
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 220\" width=\"600\" role=\"img\" aria-label=\"Nonlinear Michaelis-Menten curve showing steep rise in steady-state phenytoin concentration above Km\"><line x1=\"56\" y1=\"182\" x2=\"560\" y2=\"182\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"56\" y1=\"24\" x2=\"56\" y2=\"182\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"308\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\">Daily maintenance dose (mg/day)</text><text x=\"16\" y=\"104\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\" transform=\"rotate(-90 16 104)\">Steady-state Css (mg/L)</text><rect x=\"57\" y=\"92\" width=\"503\" height=\"42\" fill=\"#16a34a\" fill-opacity=\"0.12\"/><text x=\"420\" y=\"116\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Target 10–20 mg/L</text><rect x=\"57\" y=\"26\" width=\"503\" height=\"66\" fill=\"#dc2626\" fill-opacity=\"0.09\"/><text x=\"435\" y=\"48\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Toxicity (&gt; 20 mg/L)</text><line x1=\"56\" y1=\"182\" x2=\"440\" y2=\"60\" stroke=\"#0891b2\" stroke-dasharray=\"5 4\" stroke-width=\"1.5\"/><text x=\"122\" y=\"150\" fill=\"#0891b2\" font-family=\"Inter,sans-serif\" font-size=\"9.5\">Linear first-order drug</text><g data-tip=\"**Michaelis-Menten saturation curve (blue):** Near Vmax, a modest +50–100 mg/day dose increase pushes Css vertically into severe toxicity.\"><path d=\"M 56 182 Q 210 168 278 134 T 355 34\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><circle cx=\"296\" cy=\"118\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"338\" cy=\"62\" r=\"4.5\" fill=\"#dc2626\"/><text x=\"348\" y=\"68\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"700\">Small dose ↑ → toxic jump</text></g></svg>",
+            "caption": "Michaelis-Menten nonlinear relationship between daily phenytoin dose and steady-state serum concentration (Css) compared with a linear first-order drug {1}.",
+            "credit": "Original DrKard diagram",
+            "hint": "Hover or tap the blue saturation curve to view clinical dosing impact"
+          }
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Never make large maintenance dose jumps with phenytoin! If total phenytoin is < 7 mg/L, increase by ~100 mg/day; if 7–12 mg/L, increase by ~50 mg/day; if > 12 mg/L, increase by only ~30 mg/day (using 30 mg capsules) {1}."
+          }
+        },
+        {
+          "ul": [
+            "**Pharmacodynamic mechanism:** Stabilizes the inactivated state of voltage-gated Na⁺ channels, prolonging refractory period and suppressing repetitive high-frequency neuronal firing without causing marked sedation at therapeutic levels {1, 4}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "title": "Free phenytoin monitoring and the Sheiner-Tozer equation",
+      "blocks": [
+        {
+          "ul": [
+            "**Therapeutic reference ranges**",
+            [
+              "**Total phenytoin:** ==10–20 mg/L== (40–79 µmol/L) — valid ONLY when serum albumin is normal (≥ 3.5–4 g/dL), renal function is normal, and no displacing drugs are present {2}.",
+              "**Unbound (free) phenytoin:** ==1–2 mg/L== (4–8 µmol/L) — ==gold standard== in hypoalbuminemia, ICU, renal failure, pregnancy, burns, hyperbilirubinemia, and concurrent valproate/salicylate therapy {2}."
+            ],
+            "**[[Sheiner-Tozer equation|sheiner-tozer]] (when direct free assay is unavailable)**",
+            [
+              "**Standard hypoalbuminemia (CrCl ≥ 20 mL/min):** `C_corrected = C_measured / [(0.2 × Albumin_g/dL) + 0.1]` {2}.",
+              "**Severe renal failure / ESKD (CrCl < 10–20 mL/min):** `C_corrected = C_measured / [(0.1 × Albumin_g/dL) + 0.1]` (accounts for uremic protein-binding displacement) {2}."
+            ],
+            "**Critical limitation (Ensom et al. 2016):** Systematic reviews show Sheiner-Tozer equations frequently misclassify patients (bias and low precision in ICU, trauma, elderly, and hypoalbuminemic patients); ==always order a direct free phenytoin level== when clinical decisions hinge on accuracy {2}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "A critically ill patient with albumin 2 g/dL and a 'subtherapeutic' total phenytoin of 9 mg/L actually has a Sheiner-Tozer corrected level of `9 / [(0.2 × 2) + 0.1] = 18 mg/L` (and potentially toxic free phenytoin > 2 mg/L). Never blindly reload based on an uncorrected total level {2}!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "Loading, maintenance dosing, and level timing",
+      "blocks": [
+        {
+          "ul": [
+            "**Status epilepticus IV loading dose (AES 2016 Guideline):** ==20 mg PE/kg IV fosphenytoin== (max single dose 1,500 mg PE; infuse up to 150 mg PE/min) OR ==20 mg/kg IV phenytoin== (max rate ==≤ 50 mg/min== in adults, ≤ 25 mg/min in older adults or cardiac disease, with continuous ECG and BP monitoring) {4}.",
+            "**Oral loading dose (non-emergent):** 15–20 mg/kg divided into 3 doses (e.g., 400 mg, 300 mg, 300 mg) given every 2–4 hours to minimize GI upset and saturable absorption.",
+            "**Partial reload formula:** `Loading Dose (mg) = [Vd (0.7 L/kg × weight) × (C_target − C_current)] / (S × F)`, where `S = 0.92` for phenytoin sodium and `S = 1` for phenytoin acid/suspension {1}.",
+            "**Maintenance dosing:** Typically ==4–7 mg/kg/day== (300–400 mg/day) PO/IV once daily (extended-release capsules) or divided q8–12h {1}.",
+            "**When to draw serum levels**",
+            [
+              "**Post-IV loading level:** Draw 1–2 hours after IV phenytoin (or 2 hours after IV fosphenytoin to allow complete phosphatase conversion).",
+              "**Post-oral loading level:** Draw 12–24 hours after final loading dose.",
+              "**Maintenance trough:** Draw just before next dose after 7–14 days of unchanged dosing (or earlier at 3–5 days solely to detect rapid accumulation/toxicity) {1, 2}."
+            ]
+          ],
+          "lv": [
+            "ck",
+            "res"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formulations",
+      "title": "Salt factors, fosphenytoin, and enteral nutrition interactions",
+      "blocks": [
+        {
+          "table": {
+            "title": "Phenytoin formulation comparison and pharmacy dispensing pearls",
+            "label": "Formulation",
+            "cols": [
+              "Salt factor (S)",
+              "Key administration & safety considerations"
+            ],
+            "rows": [
+              {
+                "label": "Phenytoin sodium IV",
+                "cells": [
+                  "0.92",
+                  "pH ~12 + propylene glycol/ethanol → ==dilute ONLY in 0.9% NaCl== (precipitates in D5W); use 0.22-micron inline filter; max rate 50 mg/min {4}"
+                ]
+              },
+              {
+                "label": "Fosphenytoin IV/IM (prodrug)",
+                "cells": [
+                  "Ordered in mg PE (1 mg PE = 1 mg phenytoin Na)",
+                  "Water-soluble, physiological pH, compatible with NS and D5W, max 150 mg PE/min, far lower extravasation risk; transient groin paresthesias {4}"
+                ]
+              },
+              {
+                "label": "Extended-release phenytoin sodium capsules",
+                "cells": [
+                  "0.92",
+                  "Once-daily dosing possible; maintain consistent manufacturer/brand when feasible"
+                ]
+              },
+              {
+                "label": "Phenytoin oral suspension / chewable tablets",
+                "cells": [
+                  "1 (free acid)",
+                  "Contains ==8% more active phenytoin== per mg than sodium capsules! Shake suspension vigorously; hold enteral tube feeds 1–2 h before and after"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "ul": [
+            "**Intern feeding-tube protocol:** Continuous enteral nutrition binds phenytoin suspension and cuts absorption by 50–75%. Hold tube feeds 1–2 hours before AND 1–2 hours after each dose, dilute suspension with water, flush before/after, and adjust tube feed rate to maintain daily caloric goals."
+          ],
+          "lv": [
+            "intern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interactions",
+      "title": "Drug interactions and pharmacogenomics (CPIC)",
+      "blocks": [
+        {
+          "ul": [
+            "**Potent enzyme inducer:** Phenytoin strongly induces ==CYP3A4, CYP2C9, CYP2C19, UGT, and P-gp== → severely reduces efficacy of DOACs (apixaban, rivaroxaban), oral contraceptives, calcineurin inhibitors (tacrolimus, cyclosporine), voriconazole, and many tyrosine kinase inhibitors {3}.",
+            "**Valproic acid dual interaction (classic exam trap):** Valproate simultaneously (1) ==displaces phenytoin from albumin== (↑ free fraction) AND (2) ==inhibits CYP2C9 metabolism== (↑ free concentration) → total phenytoin may appear normal or low while free phenytoin climbs to toxic levels; ALWAYS monitor free phenytoin {2}.",
+            "**CPIC pharmacogenomics (2020/2021 Guideline)**",
+            [
+              "**==HLA-B*15:02 positive== (especially East/Southeast Asian ancestry):** ==Do NOT use phenytoin or fosphenytoin== in phenytoin-naive patients due to high risk of Stevens-Johnson syndrome / toxic epidermal necrolysis (SJS/TEN) {3}.",
+              "**CYP2C9 intermediate metabolizers (activity score 1):** Reduce maintenance dose by ==25%== {3}.",
+              "**CYP2C9 poor metabolizers (activity score 0–0.5):** Reduce maintenance dose by ==50%== {3}."
+            ]
+          ]
+        },
+        {
+          "ul": [
+            "**Consultant nuance:** Because phenytoin's high drug-interaction burden, nonlinear kinetics, and long-term bone/gingival/cerebellar toxicities create substantial management complexity, newer antiseizure agents (levetiracetam, lacosamide) have largely replaced phenytoin for chronic epilepsy and non-refractory prophylaxis, while fosphenytoin remains a core second-line option in convulsive status epilepticus {3, 4}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Concentration-dependent toxicity and on-call management",
+      "blocks": [
+        {
+          "ul": [
+            "**Dose/concentration-dependent neurotoxicity (total / free)**",
+            [
+              "**> 20 mg/L (free > 2 mg/L):** Horizontal nystagmus.",
+              "**> 30 mg/L (free > 3 mg/L):** Ataxia, slurred speech, diplopia.",
+              "**> 40 mg/L (free > 4 mg/L):** Lethargy, encephalopathy, paradoxical seizures, coma."
+            ],
+            "**IV administration emergencies:** Rapid IV phenytoin (> 50 mg/min) causes ==hypotension, bradycardia, and cardiac arrhythmias== (largely from propylene glycol diluent); extravasation causes ==purple glove syndrome== (edema, violaceous discoloration, tissue necrosis) {4}.",
+            "**Chronic adverse effects:** Gingival hyperplasia, hirsutism, coarse facies, folate deficiency/megaloblastic anemia, vitamin D catabolism/osteomalacia, and cerebellar atrophy.",
+            "**Pregnancy:** Teratogenic (fetal hydantoin syndrome); avoid whenever safer alternatives exist."
+          ]
+        },
+        {
+          "ul": [
+            "**On-call management of acute phenytoin toxicity:** Hold phenytoin immediately, obtain STAT free + total phenytoin, albumin, and ECG, provide supportive care and fall precautions, and remember that because elimination is zero-order, levels decline slowly (~2–4 mg/L per day) — do NOT resume maintenance dosing until concentrations fall back into range and symptoms resolve {1, 2}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "Never infuse IV phenytoin in D5W or faster than 50 mg/min! If a patient develops hypotension or widened QRS during an IV phenytoin load, immediately slow or stop the infusion — the propylene glycol vehicle is a direct myocardial depressant {4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Target total and free phenytoin therapeutic ranges",
+                "Total: 10–20 mg/L; Free (unbound): 1–2 mg/L {2}"
+              ],
+              [
+                "Sheiner-Tozer formula for hypoalbuminemia (normal renal function)",
+                "C_corrected = C_measured / [(0.2 × Albumin g/dL) + 0.1] {2}"
+              ],
+              [
+                "Maximum adult IV infusion rate of phenytoin vs fosphenytoin",
+                "Phenytoin ≤ 50 mg/min (in NS only); Fosphenytoin ≤ 150 mg PE/min {4}"
+              ],
+              [
+                "CPIC recommendation if HLA-B*15:02 positive",
+                "Avoid phenytoin/fosphenytoin (high SJS/TEN risk) {3}"
+              ],
+              [
+                "Switching from phenytoin sodium capsules to oral suspension",
+                "Suspension is free acid (S = 1 vs 0.92) → 8% more active drug per mg"
+              ],
+              [
+                "Valproate added to phenytoin — how to monitor",
+                "Always check FREE phenytoin (displaces albumin + inhibits CYP2C9) {2}"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Phenytoin follows Michaelis-Menten nonlinear kinetics^^ — small maintenance dose increases near steady state produce disproportionate toxic concentration spikes {1}.",
+            "^^Direct free phenytoin (1–2 mg/L) is superior to Sheiner-Tozer calculations^^ in ICU, hypoalbuminemic, uremic, or valproate-treated patients {2}.",
+            "^^IV phenytoin precipitates in D5W^^ and must be diluted only in 0.9% NaCl at ≤ 50 mg/min; fosphenytoin is water-soluble and preferred IV {4}.",
+            "^^CPIC: Avoid phenytoin in HLA-B*15:02 carriers^^; cut maintenance dose 25% for CYP2C9 IM and 50% for CYP2C9 PM {3}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "A 64-year-old hospitalized man with hypoalbuminemia (serum albumin 2.0 g/dL) and normal renal function (CrCl 85 mL/min) has a measured total phenytoin concentration of 8.5 mg/L. What is his Sheiner-Tozer corrected phenytoin concentration, and what is the best TDM action?",
+            "options": [
+              "8.5 mg/L — immediately give a 1,000 mg IV loading dose",
+              "17.0 mg/L — within therapeutic range; avoid reloading and obtain a direct free phenytoin level if clinical concern exists",
+              "28.3 mg/L — hold phenytoin for severe toxicity",
+              "11.3 mg/L — double the daily maintenance dose from 300 mg to 600 mg"
+            ],
+            "a": 1,
+            "why": "Using Sheiner-Tozer for normal renal function: 8.5 / [(0.2 × 2.0) + 0.1] = 8.5 / 0.5 = 17.0 mg/L, which is well within the 10–20 mg/L range. Reloading based on the uncorrected level of 8.5 mg/L would cause severe toxicity. Direct free phenytoin measurement is preferred whenever available.",
+            "cite": [
+              2
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "According to the CPIC guideline, how should phenytoin maintenance dosing be adjusted in an HLA-B*15:02-negative patient who is a CYP2C9 poor metabolizer (e.g., *3/*3)?",
+            "options": [
+              "No adjustment needed",
+              "Increase maintenance dose by 50%",
+              "Reduce maintenance dose by 50% and monitor concentrations closely",
+              "Switch to fosphenytoin at standard full maintenance dosing"
+            ],
+            "a": 2,
+            "why": "CYP2C9 poor metabolizers have markedly reduced phenytoin clearance and high risk of neurotoxicity. CPIC recommends a 50% maintenance dose reduction (25% reduction for intermediate metabolizers). Fosphenytoin converts to phenytoin and carries the identical CYP2C9 risk.",
+            "cite": [
+              3
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Board pearl: In patients with severe renal failure (CrCl < 10–20 mL/min), endogenous uremic toxins displace phenytoin from albumin; the Sheiner-Tozer albumin multiplier drops from **0.2 to 0.1** — and direct free phenytoin testing is strongly preferred {2}."
+          },
+          "lv": [
+            "board"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Martin E, Tozer TN, Sheiner LB, Riegelman S. The clinical pharmacokinetics of phenytoin. *J Pharmacokinet Biopharm*. 1977;5(6):579–596.",
+      "doi": "10.1007/BF01059685",
+      "title": "The Clinical Pharmacokinetics of Phenytoin",
+      "source": "J Pharmacokinet Biopharm · 1977"
+    },
+    {
+      "text": "Ensom MHH, et al. A comprehensive review on the predictive performance of the Sheiner-Tozer and derivative equations for the correction of phenytoin concentrations. *Ann Pharmacother*. 2016;50(4):311–325.",
+      "doi": "10.1177/1060028016628166",
+      "title": "Predictive Performance of Sheiner-Tozer Phenytoin Correction Equations",
+      "source": "Ann Pharmacother · 2016"
+    },
+    {
+      "text": "Karnes JH, Rettie AE, Somogyi AA, et al. Clinical Pharmacogenetics Implementation Consortium (CPIC) Guideline for CYP2C9 and HLA-B Genotypes and Phenytoin Dosing: 2020 Update. *Clin Pharmacol Ther*. 2021;109(2):302–309.",
+      "doi": "10.1002/cpt.2008",
+      "title": "CPIC Guideline for CYP2C9 and HLA-B Genotypes and Phenytoin Dosing",
+      "source": "Clin Pharmacol Ther · 2021"
+    },
+    {
+      "text": "Glauser T, Shinnar S, Gloss D, et al. Evidence-based guideline: treatment of convulsive status epilepticus in children and adults: report of the Guideline Committee of the American Epilepsy Society. *Epilepsy Curr*. 2016;16(1):48–61.",
+      "doi": "10.5698/1535-7597-16.1.48",
+      "title": "AES Evidence-Based Guideline for Convulsive Status Epilepticus",
+      "source": "Epilepsy Curr · 2016"
+    }
+  ],
+  "glossary": {
+    "phenytoin": [
+      "Phenytoin",
+      "Voltage-gated sodium channel blocker anticonvulsant with nonlinear Michaelis-Menten hepatic elimination and ~90% albumin binding.",
+      "Pharmacy › Anticonvulsants"
+    ],
+    "fosphenytoin": [
+      "Fosphenytoin",
+      "Water-soluble phosphate ester prodrug of phenytoin ordered in phenytoin sodium equivalents (mg PE) for safer IV/IM administration.",
+      "Pharmacy › Anticonvulsants"
+    ],
+    "michaelis-menten": [
+      "Michaelis-Menten kinetics",
+      "Capacity-limited saturable elimination where clearance decreases as drug concentration approaches or exceeds Km.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "sheiner-tozer": [
+      "Sheiner-Tozer equation",
+      "Formula estimating albumin-adjusted total phenytoin concentrations in hypoalbuminemia or renal failure when direct free levels are unavailable.",
+      "Pharmacy › Therapeutic drug monitoring"
+    ],
+    "cyp2c9": [
+      "CYP2C9",
+      "Primary hepatic cytochrome P450 enzyme responsible for phenytoin para-hydroxylation; reduced-function alleles markedly increase toxicity risk.",
+      "Pharmacy › Pharmacogenomics"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial pharmacy TDM article covering phenytoin Michaelis-Menten kinetics, free phenytoin vs Sheiner-Tozer, fosphenytoin dosing, enteral interactions, and CPIC pharmacogenomics."
+    }
+  ]
+}

@@ -1,0 +1,794 @@
+{
+  "title": "Veno-venous ECMO circuit surveillance, recirculation, and cannula-safety ICU nursing",
+  "category": [
+    "Nursing",
+    "Critical care and ICU nursing"
+  ],
+  "aliases": [
+    "VV-ECMO nursing",
+    "ECMO circuit surveillance",
+    "ECMO recirculation",
+    "ECCO2R nursing",
+    "ECMO cannula safety",
+    "ECMO chatter"
+  ],
+  "updated": "2026-12-09",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Veno-venous extracorporeal membrane oxygenation|vv-ecmo]] (VV-ECMO) supports patients with refractory severe hypoxemic or hypercapnic respiratory failure by draining deoxygenated venous blood through an artificial [[membrane lung]] and returning oxygenated, decarboxylated blood to the venous circulation. Bedside ICU nurses serve as the primary guardians of circuit integrity—tracking line color, transmembrane pressures, [[recirculation]], [[chatter]], anticoagulation, and cannula securement during turning or mobilization. Distinguishing VV-ECMO from low-flow [[extracorporeal carbon dioxide removal|ecco2r]] (ECCO₂R) and executing immediate rescue for decannulation, air entrainment, or oxygenator thrombosis are essential critical care competencies."
+        },
+        {
+          "mindmap": {
+            "root": "VV-ECMO & Cannula-Safety ICU Nursing",
+            "nodes": [
+              {
+                "t": "Definitions",
+                "s": "definitions",
+                "c": [
+                  "VV-ECMO vs ECCO₂R flows",
+                  "Two-site vs dual-lumen",
+                  "No direct cardiac support"
+                ]
+              },
+              {
+                "t": "Pathophysiology",
+                "s": "pathophysiology",
+                "c": [
+                  "Blood flow → O₂; sweep → CO₂",
+                  "Recirculation loop & fraction",
+                  "Drainage chatter & hemolysis"
+                ]
+              },
+              {
+                "t": "Clinical signs",
+                "s": "clinical",
+                "c": [
+                  "Line color differential loss",
+                  "Rhythmic tubing vibration",
+                  "Refractory hypoxemia & neuro"
+                ]
+              },
+              {
+                "t": "Diagnostics",
+                "s": "diagnostics",
+                "c": [
+                  "P_venous & transmembrane ΔP",
+                  "Pre/post-oxygenator blood gas",
+                  "Hemolysis & tip-depth imaging"
+                ]
+              },
+              {
+                "t": "Nursing management",
+                "s": "management",
+                "c": [
+                  "Hourly flashlight clot check",
+                  "Cannula depth & turn bundle",
+                  "Clamp/hand-crank readiness"
+                ]
+              },
+              {
+                "t": "Complications",
+                "s": "complications",
+                "c": [
+                  "Decannulation & air embolism",
+                  "ICH from rapid PaCO₂ drop",
+                  "Oxygenator thrombosis"
+                ]
+              },
+              {
+                "t": "Rapid review",
+                "s": "rapid",
+                "c": [
+                  "Emergency bedside responses",
+                  "Chatter vs clot distinction",
+                  "NCLEX priority decisions"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Definitions & circuit configurations",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Veno-venous extracorporeal membrane oxygenation|vv-ecmo]] (VV-ECMO):** High-flow (typically 3–6 L/min) venovenous extracorporeal gas-exchange support providing both systemic oxygenation and CO₂ removal for severe acute respiratory distress syndrome (ARDS) or refractory respiratory failure; it provides ==no direct hemodynamic/cardiac output support== {1, 3}.",
+            "**[[Extracorporeal carbon dioxide removal|ecco2r]] (ECCO₂R):** Low-flow (0.3–1.5 L/min) venovenous circuit using smaller cannulae (13–19 Fr) designed primarily for CO₂ clearance to enable ultra-protective lung ventilation or treat severe hypercapnic acidosis, providing minimal oxygenation {3, 5}.",
+            "**Two-site cannulation:** Separate venous drainage cannula (commonly femoral vein → IVC) and venous return cannula (commonly right internal jugular vein → right atrium, or contralateral femoral vein) {1, 3}.",
+            "**Dual-lumen bicaval cannula:** Single large cannula inserted via the right internal jugular vein with drainage ports in both the SVC and IVC and a central reinfusion jet aimed directly across the tricuspid valve; facilitates awake mobilization but carries high malposition and [[recirculation]] sensitivity {1, 4}.",
+            "**[[Recirculation|recirculation]]:** Phenomenon unique to VV-ECMO in which newly oxygenated blood exiting the return cannula is immediately drawn back into the drainage cannula without reaching the right ventricle or systemic circulation {1, 4}."
+          ]
+        },
+        {
+          "h": "Core gas-exchange & circuit physiology",
+          "lv": [
+            "s1"
+          ],
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "ul": [
+            "**Decoupled gas exchange:** Because CO₂ diffuses ~20 times faster across the [[membrane lung]] than O₂, ==CO₂ clearance is controlled primarily by [[sweep gas]] flow==, whereas ==oxygenation is governed by ECMO blood flow relative to native cardiac output== (typically targeting ECMO flow ≥ 60% of cardiac output), hemoglobin concentration, and membrane FdO₂ {1, 3}.",
+            "**Centrifugal pump physics:** Modern VV-ECMO uses preload-dependent, afterload-sensitive centrifugal pumps—increasing RPM raises flow *only* if adequate venous preload is available; excessive RPM against a collapsed vein creates extreme negative pressure and [[chatter]] {1, 3}."
+          ],
+          "lv": [
+            "s1"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Think of VV-ECMO as an artificial lung in series with the patient's own heart and lungs: the patient still needs an intact native cardiac output to pump the oxygenated venous blood forward to the systemic arteries."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pathophysiology",
+      "title": "Pathophysiology of recirculation, chatter & lung rest",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Recirculation|recirculation]] mechanics:** Driven by cannula tip proximity (< 10–15 cm in two-site circuits or malrotated dual-lumen outflow jet), excessively high ECMO pump flow relative to venous return, low native cardiac output, or high intrathoracic/intra-abdominal pressure {1, 4}.",
+            "**Quantifying recirculation:** Recirculation fraction ($R$) is estimated by comparing pre-oxygenator saturation ($S_{\\text{pre}}O_2$), true mixed venous saturation ($S_vO_2$), and post-oxygenator saturation ($S_{\\text{post}}O_2$): $R = (S_{\\text{pre}}O_2 - S_vO_2) / (S_{\\text{post}}O_2 - S_vO_2)$; when $R$ rises, ==raising pump RPM paradoxically worsens recirculation and fails to improve arterial SpO₂== {1, 4}.",
+            "**Drainage insufficiency ([[chatter]]):** When negative inlet pressure exceeds -80 to -100 mmHg (due to hypovolemia, tamponade, tension pneumothorax, coughing/straining, intra-abdominal hypertension, or cannula kinking), the vena cava wall is sucked against the drainage sideholes—causing rhythmic line shaking, abrupt flow drops, and mechanical hemolysis {1, 3}.",
+            "**Lung-rest ventilation:** By offloading gas exchange to the [[membrane lung]], VV-ECMO allows ultra-protective ventilation (e.g., EOLIA targets: plateau pressure ≤ 24 cmH₂O, driving pressure ≤ 14 cmH₂O, respiratory rate 10–20/min, PEEP ≥ 10 cmH₂O) to minimize ventilator-induced lung injury {1, 2}.",
+            "**Rapid PaCO₂-drop neurovascular hazard:** Excessively high initial [[sweep gas]] flow causes abrupt PaCO₂ reduction, triggering cerebral vasoconstriction, impaired autoregulation, and a sharply increased risk of ==intracranial hemorrhage (ICH)== {1, 3}."
+          ]
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 320\" width=\"600\" role=\"img\" aria-label=\"VV-ECMO circuit surveillance points and recirculation loop\"><style>text{font-family:system-ui,-apple-system,sans-serif;fill:currentColor}.ttl{font-size:12px;font-weight:700}.lbl{font-size:10.5px;font-weight:600}.sm{font-size:9.5px;opacity:.88}</style><rect x=\"12\" y=\"12\" width=\"576\" height=\"296\" rx=\"10\" fill=\"currentColor\" fill-opacity=\"0.03\" stroke=\"currentColor\" stroke-opacity=\"0.18\"/><text x=\"300\" y=\"34\" text-anchor=\"middle\" class=\"ttl\">VV-ECMO Circuit Surveillance, Color Differential &amp; Recirculation Loop</text><rect x=\"36\" y=\"72\" width=\"158\" height=\"184\" rx=\"10\" fill=\"#0891b2\" fill-opacity=\"0.09\" stroke=\"#0891b2\" stroke-width=\"1.5\" data-tip=\"**Patient Venous System (RA / IVC):** Keep two-site cannula tips ≥ 10–15 cm apart; monitor depth markings every shift.\"/><text x=\"115\" y=\"92\" text-anchor=\"middle\" class=\"lbl\" style=\"fill:#0891b2\">Patient (RA / IVC)</text><rect x=\"58\" y=\"108\" width=\"114\" height=\"32\" rx=\"6\" fill=\"#dc2626\" fill-opacity=\"0.15\" stroke=\"#dc2626\" stroke-width=\"1.3\" data-tip=\"**Return (Reinfusion) Cannula:** Delivers bright-red oxygenated blood into the right atrium toward the tricuspid valve.\"/><text x=\"115\" y=\"128\" text-anchor=\"middle\" class=\"sm\">Return Tip (RIJ → RA)</text><rect x=\"58\" y=\"196\" width=\"114\" height=\"32\" rx=\"6\" fill=\"#2563eb\" fill-opacity=\"0.15\" stroke=\"#2563eb\" stroke-width=\"1.3\" data-tip=\"**Drainage Cannula:** Draws dark deoxygenated venous blood from the IVC; excessive suction causes chatter.\"/><text x=\"115\" y=\"216\" text-anchor=\"middle\" class=\"sm\">Drainage Tip (Fem → IVC)</text><path d=\"M 115 142 C 92 162, 92 176, 115 194\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.4\" stroke-dasharray=\"5 3\" data-tip=\"**Recirculation Loop:** Oxygenated return blood is pulled straight back into the drainage cannula—tubing color turns bright red on both limbs while patient SpO₂ drops.\"/><text x=\"122\" y=\"172\" class=\"sm\" style=\"fill:#ea580c;font-weight:700\">Recirculation</text><path d=\"M 172 212 L 265 212\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"4\" data-tip=\"**Drainage Limb (Dark Red):** Monitor P_venous (target less negative than −80 to −100 mmHg) and watch for rhythmic chatter.\"/><text x=\"218\" y=\"204\" text-anchor=\"middle\" class=\"sm\" style=\"fill:#2563eb\">Dark venous (P_ven)</text><circle cx=\"296\" cy=\"212\" r=\"28\" fill=\"#7c3aed\" fill-opacity=\"0.14\" stroke=\"#7c3aed\" stroke-width=\"1.8\" data-tip=\"**Centrifugal Pump:** Generates flow (RPM → L/min); keep bedside hand-crank ready for power or motor failure.\"/><text x=\"296\" y=\"210\" text-anchor=\"middle\" class=\"lbl\" style=\"fill:#7c3aed\">Pump</text><text x=\"296\" y=\"223\" text-anchor=\"middle\" class=\"sm\">RPM/LPM</text><path d=\"M 324 212 L 388 212 L 388 184\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><rect x=\"344\" y=\"100\" width=\"116\" height=\"82\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.12\" stroke=\"#16a34a\" stroke-width=\"1.6\" data-tip=\"**Membrane Oxygenator:** Inspect with flashlight hourly for dark clots/fibrin; rising ΔP (P_pre − P_post) signals thrombosis.\"/><text x=\"402\" y=\"122\" text-anchor=\"middle\" class=\"lbl\" style=\"fill:#16a34a\">Membrane Lung</text><text x=\"402\" y=\"139\" text-anchor=\"middle\" class=\"sm\">P_pre → P_post (ΔP)</text><text x=\"402\" y=\"156\" text-anchor=\"middle\" class=\"sm\">Sweep Gas (CO₂)</text><text x=\"402\" y=\"171\" text-anchor=\"middle\" class=\"sm\">FdO₂ 1.0 (O₂)</text><path d=\"M 344 124 L 172 124\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"4\" data-tip=\"**Return Limb (Bright Red):** Verify bright-red color differential vs drainage limb; zero air bubbles; secure against tension.\"/><text x=\"258\" y=\"116\" text-anchor=\"middle\" class=\"sm\" style=\"fill:#dc2626\">Bright oxygenated return</text><rect x=\"476\" y=\"72\" width=\"98\" height=\"184\" rx=\"8\" fill=\"currentColor\" fill-opacity=\"0.05\" stroke=\"currentColor\" stroke-opacity=\"0.25\"/><text x=\"525\" y=\"92\" text-anchor=\"middle\" class=\"lbl\">Hourly Checks</text><text x=\"484\" y=\"114\" class=\"sm\">1. Color diff</text><text x=\"484\" y=\"134\" class=\"sm\">2. Flashlight</text><text x=\"484\" y=\"148\" class=\"sm\">   clot scan</text><text x=\"484\" y=\"168\" class=\"sm\">3. ΔP &amp; P_ven</text><text x=\"484\" y=\"188\" class=\"sm\">4. Sweep line</text><text x=\"484\" y=\"208\" class=\"sm\">5. Cannula cm</text><text x=\"484\" y=\"228\" class=\"sm\">6. Clamps +</text><text x=\"484\" y=\"242\" class=\"sm\">   hand-crank</text><text x=\"300\" y=\"292\" text-anchor=\"middle\" class=\"sm\">Hover or tap components to inspect bedside nursing surveillance targets</text></svg>",
+            "caption": "VV-ECMO circuit layout highlighting dark-to-bright color differential, recirculation shunting between return and drainage tips, and hourly nursing checkpoints.",
+            "credit": "Original DrKard diagram",
+            "hint": "Hover or tap each circuit segment for nursing surveillance criteria."
+          }
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical surveillance & bedside red flags",
+      "blocks": [
+        {
+          "ul": [
+            "**Loss of tubing color differential:** Normally, the drainage limb is **dark venous red** and the return limb is **bright arterial red**; ==bright-red drainage tubing paired with falling patient SpO₂== is the classic visual sign of severe [[recirculation]], whereas ==dark-red return tubing== indicates [[membrane lung]] failure or disconnected [[sweep gas]] {1, 4}.",
+            "**Tubing [[chatter]]:** Rhythmic jerking/vibration of the venous drainage line with bouncing flow readouts and excessively negative venous pressure (`P_venous` < −100 mmHg); indicates venous drainage obstruction or hypovolemia {1, 3}.",
+            "**Refractory hypoxemia (SpO₂ < 88% despite VV-ECMO):** Evaluate systematically for (1) high native cardiac output exceeding ECMO flow ratio, (2) high [[recirculation]], (3) oxygenator failure or disconnected O₂ blender, (4) severe anemia (Hb < 7–8 g/dL), or (5) acute ventilator/pneumothorax catastrophe {1, 4}.",
+            "**Neurological deterioration:** New anisocoria, sluggish pupils, sudden drop in RASS/GCS, or focal weakness demands immediate suspension of anticoagulation per provider and emergent head CT for ==intracranial hemorrhage== {1, 3}.",
+            "**Cannula-site & systemic bleeding:** Oozing at insertion sites, expanding groin/neck hematoma, hematuria, or GI bleeding; track blood loss, dressing saturation, and distal limb perfusion {1, 3}."
+          ]
+        },
+        {
+          "h": "Immediate 3 AM emergency bedside priorities",
+          "lv": [
+            "oncall"
+          ],
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "ul": [
+            "**Sudden flow drop to zero / pump stop:** Immediately inspect power source and console alarm, check for line kinks or clots, summon the ECMO specialist/perfusionist and ICU physician, increase ventilator FiO₂ to 1.0 and backup ventilation immediately (patient is suddenly dependent on native lungs), and prepare the **bedside hand-crank** if motor/power failure persists {1, 3}.",
+            "**Visible air entering the circuit or accidental decannulation:** Immediately **clamp the return cannula** (prevents air embolism or exsanguination), turn pump RPM to zero, clamp the drainage line, apply firm direct sterile pressure over an avulsed venous site (NEVER reinsert a dislodged cannula), call a code/ECMO emergency, and maximize ventilator support {1, 3}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "When VV-ECMO flow suddenly fails, the patient is still perfusing with their own heart—immediately maximize mechanical ventilator FiO₂ (1.0) and minute ventilation while troubleshooting the circuit or initiating the hand-crank."
+          }
+        },
+        {
+          "pearl": {
+            "kind": "mnemonic",
+            "text": "CANNULA hourly bedside scan: Color differential, Air/clots (flashlight), Negative P_venous (chatter), Neuro/pupils, Uniform cm depth markings, Lines secured & unkinked, Alarms/sweep gas connected."
+          }
+        }
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "title": "Circuit diagnostics & laboratory monitoring",
+      "blocks": [
+        {
+          "ul": [
+            "**Circuit pressures:** Monitor `P_venous` (drainage inlet, typically −40 to −80 mmHg; alarm if more negative than −100 mmHg), `P_pre` (pre-oxygenator), `P_post` (post-oxygenator), and ==transmembrane pressure gradient (`ΔP = P_pre − P_post`)==; a progressive rise in ΔP (e.g., > 40–50 mmHg or doubling from baseline at constant flow) signals oxygenator thrombosis {1, 3}.",
+            "**Oxygenator gas-transfer testing:** Draw paired pre-oxygenator and post-oxygenator blood gases on FdO₂ 1.0; a healthy [[membrane lung]] produces post-oxygenator PaO₂ **> 300–400 mmHg** (falling below 150–200 mmHg indicates membrane failure) {1, 3}.",
+            "**[[Recirculation|recirculation]] confirmation:** Pre-oxygenator saturation (`S_preO2`) > 75–80% while patient arterial SpO₂ is < 85–88% strongly supports recirculation; confirm cannula tip spacing on chest/abdominal radiograph or bedside echocardiography {1, 4}.",
+            "**Anticoagulation & hemostasis panel:** Monitor unfractionated heparin via institutional protocol (commonly anti-Xa 0.3–0.5 IU/mL or aPTT 1.5–2.0× baseline, or reduced/anticoagulation-free targets during active bleeding), plus daily/shift platelets, fibrinogen, D-dimer, and INR {1, 3}.",
+            "**Hemolysis surveillance:** Trend plasma-free hemoglobin (pfHb, abnormal > 50 mg/dL), LDH, indirect bilirubin, haptoglobin, and urine color (pink/tea-colored hemoglobinuria signals circuit shear stress or pump-head thrombus) {1, 3}."
+          ]
+        },
+        {
+          "h": "VV-ECMO circuit surveillance matrix",
+          "cite": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "table": {
+            "title": "Hourly ICU nursing circuit & patient surveillance targets on VV-ECMO",
+            "label": "Parameter",
+            "cols": [
+              "Expected / target range",
+              "Abnormal finding & priority nursing action"
+            ],
+            "rows": [
+              {
+                "label": "Drainage pressure (`P_venous`)",
+                "cells": [
+                  "Less negative than −80 to −100 mmHg; smooth, non-vibrating tubing",
+                  "More negative than −100 mmHg with [[chatter]] → check for kinks, coughing/agitation, hypovolemia, or intra-abdominal/thoracic pressure; temporarily dial down RPM slightly per protocol & notify MD"
+                ]
+              },
+              {
+                "label": "Transmembrane gradient (`ΔP`)",
+                "cells": [
+                  "Low, stable baseline (typically 10–30 mmHg depending on flow/device)",
+                  "Progressive ΔP climb (> 40–50 mmHg) or visible dark clots on flashlight check → suspect oxygenator thrombosis; send post-membrane ABG, check fibrinogen/D-dimer, prepare circuit exchange"
+                ]
+              },
+              {
+                "label": "Tubing color & `S_preO2`",
+                "cells": [
+                  "Dark drainage limb (`S_preO2` 60–75%) vs bright-red return limb (`S_postO2` 100%)",
+                  "Bright-red drainage limb (`S_preO2` > 80%) + low patient SpO₂ → suspect [[recirculation]]; verify cannula depth, obtain X-ray/echo, consider reducing RPM or repositioning cannula"
+                ]
+              },
+              {
+                "label": "Sweep gas & blender",
+                "cells": [
+                  "Gas line firmly attached; FdO₂ typically 1.0; sweep titrated to gradual PaCO₂ control",
+                  "Disconnected gas line or sudden hypercapnia/dark return limb → reconnect O₂ source immediately; check water condensation ('wetting out') and sigh/flush sweep gas per protocol"
+                ]
+              },
+              {
+                "label": "Cannula depth & site",
+                "cells": [
+                  "Exact cm marking unchanged from insertion; sutures + dual securement intact; minimal oozing",
+                  "Any ≥ 1–2 cm outward migration → stabilize manually, do NOT push cannula back in, notify ECMO team stat for imaging and securement"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "h": "Clinical decision making for refractory hypoxemia on VV-ECMO",
+          "lv": [
+            "ck"
+          ],
+          "cite": [
+            1,
+            4
+          ]
+        },
+        {
+          "ul": [
+            "**Stepwise diagnostic priority:** When SpO₂ drops below 88% on VV-ECMO, check **oxygenator function** (post-membrane PaO₂ and sweep gas connection) and **[[recirculation]]** (`S_preO2` and color differential) *before* blindly cranking up pump RPM, because higher RPM worsens recirculation {1, 4}.",
+            "**High cardiac output shunt:** If ECMO flow is < 60% of native cardiac output (e.g., septic hyperdynamic state), increasing blood flow (without provoking chatter), transfusing PRBCs if severely anemic (Hb < 7–8 g/dL), reducing fever/oxygen consumption, or cautious beta-blockade per physician order can improve arterial oxygenation {1}."
+          ],
+          "lv": [
+            "ck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "Bedside ICU nursing management & cannula safety",
+      "blocks": [
+        {
+          "h": "Cannula-safety & turning/mobilization bundle",
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "ul": [
+            "**Two-point securement:** Every cannula must be sutured at the insertion site *and* anchored at a second skin point (adhesive securement device or suture-tie bridge) to eliminate torque or drag during patient movement {1, 3}.",
+            "**Shift-by-shift depth verification:** Document external centimeter markings at skin entry every shift and after every turn, bath, or transport; ==never advance a partially migrated cannula back into the vessel== (infection and vascular perforation hazard) {1, 3}.",
+            "**Dedicated 'cannula nurse' during turns & proning:** Assign one clinician exclusively to hold and protect ECMO cannulae and tubing slack while the team turns, repositions, or performs prone ventilation—zero tension on the circuit at all times {1, 3}.",
+            "**Bedside emergency kit (mandatory at all times):** Four padded tubing clamps, manual hand-crank, flashlight for clot inspection, sterile gauze/pressure dressings, backup O₂ cylinder, and printed emergency contact numbers {1, 3}."
+          ]
+        },
+        {
+          "h": "VV-ECMO vs ECCO₂R bedside comparison",
+          "cite": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "table": {
+            "title": "Key nursing and technical distinctions between VV-ECMO and ECCO₂R",
+            "label": "Feature",
+            "cols": [
+              "VV-ECMO",
+              "ECCO₂R"
+            ],
+            "rows": [
+              {
+                "label": "Primary clinical goal",
+                "cells": [
+                  "Refractory hypoxemia AND hypercapnia (severe ARDS)",
+                  "CO₂ clearance to permit ultra-protective tidal volumes or manage severe hypercapnic acidosis"
+                ]
+              },
+              {
+                "label": "Typical blood flow",
+                "cells": [
+                  "3–6 L/min (requires large 21–29 Fr cannulae)",
+                  "0.3–1.5 L/min (smaller 13–19 Fr single dual-lumen catheter)"
+                ]
+              },
+              {
+                "label": "Oxygenation impact",
+                "cells": [
+                  "High (major determinant of arterial SpO₂)",
+                  "Minimal to negligible"
+                ]
+              },
+              {
+                "label": "Thrombosis & bleeding risk",
+                "cells": [
+                  "High bleeding/ICH risk; requires vigilant anticoagulation & clot surveillance",
+                  "Lower flow increases circuit clotting risk while full anticoagulation still carries major bleeding/ICH risk (REST trial)"
+                ]
+              },
+              {
+                "label": "Evidence base",
+                "cells": [
+                  "EOLIA trial & ELSO 2021 guidelines support use in severe refractory ARDS {1, 2}",
+                  "REST trial (2021) found no 90-day mortality benefit and higher serious adverse events in routine AHRF {5}"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              2,
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "h": "Bedside troubleshooting workflow",
+          "cite": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "flow": {
+            "title": "ICU Nursing Troubleshooting: Hypoxemia, Chatter & Circuit Emergencies on VV-ECMO",
+            "cols": 3,
+            "cite": [
+              1,
+              3,
+              4
+            ],
+            "nodes": [
+              {
+                "id": "e1",
+                "r": 1,
+                "c": 1,
+                "w": 3,
+                "k": "start",
+                "t": "Acute Change on VV-ECMO: Rapid 10-Second Circuit Scan",
+                "items": [
+                  "Check patient SpO₂/vent, line color differential, RPM/LPM, P_venous, ΔP & sweep gas"
+                ]
+              },
+              {
+                "id": "e2",
+                "r": 2,
+                "c": 1,
+                "w": 1,
+                "k": "warn",
+                "t": "Drainage Chatter (P_ven < −100 mmHg)",
+                "items": [
+                  "Check kinks, coughing, hypovolemia, pneumothorax",
+                  "Temporarily lower RPM; treat cause (fluid/sedation)"
+                ]
+              },
+              {
+                "id": "e3",
+                "r": 2,
+                "c": 2,
+                "w": 1,
+                "k": "q",
+                "t": "Hypoxemia + Bright Drainage Limb",
+                "items": [
+                  "High S_preO2 (> 80%) = Recirculation",
+                  "Do NOT blindly raise RPM; check cannula cm & echo/CXR"
+                ]
+              },
+              {
+                "id": "e4",
+                "r": 2,
+                "c": 3,
+                "w": 1,
+                "k": "test",
+                "t": "Hypoxemia + Dark Return Limb",
+                "items": [
+                  "Check O₂ blender/sweep line connection first",
+                  "Check ΔP & post-membrane ABG for oxygenator failure"
+                ]
+              },
+              {
+                "id": "e5",
+                "r": 3,
+                "c": 1,
+                "w": 3,
+                "k": "stop",
+                "t": "Catastrophic Event: Air in Circuit, Decannulation, or Total Pump Failure",
+                "items": [
+                  "Maximize ventilator FiO₂ 1.0 immediately (native lungs are sole backup)",
+                  "Air/decannulation → Clamp return line first, RPM to 0, direct pressure, call ECMO emergency",
+                  "Power/motor failure → Transfer pump head to bedside hand-crank immediately"
+                ],
+                "s": "complications"
+              }
+            ],
+            "edges": [
+              [
+                "e1",
+                "e2",
+                "Shaking line"
+              ],
+              [
+                "e1",
+                "e3",
+                "Both limbs bright"
+              ],
+              [
+                "e1",
+                "e4",
+                "Both limbs dark"
+              ],
+              [
+                "e2",
+                "e5",
+                "Flow lost"
+              ],
+              [
+                "e3",
+                "e5",
+                "Refractory"
+              ],
+              [
+                "e4",
+                "e5",
+                "Clotted / air"
+              ]
+            ],
+            "caption": "Systematic bedside ICU nursing algorithm for rapid triage of VV-ECMO drainage chatter, recirculation, oxygenator failure, and life-threatening circuit emergencies."
+          }
+        },
+        {
+          "h": "Shift orders, sedation, skin & line care",
+          "lv": [
+            "intern"
+          ],
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "ul": [
+            "**Hourly documentation:** Record pump RPM, blood flow (L/min), sweep gas flow (L/min), FdO₂, `P_venous`, `P_pre`, `P_post`, `ΔP`, heater-cooler temperature, line color differential, and flashlight clot check {1, 3}.",
+            "**Sedation & analgesia:** Avoid deep continuous paralysis once lung-rest ventilation is achieved; target light sedation when safe to permit serial neurological checks and early rehabilitation, while preventing severe agitation/coughing that triggers [[chatter]] {1}.",
+            "**Avoid unnecessary invasive pokes:** Minimize venipunctures, arterial sticks, intramuscular injections, and blind nasogastric tube placements while systemically anticoagulated; use existing arterial lines or circuit sampling ports per protocol {1, 3}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "h": "Weaning trials (sweep-off) & decannulation care",
+          "lv": [
+            "res"
+          ],
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "ul": [
+            "**Sweep-gas-off trial:** Once native lung compliance and oxygenation recover on safe ventilator settings, the team turns **sweep gas to 0 L/min** (while keeping blood flow running to prevent thrombosis) and monitors ABGs, work of breathing, and hemodynamics for several hours {1}.",
+            "**Post-decannulation nursing:** Hold heparin per protocol prior to pull, place patient flat/Trendelenburg during internal jugular cannula removal to prevent venous air embolism, maintain firm manual compression or purse-string suture hemostasis, and monitor for post-pull venous thrombosis or delayed bleeding {1, 3}."
+          ],
+          "lv": [
+            "res"
+          ]
+        },
+        {
+          "h": "Landmark trial evidence for board-level review",
+          "lv": [
+            "board"
+          ],
+          "cite": [
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "ul": [
+            "**EOLIA Trial (NEJM 2018):** In 249 adults with very severe ARDS (PaO₂/FiO₂ < 50 mmHg for > 3 h, < 80 mmHg for > 6 h, or pH < 7.25 with PaCO₂ ≥ 60 mmHg), early VV-ECMO showed 60-day mortality of 35% vs 46% with conventional ventilation (RR 0.76, *P* = 0.09), with 28% crossover rescue ECMO in the control arm; Bayesian reanalyses and ELSO guidelines endorse early VV-ECMO in refractory severe ARDS {1, 2}.",
+            "**REST Trial (JAMA 2021):** In 412 adults with acute hypoxemic respiratory failure, using [[extracorporeal carbon dioxide removal|ecco2r]] to facilitate lower tidal volume ventilation (~3 mL/kg PBW) did **not** reduce 90-day mortality (41.5% vs 39.5%, *P* = 0.68), reduced ventilator-free days (7.1 vs 9.2 days), and significantly increased serious adverse events (31% vs 9%), including intracranial hemorrhage (4.5% vs 0%) {5}."
+          ],
+          "lv": [
+            "board"
+          ]
+        },
+        {
+          "h": "Consultant-level controversies & guideline synthesis",
+          "lv": [
+            "cons"
+          ],
+          "cite": [
+            1,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ul": [
+            "**Anticoagulation-free VV-ECMO:** With modern heparin-bonded circuits and polymethylpentene oxygenators, ELSO 2021 guidance recognizes that selected high-bleeding-risk VV-ECMO patients may be managed with reduced-intensity or temporarily held systemic anticoagulation under heightened clot and ΔP surveillance {1}.",
+            "**PaCO₂ correction rate:** Observational and ELSO guidance emphasize gradual PaCO₂ reduction (avoiding > 50% drop in the first 24 h) by starting at low sweep gas (e.g., 1–2 L/min) and titrating slowly to lower ICH risk {1, 3}.",
+            "**Role of ECCO₂R post-REST:** Routine ECCO₂R for acute hypoxemic respiratory failure is not recommended outside clinical trials; its niche remains investigational in severe refractory COPD exacerbations or selected hypercapnic lung-protective strategies {3, 5}."
+          ],
+          "lv": [
+            "cons"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "When using a flashlight to inspect the membrane oxygenator, white/tan fibrin strands at the corners are common over days, whereas expanding dark-red/black clots paired with a rising transmembrane ΔP or falling fibrinogen warn of impending oxygenator failure."
+          }
+        },
+        {
+          "pearl": {
+            "kind": "board",
+            "text": "Unlike VA-ECMO, VV-ECMO returns blood to the venous system—therefore arterial-line pulse pressure and Harlequin (North–South) syndrome do not apply, and recirculation is the signature VV-specific efficiency trap {1, 4}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "complications",
+      "title": "Complications & emergency nursing rescue",
+      "blocks": [
+        {
+          "ul": [
+            "**Accidental decannulation or circuit separation:**",
+            [
+              "Immediate risk of massive hemorrhage (venous exsanguination) or fatal venous air embolism {1, 3}",
+              "Nursing rescue: clamp return cannula first, turn RPM to 0, clamp drainage line, apply firm direct sterile pressure over the site, maximize ventilator FiO₂ 1.0, and call the ECMO emergency team—==never attempt to push a dislodged cannula back into the vessel== {1, 3}"
+            ],
+            "**Air embolism:** Visible bubbles in the circuit or sudden hemodynamic/neurological collapse; immediately clamp the return line, stop the pump, place patient in Trendelenburg/left lateral decubitus if venous air reached the right heart, deliver 100% O₂, and summon perfusion for de-airing {1, 3}.",
+            "**Intracranial hemorrhage (ICH) & major bleeding:** Most lethal complication on VV-ECMO and ECCO₂R; perform q1–2h pupillary and neurological exams, avoid rapid PaCO₂ drops (> 50%), monitor anticoagulation strictly, and hold heparin immediately per provider if neuro status changes {1, 3, 5}.",
+            "**Oxygenator thrombosis / circuit clotting:** Manifests as rising `ΔP`, falling post-membrane PaO₂ (< 150–200 mmHg), visible dark clots, and consumptive coagulopathy (platelets ↓, fibrinogen ↓, D-dimer ↑); prepare backup primed circuit for urgent exchange {1, 3}.",
+            "**Hemolysis & acute kidney injury:** Driven by excessive negative `P_venous` (chatter), high RPM, or pump-head thrombus; watch for pink/tea-colored urine, rising plasma-free Hb (> 50 mg/dL), and hyperkalemia {1, 3}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Patient SpO₂ drops to 82% while BOTH drainage and return tubing look bright red (`S_preO2` 86%)",
+                "Classic VV-ECMO [[recirculation]]; do NOT blindly increase RPM—verify cannula depth, obtain CXR/echo, and coordinate RPM reduction or cannula repositioning"
+              ],
+              [
+                "Both drainage and return tubing look dark red with falling SpO₂",
+                "Check O₂ blender and [[sweep gas]] tubing connection immediately; if connected, draw post-membrane ABG and check `ΔP` for [[membrane lung]] failure"
+              ],
+              [
+                "Venous drainage line is shaking rhythmically with `P_venous` −125 mmHg and bouncing flow",
+                "Drainage insufficiency ([[chatter]]); inspect for kinks, assess volume status/coughing/pneumothorax, lower RPM slightly per protocol, and notify team"
+              ],
+              [
+                "Transmembrane pressure gradient (`ΔP`) climbs from 18 to 55 mmHg with dark oxygenator clots",
+                "Suspect oxygenator thrombosis; check post-membrane PaO₂ and coagulation/fibrinogen panel, and alert ECMO team for circuit exchange"
+              ],
+              [
+                "Patient on VV-ECMO develops sudden right-sided pupil dilation (6 mm, nonreactive)",
+                "Suspect intracranial hemorrhage (ICH); notify MD stat, hold heparin infusion per order, and prepare emergent head CT"
+              ],
+              [
+                "ECMO pump console loses power and blood flow drops to 0 L/min",
+                "Increase ventilator FiO₂ to 1.0 immediately, summon ECMO team, and transfer pump head to the bedside manual hand-crank"
+              ],
+              [
+                "External depth marking on right IJ dual-lumen cannula increased by 4 cm after patient turn",
+                "Cannula migration—manually stabilize, do NOT push cannula back in, notify ECMO team stat for urgent imaging and securement"
+              ],
+              [
+                "Hypercapnic ARDS patient just initiated on VV-ECMO with PaCO₂ 92 mmHg",
+                "Start with low [[sweep gas]] (1–2 L/min) and lower PaCO₂ gradually to avoid cerebral vasoconstriction and intracranial hemorrhage"
+              ]
+            ],
+            "cite": [
+              1,
+              3,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Oxygenation = ECMO blood flow (vs cardiac output); CO₂ clearance = sweep gas flow^^ {1, 3}.",
+            "^^Bright-red drainage tubing + high S_preO2 (> 80%) + low patient SpO₂^^ = VV-ECMO [[recirculation]]; raising RPM makes it worse {1, 4}.",
+            "^^Drainage chatter (P_venous < −100 mmHg)^^ causes hemolysis and flow collapse—treat hypovolemia, kinking, coughing, or high intrathoracic pressure and dial back RPM transiently {1, 3}.",
+            "^^Rapid PaCO₂ drop (> 50%)^^ on VV-ECMO initiation increases the risk of ==intracranial hemorrhage==; titrate [[sweep gas]] slowly {1, 3}.",
+            "^^Never push a migrated ECMO cannula back in^^; stabilize externally and notify the ECMO team immediately for imaging {1, 3}."
+          ]
+        },
+        {
+          "mcq": {
+            "q": "An ICU nurse caring for a 48-year-old man on femoro-jugular VV-ECMO (blood flow 5.2 L/min, sweep gas 4 L/min, FdO₂ 1.0) notes his arterial SpO₂ has fallen from 93% to 81%. On visual inspection, BOTH the venous drainage tubing and arterial return tubing appear bright red. Pre-oxygenator saturation (`S_preO2`) is 85%, while post-oxygenator PaO₂ is 410 mmHg. Which interpretation and immediate nursing action are most appropriate?",
+            "options": [
+              "Oxygenator failure; prepare for immediate membrane lung exchange",
+              "High recirculation; avoid increasing pump RPM, check cannula depth markings, and notify the ECMO team for repositioning or flow adjustment",
+              "Sweep gas disconnection; reconnect the oxygen blender tubing to wall oxygen",
+              "Drainage chatter; administer a 1,000 mL crystalloid bolus and increase RPM to 4,500"
+            ],
+            "a": 1,
+            "why": "Bright-red blood in the drainage limb paired with a high pre-oxygenator saturation (85%) and a healthy post-oxygenator PaO₂ (410 mmHg) while systemic SpO₂ drops is diagnostic of VV-ECMO recirculation. Increasing RPM worsens recirculation; the nurse should verify cannula depth/spacing and alert the team to adjust flow or reposition cannulae.",
+            "cite": [
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "During a routine repositioning of a patient on VV-ECMO, the venous drainage tubing begins shaking rhythmically, ECMO flow fluctuates between 1.8 and 4.0 L/min, and the drainage pressure (`P_venous`) alarms at −132 mmHg. What is the nurse's priority initial assessment and action?",
+            "options": [
+              "Increase pump RPM to restore blood flow to 4.5 L/min immediately",
+              "Clamp the return cannula and initiate the manual hand-crank",
+              "Inspect the drainage tubing for kinks or compression, assess patient volume status and coughing/agitation, and transiently reduce RPM per protocol while notifying the team",
+              "Increase sweep gas flow from 3 L/min to 8 L/min to prevent hypercapnia"
+            ],
+            "a": 2,
+            "why": "Rhythmic tubing vibration ('chatter') with excessively negative drainage pressure (−132 mmHg) indicates venous drainage insufficiency. Increasing RPM worsens venous collapse and hemolysis; the nurse must check for kinks/compression, evaluate volume/intrathoracic pressure/coughing, and transiently lower RPM per protocol to relieve suction.",
+            "cite": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A patient with severe hypercapnic ARDS (pre-ECMO PaCO₂ 94 mmHg, pH 7.16) has just been cannulated for VV-ECMO. During the first hour, the nurse checks an arterial blood gas and sees PaCO₂ has dropped abruptly to 36 mmHg. Which major complication is most strongly associated with this rapid CO₂ correction?",
+            "options": [
+              "Intracranial hemorrhage due to abrupt cerebral vasoconstriction and impaired autoregulation",
+              "Acute right ventricular tamponade",
+              "Membrane lung plasma leakage ('wetting out')",
+              "Harlequin (North–South) differential hypoxemia syndrome"
+            ],
+            "a": 0,
+            "why": "Rapid reduction of PaCO₂ (especially > 50% drop soon after VV-ECMO initiation) causes sudden cerebral vasoconstriction and disrupted autoregulation, strongly increasing the risk of intracranial hemorrhage. Sweep gas should be started low and titrated gradually.",
+            "cite": [
+              1,
+              3
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Tonna JE, Abrams D, Brodie D, et al. Management of Adult Patients Supported with Venovenous Extracorporeal Membrane Oxygenation (VV ECMO): Guideline from the Extracorporeal Life Support Organization (ELSO). *ASAIO J*. 2021;67(6):601-610.",
+      "doi": "10.1097/MAT.0000000000001432",
+      "title": "ELSO Guideline: Management of Adult Patients Supported with VV ECMO",
+      "source": "ASAIO J · 2021"
+    },
+    {
+      "text": "Combes A, Hajage D, Capellier G, et al. Extracorporeal Membrane Oxygenation for Severe Acute Respiratory Distress Syndrome. *N Engl J Med*. 2018;378(21):1965-1975.",
+      "doi": "10.1056/NEJMoa1800385",
+      "title": "EOLIA Trial: ECMO for Severe Acute Respiratory Distress Syndrome",
+      "source": "N Engl J Med · 2018"
+    },
+    {
+      "text": "Brodie D, Slutsky AS, Combes A. Extracorporeal Life Support for Adults With Respiratory Failure and Related Indications: A Review. *JAMA*. 2019;322(6):557-568.",
+      "doi": "10.1001/jama.2019.9302",
+      "title": "Extracorporeal Life Support for Adults With Respiratory Failure",
+      "source": "JAMA · 2019"
+    },
+    {
+      "text": "Abrams D, Bacchetta M, Brodie D. Recirculation in venovenous extracorporeal membrane oxygenation. *ASAIO J*. 2015;61(2):115-121.",
+      "doi": "10.1097/MAT.0000000000000179",
+      "title": "Recirculation in venovenous extracorporeal membrane oxygenation",
+      "source": "ASAIO J · 2015"
+    },
+    {
+      "text": "McNamee JJ, Gillies MA, Barrett NA, et al. Effect of Lower Tidal Volume Ventilation Facilitated by Extracorporeal Carbon Dioxide Removal vs Standard Care Ventilation on 90-Day Mortality in Patients With Acute Hypoxemic Respiratory Failure: The REST Randomized Clinical Trial. *JAMA*. 2021;326(11):1013-1023.",
+      "doi": "10.1001/jama.2021.13374",
+      "title": "REST Trial: Extracorporeal CO₂ Removal in Acute Hypoxemic Respiratory Failure",
+      "source": "JAMA · 2021"
+    }
+  ],
+  "glossary": {
+    "vv-ecmo": [
+      "Veno-venous extracorporeal membrane oxygenation (VV-ECMO)",
+      "High-flow (3–6 L/min) extracorporeal gas-exchange support draining venous blood through an artificial membrane lung and returning it to the venous system for severe respiratory failure.",
+      "Critical care › Extracorporeal support"
+    ],
+    "ecco2r": [
+      "Extracorporeal carbon dioxide removal (ECCO₂R)",
+      "Low-flow (0.3–1.5 L/min) venovenous extracorporeal therapy targeting CO₂ clearance with minimal oxygenation impact.",
+      "Critical care › Extracorporeal support"
+    ],
+    "membrane lung": [
+      "Membrane lung (oxygenator)",
+      "Hollow-fiber gas-exchange module in an ECMO circuit that transfers O₂ into blood and removes CO₂ via countercurrent sweep gas.",
+      "Critical care › Devices"
+    ],
+    "recirculation": [
+      "Recirculation",
+      "Shunting of oxygenated VV-ECMO return blood directly back into the venous drainage cannula without entering the systemic circulation.",
+      "Critical care › ECMO physiology"
+    ],
+    "chatter": [
+      "Cannula chatter (drainage insufficiency)",
+      "Rhythmic vibration and flow oscillation of the venous drainage tubing caused by excessive negative inlet pressure collapsing the vena cava against drainage sideholes.",
+      "Critical care › ECMO troubleshooting"
+    ],
+    "sweep gas": [
+      "Sweep gas",
+      "Fresh gas (typically 100% O₂ blended with air) flowing through the ECMO membrane lung; its flow rate is the primary determinant of CO₂ removal.",
+      "Critical care › ECMO physiology"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Initial v2 ICU nursing topic covering VV-ECMO circuit surveillance, recirculation, ECCO₂R distinctions, and cannula-safety management."
+    }
+  ]
+}

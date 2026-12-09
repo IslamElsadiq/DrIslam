@@ -1,0 +1,307 @@
+{
+ "title": "Pharmacist-led medication reconciliation",
+ "aliases": ["Medication reconciliation", "Med rec", "Medication history", "BPMH", "Best possible medication history", "Discharge reconciliation", "Admission medication history", "Transitions of care", "Unintentional medication discrepancy", "Medicines reconciliation"],
+ "category": ["Pharmacy", "Medication safety"],
+ "updated": "2026-12-09",
+ "sections": [
+  {"id": "summary", "title": "Summary", "blocks": [
+   {"p": "Medication reconciliation is the process of building one accurate list of what a patient actually takes, comparing it with the orders written at a care transition, and resolving every difference. Transitions are admission, transfer between units, discharge, and moves between hospital, home and long-term care. {1, 2}"},
+   {"p": "Errors are common. In a systematic review, between 10% and 67% of patients had at least one medication history error on hospital admission, most often an omitted regular drug. {3}"},
+   {"p": "==The pharmacist's core product is the best possible medication history (BPMH).== It uses a structured patient interview plus at least one other reliable source, and it records dose, frequency, last dose taken and how the patient really takes each drug. {1, 3}"},
+   {"p": "Pharmacist-led reconciliation reduces unintentional discrepancies, and pharmacist counselling after discharge can reduce preventable adverse drug events. Effects on readmission are less consistent, so effort is best focused on high-risk patients. {2, 4, 5}"},
+   {"mindmap": {"root": "Medication reconciliation", "nodes": [
+    {"t": "Principles", "s": "definitions", "c": ["Accurate list at every transition", "Reconcile versus review"]},
+    {"t": "Best possible history", "s": "bpmh", "c": ["Structured interview", "Two or more sources"]},
+    {"t": "Sources", "s": "sources", "c": ["Patient, bottles, fill records", "Records and registries"]},
+    {"t": "Discrepancies", "s": "discrepancies", "c": ["Omission, commission, dose", "Intentional or not"]},
+    {"t": "Algorithm", "s": "algorithm", "c": ["Admission flow", "Discharge flow"]},
+    {"t": "Counselling", "s": "counselling", "c": ["Plain-language list", "Teach-back"]},
+    {"t": "Special groups", "s": "special", "c": ["Older adults, children", "Clozapine, insulin, dialysis"]},
+    {"t": "Evidence", "s": "evidence", "c": ["Trials and meta-analyses", "Controversies"]},
+    {"t": "Urgent problems", "s": "acute", "c": ["Time-critical drugs", "No source at 3 am"]}
+   ]}}
+  ]},
+  {"id": "definitions", "title": "Definitions and principles", "blocks": [
+   {"ul": [
+    "**Medication reconciliation**",
+    ["Obtain a complete, accurate list of current medicines", "Compare it with current orders at each transition", "Resolve differences and document the decisions", "Communicate the final list to the next carer and the patient"],
+    "**Best possible medication history (BPMH)**",
+    ["A history from at least two sources, one of which is a structured patient or carer interview", "Covers prescription, OTC, herbal, vitamin and recreational drugs", "Covers inhalers, eye drops, patches, injections and depot drugs"],
+    "**Medication review**",
+    ["A separate step that asks if each drug is still needed and appropriate", "Uses tools such as Beers criteria and STOPP/START"],
+    "**Discrepancy**",
+    ["Any difference between the BPMH and the orders", "Some are intended and documented; others are errors"]
+   ], "lv": ["s1"]},
+   {"table": {"title": "Transitions that need reconciliation", "label": "Transition", "cols": ["Typical high-risk moment"], "rows": [
+    {"label": "Emergency department or admission", "cells": ["Regular drugs not ordered; wrong doses; no source"]},
+    {"label": "Transfer (ICU to ward, ward to ward)", "cells": ["Held drugs not restarted; infusions left running"]},
+    {"label": "Discharge", "cells": ["Stopped, changed and new drugs not explained; duplicates"]},
+    {"label": "To or from long-term care", "cells": ["Different record systems; PRN lists out of date"]},
+    {"label": "Outpatient visit or after a clinic change", "cells": ["Specialist changes unknown to primary care"]}
+   ], "cite": [1, 2]}},
+   {"pearl": {"kind": "student", "text": "Reconciliation checks that the list is right. Review checks that the drugs are right. A patient can have a perfectly reconciled list that is still full of inappropriate drugs."}}
+  ]},
+  {"id": "bpmh", "title": "Taking a best possible medication history", "blocks": [
+   {"h": "Steps {1, 3}"},
+   {"ul": [
+    "**Prepare**",
+    ["Review the chart, allergies, renal function and recent labs", "Check the dispensing record before the interview if available", "Prioritize high-risk patients first"],
+    "**Interview the patient or carer**",
+    ["Use open questions: how do you take each medicine?", "Ask about OTC, herbal, vitamin and supplement use", "Ask about inhalers, drops, creams, patches and injections", "Ask about contraception, hormone therapy and recreational drugs", "Ask about recent changes, stopped drugs and missed doses", "Ask about who sets up the medicines and any blister pack"],
+    "**Verify with a second source**",
+    ["Pill bottles or blister packs", "Community pharmacy fill history", "Primary care list or health information exchange", "Prior discharge summary or clinic letters", "Long-term care medication administration record"],
+    "**Record for each drug**",
+    ["Name, strength, form, dose, route, frequency", "Indication", "Last dose taken", "Adherence and how the patient actually takes it", "Prescriber and pharmacy"],
+    "**Compare, resolve and document**",
+    ["Match the BPMH against current orders", "Flag every difference", "Call the prescriber for clarification and document the outcome"]
+   ], "lv": ["intern"]},
+   {"h": "Questions that find missed drugs"},
+   {"ul": [
+    "Do you use any creams, drops or puffers?",
+    "Do you get any injections, for example insulin, long-acting injections or biologics?",
+    "Do you take anything from a health store or another country?",
+    "Do you take anything only when needed?",
+    "Does another doctor or clinic prescribe for you?",
+    "Which drugs have you stopped or cut down, and why?"
+   ], "lv": ["intern"]},
+   {"pearl": {"kind": "clinical", "text": "Never rely on the patient's memory or a single list. When two sources disagree, resolve it by asking and document which is right. {3}"}}
+  ]},
+  {"id": "sources", "title": "Information sources", "blocks": [
+   {"table": {"title": "Sources and their weak points", "label": "Source", "cols": ["Strength", "Weak point"], "rows": [
+    {"label": "Patient or carer interview", "cells": ["Shows what is really taken", "Memory, health literacy, confusion"]},
+    {"label": "Pill bottles and packs", "cells": ["Exact drug, strength, label directions", "May be old, mixed or not current"]},
+    {"label": "Community pharmacy fill history", "cells": ["Shows fills and gaps", "Does not show OTC; may miss other pharmacies"]},
+    {"label": "Prescription monitoring program", "cells": ["Controlled drug fills across pharmacies", "Controlled substances only"]},
+    {"label": "Primary care or EHR list", "cells": ["Prescriber intent", "Often out of date"]},
+    {"label": "Previous discharge summary", "cells": ["Recent changes and reasons", "May be a different episode"]},
+    {"label": "Long-term care administration record", "cells": ["Exact doses given", "May use different terms or lists"]},
+    {"label": "Health information exchange or claims data", "cells": ["Broad view across providers", "Lag; fills are not use"]}
+   ], "cite": [1, 3]}},
+   {"ul": [
+    "A drug that was filled is not proof the patient takes it",
+    "A drug that was not filled may still be taken from a stockpile",
+    "Always ask when the patient last took each drug"
+   ], "lv": ["res"]}
+  ]},
+  {"id": "discrepancies", "title": "Discrepancies and how to handle them", "blocks": [
+   {"h": "Types {6}"},
+   {"table": {"title": "Discrepancy types", "label": "Type", "cols": ["Example", "Action"], "rows": [
+    {"label": "Omission", "cells": ["Home levothyroxine not ordered on admission", "Clarify and order, or document the reason"]},
+    {"label": "Commission", "cells": ["A stopped drug appears on the discharge list", "Remove and confirm with the prescriber"]},
+    {"label": "Dose, route or frequency", "cells": ["Metoprolol XL ordered as tartrate at the same dose", "Correct to the intended product"]},
+    {"label": "Duplication", "cells": ["Brand and generic of the same drug both listed", "Keep one; stop the other"]},
+    {"label": "Wrong drug or look-alike", "cells": ["Similar names confused", "Verify against source; tall-man labelling where used"]},
+    {"label": "Timing or last dose", "cells": ["Long-acting injection due date unknown", "Find the last injection date and record the next"]}
+   ], "cite": [6]}},
+   {"h": "Intent classification"},
+   {"ul": [
+    "**Intentional and documented**",
+    ["The prescriber meant to change it and wrote why"],
+    "**Intentional but undocumented**",
+    ["The prescriber meant to change it but gave no reason; ask and record"],
+    "**Unintentional**",
+    ["An error; fix it and report it through the safety system"]
+   ], "lv": ["res"]},
+   {"h": "Severity"},
+   {"ul": [
+    "Rate each unintentional discrepancy by potential harm",
+    "Use your hospital's scale; reports help prioritize which patients need the service",
+    "Urgent: anticoagulants, insulin, antiepileptics, immunosuppressants, cardiac drugs, opioids, antiparkinson drugs"
+   ], "lv": ["res"]},
+   {"mcq": {"q": "A 74-year-old woman on admission has warfarin on her community pharmacy fill record (filled 10 days ago) but no warfarin order on the ward. No reason is documented. What is the best action?", "options": ["Assume it was intentionally stopped", "Treat as an unintentional omission until proven otherwise: confirm with the patient and prescriber, check INR, and clarify the plan", "Start warfarin at the previous dose", "Add warfarin to the list without discussion", "Ignore it because the INR is not available"], "a": 1, "why": "A regular drug missing without a documented reason is an unintentional or undocumented discrepancy and should be clarified with the prescriber. The pharmacist checks the indication, the last dose and INR before any order is changed. Assuming it was intended or restarting automatically both risk harm.", "cite": [1, 6]}, "lv": ["ck", "intern"]}
+  ]},
+  {"id": "algorithm", "title": "Reconciliation algorithms", "blocks": [
+   {"h": "Admission"},
+   {"flow": {"title": "Admission medication reconciliation", "cols": 3, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "New admission", "items": ["Prioritize by risk"]},
+    {"id": "b", "r": 2, "c": 2, "k": "test", "t": "Interview patient or carer", "items": ["Structured BPMH"]},
+    {"id": "c", "r": 3, "c": 2, "k": "test", "t": "Verify with 2nd source", "items": ["Fill history, bottles, records"]},
+    {"id": "d", "r": 4, "c": 2, "k": "q", "t": "Sources agree?"},
+    {"id": "e", "r": 4, "c": 3, "k": "tx", "t": "Resolve", "items": ["Ask patient and pharmacy", "Document the answer"]},
+    {"id": "f", "r": 5, "c": 2, "k": "q", "t": "Differences from admission orders?"},
+    {"id": "g", "r": 6, "c": 1, "k": "ok", "t": "Document and finish", "items": ["Record BPMH and date"]},
+    {"id": "h", "r": 6, "c": 3, "k": "tx", "t": "Contact prescriber", "items": ["Fix unintended differences", "Record decisions"]}
+   ], "edges": [["a", "b"], ["b", "c"], ["c", "d"], ["d", "e", "No"], ["d", "f", "Yes"], ["f", "g", "No"], ["f", "h", "Yes"]], "cite": [1, 3]}},
+   {"h": "Discharge"},
+   {"flow": {"title": "Discharge medication reconciliation", "cols": 3, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "Discharge planned", "items": ["Compare three lists"]},
+    {"id": "b", "r": 2, "c": 2, "k": "test", "t": "Home list vs inpatient vs discharge orders"},
+    {"id": "c", "r": 3, "c": 2, "k": "q", "t": "Each home drug: continue, change, stop, or hold?"},
+    {"id": "d", "r": 3, "c": 3, "k": "warn", "t": "Held drug with no plan", "items": ["Decide restart date or stop"]},
+    {"id": "e", "r": 4, "c": 2, "k": "tx", "t": "Check new drugs", "items": ["Indication, dose, renal function", "Stop date, supply, interactions"]},
+    {"id": "f", "r": 5, "c": 2, "k": "tx", "t": "Final list in plain language", "items": ["What changed and why", "Teach-back with patient"]},
+    {"id": "g", "r": 6, "c": 2, "k": "ok", "t": "Send to pharmacy and primary care", "items": ["Arrange a follow-up call"]}
+   ], "edges": [["a", "b"], ["b", "c"], ["c", "d", "Held"], ["c", "e"], ["e", "f"], ["f", "g"]], "cite": [1, 2, 4]}},
+   {"h": "Which patients first {1, 12}"},
+   {"ul": [
+    "No single validated score; use local risk criteria",
+    "Age 65 or over, polypharmacy, many prescribers",
+    "High-alert drugs: anticoagulants, insulin, opioids, antiepileptics, immunosuppressants",
+    "Recent admissions, CKD, cognitive impairment, language barrier",
+    "Transfer from long-term care"
+   ], "lv": ["res"]},
+   {"mcq": {"q": "A patient had lisinopril held for AKI during admission. The AKI resolved and lisinopril is not on the discharge list, with no comment. What is the best pharmacist action?", "options": ["Leave it off; the discharge list is final", "Contact the prescriber: decide to restart, stop or hold with a recheck date, and document the plan for the patient and primary care", "Restart lisinopril in the pharmacy without discussion", "Tell the patient to decide at home", "Add a potassium supplement"], "a": 1, "why": "Held drugs that are neither restarted nor stopped are a classic discharge discrepancy. The prescriber should decide, and the plan, including a lab recheck, should appear on the discharge list and be sent to primary care.", "cite": [1, 2]}, "lv": ["ck", "res"]}
+  ]},
+  {"id": "special", "title": "Special populations and high-risk drugs", "blocks": [
+   {"ul": [
+    "**Older adults and long-term care**",
+    ["Use the administration record as a source", "Plan deprescribing review after the list is accurate; use Beers and STOPP/START {9, 10}", "Check anticholinergic and sedative load"],
+    "**Children**",
+    ["Record weight, formulation and mg/kg dose", "Check the liquid concentration and units (mg versus mL)"],
+    "**Pregnancy and lactation**",
+    ["Include prenatal vitamins and contraception", "Check each drug against pregnancy information"],
+    "**CKD and dialysis**",
+    ["Check renal dosing and timing around dialysis"],
+    "**Psychiatric patients**",
+    ["Ask about long-acting injections and the last injection date", "Clozapine gaps: if more than 2 days were missed, restart titration per label rather than the old dose"],
+    "**Diabetes**",
+    ["Record all insulins with doses and device type", "Include GLP-1 and SGLT2 drugs and hold rules before procedures"],
+    "**Anticoagulants and antiplatelets**",
+    ["Record indication, last dose and INR or renal function", "Plan bridging or restart with the team"],
+    "**Transplant and HIV**",
+    ["Never miss immunosuppressants or antiretrovirals; confirm exact brands and times"]
+   ], "lv": ["res"]},
+   {"pearl": {"kind": "clinical", "text": "Therapeutic substitution on admission (for example formulary swaps) must be reversed or intentionally continued at discharge, or the patient goes home on a duplicate. {1}"}}
+  ]},
+  {"id": "counselling", "title": "Patient counselling at transitions", "blocks": [
+   {"ul": [
+    "**Give a written list in plain language**",
+    ["Name, purpose, dose, time", "A section for new, changed and stopped drugs", "Reasons for each change"],
+    "**Teach-back**",
+    ["Ask the patient to explain how they will take each drug"],
+    "**Practical points**",
+    ["Bring all containers, including OTC, to every visit", "Use one pharmacy where possible", "Tell every prescriber about all drugs", "Dispose of stopped drugs safely", "Update the list whenever anything changes"],
+    "**Follow-up**",
+    ["Arrange a call at 48 to 72 hours where the service exists", "Give a contact number for medication questions"]
+   ], "lv": ["intern"]},
+   {"p": "Counselling script: Here is your updated list. These two medicines are new, this one has a different dose, and this one has been stopped, because of your kidney results. Please tell me in your own words how you will take them tomorrow. {4}", "lv": ["intern"]},
+   {"mcq": {"q": "A pharmacist hands a patient a discharge list with 3 new, 2 changed and 1 stopped drug. What is the most effective way to confirm understanding?", "options": ["Ask, do you have any questions?", "Ask the patient to explain, in their own words, how they will take each medicine (teach-back)", "Give the list in small print", "Rely on the nurse's verbal summary", "Email the list after discharge"], "a": 1, "why": "Teach-back tests understanding and finds errors. Pharmacist counselling and follow-up after discharge reduced preventable adverse drug events in a randomized trial. Asking if there are questions often hides confusion.", "cite": [4]}, "lv": ["ck", "intern"]}
+  ]},
+  {"id": "evidence", "title": "Key studies, standards and controversies", "blocks": [
+   {"h": "Key studies"},
+   {"ul": [
+    "**Tam 2005 review:** 10% to 67% of patients had at least one medication history error at admission {3}",
+    "**Mueller 2012 review:** reconciliation practices vary; pharmacist-led and multi-step approaches show the best effects on discrepancies {1}",
+    "**Kwan 2013 review:** reconciliation reduced discrepancies and some adverse drug events, mostly with pharmacist involvement and targeted high-risk patients {2}",
+    "**Schnipper 2006 trial:** pharmacist counselling and post-discharge calls reduced preventable adverse drug events {4}",
+    "**MARQUIS:** a multifaceted quality program reduced potentially harmful unintentional discrepancies {5}",
+    "**Pippins 2008:** classified the errors that occur in inpatient reconciliation and what predicts them {6}",
+    "**Lehnbom 2014:** reconciliation and review gave limited evidence for outcomes such as readmission {7}",
+    "**Kaboli 2006:** clinical pharmacists on inpatient teams reduced adverse drug events {8}",
+    "**OPERAM:** structured medication review in older adults did not significantly reduce drug-related admissions {11}"
+   ], "lv": ["cons", "board"]},
+   {"h": "Standards"},
+   {"ul": [
+    "Accreditation bodies require medication reconciliation at transitions",
+    "Many local standards ask for the BPMH within 24 hours of admission; follow local policy",
+    "Pharmacist and technician roles vary by law and institution"
+   ], "lv": ["cons", "board"]},
+   {"h": "Controversies"},
+   {"ul": [
+    "**Clinical outcomes:** benefit on readmission and mortality is less clear than the benefit on discrepancies",
+    "**Who should do it:** pharmacist-led work costs more; technicians can do histories with pharmacist verification",
+    "**Reconciliation versus review:** doing both at once saves time but may dilute the focus",
+    "**EHR medication lists:** can look complete while being wrong; verification remains necessary",
+    "**Deprescribing at transitions:** a chance to stop drugs, but evidence for outcome benefit is mixed {11, 14}"
+   ], "lv": ["cons"]}
+  ]},
+  {"id": "acute", "title": "Emergency, ICU and on-call", "blocks": [
+   {"h": "Red flags"},
+   {"ul": [
+    "Missed doses of anticoagulants, insulin, antiepileptics, antiparkinson drugs, steroids, immunosuppressants or antiretrovirals",
+    "Abrupt stop of beta-blockers, clonidine, baclofen or benzodiazepines",
+    "Duplicate high-alert drugs on the profile",
+    "Unconscious patient, no family, no records",
+    "Patient on a long-acting injection with unknown last date"
+   ], "lv": ["oncall"]},
+   {"h": "First 10 minutes"},
+   {"ul": [
+    "Identify time-critical drugs first and ask for the last dose",
+    "Get any list from the ED, ambulance, family or community pharmacy",
+    "Call the community pharmacy for a fill history, even out of hours if possible",
+    "Check allergies and renal function",
+    "Do not guess a drug or dose: write what is known and flag what is not"
+   ], "lv": ["oncall"]},
+   {"flow": {"title": "No reliable medication source at night", "cols": 3, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "Patient cannot give a history"},
+    {"id": "b", "r": 2, "c": 2, "k": "test", "t": "Find any source", "items": ["Family, pharmacy, health exchange", "Bag contents, ambulance list"]},
+    {"id": "c", "r": 3, "c": 2, "k": "q", "t": "Time-critical drug suspected?", "items": ["Insulin, anticoagulant, antiepileptic"]},
+    {"id": "d", "r": 3, "c": 3, "k": "warn", "t": "Escalate now", "items": ["Tell the physician", "Treat on best evidence, monitor"]},
+    {"id": "e", "r": 4, "c": 2, "k": "tx", "t": "Document the gaps", "items": ["Mark list as incomplete", "Plan to complete in the morning"]},
+    {"id": "f", "r": 5, "c": 2, "k": "ok", "t": "Complete the BPMH when source found"}
+   ], "edges": [["a", "b"], ["b", "c"], ["c", "d", "Yes"], ["c", "e", "No"], ["e", "f"]], "cite": [1, 3]}},
+   {"h": "Common pitfalls at 3 am"},
+   {"ul": [
+    "Using an out-of-date EHR list as if verified",
+    "Ordering the usual dose of a drug the patient missed for days (for example clozapine, lamotrigine, warfarin)",
+    "Letting a therapeutic swap run into discharge",
+    "Failing to flag held drugs with no restart plan",
+    "Not recording the last dose time"
+   ], "lv": ["oncall"]},
+   {"pearl": {"kind": "oncall", "text": "When the history is incomplete, label it incomplete. A list that looks finished but is wrong is more dangerous than a list that says what is unknown. {1, 3}"}}
+  ]},
+  {"id": "rapid", "title": "Rapid review", "blocks": [
+   {"rapid": {"rows": [
+    ["Best possible medication history", "Interview plus at least one other source"],
+    ["Most common history error", "Omission of a regular drug"],
+    ["Share of patients with an admission history error in a systematic review", "10% to 67%"],
+    ["Regular drug missing with no reason", "Treat as unintentional until clarified"],
+    ["Brand and generic of same drug both on list", "Duplication; keep one"],
+    ["Held drug at discharge with no plan", "Prescriber must restart, stop or set a date"],
+    ["Admission formulary swap", "Reverse or confirm at discharge"],
+    ["Reconciliation versus review", "List accuracy versus drug appropriateness"],
+    ["Clozapine gap over 2 days", "Restart titration"],
+    ["Long-acting injection", "Record last dose date and next due"],
+    ["Discharge counselling method", "Plain-language list and teach-back"],
+    ["After discharge", "Follow-up call at 48 to 72 hours where available"],
+    ["Who first", "High-risk: older, many drugs, high-alert drugs, transfers"]
+   ], "cite": [1, 2, 3, 4]}}
+  ]},
+  {"id": "exam", "title": "High-yield exam points", "blocks": [
+   {"ul": [
+    "Reconciliation happens at every transition of care {1, 2}",
+    "BPMH needs two or more sources including an interview {1, 3}",
+    "Omission is the most common discrepancy {6}",
+    "Unintentional discrepancies are errors to be fixed and reported {1}",
+    "Pharmacist counselling and follow-up reduce adverse drug events {4}",
+    "Reconciliation is not the same as medication review",
+    "High-risk patients benefit most {2}"
+   ], "lv": ["board", "cons"]},
+   {"pearl": {"kind": "board", "text": "Exam stems about discharge ask what to do with a held or substituted drug. The answer is to clarify with the prescriber and document the plan, not to guess. {1, 2}"}},
+   {"mcq": {"q": "A patient with schizophrenia has been on clozapine 300 mg daily and was out of the drug for 5 days before admission. The admitting team orders 300 mg tonight. What is the best recommendation?", "options": ["Give 300 mg as ordered", "Restart with re-titration from a low starting dose per label and check the ANC monitoring schedule", "Give 150 mg", "Hold clozapine permanently", "Give a loading dose"], "a": 1, "why": "After a gap of more than 2 days, clozapine should be re-titrated, because of the risks of hypotension, bradycardia and syncope at full dose. Medication history should capture the last dose date. Monitoring of the absolute neutrophil count continues per the program.", "cite": [1]}, "lv": ["board", "res", "oncall"]}
+  ]}
+ ],
+ "references": [
+  {"text": "Mueller SK, Sponsler KC, Kripalani S, Schnipper JL. Hospital-based medication reconciliation practices: a systematic review. *Arch Intern Med*. 2012;172(14):1057-1069.", "doi": "10.1001/archinternmed.2012.2246", "title": "Hospital-based medication reconciliation practices", "source": "Archives of Internal Medicine · 2012"},
+  {"text": "Kwan JL, Lo L, Sampson M, Shojania KG. Medication reconciliation during transitions of care as a patient safety strategy: a systematic review. *Ann Intern Med*. 2013;158(5 Pt 2):397-403.", "doi": "10.7326/0003-4819-158-5-201303051-00006", "title": "Medication reconciliation at transitions of care", "source": "Annals of Internal Medicine · 2013"},
+  {"text": "Tam VC, Knowles SR, Cornish PL, Fine N, Marchesano R, Etchells EE. Frequency, type and clinical importance of medication history errors at admission to hospital: a systematic review. *CMAJ*. 2005;173(5):510-515.", "doi": "10.1503/cmaj.045311", "title": "Medication history errors at admission", "source": "CMAJ · 2005"},
+  {"text": "Schnipper JL, Kirwin JL, Cotugno MC, et al. Role of pharmacist counseling in preventing adverse drug events after hospitalization. *Arch Intern Med*. 2006;166(5):565-571.", "doi": "10.1001/archinte.166.5.565", "title": "Pharmacist counselling and adverse drug events", "source": "Archives of Internal Medicine · 2006"},
+  {"text": "Schnipper JL, Mixon A, Stein J, et al. Effects of a multifaceted medication reconciliation quality improvement intervention on patient safety: final results of the MARQUIS study. *BMJ Qual Saf*. 2018;27(12):954-964.", "doi": "10.1136/bmjqs-2018-008233", "title": "MARQUIS study", "source": "BMJ Quality & Safety · 2018"},
+  {"text": "Pippins JR, Gandhi TK, Hamann C, et al. Classifying and predicting errors of inpatient medication reconciliation. *J Gen Intern Med*. 2008;23(9):1414-1422.", "doi": "10.1007/s11606-008-0687-9", "title": "Errors of inpatient medication reconciliation", "source": "Journal of General Internal Medicine · 2008"},
+  {"text": "Lehnbom EC, Stewart MJ, Manias E, Westbrook JI. Impact of medication reconciliation and review on clinical outcomes. *Ann Pharmacother*. 2014;48(10):1298-1312.", "doi": "10.1177/1060028014543485", "title": "Reconciliation and review: clinical outcomes", "source": "Annals of Pharmacotherapy · 2014"},
+  {"text": "Kaboli PJ, Hoth AB, McClimon BJ, Schnipper JL. Clinical pharmacists and inpatient medical care: a systematic review. *Arch Intern Med*. 2006;166(9):955-964.", "doi": "10.1001/archinte.166.9.955", "title": "Clinical pharmacists and inpatient care", "source": "Archives of Internal Medicine · 2006"},
+  {"text": "2023 American Geriatrics Society Beers Criteria Update Expert Panel. American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults. *J Am Geriatr Soc*. 2023;71(7):2052-2081.", "doi": "10.1111/jgs.18372", "title": "AGS Beers Criteria 2023", "source": "Journal of the American Geriatrics Society · 2023"},
+  {"text": "O'Mahony D, Cherubini A, Guiteras AR, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. *Eur Geriatr Med*. 2023;14(4):625-632.", "doi": "10.1007/s41999-023-00777-y", "title": "STOPP/START version 3", "source": "European Geriatric Medicine · 2023"},
+  {"text": "Blum MR, Sallevelt BTGM, Spinewine A, et al. Optimizing therapy to prevent avoidable hospital admissions in multimorbid older adults (OPERAM): cluster randomised controlled trial. *BMJ*. 2021;374:n1585.", "doi": "10.1136/bmj.n1585", "title": "OPERAM trial", "source": "BMJ · 2021"},
+  {"text": "Masnoon N, Shakib S, Kalisch-Ellett L, Caughey GE. What is polypharmacy? A systematic review of definitions. *BMC Geriatr*. 2017;17:230.", "doi": "10.1186/s12877-017-0621-2", "title": "Definitions of polypharmacy", "source": "BMC Geriatrics · 2017"},
+  {"text": "Scott IA, Hilmer SN, Reeve E, et al. Reducing inappropriate polypharmacy: the process of deprescribing. *JAMA Intern Med*. 2015;175(5):827-834.", "doi": "10.1001/jamainternmed.2015.0324", "title": "Reducing inappropriate polypharmacy", "source": "JAMA Internal Medicine · 2015"},
+  {"text": "Rankin A, Cadogan CA, Patterson SM, et al. Interventions to improve the appropriate use of polypharmacy for older people. *Cochrane Database Syst Rev*. 2018;9:CD008165.", "doi": "10.1002/14651858.CD008165.pub4", "title": "Cochrane review of polypharmacy interventions", "source": "Cochrane Database of Systematic Reviews · 2018"}
+ ],
+ "glossary": {
+  "medication reconciliation": ["Medication reconciliation", "Process of making one accurate medicine list and resolving differences at each care transition.", "Pharmacy › Medication safety"],
+  "best possible medication history": ["Best possible medication history (BPMH)", "Structured history from the patient plus at least one other reliable source.", "Pharmacy › Medication safety"],
+  "discrepancy": ["Medication discrepancy", "A difference between the verified home list and current orders.", "Pharmacy › Medication safety"],
+  "medication errors": ["Medication errors", "Preventable events in prescribing, dispensing, administration or monitoring; see the topic page.", "Pharmacy › Medication safety"],
+  "polypharmacy": ["Polypharmacy", "Use of many drugs, with higher risk of interactions and errors.", "Pharmacy › Geriatric pharmacy"],
+  "deprescribing": ["Deprescribing", "Planned withdrawal of drugs that no longer help.", "Pharmacy › Geriatric pharmacy"],
+  "beers criteria": ["Beers criteria", "AGS list of potentially inappropriate drugs in older adults.", "Pharmacy › Geriatric pharmacy"],
+  "stopp/start": ["STOPP/START", "European criteria for potentially inappropriate prescribing and prescribing omissions in older adults.", "Pharmacy › Geriatric pharmacy"],
+  "teach-back": ["Teach-back", "Asking a patient to explain instructions in their own words.", "Pharmacy › Pharmacy practice and management"],
+  "transitions of care": ["Transitions of care", "Moves between settings or teams, such as admission and discharge.", "Pharmacy › Medication safety"],
+  "high-alert medication": ["High-alert medication", "Drug with a higher chance of serious harm when used in error, such as insulin or anticoagulants.", "Pharmacy › Medication safety"],
+  "therapeutic substitution": ["Therapeutic substitution", "Replacing a drug with a formulary equivalent.", "Pharmacy › Pharmacy practice and management"],
+  "pharmacists patient care process": ["Pharmacists' patient care process", "Collect, assess, plan, implement, follow-up; see the topic page.", "Pharmacy › Pharmacy practice and management"],
+  "long-acting injectable": ["Long-acting injectable antipsychotic", "Depot injection given every weeks to months; last dose date must be recorded.", "Pharmacy › Psychiatric pharmacotherapy"]
+ },
+ "changes": [{"date": "2026-12-09", "text": "First version: one fact per line, flowcharts, calculators and practice questions"}]
+}

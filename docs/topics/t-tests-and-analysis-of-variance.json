@@ -1,0 +1,1677 @@
+{
+ "title": "t-tests and analysis of variance",
+ "category": [
+  "Pharmacy",
+  "Biostatistics and pharmacoeconomics"
+ ],
+ "updated": "2026-12-09",
+ "aliases": [
+  "t test",
+  "Student t",
+  "ANOVA",
+  "Welch",
+  "paired t-test",
+  "F test"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A t-test compares means. It asks whether the gap between two means is larger than chance alone would produce, given the spread of the data and the sample size. One-sample, independent-samples (unpaired) and paired versions answer three different questions."
+    },
+    {
+     "p": "Analysis of variance (ANOVA) extends this to three or more groups. It compares the variation between group means with the variation inside groups, and expresses the ratio as F. A significant F says that at least one mean differs; a post-hoc test then says which."
+    },
+    {
+     "p": "Both rely on independent observations, roughly normal data or residuals, and, for the classic versions, similar variances. Welch's t-test and Welch ANOVA drop the equal-variance assumption and are safe defaults. Many separate t-tests inflate the false-positive rate, which is why ANOVA exists."
+    },
+    {
+     "p": "Pharmacist focus: pick the right variant, read the table in a paper (t, df, p, confidence interval, effect size), spot multiple-testing errors, and judge whether a statistically significant difference matters clinically."
+    },
+    {
+     "mindmap": {
+      "root": "t-tests and ANOVA",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Mean, SE, df",
+         "t and F distributions"
+        ]
+       },
+       {
+        "t": "t-tests",
+        "s": "ttests",
+        "c": [
+         "One-sample, unpaired, paired",
+         "Welch for unequal variances"
+        ]
+       },
+       {
+        "t": "Assumptions",
+        "s": "assumptions",
+        "c": [
+         "Independence, normality",
+         "Equal variance, outliers"
+        ]
+       },
+       {
+        "t": "Effect and CI",
+        "s": "effect",
+        "c": [
+         "Cohen d, mean difference",
+         "95% CI of the difference"
+        ]
+       },
+       {
+        "t": "ANOVA",
+        "s": "anova",
+        "c": [
+         "Between vs within variance",
+         "F ratio and df"
+        ]
+       },
+       {
+        "t": "Post-hoc",
+        "s": "posthoc",
+        "c": [
+         "Tukey, Bonferroni, Dunnett",
+         "Control family-wise error"
+        ]
+       },
+       {
+        "t": "Other designs",
+        "s": "designs",
+        "c": [
+         "Repeated measures, two-way",
+         "Non-parametric options"
+        ]
+       },
+       {
+        "t": "Worked examples",
+        "s": "worked",
+        "c": [
+         "Welch t, paired t",
+         "One-way ANOVA table"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Multiple t-tests",
+         "P value is not importance"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Welch default",
+         "ASA statement"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Core ideas",
+   "blocks": [
+    {
+     "h": "Building blocks",
+     "cite": [
+      1,
+      3
+     ]
+    },
+    {
+     "ul": [
+      "**Mean (x̄):** sum of values divided by n",
+      "**Standard deviation (SD, s):** spread of individual values",
+      "**Standard error (SE):** spread of the mean itself",
+      [
+       "SE of a mean = s ÷ √n",
+       "Shrinks as the sample grows"
+      ],
+      "**Degrees of freedom (df):** how many values are free to vary after estimating parameters",
+      "**Null hypothesis (H0):** the true means are equal",
+      "**Test statistic:** a difference expressed in standard errors",
+      [
+       "t = (observed difference) ÷ (standard error of the difference)",
+       "A big t means the difference is large relative to noise"
+      ],
+      "**P value:** probability of a result this extreme if H0 were true",
+      [
+       "It is not the probability that H0 is true {14, 15}"
+      ],
+      "**Type I error (α):** false positive; usually 0.05",
+      "**Power:** chance of detecting a real effect; usually 80% or more"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "The two distributions",
+     "cite": [
+      3,
+      4
+     ]
+    },
+    {
+     "ul": [
+      "**t distribution:** bell shaped, heavier tails than the normal",
+      [
+       "Shape depends on df",
+       "With df above about 30 it is close to the normal curve",
+       "Two-sided 5% critical value: 1.96 for large df; 2.365 at df 7"
+      ],
+      "**F distribution:** ratio of two variances; never negative, right skewed",
+      [
+       "Two df values: numerator (k − 1) and denominator (N − k)",
+       "Critical F at α 0.05 with df 2 and 15 is 3.68"
+      ],
+      "**Link:** for two groups, F = t² and the p values agree"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Think of ==t== as signal over noise. The signal is the difference in means. The noise is the standard error. ==F== is the same idea for many groups: variance between group means over variance within groups."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ttests",
+   "title": "The t-tests",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Which t-test?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Compare means of a continuous outcome"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "How many groups?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "test",
+        "t": "One group vs a reference value",
+        "items": [
+         "One-sample t-test"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Same people measured twice, or matched?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Three or more groups",
+        "items": [
+         "ANOVA (see below)",
+         "Then post-hoc tests"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Paired t-test",
+        "items": [
+         "Test the mean of differences"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Independent t-test",
+        "items": [
+         "Welch version by default"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "One"
+       ],
+       [
+        "b",
+        "d",
+        "Two"
+       ],
+       [
+        "b",
+        "e",
+        "Three+"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "d",
+        "g",
+        "No"
+       ]
+      ],
+      "cite": [
+       1,
+       5
+      ],
+      "caption": "Check normality of the differences (paired) or of each group (independent), not of the pooled data. Skewed small samples: Wilcoxon or Mann-Whitney."
+     }
+    },
+    {
+     "h": "One-sample t-test",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "ul": [
+      "**Question:** does the sample mean differ from a known value μ0?",
+      "**Formula:** t = (x̄ − μ0) ÷ (s ÷ √n); df = n − 1",
+      "**Example:** is mean tablet weight equal to the labelled 500 mg?"
+     ]
+    },
+    {
+     "h": "Independent-samples (unpaired) t-test",
+     "cite": [
+      1,
+      5
+     ]
+    },
+    {
+     "ul": [
+      "**Question:** do two separate groups have different means?",
+      "**Pooled (Student) version:** assumes equal variances",
+      [
+       "sp² = [(n1 − 1)s1² + (n2 − 1)s2²] ÷ (n1 + n2 − 2)",
+       "t = (x̄1 − x̄2) ÷ (sp × √(1/n1 + 1/n2)); df = n1 + n2 − 2"
+      ],
+      "**Welch version:** does not assume equal variances",
+      [
+       "t = (x̄1 − x̄2) ÷ √(s1²/n1 + s2²/n2)",
+       "df from the Welch-Satterthwaite formula, often not a whole number",
+       "Loses almost nothing when variances are equal {5, 6}"
+      ],
+      "**Example:** mean systolic BP fall on drug versus placebo in two separate arms"
+     ]
+    },
+    {
+     "h": "Paired t-test",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "ul": [
+      "**Question:** is the mean change within the same people different from zero?",
+      "**Formula:** t = d̄ ÷ (sd ÷ √n); df = n − 1",
+      [
+       "d̄ is the mean of the paired differences",
+       "sd is the SD of the differences"
+      ],
+      "**Why it is stronger:** removes between-person variation",
+      "**Typical designs**",
+      [
+       "Before and after treatment in one group",
+       "Crossover study (both periods)",
+       "Matched pairs, such as twins or case-matched controls",
+       "Two assays on the same sample"
+      ],
+      "**Wrong use:** treating paired data as independent loses power; treating independent data as paired is invalid {12}"
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "Confidence interval for the difference",
+     "cite": [
+      1,
+      10
+     ]
+    },
+    {
+     "ul": [
+      "**Formula:** (x̄1 − x̄2) ± t critical × SE of the difference",
+      "**If the 95% interval excludes 0:** p < 0.05 for a two-sided test",
+      "**Why report it:** it shows size and precision, not just significance {10, 14}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Paper says \"paired t-test\" but the arms are different patients? Stop. That is the wrong test. ==Paired== is for the same person or a matched pair, ==independent== for separate groups."
+     },
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assumptions",
+   "title": "Assumptions and what to do",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Why it matters",
+       "If violated"
+      ],
+      "rows": [
+       {
+        "label": "Independent observations",
+        "cells": [
+         "Repeated measures on the same person count as one cluster",
+         "Use paired or repeated-measures methods, or a mixed model {12}"
+        ]
+       },
+       {
+        "label": "Roughly normal data (or differences)",
+        "cells": [
+         "t distribution theory assumes it for small samples",
+         "Large samples tolerate skew; use Wilcoxon or Mann-Whitney for small skewed data {7, 8}"
+        ]
+       },
+       {
+        "label": "Equal variances (pooled t, classic ANOVA)",
+        "cells": [
+         "Unequal SDs distort the type I error",
+         "Use Welch t-test or Welch ANOVA {5, 6}"
+        ]
+       },
+       {
+        "label": "No extreme outliers",
+        "cells": [
+         "Outliers inflate SD and shift means",
+         "Check the data entry; consider robust methods or transformation"
+        ]
+       },
+       {
+        "label": "Continuous scale",
+        "cells": [
+         "Means need numbers on an interval scale",
+         "Ordinal scores: use rank tests"
+        ]
+       }
+      ],
+      "label": "Assumption",
+      "cite": [
+       1,
+       2,
+       7
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Large samples:** the central limit theorem makes the mean approximately normal {8}",
+      [
+       "With n about 30 or more per group, the t-test is usually robust",
+       "Severe skew and outliers still matter"
+      ],
+      "**Pre-testing for normality or equal variance is discouraged**",
+      [
+       "Choosing the test by a preliminary p value changes the type I error {9}",
+       "Look at plots (histogram, Q-Q plot); default to Welch"
+      ],
+      "**Log-transform skewed positive data** (concentrations, AUC)",
+      [
+       "Compare geometric means; the result is a ratio"
+      ],
+      "**Non-parametric tests do not compare means**",
+      [
+       "Mann-Whitney compares rank distributions",
+       "Do not call the result \"a difference in medians\" unless shapes are similar"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "effect",
+   "title": "Effect size and clinical importance",
+   "blocks": [
+    {
+     "h": "Beyond the P value",
+     "cite": [
+      10,
+      11,
+      14
+     ]
+    },
+    {
+     "ul": [
+      "**Mean difference** in the original units is the most useful effect size",
+      [
+       "Example: 6 mmHg lower systolic BP"
+      ],
+      "**Cohen d** = (x̄1 − x̄2) ÷ sp",
+      [
+       "Rough benchmarks: 0.2 small, 0.5 medium, 0.8 large",
+       "Benchmarks are conventions, not clinical thresholds {10}"
+      ],
+      "**Hedges g:** d with a small-sample correction",
+      "**Paired d (dz)** = d̄ ÷ sd",
+      "**Eta squared** (η²) for ANOVA = SSbetween ÷ SStotal",
+      [
+       "Share of total variance explained by group"
+      ],
+      "**Minimal clinically important difference (MCID)**",
+      [
+       "Compare the confidence interval with the MCID",
+       "Significant but trivial: very large trial",
+       "Not significant but wide interval: underpowered, inconclusive"
+      ],
+      "**Sample size rule of thumb (80% power, α 0.05, two groups):** n per group ≈ 16 ÷ d²",
+      [
+       "d = 0.5 → about 64 per group (Lehr approximation)"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "A p value of 0.001 with a difference smaller than the MCID is ==statistically significant but clinically unimportant==. A wide interval spanning no effect and an important effect means the study is ==inconclusive==, not negative {11}."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anova",
+   "title": "Analysis of variance (ANOVA)",
+   "blocks": [
+    {
+     "h": "Logic of one-way ANOVA",
+     "cite": [
+      3,
+      4
+     ]
+    },
+    {
+     "ul": [
+      "**Question:** are three or more group means all equal?",
+      "**Partition the total variation**",
+      [
+       "SSbetween = Σ ni (x̄i − x̄)²: spread of group means around the grand mean",
+       "SSwithin = ΣΣ (xij − x̄i)²: spread of values around their own group mean",
+       "SStotal = SSbetween + SSwithin"
+      ],
+      "**Mean squares:** MS = SS ÷ df",
+      [
+       "dfbetween = k − 1; dfwithin = N − k",
+       "MSbetween = SSbetween ÷ (k − 1); MSwithin = SSwithin ÷ (N − k)"
+      ],
+      "**F statistic:** F = MSbetween ÷ MSwithin",
+      [
+       "Near 1: group means differ no more than chance",
+       "Large F: means are more spread out than noise explains"
+      ],
+      "**Interpretation:** a significant F says at least one mean differs",
+      [
+       "It does not say which pair",
+       "Do post-hoc tests next"
+      ],
+      "**Why not many t-tests?** each test adds false-positive risk {13}"
+     ],
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "h": "ANOVA table layout",
+     "cite": [
+      3,
+      4
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Sum of squares",
+       "df",
+       "Mean square",
+       "F"
+      ],
+      "rows": [
+       {
+        "label": "Between groups",
+        "cells": [
+         "SSB",
+         "k − 1",
+         "SSB ÷ (k − 1)",
+         "MSB ÷ MSW"
+        ]
+       },
+       {
+        "label": "Within groups (error)",
+        "cells": [
+         "SSW",
+         "N − k",
+         "SSW ÷ (N − k)",
+         ""
+        ]
+       },
+       {
+        "label": "Total",
+        "cells": [
+         "SSB + SSW",
+         "N − 1",
+         "",
+         ""
+        ]
+       }
+      ],
+      "label": "Source",
+      "cite": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "h": "Family-wise error with repeated t-tests",
+     "cite": [
+      13
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Chance of at least one false positive at α 0.05"
+      ],
+      "rows": [
+       {
+        "label": "1",
+        "cells": [
+         "5.0%"
+        ]
+       },
+       {
+        "label": "3 (three groups)",
+        "cells": [
+         "14.3%"
+        ]
+       },
+       {
+        "label": "6 (four groups)",
+        "cells": [
+         "26.5%"
+        ]
+       },
+       {
+        "label": "10 (five groups)",
+        "cells": [
+         "40.1%"
+        ]
+       }
+      ],
+      "label": "Number of pairs",
+      "cite": [
+       13
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Formula: 1 − (1 − α)^m for m independent comparisons",
+      "Correction methods hold the family-wise error at α"
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Three groups, three pairwise t-tests: false-positive risk climbs from 5% to about 14%. ==ANOVA first, then a controlled post-hoc test.=="
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "posthoc",
+   "title": "Post-hoc and multiple comparisons",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Use when",
+       "Note"
+      ],
+      "rows": [
+       {
+        "label": "Tukey HSD",
+        "cells": [
+         "All pairwise comparisons after ANOVA",
+         "Controls family-wise error; best when group sizes are similar {13}"
+        ]
+       },
+       {
+        "label": "Bonferroni",
+        "cells": [
+         "Few planned comparisons",
+         "Use α ÷ m; simple but conservative as m grows"
+        ]
+       },
+       {
+        "label": "Holm",
+        "cells": [
+         "Any number of comparisons",
+         "Step-down, more powerful than Bonferroni"
+        ]
+       },
+       {
+        "label": "Dunnett",
+        "cells": [
+         "Each treatment against one control",
+         "More power than all-pairs tests"
+        ]
+       },
+       {
+        "label": "Scheffé",
+        "cells": [
+         "Complex contrasts, unplanned",
+         "Very conservative"
+        ]
+       },
+       {
+        "label": "Games-Howell",
+        "cells": [
+         "Unequal variances and unequal n",
+         "Pairs with Welch ANOVA"
+        ]
+       },
+       {
+        "label": "Planned contrasts",
+        "cells": [
+         "Hypotheses fixed before data",
+         "No omnibus F needed"
+        ]
+       }
+      ],
+      "label": "Method",
+      "cite": [
+       13
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Specify comparisons in the protocol** when possible",
+      "**Report adjusted p values or confidence intervals** with the correction method named",
+      "**Do not run post-hoc tests after a non-significant omnibus F** unless planned"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "designs",
+   "title": "Other ANOVA designs and alternatives",
+   "blocks": [
+    {
+     "h": "Extensions",
+     "cite": [
+      4,
+      12
+     ]
+    },
+    {
+     "ul": [
+      "**Two-way (factorial) ANOVA**",
+      [
+       "Two factors, for example drug and dose",
+       "Tests each main effect and the interaction",
+       "Interaction: the effect of one factor depends on the other"
+      ],
+      "**Repeated-measures ANOVA**",
+      [
+       "Same subjects measured at several times",
+       "Sphericity assumption: equal variances of the differences",
+       "Violation: Greenhouse-Geisser correction, or a mixed-effects model {12}"
+      ],
+      "**ANCOVA**",
+      [
+       "Adjusts group means for a covariate such as baseline score",
+       "Often the preferred analysis for change in randomized trials"
+      ],
+      "**MANOVA:** several correlated outcomes at once",
+      "**Mixed-effects models:** handle missing visits and clustering"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Non-parametric equivalent"
+      ],
+      "rows": [
+       {
+        "label": "One-sample t-test",
+        "cells": [
+         "Wilcoxon signed-rank vs a value"
+        ]
+       },
+       {
+        "label": "Paired t-test",
+        "cells": [
+         "Wilcoxon signed-rank on differences"
+        ]
+       },
+       {
+        "label": "Independent t-test",
+        "cells": [
+         "Mann-Whitney U (Wilcoxon rank-sum)"
+        ]
+       },
+       {
+        "label": "One-way ANOVA",
+        "cells": [
+         "Kruskal-Wallis (then Dunn)"
+        ]
+       },
+       {
+        "label": "Repeated-measures ANOVA",
+        "cells": [
+         "Friedman test"
+        ]
+       }
+      ],
+      "label": "Parametric test",
+      "cite": [
+       7
+      ]
+     }
+    },
+    {
+     "flow": {
+      "title": "Which comparison method for k groups?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Continuous outcome, k groups"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Independent groups?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "q",
+        "t": "Same subjects across time?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "Data close to normal, variances similar?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Repeated-measures ANOVA",
+        "items": [
+         "Check sphericity",
+         "Or mixed model"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "One-way ANOVA",
+        "items": [
+         "Post-hoc: Tukey or Dunnett"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Welch ANOVA or Kruskal-Wallis",
+        "items": [
+         "Games-Howell or Dunn post-hoc"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "d",
+        "g",
+        "No"
+       ]
+      ],
+      "cite": [
+       3,
+       4,
+       12
+      ],
+      "caption": "Welch ANOVA is a reasonable default when group variances may differ."
+     }
+    }
+   ]
+  },
+  {
+   "id": "worked",
+   "title": "Worked examples",
+   "blocks": [
+    {
+     "h": "Independent t-test, equal vs unequal variance",
+     "cite": [
+      5,
+      6
+     ]
+    },
+    {
+     "p": "Drug arm: n = 24, mean systolic BP fall 14.0 mmHg, SD 9.0. Placebo arm: n = 26, mean fall 8.0 mmHg, SD 6.0. Difference = 6.0 mmHg."
+    },
+    {
+     "table": {
+      "cols": [
+       "Pooled (Student)",
+       "Welch"
+      ],
+      "rows": [
+       {
+        "label": "Standard error",
+        "cells": [
+         "2.15",
+         "2.18"
+        ]
+       },
+       {
+        "label": "t",
+        "cells": [
+         "2.79",
+         "2.75"
+        ]
+       },
+       {
+        "label": "df",
+        "cells": [
+         "48",
+         "39.6"
+        ]
+       },
+       {
+        "label": "Two-sided p",
+        "cells": [
+         "0.0075",
+         "0.0089"
+        ]
+       },
+       {
+        "label": "95% CI of the difference",
+        "cells": [
+         "1.7 to 10.3 mmHg",
+         "1.6 to 10.4 mmHg"
+        ]
+       },
+       {
+        "label": "Cohen d (pooled SD 7.59)",
+        "cells": [
+         "0.79",
+         "0.79"
+        ]
+       }
+      ],
+      "label": "Quantity"
+     }
+    },
+    {
+     "ul": [
+      "The SDs differ (9 versus 6), so use the Welch result",
+      "Both are significant here; with more imbalance and different n they would not agree",
+      "Report: difference 6.0 mmHg (95% CI 1.6 to 10.4); Welch t(39.6) = 2.75; p = 0.009"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "Paired t-test",
+     "cite": [
+      12
+     ]
+    },
+    {
+     "p": "Eight patients, systolic BP before and after treatment. Differences: 18, 8, 22, 6, 18, 4, 9, 18 mmHg."
+    },
+    {
+     "table": {
+      "cols": [
+       "Value"
+      ],
+      "rows": [
+       {
+        "label": "Mean difference d̄",
+        "cells": [
+         "12.9 mmHg"
+        ]
+       },
+       {
+        "label": "SD of differences",
+        "cells": [
+         "6.83 mmHg"
+        ]
+       },
+       {
+        "label": "SE = sd ÷ √8",
+        "cells": [
+         "2.42 mmHg"
+        ]
+       },
+       {
+        "label": "t = d̄ ÷ SE; df = 7",
+        "cells": [
+         "5.33"
+        ]
+       },
+       {
+        "label": "Two-sided p",
+        "cells": [
+         "0.0011"
+        ]
+       },
+       {
+        "label": "95% CI (t critical 2.365)",
+        "cells": [
+         "7.2 to 18.6 mmHg"
+        ]
+       }
+      ],
+      "label": "Quantity"
+     }
+    },
+    {
+     "h": "One-way ANOVA table",
+     "cite": [
+      3,
+      4
+     ]
+    },
+    {
+     "p": "Days to symptom resolution, six patients per regimen: A mean 5.0, B mean 7.5, C mean 10.2 (grand mean 7.56)."
+    },
+    {
+     "table": {
+      "cols": [
+       "SS",
+       "df",
+       "MS",
+       "F"
+      ],
+      "rows": [
+       {
+        "label": "Between regimens",
+        "cells": [
+         "80.11",
+         "2",
+         "40.06",
+         "36.8"
+        ]
+       },
+       {
+        "label": "Within regimens",
+        "cells": [
+         "16.33",
+         "15",
+         "1.09",
+         ""
+        ]
+       },
+       {
+        "label": "Total",
+        "cells": [
+         "96.44",
+         "17",
+         "",
+         ""
+        ]
+       }
+      ],
+      "label": "Source"
+     }
+    },
+    {
+     "ul": [
+      "F(2, 15) = 36.8, p < 0.001; critical F at 0.05 is 3.68",
+      "η² = 80.11 ÷ 96.44 = 0.83",
+      "Tukey HSD: A vs B, difference −2.5 days (95% CI −4.1 to −0.9); A vs C −5.2; B vs C −2.7; all adjusted p ≤ 0.002",
+      "Conclusion: every regimen differs from the others"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Quick checks for papers",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "ul": [
+      "Do the df match the sample sizes? (independent: n1 + n2 − 2, paired: n − 1)",
+      "Does the CI width fit the SE? (about 2 × 1.96 × SE for large n)",
+      "If F is below 1, the model explains less than noise",
+      "Do the reported t and p agree? (t about 2 → p about 0.05 for large n)",
+      "If \"p < 0.05\" is reported with a CI that includes 0, something is wrong"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls and ethics",
+   "blocks": [
+    {
+     "ul": [
+      "**Multiple testing without correction**",
+      [
+       "Many outcomes, subgroups or time points inflate false positives {13}",
+       "Pre-specify a primary outcome"
+      ],
+      "**Treating paired data as unpaired** (or the reverse) {12}",
+      "**Choosing the test by looking at the data** (e.g., switching to Mann-Whitney after a non-significant t-test)",
+      "**Relying on a normality test** in small or large samples {9}",
+      "**Interpreting p > 0.05 as \"no difference\"**",
+      [
+       "Absence of evidence is not evidence of absence {14}"
+      ],
+      "**Reporting only p values:** add the difference and its CI",
+      "**Ignoring clustering:** patients within wards or centers are not independent",
+      "**Dichotomizing a continuous outcome** to run a chi-square: loses power",
+      "**Equivalence and non-inferiority questions** need an equivalence design",
+      [
+       "A non-significant t-test does not prove equality",
+       "Use a confidence interval against a pre-set margin, or two one-sided tests {16}"
+      ],
+      "**The ASA statement:** a p value does not measure effect size or importance {15}"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "h": "At 3 am: a quick significance check",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "ul": [
+      "Is the comparison paired, independent or three or more groups?",
+      "What is the mean difference and its CI, and is it clinically important?",
+      "Was the test chosen before the data were seen?",
+      "If many comparisons were run, was a correction used?",
+      "If unsure, ask the biostatistician or drug information service"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "A clinician asks, \"Is it significant?\" Answer with the ==difference and its confidence interval==, then whether the interval rules out a meaningful effect. Do not quote only a p value."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Guidance and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "**Welch as default:** unequal-variance t-test is recommended for routine use {5, 6}",
+      "**Normality pre-tests:** preliminary testing can distort errors; avoid as a gatekeeper {9}",
+      "**Large samples and non-parametric tests:** the t-test remains valid; rank tests change the question {7, 8}",
+      "**Effect size and CI reporting:** recommended alongside p values {10, 11, 14}",
+      "**Multiple comparisons:** choose and report an adjustment method {13}",
+      "**Statistical significance:** the ASA statement warns against dichotomous thinking {15}",
+      "**Equivalence:** use equivalence testing, not a non-significant difference {16}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Point of view"
+      ],
+      "rows": [
+       {
+        "label": "Always use Welch",
+        "cells": [
+         "Keeps type I error under control with little loss of power when variances are equal {5, 6}"
+        ]
+       },
+       {
+        "label": "Use rank tests for skewed data",
+        "cells": [
+         "Valid, but they compare distributions, not means {7}"
+        ]
+       },
+       {
+        "label": "Report only the omnibus F",
+        "cells": [
+         "Insufficient; give the post-hoc comparisons and effect sizes {3, 4}"
+        ]
+       }
+      ],
+      "label": "Position",
+      "cite": [
+       5,
+       6,
+       7
+      ]
+     },
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A researcher compares systolic BP fall between two independent arms. SD in one arm is 9 and in the other 6, with unequal group sizes. Which analysis is best?",
+      "options": [
+       "Paired t-test",
+       "Pooled-variance Student t-test",
+       "Welch t-test",
+       "Chi-square test",
+       "Repeated-measures ANOVA"
+      ],
+      "a": 2,
+      "why": "Independent groups with unequal SDs and sizes call for the Welch t-test, which does not assume equal variances. A paired test is for the same person measured twice.",
+      "cite": [
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A trial compares days to recovery in three regimens. The omnibus F is significant (p < 0.001). What is the next step?",
+      "options": [
+       "Conclude all three regimens differ",
+       "Run three unadjusted t-tests",
+       "Run a post-hoc test with family-wise error control such as Tukey",
+       "Report only the F value",
+       "Repeat the ANOVA with the outliers removed"
+      ],
+      "a": 2,
+      "why": "A significant F says at least one mean differs but not which. Tukey HSD tests all pairs while holding the family-wise error at 5%. Unadjusted t-tests inflate false positives.",
+      "cite": [
+       3,
+       13
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Which statement about the p value is correct?",
+      "options": [
+       "It is the probability that the null hypothesis is true",
+       "It is the probability of data this extreme if the null hypothesis were true",
+       "It measures the size of the treatment effect",
+       "P > 0.05 proves the treatments are equal",
+       "P < 0.05 means the finding is clinically important"
+      ],
+      "a": 1,
+      "why": "The p value is a conditional probability of the data given H0. It does not give the probability that H0 is true, effect size, or clinical importance (ASA statement).",
+      "cite": [
+       14,
+       15
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Eight patients have blood pressure measured before and after one drug. Which test fits?",
+      "options": [
+       "Independent t-test",
+       "Paired t-test",
+       "One-way ANOVA with two groups",
+       "Kruskal-Wallis",
+       "Fisher exact test"
+      ],
+      "a": 1,
+      "why": "The same people are measured twice, so the differences are analysed with a paired t-test. Treating them as independent discards the pairing and loses power.",
+      "cite": [
+       1,
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Two separate groups, continuous outcome, unequal SD",
+        "Welch t-test"
+       ],
+       [
+        "Same patients before and after",
+        "Paired t-test on the differences"
+       ],
+       [
+        "Compare a sample mean with a labelled value",
+        "One-sample t-test"
+       ],
+       [
+        "Three or more independent groups, normal data",
+        "One-way ANOVA, then Tukey or Dunnett"
+       ],
+       [
+        "Many pairwise t-tests on four groups",
+        "Inflates false positives: 26.5% for six pairs at α 0.05"
+       ],
+       [
+        "Significant F with three groups",
+        "At least one mean differs; run post-hoc tests"
+       ],
+       [
+        "Two-group ANOVA",
+        "F equals t squared; same p"
+       ],
+       [
+        "Skewed small samples",
+        "Mann-Whitney (unpaired) or Wilcoxon signed-rank (paired)"
+       ],
+       [
+        "Same subjects at several times",
+        "Repeated-measures ANOVA or mixed model; check sphericity"
+       ],
+       [
+        "Adjust for baseline in a trial",
+        "ANCOVA"
+       ],
+       [
+        "95% CI of difference includes 0",
+        "Two-sided p > 0.05"
+       ],
+       [
+        "Significant p, tiny difference",
+        "Statistically significant, may be clinically unimportant"
+       ],
+       [
+        "Test equivalence of two products",
+        "Equivalence design (confidence interval within a margin), not a non-significant t-test"
+       ]
+      ],
+      "cite": [
+       1,
+       3,
+       5,
+       13,
+       16
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Unpaired t-test: independent groups; paired t-test: same subjects or matched pairs {1}",
+      "Welch t-test does not assume equal variances and is a good default {5, 6}",
+      "Pooled t df = n1 + n2 − 2; paired df = n − 1; one-sample df = n − 1",
+      "ANOVA df: between = k − 1; within = N − k; total = N − 1 {3, 4}",
+      "F = MSbetween ÷ MSwithin; for two groups F = t²",
+      "A significant F does not say which groups differ; use post-hoc tests {13}",
+      "Tukey: all pairs; Dunnett: against control; Bonferroni: α ÷ m {13}",
+      "Multiple t-tests inflate type I error: 1 − (1 − α)^m {13}",
+      "Non-parametric: Mann-Whitney, Wilcoxon signed-rank, Kruskal-Wallis, Friedman",
+      "Repeated measures require sphericity; correct with Greenhouse-Geisser {12}",
+      "P value is not the probability that H0 is true {14, 15}",
+      "Report the mean difference with a 95% CI {10, 11}",
+      "Equivalence needs an equivalence test, not a non-significant difference {16}"
+     ],
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Kim TK. T test as a parametric statistic. *Korean Journal of Anesthesiology*. 2015;68(6):540.",
+   "doi": "10.4097/kjae.2015.68.6.540",
+   "title": "T test as a parametric statistic",
+   "source": "Korean J Anesthesiol · 2015"
+  },
+  {
+   "text": "Kim TK, Park JH. More about the basic assumptions of t-test: normality and sample size. *Korean Journal of Anesthesiology*. 2019;72(4):331-335.",
+   "doi": "10.4097/kja.d.18.00292",
+   "title": "Assumptions of t-test: normality and sample size",
+   "source": "Korean J Anesthesiol · 2019"
+  },
+  {
+   "text": "Kao LS, Green CE. Analysis of Variance: Is There a Difference in Means and What Does It Mean?. *Journal of Surgical Research*. 2008;144(1):158-170.",
+   "doi": "10.1016/j.jss.2007.02.053",
+   "title": "Analysis of variance",
+   "source": "J Surg Res · 2008"
+  },
+  {
+   "text": "Kim HY. Analysis of variance (ANOVA) comparing means of more than two groups. *Restorative Dentistry & Endodontics*. 2014;39(1):74.",
+   "doi": "10.5395/rde.2014.39.1.74",
+   "title": "ANOVA comparing more than two groups",
+   "source": "Restor Dent Endod · 2014"
+  },
+  {
+   "text": "Delacre M, Lakens D, Leys C. Why Psychologists Should by Default Use Welch’s t-test Instead of Student’s t-test. *International Review of Social Psychology*. 2017;30(1):92-101.",
+   "doi": "10.5334/irsp.82",
+   "title": "Welch t-test as default",
+   "source": "Int Rev Soc Psychol · 2017"
+  },
+  {
+   "text": "Ruxton GD. The unequal variance t-test is an underused alternative to Student's t-test and the Mann–Whitney U test. *Behavioral Ecology*. 2006;17(4):688-690.",
+   "doi": "10.1093/beheco/ark016",
+   "title": "Unequal variance t-test",
+   "source": "Behav Ecol · 2006"
+  },
+  {
+   "text": "Fagerland MW. t-tests, non-parametric tests, and large studies—a paradox of statistical practice?. *BMC Medical Research Methodology*. 2012;12(1):78.",
+   "doi": "10.1186/1471-2288-12-78",
+   "title": "t-tests versus non-parametric tests",
+   "source": "BMC Med Res Methodol · 2012"
+  },
+  {
+   "text": "Lumley T, Diehr P, Emerson S, et al. The Importance of the Normality Assumption in Large Public Health Data Sets. *Annual Review of Public Health*. 2002;23(1):151-169.",
+   "doi": "10.1146/annurev.publhealth.23.100901.140546",
+   "title": "Normality assumption in large data sets",
+   "source": "Annu Rev Public Health · 2002"
+  },
+  {
+   "text": "Rochon J, Gondan M, Kieser M. To test or not to test: Preliminary assessment of normality when comparing two independent samples. *BMC Medical Research Methodology*. 2012;12(1):81.",
+   "doi": "10.1186/1471-2288-12-81",
+   "title": "Preliminary normality testing",
+   "source": "BMC Med Res Methodol · 2012"
+  },
+  {
+   "text": "Lakens D. Calculating and reporting effect sizes to facilitate cumulative science: a practical primer for t-tests and ANOVAs. *Frontiers in Psychology*. 2013;4.",
+   "doi": "10.3389/fpsyg.2013.00863",
+   "title": "Effect sizes primer",
+   "source": "Front Psychol · 2013"
+  },
+  {
+   "text": "Sullivan GM, Feinn R. Using Effect Size—or Why the P Value Is Not Enough. *Journal of Graduate Medical Education*. 2012;4(3):279-282.",
+   "doi": "10.4300/jgme-d-12-00156.1",
+   "title": "Using effect size",
+   "source": "J Grad Med Educ · 2012"
+  },
+  {
+   "text": "Schober P, Vetter TR. Repeated Measures Designs and Analysis of Longitudinal Data: If at First You Do Not Succeed—Try, Try Again. *Anesthesia & Analgesia*. 2018;127(2):569-575.",
+   "doi": "10.1213/ane.0000000000003511",
+   "title": "Repeated measures designs",
+   "source": "Anesth Analg · 2018"
+  },
+  {
+   "text": "Lee S, Lee DK. What is the proper way to apply the multiple comparison test?. *Korean Journal of Anesthesiology*. 2018;71(5):353-360.",
+   "doi": "10.4097/kja.d.18.00242",
+   "title": "Multiple comparison tests",
+   "source": "Korean J Anesthesiol · 2018"
+  },
+  {
+   "text": "Greenland S, Senn SJ, Rothman KJ, et al. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. *European Journal of Epidemiology*. 2016;31(4):337-350.",
+   "doi": "10.1007/s10654-016-0149-3",
+   "title": "Guide to misinterpretations of P values",
+   "source": "Eur J Epidemiol · 2016"
+  },
+  {
+   "text": "Wasserstein RL, Lazar NA. The ASA Statement on p -Values: Context, Process, and Purpose. *The American Statistician*. 2016;70(2):129-133.",
+   "doi": "10.1080/00031305.2016.1154108",
+   "title": "ASA statement on p-values",
+   "source": "Am Stat · 2016"
+  },
+  {
+   "text": "Lakens D. Equivalence Tests. *Social Psychological and Personality Science*. 2017;8(4):355-362.",
+   "doi": "10.1177/1948550617697177",
+   "title": "Equivalence tests",
+   "source": "Soc Psychol Personal Sci · 2017"
+  }
+ ],
+ "glossary": {
+  "t-test": [
+   "t-test",
+   "Test comparing means using the t distribution; one-sample, independent or paired.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "welch t-test": [
+   "Welch t-test",
+   "Unequal-variance t-test; recommended as a default for independent groups.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "paired t-test": [
+   "Paired t-test",
+   "Tests whether the mean of paired differences is zero.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "anova": [
+   "Analysis of variance (ANOVA)",
+   "Compares three or more means by splitting variance into between and within groups.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "f statistic": [
+   "F statistic",
+   "Ratio of between-group to within-group mean squares.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "degrees of freedom": [
+   "Degrees of freedom",
+   "Number of independent values left after estimating parameters.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "standard error": [
+   "Standard error",
+   "Spread of a sample statistic; for a mean it is the SD divided by the root of n.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "cohen d": [
+   "Cohen d",
+   "Standardized mean difference: difference divided by the pooled SD.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "eta squared": [
+   "Eta squared",
+   "Proportion of total variance explained by the grouping factor in ANOVA.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "tukey hsd": [
+   "Tukey HSD",
+   "Post-hoc test for all pairwise comparisons with family-wise error control.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "bonferroni correction": [
+   "Bonferroni correction",
+   "Divides alpha by the number of comparisons to control family-wise error.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "dunnett test": [
+   "Dunnett test",
+   "Post-hoc test comparing each treatment with a single control.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "family-wise error rate": [
+   "Family-wise error rate",
+   "Probability of at least one false positive across a set of tests.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "sphericity": [
+   "Sphericity",
+   "Repeated-measures assumption that variances of paired differences are equal.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "ancova": [
+   "ANCOVA",
+   "ANOVA that adjusts group means for a covariate such as baseline.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "mann-whitney u": [
+   "Mann-Whitney U test",
+   "Rank-based test for two independent groups.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "wilcoxon signed-rank": [
+   "Wilcoxon signed-rank test",
+   "Rank-based test for paired data or one sample.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "kruskal-wallis": [
+   "Kruskal-Wallis test",
+   "Rank-based alternative to one-way ANOVA.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "p value": [
+   "P value",
+   "Probability of data this extreme if the null hypothesis were true.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "confidence interval": [
+   "Confidence interval",
+   "Range of effect sizes compatible with the data at a stated confidence level.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "type i error": [
+   "Type I error",
+   "Rejecting a true null hypothesis; false positive.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "power": [
+   "Statistical power",
+   "Probability of detecting a true effect of a given size.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "mcid": [
+   "Minimal clinically important difference",
+   "Smallest change patients perceive as worthwhile.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}
