@@ -1,0 +1,1655 @@
+{
+ "title": "DOAC dosing in renal impairment and obesity",
+ "category": [
+  "Pharmacy",
+  "Hematology and anticoagulation pharmacy"
+ ],
+ "updated": "2026-12-09",
+ "aliases": [
+  "DOAC",
+  "NOAC",
+  "apixaban",
+  "rivaroxaban",
+  "edoxaban",
+  "dabigatran",
+  "Eliquis",
+  "Xarelto",
+  "Savaysa",
+  "Pradaxa",
+  "anticoagulant dosing"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "DOAC doses depend on kidney function and, to a lesser degree, body size. Each drug is cleared by the kidney to a different extent: dabigatran about 80%, edoxaban about 50%, rivaroxaban about 35%, apixaban about 27% {2}."
+    },
+    {
+     "p": "Doses are set by Cockcroft-Gault creatinine clearance (CrCl) with actual body weight, as in the pivotal trials. Cut-offs differ between drugs and between regions, so the pharmacist must check the label that applies to the patient and the indication."
+    },
+    {
+     "p": "In obesity (BMI above 40 kg/m2 or weight above 120 kg) the ISTH advises standard doses of rivaroxaban or apixaban for VTE, and standard doses are used for AF. Data are thinner for dabigatran and edoxaban, and for bariatric surgery {4}."
+    },
+    {
+     "p": "Pharmacist focus: calculate CrCl correctly, apply the right dose-reduction rule, watch for acute kidney injury and interactions that raise levels, set a kidney-function recheck schedule, and escalate unusual weights, dialysis and borderline cases."
+    },
+    {
+     "mindmap": {
+      "root": "DOAC dosing: renal impairment and obesity",
+      "nodes": [
+       {
+        "t": "Renal clearance",
+        "s": "pk",
+        "c": [
+         "Share cleared by kidney",
+         "Half-life lengthens"
+        ]
+       },
+       {
+        "t": "Estimating CrCl",
+        "s": "crcl",
+        "c": [
+         "Cockcroft-Gault",
+         "Which weight"
+        ]
+       },
+       {
+        "t": "Dose by CrCl",
+        "s": "dosing",
+        "c": [
+         "AF and VTE tables",
+         "Apixaban criteria"
+        ]
+       },
+       {
+        "t": "Advanced CKD and dialysis",
+        "s": "ckd",
+        "c": [
+         "CrCl 15 to 29",
+         "Apixaban data"
+        ]
+       },
+       {
+        "t": "Obesity",
+        "s": "obesity",
+        "c": [
+         "BMI over 40, over 120 kg",
+         "ISTH advice"
+        ]
+       },
+       {
+        "t": "Interactions",
+        "s": "interactions",
+        "c": [
+         "P-gp and CYP3A4",
+         "Worse in CKD"
+        ]
+       },
+       {
+        "t": "Monitoring and counselling",
+        "s": "monitoring",
+        "c": [
+         "Recheck CrCl",
+         "Sick-day rules"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "AKI, bleeding",
+         "Reversal"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "ARISTOTLE renal",
+         "Controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pk",
+   "title": "Why kidney function matters",
+   "blocks": [
+    {
+     "h": "Renal elimination and accumulation",
+     "cite": [
+      2,
+      14
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Apixaban",
+       "Rivaroxaban",
+       "Edoxaban",
+       "Dabigatran"
+      ],
+      "rows": [
+       {
+        "label": "Renal elimination (approximate)",
+        "cells": [
+         "27%",
+         "35% unchanged",
+         "50%",
+         "80%"
+        ]
+       },
+       {
+        "label": "Half-life, normal kidneys",
+        "cells": [
+         "About 12 h",
+         "5 to 9 h (11 to 13 h in older adults)",
+         "10 to 14 h",
+         "12 to 17 h"
+        ]
+       },
+       {
+        "label": "Dialyzable",
+        "cells": [
+         "No (small)",
+         "No",
+         "No",
+         "Yes, about 60%"
+        ]
+       },
+       {
+        "label": "Weight effect",
+        "cells": [
+         "Higher exposure at low weight",
+         "Little",
+         "Higher exposure at 60 kg or less",
+         "Higher exposure at low weight"
+        ]
+       }
+      ],
+      "label": "Property",
+      "cite": [
+       2
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**More renal clearance means more accumulation** when CrCl falls",
+      [
+       "Dabigatran rises most; apixaban least"
+      ],
+      "**Combined hits:** renal impairment plus a P-gp inhibitor can raise levels a lot",
+      "**Age and low weight:** lower muscle mass makes creatinine look better than true GFR",
+      "**Acute illness:** CrCl can fall in days; the dose set last month may now be too high",
+      "**Dose reduction is not a safe default:** under-dosing raises stroke risk without clear bleeding benefit"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Higher renal clearance = more dose adjustment. Memory aid: ==D-E-R-A== is the order from most renal to least renal: Dabigatran, Edoxaban, Rivaroxaban, Apixaban."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crcl",
+   "title": "Estimating CrCl",
+   "blocks": [
+    {
+     "h": "Cockcroft-Gault",
+     "cite": [
+      17
+     ]
+    },
+    {
+     "ul": [
+      "**Formula:** CrCl (mL/min) = (140 - age) x weight (kg) / (72 x serum creatinine in mg/dL); multiply by 0.85 in women",
+      "**Why this equation:** DOAC trials and labels used it, so the cut-offs belong to it",
+      "**Weight:** actual body weight in the labelled method",
+      [
+       "In obesity this can overestimate clearance",
+       "Compute CrCl with ideal and adjusted weight too, and look at the spread",
+       "If the choice of drug or dose changes with the weight used, seek specialist advice or a measured GFR"
+      ],
+      "**Do not use eGFR (CKD-EPI)** to choose DOAC doses unless local policy says so; it is not normalized to the same method",
+      "**Rounding:** do not round up to cross a threshold; document the value used",
+      "**Unstable creatinine:** CrCl is unreliable in AKI; treat as impaired and review daily"
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "Worked examples"
+    },
+    {
+     "table": {
+      "cols": [
+       "Calculation",
+       "CrCl"
+      ],
+      "rows": [
+       {
+        "label": "78 y woman, 62 kg, SCr 1.4 mg/dL",
+        "cells": [
+         "(62 x 62) / (72 x 1.4) x 0.85",
+         "About 32 mL/min"
+        ]
+       },
+       {
+        "label": "84 y woman, 52 kg, SCr 1.3 mg/dL",
+        "cells": [
+         "(56 x 52) / (72 x 1.3) x 0.85",
+         "About 26 mL/min"
+        ]
+       },
+       {
+        "label": "55 y man, 150 kg, 5 ft 10 in, SCr 1.1 mg/dL, actual weight",
+        "cells": [
+         "(85 x 150) / (72 x 1.1)",
+         "About 161 mL/min"
+        ]
+       },
+       {
+        "label": "Same man, adjusted weight (IBW 73 kg + 0.4 x 77 = 104 kg)",
+        "cells": [
+         "(85 x 104) / (72 x 1.1)",
+         "About 111 mL/min"
+        ]
+       },
+       {
+        "label": "Same man, ideal weight 73 kg",
+        "cells": [
+         "(85 x 73) / (72 x 1.1)",
+         "About 78 mL/min"
+        ]
+       }
+      ],
+      "label": "Patient",
+      "cite": [
+       17
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "The obese man shows why weight matters: 78 to 161 mL/min depending on the weight used. For an edoxaban decision (avoid above 95 mL/min in AF) the answer changes, so document the weight and discuss options."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dosing",
+   "title": "Dosing by CrCl and indication",
+   "blocks": [
+    {
+     "flow": {
+      "title": "DOAC selection by kidney function (AF)",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "AF patient needs a DOAC"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Cockcroft-Gault CrCl",
+        "items": [
+         "Age, weight, SCr",
+         "Recheck if unstable"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "CrCl above 50",
+        "items": [
+         "Apixaban 5 mg twice daily*",
+         "Rivaroxaban 20 mg daily",
+         "Edoxaban 60 mg (if 95 or below)"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "CrCl 15 to 50: label doses",
+        "items": [
+         "Apixaban by criteria*",
+         "Rivaroxaban 15 mg",
+         "Edoxaban 30 mg",
+         "Dabigatran per region"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 2,
+        "k": "warn",
+        "t": "CrCl below 15 or dialysis",
+        "items": [
+         "Specialist advice",
+         "Apixaban or warfarin per guideline"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "e",
+        "Above 50"
+       ],
+       [
+        "b",
+        "g",
+        "Below 15"
+       ],
+       [
+        "b",
+        "f",
+        "15 to 50"
+       ]
+      ],
+      "cite": [
+       1,
+       2
+      ],
+      "caption": "*Apixaban is reduced to 2.5 mg twice daily with 2 of 3: age 80+, weight 60 kg or less, SCr 1.5 mg/dL or more."
+     }
+    },
+    {
+     "h": "AF dosing by CrCl (US labels)",
+     "cite": [
+      1,
+      2
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "CrCl above 50",
+       "CrCl 30 to 50",
+       "CrCl 15 to 29",
+       "CrCl below 15 or dialysis"
+      ],
+      "rows": [
+       {
+        "label": "Apixaban",
+        "cells": [
+         "5 mg twice daily; 2.5 mg twice daily if 2 of 3: age 80 or older, weight 60 kg or less, SCr 1.5 or more",
+         "Same rule",
+         "Same rule (US); caution",
+         "Dialysis: 5 mg twice daily; 2.5 mg twice daily if age 80 or older or weight 60 kg or less"
+        ]
+       },
+       {
+        "label": "Rivaroxaban",
+        "cells": [
+         "20 mg once daily with evening meal",
+         "15 mg once daily with evening meal",
+         "15 mg once daily",
+         "Label gives 15 mg once daily on dialysis, based on PK and limited data"
+        ]
+       },
+       {
+        "label": "Edoxaban",
+        "cells": [
+         "60 mg once daily (CrCl 50 to 95); avoid above 95",
+         "30 mg once daily",
+         "30 mg once daily",
+         "Not recommended"
+        ]
+       },
+       {
+        "label": "Dabigatran",
+        "cells": [
+         "150 mg twice daily",
+         "150 mg twice daily; 75 mg twice daily with dronedarone or ketoconazole",
+         "75 mg twice daily (US); contraindicated in the EU",
+         "No recommendation (US); contraindicated (EU)"
+        ]
+       }
+      ],
+      "label": "Drug",
+      "cite": [
+       1,
+       2,
+       5,
+       12,
+       13,
+       14
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**EU labels are stricter:** apixaban 2.5 mg twice daily at CrCl 15 to 29; rivaroxaban 15 mg at CrCl 15 to 49; dabigatran contraindicated below 30",
+      "**Check the local label:** US, EU, Saudi (SFDA) and UK (MHRA) labels differ",
+      "**Apixaban criteria are not CrCl cut-offs:** they use age, weight and creatinine",
+      "**Do not reduce on a hunch:** off-label reduction raises stroke risk"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "calc": {
+      "title": "Apixaban AF dose-reduction criteria",
+      "items": [
+       {
+        "t": "Age 80 years or older",
+        "p": 1
+       },
+       {
+        "t": "Body weight 60 kg or less",
+        "p": 1
+       },
+       {
+        "t": "Serum creatinine 1.5 mg/dL or higher",
+        "p": 1
+       }
+      ],
+      "bands": [
+       {
+        "max": 1,
+        "t": "Standard dose: 5 mg twice daily",
+        "d": "Fewer than 2 criteria. Check interactions (strong dual CYP3A4 and P-gp inhibitors) and recheck kidney function at the planned interval."
+       },
+       {
+        "min": 2,
+        "t": "Reduced dose: 2.5 mg twice daily",
+        "d": "Two or more criteria are present. Confirm the values, then dose-reduce. Do not reduce with fewer than two criteria."
+       }
+      ],
+      "cite": [
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "h": "VTE dosing and kidney function",
+     "cite": [
+      3,
+      19
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Treatment dose",
+       "Renal note"
+      ],
+      "rows": [
+       {
+        "label": "Apixaban",
+        "cells": [
+         "10 mg twice daily for 7 days, then 5 mg twice daily; after 6 months, 2.5 mg twice daily for extended therapy",
+         "No US adjustment; patients with CrCl below 25 were excluded from AMPLIFY"
+        ]
+       },
+       {
+        "label": "Rivaroxaban",
+        "cells": [
+         "15 mg twice daily for 21 days, then 20 mg daily with food",
+         "Avoid below CrCl 15 mL/min; caution at 15 to 29"
+        ]
+       },
+       {
+        "label": "Edoxaban",
+        "cells": [
+         "60 mg daily after 5 to 10 days of parenteral anticoagulation; 30 mg if CrCl 15 to 50, weight 60 kg or less, or certain P-gp inhibitors",
+         "Not recommended below CrCl 15"
+        ]
+       },
+       {
+        "label": "Dabigatran",
+        "cells": [
+         "150 mg twice daily after 5 to 10 days of parenteral anticoagulation",
+         "No dosing advice below CrCl 30 or on dialysis (US)"
+        ]
+       }
+      ],
+      "label": "Drug",
+      "cite": [
+       3,
+       19
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 79-year-old man weighs 58 kg and has serum creatinine 1.3 mg/dL. He has non-valvular AF. Which apixaban dose is correct?",
+      "options": [
+       "5 mg twice daily",
+       "2.5 mg twice daily",
+       "2.5 mg once daily",
+       "10 mg twice daily",
+       "Avoid apixaban"
+      ],
+      "a": 0,
+      "why": "He meets only one criterion (weight 60 kg or less). Age is 79, not 80 or older, and creatinine is below 1.5. Two criteria are needed to reduce to 2.5 mg twice daily. Reducing with one criterion lowers protection from stroke.",
+      "cite": [
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 66-year-old woman with AF has CrCl 38 mL/min (Cockcroft-Gault). Which rivaroxaban regimen matches the US label?",
+      "options": [
+       "20 mg daily with evening meal",
+       "15 mg daily with evening meal",
+       "10 mg daily",
+       "15 mg twice daily",
+       "Avoid rivaroxaban"
+      ],
+      "a": 1,
+      "why": "For non-valvular AF the US label reduces rivaroxaban to 15 mg once daily with the evening meal at CrCl 50 mL/min or below (down to 15 mL/min). Food improves absorption of the 15 and 20 mg doses.",
+      "cite": [
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ckd",
+   "title": "Advanced CKD and dialysis",
+   "blocks": [
+    {
+     "flow": {
+      "title": "AF anticoagulant in CrCl below 30 or dialysis",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "AF with severe CKD or dialysis"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Anticoagulation indicated? (CHA2DS2-VASc, bleeding risk, patient wishes)"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "No therapy",
+        "items": [
+         "Shared decision",
+         "Document"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "CrCl 15 to 29 or dialysis?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "CrCl 15 to 29",
+        "items": [
+         "Apixaban or warfarin",
+         "Label dose; monitor"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Dialysis (CrCl below 15)",
+        "items": [
+         "Warfarin or apixaban",
+         "Apixaban: label criteria",
+         "Review often"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Follow-up",
+        "items": [
+         "Hemoglobin and bleeding",
+         "Kidney function",
+         "Adherence"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "d",
+        "f"
+       ],
+       [
+        "e",
+        "g"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       1,
+       7,
+       8,
+       10,
+       11
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Evidence is limited:** pivotal trials excluded CrCl below 25 to 30 mL/min",
+      "**Apixaban:** most data in this group (ARISTOTLE subgroups, observational studies, RENAL-AF, AXADIA)",
+      [
+       "ARISTOTLE with CrCl 25 to 30: less major bleeding than warfarin",
+       "Observational dialysis data: apixaban associated with lower major bleeding than warfarin",
+       "Standard 5 mg twice daily in dialysis was associated with fewer strokes and deaths than 2.5 mg in one cohort",
+       "RENAL-AF and AXADIA were small and underpowered"
+      ],
+      "**Guideline stance (2023 ACC/AHA/ACCP/HRS):** for CrCl 15 to 30, warfarin or labelled DOAC doses are reasonable; for dialysis, warfarin or evidence-based dose apixaban may be reasonable",
+      "**Dabigatran:** avoid in severe CKD in most regions",
+      "**Rivaroxaban and edoxaban:** limited data and label restrictions below CrCl 15",
+      "**Peritoneal dialysis and CRRT:** per specialist and local protocol"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "obesity",
+   "title": "Obesity and body weight",
+   "blocks": [
+    {
+     "h": "What the evidence supports",
+     "cite": [
+      4,
+      2,
+      15,
+      16
+     ]
+    },
+    {
+     "flow": {
+      "title": "DOAC in a patient with BMI over 40 or weight over 120 kg",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Obese patient needs a DOAC"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Indication?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "VTE",
+        "items": [
+         "Rivaroxaban or apixaban at standard doses",
+         "Dabigatran or edoxaban: option"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "AF",
+        "items": [
+         "Standard doses by label",
+         "CrCl with several weights"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Bariatric surgery, extremes, or CrCl borderline?"
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 1,
+        "k": "ok",
+        "t": "Proceed",
+        "items": [
+         "Counsel, follow-up"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "Specialist input",
+        "items": [
+         "Consider drug level",
+         "Or use warfarin or LMWH"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "VTE"
+       ],
+       [
+        "b",
+        "d",
+        "AF"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       2,
+       4,
+       15,
+       16
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**ISTH 2021 (VTE):** standard doses of rivaroxaban or apixaban are appropriate regardless of high BMI or weight",
+      [
+       "Dabigatran and edoxaban can be considered, but data are thinner",
+       "The 2016 advice to avoid DOACs above BMI 40 or 120 kg was relaxed"
+      ],
+      "**AF (EHRA 2021):** standard doses in obesity; consider levels at extremes",
+      "**Peak concentrations** in patients above 120 kg were similar to non-obese in a retrospective study",
+      "**Meta-analysis:** Xa inhibitors performed as well as warfarin in morbid obesity",
+      "**Do not reduce the dose** because of weight alone",
+      "**Do not raise the dose** to compensate for weight",
+      "**Routine levels are not recommended**; if measured, use drug-calibrated anti-Xa assays at peak and trough",
+      "**After bariatric surgery:** absorption can change; data are limited; specialist input and consider levels",
+      "**Low weight (60 kg or less):** apixaban criteria and edoxaban 30 mg apply"
+     ],
+     "lv": [
+      "ck",
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 135 kg patient (BMI 44) has acute DVT with normal kidney function. Which regimen is consistent with ISTH advice?",
+      "options": [
+       "Apixaban 10 mg twice daily for 7 days, then 5 mg twice daily",
+       "Apixaban 2.5 mg twice daily",
+       "Reduce rivaroxaban to 10 mg daily",
+       "Avoid all DOACs and use warfarin only",
+       "Double the apixaban dose"
+      ],
+      "a": 0,
+      "why": "ISTH 2021 says standard doses of rivaroxaban or apixaban are appropriate for VTE regardless of high BMI or weight. Low-dose apixaban (2.5 mg) is for extended prevention after 6 months, not for acute treatment.",
+      "cite": [
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "interactions",
+   "title": "Interactions that matter more in kidney disease",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Effect",
+       "Action"
+      ],
+      "rows": [
+       {
+        "label": "Dronedarone, ketoconazole (P-gp inhibitors)",
+        "cells": [
+         "Raise DOAC levels; dabigatran dose cut with moderate CKD",
+         "Use label dose reduction or avoid"
+        ]
+       },
+       {
+        "label": "Verapamil, amiodarone, diltiazem",
+        "cells": [
+         "Modest rise; edoxaban 30 mg in VTE with some P-gp inhibitors",
+         "Check label for the drug and indication"
+        ]
+       },
+       {
+        "label": "Strong dual CYP3A4 and P-gp inhibitors (ketoconazole, itraconazole, ritonavir)",
+        "cells": [
+         "Large rise",
+         "Avoid rivaroxaban; apixaban halve or avoid; avoid combination in CKD"
+        ]
+       },
+       {
+        "label": "Rifampin, carbamazepine, phenytoin, St John's wort",
+        "cells": [
+         "Lower DOAC levels",
+         "Avoid"
+        ]
+       },
+       {
+        "label": "NSAIDs, aspirin, SSRIs",
+        "cells": [
+         "More bleeding; NSAIDs also cut GFR",
+         "Avoid NSAIDs; reassess antiplatelet need"
+        ]
+       },
+       {
+        "label": "Dehydration (diuretic, GI loss)",
+        "cells": [
+         "Falls in CrCl, rise in DOAC level",
+         "Sick-day rules; recheck creatinine"
+        ]
+       }
+      ],
+      "label": "Drug",
+      "cite": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "Monitoring and counselling",
+   "blocks": [
+    {
+     "h": "Monitoring plan",
+     "cite": [
+      2,
+      18
+     ]
+    },
+    {
+     "ul": [
+      "**Baseline:** CrCl (Cockcroft-Gault), weight, hemoglobin, liver tests",
+      "**Recheck CrCl:** at least yearly; rule of thumb is every CrCl/10 months (for example every 3 months if CrCl is 30)",
+      "**More often:** age 75 or older, frailty, CKD, acute illness, new interacting drug",
+      "**Bleeding:** ask about bruising, melena, hematuria; check hemoglobin",
+      "**Dose review:** reassess when age passes 80, weight falls, or creatinine rises",
+      "**Adherence:** missed doses matter most for twice-daily drugs"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Patient counselling points"
+    },
+    {
+     "ul": [
+      "Take the drug at the same times every day",
+      "Rivaroxaban 15 and 20 mg: take with the largest meal",
+      "Do not skip or double doses",
+      "Do not stop without telling the prescriber",
+      "Have kidney tests as scheduled",
+      "If vomiting, diarrhea or fever with poor drinking: call the clinic (sick-day rule)",
+      "Avoid ibuprofen, naproxen and aspirin unless prescribed",
+      "Tell every clinician and dentist you take a DOAC",
+      "Report black stools, blood in urine or severe headache",
+      "Carry an anticoagulant card"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "An 81-year-old on dabigatran 150 mg twice daily is admitted with diarrhea and creatinine rising from 1.1 to 2.0 mg/dL. What is the best pharmacist recommendation?",
+      "options": [
+       "Continue the same dose",
+       "Hold dabigatran, reassess CrCl and bleeding risk, and decide on a different agent or dose",
+       "Double the dose to cover reduced absorption",
+       "Add a P-gp inhibitor",
+       "Give vitamin K"
+      ],
+      "a": 1,
+      "why": "Dabigatran is about 80% renally cleared and accumulates in AKI. The drug should be held, CrCl reassessed and the agent and dose reviewed. Vitamin K does not reverse DOACs.",
+      "cite": [
+       2,
+       14
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Creatinine rising or oliguria while on a DOAC",
+      "Overdose or ingestion of more than the prescribed dose",
+      "Major bleeding with CrCl below 30",
+      "Surgery or procedure planned with reduced kidney function",
+      "New interacting drug started in hospital",
+      "Dialysis patient discharged on the wrong dose"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Major bleeding on a DOAC with reduced kidney function",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Major bleed on a DOAC"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Stabilize",
+        "items": [
+         "ABC, stop the DOAC",
+         "Local hemostasis",
+         "Resuscitate"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Labs",
+        "items": [
+         "CBC, creatinine, INR, last dose time",
+         "Drug-specific assay if available"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Dabigatran",
+        "items": [
+         "Idarucizumab 5 g IV",
+         "Hemodialysis may help"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Xa inhibitor",
+        "items": [
+         "Andexanet alfa, or PCC per protocol",
+         "Activated charcoal if recent ingestion"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "warn",
+        "t": "ICU and hematology",
+        "items": [
+         "Transfuse; repeat creatinine",
+         "Plan restart later"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Dabigatran"
+       ],
+       [
+        "c",
+        "e",
+        "Xa"
+       ],
+       [
+        "d",
+        "f"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "cite": [
+       1,
+       2
+      ],
+      "caption": "Reversal products and doses follow local protocol; renal failure prolongs the effect."
+     }
+    },
+    {
+     "ul": [
+      "**First 10 minutes:** stop the DOAC, check airway and circulation, send labs, record last dose time",
+      "**Kidney failure prolongs offset:** apixaban or dabigatran half-life may be days",
+      "**Idarucizumab** reverses dabigatran; dialysis can remove dabigatran",
+      "**Andexanet alfa or four-factor PCC** for Xa inhibitors, per local protocol",
+      "**Who to call:** hematology, ICU, nephrology, anticoagulation pharmacist",
+      "**Pitfall:** do not use aPTT or PT alone to exclude a DOAC effect",
+      "**Pitfall:** stopping a DOAC before a procedure needs a longer hold in renal impairment, especially for dabigatran; see [[periprocedural anticoagulation|periprocedural management of oral anticoagulant therapy]]"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "The question at 3 am is always: when was the last dose and what is the CrCl today? An old creatinine is a trap."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and guidelines",
+   "blocks": [
+    {
+     "h": "Key trials",
+     "cite": [
+      5,
+      6,
+      7,
+      12,
+      13,
+      14,
+      10,
+      11
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Finding"
+      ],
+      "rows": [
+       {
+        "label": "ARISTOTLE renal analysis",
+        "cells": [
+         "Apixaban's bleeding advantage over warfarin was larger at lower eGFR"
+        ]
+       },
+       {
+        "label": "ARISTOTLE CrCl 25 to 30 subgroup",
+        "cells": [
+         "Apixaban had less major bleeding than warfarin"
+        ]
+       },
+       {
+        "label": "ROCKET AF (CrCl 30 to 49)",
+        "cells": [
+         "Rivaroxaban 15 mg daily had similar efficacy to warfarin"
+        ]
+       },
+       {
+        "label": "ENGAGE AF-TIMI 48",
+        "cells": [
+         "Edoxaban worked well at CrCl 30 to 95; less ischemic benefit at CrCl above 95"
+        ]
+       },
+       {
+        "label": "RE-LY renal analysis",
+        "cells": [
+         "Benefit preserved across renal function; absolute bleeding rises as CrCl falls"
+        ]
+       },
+       {
+        "label": "RENAL-AF",
+        "cells": [
+         "Apixaban versus warfarin on hemodialysis: underpowered, no clear difference"
+        ]
+       },
+       {
+        "label": "AXADIA-AFNET 8",
+        "cells": [
+         "Apixaban 2.5 mg versus phenprocoumon on dialysis: no clear difference; small"
+        ]
+       }
+      ],
+      "label": "Trial",
+      "cite": [
+       5,
+       6,
+       7,
+       10,
+       11,
+       12,
+       13,
+       14
+      ]
+     }
+    },
+    {
+     "h": "Guideline recommendations",
+     "cite": [
+      1,
+      2,
+      3,
+      4,
+      18
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Source"
+      ],
+      "rows": [
+       {
+        "label": "DOACs are preferred over warfarin for AF with CKD stage 3 or better",
+        "cells": [
+         "ACC/AHA/ACCP/HRS 2023"
+        ]
+       },
+       {
+        "label": "Warfarin or labelled-dose DOAC reasonable at CrCl 15 to 30; dialysis: warfarin or evidence-based dose apixaban may be reasonable",
+        "cells": [
+         "ACC/AHA/ACCP/HRS 2023"
+        ]
+       },
+       {
+        "label": "Use Cockcroft-Gault; adjust dose by label and check kidney function regularly",
+        "cells": [
+         "EHRA 2021"
+        ]
+       },
+       {
+        "label": "Rivaroxaban or apixaban at standard doses for VTE in high BMI",
+        "cells": [
+         "ISTH 2021"
+        ]
+       },
+       {
+        "label": "DOAC preferred for VTE; limited data in severe renal impairment",
+        "cells": [
+         "CHEST 2021"
+        ]
+       },
+       {
+        "label": "Use cystatin C or measured GFR when drug choice depends on borderline GFR",
+        "cells": [
+         "KDIGO 2024"
+        ]
+       }
+      ],
+      "label": "Recommendation",
+      "cite": [
+       1,
+       2,
+       3,
+       4,
+       18
+      ]
+     },
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies",
+     "cite": [
+      1,
+      4,
+      8,
+      10,
+      11,
+      15,
+      16
+     ]
+    },
+    {
+     "ul": [
+      "**Dialysis:** no adequately powered trial; warfarin versus apixaban remains debated",
+      "**Which weight for CrCl:** labels use actual weight, but obesity inflates the result",
+      "**Apixaban 2.5 mg versus 5 mg on dialysis:** observational data favor the higher dose",
+      "**Off-label dose reduction:** common and linked to more strokes without less bleeding",
+      "**Anti-Xa levels:** not validated to guide dose in obesity",
+      "**Bariatric surgery:** absorption sites differ by drug; no firm guideline"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Exam pattern: apixaban's AF dose rule uses age, weight and creatinine, not CrCl. Rivaroxaban, edoxaban and dabigatran use CrCl cut-offs."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Most renally cleared DOAC",
+        "Dabigatran (about 80%)"
+       ],
+       [
+        "Least renally cleared DOAC",
+        "Apixaban (about 27%)"
+       ],
+       [
+        "CrCl equation for DOACs",
+        "Cockcroft-Gault, actual body weight (as in trials)"
+       ],
+       [
+        "Apixaban AF 2.5 mg twice daily",
+        "2 of 3: age 80 or older, weight 60 kg or less, SCr 1.5 or more"
+       ],
+       [
+        "Rivaroxaban AF, CrCl 50 or below",
+        "15 mg once daily with evening meal"
+       ],
+       [
+        "Edoxaban AF, CrCl 15 to 50",
+        "30 mg once daily"
+       ],
+       [
+        "Edoxaban AF, CrCl above 95",
+        "Avoid; less effective than warfarin"
+       ],
+       [
+        "Dabigatran, CrCl 15 to 30 (US)",
+        "75 mg twice daily; contraindicated below 30 in EU"
+       ],
+       [
+        "VTE in BMI over 40",
+        "Standard doses of apixaban or rivaroxaban (ISTH)"
+       ],
+       [
+        "Dialysis, AF",
+        "Warfarin or apixaban per guideline; limited data"
+       ],
+       [
+        "Acute dehydration",
+        "Hold or review DOAC; recheck CrCl"
+       ],
+       [
+        "Recheck CrCl",
+        "About every CrCl/10 months"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       4,
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Renal clearance: dabigatran 80%, edoxaban 50%, rivaroxaban 35%, apixaban 27%",
+      "Cockcroft-Gault with actual body weight defines DOAC dosing",
+      "Apixaban dose reduction needs 2 of 3 criteria",
+      "Rivaroxaban 15 mg once daily with food for AF at CrCl 50 or below",
+      "Edoxaban 30 mg for CrCl 15 to 50; avoid in AF at CrCl above 95",
+      "Dabigatran is dialyzable; contraindicated in severe CKD in the EU",
+      "Standard DOAC doses in obesity for VTE with rivaroxaban or apixaban",
+      "Do not reduce the dose because of weight alone",
+      "In AKI hold or review DOACs; do not use old creatinine",
+      "P-gp inhibitors raise levels more in renal impairment",
+      "Idarucizumab reverses dabigatran; andexanet alfa or PCC for Xa inhibitors",
+      "Dialysis evidence for AF is limited; apixaban has the most data"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS guideline for the diagnosis and management of atrial fibrillation. *Circulation*. 2024;149:e1-e156.",
+   "doi": "10.1161/CIR.0000000000001193",
+   "title": "2023 AF guideline",
+   "source": "Circulation · 2024"
+  },
+  {
+   "text": "Steffel J, Collins R, Antz M, et al. 2021 European Heart Rhythm Association practical guide on the use of non-vitamin K antagonist oral anticoagulants in patients with atrial fibrillation. *Europace*. 2021;23:1612-76.",
+   "doi": "10.1093/europace/euab065",
+   "title": "EHRA practical guide 2021",
+   "source": "Europace · 2021"
+  },
+  {
+   "text": "Stevens SM, Woller SC, Kreuziger LB, et al. Antithrombotic therapy for VTE disease: second update of the CHEST guideline. *Chest*. 2021;160:e545-e608.",
+   "doi": "10.1016/j.chest.2021.07.055",
+   "title": "CHEST VTE guideline",
+   "source": "Chest · 2021"
+  },
+  {
+   "text": "Martin KA, Beyer-Westendorf J, Davidson BL, Huisman MV, Sandset PM, Moll S. Use of direct oral anticoagulants in patients with obesity for treatment and prevention of venous thromboembolism: updated communication from the ISTH SSC. *J Thromb Haemost*. 2021;19:1874-82.",
+   "doi": "10.1111/jth.15358",
+   "title": "DOACs in obesity: ISTH 2021",
+   "source": "JTH · 2021"
+  },
+  {
+   "text": "Granger CB, Alexander JH, McMurray JJV, et al. Apixaban versus warfarin in patients with atrial fibrillation. *N Engl J Med*. 2011;365:981-92.",
+   "doi": "10.1056/NEJMoa1107039",
+   "title": "ARISTOTLE",
+   "source": "NEJM · 2011"
+  },
+  {
+   "text": "Hohnloser SH, Hijazi Z, Thomas L, et al. Efficacy of apixaban when compared with warfarin in relation to renal function in patients with atrial fibrillation: insights from the ARISTOTLE trial. *Eur Heart J*. 2012;33:2821-30.",
+   "doi": "10.1093/eurheartj/ehs274",
+   "title": "ARISTOTLE renal function",
+   "source": "Eur Heart J · 2012"
+  },
+  {
+   "text": "Stanifer JW, Pokorney SD, Chertow GM, et al. Apixaban versus warfarin in patients with atrial fibrillation and advanced chronic kidney disease. *Circulation*. 2020;141:1384-92.",
+   "doi": "10.1161/CIRCULATIONAHA.119.044059",
+   "title": "Apixaban in advanced CKD",
+   "source": "Circulation · 2020"
+  },
+  {
+   "text": "Siontis KC, Zhang X, Eckard A, et al. Outcomes associated with apixaban use in patients with end-stage kidney disease and atrial fibrillation in the United States. *Circulation*. 2018;138:1519-29.",
+   "doi": "10.1161/CIRCULATIONAHA.118.035418",
+   "title": "Apixaban in ESKD",
+   "source": "Circulation · 2018"
+  },
+  {
+   "text": "Mavrakanas TA, Samer CF, Nessim SJ, Frisch G, Lipman ML. Apixaban pharmacokinetics at steady state in hemodialysis patients. *J Am Soc Nephrol*. 2017;28:2241-8.",
+   "doi": "10.1681/ASN.2016090980",
+   "title": "Apixaban PK in hemodialysis",
+   "source": "JASN · 2017"
+  },
+  {
+   "text": "Pokorney SD, Chertow GM, Al-Khalidi HR, et al. Apixaban for patients with atrial fibrillation on hemodialysis: a multicenter randomized controlled trial (RENAL-AF). *Circulation*. 2022;146:1735-45.",
+   "doi": "10.1161/circulationaha.121.054990",
+   "title": "RENAL-AF",
+   "source": "Circulation · 2022"
+  },
+  {
+   "text": "Reinecke H, Engelbertz C, Bauersachs R, et al. A randomized controlled trial comparing apixaban with the vitamin K antagonist phenprocoumon in patients on chronic hemodialysis: the AXADIA-AFNET 8 study. *Circulation*. 2023;147:296-309.",
+   "doi": "10.1161/CIRCULATIONAHA.122.062779",
+   "title": "AXADIA-AFNET 8",
+   "source": "Circulation · 2023"
+  },
+  {
+   "text": "Bohula EA, Giugliano RP, Ruff CT, et al. Impact of renal function on outcomes with edoxaban in the ENGAGE AF-TIMI 48 trial. *Circulation*. 2016;134:24-36.",
+   "doi": "10.1161/CIRCULATIONAHA.116.022361",
+   "title": "ENGAGE renal function",
+   "source": "Circulation · 2016"
+  },
+  {
+   "text": "Fox KAA, Piccini JP, Wojdyla D, et al. Prevention of stroke and systemic embolism with rivaroxaban compared with warfarin in patients with non-valvular atrial fibrillation and moderate renal impairment. *Eur Heart J*. 2011;32:2387-94.",
+   "doi": "10.1093/eurheartj/ehr342",
+   "title": "ROCKET AF moderate renal impairment",
+   "source": "Eur Heart J · 2011"
+  },
+  {
+   "text": "Hijazi Z, Hohnloser SH, Oldgren J, et al. Efficacy and safety of dabigatran compared with warfarin in relation to baseline renal function in patients with atrial fibrillation: a RE-LY analysis. *Circulation*. 2014;129:961-70.",
+   "doi": "10.1161/CIRCULATIONAHA.113.003628",
+   "title": "RE-LY renal function",
+   "source": "Circulation · 2014"
+  },
+  {
+   "text": "Kushnir M, Choi Y, Eisenberg R, et al. Efficacy and safety of direct oral factor Xa inhibitors compared with warfarin in patients with morbid obesity: a single-centre, retrospective analysis of chart data. *Lancet Haematol*. 2019;6:e359-65.",
+   "doi": "10.1016/S2352-3026(19)30086-9",
+   "title": "Xa inhibitors in morbid obesity",
+   "source": "Lancet Haematol · 2019"
+  },
+  {
+   "text": "Piran S, Traquair H, Chan N, Bhagirath V, Schulman S. Peak plasma concentration of direct oral anticoagulants in obese patients weighing over 120 kilograms: a retrospective study. *Res Pract Thromb Haemost*. 2018;2:684-8.",
+   "doi": "10.1002/rth2.12146",
+   "title": "DOAC peak levels above 120 kg",
+   "source": "RPTH · 2018"
+  },
+  {
+   "text": "Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. *Nephron*. 1976;16:31-41.",
+   "doi": "10.1159/000180580",
+   "title": "Cockcroft-Gault",
+   "source": "Nephron · 1976"
+  },
+  {
+   "text": "Kidney Disease: Improving Global Outcomes CKD Work Group. KDIGO 2024 clinical practice guideline for the evaluation and management of chronic kidney disease. *Kidney Int*. 2024;105(4S):S117-S314.",
+   "doi": "10.1016/j.kint.2023.10.018",
+   "title": "KDIGO 2024 CKD guideline",
+   "source": "Kidney Int · 2024"
+  },
+  {
+   "text": "Agnelli G, Buller HR, Cohen A, et al. Oral apixaban for the treatment of acute venous thromboembolism (AMPLIFY). *N Engl J Med*. 2013;369:799-808.",
+   "doi": "10.1056/NEJMoa1302507",
+   "title": "AMPLIFY",
+   "source": "NEJM · 2013"
+  }
+ ],
+ "glossary": {
+  "doac": [
+   "Direct oral anticoagulant",
+   "Oral drug that directly blocks factor Xa or thrombin.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ],
+  "cockcroft-gault": [
+   "Cockcroft-Gault",
+   "Equation estimating creatinine clearance from age, weight, sex and serum creatinine.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "creatinine clearance": [
+   "Creatinine clearance (CrCl)",
+   "Estimated rate at which the kidneys clear creatinine; used to dose DOACs.",
+   "Nephrology › Kidney function"
+  ],
+  "ideal body weight": [
+   "Ideal body weight (IBW)",
+   "Reference weight from height and sex.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "adjusted body weight": [
+   "Adjusted body weight",
+   "Ideal weight plus 0.4 times the excess over ideal weight.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "p-glycoprotein": [
+   "P-glycoprotein (P-gp)",
+   "Efflux transporter that moves DOACs out of cells; inhibitors raise levels.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ],
+  "cyp3a4": [
+   "CYP3A4",
+   "Liver enzyme that metabolizes apixaban and rivaroxaban.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ],
+  "atrial fibrillation": [
+   "Atrial fibrillation",
+   "Irregular atrial rhythm with stroke risk.",
+   "Cardiology › Arrhythmias"
+  ],
+  "venous thromboembolism": [
+   "Venous thromboembolism",
+   "DVT and pulmonary embolism.",
+   "Cardiology › Venous disease"
+  ],
+  "chronic kidney disease": [
+   "Chronic kidney disease",
+   "Persistent reduction in kidney function or kidney damage.",
+   "Nephrology › Chronic kidney disease"
+  ],
+  "hemodialysis": [
+   "Hemodialysis",
+   "Extracorporeal clearance of waste and drugs.",
+   "Nephrology › Dialysis"
+  ],
+  "bariatric surgery": [
+   "Bariatric surgery",
+   "Gastric or intestinal surgery for weight loss that can alter drug absorption.",
+   "Surgery › Metabolic surgery"
+  ],
+  "idarucizumab": [
+   "Idarucizumab",
+   "Antibody fragment that reverses dabigatran.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ],
+  "andexanet alfa": [
+   "Andexanet alfa",
+   "Decoy factor Xa that reverses Xa inhibitors.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ],
+  "pcc": [
+   "Prothrombin complex concentrate (PCC)",
+   "Clotting factor concentrate used for DOAC reversal when specific agents are unavailable.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ],
+  "warfarin": [
+   "Warfarin",
+   "Vitamin K antagonist; alternative in severe CKD and dialysis.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ],
+  "periprocedural management of oral anticoagulant therapy": [
+   "Periprocedural anticoagulation",
+   "Planning when to stop and restart oral anticoagulants around procedures.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ],
+  "sick-day rule": [
+   "Sick-day rule",
+   "Advice to call or hold certain drugs during vomiting, diarrhea or dehydration.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ],
+  "anti-xa assay": [
+   "Anti-Xa assay",
+   "Drug-calibrated test of factor Xa inhibitor activity.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

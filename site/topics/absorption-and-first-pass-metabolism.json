@@ -1,0 +1,1711 @@
+{
+ "title": "Absorption and first-pass metabolism",
+ "category": [
+  "Pharmacy",
+  "Pharmacokinetics and TDM"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Absorption is the passage of a drug from its site of administration into the blood. For an oral drug it is the first step of the dose-to-effect chain. {1, 2}"
+    },
+    {
+     "p": "Oral drugs must dissolve, cross the gut wall and survive the gut and liver before reaching the systemic circulation. ==Loss on this first trip is the first-pass effect==, and it sets oral [[bioavailability]]."
+    },
+    {
+     "p": "Three factors multiply: fraction absorbed (Fabs), fraction escaping the gut wall (Fg) and fraction escaping the liver (Fh). ==F = Fabs x Fg x Fh==. The liver term follows from the extraction ratio: ^^Fh = 1 - E^^. {2, 3}"
+    },
+    {
+     "p": "Pharmacists use this to explain dose differences between routes, food and drug interactions, liver disease, bariatric surgery and tube feeding. Always check whether a product can be crushed. {5, 6, 18}"
+    },
+    {
+     "mindmap": {
+      "root": "Absorption and first pass",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Absorption, F, Tmax, Cmax",
+         "Rate vs extent"
+        ]
+       },
+       {
+        "t": "Crossing the gut",
+        "s": "mechanisms",
+        "c": [
+         "Passive diffusion",
+         "Transporters, efflux"
+        ]
+       },
+       {
+        "t": "Gut physiology",
+        "s": "gi",
+        "c": [
+         "pH, transit, food",
+         "Surface area"
+        ]
+       },
+       {
+        "t": "Drug and product",
+        "s": "factors",
+        "c": [
+         "Solubility, permeability",
+         "Formulation"
+        ]
+       },
+       {
+        "t": "First pass",
+        "s": "firstpass",
+        "c": [
+         "Gut wall and liver",
+         "F = Fabs x Fg x Fh"
+        ]
+       },
+       {
+        "t": "Extraction and F",
+        "s": "extraction",
+        "c": [
+         "Well-stirred model",
+         "Worked examples"
+        ]
+       },
+       {
+        "t": "Routes",
+        "s": "routes",
+        "c": [
+         "Bypass the liver",
+         "Sublingual, IV, rectal"
+        ]
+       },
+       {
+        "t": "Interactions",
+        "s": "interactions",
+        "c": [
+         "Grapefruit, P-gp",
+         "Chelation, pH, food"
+        ]
+       },
+       {
+        "t": "Practice",
+        "s": "practice",
+        "c": [
+         "Cirrhosis, bariatric, tubes",
+         "Crushing tablets"
+        ]
+       },
+       {
+        "t": "Urgent",
+        "s": "acute",
+        "c": [
+         "Dose dumping",
+         "Switch to IV"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Absorption:** drug moves from the site of administration into blood {1}",
+      [
+       "Applies to oral, rectal, sublingual, skin, lung and intramuscular routes",
+       "IV doses skip absorption, so F = 1"
+      ],
+      "**Bioavailability (F):** fraction of the dose reaching systemic blood unchanged {2}",
+      [
+       "Extent of absorption",
+       "Absolute F compares with IV; relative F compares two products"
+      ],
+      "**Rate of absorption:** described by ka, Tmax and Cmax",
+      [
+       "Tmax: time to peak concentration",
+       "Cmax: peak concentration",
+       "AUC: total exposure, reflects extent"
+      ],
+      "**First-pass effect:** presystemic loss on the first trip through gut wall and liver {1, 2}",
+      "**Extraction ratio (E):** fraction of drug removed by an organ per pass",
+      [
+       "E = 0 means none removed; E = 1 means all removed",
+       "Hepatic E above 0.7 is usually called high"
+      ],
+      "**Presystemic (pre-hepatic) loss also includes**",
+      [
+       "Degradation by stomach acid or gut enzymes",
+       "Binding to food or cations",
+       "Metabolism by gut bacteria",
+       "Efflux back into the lumen"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Where each term comes from**",
+      [
+       "Fabs: fraction of the dose that enters the enterocyte (dissolves, permeates, survives lumen)",
+       "Fg: fraction that escapes gut-wall metabolism",
+       "Fh: fraction that escapes the liver, equal to 1 - hepatic E"
+      ],
+      "**Not the same as incomplete absorption:** a drug can be fully absorbed yet have low F if the liver removes it {2}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Low F has three possible causes: it did not get in (Fabs), it was broken down in the gut wall (Fg) or the liver removed it (Fh)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mechanisms",
+   "title": "How drugs cross the gut wall",
+   "blocks": [
+    {
+     "h": "Mechanisms of transfer"
+    },
+    {
+     "ul": [
+      "**Passive transcellular diffusion**",
+      [
+       "Main route for most oral drugs",
+       "Needs lipophilic, un-ionized drug",
+       "pH-partition theory: weak acids favor the stomach, weak bases the intestine, but the large small-bowel surface wins {13}"
+      ],
+      "**Paracellular diffusion**",
+      [
+       "Small hydrophilic molecules through tight junctions",
+       "Limited and slow"
+      ],
+      "**Carrier-mediated uptake**",
+      [
+       "Examples: peptide transporter PEPT1, OATP family, amino-acid carriers",
+       "Can be saturated and can be inhibited"
+      ],
+      "**Efflux transporters**",
+      [
+       "P-glycoprotein (P-gp) pumps drug back into the lumen {10, 12}",
+       "Lowers net absorption of substrates such as digoxin",
+       "Works together with gut-wall CYP3A4: the drug is released, re-enters and is metabolized again {5, 6}"
+      ],
+      "**Active (facilitated) uptake of nutrient-like drugs**",
+      [
+       "Levodopa uses amino-acid carriers; large neutral amino acids from a protein meal compete",
+       "Valacyclovir uses PEPT1"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Ionization in practice**",
+      [
+       "Fraction un-ionized depends on pKa and local pH (see [[drug ionization, pka and ph partition theory]])",
+       "A drug that is mostly ionized at gut pH can still be absorbed well if the surface area is large"
+      ],
+      "**Dissolution comes first**",
+      [
+       "Only dissolved drug is absorbed (see [[drug solubility and dissolution]])",
+       "Poor solubility or slow dissolution limits Fabs for BCS class II and IV {7}"
+      ]
+     ],
+     "lv": [
+      "s1",
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Absorption is a chain: dissolve, permeate, survive the gut wall, survive the liver. Weak link = the cause of low F."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gi",
+   "title": "Gut physiology that changes absorption",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Typical features",
+       "Why it matters"
+      ],
+      "rows": [
+       {
+        "label": "Mouth, sublingual",
+        "cells": [
+         "Rich blood supply, drains to the systemic veins",
+         "Bypasses first pass for small lipophilic drugs"
+        ]
+       },
+       {
+        "label": "Stomach",
+        "cells": [
+         "Fasting pH about 1 to 3, acid and pepsin, short contact",
+         "Dissolves weak bases; destroys acid-labile drugs; gastric emptying sets Tmax {13}"
+        ]
+       },
+       {
+        "label": "Duodenum and jejunum",
+        "cells": [
+         "pH about 5 to 7, huge surface, high CYP3A4 and P-gp",
+         "Main site of absorption and gut-wall metabolism {5, 6}"
+        ]
+       },
+       {
+        "label": "Ileum and colon",
+        "cells": [
+         "Higher pH, less surface, lower enzyme levels",
+         "Modified-release products rely on this region"
+        ]
+       },
+       {
+        "label": "Portal vein and liver",
+        "cells": [
+         "Whole portal blood passes the liver before the systemic circulation",
+         "Hepatic first pass {1}"
+        ]
+       }
+      ],
+      "label": "Region",
+      "cite": [
+       5,
+       6,
+       13
+      ]
+     }
+    },
+    {
+     "h": "Physiologic modifiers"
+    },
+    {
+     "ul": [
+      "**Gastric emptying**",
+      [
+       "Delayed by a fatty meal, opioids, anticholinergics, diabetic gastroparesis",
+       "Speeded by metoclopramide",
+       "Slower emptying delays Tmax; extent often unchanged"
+      ],
+      "**Food** {14}",
+      [
+       "Can lower absorption: chelation, binding, acid or enzyme effects",
+       "Can raise absorption: bile and fat help lipophilic drugs; slower transit gives more dissolution time",
+       "Rule of thumb: check the label for each drug"
+      ],
+      "**Gut pH** {13, 15}",
+      [
+       "Raised by PPIs, H2 blockers, antacids, achlorhydria",
+       "Lowers absorption of weak bases with pH-dependent solubility",
+       "Examples: some kinase inhibitors, atazanavir, itraconazole capsules"
+      ],
+      "**Transit time**",
+      [
+       "Diarrhea and short bowel shorten contact time",
+       "Constipation prolongs it"
+      ],
+      "**Blood flow**",
+      [
+       "Shock and splanchnic hypoperfusion reduce absorption",
+       "Heart failure edema of the gut wall may slow it"
+      ],
+      "**Gut flora**",
+      [
+       "Can inactivate some drugs before absorption"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "In a patient with vomiting, severe diarrhea, ileus or shock, oral absorption is unpredictable. Move critical drugs to IV."
+     }
+    }
+   ]
+  },
+  {
+   "id": "factors",
+   "title": "Drug and product factors",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Effect on absorption",
+       "Example"
+      ],
+      "rows": [
+       {
+        "group": "Drug"
+       },
+       {
+        "label": "Solubility",
+        "cells": [
+         "Low solubility limits dissolved drug and Fabs",
+         "Class II drugs: dissolution is rate limiting {7}"
+        ]
+       },
+       {
+        "label": "Permeability",
+        "cells": [
+         "Low permeability limits transfer",
+         "Class III drugs: absorption is permeability limited"
+        ]
+       },
+       {
+        "label": "Lipophilicity and size",
+        "cells": [
+         "Moderate lipophilicity is best; large polar drugs poorly absorbed",
+         "Aminoglycosides, heparins are not absorbed orally"
+        ]
+       },
+       {
+        "label": "Chemical stability",
+        "cells": [
+         "Acid or enzyme degradation before absorption",
+         "Penicillin G, insulin, peptides"
+        ]
+       },
+       {
+        "label": "Salt, polymorph, particle size",
+        "cells": [
+         "Change dissolution rate",
+         "Micronized forms dissolve faster"
+        ]
+       },
+       {
+        "group": "Product"
+       },
+       {
+        "label": "Immediate release",
+        "cells": [
+         "Fast dissolution, early Tmax",
+         "Standard tablets"
+        ]
+       },
+       {
+        "label": "Modified release",
+        "cells": [
+         "Slower input; Tmax later, Cmax lower",
+         "Crushing causes dose dumping"
+        ]
+       },
+       {
+        "label": "Enteric coating",
+        "cells": [
+         "Dissolves at higher pH",
+         "Do not crush; fails with raised gastric pH in some products"
+        ]
+       },
+       {
+        "label": "Orally disintegrating tablet",
+        "cells": [
+         "Mostly swallowed; first pass still applies for most",
+         "Faster onset only for a few drugs"
+        ]
+       }
+      ],
+      "label": "Factor",
+      "cite": [
+       7
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Patient-related**",
+      [
+       "Age: neonates have higher gastric pH and slow emptying; older adults may have slower transit (see [[pharmacokinetic changes in older adults]])",
+       "Disease: cirrhosis, short bowel, celiac disease, gastroparesis",
+       "Surgery: gastrectomy, bariatric procedures {18}",
+       "Genetics: CYP3A5 and transporter variants change gut-wall and liver handling"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Link to other pages**",
+      [
+       "[[biopharmaceutics classification system]] groups drugs by solubility and permeability",
+       "[[bioavailability and bioequivalence]] explains how F is measured and how products are compared"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "firstpass",
+   "title": "First-pass metabolism",
+   "blocks": [
+    {
+     "h": "Where the loss occurs {1, 2}"
+    },
+    {
+     "ul": [
+      "**Gut wall (enterocyte)**",
+      [
+       "CYP3A4 is the main enzyme; enterocytes hold a large share of intestinal P450 {5, 6}",
+       "Also esterases and conjugating enzymes (UGT, SULT)",
+       "P-gp efflux increases exposure to gut enzymes {10}"
+      ],
+      "**Liver**",
+      [
+       "Receives all portal blood",
+       "Phase I (CYP3A4, CYP2D6, CYP2C9) and phase II (UGT) metabolism",
+       "Biliary excretion can add to loss"
+      ],
+      "**Lung (minor)**",
+      [
+       "Some amines are taken up, relevant for inhaled and IV routes"
+      ],
+      "**Gut bacteria**",
+      [
+       "Can reduce or activate some drugs"
+      ]
+     ]
+    },
+    {
+     "h": "The bioavailability equation"
+    },
+    {
+     "ul": [
+      "**F = Fabs x Fg x Fh** {1, 2}",
+      [
+       "Fh = 1 - E(hepatic) when all hepatic loss is first-pass loss",
+       "Oral dose reaching blood = Dose x F",
+       "Equal AUC after oral dose = IV dose / F, when clearance is unchanged"
+      ],
+      "**Why F matters**",
+      [
+       "Sets the oral dose needed for the same exposure as IV",
+       "Explains large patient-to-patient variability for high-extraction drugs",
+       "Explains why small changes in enzyme activity change exposure a lot"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Prodrugs that need first pass**",
+      [
+       "Enalapril to enalaprilat (esterases)",
+       "Valacyclovir to acyclovir",
+       "Irinotecan to SN-38 (see [[topoisomerase inhibitors]])",
+       "Capecitabine through several steps",
+       "The prodrug must be absorbed, then converted"
+      ],
+      "**Drugs inactivated before they reach blood**",
+      [
+       "Oral insulin and other peptides: gut enzymes",
+       "Oral naloxone: near-complete first pass, hence parenteral or intranasal use",
+       "Oral lidocaine is not used for systemic effect"
+      ]
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "High first pass is the reason for large oral:IV dose ratios, such as for morphine and propranolol. Never convert doses without checking the route-specific ratio."
+     }
+    }
+   ]
+  },
+  {
+   "id": "extraction",
+   "title": "Extraction ratio, models and worked examples",
+   "blocks": [
+    {
+     "h": "Hepatic extraction and clearance {3, 4}"
+    },
+    {
+     "ul": [
+      "**Well-stirred model**",
+      [
+       "CLH = Q x (fu x CLint) / (Q + fu x CLint)",
+       "E = CLH / Q = fu x CLint / (Q + fu x CLint)",
+       "Q: hepatic blood flow (about 90 L/h); fu: unbound fraction; CLint: intrinsic clearance"
+      ],
+      "**Low extraction (E below about 0.3)**",
+      [
+       "CLint small compared with Q",
+       "CLH depends on fu x CLint: sensitive to enzyme induction, inhibition, protein binding",
+       "Oral first pass is small; examples: warfarin, diazepam, theophylline"
+      ],
+      "**High extraction (E above about 0.7)**",
+      [
+       "fu x CLint is much larger than Q: CLH approaches Q",
+       "Clearance depends on liver blood flow; insensitive to enzymes",
+       "Oral first pass is large; oral F is highly sensitive to enzyme changes and shunts",
+       "Examples: propranolol, morphine, verapamil, nitroglycerin, lidocaine, labetalol"
+      ],
+      "**Intermediate extraction**",
+      [
+       "Both flow and enzymes matter, as for many CYP3A4 substrates"
+      ]
+     ]
+    },
+    {
+     "h": "Worked examples"
+    },
+    {
+     "table": {
+      "cols": [
+       "Calculation",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Low-extraction drug",
+        "cells": [
+         "Q = 90 L/h; fu x CLint = 10 L/h; E = 10 / (90 + 10)",
+         "E = 0.10; Fh = 0.90"
+        ]
+       },
+       {
+        "label": "High-extraction drug",
+        "cells": [
+         "Q = 90 L/h; fu x CLint = 270 L/h; E = 270 / (90 + 270)",
+         "E = 0.75; Fh = 0.25"
+        ]
+       },
+       {
+        "label": "Oral F from components",
+        "cells": [
+         "Fabs 0.90; Fg 0.80; Fh 0.25; F = 0.90 x 0.80 x 0.25",
+         "F = 0.18"
+        ]
+       },
+       {
+        "label": "Cirrhosis, shunting halves first pass",
+        "cells": [
+         "Fh rises from 0.25 to about 0.60; F = 0.90 x 0.80 x 0.60",
+         "F = 0.43, about 2.4 times higher"
+        ]
+       },
+       {
+        "label": "Enzyme inhibition",
+        "cells": [
+         "CLint falls to one third: fu x CLint = 90; E = 90 / 180",
+         "E = 0.50; Fh = 0.50; F = 0.36, twice baseline"
+        ]
+       },
+       {
+        "label": "Oral dose equal to IV 5 mg",
+        "cells": [
+         "Oral dose = 5 mg / 0.18",
+         "About 28 mg"
+        ]
+       }
+      ],
+      "label": "Case",
+      "cite": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "flow": {
+      "title": "Why is oral bioavailability low?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Low oral F or unreliable exposure"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Is the drug dissolved and permeable?",
+        "items": [
+         "Check BCS class",
+         "Solubility and permeability"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "test",
+        "t": "Fabs problem",
+        "items": [
+         "Poor dissolution or permeability",
+         "Chelation, food, acid-labile"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "Substrate of gut CYP3A4 or P-gp?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Gut-wall loss (Fg)",
+        "items": [
+         "Grapefruit or inhibitors raise F",
+         "Inducers lower F"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "q",
+        "t": "High hepatic extraction?"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "test",
+        "t": "Hepatic first pass (Fh)",
+        "items": [
+         "Large oral:IV dose ratio",
+         "F rises in cirrhosis or shunt"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Another cause",
+        "items": [
+         "Instability in the lumen",
+         "Gut bacteria",
+         "Dosing or adherence"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       2,
+       5,
+       6
+      ],
+      "caption": "Use the pattern to decide whether to change the formulation, the route or the dose."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A drug has Fabs 0.80, Fg 0.50 and hepatic extraction ratio 0.80. The IV dose that gives the desired AUC is 8 mg. Which oral dose gives the same AUC if clearance is unchanged?",
+      "options": [
+       "100 mg",
+       "8 mg",
+       "25 mg",
+       "50 mg",
+       "16 mg"
+      ],
+      "a": 0,
+      "why": "Fh = 1 - 0.80 = 0.20. F = 0.80 x 0.50 x 0.20 = 0.08. Oral dose = 8 / 0.08 = 100 mg. {1, 2}",
+      "cite": [
+       1,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "routes",
+   "title": "Routes and first pass",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "First pass",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "Intravenous",
+        "cells": [
+         "None; F = 1",
+         "Immediate and complete"
+        ]
+       },
+       {
+        "label": "Sublingual or buccal",
+        "cells": [
+         "Bypassed",
+         "Drains into the systemic veins; fast onset (nitroglycerin, buprenorphine); swallowed fraction is still exposed"
+        ]
+       },
+       {
+        "label": "Transdermal",
+        "cells": [
+         "Bypassed",
+         "Slow, steady input; needs potency and lipophilicity {19}"
+        ]
+       },
+       {
+        "label": "Inhaled",
+        "cells": [
+         "Bypassed for the absorbed lung fraction",
+         "Swallowed fraction undergoes first pass; rinse mouth after inhaled steroid"
+        ]
+       },
+       {
+        "label": "Intranasal",
+        "cells": [
+         "Mostly bypassed",
+         "Examples: naloxone, sumatriptan, desmopressin"
+        ]
+       },
+       {
+        "label": "Rectal",
+        "cells": [
+         "Partly bypassed",
+         "Lower and middle rectal veins drain to the systemic circulation; upper vein to the portal vein; variable {20}"
+        ]
+       },
+       {
+        "label": "Intramuscular or subcutaneous",
+        "cells": [
+         "None",
+         "Rate depends on blood flow and formulation"
+        ]
+       },
+       {
+        "label": "Oral",
+        "cells": [
+         "Full exposure to gut wall and liver",
+         "Most convenient route"
+        ]
+       }
+      ],
+      "label": "Route",
+      "cite": [
+       19,
+       20
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Practical routes decision**",
+      [
+       "Need fast onset, drug has high first pass and is potent: sublingual or intranasal",
+       "Need steady levels for days: transdermal",
+       "Patient vomiting or NPO: rectal or parenteral",
+       "Critical illness with poor gut function: IV"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Sublingual nitroglycerin works fast because it skips the liver. Swallowed nitroglycerin is almost entirely removed by first pass."
+     }
+    }
+   ]
+  },
+  {
+   "id": "interactions",
+   "title": "Interactions that act on absorption",
+   "blocks": [
+    {
+     "h": "Gut enzyme and transporter interactions {8, 9, 10, 11}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Example",
+       "Effect",
+       "Pharmacist action"
+      ],
+      "rows": [
+       {
+        "label": "Intestinal CYP3A4 inhibition",
+        "cells": [
+         "Grapefruit juice with felodipine, simvastatin, lovastatin, some calcium channel blockers {8, 9}",
+         "Higher F and AUC; effect lasts a day or more because enzyme is destroyed",
+         "Avoid grapefruit with affected drugs; check labels"
+        ]
+       },
+       {
+        "label": "Intestinal CYP3A4 induction",
+        "cells": [
+         "Rifampin, carbamazepine, phenytoin, St John's wort",
+         "Lower F",
+         "Choose another agent or adjust dose with TDM"
+        ]
+       },
+       {
+        "label": "P-gp induction",
+        "cells": [
+         "Rifampin with digoxin {10}",
+         "Lower digoxin exposure",
+         "Monitor digoxin level"
+        ]
+       },
+       {
+        "label": "P-gp inhibition",
+        "cells": [
+         "Clarithromycin, verapamil, amiodarone with digoxin",
+         "Higher digoxin exposure",
+         "Monitor level; reduce dose per label"
+        ]
+       },
+       {
+        "label": "Uptake transporter inhibition (OATP)",
+        "cells": [
+         "Fruit juices with fexofenadine",
+         "Lower F",
+         "Take with water, not juice"
+        ]
+       }
+      ],
+      "label": "Mechanism",
+      "cite": [
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     }
+    },
+    {
+     "h": "Physicochemical interactions"
+    },
+    {
+     "ul": [
+      "**Chelation by polyvalent cations**",
+      [
+       "Fluoroquinolones, tetracyclines, doxycycline, levothyroxine, bisphosphonates bind Ca, Mg, Al, Fe, Zn {16, 17}",
+       "Separate doses; check the label for the exact interval",
+       "Levothyroxine and calcium or iron: usually 4 hours apart {16}"
+      ],
+      "**pH-dependent solubility** {15}",
+      [
+       "PPIs, H2 blockers and antacids reduce dissolution of weak bases",
+       "Examples: some kinase inhibitors, atazanavir, rilpivirine, itraconazole capsules",
+       "Itraconazole capsules need acid and food; the oral solution is better taken fasting",
+       "Some combinations are contraindicated by labels"
+      ],
+      "**Food effect** {14}",
+      [
+       "Take on an empty stomach: alendronate with plain water, levothyroxine",
+       "Take with food: itraconazole capsules, rilpivirine, lurasidone, atovaquone",
+       "Do not mix with milk or dairy for some tetracyclines"
+      ],
+      "**Motility drugs**",
+      [
+       "Metoclopramide speeds the rate of absorption of some drugs",
+       "Opioids and anticholinergics delay it"
+      ]
+     ],
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A woman takes levothyroxine at breakfast with her calcium carbonate supplement and her TSH rises. What is the best recommendation?",
+      "options": [
+       "Take levothyroxine alone on an empty stomach and separate it from calcium by about 4 hours",
+       "Double the levothyroxine dose",
+       "Take calcium and levothyroxine together with a large breakfast",
+       "Switch levothyroxine to a modified-release product",
+       "Stop calcium permanently"
+      ],
+      "a": 0,
+      "why": "Calcium forms an insoluble complex with levothyroxine and lowers absorption. Separation of about 4 hours (per labeling) is the first step before any dose change. {16}",
+      "cite": [
+       16
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "An overnight query about taking an antibiotic with a calcium or iron product: advise to separate doses, not to skip the antibiotic. Check the label interval."
+     }
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Clinical situations",
+   "blocks": [
+    {
+     "h": "Liver disease"
+    },
+    {
+     "ul": [
+      "**Cirrhosis** {2}",
+      [
+       "Portosystemic shunts and reduced enzyme activity lower first pass",
+       "F of high-extraction drugs can rise a lot",
+       "Start oral propranolol, morphine and similar drugs low and go slow",
+       "Low-extraction drugs: lower clearance, adjust by hepatic function and monitoring",
+       "See [[cirrhosis]] for Child-Pugh classification"
+      ]
+     ]
+    },
+    {
+     "h": "Bariatric surgery {18}"
+    },
+    {
+     "ul": [
+      "**What changes**",
+      [
+       "Smaller gastric volume and acid, faster transit, bypassed duodenum",
+       "Dissolution of poorly soluble drugs and modified-release products may fall",
+       "Effect is drug-specific and not predictable",
+       "Monitor with levels or clinical response: levothyroxine, tacrolimus, antiepileptics, anticoagulants"
+      ],
+      "**Tips**",
+      [
+       "Prefer immediate-release over modified-release early after surgery",
+       "Crushed or liquid forms may be needed; check each drug",
+       "Chewable and dispersible forms absorb faster"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Enteral feeding tubes"
+    },
+    {
+     "ul": [
+      "**Before giving a drug by tube**",
+      [
+       "Check whether the tablet can be crushed or the capsule opened",
+       "Never crush modified-release or enteric-coated products",
+       "Flush before and after each drug; give each drug separately",
+       "Tip of the tube matters: jejunal tubes bypass stomach",
+       "Some drugs bind to feeds: phenytoin, levothyroxine, ciprofloxacin: follow local protocol for feed holds"
+      ]
+     ]
+    },
+    {
+     "h": "Critical illness and perioperative period"
+    },
+    {
+     "ul": [
+      "**Absorption is unreliable with**",
+      [
+       "Shock, vasopressor use, gut edema",
+       "Ileus, vomiting, high nasogastric output",
+       "Opioid-induced delayed emptying"
+      ],
+      "**What to do**",
+      [
+       "Use IV for antimicrobials, antiseizure drugs and anticoagulants when absorption is doubtful",
+       "Use drug levels to confirm exposure",
+       "Review IV-to-oral switch criteria regularly (see [[antimicrobial stewardship]])"
+      ]
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "Children and older adults"
+    },
+    {
+     "ul": [
+      "**Neonates:** higher gastric pH, slower emptying, immature enzymes (see [[pediatric pharmacokinetics]])",
+      "**Older adults:** absorption rate may fall, extent is usually preserved; first-pass changes and polypharmacy matter more"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 62-year-old man with cirrhosis and portosystemic shunting is started on oral propranolol for variceal bleed prophylaxis. Which statement best guides dosing?",
+      "options": [
+       "Start low and titrate, because oral bioavailability of a high-extraction drug rises with shunting",
+       "Use a higher than usual dose because liver disease increases first pass",
+       "Use the usual dose; first pass is unaffected by liver disease",
+       "Avoid oral propranolol; give it intravenously for prophylaxis",
+       "Give with grapefruit juice to raise levels"
+      ],
+      "a": 0,
+      "why": "Propranolol has high hepatic extraction. Cirrhosis and shunting reduce first pass, so the same oral dose gives higher exposure. Start low and titrate to heart rate. Option 1 is the opposite of what happens. {2, 3}",
+      "cite": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "In cirrhosis, think of oral high-extraction drugs first. Reduced first pass means more drug and more effect from the same dose."
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Urgent problems and on-call",
+   "blocks": [
+    {
+     "h": "Red flags for pharmacists"
+    },
+    {
+     "ul": [
+      "**Crushed or opened modified-release product**",
+      [
+       "Risk of dose dumping, peak toxicity",
+       "Examples: metoprolol ER, diltiazem ER, morphine ER, nifedipine ER",
+       "Stop, assess the patient, tell the prescriber",
+       "Offer an immediate-release alternative at a divided dose or another route"
+      ],
+      "**Overdose of a modified-release or enteric-coated product**",
+      [
+       "Absorption can be delayed for many hours; early levels may mislead",
+       "Call the poison center for guidance",
+       "Decontamination options are in [[gastrointestinal decontamination]]"
+      ],
+      "**Patient cannot swallow, vomiting, NPO**",
+      [
+       "Convert to an alternative route with an explicit conversion ratio",
+       "Do not assume equal oral and IV doses"
+      ],
+      "**Oral dose vomited**",
+      [
+       "Rule on re-dosing is drug-specific",
+       "Do not re-dose a narrow therapeutic index drug without a level or advice"
+      ]
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Oral drug cannot be relied on: choose the route",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Patient cannot take or absorb oral drug"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Is the drug critical or time-sensitive?",
+        "items": [
+         "Antimicrobial, antiseizure, anticoagulant, cardiac"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Switch to IV",
+        "items": [
+         "Use the label or protocol ratio",
+         "Check the level where available"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 1,
+        "k": "q",
+        "t": "Gut working and tube in place?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Enteral tube",
+        "items": [
+         "Immediate-release only",
+         "Crush or open only if allowed",
+         "Flush before and after"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Alternative route",
+        "items": [
+         "Sublingual, rectal, transdermal, subcutaneous",
+         "If suitable for that drug"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "cite": [
+       18
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A nurse asks to crush metoprolol succinate ER tablets for a patient with an NG tube. What is the best pharmacist response?",
+      "options": [
+       "Do not crush; recommend an immediate-release metoprolol tartrate divided dose or another route and notify the prescriber",
+       "Crush and flush; it is fine",
+       "Open the tablet and mix with juice",
+       "Crush and give half the dose",
+       "Hold all beta-blockers"
+      ],
+      "a": 0,
+      "why": "Crushing a modified-release product destroys the release mechanism and risks dose dumping and bradycardia. Use an alternative formulation or route and tell the prescriber."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am, never crush a tablet marked ER, SR, XL, CR or EC for a tube without checking an authoritative source."
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key studies and controversies",
+   "blocks": [
+    {
+     "h": "Landmark and key evidence"
+    },
+    {
+     "ul": [
+      "**Grapefruit juice and the gut wall** {8, 9}",
+      [
+       "Lown et al. showed felodipine exposure rose because intestinal CYP3A protein fell",
+       "Hepatic CYP3A was not changed, so the interaction is presystemic",
+       "Effect is larger for drugs with low baseline F (high gut-wall metabolism)"
+      ],
+      "**Rifampin and digoxin** {10}",
+      [
+       "Intestinal P-gp induction lowered digoxin exposure",
+       "Shows that transporters at the gut wall, not only the liver, shape F"
+      ],
+      "**Gut wall contribution** {5, 6}",
+      [
+       "Intestinal CYP3A4 contributes materially to first pass of many substrates",
+       "Intestinal contribution is harder to measure than hepatic"
+      ],
+      "**Bariatric surgery** {18}",
+      [
+       "Systematic review: effect on oral drug exposure is inconsistent and drug-specific",
+       "No general rule; monitor"
+      ],
+      "**Anticancer drugs and acid suppression** {15}",
+      [
+       "Weak-base kinase inhibitors lose exposure with PPIs",
+       "Check labels and consider timing or alternative acid control"
+      ]
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Well-stirred versus other liver models** {3, 4}",
+      [
+       "Parallel-tube and dispersion models predict somewhat different Fh for the same CLint",
+       "Well-stirred is used clinically for simplicity"
+      ],
+      "**Gut versus liver share of first pass**",
+      [
+       "Contribution varies by drug and individual",
+       "Do not assume all presystemic loss is hepatic"
+      ],
+      "**Food effect studies**",
+      [
+       "Standard high-fat meal studies may not reflect real meals",
+       "Counselling should follow the label, not an assumption"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Fraction of oral dose reaching blood",
+        "Bioavailability, F"
+       ],
+       [
+        "F = ?",
+        "Fabs x Fg x Fh"
+       ],
+       [
+        "Fh from extraction ratio",
+        "Fh = 1 - E"
+       ],
+       [
+        "Well-stirred model E",
+        "fu x CLint / (Q + fu x CLint)"
+       ],
+       [
+        "High-extraction drug: clearance depends on",
+        "Liver blood flow"
+       ],
+       [
+        "Low-extraction drug: clearance depends on",
+        "fu x CLint (enzymes, binding)"
+       ],
+       [
+        "Propranolol in cirrhosis",
+        "Higher F; start low"
+       ],
+       [
+        "Grapefruit with felodipine",
+        "Intestinal CYP3A4 inhibition; higher F"
+       ],
+       [
+        "Rifampin with oral digoxin",
+        "Lower digoxin exposure (P-gp induction)"
+       ],
+       [
+        "Ciprofloxacin and calcium or iron",
+        "Chelation; separate doses"
+       ],
+       [
+        "PPI with a weak-base kinase inhibitor",
+        "Lower dissolution and absorption"
+       ],
+       [
+        "Sublingual nitroglycerin",
+        "Skips first pass"
+       ],
+       [
+        "Crushed ER tablet by tube",
+        "Dose dumping risk"
+       ],
+       [
+        "IV dose to oral equal AUC",
+        "Oral dose = IV dose / F"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       8,
+       10,
+       16
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^F = Fabs x Fg x Fh; Fh = 1 - hepatic E.^^ {1, 2}",
+      "^^High extraction: clearance follows liver blood flow; low extraction: clearance follows fu x CLint.^^ {3, 4}",
+      "Cirrhosis and portosystemic shunts raise F of high-extraction drugs {2}",
+      "Grapefruit juice acts on gut-wall CYP3A4, not on hepatic CYP3A4 {8}",
+      "P-gp induction (rifampin) lowers oral digoxin exposure {10}",
+      "Polyvalent cations chelate fluoroquinolones, tetracyclines, levothyroxine and bisphosphonates {16, 17}",
+      "PPIs lower exposure of pH-dependent weak-base drugs {15}",
+      "Sublingual, transdermal and most intranasal routes avoid first pass {19}",
+      "Never crush modified-release or enteric-coated products",
+      "Oral dose for IV-equivalent AUC = IV dose / F (same clearance)"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "NAPLEX favorite: change in F with cirrhosis or an enzyme inhibitor. Work out Fh, then F, then the new dose ratio."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Gibaldi M, Boyes RN, Feldman S. Influence of first-pass effect on availability of drugs on oral administration. *J Pharm Sci*. 1971;60:1338-1340.",
+   "doi": "10.1002/jps.2600600909",
+   "title": "First-pass effect and oral availability",
+   "source": "J Pharm Sci · 1971"
+  },
+  {
+   "text": "Pond SM, Tozer TN. First-pass elimination: basic concepts and clinical consequences. *Clin Pharmacokinet*. 1984;9:1-25.",
+   "doi": "10.2165/00003088-198409010-00001",
+   "title": "First-pass elimination",
+   "source": "Clin Pharmacokinet · 1984"
+  },
+  {
+   "text": "Wilkinson GR, Shand DG. A physiological approach to hepatic drug clearance. *Clin Pharmacol Ther*. 1975;18:377-390.",
+   "doi": "10.1002/cpt1975184377",
+   "title": "Physiological approach to hepatic clearance",
+   "source": "Clin Pharmacol Ther · 1975"
+  },
+  {
+   "text": "Rowland M, Benet LZ, Graham GG. Clearance concepts in pharmacokinetics. *J Pharmacokinet Biopharm*. 1973;1:123-136.",
+   "doi": "10.1007/BF01059626",
+   "title": "Clearance concepts",
+   "source": "J Pharmacokinet Biopharm · 1973"
+  },
+  {
+   "text": "Paine MF, Hart HL, Ludington SS, et al. The human intestinal cytochrome P450 \"pie\". *Drug Metab Dispos*. 2006;34:880-886.",
+   "doi": "10.1124/dmd.105.008672",
+   "title": "Intestinal CYP450 pie",
+   "source": "Drug Metab Dispos · 2006"
+  },
+  {
+   "text": "Thelen K, Dressman JB. Cytochrome P450-mediated metabolism in the human gut wall. *J Pharm Pharmacol*. 2009;61:541-558.",
+   "doi": "10.1211/jpp.61.05.0002",
+   "title": "CYP450 in the gut wall",
+   "source": "J Pharm Pharmacol · 2009"
+  },
+  {
+   "text": "Amidon GL, Lennernas H, Shah VP, Crison JR. A theoretical basis for a biopharmaceutic drug classification. *Pharm Res*. 1995;12:413-420.",
+   "doi": "10.1023/A:1016212804288",
+   "title": "Biopharmaceutic drug classification",
+   "source": "Pharm Res · 1995"
+  },
+  {
+   "text": "Lown KS, Bailey DG, Fontana RJ, et al. Grapefruit juice increases felodipine oral availability in humans by decreasing intestinal CYP3A protein expression. *J Clin Invest*. 1997;99:2545-2553.",
+   "doi": "10.1172/JCI119439",
+   "title": "Grapefruit juice and felodipine",
+   "source": "J Clin Invest · 1997"
+  },
+  {
+   "text": "Bailey DG, Malcolm J, Arnold O, Spence JD. Grapefruit juice-drug interactions. *Br J Clin Pharmacol*. 1998;46:101-110.",
+   "doi": "10.1046/j.1365-2125.1998.00764.x",
+   "title": "Grapefruit juice-drug interactions",
+   "source": "Br J Clin Pharmacol · 1998"
+  },
+  {
+   "text": "Greiner B, Eichelbaum M, Fritz P, et al. The role of intestinal P-glycoprotein in the interaction of digoxin and rifampin. *J Clin Invest*. 1999;104:147-153.",
+   "doi": "10.1172/JCI6663",
+   "title": "Intestinal P-gp, digoxin and rifampin",
+   "source": "J Clin Invest · 1999"
+  },
+  {
+   "text": "Dresser GK, Spence JD, Bailey DG. Pharmacokinetic-pharmacodynamic consequences and clinical relevance of cytochrome P450 3A4 inhibition. *Clin Pharmacokinet*. 2000;38:41-57.",
+   "doi": "10.2165/00003088-200038010-00003",
+   "title": "CYP3A4 inhibition consequences",
+   "source": "Clin Pharmacokinet · 2000"
+  },
+  {
+   "text": "Giacomini KM, Huang SM, Tweedie DJ, et al. Membrane transporters in drug development. *Nat Rev Drug Discov*. 2010;9:215-236.",
+   "doi": "10.1038/nrd3028",
+   "title": "Membrane transporters",
+   "source": "Nat Rev Drug Discov · 2010"
+  },
+  {
+   "text": "Dressman JB, Berardi RR, Dermentzoglou LC, et al. Upper gastrointestinal (GI) pH in young, healthy men and women. *Pharm Res*. 1990;7:756-761.",
+   "doi": "10.1023/A:1015827908309",
+   "title": "Upper GI pH",
+   "source": "Pharm Res · 1990"
+  },
+  {
+   "text": "Welling PG. Effects of food on drug absorption. *Annu Rev Nutr*. 1996;16:383-415.",
+   "doi": "10.1146/annurev.nu.16.070196.002123",
+   "title": "Food and drug absorption",
+   "source": "Annu Rev Nutr · 1996"
+  },
+  {
+   "text": "Budha NR, Frymoyer A, Smelick GS, et al. Drug absorption interactions between oral targeted anticancer agents and PPIs: is pH-dependent solubility the Achilles heel of targeted therapy? *Clin Pharmacol Ther*. 2012;92:203-213.",
+   "doi": "10.1038/clpt.2012.73",
+   "title": "Oral anticancer drugs and PPIs",
+   "source": "Clin Pharmacol Ther · 2012"
+  },
+  {
+   "text": "Skelin M, Lucijanic T, Amidzic Klaric D, et al. Factors affecting gastrointestinal absorption of levothyroxine: a review. *Clin Ther*. 2017;39:378-403.",
+   "doi": "10.1016/j.clinthera.2017.01.005",
+   "title": "Levothyroxine absorption",
+   "source": "Clin Ther · 2017"
+  },
+  {
+   "text": "Lomaestro BM, Bailie GR. Absorption interactions with fluoroquinolones: 1995 update. *Drug Saf*. 1995;12:314-333.",
+   "doi": "10.2165/00002018-199512050-00004",
+   "title": "Fluoroquinolone absorption interactions",
+   "source": "Drug Saf · 1995"
+  },
+  {
+   "text": "Angeles PC, Robertsen I, Seeberg LT, et al. The influence of bariatric surgery on oral drug bioavailability in patients with obesity: a systematic review. *Obes Rev*. 2019;20:1299-1311.",
+   "doi": "10.1111/obr.12869",
+   "title": "Bariatric surgery and oral bioavailability",
+   "source": "Obes Rev · 2019"
+  },
+  {
+   "text": "Prausnitz MR, Langer R. Transdermal drug delivery. *Nat Biotechnol*. 2008;26:1261-1268.",
+   "doi": "10.1038/nbt.1504",
+   "title": "Transdermal delivery",
+   "source": "Nat Biotechnol · 2008"
+  },
+  {
+   "text": "de Boer AG, Moolenaar F, de Leede LG, Breimer DD. Rectal drug administration: clinical pharmacokinetic considerations. *Clin Pharmacokinet*. 1982;7:285-311.",
+   "doi": "10.2165/00003088-198207040-00002",
+   "title": "Rectal drug administration",
+   "source": "Clin Pharmacokinet · 1982"
+  }
+ ],
+ "glossary": {
+  "absorption": [
+   "Absorption",
+   "Movement of a drug from its site of administration into the systemic circulation.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "bioavailability": [
+   "Bioavailability (F)",
+   "Fraction of an administered dose that reaches the systemic circulation unchanged.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "bioavailability and bioequivalence": [
+   "Bioavailability and bioequivalence",
+   "Measuring rate and extent of absorption and comparing products.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "first-pass effect": [
+   "First-pass effect",
+   "Loss of an oral dose in the gut wall and liver before it reaches the systemic circulation.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "extraction ratio": [
+   "Extraction ratio (E)",
+   "Fraction of drug removed by an organ in a single pass of blood; E = (Cin - Cout)/Cin.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "hepatic blood flow": [
+   "Hepatic blood flow (Q)",
+   "About 1.5 L/min (90 L/h) of blood through the liver; limits clearance of high-extraction drugs.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "intrinsic clearance": [
+   "Intrinsic clearance (CLint)",
+   "Maximum metabolic capacity of the liver for a drug when delivery is not limiting.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "well-stirred model": [
+   "Well-stirred model",
+   "Model of the liver as one mixed compartment: CLH = Q x fu x CLint / (Q + fu x CLint).",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "drug clearance": [
+   "Drug clearance",
+   "Volume of blood cleared of drug per unit time; sets the maintenance dose.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "drug ionization, pka and ph partition theory": [
+   "Drug ionization, pKa and pH-partition theory",
+   "Un-ionized drug crosses membranes more easily than ionized drug.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "drug solubility and dissolution": [
+   "Drug solubility and dissolution",
+   "A drug must dissolve before it can be absorbed.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "biopharmaceutics classification system": [
+   "Biopharmaceutics Classification System",
+   "Classes I to IV from solubility and permeability.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "cyp3a4": [
+   "CYP3A4",
+   "Main drug-metabolizing enzyme in liver and gut wall; metabolizes a large share of oral drugs.",
+   "Pharmacology › Drug metabolism"
+  ],
+  "p-glycoprotein": [
+   "P-glycoprotein (P-gp)",
+   "ATP-dependent efflux pump (ABCB1) in enterocytes that pushes drug back into the gut lumen.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "oatp": [
+   "OATP",
+   "Organic anion transporting polypeptides; uptake transporters in gut and liver (for example OATP1B1).",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "chelation": [
+   "Chelation",
+   "Binding of a drug to polyvalent cations (Ca, Mg, Al, Fe, Zn) that forms an unabsorbed complex.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "prodrug": [
+   "Prodrug",
+   "Inactive compound converted in the body to the active drug.",
+   "Pharmacology › Principles"
+  ],
+  "enterohepatic circulation": [
+   "Enterohepatic circulation",
+   "Biliary excretion of a drug or conjugate followed by gut reabsorption; not part of first pass.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "modified-release": [
+   "Modified-release formulation",
+   "Product designed to release drug slowly or at a set site; crushing it can cause dose dumping.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "dose dumping": [
+   "Dose dumping",
+   "Sudden release of the whole dose of a modified-release product.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "flip-flop kinetics": [
+   "Flip-flop kinetics",
+   "Absorption slower than elimination, so the terminal slope reflects ka, not ke.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "narrow therapeutic index": [
+   "Narrow therapeutic index",
+   "Small changes in exposure cause treatment failure or toxicity.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "gastrointestinal decontamination": [
+   "Gastrointestinal decontamination",
+   "Charcoal or whole-bowel irrigation to limit absorption after overdose.",
+   "Pharmacy › Toxicology and antidotes"
+  ],
+  "pharmacokinetic changes in older adults": [
+   "Pharmacokinetic changes in older adults",
+   "Age-related changes in absorption, distribution, metabolism and excretion.",
+   "Pharmacy › Geriatric pharmacy"
+  ],
+  "topoisomerase inhibitors": [
+   "Topoisomerase inhibitors",
+   "Camptothecins, epipodophyllotoxins and anthracyclines that trap DNA-topoisomerase complexes.",
+   "Pharmacy › Oncology pharmacy"
+  ],
+  "antimicrobial stewardship": [
+   "Antimicrobial stewardship",
+   "Programs that optimize antimicrobial choice, dose, route and duration.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "pediatric pharmacokinetics": [
+   "Pediatric pharmacokinetics",
+   "How age changes absorption, distribution, metabolism and excretion in children.",
+   "Pharmacy › Pediatric pharmacy"
+  ],
+  "cirrhosis": [
+   "Cirrhosis",
+   "Advanced liver fibrosis; lowers metabolic capacity and creates portosystemic shunts.",
+   "Internal medicine › Gastroenterology"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "First pass effect",
+  "F",
+  "Oral bioavailability",
+  "Presystemic metabolism",
+  "Absorption"
+ ]
+}

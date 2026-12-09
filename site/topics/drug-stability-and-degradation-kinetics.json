@@ -1,0 +1,1655 @@
+{
+ "title": "Drug stability and degradation kinetics",
+ "category": [
+  "Pharmacy",
+  "Pharmaceutics"
+ ],
+ "updated": "2026-12-09",
+ "aliases": [
+  "shelf life",
+  "half-life",
+  "t90",
+  "Arrhenius",
+  "degradation kinetics",
+  "stability testing",
+  "beyond-use date",
+  "BUD"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Drug stability is how long a drug keeps its potency, purity and physical form under set conditions. Degradation kinetics describes how fast the drug is lost, using rate constants, reaction order, half-life and the time to reach 90% of the labelled strength (t90) {1}."
+    },
+    {
+     "p": "Most drugs in solution follow first-order kinetics, so the rate depends on how much drug is left. Suspensions often look zero-order, because dissolved drug is replaced from the solid. Temperature speeds every reaction roughly as described by the Arrhenius equation {1, 8}."
+    },
+    {
+     "p": "The main chemical routes are hydrolysis, oxidation and photolysis. pH, light, oxygen, metal ions, water, buffers and packaging control them. Physical changes (precipitation, adsorption, crystal change) matter too {2, 3, 4}."
+    },
+    {
+     "p": "Pharmacist focus: apply the 90% rule to set a shelf life or beyond-use date, store and handle products to match the main degradation route, interpret stability data, and decide what to do after a storage excursion."
+    },
+    {
+     "mindmap": {
+      "root": "Drug stability and degradation kinetics",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Potency, t90, shelf life",
+         "Stability-indicating assay"
+        ]
+       },
+       {
+        "t": "Reaction order",
+        "s": "orders",
+        "c": [
+         "Zero, first, second",
+         "Half-life and t90"
+        ]
+       },
+       {
+        "t": "Temperature",
+        "s": "temperature",
+        "c": [
+         "Arrhenius equation",
+         "Mean kinetic temperature"
+        ]
+       },
+       {
+        "t": "Degradation routes",
+        "s": "routes",
+        "c": [
+         "Hydrolysis",
+         "Oxidation, photolysis"
+        ]
+       },
+       {
+        "t": "Stabilizing",
+        "s": "stabilizing",
+        "c": [
+         "pH, buffers, antioxidants",
+         "Packaging, light protection"
+        ]
+       },
+       {
+        "t": "Testing and dating",
+        "s": "testing",
+        "c": [
+         "ICH stability conditions",
+         "Expiry versus BUD"
+        ]
+       },
+       {
+        "t": "Practice",
+        "s": "practice",
+        "c": [
+         "Reconstituted, IV, compounded",
+         "Storage rules"
+        ]
+       },
+       {
+        "t": "Excursions",
+        "s": "acute",
+        "c": [
+         "Refrigerator failure",
+         "Discoloured product"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Long-expired drugs",
+         "Controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Stability:** the extent to which a product keeps its properties within limits during storage and use",
+      [
+       "**Chemical:** each active ingredient keeps its labelled potency",
+       "**Physical:** appearance, dissolution, uniformity, particle size are kept",
+       "**Microbiological:** sterility or preservative effectiveness is kept",
+       "**Therapeutic:** effect is unchanged",
+       "**Toxicological:** no harmful degradant appears"
+      ],
+      "**Potency limit:** usual lower limit of 90% of labelled amount (the 10% rule)",
+      "**t90:** time for the drug to fall to 90% of its initial amount",
+      "**Half-life (t1/2):** time for the drug to fall to 50%",
+      "**Shelf life (expiry):** period the manufacturer shows the product stays within limits in its pack",
+      "**Beyond-use date (BUD):** date after which a compounded, repackaged or reconstituted product should not be used",
+      "**Stability-indicating assay:** method that separates the drug from its degradants (for example HPLC)",
+      "**Forced degradation:** stress testing (heat, acid, base, oxidant, light) to find degradants and validate the assay",
+      "**Degradant:** a breakdown product; some are inactive, some toxic"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Storage terms (USP)",
+     "cite": [
+      9
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Range"
+      ],
+      "rows": [
+       {
+        "label": "Controlled room temperature",
+        "cells": [
+         "20 to 25 degrees C, with excursions 15 to 30 degrees C allowed"
+        ]
+       },
+       {
+        "label": "Cool",
+        "cells": [
+         "8 to 15 degrees C"
+        ]
+       },
+       {
+        "label": "Refrigerator",
+        "cells": [
+         "2 to 8 degrees C"
+        ]
+       },
+       {
+        "label": "Freezer",
+        "cells": [
+         "-25 to -10 degrees C"
+        ]
+       },
+       {
+        "label": "Excessive heat",
+        "cells": [
+         "Above 40 degrees C"
+        ]
+       }
+      ],
+      "label": "Term",
+      "cite": [
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "orders",
+   "title": "Reaction order and the key equations",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Finding the reaction order from stability data",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Concentration versus time data"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Plot three graphs",
+        "items": [
+         "C versus t",
+         "ln C versus t",
+         "1/C versus t"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "q",
+        "t": "C versus t straight?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "ln C versus t straight?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "1/C versus t straight?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 1,
+        "k": "dx",
+        "t": "Zero-order",
+        "items": [
+         "Slope = -k0",
+         "t90 = 0.1 C0 / k0"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 2,
+        "k": "dx",
+        "t": "First-order",
+        "items": [
+         "Slope = -k",
+         "t90 = 0.105 / k"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 4,
+        "c": 3,
+        "k": "dx",
+        "t": "Second-order",
+        "items": [
+         "Slope = k",
+         "Depends on C0"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "b",
+        "d"
+       ],
+       [
+        "b",
+        "e"
+       ],
+       [
+        "c",
+        "f",
+        "Yes"
+       ],
+       [
+        "d",
+        "g",
+        "Yes"
+       ],
+       [
+        "e",
+        "h",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       1
+      ],
+      "caption": "The plot that gives a straight line identifies the order; the slope gives the rate constant."
+     }
+    },
+    {
+     "h": "Equations",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Rate law",
+       "Integrated form",
+       "Half-life",
+       "t90"
+      ],
+      "rows": [
+       {
+        "label": "Zero",
+        "cells": [
+         "-dC/dt = k0",
+         "C = C0 - k0 t",
+         "C0 / (2 k0)",
+         "0.1 C0 / k0"
+        ]
+       },
+       {
+        "label": "First",
+        "cells": [
+         "-dC/dt = k C",
+         "ln C = ln C0 - k t",
+         "0.693 / k",
+         "0.105 / k"
+        ]
+       },
+       {
+        "label": "Second (one reactant)",
+        "cells": [
+         "-dC/dt = k C squared",
+         "1/C = 1/C0 + k t",
+         "1 / (k C0)",
+         "1 / (9 k C0)"
+        ]
+       }
+      ],
+      "label": "Order",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "**First-order:** half-life is constant; t90 does not depend on the starting concentration",
+      "**Zero-order:** loss is a fixed amount per time; half-life depends on the starting concentration",
+      "**Pseudo-first-order:** hydrolysis in water, where water is in large excess and its concentration is constant",
+      "**Apparent zero-order:** suspensions, where dissolved drug is replaced from the solid so its concentration stays constant",
+      [
+       "Rate = k x solubility",
+       "The suspension's shelf life can be long even when the drug is unstable in solution"
+      ],
+      "**Units:** k for first-order is per time (h^-1, day^-1); k for zero-order is concentration per time"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Worked examples"
+    },
+    {
+     "table": {
+      "cols": [
+       "Working",
+       "Answer"
+      ],
+      "rows": [
+       {
+        "label": "First-order, k = 0.0035 per hour; find t1/2 and t90",
+        "cells": [
+         "0.693 / 0.0035; 0.105 / 0.0035",
+         "About 198 h (8 days) and 30 h"
+        ]
+       },
+       {
+        "label": "First-order, 94% remains after 30 days; find k and t90",
+        "cells": [
+         "k = -ln(0.94) / 30 = 0.00206 per day; t90 = 0.105 / 0.00206",
+         "t90 about 51 days"
+        ]
+       },
+       {
+        "label": "Zero-order suspension 100 mg/mL, k0 = 0.5 mg/mL per day; find t90",
+        "cells": [
+         "0.1 x 100 / 0.5",
+         "20 days"
+        ]
+       },
+       {
+        "label": "First-order, t1/2 = 6 h; fraction left after 18 h",
+        "cells": [
+         "3 half-lives: (1/2) to the power 3",
+         "12.5%"
+        ]
+       }
+      ],
+      "label": "Question",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A drug solution degrades by first-order kinetics with k = 0.0105 per day at 25 degrees C. What is the approximate t90?",
+      "options": [
+       "5 days",
+       "10 days",
+       "66 days",
+       "95 days",
+       "0.1 days"
+      ],
+      "a": 1,
+      "why": "For first-order kinetics t90 = 0.105 / k = 0.105 / 0.0105 = 10 days. The half-life (66 days) is a common wrong choice; t90 is shorter because a 10% loss is reached long before 50% is lost.",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "temperature",
+   "title": "Temperature, Arrhenius and accelerated testing",
+   "blocks": [
+    {
+     "h": "Arrhenius equation",
+     "cite": [
+      1,
+      8
+     ]
+    },
+    {
+     "ul": [
+      "**Equation:** k = A x e^(-Ea / RT)  (A = frequency factor; Ea = activation energy; R = 8.314 J/mol/K; T in kelvin)",
+      "**Log form:** ln k = ln A - Ea / (R T); a plot of ln k against 1/T has slope -Ea / R",
+      "**Two temperatures:** ln(k2 / k1) = (Ea / R) x (1/T1 - 1/T2)",
+      "**Rule of thumb:** many degradation reactions speed up about 2 to 3 times per 10 degrees C rise",
+      "**Accelerated testing:** measure k at high temperatures, extrapolate to storage temperature",
+      "**Limits:** a change of mechanism, phase change, melting or moisture effects can break the straight line",
+      "**Kelvin:** degrees C + 273.15"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "k at 25 degrees C",
+        "cells": [
+         "0.002 per day (t90 about 53 days)"
+        ]
+       },
+       {
+        "label": "k at 40 degrees C (313.15 K)",
+        "cells": [
+         "ln ratio = (83,000 / 8.314) x (1/298.15 - 1/313.15) = 1.60; k rises about 5 fold to about 0.010 per day (t90 about 11 days)"
+        ]
+       },
+       {
+        "label": "k at 5 degrees C (278.15 K)",
+        "cells": [
+         "k falls about 11 fold to about 0.00018 per day (t90 about 1.6 years)"
+        ]
+       }
+      ],
+      "label": "Example (Ea = 83 kJ/mol)",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "h": "Mean kinetic temperature",
+     "cite": [
+      8
+     ]
+    },
+    {
+     "ul": [
+      "**MKT:** a single temperature that gives the same degradation as the actual varying temperatures",
+      "**Why it is above the average:** high temperatures count more than low temperatures",
+      "**Use:** judging storage and shipping excursions; data loggers report MKT",
+      "**Limit:** it assumes one activation energy and does not cover freezing or humidity"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "From stability data at several temperatures, which graph gives the activation energy?",
+      "options": [
+       "ln k versus 1/T (kelvin); slope is -Ea / R",
+       "k versus T in degrees C",
+       "C versus t",
+       "1/C versus t",
+       "ln C versus T"
+      ],
+      "a": 0,
+      "why": "The Arrhenius equation in log form is a straight line of ln k against 1/T with slope -Ea / R. Graphs of concentration against time give k at one temperature only.",
+      "cite": [
+       1,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "routes",
+   "title": "Chemical degradation routes",
+   "blocks": [
+    {
+     "h": "Main pathways",
+     "cite": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Mechanism",
+       "Typical vulnerable groups",
+       "Examples",
+       "Control"
+      ],
+      "rows": [
+       {
+        "label": "Hydrolysis",
+        "cells": [
+         "Water attacks the bond; catalysed by H+ and OH-",
+         "Esters, amides, lactams, lactones, imines",
+         "Aspirin, procaine, penicillins and cephalosporins, atropine",
+         "Adjust pH, dry form, reconstitute just before use, refrigerate"
+        ]
+       },
+       {
+        "label": "Oxidation",
+        "cells": [
+         "Free radical chain with oxygen; speeded by light, heat, metals",
+         "Phenols, catechols, thiols, amines, unsaturated bonds, ethers",
+         "Epinephrine, ascorbic acid, phenothiazines, vitamin A",
+         "Antioxidants, chelators, nitrogen, light-resistant pack, low pH"
+        ]
+       },
+       {
+        "label": "Photolysis",
+        "cells": [
+         "Light absorption causes cleavage or rearrangement",
+         "Conjugated rings, nitro groups, nitroso",
+         "Nifedipine, nitroprusside, riboflavin, doxorubicin",
+         "Amber glass, foil, opaque cover, dark storage"
+        ]
+       },
+       {
+        "label": "Racemization and epimerization",
+        "cells": [
+         "Chiral centre inverts",
+         "Chiral drugs",
+         "Epinephrine, tetracycline",
+         "pH control, cold"
+        ]
+       },
+       {
+        "label": "Decarboxylation",
+        "cells": [
+         "Loss of carbon dioxide",
+         "Carboxylic acids",
+         "Some aminosalicylates",
+         "Dry, cool"
+        ]
+       },
+       {
+        "label": "Dimerization and polymerization",
+        "cells": [
+         "Molecules join",
+         "Amines, beta-lactams",
+         "Ampicillin at high concentration",
+         "Dilute use, short hold"
+        ]
+       },
+       {
+        "label": "Deamidation and aggregation",
+        "cells": [
+         "Peptide side chains change",
+         "Proteins and peptides",
+         "Insulin, monoclonal antibodies",
+         "Cold chain, avoid shaking, buffers"
+        ]
+       }
+      ],
+      "label": "Route",
+      "cite": [
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "pH-rate profile",
+     "cite": [
+      2
+     ]
+    },
+    {
+     "ul": [
+      "**Specific acid catalysis:** rate rises at low pH",
+      "**Specific base catalysis:** rate rises at high pH",
+      "**pH of maximum stability:** the lowest point of a V- or U-shaped profile of log k against pH",
+      "**General acid-base catalysis:** buffer species such as phosphate or citrate can speed degradation; use the lowest buffer strength that works",
+      "**Ionization state:** the ionized and un-ionized forms degrade at different rates"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Physical instability",
+     "cite": [
+      5
+     ]
+    },
+    {
+     "ul": [
+      "**Precipitation:** pH shift, dilution, or mixing incompatible drugs",
+      "**Adsorption:** nitroglycerin and insulin stick to some plastics",
+      "**Leaching:** plasticizers from PVC into lipophilic drugs; paclitaxel needs non-PVC sets",
+      "**Crystal change:** polymorph or hydrate conversion changes dissolution",
+      "**Emulsion cracking and suspension caking**",
+      "**Freeze-thaw damage:** proteins aggregate; emulsions break"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Remember the three big routes as ==water, oxygen, light==. If a drug has an ester, lactam or amide, think water. A phenol, catechol or thiol: think oxygen. A colored, conjugated ring: think light."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stabilizing",
+   "title": "Stabilizing a product",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Matching the fix to the degradation route",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Potency loss seen in storage"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Identify the degradant",
+        "items": [
+         "Stability-indicating assay",
+         "Forced degradation"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Hydrolysis",
+        "items": [
+         "Set pH of best stability",
+         "Lyophilize or dry form",
+         "Refrigerate"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Oxidation",
+        "items": [
+         "Antioxidant, chelator",
+         "Nitrogen headspace",
+         "Low oxygen pack"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Photolysis",
+        "items": [
+         "Amber or opaque pack",
+         "Foil overwrap",
+         "Dark storage"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "ok",
+        "t": "Retest and set shelf life",
+        "items": [
+         "Real-time and accelerated data",
+         "Label storage and BUD"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Water"
+       ],
+       [
+        "b",
+        "d",
+        "Oxygen"
+       ],
+       [
+        "b",
+        "e",
+        "Light"
+       ],
+       [
+        "c",
+        "f"
+       ],
+       [
+        "d",
+        "f"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "cite": [
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Buffers and pH:** choose the pH of best stability; keep buffer capacity low",
+      "**Antioxidants:** sodium metabisulfite, ascorbic acid (water-soluble); BHT, BHA, tocopherol (oil-soluble)",
+      "**Chelators:** edetate to bind metal ions",
+      "**Water removal:** lyophilization; powders for reconstitution",
+      "**Cosolvents:** less water, less hydrolysis",
+      "**Light protection:** amber glass, opaque bags, foil overwrap",
+      "**Cold chain:** many biologics and some injectables",
+      "**Complexation and solid dispersions:** protect labile groups",
+      "**Packaging:** low-moisture blisters, desiccants, nitrogen flushing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "testing",
+   "title": "Stability testing, expiry and beyond-use dating",
+   "blocks": [
+    {
+     "h": "ICH conditions for regulatory stability studies",
+     "cite": [
+      4
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Storage condition",
+       "Minimum time at filing"
+      ],
+      "rows": [
+       {
+        "label": "Long-term",
+        "cells": [
+         "25 degrees C and 60% RH, or 30 degrees C and 65% RH",
+         "12 months"
+        ]
+       },
+       {
+        "label": "Intermediate",
+        "cells": [
+         "30 degrees C and 65% RH",
+         "6 months"
+        ]
+       },
+       {
+        "label": "Accelerated",
+        "cells": [
+         "40 degrees C and 75% RH",
+         "6 months"
+        ]
+       },
+       {
+        "label": "Refrigerated product, long-term",
+        "cells": [
+         "5 degrees C",
+         "12 months"
+        ]
+       },
+       {
+        "label": "Frozen product, long-term",
+        "cells": [
+         "-20 degrees C",
+         "12 months"
+        ]
+       }
+      ],
+      "label": "Study",
+      "cite": [
+       4
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Significant change:** a 5% fall in assay from the starting value, a degradant above its limit, or failure of appearance, pH or dissolution",
+      "**Photostability:** exposed to at least 1.2 million lux hours and 200 W h/m2 of near UV",
+      "**Climatic zones:** I to IV by temperature and humidity; hot and humid zones use 30 degrees C and 75% RH",
+      "**Stability protocol:** batches, time points, tests, pack, orientation"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Expiration date versus beyond-use date",
+     "cite": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "ul": [
+      "**Expiration date:** set by the manufacturer from data for the unopened product in its original pack",
+      "**Beyond-use date (BUD):** set by the pharmacy for compounded, repackaged or reconstituted products",
+      [
+       "Repackaged: never later than the manufacturer's expiry; shorter limits apply under USP and local law",
+       "Compounded: limited by the stability data and the USP chapter",
+       "Reconstituted: label gives the time and temperature"
+      ],
+      "**Product-specific stability data:** override the default BUD only if data are for the same formulation and container"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "BUD"
+      ],
+      "rows": [
+       {
+        "label": "Non-preserved aqueous form (water activity 0.60 or higher)",
+        "cells": [
+         "14 days, refrigerated"
+        ]
+       },
+       {
+        "label": "Preserved aqueous form (water activity 0.60 or higher)",
+        "cells": [
+         "35 days"
+        ]
+       },
+       {
+        "label": "Non-aqueous oral liquid (water activity below 0.60)",
+        "cells": [
+         "90 days"
+        ]
+       },
+       {
+        "label": "Other non-aqueous forms and solids (water activity below 0.60)",
+        "cells": [
+         "180 days"
+        ]
+       }
+      ],
+      "label": "Nonsterile compounded preparation (USP 795, no stability study)",
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "Sterile preparations follow USP 797 categories; see [[sterile compounding: USP 797|sterile compounding usp 797]]",
+      "Nonsterile preparations follow USP 795; see [[nonsterile compounding: USP 795|nonsterile compounding usp 795]]"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A pharmacist compounds an oral liquid containing water and a preservative with no drug-specific stability study. Which maximum BUD from USP 795 applies?",
+      "options": [
+       "14 days refrigerated",
+       "35 days",
+       "90 days",
+       "180 days",
+       "1 year"
+      ],
+      "a": 1,
+      "why": "USP 795 (2023) allows 35 days for preserved aqueous oral liquids, 14 days refrigerated for non-preserved aqueous forms, and 90 or 180 days for non-aqueous forms. A study on the same formulation can allow longer.",
+      "cite": [
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Practical application in the pharmacy",
+   "blocks": [
+    {
+     "h": "Handling by degradation risk",
+     "cite": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Concern",
+       "Action"
+      ],
+      "rows": [
+       {
+        "label": "Reconstituted oral antibiotic suspension",
+        "cells": [
+         "Hydrolysis",
+         "Refrigerate and use within the label period; discard remainder"
+        ]
+       },
+       {
+        "label": "Reconstituted cytotoxic with fast hydrolysis (for example some alkylating agents)",
+        "cells": [
+         "Rapid loss in solution",
+         "Prepare close to administration time; check label"
+        ]
+       },
+       {
+        "label": "Photosensitive infusion (nitroprusside, nifedipine, amphotericin)",
+        "cells": [
+         "Photolysis",
+         "Protect from light during storage and infusion"
+        ]
+       },
+       {
+        "label": "Epinephrine, ascorbic acid solutions",
+        "cells": [
+         "Oxidation",
+         "Do not use if discoloured; protect from light and air"
+        ]
+       },
+       {
+        "label": "Nitroglycerin sublingual tablets",
+        "cells": [
+         "Volatilization and adsorption",
+         "Keep in original glass bottle; discard by date"
+        ]
+       },
+       {
+        "label": "Insulin and biologics",
+        "cells": [
+         "Aggregation and denaturation",
+         "Refrigerate; avoid freezing and shaking"
+        ]
+       },
+       {
+        "label": "Succinylcholine",
+        "cells": [
+         "Hydrolysis at room temperature",
+         "Refrigerate; label allows limited time at room temperature"
+        ]
+       },
+       {
+        "label": "Paclitaxel and other lipophilic drugs",
+        "cells": [
+         "Leaching and adsorption",
+         "Non-PVC containers and sets"
+        ]
+       },
+       {
+        "label": "Compounded preparation from crushed tablets",
+        "cells": [
+         "Unknown stability",
+         "Use a published stability reference; apply USP BUD"
+        ]
+       }
+      ],
+      "label": "Situation",
+      "cite": [
+       2,
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Check the label first:** manufacturer stability data beat general rules",
+      "**Use the right references:** compendia and primary studies that match the concentration, diluent, container and temperature",
+      "**Record:** date, time, storage, BUD",
+      "**Do not extend BUDs** from a study on a different formulation",
+      "**Visual check:** color, clarity, particles; absence of change does not prove potency"
+     ],
+     "lv": [
+      "intern",
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A color change is a late and unreliable signal. Potency can drop below 90% before any visible change, and some products stay clear while losing activity."
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Water, oxygen, light, heat: ==W-O-L-H== the four enemies of a drug on the shelf."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Storage excursions and failures",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Refrigerator or freezer alarm, or a door left open",
+      "Data logger shows temperature outside range",
+      "Product frozen when it should not be, or warm when it should be cold",
+      "Discoloured, cloudy or particulate injectable",
+      "Light-sensitive product left uncovered",
+      "Delivery arrived warm or without cold packs"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Response to a storage excursion",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Excursion found"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Record",
+        "items": [
+         "Product, lot",
+         "Temperature and duration",
+         "MKT from logger"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Manufacturer data covers this excursion?"
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 1,
+        "k": "ok",
+        "t": "Use within limits",
+        "items": [
+         "Document, label, inform"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Quarantine",
+        "items": [
+         "Contact manufacturer",
+         "Ask pharmacist in charge"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "Discard if no data or visible change",
+        "items": [
+         "Record and report"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "cite": [
+       8,
+       9
+      ],
+      "caption": "Use product-specific data; do not guess for biologics, vaccines or insulin."
+     }
+    },
+    {
+     "ul": [
+      "**First 10 minutes:** move products to a working refrigerator, note times, quarantine affected lots",
+      "**Do not** discard or use until a decision is made and recorded",
+      "**Vaccines and biologics:** contact the manufacturer or public health program; do not freeze to compensate",
+      "**Controlled medicines:** keep records straight when discarding",
+      "**Who to call:** pharmacist in charge, medication safety officer, manufacturer medical information",
+      "**Pitfall:** a dial thermometer reading now says nothing about what happened overnight; read the logger"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am, move the stock before arguing about it: get the product into a working refrigerator, then write down the time. The decision can wait until the logger is read."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A pharmacist finds nitroprusside infusion bags stored in a lit room without the opaque cover. What is the best action?",
+      "options": [
+       "Use them; the drug is not light sensitive",
+       "Check manufacturer information, protect remaining bags from light, and discard those exposed beyond labelled limits",
+       "Add vitamin C to the bag",
+       "Freeze the bags",
+       "Dilute with extra saline"
+      ],
+      "a": 1,
+      "why": "Nitroprusside undergoes photodegradation. The label and manufacturer data define how long the product may be exposed. Protect stock from light going forward.",
+      "cite": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and guidelines",
+   "blocks": [
+    {
+     "h": "Evidence on shelf life and expiry",
+     "cite": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Finding"
+      ],
+      "rows": [
+       {
+        "label": "Lyon 2006 (Shelf Life Extension Program)",
+        "cells": [
+         "Many products from federal stockpiles kept potency well past labelled expiry"
+        ]
+       },
+       {
+        "label": "Cantrell 2012",
+        "cells": [
+         "Most active ingredients in long-expired prescription drugs were present at at least 90% of labelled amount"
+        ]
+       },
+       {
+        "label": "Kommanaboyina 1999",
+        "cells": [
+         "Trends in stability testing, including temperature during distribution and storage"
+        ]
+       }
+      ],
+      "label": "Study",
+      "cite": [
+       6,
+       7,
+       8
+      ]
+     },
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Guideline anchors",
+     "cite": [
+      4,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Use"
+      ],
+      "rows": [
+       {
+        "label": "ICH Q1A(R2) and Q1B",
+        "cells": [
+         "Stability and photostability testing of new drug products"
+        ]
+       },
+       {
+        "label": "USP <1191>",
+        "cells": [
+         "Stability considerations in dispensing practice"
+        ]
+       },
+       {
+        "label": "USP <795>",
+        "cells": [
+         "Nonsterile compounding BUD"
+        ]
+       },
+       {
+        "label": "USP <797>",
+        "cells": [
+         "Sterile compounding BUD categories"
+        ]
+       }
+      ],
+      "label": "Document",
+      "cite": [
+       4,
+       9,
+       10,
+       11
+      ]
+     },
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies",
+     "cite": [
+      6,
+      7
+     ]
+    },
+    {
+     "ul": [
+      "**Using expired drugs:** data support potency for many solid forms, but expiry still has legal and safety weight",
+      "**Extrapolating from accelerated studies:** fails if mechanism changes",
+      "**Visual inspection:** insufficient to prove stability",
+      "**Beyond-use dating without studies:** default limits are conservative by design",
+      "**Pharmacy repackaging:** container and light conditions change stability"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "For exam calculation questions: first-order t90 = 0.105 / k, t1/2 = 0.693 / k; zero-order t90 = 0.1 C0 / k0. Suspensions often show apparent zero-order kinetics."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "First-order half-life",
+        "0.693 / k; constant"
+       ],
+       [
+        "First-order t90",
+        "0.105 / k"
+       ],
+       [
+        "Zero-order t90",
+        "0.1 x C0 / k0"
+       ],
+       [
+        "Zero-order half-life",
+        "C0 / (2 k0); depends on C0"
+       ],
+       [
+        "Arrhenius plot",
+        "ln k versus 1/T; slope -Ea / R"
+       ],
+       [
+        "Rough effect of 10 degrees C rise",
+        "k about 2 to 3 times higher"
+       ],
+       [
+        "Ester, lactam, amide",
+        "Hydrolysis: fix pH, dry form, refrigerate"
+       ],
+       [
+        "Phenol, catechol, thiol",
+        "Oxidation: antioxidant, chelator, nitrogen"
+       ],
+       [
+        "Conjugated ring or nitro",
+        "Photolysis: amber or opaque pack"
+       ],
+       [
+        "Suspension kinetics",
+        "Apparent zero-order"
+       ],
+       [
+        "Potency limit",
+        "90% of labelled amount"
+       ],
+       [
+        "Refrigerator range",
+        "2 to 8 degrees C"
+       ],
+       [
+        "ICH accelerated condition",
+        "40 degrees C and 75% RH for 6 months"
+       ],
+       [
+        "Beyond-use date",
+        "Set by the pharmacy for compounded, repackaged or reconstituted products"
+       ]
+      ],
+      "cite": [
+       1,
+       4,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "First-order loss: constant half-life, independent of concentration",
+      "Zero-order loss: half-life increases with starting concentration",
+      "t90 = 0.105 / k for first-order; 0.1 C0 / k0 for zero-order",
+      "Pseudo-first-order: water in excess during hydrolysis",
+      "Suspension degradation appears zero-order",
+      "Arrhenius: ln k = ln A - Ea / RT; Ea from slope of ln k versus 1/T",
+      "Hydrolysis: esters, amides, lactams; pH of maximum stability",
+      "Oxidation: phenols, catechols, thiols; antioxidants and chelators",
+      "Photolysis: nifedipine, nitroprusside; amber glass",
+      "Mean kinetic temperature is weighted toward high temperatures",
+      "BUD is not the same as expiration date",
+      "USP 795 BUD for preserved aqueous oral liquid: 35 days"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Waterman KC, Adami RC. Accelerated aging: prediction of chemical stability of pharmaceuticals. *Int J Pharm*. 2005;293:101-25.",
+   "doi": "10.1016/j.ijpharm.2004.12.013",
+   "title": "Accelerated aging",
+   "source": "Int J Pharm · 2005"
+  },
+  {
+   "text": "Waterman KC, Adami RC, Alsante KM, et al. Hydrolysis in pharmaceutical formulations. *Pharm Dev Technol*. 2002;7:113-46.",
+   "doi": "10.1081/PDT-120003494",
+   "title": "Hydrolysis in formulations",
+   "source": "Pharm Dev Technol · 2002"
+  },
+  {
+   "text": "Tonnesen HH. Formulation and stability testing of photolabile drugs. *Int J Pharm*. 2001;225:1-14.",
+   "doi": "10.1016/S0378-5173(01)00746-3",
+   "title": "Photolabile drugs",
+   "source": "Int J Pharm · 2001"
+  },
+  {
+   "text": "Blessy M, Patel RD, Prajapati PN, Agrawal YK. Development of forced degradation and stability indicating studies of drugs: a review. *J Pharm Anal*. 2014;4:159-65.",
+   "doi": "10.1016/j.jpha.2013.09.003",
+   "title": "Forced degradation review",
+   "source": "J Pharm Anal · 2014"
+  },
+  {
+   "text": "Alsante KM, Ando A, Brown R, et al. The role of degradant profiling in active pharmaceutical ingredients and drug products. *Adv Drug Deliv Rev*. 2007;59:29-37.",
+   "doi": "10.1016/j.addr.2006.10.006",
+   "title": "Degradant profiling",
+   "source": "Adv Drug Deliv Rev · 2007"
+  },
+  {
+   "text": "Cantrell L, Suchard JR, Wu A, Gerona RR. Stability of active ingredients in long-expired prescription medications. *Arch Intern Med*. 2012;172:1685-7.",
+   "doi": "10.1001/archinternmed.2012.4501",
+   "title": "Long-expired medications",
+   "source": "Arch Intern Med · 2012"
+  },
+  {
+   "text": "Lyon RC, Taylor JS, Porter DA, Prasanna HR, Hussain AS. Stability profiles of drug products extended beyond labeled expiration dates. *J Pharm Sci*. 2006;95:1549-60.",
+   "doi": "10.1002/jps.20636",
+   "title": "Products beyond expiry",
+   "source": "J Pharm Sci · 2006"
+  },
+  {
+   "text": "Kommanaboyina B, Rhodes CT. Trends in stability testing, with emphasis on stability during distribution and storage. *Drug Dev Ind Pharm*. 1999;25:857-68.",
+   "doi": "10.1081/DDC-100102246",
+   "title": "Trends in stability testing",
+   "source": "Drug Dev Ind Pharm · 1999"
+  },
+  {
+   "text": "United States Pharmacopeia. General chapter <1191> Stability considerations in dispensing practice. *USP-NF*.",
+   "doi": "10.31003/uspnf_m99910_03_01",
+   "title": "USP <1191>",
+   "source": "USP-NF"
+  },
+  {
+   "text": "United States Pharmacopeia. General chapter <795> Pharmaceutical compounding: nonsterile preparations. *USP-NF*.",
+   "doi": "10.31003/uspnf_m99595_06_01",
+   "title": "USP <795>",
+   "source": "USP-NF"
+  },
+  {
+   "text": "United States Pharmacopeia. General chapter <797> Pharmaceutical compounding: sterile preparations. *USP-NF*.",
+   "doi": "10.31003/uspnf_m99925_08_01",
+   "title": "USP <797>",
+   "source": "USP-NF"
+  },
+  {
+   "text": "Hovorka SW, Schoneich C. Oxidative degradation of pharmaceuticals: theory, mechanisms and inhibition. *J Pharm Sci*. 2001;90:253-69.",
+   "doi": "10.1002/1520-6017(200103)90:3<253::aid-jps1>3.0.co;2-w",
+   "title": "Oxidative degradation",
+   "source": "J Pharm Sci · 2001"
+  }
+ ],
+ "glossary": {
+  "t90": [
+   "t90",
+   "Time for a drug to fall to 90% of its initial potency.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "half-life": [
+   "Half-life",
+   "Time for a concentration to fall to half.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "first-order kinetics": [
+   "First-order kinetics",
+   "Rate proportional to the amount of drug remaining.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "zero-order kinetics": [
+   "Zero-order kinetics",
+   "Constant loss per unit time, independent of concentration.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "arrhenius equation": [
+   "Arrhenius equation",
+   "k = A e^(-Ea/RT); links the rate constant to temperature.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "activation energy": [
+   "Activation energy (Ea)",
+   "Energy barrier a reaction must cross.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "mean kinetic temperature": [
+   "Mean kinetic temperature",
+   "Single temperature that gives the same degradation as the real temperature history.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "hydrolysis": [
+   "Hydrolysis",
+   "Breakdown of a bond by water.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "oxidation": [
+   "Oxidation",
+   "Loss of electrons, often via oxygen radicals; causes drug and excipient degradation.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "photolysis": [
+   "Photolysis",
+   "Breakdown caused by light.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "stability-indicating assay": [
+   "Stability-indicating assay",
+   "Method that measures the drug separately from its degradants.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "forced degradation": [
+   "Forced degradation",
+   "Stress testing used to find degradants.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "beyond-use date": [
+   "Beyond-use date (BUD)",
+   "Date after which a compounded, repackaged or reconstituted product should not be used.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "shelf life": [
+   "Shelf life",
+   "Time during which a product stays within limits in its pack.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "ph-rate profile": [
+   "pH-rate profile",
+   "Plot of rate constant versus pH showing the pH of best stability.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "antioxidant": [
+   "Antioxidant",
+   "Excipient that protects against oxidation.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "chelating agent": [
+   "Chelating agent",
+   "Binds metal ions that catalyze oxidation, such as edetate.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "sterile compounding usp 797": [
+   "USP 797",
+   "US standard for sterile compounding.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "nonsterile compounding usp 795": [
+   "USP 795",
+   "US standard for nonsterile compounding.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "water activity": [
+   "Water activity",
+   "Measure of free water available for microbial growth and hydrolysis.",
+   "Pharmacy › Pharmaceutics"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}
