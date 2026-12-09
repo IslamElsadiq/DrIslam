@@ -85,8 +85,8 @@ Rewritten: `href`/`src`/`action` attributes, the inline scripts' `fetch()` targe
 which the article page two levels down resolves. Absolute URLs that belong to the live site
 (canonical, `og:`, JSON-LD) are left alone.
 
-`docs/` is a build output: `sync.py` updates `site/`, and `build_pages.py` regenerates `docs/`
-from it.
+`docs/` is a build output: `sync.py` updates `site/` and then regenerates `docs/` with
+`build_pages.py` whenever it changed something, so a sync commit keeps both copies in step.
 
 ## What does not work offline
 

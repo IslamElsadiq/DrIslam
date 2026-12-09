@@ -182,6 +182,11 @@ def main():
     open(os.path.join(ROOT, "capture", "urls.txt"), "w").write(
         "\n".join(BASE + x["url"] for x in files) + "\n")
 
+    # the Pages build is generated from site/, so refresh it when anything changed
+    if added or updated or img_new or changed:
+        import subprocess
+        subprocess.run([sys.executable, os.path.join(ROOT, "build_pages.py")], check=False)
+
     print("SYNC: topics=%d new=%d updated=%d images_fetched=%d other_files_changed=%d failed=%d"
           % (len(topics), len(added), len(updated), len(img_new),
              len([c for c in changed]), len(fails)))
