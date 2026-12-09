@@ -601,7 +601,7 @@
     menu.hidden = true;
     menu.setAttribute('role', 'menu');
     var items = [
-      { id: 'search', icon: ICON.search, label: 'Search every article', sub: 'Full text, with the section of each hit', run: function () { openSearch(''); } },
+      { id: 'search', icon: ICON.search, label: 'Search every article', sub: 'Titles first, then the text of every article', run: function () { openSearch(''); } },
       { id: 'review', icon: ICON.cards, label: 'Review queue', sub: 'Flashcards from every topic you have studied', run: function () { location.href = BASE + 'review.html'; } },
       { sep: 1 },
       { id: 'print', icon: ICON.print, label: 'Print / save as PDF', sub: 'Tables and flowcharts laid out for paper', run: doPrint },
