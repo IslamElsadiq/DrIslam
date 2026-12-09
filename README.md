@@ -1,13 +1,16 @@
 # DrKard — full site backup
 
 A complete static copy of the public website **https://drkard.com/** (DrKard, a free medical
-reference library), captured on **Wednesday 9 December 2026, 08:05–08:16 EET** (06:05–06:16 UTC).
+reference library), captured on **Wednesday 9 December 2026, 08:05–08:16 EET** (06:05–06:16 UTC)
+and kept current by `sync.py`.
 
 ## What is in here
 
 - `site/` — the mirror, with the site's original paths preserved.
-- `capture/` — the record of the crawl: `urls.txt` (every URL captured) and `manifest.json`
-  (one entry per file, with path and size).
+- `capture/` — the record: `manifest.json` (one entry per file, with path and size),
+  `urls.txt` (every URL captured) and `state.json` (every topic with the site's own `updated`
+  date and the images it uses).
+- `sync.py` — the updater, described below.
 
 ### Numbers at capture time
 
@@ -44,6 +47,24 @@ python3 -m http.server 8000
 ```
 
 Then open <http://localhost:8000/>.
+
+## Keeping it current
+
+```
+python3 sync.py
+```
+
+`sync.py` reads `/topics/index.json` and `/sitemap.xml`, compares them with `capture/state.json`,
+fetches only what is new or has a newer `updated` date (the article JSON, its page and its
+images), refreshes the pages that change in place, then rewrites `capture/manifest.json` and
+`capture/urls.txt`. It prints one summary line and exits 0 when it changed something, 1 when
+nothing changed, so a scheduled run can commit and push only when there is something to push.
+The repository is the record of what has been captured; no run depends on remembering another.
+
+One deliberate difference from the live HTML: Cloudflare injects its analytics beacon
+(`static.cloudflareinsights.com/beacon.min.js`) into responses at the edge. `sync.py` strips that
+line, since it is not part of the site's own files, does nothing offline, and would otherwise make
+every page look changed on every run.
 
 ## What does not work offline
 
