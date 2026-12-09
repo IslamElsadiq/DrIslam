@@ -1,0 +1,1377 @@
+{
+ "title": "Drug ionization, pKa and pH-partition theory",
+ "category": [
+  "Pharmacy",
+  "Pharmaceutics"
+ ],
+ "aliases": [
+  "pKa",
+  "pH partition",
+  "ion trapping",
+  "Henderson-Hasselbalch",
+  "ionization"
+ ],
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Most drugs are weak acids or weak bases. In solution they sit in two forms: a neutral (un-ionized) form and a charged (ionized) form. The balance between the two depends on the drug's **pKa** and on the pH around it {1}."
+    },
+    {
+     "p": "Only the neutral, lipid-soluble form crosses cell membranes easily. This is the **pH-partition hypothesis**: it predicts where a drug is absorbed, how it distributes, and how fast the kidney clears it {2, 4}."
+    },
+    {
+     "p": "The maths is the **Henderson-Hasselbalch equation**. When pH equals pKa the drug is 50% ionized, and each pH unit away from the pKa changes the ratio 10-fold {5}."
+    },
+    {
+     "p": "Pharmacists use this every day: acid-suppressant interactions, urine alkalinization for salicylate poisoning, buffered local anesthetics, ion trapping in breast milk, and precipitation in IV lines {6, 8, 9, 10}."
+    },
+    {
+     "mindmap": {
+      "root": "Ionization and pH-partition",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Weak acid or weak base",
+         "pKa and ionized fraction"
+        ]
+       },
+       {
+        "t": "Equations",
+        "s": "equations",
+        "c": [
+         "Henderson-Hasselbalch",
+         "Worked examples"
+        ]
+       },
+       {
+        "t": "pH-partition",
+        "s": "partition",
+        "c": [
+         "Neutral form crosses membranes",
+         "Limits of the theory"
+        ]
+       },
+       {
+        "t": "Body compartments",
+        "s": "compartments",
+        "c": [
+         "Stomach, gut, urine, milk",
+         "Ion trapping"
+        ]
+       },
+       {
+        "t": "Clinical uses",
+        "s": "clinical",
+        "c": [
+         "PPI interactions",
+         "Urine pH, local anesthetics"
+        ]
+       },
+       {
+        "t": "Formulation",
+        "s": "formulation",
+        "c": [
+         "Salts and solubility",
+         "IV precipitation"
+        ]
+       },
+       {
+        "t": "Urgent problems",
+        "s": "acute",
+        "c": [
+         "Salicylate alkalinization",
+         "Pitfalls at 3 am"
+        ]
+       },
+       {
+        "t": "Evidence and limits",
+        "s": "evidence",
+        "c": [
+         "Where the theory fails",
+         "Controversies"
+        ]
+       },
+       {
+        "t": "Rapid review",
+        "s": "rapid",
+        "c": [
+         "Key rules in one table"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "h": "Acids, bases and the two forms {5}"
+    },
+    {
+     "ul": [
+      "**Weak acid:** donates a proton. Neutral form HA, charged form A-",
+      [
+       "Examples: aspirin, ibuprofen, warfarin, phenytoin, furosemide, methotrexate"
+      ],
+      "**Weak base:** accepts a proton. Neutral form B, charged form BH+",
+      [
+       "Examples: amphetamine, morphine, lidocaine, propranolol, atropine"
+      ],
+      "**Ionized form:** water-soluble, poorly membrane-permeant",
+      "**Un-ionized form:** lipid-soluble, crosses membranes",
+      "**Amphoteric (zwitterion):** has an acidic and a basic group, for example ampicillin and ciprofloxacin",
+      "**Quaternary ammonium:** always charged, so poor gut and CNS penetration (neostigmine, glycopyrrolate)",
+      "**Neutral drug:** no ionizable group in the physiologic range, so pH has little effect (digoxin)"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "pKa {1}"
+    },
+    {
+     "ul": [
+      "**Definition:** the pH at which half of the drug is ionized and half is not",
+      "**Acids:** low pKa means a stronger acid",
+      "**Bases:** high pKa means a stronger base",
+      "**Rule of thumb:** ionization is 90% at 1 pH unit away from pKa, 99% at 2 units",
+      "**Source of values:** differ slightly by method and temperature, so use the pKa given in the question or the label",
+      "**Most marketed drugs are ionizable:** so the rule applies to a large share of the formulary {1}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Memory line to build yourself: acids are happy to lose a proton in a basic world, bases in an acidic world. A drug ionizes when the surrounding pH pushes it away from its neutral form."
+     }
+    },
+    {
+     "table": {
+      "cols": [
+       "Approximate pKa",
+       "Type",
+       "Where it is mostly un-ionized"
+      ],
+      "rows": [
+       {
+        "label": "Aspirin",
+        "cells": [
+         "3.5",
+         "Acid",
+         "Stomach (pH 1 to 2)"
+        ]
+       },
+       {
+        "label": "Ibuprofen",
+        "cells": [
+         "4.4",
+         "Acid",
+         "Stomach, upper intestine"
+        ]
+       },
+       {
+        "label": "Warfarin",
+        "cells": [
+         "5.0",
+         "Acid",
+         "Stomach, upper intestine"
+        ]
+       },
+       {
+        "label": "Phenobarbital",
+        "cells": [
+         "7.4",
+         "Acid",
+         "Close to blood pH; half ionized at 7.4"
+        ]
+       },
+       {
+        "label": "Phenytoin",
+        "cells": [
+         "8.3",
+         "Acid",
+         "Blood and intestine"
+        ]
+       },
+       {
+        "label": "Lidocaine",
+        "cells": [
+         "7.9",
+         "Base",
+         "Alkaline tissue"
+        ]
+       },
+       {
+        "label": "Morphine",
+        "cells": [
+         "8.2",
+         "Base",
+         "Alkaline tissue; mostly ionized in blood"
+        ]
+       },
+       {
+        "label": "Amphetamine",
+        "cells": [
+         "9.9",
+         "Base",
+         "Strongly alkaline urine only"
+        ]
+       }
+      ],
+      "label": "Drug",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "equations",
+   "title": "Equations and worked examples",
+   "blocks": [
+    {
+     "h": "Henderson-Hasselbalch for acids and bases {5}"
+    },
+    {
+     "ul": [
+      "**Weak acid:** pH = pKa + log ([A-] / [HA])",
+      "**Weak base:** pH = pKa + log ([B] / [BH+])",
+      "**Un-ionized fraction, acid:** 1 / (1 + 10^(pH - pKa))",
+      "**Un-ionized fraction, base:** 1 / (1 + 10^(pKa - pH))",
+      "**Ionized to un-ionized ratio, acid:** 10^(pH - pKa)",
+      "**Ionized to un-ionized ratio, base:** 10^(pKa - pH)",
+      "**Distribution coefficient:** log D = log P minus log (1 + 10^(pH - pKa)) for an acid; the base form uses (pKa - pH) {2}",
+      "**Equilibrium ratio across a membrane (acid):** total drug in compartment 2 over compartment 1 = (1 + 10^(pH2 - pKa)) / (1 + 10^(pH1 - pKa))",
+      "**Same ratio for a base:** use (pKa - pH) in each exponent"
+     ],
+     "lv": [
+      "s1",
+      "res"
+     ]
+    },
+    {
+     "h": "Worked examples"
+    },
+    {
+     "table": {
+      "cols": [
+       "pH",
+       "Calculation",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Aspirin, pKa 3.5, stomach",
+        "cells": [
+         "2.0",
+         "Ratio ionized:un-ionized = 10^(2.0 - 3.5) = 0.032",
+         "About 97% un-ionized"
+        ]
+       },
+       {
+        "label": "Aspirin, pKa 3.5, plasma",
+        "cells": [
+         "7.4",
+         "Ratio = 10^(3.9) = about 7900",
+         "Under 0.02% un-ionized"
+        ]
+       },
+       {
+        "label": "Phenobarbital, pKa 7.4, urine",
+        "cells": [
+         "5.0",
+         "Ratio = 10^(-2.4) = 0.004",
+         "About 0.4% ionized"
+        ]
+       },
+       {
+        "label": "Phenobarbital, pKa 7.4, urine",
+        "cells": [
+         "8.0",
+         "Ratio = 10^(0.6) = about 4",
+         "About 80% ionized"
+        ]
+       },
+       {
+        "label": "Lidocaine, pKa 7.9, normal tissue",
+        "cells": [
+         "7.4",
+         "Ratio ionized:un-ionized = 10^(0.5) = 3.2",
+         "About 24% un-ionized"
+        ]
+       },
+       {
+        "label": "Lidocaine, pKa 7.9, infected tissue",
+        "cells": [
+         "7.0",
+         "Ratio = 10^(0.9) = 7.9",
+         "About 11% un-ionized"
+        ]
+       },
+       {
+        "label": "Amphetamine, pKa 9.9, urine",
+        "cells": [
+         "6.0",
+         "Ratio = 10^(3.9) = about 7900",
+         "Almost all ionized, cleared quickly"
+        ]
+       },
+       {
+        "label": "Amphetamine, pKa 9.9, urine",
+        "cells": [
+         "8.0",
+         "Ratio = 10^(1.9) = about 80",
+         "More un-ionized, reabsorbed, cleared slowly"
+        ]
+       }
+      ],
+      "label": "Case",
+      "cite": [
+       5
+      ]
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Do the sign check first. For an acid in a pH above its pKa, the drug is mostly ionized. For a base in a pH below its pKa, the drug is mostly ionized. If the answer you compute disagrees, the exponent has the wrong sign."
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A weak acid has a pKa of 4.4. Approximately what fraction is un-ionized in the stomach at pH 1.4?",
+      "options": [
+       "About 0.1%",
+       "About 1%",
+       "About 50%",
+       "About 99.9%",
+       "About 10%"
+      ],
+      "a": 3,
+      "why": "The pH is 3 units below the pKa, so the ionized:un-ionized ratio is 10^-3 and the un-ionized fraction is about 1/1.001, near 99.9%. A weak acid is mostly un-ionized when pH is well below its pKa {5}.",
+      "cite": [
+       5
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "partition",
+   "title": "The pH-partition hypothesis",
+   "blocks": [
+    {
+     "h": "What it says {2, 4}"
+    },
+    {
+     "ul": [
+      "Membranes are lipid, so only the un-ionized form diffuses across by passive transcellular transport",
+      "The ionized form is trapped on its side of the membrane",
+      "At equilibrium the un-ionized concentration is the same on both sides",
+      "The total drug concentration differs, because the ionized fraction depends on local pH",
+      "A weak acid accumulates on the **more alkaline** side",
+      "A weak base accumulates on the **more acidic** side",
+      "This accumulation is called **ion trapping**"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Predicting ionization and membrane passage",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Drug and the local pH"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Acid or base?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "q",
+        "t": "Acid: pH below pKa?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "Base: pH above pKa?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Mostly un-ionized",
+        "items": [
+         "Crosses membranes",
+         "Absorbed or reabsorbed"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Mostly un-ionized",
+        "items": [
+         "Crosses membranes",
+         "Absorbed or reabsorbed"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Mostly ionized",
+        "items": [
+         "Water-soluble",
+         "Trapped, excreted in urine"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Acid"
+       ],
+       [
+        "b",
+        "d",
+        "Base"
+       ],
+       [
+        "c",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "c",
+        "g",
+        "No"
+       ],
+       [
+        "d",
+        "g",
+        "No"
+       ]
+      ],
+      "cite": [
+       2,
+       5
+      ],
+      "caption": "Check the sign: acids ionize above their pKa, bases below it."
+     }
+    },
+    {
+     "h": "Where the theory is a good guide {2, 3, 4}"
+    },
+    {
+     "ul": [
+      "Predicts the direction of urinary excretion changes with urine pH",
+      "Explains the effect of pH on local anesthetic onset",
+      "Explains why acid suppression changes absorption of drugs that need acid to dissolve",
+      "Explains drug concentration in breast milk, fetus and acidic organelles"
+     ],
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "h": "Where it fails {2, 3, 4}"
+    },
+    {
+     "ul": [
+      "**Intestinal surface area:** the small intestine is huge, so weak acids are absorbed mostly there even though they are more ionized than in the stomach",
+      "**Acid microclimate:** the layer next to the epithelium is more acidic than the lumen, which helps weak acids",
+      "**Dissolution comes first:** absorption needs the drug to be dissolved, and many weak bases dissolve only in acid",
+      "**Transporters:** levodopa, penicillins and other hydrophilic drugs use carriers; paracellular passage helps small hydrophilic molecules",
+      "**Efflux:** P-glycoprotein can push neutral drugs back out",
+      "**Lipophilicity:** a neutral drug that is not lipid-soluble will not cross either; use log D, not only the ionized fraction"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Ionization decides if a drug can cross; lipid solubility decides how fast; dissolution decides whether it is in solution at all. All three matter."
+     }
+    }
+   ]
+  },
+  {
+   "id": "compartments",
+   "title": "Body compartments and ion trapping",
+   "blocks": [
+    {
+     "h": "Typical pH values {4, 10}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Typical pH",
+       "What it favors"
+      ],
+      "rows": [
+       {
+        "label": "Stomach, fasting",
+        "cells": [
+         "About 1 to 2",
+         "Dissolution of weak bases; weak acids un-ionized"
+        ]
+       },
+       {
+        "label": "Duodenum",
+        "cells": [
+         "About 5 to 6.5",
+         "Absorption of most drugs; start of buffering"
+        ]
+       },
+       {
+        "label": "Distal small intestine",
+        "cells": [
+         "About 6.5 to 7.5",
+         "Large surface area, main absorption site"
+        ]
+       },
+       {
+        "label": "Blood and interstitial fluid",
+        "cells": [
+         "7.4",
+         "Weak acids mostly ionized"
+        ]
+       },
+       {
+        "label": "CSF and brain extracellular fluid",
+        "cells": [
+         "About 7.3",
+         "Slightly favors weak bases"
+        ]
+       },
+       {
+        "label": "Breast milk",
+        "cells": [
+         "About 7.0 to 7.2",
+         "Weak bases slightly concentrated"
+        ]
+       },
+       {
+        "label": "Urine",
+        "cells": [
+         "About 4.5 to 8.0, varies widely",
+         "Adjustable; strongest effect on renal handling"
+        ]
+       },
+       {
+        "label": "Lysosome",
+        "cells": [
+         "About 4.5 to 5",
+         "Traps lipophilic weak bases"
+        ]
+       }
+      ],
+      "label": "Compartment",
+      "cite": [
+       4,
+       10,
+       12
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Ion trapping in practice {6, 10, 12}"
+    },
+    {
+     "ul": [
+      "**Urine:** weak acids are cleared faster when urine is alkaline; weak bases when urine is acidic",
+      "**Breast milk:** weak bases can reach a milk-to-plasma ratio above 1; many other factors also apply {10}",
+      "**Fetus:** fetal blood is slightly more acidic than maternal blood, so weak bases can concentrate a little",
+      "**Brain:** acidemia moves salicylate from blood into brain, so keep blood alkalotic in poisoning {6}",
+      "**Lysosomes:** cationic amphiphilic drugs such as amiodarone and chloroquine are sequestered; this adds to a large volume of distribution {12}"
+     ],
+     "lv": [
+      "s1",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical applications for the pharmacist",
+   "blocks": [
+    {
+     "h": "Acid suppression and absorption {9, 13}"
+    },
+    {
+     "ul": [
+      "**Needs acid to dissolve:** itraconazole capsules, ketoconazole, atazanavir, rilpivirine and several oral kinase inhibitors",
+      [
+       "Proton pump inhibitors (PPIs), H2 blockers and antacids can cut absorption {9, 13}",
+       "Labels restrict or contraindicate acid suppressants with some of these drugs: check the current label",
+       "Take itraconazole capsules with food and an acidic drink; the solution is less affected"
+      ],
+      "**Fix the timing, not only the dose:** separate antacids and the affected drug by the interval in the label",
+      "**Prefer a product that does not need acid:** for itraconazole, an oral solution or SUBA formulation per local protocol"
+     ],
+     "lv": [
+      "ck",
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Urine pH and renal elimination {6}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Intervention",
+       "Urine target",
+       "Examples"
+      ],
+      "rows": [
+       {
+        "label": "Speed elimination of weak acids",
+        "cells": [
+         "Alkalinize urine",
+         "pH 7.5 to 8.0",
+         "Salicylate; methotrexate and chlorpropamide per protocol"
+        ]
+       },
+       {
+        "label": "Prevent crystals of acidic drugs",
+        "cells": [
+         "Alkalinize urine and hydrate",
+         "Higher pH",
+         "Sulfonamide crystalluria"
+        ]
+       },
+       {
+        "label": "Antibacterial activity of methenamine",
+        "cells": [
+         "Keep urine acidic",
+         "pH below 6",
+         "Avoid antacids and acetazolamide"
+        ]
+       },
+       {
+        "label": "Speed elimination of weak bases",
+        "cells": [
+         "Acidifying is not recommended",
+         "Not applicable",
+         "Amphetamine: renal risk; treat supportively"
+        ]
+       }
+      ],
+      "label": "Aim",
+      "cite": [
+       6,
+       11
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Local anesthetics and tissue pH {8}"
+    },
+    {
+     "ul": [
+      "Lidocaine is a weak base with pKa about 7.9, so about a quarter is un-ionized at tissue pH 7.4",
+      "Lower pKa means more un-ionized drug and faster onset",
+      "Infected, acidic tissue has less un-ionized drug, so the block is poorer",
+      "Adding sodium bicarbonate raises solution pH and reduces pain on injection {8}",
+      [
+       "Commonly 1 mL of 8.4% bicarbonate per 10 mL of lidocaine; per local protocol",
+       "Mix only just before use; bupivacaine precipitates when over-alkalinized"
+      ],
+      "Epinephrine-containing solutions are made more acidic for stability, so buffering helps there too"
+     ],
+     "lv": [
+      "ck",
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Other interactions and counselling"
+    },
+    {
+     "ul": [
+      "**Bases in acid urine:** pseudoephedrine and amphetamine clearance is faster in acidic urine; vitamin C dosing in large amounts can acidify urine",
+      "**Antacids with fluoroquinolones:** chelation, not only pH; separate doses",
+      "**Oral iron and levothyroxine:** absorption depends on gastric acid and chelation; separate from PPI and calcium per label",
+      "**Drug name tip:** look at the label wording: 'take with acidic beverage', 'avoid acid reducers'",
+      "**Counselling:** tell patients on PPI or H2 blockers when a prescribed drug needs acid; ask them to report new OTC antacid use"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient on rilpivirine-based HIV therapy starts omeprazole for reflux. What is the best pharmacist recommendation?",
+      "options": [
+       "Continue both and take them 4 hours apart",
+       "Take rilpivirine on an empty stomach",
+       "Do not co-administer: PPIs are contraindicated with rilpivirine; discuss an alternative with the prescriber",
+       "Double the rilpivirine dose",
+       "Switch omeprazole to magnesium hydroxide taken at the same time"
+      ],
+      "a": 2,
+      "why": "Rilpivirine needs gastric acid for absorption and PPIs lower exposure to the point of risking virologic failure; the label contraindicates PPIs and requires timing rules for H2 blockers and antacids {9}. Spacing a PPI does not work because its effect lasts all day.",
+      "cite": [
+       9
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formulation",
+   "title": "Salts, solubility and IV compatibility",
+   "blocks": [
+    {
+     "h": "Salt forms and pH-dependent solubility {1, 3}"
+    },
+    {
+     "ul": [
+      "**Salt of a weak acid:** sodium or potassium salts dissolve better in water and in the gut",
+      "**Salt of a weak base:** hydrochloride, sulfate, maleate and similar salts improve dissolution",
+      "**Solubility depends on pH:** the neutral form is the least soluble, so it can precipitate when pH moves toward the neutral form",
+      "**Amphoteric drugs:** lowest solubility near their isoelectric point",
+      "**BCS link:** low-solubility weak bases are the class most affected by gastric pH {3}",
+      "See [[Biopharmaceutics classification system|biopharmaceutics classification system]] for the classes"
+     ],
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "h": "IV compatibility and extravasation"
+    },
+    {
+     "ul": [
+      "**Phenytoin injection:** very alkaline (pH about 12); precipitates in dextrose and when mixed with acidic drugs",
+      [
+       "Flush with saline, use an in-line filter if the label requires it",
+       "Extravasation is damaging; fosphenytoin is the less irritating prodrug"
+      ],
+      "**Diazepam, lorazepam, amiodarone:** precipitate or adsorb in some solutions; follow the label diluent",
+      "**Weak base IV drugs in alkaline solution:** a bicarbonate line can cause precipitate; do not mix without compatibility data",
+      "**Rule:** never rely on pH logic alone for compatibility; check a compatibility reference or the pharmacy IV protocol"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Salicylate poisoning and urinary alkalinization {6, 7}"
+    },
+    {
+     "ul": [
+      "**Red flags**",
+      [
+       "Tinnitus, tachypnea, vomiting, confusion",
+       "Mixed respiratory alkalosis and metabolic acidosis",
+       "Rising salicylate level after a slow-release overdose"
+      ],
+      "**First steps**",
+      [
+       "Call the poison center or toxicology service",
+       "Salicylate level, venous blood gas, electrolytes, creatinine, glucose",
+       "Give activated charcoal if the airway is safe and ingestion is recent"
+      ],
+      "**Alkalinization**",
+      [
+       "Sodium bicarbonate IV, typically a bolus then an infusion titrated to urine pH 7.5 to 8.0; exact dose per local protocol {6}",
+       "Correct hypokalemia: potassium loss makes the urine acidic again",
+       "Check urine pH every hour; keep serum pH from rising too far per protocol",
+       "Hemodialysis criteria are in the EXTRIP recommendations {7}; see [[salicylate poisoning|salicylate poisoning]]"
+      ],
+      "**Do not**",
+      [
+       "Do not give acetazolamide for alkalinization (it causes acidemia)",
+       "Do not intubate casually: a drop in minute ventilation lowers blood pH and drives salicylate into the brain"
+      ]
+     ],
+     "lv": [
+      "oncall",
+      "board",
+      "res"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Urine alkalinization decision",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Weak-acid overdose"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Salicylate or protocol drug?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "Other approach",
+        "items": [
+         "Charcoal, supportive",
+         "Poison center advice"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Needs dialysis?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Hemodialysis",
+        "items": [
+         "EXTRIP criteria",
+         "Call nephrology"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Sodium bicarbonate",
+        "items": [
+         "Target urine pH 7.5 to 8.0",
+         "Replace potassium"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Monitor",
+        "items": [
+         "Urine pH, blood gas",
+         "Potassium, sodium, fluid status"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       6,
+       7
+      ],
+      "caption": "Treatment follows toxicology advice; see the salicylate poisoning page for dialysis criteria."
+     }
+    },
+    {
+     "h": "3 am pitfalls"
+    },
+    {
+     "ul": [
+      "Giving bicarbonate without checking potassium",
+      "Treating a basic overdose (amphetamine) with urine acidification",
+      "Spacing a PPI as if it were a short-acting drug",
+      "Mixing lidocaine and bicarbonate long before use",
+      "Forgetting that buffered local anesthetic is made fresh"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "In salicylate poisoning, a patient who is breathing fast is compensating. Keep the pH alkalotic if intubation is unavoidable; match the pre-intubation minute ventilation."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient is admitted with moderate salicylate poisoning and a urine pH of 5.8. Bicarbonate infusion is started but urine pH stays at 6. Serum potassium is 2.9 mmol/L. What is the best next step?",
+      "options": [
+       "Add acetazolamide",
+       "Replace potassium and continue bicarbonate",
+       "Stop bicarbonate and start ascorbic acid",
+       "Increase furosemide dose",
+       "Start ammonium chloride"
+      ],
+      "a": 1,
+      "why": "Hypokalemia makes the kidney exchange hydrogen for potassium, keeping urine acidic. Replace potassium and continue alkalinization {6}. Acetazolamide causes systemic acidosis and is avoided.",
+      "cite": [
+       6
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence, limits and controversies",
+   "blocks": [
+    {
+     "h": "Key evidence and guidance {6, 7}"
+    },
+    {
+     "ul": [
+      "Position paper on urine alkalinization: recommended first line for moderately severe salicylate poisoning that does not need dialysis {6}",
+      "EXTRIP workgroup: dialysis criteria for severe salicylate poisoning {7}",
+      "Cochrane review: adjusting the pH of lidocaine reduces injection pain {8}",
+      "Acid-suppressant interaction data support label restrictions for pH-dependent absorption {9, 13}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "How well the pH-partition model predicts human absorption for lipophilic drugs; transporters and the microclimate matter {2, 3}",
+      "Whether log D or pKa better predicts permeability and tissue binding {1, 2}",
+      "The size of lysosomal and milk trapping for individual drugs {10, 12}",
+      "The best bicarbonate regimen and target pH for alkalinization is based on limited evidence {6}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "The pH-partition hypothesis is a first approximation. Exam answers that use it correctly: acid in alkaline urine is trapped and excreted; base in acid urine is trapped and excreted."
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which change speeds renal elimination of a weak base with pKa 9.9?",
+      "options": [
+       "Alkalinizing urine",
+       "Acidifying urine",
+       "Giving a loop diuretic only",
+       "Reducing fluid intake",
+       "Giving probenecid"
+      ],
+      "a": 1,
+      "why": "A weak base is more ionized in acidic urine, so it is trapped in the tubule and excreted. Acidifying urine increases amphetamine clearance, but in poisoning it is not recommended because of renal risk {6}.",
+      "cite": [
+       6
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "pH equals pKa",
+        "50% ionized"
+       ],
+       [
+        "Weak acid in a pH above its pKa",
+        "Mostly ionized"
+       ],
+       [
+        "Weak base in a pH below its pKa",
+        "Mostly ionized"
+       ],
+       [
+        "Each pH unit from pKa",
+        "10-fold change in ionized:un-ionized ratio"
+       ],
+       [
+        "Ion trapping direction",
+        "Acids in alkaline compartments; bases in acidic compartments"
+       ],
+       [
+        "Alkalinize urine for",
+        "Salicylate (first line), some other weak acids per protocol"
+       ],
+       [
+        "Acidify urine for",
+        "Almost never in poisoning; methenamine needs acid urine"
+       ],
+       [
+        "Aspirin in stomach",
+        "Mostly un-ionized, but absorbed chiefly in the intestine"
+       ],
+       [
+        "PPIs and rilpivirine",
+        "Contraindicated: absorption needs acid"
+       ],
+       [
+        "Lidocaine in infected tissue",
+        "Less un-ionized drug, reduced effect"
+       ],
+       [
+        "Hypokalemia during alkalinization",
+        "Replace potassium or urine will stay acidic"
+       ],
+       [
+        "Quaternary ammonium drugs",
+        "Always charged, poor CNS penetration"
+       ],
+       [
+        "What the theory ignores",
+        "Transporters, dissolution, microclimate, lipophilicity"
+       ]
+      ],
+      "cite": [
+       2,
+       5,
+       6,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "The un-ionized form is the one that crosses membranes {5}",
+      "Henderson-Hasselbalch: pH = pKa + log (ionized/neutral) for an acid, inverted for a base {5}",
+      "Alkaline urine speeds clearance of weak acids; acid urine speeds weak bases {6}",
+      "Salicylate poisoning: sodium bicarbonate, keep potassium normal, avoid acetazolamide, avoid under-ventilation {6, 7}",
+      "Acid suppressants cut absorption of weak bases that need acid for dissolution {9, 13}",
+      "Local anesthetic onset is faster when pKa is lower and tissue pH is higher {8}",
+      "Weak bases are concentrated in breast milk and lysosomes {10, 12}",
+      "The pH-partition hypothesis has limits: surface area, microclimate, carriers {2, 3, 4}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Manallack DT. The pKa distribution of drugs: application to drug discovery. *Perspect Med Chem*. 2007;1:25-38.",
+   "doi": "10.1177/1177391x0700100003",
+   "title": "The pKa distribution of drugs: application to drug discovery",
+   "source": "Perspect Med Chem · 2007"
+  },
+  {
+   "text": "Lipinski CA, Lombardo F, Dominy BW, Feeney PJ. Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. *Adv Drug Deliv Rev*. 2001;46:3-26.",
+   "doi": "10.1016/S0169-409X(00)00129-0",
+   "title": "Experimental and computational approaches to estimate solubi",
+   "source": "Adv Drug Deliv Rev · 2001"
+  },
+  {
+   "text": "Amidon GL, Lennernas H, Shah VP, Crison JR. A theoretical basis for a biopharmaceutic drug classification. *Pharm Res*. 1995;12:413-420.",
+   "doi": "10.1023/A:1016212804288",
+   "title": "A theoretical basis for a biopharmaceutic drug classificatio",
+   "source": "Pharm Res · 1995"
+  },
+  {
+   "text": "Dressman JB, Berardi RR, Dermentzoglou LC, et al. Upper gastrointestinal (GI) pH in young, healthy men and women. *Pharm Res*. 1990;7:756-761.",
+   "doi": "10.1023/A:1015827908309",
+   "title": "Upper gastrointestinal pH in young, healthy men and women",
+   "source": "Pharm Res · 1990"
+  },
+  {
+   "text": "Po HN, Senozan NM. The Henderson-Hasselbalch equation: its history and limitations. *J Chem Educ*. 2001;78:1499-1503.",
+   "doi": "10.1021/ed078p1499",
+   "title": "The Henderson-Hasselbalch equation: its history and limitati",
+   "source": "J Chem Educ · 2001"
+  },
+  {
+   "text": "Proudfoot AT, Krenzelok EP, Vale JA. Position paper on urine alkalinization. *J Toxicol Clin Toxicol*. 2004;42:1-26.",
+   "doi": "10.1081/CLT-120028740",
+   "title": "Position paper on urine alkalinization",
+   "source": "J Toxicol Clin Toxicol · 2004"
+  },
+  {
+   "text": "Juurlink DN, Gosselin S, Kielstein JT, et al. Extracorporeal treatment for salicylate poisoning: systematic review and recommendations from the EXTRIP workgroup. *Ann Emerg Med*. 2015;66:165-181.",
+   "doi": "10.1016/j.annemergmed.2015.03.031",
+   "title": "Extracorporeal treatment for salicylate poisoning",
+   "source": "Ann Emerg Med · 2015"
+  },
+  {
+   "text": "Cepeda MS, Tzortzopoulou A, Thackrey M, et al. Adjusting the pH of lidocaine for reducing pain on injection. *Cochrane Database Syst Rev*. 2010;(12):CD006581.",
+   "doi": "10.1002/14651858.CD006581.pub2",
+   "title": "Adjusting the pH of lidocaine for reducing pain on injection",
+   "source": "Cochrane · 2010"
+  },
+  {
+   "text": "Budha NR, Frymoyer A, Smelick GS, et al. Drug absorption interactions between oral targeted anticancer agents and PPIs. *Clin Pharmacol Ther*. 2012;92:203-213.",
+   "doi": "10.1038/clpt.2012.73",
+   "title": "Drug absorption interactions between oral targeted anticance",
+   "source": "Clin Pharmacol Ther · 2012"
+  },
+  {
+   "text": "Ito S. Drug therapy for breast-feeding women. *N Engl J Med*. 2000;343:118-126.",
+   "doi": "10.1056/NEJM200007133430208",
+   "title": "Drug therapy for breast-feeding women",
+   "source": "N Engl J Med · 2000"
+  },
+  {
+   "text": "Widemann BC, Adamson PC. Understanding and managing methotrexate nephrotoxicity. *Oncologist*. 2006;11:694-703.",
+   "doi": "10.1634/theoncologist.11-6-694",
+   "title": "Understanding and managing methotrexate nephrotoxicity",
+   "source": "Oncologist · 2006"
+  },
+  {
+   "text": "Kazmi F, Hensley T, Pope C, et al. Lysosomal sequestration (trapping) of lipophilic amine drugs in immortalized human hepatocytes. *Drug Metab Dispos*. 2013;41:897-905.",
+   "doi": "10.1124/dmd.112.050054",
+   "title": "Lysosomal sequestration (trapping) of lipophilic amine drugs",
+   "source": "Drug Metab Dispos · 2013"
+  },
+  {
+   "text": "Jaruratanasirikul S, Sriwiriyajan S. Effect of omeprazole on the pharmacokinetics of itraconazole. *Eur J Clin Pharmacol*. 1998;54:159-161.",
+   "doi": "10.1007/s002280050438",
+   "title": "Effect of omeprazole on the pharmacokinetics of itraconazole",
+   "source": "Eur J Clin Pharmacol · 1998"
+  }
+ ],
+ "glossary": {
+  "pka": [
+   "pKa",
+   "The pH at which half of an ionizable drug is ionized.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "henderson-hasselbalch equation": [
+   "Henderson-Hasselbalch equation",
+   "Relates pH, pKa and the ratio of ionized to un-ionized drug.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "ph-partition hypothesis": [
+   "pH-partition hypothesis",
+   "Only the un-ionized form crosses membranes, so pH sets the distribution of weak acids and bases.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "ion trapping": [
+   "Ion trapping",
+   "Accumulation of the ionized form of a drug in a compartment whose pH favors ionization.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "weak acid": [
+   "Weak acid",
+   "A drug that donates a proton and is mostly un-ionized when pH is below its pKa.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "weak base": [
+   "Weak base",
+   "A drug that accepts a proton and is mostly un-ionized when pH is above its pKa.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "log d": [
+   "log D",
+   "Distribution coefficient: lipophilicity at a given pH, accounting for ionization.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "zwitterion": [
+   "Zwitterion",
+   "A molecule with both an acidic and a basic group, least soluble at its isoelectric point.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "isoelectric point": [
+   "Isoelectric point",
+   "The pH at which an amphoteric molecule has no net charge and lowest solubility.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "biopharmaceutics classification system": [
+   "Biopharmaceutics classification system",
+   "Classes drugs by solubility and permeability to predict oral absorption.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "salicylate poisoning": [
+   "Salicylate poisoning",
+   "Toxicity of aspirin and related drugs; urine alkalinization and dialysis are key treatments.",
+   "Emergency medicine › Toxicology"
+  ],
+  "urinary alkalinization": [
+   "Urinary alkalinization",
+   "Raising urine pH with sodium bicarbonate to trap weak acids in the tubule.",
+   "Pharmacy › Toxicology and antidotes"
+  ],
+  "sodium bicarbonate": [
+   "Sodium bicarbonate",
+   "Alkalinizing agent given IV in salicylate poisoning and added to local anesthetics.",
+   "Pharmacy › Toxicology and antidotes"
+  ],
+  "proton pump inhibitor": [
+   "Proton pump inhibitor",
+   "Acid-suppressing drug that can reduce absorption of pH-dependent drugs.",
+   "Pharmacy › Gastrointestinal pharmacotherapy"
+  ],
+  "methenamine": [
+   "Methenamine",
+   "Urinary prophylaxis agent that releases formaldehyde only in acid urine.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "quaternary ammonium": [
+   "Quaternary ammonium",
+   "Permanently charged group; limits oral absorption and CNS entry.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "lysosomal trapping": [
+   "Lysosomal trapping",
+   "Sequestration of lipophilic weak bases in acidic lysosomes.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "volume of distribution": [
+   "Volume of distribution",
+   "Apparent volume linking dose to concentration; increased by tissue trapping.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "drug clearance": [
+   "Drug clearance",
+   "Volume of plasma cleared of drug per unit time.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "local anesthetic": [
+   "Local anesthetic",
+   "Weak-base drug whose onset depends on its pKa and tissue pH.",
+   "Pharmacology › Anesthetics"
+  ],
+  "activated charcoal": [
+   "Activated charcoal",
+   "Adsorbent given early after ingestion to reduce absorption.",
+   "Pharmacy › Toxicology and antidotes"
+  ],
+  "microclimate": [
+   "Acid microclimate",
+   "More acidic layer next to the intestinal epithelium that favors weak acid absorption.",
+   "Pharmacy › Pharmaceutics"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

@@ -1,0 +1,1357 @@
+{
+ "title": "Steady state and drug accumulation",
+ "category": [
+  "Pharmacy",
+  "Pharmacokinetics and TDM"
+ ],
+ "aliases": [
+  "steady state",
+  "accumulation factor",
+  "Css",
+  "time to steady state",
+  "loading dose",
+  "drug accumulation"
+ ],
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "With repeated dosing, a drug builds up until the amount given in one interval equals the amount eliminated. That balance is steady state. Average concentration at steady state is set by dose rate and clearance, not by half-life {1}."
+    },
+    {
+     "p": "Half-life sets how long it takes to get there and how long it takes to leave: about 4 to 5 half-lives each way. It also sets how much the drug accumulates between doses, summarized by the accumulation factor {2}."
+    },
+    {
+     "p": "Pharmacists use this to time drug levels, decide on loading doses, predict when a dose change will take full effect, explain missed doses, and anticipate toxicity when clearance falls {3, 4, 6}."
+    },
+    {
+     "p": "This page applies the concepts. The basic definitions are in [[elimination half-life and rate constant|elimination half-life and rate constant]] and [[drug clearance|drug clearance]]."
+    },
+    {
+     "mindmap": {
+      "root": "Steady state and accumulation",
+      "nodes": [
+       {
+        "t": "Principles",
+        "s": "principles",
+        "c": [
+         "Dose rate in equals out",
+         "4 to 5 half-lives"
+        ]
+       },
+       {
+        "t": "Equations",
+        "s": "equations",
+        "c": [
+         "Css, R, loading dose",
+         "Worked examples"
+        ]
+       },
+       {
+        "t": "Dosing regimens",
+        "s": "regimens",
+        "c": [
+         "Intermittent and infusion",
+         "Loading and maintenance"
+        ]
+       },
+       {
+        "t": "Changes",
+        "s": "changes",
+        "c": [
+         "Dose or clearance change",
+         "Missed doses, washout"
+        ]
+       },
+       {
+        "t": "Nonlinear drugs",
+        "s": "nonlinear",
+        "c": [
+         "Phenytoin",
+         "Michaelis-Menten"
+        ]
+       },
+       {
+        "t": "Using levels",
+        "s": "levels",
+        "c": [
+         "Timing samples",
+         "Interpretation flow"
+        ]
+       },
+       {
+        "t": "Accumulation and toxicity",
+        "s": "toxicity",
+        "c": [
+         "Renal accumulation",
+         "Active metabolites"
+        ]
+       },
+       {
+        "t": "Urgent problems",
+        "s": "acute",
+        "c": [
+         "Toxic level",
+         "Pitfalls"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Key sources",
+         "Controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "principles",
+   "title": "Principles",
+   "blocks": [
+    {
+     "h": "What happens with repeated doses {1, 2}"
+    },
+    {
+     "ul": [
+      "**First dose:** concentration rises and falls from zero",
+      "**Next doses:** each starts from the drug left over from earlier doses",
+      "**Accumulation:** continues while elimination per interval is less than the dose",
+      "**Steady state:** amount in per interval equals amount out per interval",
+      "**Intermittent dosing:** concentration still swings between peak and trough, but the pattern repeats each interval",
+      "**Infusion:** concentration climbs smoothly to a plateau"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Time to steady state {2}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Time to reach (half-lives)"
+      ],
+      "rows": [
+       {
+        "label": "50%",
+        "cells": [
+         "1"
+        ]
+       },
+       {
+        "label": "75%",
+        "cells": [
+         "2"
+        ]
+       },
+       {
+        "label": "87.5%",
+        "cells": [
+         "3"
+        ]
+       },
+       {
+        "label": "93.75%",
+        "cells": [
+         "4"
+        ]
+       },
+       {
+        "label": "96.9%",
+        "cells": [
+         "5"
+        ]
+       },
+       {
+        "label": "90%",
+        "cells": [
+         "3.3"
+        ]
+       }
+      ],
+      "label": "Fraction of steady state reached",
+      "cite": [
+       2
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "ul": [
+      "Rule: about 4 to 5 half-lives to reach, and about 4 to 5 to leave",
+      "The same rule applies to a new steady state after a dose or clearance change",
+      "**It does not depend on dose size:** a loading dose changes the concentration quickly but not the time constant",
+      "**Half-life depends on clearance and volume:** half-life = 0.693 × Vd / CL, so it changes when either changes {2}"
+     ],
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Steady state is about time; the average level at steady state is about dose rate and clearance. Keep these two ideas separate."
+     }
+    }
+   ]
+  },
+  {
+   "id": "equations",
+   "title": "Equations and worked examples",
+   "blocks": [
+    {
+     "h": "Core equations {1, 2}"
+    },
+    {
+     "ul": [
+      "**Average steady-state concentration:** Css,avg = (F × Dose / τ) / CL",
+      "**Continuous infusion:** Css = infusion rate / CL",
+      "**Accumulation factor:** R = 1 / (1 − e^(−k × τ)) = 1 / (1 − 0.5^(τ / t½))",
+      "**Peak and trough at steady state:** trough = peak × e^(−k × τ)",
+      "**Loading dose:** target concentration × Vd / F",
+      "**Maintenance dose per interval:** CL × target concentration × τ / F",
+      "**Time to a fraction f of steady state:** t = −ln(1 − f) / k",
+      "**Linear dose change:** new Css = old Css × (new dose rate / old dose rate)",
+      "Where F is bioavailability, τ the dosing interval, k the elimination rate constant (0.693 / t½), Vd volume of distribution, CL clearance"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Accumulation factor by interval"
+    },
+    {
+     "table": {
+      "cols": [
+       "R",
+       "Meaning"
+      ],
+      "rows": [
+       {
+        "label": "0.5 (dose every half of a half-life)",
+        "cells": [
+         "3.4",
+         "Large accumulation, smooth levels"
+        ]
+       },
+       {
+        "label": "1 (interval equals half-life)",
+        "cells": [
+         "2",
+         "Steady-state peak is twice the first-dose peak"
+        ]
+       },
+       {
+        "label": "2",
+        "cells": [
+         "1.33",
+         "Little accumulation"
+        ]
+       },
+       {
+        "label": "3",
+        "cells": [
+         "1.14",
+         "Almost none; levels fall far between doses"
+        ]
+       }
+      ],
+      "label": "Interval ratio τ / t½",
+      "cite": [
+       2
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Worked examples"
+    },
+    {
+     "table": {
+      "cols": [
+       "Answer"
+      ],
+      "rows": [
+       {
+        "label": "Half-life 12 h, dose every 12 h, first-dose peak 10 mg/L: R = 1 / (1 − 0.5)",
+        "cells": [
+         "R = 2, steady-state peak 20 mg/L"
+        ]
+       },
+       {
+        "label": "Half-life 6 h, dose every 12 h: R = 1 / (1 − 0.25)",
+        "cells": [
+         "R = 1.33"
+        ]
+       },
+       {
+        "label": "Half-life 12 h, dose every 6 h: R = 1 / (1 − 0.707)",
+        "cells": [
+         "R = 3.4"
+        ]
+       },
+       {
+        "label": "Infusion 10 mg/h, CL 5 L/h",
+        "cells": [
+         "Css = 2 mg/L"
+        ]
+       },
+       {
+        "label": "Target 2 mg/L, Vd 40 L, IV",
+        "cells": [
+         "Loading dose = 80 mg"
+        ]
+       },
+       {
+        "label": "Css 8 mg/L on 100 mg q12h, drug is linear; new dose 200 mg q12h",
+        "cells": [
+         "New Css about 16 mg/L after 4 to 5 half-lives"
+        ]
+       },
+       {
+        "label": "Half-life 40 h",
+        "cells": [
+         "Steady state in 160 to 200 h, about 7 to 8 days"
+        ]
+       }
+      ],
+      "label": "Calculation",
+      "cite": [
+       1,
+       2
+      ]
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Check the exponent. For R use the interval divided by the half-life: a drug dosed every 8 h with a half-life of 8 h doubles, not triples."
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A drug has a half-life of 12 hours and is dosed every 6 hours. By what factor does the peak concentration at steady state exceed the first-dose peak?",
+      "options": [
+       "1.3",
+       "2.0",
+       "About 3.4",
+       "About 5",
+       "1.0"
+      ],
+      "a": 2,
+      "why": "R = 1 / (1 − 0.5^(6/12)) = 1 / (1 − 0.707) = 3.4 {2}. Shorter intervals relative to half-life accumulate more.",
+      "cite": [
+       2
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regimens",
+   "title": "Dosing regimens",
+   "blocks": [
+    {
+     "h": "Intermittent versus continuous {1}"
+    },
+    {
+     "ul": [
+      "**Same dose rate gives the same average Css:** whether given as one dose or divided doses",
+      "**Smaller, more frequent doses:** smaller swings between peak and trough",
+      "**Larger, less frequent doses:** larger swings; may cause peak toxicity or trough failure",
+      "**Extended-release products:** reduce swings by slowing absorption (so absorption, not elimination, limits the rate)",
+      "**Interval versus dose when renal function falls:**",
+      [
+       "Time-dependent drugs (beta-lactams): keep the interval and reduce dose, or per label",
+       "Concentration-dependent drugs (aminoglycosides): keep the dose, extend the interval"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Loading doses {1, 3}"
+    },
+    {
+     "ul": [
+      "**Purpose:** reach the target concentration at once instead of waiting 4 to 5 half-lives",
+      "**Needed when:** half-life is long and the effect is needed soon",
+      [
+       "Digoxin, amiodarone, phenytoin",
+       "Vancomycin in serious infections, per consensus guideline {4}"
+      ],
+      "**Size:** driven by Vd, not by clearance",
+      "**Maintenance:** driven by clearance; a normal loading dose is usually right even in renal failure, but the maintenance dose is reduced",
+      "**Weight to use:** per drug label or guideline (actual, ideal or adjusted body weight)"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A loading dose fixes the starting level, not the long-run level. If maintenance is too low the level falls back toward its own steady state."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "changes",
+   "title": "Changes in dose, clearance and adherence",
+   "blocks": [
+    {
+     "h": "When the steady state moves {2, 5}"
+    },
+    {
+     "ul": [
+      "**Dose change:** new steady state in 4 to 5 half-lives (for linear drugs, concentration changes in proportion to dose)",
+      "**Falling clearance** (renal or hepatic failure, enzyme inhibition): half-life lengthens, so levels keep rising for longer and plateau higher",
+      "**Rising clearance** (enzyme induction, augmented renal clearance): levels fall; the effect is gradual {10}",
+      "**Interacting drug added or stopped:** the change develops over the half-life of the affected drug, not at once",
+      "**Changing volume of distribution:** fluid shifts change half-life and level without a change in clearance {2}"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Missed doses and adherence {5}"
+    },
+    {
+     "ul": [
+      "**Long half-life:** a missed dose lowers the average only slightly; levels fall slowly",
+      [
+       "Fluoxetine, amlodipine, warfarin"
+      ],
+      "**Short half-life:** levels fall below target before the next dose; symptoms or withdrawal return quickly",
+      [
+       "Paroxetine, venlafaxine, short-acting antiepileptics, many antibiotics"
+      ],
+      "**Practical rule:** the drug's own half-life tells you whether to double up, skip or call; follow the label advice",
+      "**Adherence:** about half of patients with chronic disease do not take medicines as prescribed {5}"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Washout and offset {2}"
+    },
+    {
+     "ul": [
+      "Most of the drug is gone in about 5 half-lives",
+      "**Active metabolites** can extend offset: norfluoxetine, desmethyldiazepam",
+      "**Switching drugs:** washout needed for MAOIs and some others; per label",
+      "**Amiodarone:** half-life of weeks to months, so effects and interactions last long after stopping {7}"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nonlinear",
+   "title": "Nonlinear kinetics",
+   "blocks": [
+    {
+     "h": "When elimination saturates {8}"
+    },
+    {
+     "ul": [
+      "Elimination follows Michaelis-Menten kinetics: clearance falls as concentration rises",
+      "**Result:** a small dose increase gives a larger, unpredictable level rise",
+      "**Half-life is not constant:** it lengthens at higher concentration, so steady state takes longer",
+      "**Steady state equation:** Css = Km × dose rate / (Vmax − dose rate)",
+      "**When the dose rate approaches Vmax:** no steady state; levels climb until toxic",
+      "**Typical examples:** phenytoin; ethanol; salicylate at high doses; some others per label"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Phenytoin in practice {8}"
+    },
+    {
+     "ul": [
+      "Increase doses in small steps",
+      "Levels can rise disproportionately after a modest dose change",
+      "Check a level after about 5 or more days at a new dose, or earlier if toxic signs",
+      "Low albumin and renal failure raise free fraction; interpret total level with care; see [[therapeutic drug monitoring|therapeutic drug monitoring]]",
+      "Fosphenytoin dosing is expressed in phenytoin equivalents (PE)"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient is stable on phenytoin 300 mg daily with a total level of 12 mg/L. The dose is raised to 400 mg daily and a level a week later is 28 mg/L. What explains the large rise?",
+      "options": [
+       "Poor adherence earlier",
+       "Saturable (nonlinear) elimination",
+       "Induction of CYP enzymes",
+       "Increased protein binding",
+       "Improved gastrointestinal absorption"
+      ],
+      "a": 1,
+      "why": "Phenytoin elimination saturates within the therapeutic range, so a small dose change can give a disproportionate rise in level {8}. Dose changes should be small and followed by levels.",
+      "cite": [
+       8
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "levels",
+   "title": "Using levels",
+   "blocks": [
+    {
+     "h": "Timing {4, 8}"
+    },
+    {
+     "ul": [
+      "**Steady state first:** after at least 4 to 5 half-lives on a stable dose, unless the question is about toxicity",
+      "**Trough:** immediately before the next dose for most drugs",
+      "**Peak:** timed per drug, after distribution is complete (for example aminoglycosides after the infusion per protocol)",
+      "**Digoxin:** at least 6 to 8 hours after a dose",
+      "**Document:** the time of the last dose, the time of the sample and any changes before the sample",
+      "**Do not draw from the infusion line**",
+      "**Free versus total:** consider free concentration when protein binding is altered"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Interpreting a drug level",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Level on a maintenance dose"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "At steady state?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Too early",
+        "items": [
+         "Do not adjust",
+         "Repeat after 4 to 5 half-lives"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Sample timed correctly?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Timing error",
+        "items": [
+         "Record dose and sample times",
+         "Repeat with correct timing"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "In target range?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "ok",
+        "t": "Continue",
+        "items": [
+         "Match clinical response"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Find the cause",
+        "items": [
+         "Adherence, interactions",
+         "Renal or hepatic change"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 6,
+        "c": 2,
+        "k": "dx",
+        "t": "Adjust dose",
+        "items": [
+         "Proportional if linear",
+         "Small steps if nonlinear"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ],
+       [
+        "h",
+        "i"
+       ]
+      ],
+      "cite": [
+       3,
+       4,
+       8
+      ],
+      "caption": "Never adjust the dose on a level taken before steady state unless toxicity is suspected."
+     }
+    },
+    {
+     "h": "Pharmacist actions"
+    },
+    {
+     "ul": [
+      "Order levels with a time and a reason",
+      "Link a result to the dosing history before changing the dose",
+      "Re-check after dose change at the next steady state",
+      "For vancomycin, see [[vancomycin therapeutic drug monitoring|vancomycin therapeutic drug monitoring]]; for aminoglycosides, see [[aminoglycoside extended-interval TDM|aminoglycoside extended-interval tdm]]"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A drug with a half-life of 30 hours was started 2 days ago. A level is reported as sub-therapeutic. What is the best action?",
+      "options": [
+       "Double the dose at once",
+       "Do not adjust yet: steady state is not reached; repeat the level after about 6 days at the current dose, unless toxicity or failure is suspected",
+       "Stop the drug",
+       "Change to a different drug",
+       "Give a second loading dose"
+      ],
+      "a": 1,
+      "why": "Steady state takes 4 to 5 half-lives (about 5 to 6 days for a 30-hour half-life). A level at 2 days underestimates the final concentration {2, 4}.",
+      "cite": [
+       2,
+       4
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toxicity",
+   "title": "Accumulation and toxicity",
+   "blocks": [
+    {
+     "h": "Drugs and patients at risk {6, 7, 9}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Why it accumulates",
+       "Typical consequence"
+      ],
+      "rows": [
+       {
+        "label": "Lithium",
+        "cells": [
+         "Renal clearance falls with dehydration, NSAIDs, ACE inhibitors, thiazides",
+         "Tremor, ataxia, confusion, seizures {6}"
+        ]
+       },
+       {
+        "label": "Digoxin",
+        "cells": [
+         "Renal clearance and Vd fall in kidney failure",
+         "Nausea, arrhythmia, visual change"
+        ]
+       },
+       {
+        "label": "Gabapentin, pregabalin",
+        "cells": [
+         "Renal elimination",
+         "Sedation, myoclonus"
+        ]
+       },
+       {
+        "label": "Enoxaparin",
+        "cells": [
+         "Renal clearance; anti-Xa accumulates",
+         "Bleeding"
+        ]
+       },
+       {
+        "label": "Metformin",
+        "cells": [
+         "Reduced eGFR",
+         "Lactic acidosis in severe cases"
+        ]
+       },
+       {
+        "label": "Meperidine",
+        "cells": [
+         "Normeperidine accumulates in renal failure",
+         "Seizures"
+        ]
+       },
+       {
+        "label": "Morphine",
+        "cells": [
+         "Morphine-6-glucuronide accumulates in renal failure",
+         "Prolonged sedation, respiratory depression"
+        ]
+       },
+       {
+        "label": "Benzodiazepines (long-acting)",
+        "cells": [
+         "Older age, liver disease",
+         "Prolonged sedation, falls"
+        ]
+       },
+       {
+        "label": "Amiodarone",
+        "cells": [
+         "Very long half-life",
+         "Pulmonary, thyroid, liver, interactions {7}"
+        ]
+       },
+       {
+        "label": "Beta-lactams",
+        "cells": [
+         "Renal failure",
+         "Neurotoxicity"
+        ]
+       }
+      ],
+      "label": "Drug",
+      "cite": [
+       6,
+       7,
+       9
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "Dose by renal function with an estimate such as Cockcroft-Gault; see [[drug clearance|drug clearance]]",
+      "Review the whole list for drugs that reduce clearance of others",
+      "**Older adults:** lower clearance and changed Vd raise levels and prolong half-life; see [[pharmacokinetic changes in older adults|pharmacokinetic changes in older adults]]",
+      "**Children:** immature clearance in neonates; see [[pediatric pharmacokinetics|pediatric pharmacokinetics]]",
+      "**Critical illness:** both low and augmented clearance occur; monitor {10}"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags for accumulation"
+    },
+    {
+     "ul": [
+      "Acute kidney injury on a renally cleared drug",
+      "New sedation, confusion, tremor, myoclonus or seizures",
+      "Arrhythmia or heart block on digoxin",
+      "Bleeding on enoxaparin with a falling creatinine clearance",
+      "A high level in a patient who has just started a new interacting drug"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "First steps"
+    },
+    {
+     "ul": [
+      "Stop or hold the next dose of the suspected drug",
+      "Check creatinine, electrolytes and the time of the last dose",
+      "Send a level with the time of the last dose, and repeat if needed",
+      "Call poison center or toxicology; ICU if unstable",
+      "Antidote or enhanced elimination per drug and local protocol",
+      "Document dose history, interacting drugs and timings"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Suspected toxic accumulation",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "warn",
+        "t": "Toxic signs on a chronic drug"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Hold the drug",
+        "items": [
+         "ABCs, monitoring",
+         "Creatinine, electrolytes, level"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Renal or hepatic change?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Correct the cause",
+        "items": [
+         "Fluids, stop interacting drug",
+         "Adjust dose to clearance"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Antidote or dialysis indicated?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Specific treatment",
+        "items": [
+         "Antidote per protocol",
+         "Dialysis per toxicology advice"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Repeat levels",
+        "items": [
+         "Time from last dose",
+         "Re-start only at a lower dose"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ]
+      ],
+      "cite": [
+       6,
+       9
+      ],
+      "caption": "Side boxes are additions: continue to reassess and repeat levels."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "A random level interpreted as a trough",
+      "A level sent before steady state after a dose change",
+      "Restarting at the old dose after an AKI episode",
+      "Waiting for a level before holding a drug that is clearly toxic",
+      "Forgetting depot or extended-release products that keep releasing drug",
+      "Sampling from the arm with the infusion"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "In a toxic patient hold the next dose first and ask about the level second. For an extended-release product, repeat the level to see if it is still rising."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient on lithium 900 mg daily is admitted with vomiting, diarrhea and creatinine rising from 80 to 220 micromol/L. Lithium level is above range, with tremor and ataxia. What is the best next step?",
+      "options": [
+       "Continue lithium and recheck in 1 week",
+       "Hold lithium, give IV fluids as appropriate, and involve toxicology or nephrology",
+       "Give lithium with an ACE inhibitor",
+       "Double the dose",
+       "Add a thiazide"
+      ],
+      "a": 1,
+      "why": "Lithium is cleared by the kidney; dehydration and kidney injury raise levels. Hold the drug, restore volume and seek expert advice on enhanced elimination {6}.",
+      "cite": [
+       6
+      ]
+     },
+     "lv": [
+      "oncall",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and controversies",
+   "blocks": [
+    {
+     "h": "Key sources {1, 2, 3, 4, 8, 9}"
+    },
+    {
+     "ul": [
+      "Classic pharmacokinetic-pharmacodynamic principles for dosing {1}",
+      "Clarifying the terminal half-life and its limits {2}",
+      "Vancomycin consensus guideline: loading dose and AUC-guided monitoring {4}",
+      "ILAE guidance on antiepileptic drug monitoring covers phenytoin nonlinearity {8}",
+      "KDIGO conference on drug dosing in kidney disease {9}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Terminal versus effective half-life: the terminal half-life may overstate accumulation for multiphasic drugs {2}",
+      "Whether routine levels improve outcomes for many drugs",
+      "Role of beta-lactam TDM in critical illness {10}",
+      "Loading doses in renal impairment: the right balance between speed and safety"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "If an exam item says 'time to steady state', answer in half-lives. If it says 'average concentration', answer with dose rate and clearance. If it says 'how much accumulation', use the interval and half-life."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Time to steady state",
+        "About 4 to 5 half-lives"
+       ],
+       [
+        "Average steady-state concentration depends on",
+        "Dose rate and clearance (not half-life)"
+       ],
+       [
+        "Accumulation factor",
+        "R = 1 / (1 − e^(−kτ))"
+       ],
+       [
+        "τ equals half-life",
+        "R = 2"
+       ],
+       [
+        "Loading dose",
+        "Target × Vd / F"
+       ],
+       [
+        "Maintenance dose",
+        "CL × target × τ / F"
+       ],
+       [
+        "Double the dose of a linear drug",
+        "Css doubles after 4 to 5 half-lives"
+       ],
+       [
+        "Washout",
+        "About 5 half-lives"
+       ],
+       [
+        "Falling clearance",
+        "Longer half-life, slower rise, higher plateau"
+       ],
+       [
+        "Phenytoin, nonlinear",
+        "Small dose changes cause large level changes"
+       ],
+       [
+        "Wrong-time levels",
+        "Interpret only at steady state and with the right timing"
+       ],
+       [
+        "Long half-life",
+        "Missed dose tolerated; slow to wash out"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Steady state is reached after about 4 to 5 half-lives, independent of dose {2}",
+      "Css,avg = (F × dose / τ) / CL {1}",
+      "Accumulation factor R = 1 / (1 − e^(−kτ)) {2}",
+      "Loading dose depends on Vd; maintenance dose on CL {1}",
+      "Falling clearance lengthens half-life and raises the plateau {2}",
+      "Phenytoin shows saturable kinetics: change doses in small steps {8}",
+      "Draw levels at steady state and at the right time {4, 8}",
+      "Active metabolites prolong accumulation and washout {7}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Holford NH, Sheiner LB. Understanding the dose-effect relationship: clinical application of pharmacokinetic-pharmacodynamic models. *Clin Pharmacokinet*. 1981;6:429-453.",
+   "doi": "10.2165/00003088-198106060-00002",
+   "title": "Understanding the dose-effect relationship",
+   "source": "Clin Pharmacokinet · 1981"
+  },
+  {
+   "text": "Toutain PL, Bousquet-Melou A. Plasma terminal half-life. *J Vet Pharmacol Ther*. 2004;27:427-439.",
+   "doi": "10.1111/j.1365-2885.2004.00600.x",
+   "title": "Plasma terminal half-life",
+   "source": "J Vet Pharmacol Ther · 2004"
+  },
+  {
+   "text": "Toutain PL, Bousquet-Melou A. Plasma clearance. *J Vet Pharmacol Ther*. 2004;27:415-425.",
+   "doi": "10.1111/j.1365-2885.2004.00605.x",
+   "title": "Plasma clearance",
+   "source": "J Vet Pharmacol Ther · 2004"
+  },
+  {
+   "text": "Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious methicillin-resistant Staphylococcus aureus infections: a revised consensus guideline. *Am J Health Syst Pharm*. 2020;77:835-864.",
+   "doi": "10.1093/ajhp/zxaa036",
+   "title": "Therapeutic monitoring of vancomycin for serious MRSA infect",
+   "source": "Am J Health Syst Pharm · 2020"
+  },
+  {
+   "text": "Osterberg L, Blaschke T. Adherence to medication. *N Engl J Med*. 2005;353:487-497.",
+   "doi": "10.1056/NEJMra050100",
+   "title": "Adherence to medication",
+   "source": "N Engl J Med · 2005"
+  },
+  {
+   "text": "Gitlin M. Lithium side effects and toxicity: prevalence and management strategies. *Int J Bipolar Disord*. 2016;4:27.",
+   "doi": "10.1186/s40345-016-0068-y",
+   "title": "Lithium side effects and toxicity",
+   "source": "Int J Bipolar Disord · 2016"
+  },
+  {
+   "text": "Latini R, Tognoni G, Kates RE. Clinical pharmacokinetics of amiodarone. *Clin Pharmacokinet*. 1984;9:136-156.",
+   "doi": "10.2165/00003088-198409020-00002",
+   "title": "Clinical pharmacokinetics of amiodarone",
+   "source": "Clin Pharmacokinet · 1984"
+  },
+  {
+   "text": "Patsalos PN, Berry DJ, Bourgeois BF, et al. Antiepileptic drugs: best practice guidelines for therapeutic drug monitoring: a position paper by the subcommission on therapeutic drug monitoring, ILAE Commission on Therapeutic Strategies. *Epilepsia*. 2008;49:1239-1276.",
+   "doi": "10.1111/j.1528-1167.2008.01561.x",
+   "title": "Antiepileptic drugs: best practice guidelines for therapeuti",
+   "source": "Epilepsia · 2008"
+  },
+  {
+   "text": "Matzke GR, Aronoff GR, Atkinson AJ, et al. Drug dosing consideration in patients with acute and chronic kidney disease: a clinical update from Kidney Disease: Improving Global Outcomes (KDIGO). *Kidney Int*. 2011;80:1122-1137.",
+   "doi": "10.1038/ki.2011.322",
+   "title": "Drug dosing consideration in patients with acute and chronic",
+   "source": "Kidney Int · 2011"
+  },
+  {
+   "text": "Udy AA, Roberts JA, Boots RJ, Paterson DL, Lipman J. Augmented renal clearance: implications for antibacterial dosing in the critically ill. *Clin Pharmacokinet*. 2010;49:1-16.",
+   "doi": "10.2165/11318140-000000000-00000",
+   "title": "Augmented renal clearance",
+   "source": "Clin Pharmacokinet · 2010"
+  },
+  {
+   "text": "Ansell J, Hirsh J, Hylek E, et al. Pharmacology and management of the vitamin K antagonists: American College of Chest Physicians evidence-based clinical practice guidelines (8th edition). *Chest*. 2008;133:160S-198S.",
+   "doi": "10.1378/chest.08-0670",
+   "title": "Pharmacology and management of the vitamin K antagonists",
+   "source": "Chest · 2008"
+  }
+ ],
+ "glossary": {
+  "steady state": [
+   "Steady state",
+   "Dose given per interval equals drug eliminated per interval.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "accumulation factor": [
+   "Accumulation factor",
+   "Ratio of steady-state to first-dose concentration, R = 1 / (1 − e^(−kτ)).",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "half-life": [
+   "Half-life",
+   "Time for concentration to fall by half.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "elimination half-life and rate constant": [
+   "Elimination half-life and rate constant",
+   "Core concepts linking k and t½.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "drug clearance": [
+   "Drug clearance",
+   "Volume of plasma cleared per unit time; sets Css.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "volume of distribution": [
+   "Volume of distribution",
+   "Apparent volume linking dose and concentration; sets the loading dose.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "loading dose": [
+   "Loading dose",
+   "Larger initial dose to reach target concentration quickly.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "maintenance dose": [
+   "Maintenance dose",
+   "Dose that replaces the drug eliminated per interval.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "trough": [
+   "Trough",
+   "Lowest concentration, just before the next dose.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "michaelis-menten kinetics": [
+   "Michaelis-Menten kinetics",
+   "Saturable elimination with a maximum rate (Vmax) and constant Km.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "therapeutic drug monitoring": [
+   "Therapeutic drug monitoring",
+   "Using drug levels to individualize dosing.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "washout": [
+   "Washout",
+   "Time for a drug to be eliminated after stopping, about 5 half-lives.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "bioavailability": [
+   "Bioavailability",
+   "Fraction of a dose reaching the systemic circulation.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "active metabolite": [
+   "Active metabolite",
+   "Metabolite with its own effect and half-life.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "augmented renal clearance": [
+   "Augmented renal clearance",
+   "Enhanced renal elimination in some critically ill patients.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "vancomycin therapeutic drug monitoring": [
+   "Vancomycin therapeutic drug monitoring",
+   "AUC-guided dosing and levels.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "aminoglycoside extended-interval tdm": [
+   "Aminoglycoside extended-interval TDM",
+   "Once-daily aminoglycoside dosing with levels.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "pharmacokinetic changes in older adults": [
+   "Pharmacokinetic changes in older adults",
+   "Age-related changes in clearance and distribution.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "pediatric pharmacokinetics": [
+   "Pediatric pharmacokinetics",
+   "Developmental changes in clearance and distribution.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "lithium toxicity": [
+   "Lithium toxicity",
+   "Accumulation with reduced renal clearance.",
+   "Pharmacy › Toxicology and antidotes"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

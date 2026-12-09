@@ -1,0 +1,1524 @@
+{
+ "title": "Hypothesis testing and p-values",
+ "category": [
+  "Pharmacy",
+  "Biostatistics and pharmacoeconomics"
+ ],
+ "updated": "2026-12-08",
+ "aliases": [
+  "p-value",
+  "p value",
+  "null hypothesis",
+  "statistical significance",
+  "alpha",
+  "power",
+  "type I error",
+  "type II error",
+  "NNT"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A hypothesis test asks one question: if there were truly no effect, how surprising would these data be? The answer is the p-value."
+    },
+    {
+     "p": "A small p-value says the data fit poorly with the null hypothesis. It does not give the chance that the drug works, the size of the effect or its clinical value."
+    },
+    {
+     "p": "Read p-values together with the confidence interval, the effect size, the outcome type, the study design and the number of comparisons made."
+    },
+    {
+     "p": "Pharmacist focus: judge trial claims, check absolute risk and NNT, spot multiplicity and non-inferiority tricks, and explain results in plain words."
+    },
+    {
+     "mindmap": {
+      "root": "Hypothesis testing",
+      "nodes": [
+       {
+        "t": "Core ideas",
+        "s": "definitions",
+        "c": [
+         "Null and alternative",
+         "p-value and alpha"
+        ]
+       },
+       {
+        "t": "How a test works",
+        "s": "logic",
+        "c": [
+         "State, compute, decide",
+         "Worked z-test example"
+        ]
+       },
+       {
+        "t": "Choosing a test",
+        "s": "choice",
+        "c": [
+         "Data type and groups",
+         "Parametric vs not"
+        ]
+       },
+       {
+        "t": "Errors and power",
+        "s": "errors",
+        "c": [
+         "Type I and II",
+         "Sample size"
+        ]
+       },
+       {
+        "t": "Reading results",
+        "s": "interpret",
+        "c": [
+         "CI beats p alone",
+         "Absolute vs relative risk"
+        ]
+       },
+       {
+        "t": "Multiple tests",
+        "s": "multiplicity",
+        "c": [
+         "Bonferroni, FDR",
+         "Subgroups"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "p-hacking",
+         "Non-inferiority"
+        ]
+       },
+       {
+        "t": "In practice",
+        "s": "practice",
+        "c": [
+         "Journal club steps",
+         "Formulary decisions"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "ASA statement",
+         "Fragility"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Core definitions",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Meaning"
+      ],
+      "rows": [
+       {
+        "label": "Null hypothesis (H0)",
+        "cells": [
+         "No difference or no effect; the starting assumption"
+        ]
+       },
+       {
+        "label": "Alternative hypothesis (H1)",
+        "cells": [
+         "There is a difference (two-sided) or a difference in one direction (one-sided)"
+        ]
+       },
+       {
+        "label": "Test statistic",
+        "cells": [
+         "Number built from the data (for example t, z, chi-square) that measures how far the data are from H0"
+        ]
+       },
+       {
+        "label": "p-value",
+        "cells": [
+         "Probability of data at least this extreme if H0 and the model assumptions are true"
+        ]
+       },
+       {
+        "label": "Significance level (alpha)",
+        "cells": [
+         "Pre-set cutoff for rejecting H0; usually 0.05"
+        ]
+       },
+       {
+        "label": "Type I error",
+        "cells": [
+         "Rejecting a true H0 (false positive); probability equals alpha"
+        ]
+       },
+       {
+        "label": "Type II error",
+        "cells": [
+         "Failing to reject a false H0 (false negative); probability is beta"
+        ]
+       },
+       {
+        "label": "Power",
+        "cells": [
+         "1 − beta; chance of detecting a real effect of a given size; often set at 80% or 90%"
+        ]
+       },
+       {
+        "label": "Confidence interval (CI)",
+        "cells": [
+         "Range of effect sizes compatible with the data at the chosen confidence level"
+        ]
+       },
+       {
+        "label": "Effect size",
+        "cells": [
+         "Magnitude of the difference (mean difference, risk difference, hazard ratio)"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       3,
+       8,
+       9
+      ],
+      "label": "Term"
+     }
+    },
+    {
+     "h": "What a p-value is not",
+     "cite": [
+      1,
+      3
+     ]
+    },
+    {
+     "ul": [
+      "**Not** the probability that H0 is true",
+      "**Not** the probability that the result happened by chance alone",
+      "**Not** the size or importance of the effect",
+      "**Not** a measure of study quality",
+      "**Not** a proof of no effect when p is large",
+      "**Depends on** sample size, variability and the model assumptions"
+     ]
+    },
+    {
+     "h": "Six principles from the American Statistical Association",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "ul": [
+      "p-values show how incompatible the data are with a stated model",
+      "p-values do not give the probability that a hypothesis is true",
+      "Conclusions should not rest only on whether p passes a threshold",
+      "Proper inference needs full reporting and transparency",
+      "A p-value does not measure effect size or importance",
+      "By itself, a p-value is not a good measure of evidence"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Think of the p-value as ==a surprise meter== for the null hypothesis. Small p means the data would be unusual if there were no effect. It never tells you how big or how useful the effect is."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logic",
+   "title": "How a hypothesis test works",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Steps of a hypothesis test",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Clinical question"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "State H0, H1 and alpha",
+        "items": [
+         "Choose one or two sided",
+         "Set before the study"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Choose the test",
+        "items": [
+         "Data type, groups, distribution"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Compute test statistic and p",
+        "items": [
+         "Use software or tables"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "p below alpha?"
+       },
+       {
+        "id": "f",
+        "r": 6,
+        "c": 1,
+        "k": "dx",
+        "t": "Reject H0",
+        "items": [
+         "Statistically significant",
+         "Then judge size and relevance"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 6,
+        "c": 3,
+        "k": "ok",
+        "t": "Fail to reject H0",
+        "items": [
+         "Not proof of no effect",
+         "Check CI and power"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ]
+      ],
+      "cite": [
+       1,
+       3
+      ]
+     }
+    },
+    {
+     "h": "Worked example: two-sample z-test",
+     "cite": [
+      8
+     ]
+    },
+    {
+     "p": "Drug A lowers systolic blood pressure by 3 mmHg more than drug B in a trial with 100 patients per group. The standard deviation in both groups is 12 mmHg."
+    },
+    {
+     "table": {
+      "cols": [
+       "Calculation",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Difference in means",
+        "cells": [
+         "8 − 5",
+         "3 mmHg"
+        ]
+       },
+       {
+        "label": "Standard error",
+        "cells": [
+         "√(12²/100 + 12²/100) = 12 × √0.02",
+         "1.70 mmHg"
+        ]
+       },
+       {
+        "label": "Test statistic",
+        "cells": [
+         "3 ÷ 1.70",
+         "z = 1.77"
+        ]
+       },
+       {
+        "label": "Two-sided p-value",
+        "cells": [
+         "Area in both tails beyond 1.77",
+         "about 0.077"
+        ]
+       },
+       {
+        "label": "95% CI for the difference",
+        "cells": [
+         "3 ± 1.96 × 1.70",
+         "−0.3 to 6.3 mmHg"
+        ]
+       },
+       {
+        "label": "Decision at alpha 0.05",
+        "cells": [
+         "p above 0.05; CI includes 0",
+         "Fail to reject H0"
+        ]
+       }
+      ],
+      "cite": [
+       8
+      ],
+      "label": "Step"
+     }
+    },
+    {
+     "ul": [
+      "**Interpretation:** the data are compatible with no effect and with a benefit up to about 6 mmHg",
+      "**Not** proof that the drugs are equal",
+      "**Larger trial:** the same 3 mmHg with 400 per group gives SE 0.85, z = 3.5, p below 0.001",
+      "**Lesson:** sample size drives p; effect size does not change"
+     ]
+    },
+    {
+     "h": "One-sided and two-sided tests",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "ul": [
+      "**Two-sided:** detects a difference in either direction; the default",
+      "**One-sided:** detects one direction only; its p is half the two-sided p when the direction was predicted",
+      "**Use one-sided** only when stated in advance and a difference in the other direction would be irrelevant",
+      "**Non-inferiority trials:** use a one-sided test with alpha 0.025 {10}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choice",
+   "title": "Choosing the right test",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Choosing a statistical test",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "What is the outcome?"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 1,
+        "k": "q",
+        "t": "Continuous (mean-type)?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "q",
+        "t": "Categorical or time-to-event?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Normal data, 2 groups",
+        "items": [
+         "t-test (paired if matched)",
+         "3 or more groups: ANOVA"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Skewed or small samples",
+        "items": [
+         "Mann-Whitney or Wilcoxon",
+         "Kruskal-Wallis for 3+"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Proportions",
+        "items": [
+         "Chi-square",
+         "Fisher exact if counts small"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Time to event",
+        "items": [
+         "Log-rank test",
+         "Cox regression"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Association",
+        "items": [
+         "Pearson (normal), Spearman (not)",
+         "Regression"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "a",
+        "c"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Not normal"
+       ],
+       [
+        "c",
+        "f",
+        "Proportions"
+       ],
+       [
+        "c",
+        "g",
+        "Survival"
+       ]
+      ],
+      "cite": [
+       1,
+       8
+      ],
+      "caption": "Match the test to data type, number of groups, pairing and distribution."
+     }
+    },
+    {
+     "table": {
+      "cols": [
+       "Data",
+       "Test"
+      ],
+      "rows": [
+       {
+        "label": "Two independent means, normal",
+        "cells": [
+         "Continuous",
+         "Unpaired t-test"
+        ]
+       },
+       {
+        "label": "Before and after in the same patients",
+        "cells": [
+         "Continuous, paired",
+         "Paired t-test (or Wilcoxon signed-rank)"
+        ]
+       },
+       {
+        "label": "Three or more means",
+        "cells": [
+         "Continuous",
+         "ANOVA (Kruskal-Wallis if not normal)"
+        ]
+       },
+       {
+        "label": "Two groups, skewed data",
+        "cells": [
+         "Continuous or ordinal",
+         "Mann-Whitney U"
+        ]
+       },
+       {
+        "label": "Two proportions",
+        "cells": [
+         "Categorical",
+         "Chi-square (Fisher exact if expected count below 5)"
+        ]
+       },
+       {
+        "label": "Paired proportions",
+        "cells": [
+         "Categorical, paired",
+         "McNemar"
+        ]
+       },
+       {
+        "label": "Survival curves",
+        "cells": [
+         "Time to event",
+         "Log-rank; Cox model for adjustment"
+        ]
+       },
+       {
+        "label": "Relationship of two variables",
+        "cells": [
+         "Continuous",
+         "Pearson or Spearman correlation; regression"
+        ]
+       },
+       {
+        "label": "Adjust for confounders",
+        "cells": [
+         "Any",
+         "Multivariable regression"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       8
+      ],
+      "label": "Question"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Check the assumptions before trusting a p-value: independence of observations, distribution, and expected counts. A wrong test can give a wrong p."
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "errors",
+   "title": "Errors, power and sample size",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Reject H0",
+       "Fail to reject H0"
+      ],
+      "rows": [
+       {
+        "label": "H0 true (no real effect)",
+        "cells": [
+         "Type I error (alpha)",
+         "Correct"
+        ]
+       },
+       {
+        "label": "H0 false (real effect)",
+        "cells": [
+         "Correct (power = 1 − beta)",
+         "Type II error (beta)"
+        ]
+       }
+      ],
+      "cite": [
+       3,
+       13
+      ],
+      "label": "Reality"
+     }
+    },
+    {
+     "ul": [
+      "**Alpha** is set by the investigator; 0.05 is a convention, not a law",
+      "**Beta** is usually 0.10 to 0.20 (power 80% to 90%)",
+      "**Power rises with** larger sample size, larger effect, lower variability and higher alpha",
+      "**Post-hoc power** from the observed result adds nothing beyond the p-value {13}",
+      "**Underpowered trials:** a non-significant result is uninformative"
+     ]
+    },
+    {
+     "h": "Sample size for two means",
+     "cite": [
+      8
+     ]
+    },
+    {
+     "ul": [
+      "**Formula (per group, two-sided alpha 0.05, power 80%):** n = 2 (1.96 + 0.84)² σ² ÷ Δ², about 15.7 σ² ÷ Δ²",
+      "**Power 90%:** replace 0.84 with 1.28",
+      "**Example:** detect Δ = 5 mmHg with σ = 12 mmHg",
+      [
+       "n = 15.7 × 144 ÷ 25 = 90.4",
+       "About 91 per group; add dropouts"
+      ],
+      "**Halving the detectable difference** quadruples the sample size"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "The difference to detect must be ==clinically meaningful and set before the trial==. Setting it after seeing data is bias, not planning."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interpret",
+   "title": "Interpreting results",
+   "blocks": [
+    {
+     "h": "Always read the CI",
+     "cite": [
+      8,
+      3
+     ]
+    },
+    {
+     "ul": [
+      "**CI excludes the null value** (0 for differences, 1 for ratios) → p below 0.05 at 95%",
+      "**Width of the CI** shows precision",
+      "**Whole CI on the benefit side and above the minimal important difference:** convincing",
+      "**CI crosses the null:** the data are compatible with no effect and with benefit or harm; not proof of no effect {6}",
+      "**Report estimate plus CI** rather than only p"
+     ]
+    },
+    {
+     "h": "Statistical vs clinical significance",
+     "cite": [
+      9
+     ]
+    },
+    {
+     "ul": [
+      "**Large trial, tiny effect:** significant but irrelevant",
+      "**Small trial, large effect:** not significant but possibly important",
+      "**Compare with the minimal clinically important difference**",
+      "**Surrogate outcomes** (labs) may not predict patient benefit"
+     ]
+    },
+    {
+     "h": "Relative vs absolute effect",
+     "cite": [
+      15
+     ]
+    },
+    {
+     "ul": [
+      "**Relative risk (RR)** = risk in treated ÷ risk in control",
+      "**Relative risk reduction (RRR)** = 1 − RR",
+      "**Absolute risk reduction (ARR)** = control risk − treated risk",
+      "**NNT** = 1 ÷ ARR (round up)",
+      "**NNH** = 1 ÷ absolute risk increase",
+      "**Always ask** for the baseline risk"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Treated event rate",
+       "RR",
+       "RRR",
+       "ARR",
+       "NNT"
+      ],
+      "rows": [
+       {
+        "label": "10%",
+        "cells": [
+         "7%",
+         "0.70",
+         "30%",
+         "3%",
+         "34"
+        ]
+       },
+       {
+        "label": "1%",
+        "cells": [
+         "0.7%",
+         "0.70",
+         "30%",
+         "0.3%",
+         "334"
+        ]
+       },
+       {
+        "label": "40%",
+        "cells": [
+         "28%",
+         "0.70",
+         "30%",
+         "12%",
+         "9"
+        ]
+       }
+      ],
+      "cite": [
+       15
+      ],
+      "label": "Scenario"
+     }
+    },
+    {
+     "p": "The same 30% relative reduction can be worth treating 9 people or 334. This is why absolute risk matters."
+    }
+   ]
+  },
+  {
+   "id": "multiplicity",
+   "title": "Multiple testing and subgroups",
+   "blocks": [
+    {
+     "ul": [
+      "**The problem:** each test at alpha 0.05 has a 5% false-positive chance",
+      "**Family-wise error:** with 20 independent tests, the chance of at least one false positive is about 64%",
+      "**Bonferroni:** divide alpha by the number of tests; 5 tests → 0.01 each {16}",
+      "**Holm:** step-down method, less conservative than Bonferroni",
+      "**False discovery rate (Benjamini-Hochberg):** controls the expected share of false positives among findings {14}",
+      "**Pre-specify** one primary outcome",
+      "**Hierarchical testing:** test secondary outcomes only if the primary one succeeds",
+      "**Subgroups:** use an interaction test; do not compare p-values across subgroups",
+      "**Interim analyses:** stricter thresholds (alpha spending) when looking early"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Twenty subgroup analyses will give one \"significant\" finding by chance. Treat unplanned subgroup results as hypotheses, not conclusions."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls and special designs",
+   "blocks": [
+    {
+     "h": "Common misuses",
+     "cite": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "ul": [
+      "**p-hacking:** trying analyses until p is below 0.05",
+      "**Selective reporting** of outcomes that \"worked\"",
+      "**\"Trend toward significance\"** for p = 0.06",
+      "**Equating p = 0.049 and 0.051** with opposite truths",
+      "**Treating non-significance as equivalence** {6}",
+      "**Confusing statistical and clinical significance**",
+      "**Low prior probability:** many \"positive\" findings are false positives {4}"
+     ]
+    },
+    {
+     "h": "Non-inferiority and equivalence",
+     "cite": [
+      10
+     ]
+    },
+    {
+     "ul": [
+      "**Goal:** show the new drug is not worse than the standard by more than a margin",
+      "**Margin** is pre-set and justified clinically",
+      "**Test:** one-sided, alpha 0.025; check that the CI upper bound stays within the margin",
+      "**Per-protocol analysis** is also important, since ITT can bias towards non-inferiority",
+      "**Risks:** wide margins, poor adherence, no active-control effect"
+     ]
+    },
+    {
+     "h": "Robustness",
+     "cite": [
+      11
+     ]
+    },
+    {
+     "ul": [
+      "**Fragility index:** number of patients whose outcome would have to change to make p exceed 0.05",
+      "**Small index** means the result is fragile",
+      "**Look at** losses to follow-up compared with the fragility index"
+     ]
+    },
+    {
+     "h": "Alternative thresholds",
+     "cite": [
+      12,
+      2
+     ]
+    },
+    {
+     "ul": [
+      "**Redefine significance (alpha 0.005)** has been proposed for new discoveries {12}",
+      "**ASA 2019** advises moving beyond rigid significance labels {2}",
+      "**Bayesian and estimation methods** are other options"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Applying this in pharmacy practice",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Quick appraisal of a drug trial claim",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Trial says \"significant\""
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Primary, patient-important outcome?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "warn",
+        "t": "Surrogate or secondary outcome",
+        "items": [
+         "Interpret with caution"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Check size and CI",
+        "items": [
+         "Absolute risk, NNT, CI"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "q",
+        "t": "Prespecified and adjusted for multiplicity?"
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Likely reliable",
+        "items": [
+         "Apply to your patient",
+         "Weigh harms and cost"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "Exploratory",
+        "items": [
+         "Hypothesis generating only"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ]
+      ],
+      "cite": [
+       1,
+       7
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Journal club steps**",
+      [
+       "Question and population (PICO)",
+       "Randomization and blinding",
+       "Primary outcome and analysis (ITT)",
+       "Effect with CI and absolute numbers",
+       "Harms and follow-up",
+       "Funding and conflicts"
+      ],
+      "**Reporting standard:** CONSORT for trials {7}",
+      "**P&T committee:** ask for absolute risk, NNT, NNH, cost per outcome",
+      "**Drug-use evaluation:** use chi-square or t-tests to compare practice with a standard",
+      "**Counselling:** translate to plain language (\"about 1 in 34 people avoid an event\")"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "When a clinician asks at 3 am whether a trial \"proves\" a drug works, check three things in 60 seconds: patient-important outcome, absolute effect with CI, and whether it is a primary prespecified result."
+     },
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key papers and guidance",
+   "blocks": [
+    {
+     "h": "Guidance and landmark papers",
+     "cite": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      10,
+      11
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Main message"
+      ],
+      "rows": [
+       {
+        "label": "ASA statement on p-values 2016 {1}",
+        "cells": [
+         "Six principles; p-values are not enough alone"
+        ]
+       },
+       {
+        "label": "Moving beyond p < 0.05 {2}",
+        "cells": [
+         "Stop using \"significant\" as a verdict"
+        ]
+       },
+       {
+        "label": "Greenland et al. {3}",
+        "cells": [
+         "Detailed guide to misinterpretations of p-values, CIs and power"
+        ]
+       },
+       {
+        "label": "Ioannidis {4}",
+        "cells": [
+         "Most claimed findings can be false when power is low and bias is high"
+        ]
+       },
+       {
+        "label": "CONSORT 2010 {7}",
+        "cells": [
+         "Reporting checklist for randomized trials"
+        ]
+       },
+       {
+        "label": "Non-inferiority reporting {10}",
+        "cells": [
+         "Margin, analysis populations and CI interpretation"
+        ]
+       },
+       {
+        "label": "Fragility index {11}",
+        "cells": [
+         "Many trial conclusions depend on a few events"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       4,
+       7,
+       10,
+       11
+      ],
+      "label": "Source"
+     }
+    },
+    {
+     "h": "Controversies",
+     "cite": [
+      2,
+      12
+     ]
+    },
+    {
+     "ul": [
+      "Should \"statistical significance\" be retired?",
+      "Is alpha 0.005 better than 0.05?",
+      "Bayesian methods for trial interpretation",
+      "How to judge non-inferiority margins",
+      "Value of the fragility index"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "p = 0.03 for a 1 mmHg BP drop",
+        "Statistically significant, clinically trivial"
+       ],
+       [
+        "Trial shows RR 0.80, CI 0.60 to 1.07",
+        "Not significant; compatible with benefit or no effect"
+       ],
+       [
+        "Control risk 10%, treated 7%",
+        "ARR 3%, RRR 30%, NNT 34"
+       ],
+       [
+        "Same RR 0.70 but control risk 1%",
+        "NNT 334"
+       ],
+       [
+        "Two means, normal, independent",
+        "Unpaired t-test"
+       ],
+       [
+        "Same patients before and after",
+        "Paired t-test"
+       ],
+       [
+        "Three groups, normal",
+        "ANOVA"
+       ],
+       [
+        "Small counts in a 2 × 2 table",
+        "Fisher exact test"
+       ],
+       [
+        "Survival curves compared",
+        "Log-rank test"
+       ],
+       [
+        "Five outcomes tested",
+        "Bonferroni alpha 0.01 each"
+       ],
+       [
+        "20 subgroup analyses, one p = 0.04",
+        "Likely a chance finding"
+       ],
+       [
+        "Non-inferiority CI upper bound exceeds the margin",
+        "Non-inferiority not shown"
+       ]
+      ],
+      "cite": [
+       1,
+       3,
+       15
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "p-value = probability of data at least this extreme if H0 is true",
+      "Alpha is the Type I error rate; beta the Type II error rate; power = 1 − beta",
+      "CI that excludes 0 (difference) or 1 (ratio) matches p below 0.05",
+      "Failing to reject H0 does not prove no difference",
+      "NNT = 1 ÷ ARR; round up",
+      "Sample size rises with smaller effect, larger SD, higher power, smaller alpha",
+      "Bonferroni: alpha ÷ number of tests",
+      "Chi-square for proportions; Fisher exact when expected cell count is below 5",
+      "Mann-Whitney U for two independent non-normal groups; Wilcoxon signed-rank for paired",
+      "Non-inferiority trials use a pre-set margin and one-sided alpha 0.025",
+      "Statistical significance is not clinical significance"
+     ],
+     "lv": [
+      "board",
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A trial reports that new drug lowers systolic BP by 1.5 mmHg versus placebo (p = 0.001) in 12,000 patients. What is the best interpretation?",
+      "options": [
+       "The drug is highly effective",
+       "The result is statistically significant but of doubtful clinical importance",
+       "The result is false",
+       "There is a 99.9% probability the drug works",
+       "The trial is underpowered"
+      ],
+      "a": 1,
+      "why": "A very large sample can make a tiny effect significant. The effect size (1.5 mmHg) is small compared with a clinically meaningful change.",
+      "cite": [
+       1,
+       9
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A study reports a risk ratio of 0.75 (95% CI 0.55 to 1.02) for hospitalization. What does this show?",
+      "options": [
+       "The drug is proven ineffective",
+       "The result is statistically significant",
+       "The data are compatible with benefit and with no effect; p is above 0.05",
+       "The CI proves harm",
+       "The drug definitely reduces hospitalization"
+      ],
+      "a": 2,
+      "why": "The CI crosses 1, so p is above 0.05. This is not proof of no effect; the estimate favors benefit but is imprecise.",
+      "cite": [
+       6,
+       8
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "In a trial, the control event rate is 8% and the treated rate is 6%. What is the NNT?",
+      "options": [
+       "25",
+       "50",
+       "12",
+       "100",
+       "4"
+      ],
+      "a": 1,
+      "why": "ARR = 8% − 6% = 2% = 0.02. NNT = 1 ÷ 0.02 = 50.",
+      "cite": [
+       15
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Researchers test 10 secondary outcomes with alpha 0.05 each and report one with p = 0.03 as a success. What is the main problem?",
+      "options": [
+       "Type II error",
+       "Multiple comparisons inflate the chance of a false positive",
+       "Wrong test for categorical data",
+       "Low power",
+       "Selection bias only"
+      ],
+      "a": 1,
+      "why": "With 10 tests, the chance of at least one false positive is about 40%. A Bonferroni threshold would be 0.005. The finding is exploratory.",
+      "cite": [
+       16,
+       14
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Wasserstein RL, Lazar NA. The ASA Statement on p -Values: Context, Process, and Purpose. *The American Statistician*. 2016;70(2):129-133.",
+   "doi": "10.1080/00031305.2016.1154108",
+   "title": "ASA statement on p-values",
+   "source": "The American Statistician · 2016"
+  },
+  {
+   "text": "Wasserstein RL, Schirm AL, Lazar NA. Moving to a World Beyond “ p < 0.05”. *The American Statistician*. 2019;73(sup1):1-19.",
+   "doi": "10.1080/00031305.2019.1583913",
+   "title": "Moving beyond p < 0.05",
+   "source": "The American Statistician · 2019"
+  },
+  {
+   "text": "Greenland S, Senn SJ, Rothman KJ, Carlin JB, Poole C, Goodman SN, et al. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. *European Journal of Epidemiology*. 2016;31(4):337-350.",
+   "doi": "10.1007/s10654-016-0149-3",
+   "title": "Guide to misinterpretations of P values",
+   "source": "European Journal of Epidemiology · 2016"
+  },
+  {
+   "text": "Ioannidis JPA. Why Most Published Research Findings Are False. *PLoS Medicine*. 2005;2(8):e124.",
+   "doi": "10.1371/journal.pmed.0020124",
+   "title": "Why most published findings are false",
+   "source": "PLoS Medicine · 2005"
+  },
+  {
+   "text": "Sterne JAC. Sifting the evidence---what's wrong with significance tests? Another comment on the role of statistical methods. *BMJ*. 2001;322(7280):226-231.",
+   "doi": "10.1136/bmj.322.7280.226",
+   "title": "What is wrong with significance tests",
+   "source": "BMJ · 2001"
+  },
+  {
+   "text": "Altman DG, Bland JM. Statistics notes: Absence of evidence is not evidence of absence. *BMJ*. 1995;311(7003):485.",
+   "doi": "10.1136/bmj.311.7003.485",
+   "title": "Absence of evidence",
+   "source": "BMJ · 1995"
+  },
+  {
+   "text": "Schulz KF, Altman DG, Moher D, . CONSORT 2010 Statement: updated guidelines for reporting parallel group randomised trials. *BMJ*. 2010;340(mar23 1):c332-c332.",
+   "doi": "10.1136/bmj.c332",
+   "title": "CONSORT 2010",
+   "source": "BMJ · 2010"
+  },
+  {
+   "text": "Gardner MJ, Altman DG. Confidence intervals rather than P values: estimation rather than hypothesis testing. *BMJ*. 1986;292(6522):746-750.",
+   "doi": "10.1136/bmj.292.6522.746",
+   "title": "Confidence intervals rather than P values",
+   "source": "BMJ · 1986"
+  },
+  {
+   "text": "Sullivan GM, Feinn R. Using Effect Size—or Why the P Value Is Not Enough. *Journal of Graduate Medical Education*. 2012;4(3):279-282.",
+   "doi": "10.4300/JGME-D-12-00156.1",
+   "title": "Effect size and P value",
+   "source": "Journal of Graduate Medical Education · 2012"
+  },
+  {
+   "text": "Piaggio G, Elbourne DR, Pocock SJ, Evans SJW, Altman DG, CONSORT Group ft. Reporting of Noninferiority and Equivalence Randomized Trials. *JAMA*. 2012;308(24):2594.",
+   "doi": "10.1001/jama.2012.87802",
+   "title": "Noninferiority trial reporting",
+   "source": "JAMA · 2012"
+  },
+  {
+   "text": "Walsh M, Srinathan SK, McAuley DF, Mrkobrada M, Levine O, Ribic C, et al. The statistical significance of randomized controlled trial results is frequently fragile: a case for a Fragility Index. *Journal of Clinical Epidemiology*. 2014;67(6):622-628.",
+   "doi": "10.1016/j.jclinepi.2013.10.019",
+   "title": "Fragility of RCT results",
+   "source": "Journal of Clinical Epidemiology · 2014"
+  },
+  {
+   "text": "Benjamin DJ, Berger JO, Johannesson M, Nosek BA, Wagenmakers EJ, Berk R, et al. Redefine statistical significance. *Nature Human Behaviour*. 2017;2(1):6-10.",
+   "doi": "10.1038/s41562-017-0189-z",
+   "title": "Redefine statistical significance",
+   "source": "Nature Human Behaviour · 2017"
+  },
+  {
+   "text": "Hoenig JM, Heisey DM. The Abuse of Power. *The American Statistician*. 2001;55(1):19-24.",
+   "doi": "10.1198/000313001300339897",
+   "title": "The abuse of power",
+   "source": "The American Statistician · 2001"
+  },
+  {
+   "text": "Benjamini Y, Hochberg Y. Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing. *Journal of the Royal Statistical Society Series B: Statistical Methodology*. 1995;57(1):289-300.",
+   "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+   "title": "False discovery rate",
+   "source": "Journal of the Royal Statistical Society Series B: Statistical Methodology · 1995"
+  },
+  {
+   "text": "Laupacis A, Sackett DL, Roberts RS. An Assessment of Clinically Useful Measures of the Consequences of Treatment. *New England Journal of Medicine*. 1988;318(26):1728-1733.",
+   "doi": "10.1056/NEJM198806303182605",
+   "title": "NNT and clinically useful measures",
+   "source": "New England Journal of Medicine · 1988"
+  },
+  {
+   "text": "Bland JM, Altman DG. Multiple significance tests: the Bonferroni method. *BMJ*. 1995;310(6973):170.",
+   "doi": "10.1136/bmj.310.6973.170",
+   "title": "Bonferroni method",
+   "source": "BMJ · 1995"
+  }
+ ],
+ "glossary": {
+  "null hypothesis": [
+   "Null hypothesis",
+   "Starting assumption of no difference or no effect.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "p-value": [
+   "p-value",
+   "Probability of data at least as extreme as observed, if the null hypothesis and model are true.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "alpha": [
+   "Significance level (alpha)",
+   "Pre-set threshold for rejecting the null; also the Type I error rate.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "type i error": [
+   "Type I error",
+   "Rejecting a true null hypothesis (false positive).",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "type ii error": [
+   "Type II error",
+   "Failing to reject a false null hypothesis (false negative).",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "power": [
+   "Statistical power",
+   "Probability of detecting a true effect of a given size; 1 minus beta.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "confidence interval": [
+   "Confidence interval",
+   "Range of effect values compatible with the data at a stated level, usually 95%.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "effect size": [
+   "Effect size",
+   "Magnitude of a difference or association, independent of sample size.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "nnt": [
+   "Number needed to treat",
+   "Number of patients to treat to prevent one event; 1 divided by ARR.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "arr": [
+   "Absolute risk reduction",
+   "Control event rate minus treated event rate.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "rrr": [
+   "Relative risk reduction",
+   "One minus the risk ratio; proportional drop in risk.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "bonferroni": [
+   "Bonferroni correction",
+   "Divides alpha by the number of tests to control family-wise error.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "false discovery rate": [
+   "False discovery rate",
+   "Expected proportion of false positives among rejected nulls.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "non-inferiority": [
+   "Non-inferiority trial",
+   "Trial designed to show a new treatment is not worse than standard by more than a set margin.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "intention-to-treat": [
+   "Intention-to-treat analysis",
+   "Analysis of patients in the groups they were randomized to.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "fragility index": [
+   "Fragility index",
+   "Number of event changes needed to turn a significant result non-significant.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "descriptive statistics": [
+   "Descriptive statistics",
+   "Summaries of data such as mean and standard deviation; see the descriptive statistics page.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "consort": [
+   "CONSORT",
+   "Reporting guideline for randomized trials.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "minimal clinically important difference": [
+   "Minimal clinically important difference",
+   "Smallest change patients or clinicians consider meaningful.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

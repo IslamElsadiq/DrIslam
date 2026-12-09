@@ -1,0 +1,1422 @@
+{
+ "title": "Loading and maintenance doses",
+ "category": [
+  "Pharmacy",
+  "Pharmacokinetics and TDM"
+ ],
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A ==loading dose== is a larger first dose that fills the body's drug space and reaches the target concentration quickly. A ==maintenance dose== replaces what the body removes, so the concentration stays at target. {1}"
+    },
+    {
+     "p": "The two doses follow two different parameters. ==Loading dose depends on volume of distribution (Vd). Maintenance dose depends on clearance (CL).== This is the most tested idea on the topic. {1}"
+    },
+    {
+     "p": "A load is used when the drug is needed fast (status epilepticus, sepsis, arrhythmia) or when the half-life is so long that waiting for steady state would take days. Without a load, steady state takes about 4–5 half-lives. {1, 2, 3}"
+    },
+    {
+     "p": "The pharmacist checks the weight used, units, maximum dose, infusion rate, and any recent doses. Renal impairment usually lowers the maintenance dose, not the load. ==Digoxin is the classic exception.== {9, 10}"
+    },
+    {
+     "mindmap": {
+      "root": "Loading and maintenance doses",
+      "nodes": [
+       {
+        "t": "Principles",
+        "s": "definitions",
+        "c": [
+         "Load = Vd × target ÷ F",
+         "Maintenance = CL × target"
+        ]
+       },
+       {
+        "t": "Loading dose",
+        "s": "loading",
+        "c": [
+         "When to load",
+         "Which body weight"
+        ]
+       },
+       {
+        "t": "Maintenance dose",
+        "s": "maintenance",
+        "c": [
+         "Rate in = rate out",
+         "Steady state in 4–5 half-lives"
+        ]
+       },
+       {
+        "t": "Worked examples",
+        "s": "examples",
+        "c": [
+         "Aminophylline load",
+         "Infusion rate"
+        ]
+       },
+       {
+        "t": "Drug examples",
+        "s": "drugs",
+        "c": [
+         "Vancomycin, phenytoin",
+         "Digoxin, heparin, azoles"
+        ]
+       },
+       {
+        "t": "Adjustments",
+        "s": "special",
+        "c": [
+         "Renal and hepatic",
+         "Critical illness, neonates"
+        ]
+       },
+       {
+        "t": "Errors and urgent loads",
+        "s": "acute",
+        "c": [
+         "Seizure loads",
+         "Double loading"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Guidelines and trials",
+         "Controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and equations",
+   "blocks": [
+    {
+     "h": "Terms {1}"
+    },
+    {
+     "ul": [
+      "**Loading dose (LD):** an initial dose to reach the target concentration at once",
+      [
+       "Needed for drugs with long half-lives or urgent indications",
+       "May be given as one dose, divided doses, or a short infusion"
+      ],
+      "**Maintenance dose (MD):** the dose (or rate) that replaces drug eliminated",
+      "**Steady state (Css):** drug input rate equals elimination rate",
+      [
+       "Reached after about 4–5 half-lives, whatever the dose",
+       "Dose size changes the level, not the time to reach it"
+      ],
+      "**Volume of distribution (Vd):** the apparent volume linking amount of drug to plasma concentration",
+      "**Clearance (CL):** volume of plasma cleared of drug per unit time",
+      "**Bioavailability (F):** fraction of an oral dose that reaches the circulation; IV F = 1",
+      "**Salt factor (S):** fraction of the salt that is active drug (aminophylline S ≈ 0.8)"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Equations {1}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Equation",
+       "Units"
+      ],
+      "rows": [
+       {
+        "label": "Loading dose",
+        "cells": [
+         "LD = (Vd × Ctarget) ÷ (F × S)",
+         "Vd in L, C in mg/L gives mg"
+        ]
+       },
+       {
+        "label": "Loading dose with a level already present",
+        "cells": [
+         "LD = Vd × (Ctarget − Cmeasured) ÷ (F × S)",
+         "Same units"
+        ]
+       },
+       {
+        "label": "Maintenance infusion rate",
+        "cells": [
+         "Rate = (CL × Css) ÷ S",
+         "mg/h if CL in L/h"
+        ]
+       },
+       {
+        "label": "Oral or intermittent maintenance dose",
+        "cells": [
+         "Dose = (CL × Css,avg × τ) ÷ (F × S)",
+         "τ in hours"
+        ]
+       },
+       {
+        "label": "Average steady-state concentration",
+        "cells": [
+         "Css,avg = (F × S × Dose) ÷ (CL × τ)",
+         "mg/L"
+        ]
+       },
+       {
+        "label": "Elimination rate constant",
+        "cells": [
+         "k = CL ÷ Vd; t½ = 0.693 ÷ k",
+         "per hour; hours"
+        ]
+       },
+       {
+        "label": "Accumulation factor",
+        "cells": [
+         "R = 1 ÷ (1 − e^(−k × τ))",
+         "Ratio of steady-state to first-dose trough"
+        ]
+       }
+      ],
+      "label": "Quantity",
+      "title": "Key equations"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Loading dose fills the tank (Vd). Maintenance dose matches the drain (CL)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "loading",
+   "title": "Loading doses",
+   "blocks": [
+    {
+     "h": "When a load is useful {1, 2}"
+    },
+    {
+     "ul": [
+      "**Urgent effect is needed**",
+      [
+       "Status epilepticus",
+       "Sepsis with a high-risk pathogen",
+       "Arrhythmia needing rapid control"
+      ],
+      "**The half-life is long**",
+      [
+       "Without a load, the first days run below target",
+       "Examples: digoxin, amiodarone, phenytoin, vancomycin"
+      ],
+      "**The drug is cleared slowly and levels matter**",
+      [
+       "Wait for steady state only if a low level is safe",
+       "Not needed for short half-life drugs that reach steady state within hours"
+      ]
+     ]
+    },
+    {
+     "h": "Which body weight? {2, 14}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Weight commonly used",
+       "Reason"
+      ],
+      "rows": [
+       {
+        "label": "Vancomycin",
+        "cells": [
+         "Actual body weight",
+         "Vd scales with total body weight {2}"
+        ]
+       },
+       {
+        "label": "Unfractionated heparin",
+        "cells": [
+         "Actual body weight (consider a cap per local protocol)",
+         "Weight-based nomogram {5}"
+        ]
+       },
+       {
+        "label": "Digoxin",
+        "cells": [
+         "Ideal or lean body weight",
+         "Digoxin does not distribute well into fat"
+        ]
+       },
+       {
+        "label": "Aminophylline and theophylline",
+        "cells": [
+         "Ideal body weight",
+         "Poor distribution into fat"
+        ]
+       },
+       {
+        "label": "Aminoglycosides",
+        "cells": [
+         "Adjusted body weight if obese",
+         "Partial distribution into excess fat"
+        ]
+       },
+       {
+        "label": "Fosphenytoin, levetiracetam, valproate (status epilepticus)",
+        "cells": [
+         "Actual body weight with a maximum dose",
+         "Fixed caps in trials and guidelines {3, 4}"
+        ]
+       }
+      ],
+      "label": "Drug or class"
+     }
+    },
+    {
+     "ul": [
+      "**Ideal body weight (Devine)**",
+      [
+       "Male: 50 kg + 2.3 kg per inch over 60 inches",
+       "Female: 45.5 kg + 2.3 kg per inch over 60 inches",
+       "Origin and limits discussed in the literature {14}"
+      ],
+      "**Adjusted body weight:** IBW + 0.4 × (actual − IBW) for obese patients; the factor depends on the drug",
+      "See [[drug dosing in obesity]]"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "What the load does not need"
+    },
+    {
+     "ul": [
+      "**Kidney or liver function:** a load is set by Vd, so organ dysfunction does not usually change it",
+      [
+       "Exceptions: drugs whose Vd changes with organ failure (digoxin in renal failure)",
+       "Fluid overload, edema or ascites raise Vd of hydrophilic drugs"
+      ],
+      "**A load every time:** a load is given once, at the start, or after a long gap in therapy"
+     ]
+    },
+    {
+     "h": "Giving the load safely {2, 3}"
+    },
+    {
+     "ul": [
+      "**Rate limits**",
+      [
+       "Vancomycin: no faster than 10 mg/min or over at least 60 minutes, whichever is longer, to limit infusion reactions",
+       "Phenytoin: up to 50 mg/min in adults; cardiac monitoring",
+       "Fosphenytoin: up to 150 mg PE/min"
+      ],
+      "**Two-compartment drugs distribute slowly**",
+      [
+       "Digoxin: wait at least 6–8 hours after a dose before a level",
+       "Large loads can briefly overshoot the central compartment; infuse slowly"
+      ],
+      "**Divide the load when toxicity is a concern**",
+      [
+       "Digoxin is often given as a fraction of the total over hours",
+       "Per local protocol"
+      ]
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A drug has Vd 0.5 L/kg and a half-life of 24 hours. A patient with CrCl 20 mL/min (drug is renally cleared) needs a loading dose and a maintenance dose. What is the best adjustment?",
+      "options": [
+       "Reduce both loading and maintenance doses by half",
+       "Keep the usual loading dose and reduce the maintenance dose",
+       "Increase the loading dose and reduce the maintenance dose",
+       "Keep both doses and shorten the interval",
+       "Skip the loading dose"
+      ],
+      "a": 1,
+      "why": "The loading dose depends on Vd, which renal impairment does not normally change. Maintenance depends on clearance, which falls with CrCl, so the maintenance dose is reduced. Digoxin is an exception because its Vd also falls in renal impairment.",
+      "cite": [
+       1,
+       9
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 70-kg patient (ideal weight 70 kg) with acute bronchospasm needs an aminophylline loading dose. Target theophylline concentration is 10 mg/L, Vd 0.5 L/kg, no recent theophylline. Aminophylline is 80% theophylline. About what IV aminophylline dose?",
+      "options": [
+       "280 mg",
+       "350 mg",
+       "440 mg",
+       "560 mg",
+       "875 mg"
+      ],
+      "a": 2,
+      "why": "Theophylline load = 0.5 × 70 × 10 = 350 mg. Dividing by the salt factor 0.8 gives about 438 mg aminophylline. 350 mg forgets the salt factor.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maintenance",
+   "title": "Maintenance doses",
+   "blocks": [
+    {
+     "ul": [
+      "**Principle:** at steady state, rate in = rate out",
+      [
+       "Rate in = F × Dose ÷ τ",
+       "Rate out = CL × Css"
+      ],
+      "**Changing the maintenance dose** changes Css in proportion (for linear drugs)",
+      [
+       "Doubling the dose doubles Css",
+       "Time to reach the new steady state is still 4–5 half-lives"
+      ],
+      "**Interval versus dose**",
+      [
+       "Same daily dose, shorter interval: smaller peaks and troughs",
+       "Longer interval: bigger swings, same average"
+      ],
+      "**Nonlinear drugs** (phenytoin) change Css disproportionately",
+      [
+       "Small dose increases can cause large rises in level",
+       "See [[nonlinear Michaelis-Menten pharmacokinetics]]"
+      ]
+     ]
+    },
+    {
+     "h": "Time to steady state {1}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Fraction of steady state reached"
+      ],
+      "rows": [
+       {
+        "label": "1",
+        "cells": [
+         "50%"
+        ]
+       },
+       {
+        "label": "2",
+        "cells": [
+         "75%"
+        ]
+       },
+       {
+        "label": "3",
+        "cells": [
+         "87.5%"
+        ]
+       },
+       {
+        "label": "4",
+        "cells": [
+         "93.8%"
+        ]
+       },
+       {
+        "label": "5",
+        "cells": [
+         "96.9%"
+        ]
+       }
+      ],
+      "label": "Half-lives",
+      "title": "Approach to steady state"
+     }
+    },
+    {
+     "ul": [
+      "**Missed or late maintenance doses**",
+      [
+       "Plan depends on the drug and the time since the last dose",
+       "Do not double the next dose unless the protocol says so"
+      ],
+      "**Restarting after a long gap**",
+      [
+       "If more than several half-lives have passed, the body is close to drug-free",
+       "A new load may be needed; check the level first"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If a loading dose is correct but the maintenance dose is too low, the level starts at target and then slowly falls to the lower steady state."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A drug is given by continuous IV infusion. Clearance is 4 L/h and the target steady-state concentration is 15 mg/L. What infusion rate is needed?",
+      "options": [
+       "15 mg/h",
+       "30 mg/h",
+       "60 mg/h",
+       "120 mg/h",
+       "3.75 mg/h"
+      ],
+      "a": 2,
+      "why": "At steady state the infusion rate equals CL × Css = 4 × 15 = 60 mg/h. A loading dose is a separate calculation based on Vd.",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "examples",
+   "title": "Worked examples",
+   "blocks": [
+    {
+     "h": "Aminophylline load {1}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Calculation"
+      ],
+      "rows": [
+       {
+        "label": "Patient",
+        "cells": [
+         "70 kg, IBW 70 kg, no prior theophylline, target 10 mg/L"
+        ]
+       },
+       {
+        "label": "Assumed Vd",
+        "cells": [
+         "0.5 L/kg × 70 kg = 35 L"
+        ]
+       },
+       {
+        "label": "Theophylline load",
+        "cells": [
+         "35 L × 10 mg/L = 350 mg"
+        ]
+       },
+       {
+        "label": "Salt factor S = 0.8",
+        "cells": [
+         "350 ÷ 0.8 ≈ 438 mg aminophylline (practical dose about 5–6 mg/kg)"
+        ]
+       },
+       {
+        "label": "Administration",
+        "cells": [
+         "Slow IV infusion per protocol"
+        ]
+       }
+      ],
+      "label": "Step"
+     }
+    },
+    {
+     "h": "Digoxin load, illustrated {9}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Calculation"
+      ],
+      "rows": [
+       {
+        "label": "Patient",
+        "cells": [
+         "70 kg lean weight, target 1.5 mcg/L, F = 1 (IV)"
+        ]
+       },
+       {
+        "label": "Vd",
+        "cells": [
+         "About 7 L/kg × 70 kg = 490 L"
+        ]
+       },
+       {
+        "label": "Load",
+        "cells": [
+         "490 L × 1.5 mcg/L = 735 mcg (about 10.5 mcg/kg)"
+        ]
+       },
+       {
+        "label": "Compare with label",
+        "cells": [
+         "Total IV digitalizing doses are listed as microgram-per-kg ranges; reduce in renal impairment; give in divided doses; confirm with local protocol"
+        ]
+       }
+      ],
+      "label": "Step"
+     }
+    },
+    {
+     "h": "Maintenance infusion and oral dose {1}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Calculation"
+      ],
+      "rows": [
+       {
+        "label": "Drug X",
+        "cells": [
+         "CL = 4 L/h; target Css = 15 mg/L"
+        ]
+       },
+       {
+        "label": "IV infusion",
+        "cells": [
+         "Rate = 4 × 15 = 60 mg/h (1440 mg/day)"
+        ]
+       },
+       {
+        "label": "Oral every 12 h, F = 0.8",
+        "cells": [
+         "Dose = 4 × 15 × 12 ÷ 0.8 = 900 mg every 12 h"
+        ]
+       }
+      ],
+      "label": "Step"
+     }
+    },
+    {
+     "h": "Topping up when a level is present {1}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Calculation"
+      ],
+      "rows": [
+       {
+        "label": "Patient",
+        "cells": [
+         "Drug with Vd 35 L, level 4 mg/L, target 10 mg/L, F = 1"
+        ]
+       },
+       {
+        "label": "Extra load",
+        "cells": [
+         "35 × (10 − 4) = 210 mg"
+        ]
+       },
+       {
+        "label": "Caution",
+        "cells": [
+         "Phenytoin and other nonlinear drugs: follow local protocol and recheck level"
+        ]
+       }
+      ],
+      "label": "Step"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Unit check: mg ÷ (mg/L) gives L. If you get a Vd in L/kg, multiply by weight before using it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "drugs",
+   "title": "Drug examples",
+   "blocks": [
+    {
+     "h": "Selected loading and maintenance regimens {2, 3, 4, 5, 11, 12, 13}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Loading dose",
+       "Maintenance and notes"
+      ],
+      "rows": [
+       {
+        "label": "Vancomycin",
+        "cells": [
+         "20–35 mg/kg actual body weight (maximum 3000 mg) in seriously ill patients {2}",
+         "Then AUC-guided dosing; target AUC/MIC of 400–600 {2}"
+        ]
+       },
+       {
+        "label": "Phenytoin or fosphenytoin (status epilepticus)",
+        "cells": [
+         "20 mg/kg phenytoin, or 20 mg PE/kg fosphenytoin (maximum 1500 mg PE) {3}",
+         "Maintenance per protocol; saturable kinetics; level-based adjustment"
+        ]
+       },
+       {
+        "label": "Levetiracetam (status epilepticus)",
+        "cells": [
+         "60 mg/kg IV, maximum 4500 mg {4}",
+         "Maintenance per protocol and renal function"
+        ]
+       },
+       {
+        "label": "Valproate (status epilepticus)",
+        "cells": [
+         "40 mg/kg IV, maximum 3000 mg {3, 4}",
+         "Maintenance per protocol"
+        ]
+       },
+       {
+        "label": "Unfractionated heparin (VTE nomogram)",
+        "cells": [
+         "80 units/kg bolus {5}",
+         "18 units/kg/h, then adjust to aPTT or anti-Xa; ACS and PCI regimens differ: per local protocol"
+        ]
+       },
+       {
+        "label": "Digoxin",
+        "cells": [
+         "Total digitalizing dose per label, divided",
+         "Maintenance by kidney function; heart failure level target 0.5–0.9 ng/mL {9, 10}"
+        ]
+       },
+       {
+        "label": "Fluconazole (invasive candidiasis)",
+        "cells": [
+         "800 mg (12 mg/kg) on day 1 {12}",
+         "400 mg (6 mg/kg) daily"
+        ]
+       },
+       {
+        "label": "Voriconazole (invasive aspergillosis)",
+        "cells": [
+         "6 mg/kg IV every 12 hours for 2 doses {13}",
+         "4 mg/kg IV every 12 hours; adjust by trough"
+        ]
+       },
+       {
+        "label": "Caffeine citrate (apnea of prematurity)",
+        "cells": [
+         "20 mg/kg {11}",
+         "5–10 mg/kg once daily {11}"
+        ]
+       }
+      ],
+      "label": "Drug",
+      "title": "Selected regimens"
+     }
+    },
+    {
+     "ul": [
+      "Values are indications for exam recall and verification; always follow the current guideline, label or local protocol",
+      "Reduce or split the load only on written prescriber instruction"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Check the unit on fosphenytoin: dose is in phenytoin equivalents (PE), not mg of fosphenytoin."
+     }
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Adjusting for the patient",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Loading dose",
+       "Maintenance dose"
+      ],
+      "rows": [
+       {
+        "label": "Renal impairment",
+        "cells": [
+         "Usually unchanged (Vd same); digoxin is lowered",
+         "Lower for renally cleared drugs"
+        ]
+       },
+       {
+        "label": "Hepatic impairment",
+        "cells": [
+         "Usually unchanged",
+         "Lower for high hepatic clearance drugs"
+        ]
+       },
+       {
+        "label": "Obesity",
+        "cells": [
+         "Weight type matters; see weight table",
+         "Depends on clearance, not total weight alone"
+        ]
+       },
+       {
+        "label": "Critical illness",
+        "cells": [
+         "Often higher because of larger Vd (fluids, capillary leak) {7, 8}",
+         "Change with renal clearance and renal replacement"
+        ]
+       },
+       {
+        "label": "Augmented renal clearance",
+        "cells": [
+         "Unchanged",
+         "Higher; level-guided"
+        ]
+       },
+       {
+        "label": "Neonates and infants",
+        "cells": [
+         "Larger mg/kg for water-soluble drugs because body water fraction is higher",
+         "Lower mg/kg for drugs with immature clearance"
+        ]
+       },
+       {
+        "label": "Older adults",
+        "cells": [
+         "Lower body water and muscle: check",
+         "Reduce for lower CL; see [[pharmacokinetic changes in older adults]]"
+        ]
+       },
+       {
+        "label": "Pregnancy",
+        "cells": [
+         "Vd rises",
+         "Clearance can rise; level-guided"
+        ]
+       },
+       {
+        "label": "ECMO",
+        "cells": [
+         "Higher Vd for hydrophilic or lipophilic drugs",
+         "Level-guided; see [[drug dosing during ECMO]]"
+        ]
+       }
+      ],
+      "label": "Situation"
+     }
+    },
+    {
+     "ul": [
+      "**Beta-lactams and other hydrophilic antibiotics in sepsis**",
+      [
+       "Give the first dose at full dose without reduction for renal failure",
+       "Reduce later doses as organ function dictates {7, 8}"
+      ],
+      "**Hypoalbuminemia:** free fraction rises for highly bound drugs (phenytoin)",
+      [
+       "Total levels may under-estimate the active drug"
+      ]
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Urgent loads and common errors",
+   "blocks": [
+    {
+     "h": "Red flags {3}"
+    },
+    {
+     "ul": [
+      "Seizure that continues > 5 minutes: time-critical loading of antiseizure medicine",
+      "Phenytoin infusion with hypotension or arrhythmia: slow or stop",
+      "Vancomycin infusion with flushing: slow the infusion",
+      "Digoxin load in a patient with renal failure or hypokalemia: higher risk of toxicity",
+      "Heparin bolus in a patient with recent bleeding or surgery: call the prescriber"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Is a loading dose needed?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "New drug order"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Rapid effect or long half-life?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "Maintenance only",
+        "items": [
+         "Reach steady state in 4–5 half-lives"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Plan a loading dose",
+        "items": [
+         "Vd × target ÷ (F × S)"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Drug already on board?"
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 1,
+        "k": "tx",
+        "t": "Adjust for the level",
+        "items": [
+         "Vd × (target − measured)"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "tx",
+        "t": "Full load",
+        "items": [
+         "Cap at maximum dose"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ]
+      ],
+      "cite": [
+       1
+      ],
+      "caption": "Final check on every load: weight type, units, maximum dose, rate, and renal exception."
+     }
+    },
+    {
+     "flow": {
+      "title": "Verifying a loading dose order",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Loading dose ordered"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Check basics",
+        "items": [
+         "Units and drug form",
+         "Weight and type",
+         "Recent doses or levels"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Dose within guideline maximum?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Call prescriber",
+        "items": [
+         "Cap dose or fix units"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Rate and route safe?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Slow the rate",
+        "items": [
+         "Cardiac monitoring if needed"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Verify",
+        "items": [
+         "Document weight and calculation"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "e",
+        "Yes"
+       ],
+       [
+        "e",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "h": "First 10 minutes in status epilepticus {3, 4}"
+    },
+    {
+     "ul": [
+      "Confirm the drug, weight and maximum dose before drawing up",
+      "Fosphenytoin 20 mg PE/kg (maximum 1500 mg PE) at up to 150 mg PE/min",
+      "Levetiracetam 60 mg/kg (maximum 4500 mg) or valproate 40 mg/kg (maximum 3000 mg) are alternatives",
+      "Benzodiazepine first-line treatment comes before these loads: see the medical page for [[status epilepticus]]",
+      "Do not delay for a weight measurement: use the best estimated weight, and record it"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Weight in pounds entered as kilograms",
+      "Mixing mg and mg PE",
+      "Repeat load after transfer because the first load is not on the chart",
+      "Load given on top of a recent dose without checking a level",
+      "Digoxin load in a patient with unrecognized renal failure",
+      "Infusion rate programmed in mL/h with the wrong concentration"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Before any repeat load, ask: has this patient already received one? Check the MAR and the last level."
+     }
+    },
+    {
+     "mcq": {
+      "q": "An 80-kg man is in status epilepticus after benzodiazepines. The order reads “fosphenytoin 1600 mg PE IV over 5 minutes”. What should the pharmacist do?",
+      "options": [
+       "Dispense as ordered",
+       "Recommend the guideline maximum of 1500 mg PE and an infusion rate no faster than 150 mg PE/min",
+       "Switch to phenytoin 1600 mg at 150 mg/min",
+       "Halve the dose because of age",
+       "Add a second loading dose after 5 minutes"
+      ],
+      "a": 1,
+      "why": "Fosphenytoin is 20 mg PE/kg with a maximum of 1500 mg PE, at up to 150 mg PE/min. Infusing 1500 mg PE over 5 minutes would be 300 mg PE/min, which is too fast. Phenytoin itself should not be infused faster than 50 mg/min.",
+      "cite": [
+       3,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and controversies",
+   "blocks": [
+    {
+     "h": "Key sources {2, 3, 4, 5, 6, 9, 10}"
+    },
+    {
+     "ul": [
+      "**Weight-based heparin nomogram** reached therapeutic anticoagulation faster than a fixed-dose approach {5}",
+      "**Parenteral anticoagulant guidance** supports weight-based initial dosing and monitoring {6}",
+      "**ESETT:** fosphenytoin, levetiracetam and valproate showed similar efficacy for benzodiazepine-refractory status epilepticus {4}",
+      "**AES guideline** gives dose ranges for second-phase treatment {3}",
+      "**DIG trial and the later analysis of serum levels:** lower digoxin levels (0.5–0.9 ng/mL) were associated with better outcomes {9, 10}",
+      "**Vancomycin consensus guideline** recommends a loading dose in seriously ill patients and AUC-guided dosing {2}"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Critical illness:** early dose adjustment for sepsis-related augmented volume or clearance lacks large outcome trials {7, 8}",
+      "**Obesity:** weight scalars are drug-specific and mainly based on small PK studies",
+      "**Loading in renal failure:** whether to cap the load for hydrophilic drugs differs by drug and guideline",
+      "**Fixed maximums** (for example 3000 mg vancomycin, 4500 mg levetiracetam) reflect safety and trial design, not strict PK limits"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Do not say a renal impairment always needs a lower load. Say: lower maintenance, same load, with exceptions such as digoxin."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "What sets the loading dose?",
+        "Volume of distribution (and target concentration, F, S)"
+       ],
+       [
+        "What sets the maintenance dose?",
+        "Clearance (and target concentration, F, S)"
+       ],
+       [
+        "Time to steady state",
+        "About 4–5 half-lives, independent of dose"
+       ],
+       [
+        "Renal failure on a drug cleared by kidney",
+        "Same load, lower maintenance (digoxin: lower load too)"
+       ],
+       [
+        "Theophylline load for 70 kg, Vd 0.5 L/kg, target 10 mg/L",
+        "350 mg theophylline = about 438 mg aminophylline"
+       ],
+       [
+        "IV infusion, CL 4 L/h, target 15 mg/L",
+        "60 mg/h"
+       ],
+       [
+        "Level 4 mg/L, target 10, Vd 35 L",
+        "Extra dose 35 × 6 = 210 mg"
+       ],
+       [
+        "Fosphenytoin in status epilepticus",
+        "20 mg PE/kg, maximum 1500 mg PE"
+       ],
+       [
+        "Vancomycin load, septic patient",
+        "20–35 mg/kg actual weight, maximum 3000 mg"
+       ],
+       [
+        "Voriconazole IV regimen",
+        "6 mg/kg every 12 h × 2, then 4 mg/kg every 12 h"
+       ],
+       [
+        "Heparin VTE nomogram",
+        "80 units/kg bolus, then 18 units/kg/h"
+       ],
+       [
+        "Load given, maintenance too low",
+        "Level falls to a lower steady state"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       5,
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**LD = Vd × Ctarget ÷ (F × S)** {1}",
+      "**MD rate = CL × Css ÷ (F × S)** {1}",
+      "**Steady state** ≈ 4–5 half-lives regardless of dose {1}",
+      "**Renal impairment:** change maintenance, not load (digoxin exception) {1}",
+      "**Aminophylline S ≈ 0.8**; use ideal body weight",
+      "**Phenytoin:** nonlinear kinetics; fosphenytoin dosed in PE {3}",
+      "**Vancomycin:** loading 20–35 mg/kg in serious illness; infusion ≤ 10 mg/min {2}",
+      "**Heparin:** weight-based nomogram: 80 units/kg then 18 units/kg/h {5}",
+      "**Critically ill:** larger Vd for hydrophilic drugs; full first dose {7, 8}",
+      "**Fluconazole:** candidemia load 800 mg (12 mg/kg) {12}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Holford NHG, Sheiner LB. Understanding the dose-effect relationship: clinical application of pharmacokinetic-pharmacodynamic models. *Clin Pharmacokinet*. 1981;6(6):429–453.",
+   "doi": "10.2165/00003088-198106060-00002",
+   "title": "Dose-effect relationship",
+   "source": "Clin Pharmacokinet · 1981"
+  },
+  {
+   "text": "Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious methicillin-resistant Staphylococcus aureus infections: a revised consensus guideline and review. *Am J Health Syst Pharm*. 2020;77(11):835–864.",
+   "doi": "10.1093/ajhp/zxaa036",
+   "title": "Vancomycin consensus guideline",
+   "source": "AJHP · 2020"
+  },
+  {
+   "text": "Glauser T, Shinnar S, Gloss D, et al. Evidence-based guideline: treatment of convulsive status epilepticus in children and adults. *Epilepsy Curr*. 2016;16(1):48–61.",
+   "doi": "10.5698/1535-7597-16.1.48",
+   "title": "AES status epilepticus guideline",
+   "source": "Epilepsy Curr · 2016"
+  },
+  {
+   "text": "Kapur J, Elm J, Chamberlain JM, et al. Randomized trial of three anticonvulsant medications for status epilepticus. *N Engl J Med*. 2019;381(22):2103–2113.",
+   "doi": "10.1056/NEJMoa1905795",
+   "title": "ESETT trial",
+   "source": "NEJM · 2019"
+  },
+  {
+   "text": "Raschke RA, Reilly BM, Guidry JR, Fontana JR, Srinivas S. The weight-based heparin dosing nomogram compared with a standard care nomogram. *Ann Intern Med*. 1993;119(9):874–881.",
+   "doi": "10.7326/0003-4819-119-9-199311010-00002",
+   "title": "Weight-based heparin nomogram",
+   "source": "Ann Intern Med · 1993"
+  },
+  {
+   "text": "Garcia DA, Baglin TP, Weitz JI, Samama MM. Parenteral anticoagulants: antithrombotic therapy and prevention of thrombosis, 9th ed. *Chest*. 2012;141(2 Suppl):e24S–e43S.",
+   "doi": "10.1378/chest.11-2291",
+   "title": "Parenteral anticoagulants (ACCP)",
+   "source": "Chest · 2012"
+  },
+  {
+   "text": "Roberts JA, Abdul-Aziz MH, Lipman J, et al. Individualised antibiotic dosing for patients who are critically ill: challenges and potential solutions. *Lancet Infect Dis*. 2014;14(6):498–509.",
+   "doi": "10.1016/S1473-3099(14)70036-2",
+   "title": "Antibiotic dosing in critical illness",
+   "source": "Lancet Infect Dis · 2014"
+  },
+  {
+   "text": "Pea F, Viale P, Furlanut M. Antimicrobial therapy in critically ill patients: a review of pathophysiological conditions responsible for altered disposition and pharmacokinetic variability. *Clin Pharmacokinet*. 2005;44(10):1009–1034.",
+   "doi": "10.2165/00003088-200544100-00002",
+   "title": "Antimicrobials in critical illness",
+   "source": "Clin Pharmacokinet · 2005"
+  },
+  {
+   "text": "Digitalis Investigation Group. The effect of digoxin on mortality and morbidity in patients with heart failure. *N Engl J Med*. 1997;336(8):525–533.",
+   "doi": "10.1056/NEJM199702203360801",
+   "title": "DIG trial",
+   "source": "NEJM · 1997"
+  },
+  {
+   "text": "Rathore SS, Curtis JP, Wang Y, Bristow MR, Krumholz HM. Association of serum digoxin concentration and outcomes in patients with heart failure. *JAMA*. 2003;289(7):871–878.",
+   "doi": "10.1001/jama.289.7.871",
+   "title": "Digoxin level and outcomes",
+   "source": "JAMA · 2003"
+  },
+  {
+   "text": "Schmidt B, Roberts RS, Davis P, et al. Caffeine therapy for apnea of prematurity. *N Engl J Med*. 2006;354(20):2112–2121.",
+   "doi": "10.1056/NEJMoa054065",
+   "title": "CAP trial",
+   "source": "NEJM · 2006"
+  },
+  {
+   "text": "Pappas PG, Kauffman CA, Andes DR, et al. Clinical practice guideline for the management of candidiasis: 2016 update by the Infectious Diseases Society of America. *Clin Infect Dis*. 2016;62(4):e1–e50.",
+   "doi": "10.1093/cid/civ933",
+   "title": "IDSA candidiasis guideline",
+   "source": "Clin Infect Dis · 2016"
+  },
+  {
+   "text": "Patterson TF, Thompson GR 3rd, Denning DW, et al. Practice guidelines for the diagnosis and management of aspergillosis: 2016 update by the Infectious Diseases Society of America. *Clin Infect Dis*. 2016;63(4):e1–e60.",
+   "doi": "10.1093/cid/ciw326",
+   "title": "IDSA aspergillosis guideline",
+   "source": "Clin Infect Dis · 2016"
+  },
+  {
+   "text": "Pai MP, Paloucek FP. The origin of the “ideal” body weight equations. *Ann Pharmacother*. 2000;34(9):1066–1069.",
+   "doi": "10.1345/aph.19381",
+   "title": "Ideal body weight origin",
+   "source": "Ann Pharmacother · 2000"
+  }
+ ],
+ "glossary": {
+  "volume of distribution": [
+   "Volume of distribution",
+   "Apparent volume relating the amount of drug in the body to its plasma concentration; sets the loading dose.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "clearance": [
+   "Clearance",
+   "Volume of plasma cleared of drug per unit time; sets the maintenance dose.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "drug dosing in obesity": [
+   "Drug dosing in obesity",
+   "Choosing actual, ideal or adjusted weight for each drug.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "nonlinear michaelis-menten pharmacokinetics": [
+   "Nonlinear Michaelis-Menten pharmacokinetics",
+   "Saturable elimination, as with phenytoin, where small dose rises cause large level rises.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "pharmacokinetic changes in older adults": [
+   "Pharmacokinetic changes in older adults",
+   "Lower renal clearance and altered distribution with aging.",
+   "Pharmacy › Geriatric pharmacy"
+  ],
+  "drug dosing during ecmo": [
+   "Drug dosing during ECMO",
+   "Circuit sequestration and larger Vd change dosing needs.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "status epilepticus": [
+   "Status epilepticus",
+   "Seizure lasting more than 5 minutes or repeated without recovery; a neurological emergency.",
+   "Neurology › Epilepsy"
+  ],
+  "steady state": [
+   "Steady state",
+   "Point where input rate equals elimination rate, reached after about 4–5 half-lives.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "bioavailability": [
+   "Bioavailability",
+   "Fraction of a dose that reaches the systemic circulation unchanged.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "salt factor": [
+   "Salt factor",
+   "Fraction of a salt form that is the active drug, for example aminophylline about 0.8.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "half-life": [
+   "Elimination half-life",
+   "Time for the plasma concentration to fall by half; t½ = 0.693 ÷ k.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "therapeutic drug monitoring": [
+   "Therapeutic drug monitoring",
+   "Measuring drug levels to individualize dosing.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "digoxin": [
+   "Digoxin",
+   "Cardiac glycoside with a narrow therapeutic index; loaded in divided doses and adjusted for kidney function.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "phenytoin": [
+   "Phenytoin",
+   "Antiseizure drug with saturable kinetics; fosphenytoin is dosed in phenytoin equivalents.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "vancomycin": [
+   "Vancomycin",
+   "Glycopeptide antibiotic dosed with a loading dose and AUC-guided monitoring.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "augmented renal clearance": [
+   "Augmented renal clearance",
+   "Increased renal clearance of drugs in some critically ill patients.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "loading dose",
+  "maintenance dose",
+  "LD",
+  "MD",
+  "digitalizing dose"
+ ]
+}

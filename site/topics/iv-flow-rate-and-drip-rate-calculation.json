@@ -1,0 +1,1522 @@
+{
+ "title": "IV flow rate and drip rate calculation",
+ "category": [
+  "Nursing",
+  "Medication administration and dosage calculation"
+ ],
+ "aliases": [
+  "drip rate",
+  "flow rate",
+  "gtt/min",
+  "mL/hr",
+  "drop factor",
+  "IV rate calculation",
+  "infusion rate",
+  "IV drip calculation"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "An IV flow rate is how fast fluid or drug runs in, in mL per hour. A drip rate is how fast drops fall in the chamber of a gravity set, in drops per minute (gtt/min). Both come from the volume ordered, the time ordered and, for drops, the drop factor of the set. {1}"
+    },
+    {
+     "p": "The core formulas are short. Flow rate in mL/h equals volume in mL divided by time in hours. Drip rate in gtt/min equals volume in mL times drop factor in gtt/mL divided by time in minutes. {1}"
+    },
+    {
+     "p": "Mistakes come from the wrong unit, the wrong drop factor, a misplaced decimal point or a mistyped pump entry. Always sense-check the answer, and use a second check for high-alert drugs, per local policy. {2, 4, 8}"
+    },
+    {
+     "p": "This page covers the arithmetic, the pump and gravity methods, safety and troubleshooting. For wider dose maths see [[dosage calculation|dosage calculation]], and for the line itself see [[peripheral IV therapy|peripheral iv]]. {1}"
+    },
+    {
+     "mindmap": {
+      "root": "IV flow and drip rate",
+      "nodes": [
+       {
+        "t": "Terms and units",
+        "s": "definitions",
+        "c": [
+         "mL/h, gtt/min, drop factor",
+         "Macrodrip and microdrip"
+        ]
+       },
+       {
+        "t": "When it applies",
+        "s": "indications",
+        "c": [
+         "Fluids, drugs, blood",
+         "Pump or gravity"
+        ]
+       },
+       {
+        "t": "Equipment",
+        "s": "equipment",
+        "c": [
+         "Pump, giving set, burette",
+         "Check set label"
+        ]
+       },
+       {
+        "t": "Formulas and examples",
+        "s": "formulas",
+        "c": [
+         "Flow rate, drip rate, time",
+         "Worked examples"
+        ]
+       },
+       {
+        "t": "Method",
+        "s": "procedure",
+        "c": [
+         "Check order, calculate, verify",
+         "Set and monitor"
+        ]
+       },
+       {
+        "t": "Safety checks",
+        "s": "safety",
+        "c": [
+         "Sense check, second check",
+         "Smart pump library"
+        ]
+       },
+       {
+        "t": "Special groups",
+        "s": "special",
+        "c": [
+         "Children, weight-based doses",
+         "High-alert drugs"
+        ]
+       },
+       {
+        "t": "Troubleshooting",
+        "s": "complications",
+        "c": [
+         "Too fast, too slow, stopped",
+         "Infiltration, overload"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "Stop the infusion",
+         "Assess and call for help"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and units",
+   "blocks": [
+    {
+     "h": "Key terms"
+    },
+    {
+     "ul": [
+      "**Flow rate:** volume per hour, in mL/h; the setting on an electronic pump",
+      "**Drip rate:** drops per minute, in gtt/min; used with gravity sets",
+      "**Drop factor:** drops per mL for a given set, printed on the package",
+      "**Macrodrip set:** large drops; common factors are 10, 15 or 20 gtt/mL",
+      "**Microdrip set:** small drops; 60 gtt/mL, so gtt/min equals mL/h",
+      "**VTBI:** volume to be infused; the total programmed on a pump",
+      "**Infusion time:** hours or minutes over which the volume runs"
+     ]
+    },
+    {
+     "h": "Units to know"
+    },
+    {
+     "table": {
+      "title": "Common units and conversions",
+      "cols": [
+       "Value"
+      ],
+      "rows": [
+       {
+        "label": "1 hour",
+        "cells": [
+         "60 minutes"
+        ]
+       },
+       {
+        "label": "1 L",
+        "cells": [
+         "1000 mL"
+        ]
+       },
+       {
+        "label": "1 mg",
+        "cells": [
+         "1000 mcg"
+        ]
+       },
+       {
+        "label": "1 g",
+        "cells": [
+         "1000 mg"
+        ]
+       },
+       {
+        "label": "Micro-drip drop factor",
+        "cells": [
+         "60 gtt/mL"
+        ]
+       },
+       {
+        "label": "Typical macro-drip factors",
+        "cells": [
+         "10, 15 or 20 gtt/mL (read the package)"
+        ]
+       }
+      ],
+      "label": "Item"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Fluid obeys the clock. Volume that is too large too quickly raises circulating volume; the heart, lungs and kidneys cope only up to a point."
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Why rate matters {1}"
+    },
+    {
+     "ul": [
+      "Too fast: circulatory overload, high drug peaks, vein irritation, electrolyte shifts",
+      "Too slow: under-treatment, delayed drug effect, clotted catheter",
+      "Many drugs have a safe rate range; the rate is part of the prescription"
+     ],
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "indications",
+   "title": "When you calculate a rate",
+   "blocks": [
+    {
+     "h": "Situations"
+    },
+    {
+     "ul": [
+      "Maintenance or replacement fluids ordered over a set number of hours",
+      "Intermittent IV drugs ordered over a set number of minutes",
+      "Continuous drug infusions ordered as a dose per hour or per kg",
+      "Blood components, using the local transfusion policy",
+      "Gravity infusions where no pump is available or in transport"
+     ]
+    },
+    {
+     "h": "Pump or gravity"
+    },
+    {
+     "ul": [
+      "Use a pump where the rate must be exact or the drug is high-alert",
+      "Gravity sets are acceptable for simple fluids when policy permits",
+      "Gravity flow varies with bag height, vein position, patient movement and kinks {1}"
+     ]
+    },
+    {
+     "h": "When not to calculate alone"
+    },
+    {
+     "ul": [
+      "Unclear or incomplete orders: clarify with the prescriber",
+      "Unfamiliar high-alert drug: ask pharmacy or a senior colleague",
+      "Pediatric or neonatal doses: follow the pediatric protocol and second check"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "equipment",
+   "title": "Equipment",
+   "blocks": [
+    {
+     "h": "Items"
+    },
+    {
+     "ul": [
+      "Prescription or order with the volume, fluid or drug, time or rate",
+      "IV bag or syringe, checked and labeled",
+      "Giving set: note the drop factor on the package",
+      "Electronic infusion pump or syringe driver, with the drug library where available",
+      "Burette (volume control) set for children where policy requires",
+      "Watch or timer for counting drops",
+      "Calculator for the check, not the only source"
+     ]
+    },
+    {
+     "h": "Check the set, not memory"
+    },
+    {
+     "ul": [
+      "Drop factors differ between brands and between blood and standard sets",
+      "Read the number on the package every time",
+      "Never assume a factor from the last shift"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formulas",
+   "title": "Formulas and worked examples",
+   "blocks": [
+    {
+     "h": "The formulas"
+    },
+    {
+     "table": {
+      "title": "IV rate formulas",
+      "cols": [
+       "Formula"
+      ],
+      "rows": [
+       {
+        "label": "Flow rate (mL/h)",
+        "cells": [
+         "Volume (mL) ÷ time (hours)"
+        ]
+       },
+       {
+        "label": "Drip rate (gtt/min)",
+        "cells": [
+         "Volume (mL) × drop factor (gtt/mL) ÷ time (minutes)"
+        ]
+       },
+       {
+        "label": "Drip rate from a pump rate",
+        "cells": [
+         "mL/h × drop factor ÷ 60"
+        ]
+       },
+       {
+        "label": "Infusion time (hours)",
+        "cells": [
+         "Volume (mL) ÷ flow rate (mL/h)"
+        ]
+       },
+       {
+        "label": "Volume infused (mL)",
+        "cells": [
+         "Flow rate (mL/h) × time (hours)"
+        ]
+       },
+       {
+        "label": "Rate for a dose per hour",
+        "cells": [
+         "Dose per hour ÷ concentration per mL"
+        ]
+       },
+       {
+        "label": "Rate for a weight-based dose per minute",
+        "cells": [
+         "Dose per kg per min × weight (kg) × 60 ÷ concentration per mL"
+        ]
+       }
+      ],
+      "label": "Need",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "h": "Shortcut from mL/h to gtt/min"
+    },
+    {
+     "table": {
+      "title": "Quick conversion of mL/h to gtt/min",
+      "cols": [
+       "gtt/min equals"
+      ],
+      "rows": [
+       {
+        "label": "60 gtt/mL",
+        "cells": [
+         "The mL/h figure"
+        ]
+       },
+       {
+        "label": "20 gtt/mL",
+        "cells": [
+         "mL/h ÷ 3"
+        ]
+       },
+       {
+        "label": "15 gtt/mL",
+        "cells": [
+         "mL/h ÷ 4"
+        ]
+       },
+       {
+        "label": "10 gtt/mL",
+        "cells": [
+         "mL/h ÷ 6"
+        ]
+       }
+      ],
+      "label": "Drop factor"
+     }
+    },
+    {
+     "h": "Worked examples"
+    },
+    {
+     "table": {
+      "title": "Worked IV rate examples",
+      "cols": [
+       "Working",
+       "Answer"
+      ],
+      "rows": [
+       {
+        "label": "1000 mL over 8 hours by pump",
+        "cells": [
+         "1000 ÷ 8",
+         "125 mL/h"
+        ]
+       },
+       {
+        "label": "500 mL over 4 hours by pump",
+        "cells": [
+         "500 ÷ 4",
+         "125 mL/h"
+        ]
+       },
+       {
+        "label": "100 mL over 30 minutes by pump",
+        "cells": [
+         "100 ÷ 0.5 h",
+         "200 mL/h"
+        ]
+       },
+       {
+        "label": "1000 mL over 8 h, set 20 gtt/mL",
+        "cells": [
+         "1000 × 20 ÷ 480",
+         "About 42 gtt/min"
+        ]
+       },
+       {
+        "label": "1000 mL over 8 h, set 15 gtt/mL",
+        "cells": [
+         "1000 × 15 ÷ 480 = 31.25",
+         "31 gtt/min"
+        ]
+       },
+       {
+        "label": "250 mL over 2 h, set 15 gtt/mL",
+        "cells": [
+         "250 × 15 ÷ 120 = 31.25",
+         "31 gtt/min"
+        ]
+       },
+       {
+        "label": "100 mL over 30 min, set 10 gtt/mL",
+        "cells": [
+         "100 × 10 ÷ 30 = 33.3",
+         "33 gtt/min"
+        ]
+       },
+       {
+        "label": "75 mL/h with a 60 gtt/mL microdrip",
+        "cells": [
+         "mL/h equals gtt/min",
+         "75 gtt/min"
+        ]
+       },
+       {
+        "label": "400 mL left at 80 mL/h",
+        "cells": [
+         "400 ÷ 80",
+         "5 hours remaining"
+        ]
+       },
+       {
+        "label": "Drug at 5 mcg/kg/min, 70 kg, 1600 mcg/mL",
+        "cells": [
+         "5 × 70 × 60 ÷ 1600 = 13.1",
+         "13.1 mL/h (practice example only)"
+        ]
+       },
+       {
+        "label": "Dose 1200 units/h, 100 units/mL",
+        "cells": [
+         "1200 ÷ 100",
+         "12 mL/h"
+        ]
+       }
+      ],
+      "label": "Question",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Round drops to whole numbers because you can only count whole drops. Round pump rates to what the device accepts and to the precision the drug allows, per local policy."
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Volume times factor, over minutes, for drops. Volume over hours, for pumps."
+     }
+    },
+    {
+     "h": "Sense check every answer"
+    },
+    {
+     "ul": [
+      "Maintenance fluid in an adult usually runs well under 200 mL/h; if your answer is 1250 mL/h, recheck",
+      "A rate of 12.5 versus 125 mL/h is a tenfold error: look at the decimal point",
+      "Check the units of the order and of the stock: mg versus mcg, mL versus L",
+      "Does the final rate fit the drug's usual range?"
+     ],
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A prescriber orders 1000 mL of fluid over 8 hours by gravity. The giving set is labeled 15 gtt/mL. What drip rate should the nurse set?",
+      "options": [
+       "21 gtt/min",
+       "31 gtt/min",
+       "42 gtt/min",
+       "125 gtt/min",
+       "250 gtt/min"
+      ],
+      "a": 1,
+      "why": "Drops per minute equals 1000 × 15 ÷ 480 minutes, which is 31.25, rounded to 31. The answer of 42 comes from a 20 gtt/mL set, and 125 is the pump rate in mL/h, not a drip rate.",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A nurse must give 100 mL of an IV antibiotic over 30 minutes using a pump. Which rate should be programmed?",
+      "options": [
+       "50 mL/h",
+       "100 mL/h",
+       "150 mL/h",
+       "200 mL/h",
+       "300 mL/h"
+      ],
+      "a": 3,
+      "why": "100 mL in half an hour is 200 mL in an hour. Programming 100 mL/h would take a full hour, and doubling the rate again would deliver the drug too fast.",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "procedure",
+   "title": "Step-by-step procedure",
+   "blocks": [
+    {
+     "h": "Steps"
+    },
+    {
+     "ul": [
+      "**Check the order:** patient, fluid or drug, volume, rate or time, route",
+      "**Check the patient:** allergies, kidney and heart function, fluid restrictions",
+      "**Collect facts:** volume in mL, time, drop factor from the set package",
+      "**Calculate:** use the right formula; write the working down",
+      "**Sense check:** is the answer plausible and in the safe range?",
+      "**Second check:** for high-alert drugs and children, per local policy",
+      "**Set the rate:** program the pump or adjust the roller clamp",
+      "**Verify:** pump display matches the order; count gravity drops for a full minute",
+      "**Label:** bag, line and start time",
+      "**Monitor and document**"
+     ]
+    },
+    {
+     "flow": {
+      "title": "From IV order to a safe rate",
+      "cite": [
+       1,
+       2,
+       4
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "IV order received"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Check the order",
+        "items": [
+         "Patient and allergies",
+         "Fluid or drug, volume",
+         "Time or rate, route"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Collect the numbers",
+        "items": [
+         "Volume in mL",
+         "Time in hours",
+         "Drop factor on the set"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Using a pump?"
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 3,
+        "k": "tx",
+        "t": "Pump: set mL/h",
+        "items": [
+         "Volume ÷ hours",
+         "Enter VTBI",
+         "Use drug library"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Gravity: gtt/min",
+        "items": [
+         "Volume × factor ÷ minutes",
+         "Count drops for 1 minute",
+         "Adjust the clamp"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 6,
+        "c": 2,
+        "k": "test",
+        "t": "Sense check",
+        "items": [
+         "Plausible rate?",
+         "Decimal point, units",
+         "Second check if required"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 7,
+        "c": 2,
+        "k": "q",
+        "t": "Safe and matches order?"
+       },
+       {
+        "id": "i",
+        "r": 7,
+        "c": 3,
+        "k": "warn",
+        "t": "Stop and recheck",
+        "items": [
+         "Recalculate",
+         "Ask pharmacy or senior"
+        ]
+       },
+       {
+        "id": "j",
+        "r": 8,
+        "c": 2,
+        "k": "dx",
+        "t": "Start, label, document",
+        "items": [
+         "Observe patient and site",
+         "Recheck at set intervals"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "g",
+        "h"
+       ],
+       [
+        "h",
+        "i",
+        "No"
+       ],
+       [
+        "h",
+        "j",
+        "Yes"
+       ]
+      ],
+      "caption": "Always check the order and the set before calculating, and check again before you start."
+     }
+    },
+    {
+     "h": "Gravity infusion tips {1}"
+    },
+    {
+     "ul": [
+      "Hang the bag at a consistent height above the patient's heart",
+      "Open the clamp fully and count drops in the chamber for one full minute",
+      "Adjust the clamp, then recount; allow the rate to settle",
+      "Recheck regularly: flow changes with arm position, bag level and vein spasm",
+      "Do not leave a gravity infusion unattended for long periods"
+     ]
+    },
+    {
+     "h": "Pump tips"
+    },
+    {
+     "ul": [
+      "Prime the set as instructed and remove air",
+      "Select the correct set type and drug library entry",
+      "Check the programmed rate and volume against the order before pressing start",
+      "Respond to alarms: occlusion, air in line, door open, end of infusion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "Safety checks",
+   "blocks": [
+    {
+     "h": "Order and patient"
+    },
+    {
+     "ul": [
+      "Use two patient identifiers",
+      "Check allergies, compatibility and the expiry of the bag",
+      "Know the prescribed range for the drug, not only the ordered rate"
+     ]
+    },
+    {
+     "h": "Calculation"
+    },
+    {
+     "ul": [
+      "Write the working; do not do it only in your head",
+      "Use dimensional analysis if your unit teaches it: units cancel to leave the answer unit",
+      "Check mg versus mcg and mL versus L",
+      "Never use a trailing zero (5.0 mg) and always use a leading zero (0.5 mg)",
+      "Have a second nurse check high-alert drugs and pediatric doses"
+     ]
+    },
+    {
+     "h": "Technology"
+    },
+    {
+     "ul": [
+      "Use the smart pump drug library; do not bypass limits without authority",
+      "Pump data show frequent averted programming errors, which supports using dose-error reduction {8}",
+      "Bar-code medication administration reduced non-timing administration errors in a hospital study {7}",
+      "Avoid interruptions during calculation and setup; interruptions raise the risk and severity of errors {6}"
+     ]
+    },
+    {
+     "h": "Evidence {2, 3, 4, 5}"
+    },
+    {
+     "ul": [
+      "The WHO Medication Without Harm challenge targets high-risk situations and polypharmacy {4}",
+      "A systematic review lists causes of administration errors: knowledge, calculation, workload and interruptions {5}",
+      "Evidence that nurses' calculation errors directly cause patient errors in practice is limited, but numeracy remains a safety skill {2}",
+      "Maths anxiety may be linked to poorer calculation performance in students {3}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If the answer looks odd, it is probably wrong. A rate that is ten times higher or lower than usual is a prompt to stop and recheck."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A nurse prepares a gravity infusion and calculates 14 gtt/min using the drop factor remembered from last week. Which action should the nurse take before starting?",
+      "options": [
+       "Start the infusion because the arithmetic is correct",
+       "Read the drop factor on the package of the giving set in use and recalculate if needed",
+       "Ask the patient how fast it should run",
+       "Set the pump to the same number",
+       "Count drops for 10 seconds only"
+      ],
+      "a": 1,
+      "why": "Drop factors vary between sets, so the number on the package must be used. A correct formula with the wrong factor gives a wrong rate. A pump uses mL/h, not drops, and the patient cannot know the rate.",
+      "cite": [
+       1,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special situations",
+   "blocks": [
+    {
+     "h": "Children {10, 11}"
+    },
+    {
+     "ul": [
+      "Use an infusion pump or burette set per pediatric policy",
+      "Fluid and drug volumes are small, so small errors are large in proportion",
+      "Maintenance fluids are often estimated from weight (for example the 4-2-1 rule), per local protocol",
+      "Isotonic maintenance fluids are recommended for most hospitalized children {10, 11}",
+      "Second check by another qualified nurse is usual practice"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "table": {
+      "title": "Maintenance fluid estimate by weight (4-2-1 rule)",
+      "cols": [
+       "mL per hour"
+      ],
+      "rows": [
+       {
+        "label": "First 10 kg",
+        "cells": [
+         "4 mL per kg per hour"
+        ]
+       },
+       {
+        "label": "Next 10 kg",
+        "cells": [
+         "2 mL per kg per hour"
+        ]
+       },
+       {
+        "label": "Each kg above 20 kg",
+        "cells": [
+         "1 mL per kg per hour"
+        ]
+       },
+       {
+        "label": "Example: 25 kg child",
+        "cells": [
+         "40 + 20 + 5 = 65 mL/h"
+        ]
+       }
+      ],
+      "label": "Body weight"
+     }
+    },
+    {
+     "h": "Weight-based and unit-based drugs"
+    },
+    {
+     "ul": [
+      "Convert units first: mcg/kg/min to mcg/min using weight",
+      "Convert mcg/min to mcg/h by multiplying by 60",
+      "Divide by the concentration (mcg/mL) to get mL/h",
+      "Use the pump's drug library; titrate only to the prescriber's range or protocol"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Several infusions together {9}"
+    },
+    {
+     "ul": [
+      "Several pumps on one line can cause irregular flow, especially for low-rate drugs",
+      "Follow local practice on carrier flow, line priming and changes in rate",
+      "Label each line at the pump and at the patient end"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "h": "Critical care fluids {12, 13}"
+    },
+    {
+     "ul": [
+      "Balanced crystalloids reduced a composite of major adverse kidney events compared with saline in critically ill adults {12}",
+      "Restricting IV fluid volume in septic shock did not change 90-day mortality compared with standard care in one trial {13}",
+      "Rate and total volume are prescriber decisions; the nurse delivers and monitors them"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Behind-schedule infusions"
+    },
+    {
+     "ul": [
+      "Do not speed up an infusion to catch up without a prescriber's instruction",
+      "Example: 1000 mL due over 8 h from 08:00, but only 300 mL given by 12:00; the remaining 700 mL over 4 h is 175 mL/h, which may be unsafe in heart or kidney failure",
+      "Report the delay and agree a new rate"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "complications",
+   "title": "Complications and troubleshooting",
+   "blocks": [
+    {
+     "h": "Problems and actions"
+    },
+    {
+     "table": {
+      "title": "Troubleshooting an IV infusion",
+      "cols": [
+       "Possible cause",
+       "Action"
+      ],
+      "rows": [
+       {
+        "label": "Running too fast",
+        "cells": [
+         "Roller clamp open, wrong factor, pump entry error",
+         "Slow or clamp, assess patient, recalculate, report"
+        ]
+       },
+       {
+        "label": "Running too slow",
+        "cells": [
+         "Kinked line, bag too low, partially clotted catheter, vein spasm",
+         "Check line and site, raise bag, flush per policy, do not force"
+        ]
+       },
+       {
+        "label": "Stopped",
+        "cells": [
+         "Occlusion, empty bag, closed clamp",
+         "Check line to site, clamp positions, alarms"
+        ]
+       },
+       {
+        "label": "Swelling, pain or cool skin at site",
+        "cells": [
+         "Infiltration or extravasation",
+         "Stop the infusion, assess, follow the policy and report"
+        ]
+       },
+       {
+        "label": "Redness and tenderness along the vein",
+        "cells": [
+         "Phlebitis",
+         "Remove the catheter per policy and document"
+        ]
+       },
+       {
+        "label": "Breathlessness, crackles, high BP",
+        "cells": [
+         "Fluid overload",
+         "Sit up, slow or stop, call for help"
+        ]
+       },
+       {
+        "label": "Air in line",
+        "cells": [
+         "Priming error, loose connection",
+         "Stop, remove air per policy, check connections"
+        ]
+       }
+      ],
+      "label": "Problem"
+     }
+    },
+    {
+     "h": "Peripheral line complications {13}"
+    },
+    {
+     "ul": [
+      "Failure of peripheral catheters is common; infiltration and phlebitis are leading causes",
+      "Check the site at the intervals set by policy",
+      "Stop an infusion if swelling or pain develops at the site"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Alarms at night are often the first sign of a kinked line or an infiltrated vein. Look at the patient and the site before you silence the alarm."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "documentation",
+   "title": "Documentation",
+   "blocks": [
+    {
+     "h": "Record"
+    },
+    {
+     "ul": [
+      "Fluid or drug, volume and concentration",
+      "Rate in mL/h and start time, with VTBI",
+      "Drop factor and gtt/min if gravity",
+      "Site assessment and line label",
+      "Two-nurse check when required",
+      "Volume infused at each shift change, intake and output",
+      "Any change to rate and who ordered it"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency: infusion running wrongly",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Bag emptied far sooner than planned",
+      "Breathlessness, crackles, new swelling or raised blood pressure during fluids",
+      "Drug-specific toxicity signs after a rate error: very slow pulse, low blood pressure, drowsiness",
+      "Alarm, pump fault or free-flow after the set was removed from the pump"
+     ]
+    },
+    {
+     "h": "First minutes"
+    },
+    {
+     "ul": [
+      "Stop or clamp the infusion at once",
+      "Assess airway, breathing, circulation and level of consciousness",
+      "Take full observations; use the early-warning score of the unit",
+      "Call for help early; use SBAR; involve the prescriber and the rapid response team if unstable",
+      "Keep the bag, line and pump settings for review",
+      "Treat the effect per order: oxygen, upright position, antidote or diuretic if prescribed",
+      "Report as an incident; tell the patient and family as local policy requires"
+     ],
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Suspected infusion error",
+      "cite": [
+       1
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Wrong rate or dose suspected"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "warn",
+        "t": "Stop or clamp now",
+        "items": [
+         "Keep bag and line",
+         "Note pump settings"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Assess the patient",
+        "items": [
+         "ABCDE",
+         "Full observations",
+         "Lung sounds, urine output"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Unwell or high-risk drug?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Call for help",
+        "items": [
+         "Rapid response team",
+         "Prescriber",
+         "Pharmacy for antidote advice"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Treat and monitor",
+        "items": [
+         "Per prescriber order",
+         "Repeat observations"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 6,
+        "c": 2,
+        "k": "dx",
+        "t": "Report and learn",
+        "items": [
+         "Incident report",
+         "Document",
+         "Disclose per policy"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "caption": "Stop first, then assess. Never wait for symptoms before calling for help with a high-alert drug."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "After a rate error, document the exact time the infusion stopped and the volume given. The prescriber needs these numbers to judge the risk."
+     }
+    },
+    {
+     "mcq": {
+      "q": "During the night shift a nurse finds that a 1000 mL bag meant to run over 8 hours is nearly empty after 2 hours in an older patient with heart failure. The patient is breathless. Which action should the nurse take first?",
+      "options": [
+       "Document the finding and continue to observe",
+       "Clamp the infusion, sit the patient upright and call for urgent help",
+       "Run the next bag more slowly to compensate",
+       "Ask the patient to drink fluids to balance output",
+       "Wait for the morning ward round"
+      ],
+      "a": 1,
+      "why": "Stop the infusion and assess; breathlessness suggests overload. Sit the patient up and call for help. Compensating with a slower next bag or waiting delays treatment.",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Flow rate formula",
+        "Volume (mL) ÷ time (h)"
+       ],
+       [
+        "Drip rate formula",
+        "Volume × drop factor ÷ minutes"
+       ],
+       [
+        "Microdrip set",
+        "60 gtt/mL; gtt/min equals mL/h"
+       ],
+       [
+        "1000 mL over 8 h by pump",
+        "125 mL/h"
+       ],
+       [
+        "1000 mL over 8 h, 15 gtt/mL",
+        "31 gtt/min"
+       ],
+       [
+        "100 mL over 30 min by pump",
+        "200 mL/h"
+       ],
+       [
+        "Where to find the drop factor",
+        "On the giving set package"
+       ],
+       [
+        "Answer looks ten times off",
+        "Stop and recheck the decimal point and units"
+       ],
+       [
+        "Infusion running too fast",
+        "Clamp, assess, call for help"
+       ],
+       [
+        "Behind-schedule infusion",
+        "Do not catch up without an order"
+       ],
+       [
+        "High-alert drug rate check",
+        "Independent second check per local policy"
+       ],
+       [
+        "Pediatric maintenance estimate",
+        "4-2-1 rule, per local protocol"
+       ]
+      ],
+      "cite": [
+       1,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Pumps use mL/h; gravity sets use gtt/min",
+      "Use the drop factor printed on the set in use {1}",
+      "Round drops to the nearest whole number",
+      "Check the order, the patient and the units before calculating",
+      "If an infusion is too fast, clamp it and assess the patient first",
+      "Do not increase the rate to catch up unless the prescriber orders it",
+      "Second check for high-alert drugs and pediatric doses, per local policy",
+      "Use the leading zero and avoid the trailing zero"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A prescriber orders 120 mL/h of IV fluid. The nurse uses a 20 gtt/mL gravity set. What drip rate is correct?",
+      "options": [
+       "20 gtt/min",
+       "30 gtt/min",
+       "40 gtt/min",
+       "60 gtt/min",
+       "120 gtt/min"
+      ],
+      "a": 2,
+      "why": "Drip rate equals 120 × 20 ÷ 60 = 40 gtt/min. The 120 figure is mL/h and 60 would result from a 30 gtt/mL set.",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Nickel B, Gorski L, Kleidon T, et al. Infusion therapy standards of practice, 9th edition. *J Infus Nurs*. 2024;47(1S Suppl 1):S1-S285.",
+   "doi": "10.1097/NAN.0000000000000532",
+   "title": "Infusion Therapy Standards of Practice",
+   "source": "J Infus Nurs · 2024"
+  },
+  {
+   "text": "Wright K. Do calculation errors by nurses cause medication errors in clinical practice? A literature review. *Nurse Educ Today*. 2010;30(1):85-97.",
+   "doi": "10.1016/j.nedt.2009.06.009",
+   "title": "Calculation errors by nurses",
+   "source": "Nurse Educ Today · 2010"
+  },
+  {
+   "text": "Williams B, Davis S. Maths anxiety and medication dosage calculation errors: a scoping review. *Nurse Educ Pract*. 2016;20:139-146.",
+   "doi": "10.1016/j.nepr.2016.08.005",
+   "title": "Maths anxiety and dosage errors",
+   "source": "Nurse Educ Pract · 2016"
+  },
+  {
+   "text": "Donaldson LJ, Kelley ET, Dhingra-Kumar N, Kieny MP, Sheikh A. Medication Without Harm: WHO's Third Global Patient Safety Challenge. *Lancet*. 2017;389(10080):1680-1681.",
+   "doi": "10.1016/S0140-6736(17)31047-4",
+   "title": "Medication Without Harm",
+   "source": "Lancet · 2017"
+  },
+  {
+   "text": "Keers RN, Williams SD, Cooke J, Ashcroft DM. Causes of medication administration errors in hospitals: a systematic review of quantitative and qualitative evidence. *Drug Saf*. 2013;36(11):1045-1067.",
+   "doi": "10.1007/s40264-013-0090-2",
+   "title": "Causes of administration errors",
+   "source": "Drug Saf · 2013"
+  },
+  {
+   "text": "Westbrook JI, Woods A, Rob MI, Dunsmuir WTM, Day RO. Association of interruptions with an increased risk and severity of medication administration errors. *Arch Intern Med*. 2010;170(8):683-690.",
+   "doi": "10.1001/archinternmed.2010.65",
+   "title": "Interruptions and medication errors",
+   "source": "Arch Intern Med · 2010"
+  },
+  {
+   "text": "Poon EG, Keohane CA, Yoon CS, et al. Effect of bar-code technology on the safety of medication administration. *N Engl J Med*. 2010;362(18):1698-1707.",
+   "doi": "10.1056/NEJMsa0907115",
+   "title": "Bar-code medication administration",
+   "source": "N Engl J Med · 2010"
+  },
+  {
+   "text": "Vanderveen T, Riddle T. Infusion pump data documents high frequency of averted programming errors. *Aust Crit Care*. 2012;25(2):141-142.",
+   "doi": "10.1016/j.aucc.2011.12.052",
+   "title": "Averted pump programming errors",
+   "source": "Aust Crit Care · 2012"
+  },
+  {
+   "text": "Murphy RS, Wilcox SJ. The link between intravenous multiple pump flow errors and infusion system mechanical compliance. *Anesth Analg*. 2010;110(5):1297-1302.",
+   "doi": "10.1213/ane.0b013e3181d56758",
+   "title": "Multiple pump flow errors",
+   "source": "Anesth Analg · 2010"
+  },
+  {
+   "text": "Feld LG, Neuspiel DR, Foster BA, et al. Clinical practice guideline: maintenance intravenous fluids in children. *Pediatrics*. 2018;142(6):e20183083.",
+   "doi": "10.1542/peds.2018-3083",
+   "title": "Maintenance IV fluids in children",
+   "source": "Pediatrics · 2018"
+  },
+  {
+   "text": "McNab S, Ware RS, Neville KA, et al. Isotonic versus hypotonic solutions for maintenance intravenous fluid administration in children. *Cochrane Database Syst Rev*. 2014;(12):CD009457.",
+   "doi": "10.1002/14651858.CD009457.pub2",
+   "title": "Isotonic versus hypotonic fluids in children",
+   "source": "Cochrane · 2014"
+  },
+  {
+   "text": "Semler MW, Self WH, Wanderer JP, et al. Balanced crystalloids versus saline in critically ill adults. *N Engl J Med*. 2018;378(9):829-839.",
+   "doi": "10.1056/NEJMoa1711584",
+   "title": "SMART trial",
+   "source": "N Engl J Med · 2018"
+  },
+  {
+   "text": "Meyhoff TS, Hjortrup PB, Wetterslev J, et al. Restriction of intravenous fluid in ICU patients with septic shock. *N Engl J Med*. 2022;386(26):2459-2470.",
+   "doi": "10.1056/NEJMoa2202707",
+   "title": "CLASSIC trial",
+   "source": "N Engl J Med · 2022"
+  },
+  {
+   "text": "Helm RE, Klausner JD, Klemperer JD, Flint LM, Huang E. Accepted but unacceptable: peripheral IV catheter failure. *J Infus Nurs*. 2015;38(3):189-203.",
+   "doi": "10.1097/NAN.0000000000000100",
+   "title": "Peripheral IV catheter failure",
+   "source": "J Infus Nurs · 2015"
+  }
+ ],
+ "glossary": {
+  "dosage calculation": [
+   "Dosage calculation",
+   "Arithmetic that converts an order into the amount to give; see the dosage calculation basics page.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "peripheral iv": [
+   "Peripheral IV therapy",
+   "Fluids and drugs given through a short catheter in a peripheral vein; see the peripheral IV therapy page.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "flow rate": [
+   "Flow rate",
+   "Volume infused per hour, in mL/h.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "drip rate": [
+   "Drip rate",
+   "Drops per minute (gtt/min) counted in the drip chamber of a gravity set.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "drop factor": [
+   "Drop factor",
+   "Drops per mL for a given giving set, printed on its package.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "macrodrip": [
+   "Macrodrip set",
+   "Giving set with large drops, usually 10, 15 or 20 gtt/mL.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "microdrip": [
+   "Microdrip set",
+   "Giving set delivering 60 gtt/mL, so gtt/min equals mL/h.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "vtbi": [
+   "VTBI",
+   "Volume to be infused: the total volume set on an infusion pump.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "gtt": [
+   "Gtt",
+   "Abbreviation for drops (guttae).",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "infusion pump": [
+   "Infusion pump",
+   "Device that delivers fluid or drug at a programmed rate and volume.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "smart pump": [
+   "Smart pump",
+   "Infusion pump with a drug library and dose limits that alert the user to unsafe settings.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "high-alert medication": [
+   "High-alert medication",
+   "Drug with a high risk of serious harm when used in error, for example insulin, heparin and concentrated electrolytes.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "double check": [
+   "Independent double check",
+   "A second qualified person checks the order, calculation and pump settings separately.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "tenfold error": [
+   "Tenfold error",
+   "Dose or rate ten times too large or small, often from a misplaced decimal point.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "bcma": [
+   "Bar-code medication administration",
+   "Scanning patient and drug bar codes to confirm a match before giving.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "fluid overload": [
+   "Fluid overload",
+   "Excess circulating volume causing breathlessness, crackles, edema and raised blood pressure.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "infiltration": [
+   "Infiltration",
+   "Leakage of non-vesicant IV fluid into the tissue around the vein.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "maintenance fluid": [
+   "Maintenance fluid",
+   "IV fluid given to meet daily water and electrolyte needs when oral intake is not possible.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "4-2-1 rule": [
+   "4-2-1 rule",
+   "Weight-based estimate of hourly maintenance fluid: 4, 2 and 1 mL per kg for the first 10 kg, next 10 kg and each kg after.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "concentration": [
+   "Concentration",
+   "Amount of drug per mL of solution, for example 100 units/mL.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "dimensional analysis": [
+   "Dimensional analysis",
+   "Method that sets up units so they cancel to leave the wanted unit.",
+   "Nursing › Medication administration and dosage calculation"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}
