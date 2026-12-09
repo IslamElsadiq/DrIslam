@@ -1,0 +1,1457 @@
+{
+ "title": "Signal transduction",
+ "category": [
+  "Pharmacology",
+  "General pharmacology"
+ ],
+ "aliases": [
+  "GPCR",
+  "G proteins",
+  "Second messengers",
+  "cAMP",
+  "Receptor signaling",
+  "JAK-STAT"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Signal transduction is how a cell turns an outside message (hormone, neurotransmitter, drug, growth factor) into a response. A ligand binds a receptor, the receptor switches on an intracellular cascade, and the cascade changes ion flow, enzyme activity or gene expression. {1, 2}"
+    },
+    {
+     "p": "There are four main receptor families: ==ligand-gated ion channels, [[G-protein-coupled receptors]], enzyme-linked receptors== (mostly tyrosine kinases) and ==intracellular nuclear receptors==. They differ in speed, from milliseconds for channels to hours for nuclear receptors. {1, 3, 4}"
+    },
+    {
+     "p": "GPCRs act through three main G proteins. Gs raises cAMP, Gi lowers it, and Gq makes IP3 and DAG, which raise calcium and activate protein kinase C. Signals end by GTP hydrolysis, phosphodiesterases, phosphatases and [[beta-arrestin]]-driven desensitization. {2, 7}"
+    },
+    {
+     "p": "The pathways explain many diseases and drugs: cholera and pertussis toxins, activating mutations in cancer, kinase inhibitors, PDE5 inhibitors, JAK inhibitors, beta-agonists and beta-blockers. {6, 9, 10}"
+    },
+    {
+     "mindmap": {
+      "root": "Signal transduction",
+      "nodes": [
+       {
+        "t": "Receptor families",
+        "s": "receptors",
+        "c": [
+         "Ion channels",
+         "GPCRs",
+         "Kinase-linked",
+         "Nuclear"
+        ]
+       },
+       {
+        "t": "GPCR signaling",
+        "s": "gpcr",
+        "c": [
+         "Gs, Gi, Gq",
+         "G protein cycle"
+        ]
+       },
+       {
+        "t": "Second messengers",
+        "s": "messengers",
+        "c": [
+         "cAMP, cGMP",
+         "IP3, DAG, Ca2+"
+        ]
+       },
+       {
+        "t": "Kinase pathways",
+        "s": "kinases",
+        "c": [
+         "Ras-MAPK",
+         "PI3K-Akt-mTOR",
+         "JAK-STAT"
+        ]
+       },
+       {
+        "t": "Nuclear receptors",
+        "s": "nuclear",
+        "c": [
+         "Steroids, thyroid",
+         "PPAR"
+        ]
+       },
+       {
+        "t": "Termination",
+        "s": "termination",
+        "c": [
+         "GRK, arrestin",
+         "PDE, phosphatases"
+        ]
+       },
+       {
+        "t": "Disease",
+        "s": "disease",
+        "c": [
+         "Toxins",
+         "Oncogenes",
+         "Hormone syndromes"
+        ]
+       },
+       {
+        "t": "Drugs and bedside",
+        "s": "drugs",
+        "c": [
+         "Targeted therapy",
+         "Antidotes that bypass receptors"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Ligand:** a molecule that binds a receptor (hormone, transmitter, drug).",
+      "**Receptor:** a protein that recognizes a ligand and starts a response.",
+      "**Transduction:** conversion of the ligand binding event into an intracellular signal.",
+      "**Second messenger:** a small intracellular molecule that spreads the signal.",
+      [
+       "cAMP, cGMP",
+       "IP3, DAG",
+       "Calcium ions",
+       "Nitric oxide (a gas messenger)"
+      ],
+      "**Effector:** the enzyme or channel changed by the signal.",
+      "**Amplification:** one receptor activates many G proteins, and each enzyme makes many messengers.",
+      "**Kinase and phosphatase:** enzymes that add or remove phosphate groups on proteins.",
+      "**GTPase:** an enzyme that hydrolyzes GTP and switches itself off (G proteins, Ras).",
+      "**Kinome:** the set of human protein kinases {4}."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "A signal needs an on-switch and an off-switch. G proteins switch off by hydrolysing their own GTP; phosphorylation is reversed by phosphatases; cAMP is degraded by phosphodiesterases."
+     }
+    }
+   ]
+  },
+  {
+   "id": "receptors",
+   "title": "Receptor families",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Structure",
+       "Speed",
+       "Examples",
+       "Drug examples"
+      ],
+      "rows": [
+       {
+        "label": "Ligand-gated ion channel",
+        "cells": [
+         "Multi-subunit channel that opens when the ligand binds",
+         "Milliseconds",
+         "Nicotinic ACh, GABA-A, glycine, 5-HT3, NMDA and AMPA",
+         "Neuromuscular blockers, benzodiazepines, ondansetron, ketamine"
+        ]
+       },
+       {
+        "label": "G-protein-coupled receptor (GPCR)",
+        "cells": [
+         "Seven-transmembrane protein coupled to a G protein",
+         "Seconds",
+         "Adrenergic, muscarinic, dopamine, opioid, histamine, angiotensin",
+         "Beta-agonists and blockers, antipsychotics, opioids, ARBs {9}"
+        ]
+       },
+       {
+        "label": "Enzyme-linked: receptor tyrosine kinase",
+        "cells": [
+         "Single-pass receptor with kinase domain; dimerizes and autophosphorylates",
+         "Minutes",
+         "Insulin, EGF, VEGF, PDGF",
+         "Insulin, trastuzumab, EGFR inhibitors"
+        ]
+       },
+       {
+        "label": "Enzyme-linked: guanylyl cyclase",
+        "cells": [
+         "Receptor makes cGMP",
+         "Minutes",
+         "ANP, BNP",
+         "Nesiritide"
+        ]
+       },
+       {
+        "label": "Cytokine receptor (JAK-STAT)",
+        "cells": [
+         "Receptor with associated JAK kinases",
+         "Minutes to hours",
+         "Erythropoietin, growth hormone, interleukins, interferons",
+         "JAK inhibitors, epoetin"
+        ]
+       },
+       {
+        "label": "Serine-threonine kinase receptor",
+        "cells": [
+         "TGF-beta, activin, BMP receptors",
+         "Hours",
+         "TGF-beta, BMP",
+         "Sotatercept {14}"
+        ]
+       },
+       {
+        "label": "Intracellular (nuclear) receptor",
+        "cells": [
+         "Ligand-activated transcription factor",
+         "Hours to days",
+         "Steroids, thyroid hormone, vitamin D, retinoids, PPAR",
+         "Glucocorticoids, levothyroxine, thiazolidinediones"
+        ]
+       }
+      ],
+      "label": "Family",
+      "cite": [
+       1,
+       3
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Speed matches function: a neuromuscular junction needs a channel (milliseconds); a steroid effect on gene expression takes hours. This is why prednisone does not rescue anaphylaxis in minutes but epinephrine (a GPCR agonist) does."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpcr",
+   "title": "G-protein-coupled receptors",
+   "blocks": [
+    {
+     "h": "G protein cycle {2}"
+    },
+    {
+     "ul": [
+      "**Resting:** the heterotrimeric G protein (alpha, beta, gamma) binds GDP.",
+      "**Activation:** the agonist-bound receptor acts as a guanine-nucleotide exchange factor; alpha swaps GDP for GTP and splits from beta-gamma.",
+      "**Signal:** both alpha-GTP and beta-gamma regulate effectors.",
+      "**Switch-off:** the alpha subunit hydrolyzes GTP to GDP (sped up by RGS proteins) and reassociates."
+     ]
+    },
+    {
+     "h": "Main G protein pathways"
+    },
+    {
+     "table": {
+      "cols": [
+       "Effector and messenger",
+       "Cellular result",
+       "Typical receptors"
+      ],
+      "rows": [
+       {
+        "label": "Gs",
+        "cells": [
+         "Adenylyl cyclase up; cAMP up; PKA",
+         "Heart: faster rate and stronger contraction. Smooth muscle: relaxation. Liver: glycogenolysis",
+         "Beta-1, beta-2, D1, H2, V2, glucagon, TSH, ACTH, PTH"
+        ]
+       },
+       {
+        "label": "Gi",
+        "cells": [
+         "Adenylyl cyclase down; cAMP down; beta-gamma opens K+ channels",
+         "Slower heart, less transmitter release, less pain",
+         "M2, alpha-2, D2, opioid, 5-HT1, GABA-B, CB1, A1"
+        ]
+       },
+       {
+        "label": "Gq",
+        "cells": [
+         "Phospholipase C; PIP2 to IP3 and DAG; Ca2+ up; PKC",
+         "Smooth muscle contraction, secretion, platelet activation",
+         "Alpha-1, M1, M3, H1, V1, AT1, 5-HT2, endothelin, thromboxane"
+        ]
+       },
+       {
+        "label": "G12/13",
+        "cells": [
+         "Rho GEFs; Rho kinase",
+         "Cytoskeletal change, contraction",
+         "Thrombin, thromboxane, lysophosphatidic acid"
+        ]
+       }
+      ],
+      "label": "G protein",
+      "cite": [
+       2
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Which G protein pathway?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "GPCR activated",
+        "items": [
+         "Check the receptor type"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Coupled to Gs?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "dx",
+        "t": "cAMP up, PKA on",
+        "items": [
+         "Beta-1, beta-2, D1, H2, V2"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Coupled to Gi?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "dx",
+        "t": "cAMP down, K+ channel open",
+        "items": [
+         "M2, alpha-2, D2, opioid"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Coupled to Gq?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "dx",
+        "t": "IP3 up (Ca2+), DAG up (PKC)",
+        "items": [
+         "Alpha-1, M3, H1, AT1"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Maybe G12/13 or other",
+        "items": [
+         "Rho signaling"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       2
+      ]
+     }
+    },
+    {
+     "h": "Biased agonism"
+    },
+    {
+     "ul": [
+      "A receptor can signal through G proteins or through beta-arrestin.",
+      "A **biased agonist** favors one route over the other.",
+      "Drug design aims for the useful route and tries to avoid the harmful route {9}."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Gs and Gi share one enzyme (adenylyl cyclase) but pull in opposite directions. Gq uses a different enzyme (phospholipase C) and makes two messengers."
+     }
+    }
+   ]
+  },
+  {
+   "id": "messengers",
+   "title": "Second messengers",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Made by",
+       "Acts on",
+       "Removed by",
+       "Drug link"
+      ],
+      "rows": [
+       {
+        "label": "cAMP",
+        "cells": [
+         "Adenylyl cyclase",
+         "Protein kinase A",
+         "Phosphodiesterases (PDE3, PDE4)",
+         "Milrinone (PDE3), theophylline (non-selective), roflumilast (PDE4)"
+        ]
+       },
+       {
+        "label": "cGMP",
+        "cells": [
+         "Guanylyl cyclase (soluble, via NO; or particulate, via ANP)",
+         "Protein kinase G",
+         "PDE5",
+         "Nitrates, sildenafil, riociguat, vericiguat {8, 13}"
+        ]
+       },
+       {
+        "label": "IP3",
+        "cells": [
+         "Phospholipase C",
+         "IP3 receptor on the ER; releases Ca2+",
+         "Phosphatases",
+         "Lithium (inositol pathway)"
+        ]
+       },
+       {
+        "label": "DAG",
+        "cells": [
+         "Phospholipase C",
+         "Protein kinase C",
+         "Kinases, lipases",
+         "Phorbol esters (research)"
+        ]
+       },
+       {
+        "label": "Ca2+",
+        "cells": [
+         "ER release or channels",
+         "Calmodulin, CaM kinase, MLCK",
+         "Pumps (SERCA, PMCA)",
+         "Calcium channel blockers {7}"
+        ]
+       },
+       {
+        "label": "Nitric oxide",
+        "cells": [
+         "NO synthase",
+         "Soluble guanylyl cyclase",
+         "Short half-life",
+         "Nitrates, inhaled NO"
+        ]
+       }
+      ],
+      "label": "Messenger",
+      "cite": [
+       7,
+       8
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**cAMP in the heart:** PKA phosphorylates L-type calcium channels and phospholamban; the heart beats faster and stronger.",
+      "**cGMP in smooth muscle:** PKG lowers calcium and causes relaxation (vasodilation).",
+      "**Calcium** binds calmodulin; in smooth muscle this activates myosin light chain kinase and contraction."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Never give a PDE5 inhibitor with a nitrate. Both raise cGMP; the result can be profound, sometimes fatal, hypotension."
+     },
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kinases",
+   "title": "Kinase-linked pathways",
+   "blocks": [
+    {
+     "h": "Receptor tyrosine kinases {3}"
+    },
+    {
+     "ul": [
+      "**Ligand binding** makes the receptor dimerize.",
+      "**Autophosphorylation** of tyrosines creates docking sites for proteins with SH2 domains.",
+      "**Adaptors** (Grb2, SOS) pass the signal on to Ras and to PI3K.",
+      "**Insulin receptor** is a pre-formed dimer; its substrate IRS-1 activates PI3K for metabolic effects and Ras for growth effects."
+     ]
+    },
+    {
+     "flow": {
+      "title": "Growth factor to nucleus (Ras-MAPK)",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Growth factor binds RTK",
+        "items": [
+         "Dimerization, autophosphorylation"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Grb2 and SOS recruited",
+        "items": [
+         "SOS activates Ras"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Ras-GTP activates Raf",
+        "items": [
+         "Ras is a GTPase"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Raf, MEK, ERK",
+        "items": [
+         "Kinase cascade"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Gene transcription",
+        "items": [
+         "Proliferation, survival"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ]
+      ],
+      "cite": [
+       3,
+       6
+      ],
+      "caption": "Drug targets along the chain: receptor (EGFR, HER2), BRAF, MEK."
+     }
+    },
+    {
+     "h": "Ras-MAPK, PI3K-Akt-mTOR"
+    },
+    {
+     "ul": [
+      "**Ras-MAPK:** controls proliferation. KRAS mutations are common in pancreatic, colorectal and lung cancers. BRAF V600E occurs in melanoma {6}.",
+      "**PI3K-Akt-mTOR:** controls survival, growth and glucose uptake. PTEN is the brake; loss of PTEN activates the pathway.",
+      "**mTOR inhibitors:** sirolimus and everolimus (transplant, some cancers)."
+     ]
+    },
+    {
+     "h": "Cytokine receptors and JAK-STAT"
+    },
+    {
+     "ul": [
+      "**Cytokine** binds receptor; associated JAK kinases phosphorylate each other and the receptor.",
+      "**STAT** proteins are phosphorylated, dimerize, enter the nucleus and drive transcription.",
+      "**Examples:** erythropoietin, growth hormone, interferons, interleukin-2 and interleukin-6.",
+      "**JAK2 V617F** causes polycythemia vera.",
+      "**JAK inhibitors:** tofacitinib, baricitinib, upadacitinib, ruxolitinib {12}."
+     ]
+    },
+    {
+     "h": "Other developmental pathways"
+    },
+    {
+     "ul": [
+      "**TGF-beta and BMP:** serine-threonine kinase receptors; BMPR2 mutations cause heritable pulmonary arterial hypertension {14}.",
+      "**Wnt:** APC loss stabilizes beta-catenin in colorectal cancer.",
+      "**Hedgehog:** vismodegib blocks Smoothened in basal cell carcinoma.",
+      "**Notch:** cell fate decisions."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nuclear",
+   "title": "Nuclear receptors",
+   "blocks": [
+    {
+     "ul": [
+      "**Ligands** are lipophilic and cross the membrane: glucocorticoids, mineralocorticoids, sex steroids, thyroid hormone, vitamin D, retinoids, fatty acids.",
+      "**Mechanism:** the ligand-bound receptor binds DNA response elements and changes transcription.",
+      "**Class I (steroid):** sit in the cytoplasm with chaperone proteins until the ligand arrives.",
+      "**Class II:** bound to DNA in the nucleus (thyroid, vitamin D, PPAR) with RXR as partner.",
+      "**Timing:** onset takes hours; effects last long.",
+      "**Drugs**",
+      [
+       "Glucocorticoids",
+       "Estrogen, tamoxifen, raloxifene, aromatase-inhibitor adjuncts",
+       "Androgen receptor blockers (enzalutamide)",
+       "Thyroid hormone",
+       "Thiazolidinediones (PPAR-gamma)",
+       "Fibrates (PPAR-alpha)"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Tissue-selective drugs (tamoxifen: antagonist in breast, partial agonist in the uterus) work because the same receptor recruits different co-regulators in different tissues."
+     }
+    }
+   ]
+  },
+  {
+   "id": "termination",
+   "title": "Termination and adaptation",
+   "blocks": [
+    {
+     "ul": [
+      "**GRK phosphorylation:** G-protein-receptor kinases phosphorylate active GPCRs.",
+      "**Beta-arrestin** binds, blocks G protein coupling and drives internalization of the receptor.",
+      "**Desensitization:** a fast loss of response (tachyphylaxis).",
+      "**Down-regulation:** fewer receptors after long exposure.",
+      "**Up-regulation:** more receptors after chronic blockade, causing rebound if the drug is stopped.",
+      "**RGS proteins** speed up the G-alpha GTPase.",
+      "**PDEs** destroy cAMP and cGMP.",
+      "**Phosphatases** remove phosphate groups.",
+      "**Receptor tyrosine kinases** are internalized and degraded after activation."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Frequent beta-agonist use leads to beta-2 desensitization. A patient who needs more and more rescue inhaler is signaling worsening asthma, not 'tolerance to be ignored'."
+     }
+    }
+   ]
+  },
+  {
+   "id": "disease",
+   "title": "Clinical relevance: diseases of signaling",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Signaling defect",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Cholera",
+        "cells": [
+         "Toxin ADP-ribosylates Gs-alpha; adenylyl cyclase is locked on",
+         "High cAMP in enterocytes; CFTR chloride secretion; watery diarrhea"
+        ]
+       },
+       {
+        "label": "Pertussis",
+        "cells": [
+         "Toxin ADP-ribosylates Gi-alpha; inhibition lost",
+         "High cAMP; lymphocytosis, paroxysmal cough"
+        ]
+       },
+       {
+        "label": "McCune-Albright syndrome",
+        "cells": [
+         "Mosaic activating GNAS mutation",
+         "Precocious puberty, café-au-lait spots, fibrous dysplasia"
+        ]
+       },
+       {
+        "label": "Pseudohypoparathyroidism 1a",
+        "cells": [
+         "Inactivating GNAS mutation",
+         "PTH resistance; short metacarpals"
+        ]
+       },
+       {
+        "label": "Chronic myeloid leukemia",
+        "cells": [
+         "BCR-ABL constitutive tyrosine kinase",
+         "Treated with imatinib {10}"
+        ]
+       },
+       {
+        "label": "Non-small-cell lung cancer",
+        "cells": [
+         "EGFR, ALK activating alterations",
+         "Targeted kinase inhibitors {11}"
+        ]
+       },
+       {
+        "label": "Melanoma",
+        "cells": [
+         "BRAF V600 mutation",
+         "BRAF plus MEK inhibitors {15}"
+        ]
+       },
+       {
+        "label": "Colorectal cancer",
+        "cells": [
+         "APC loss or KRAS mutation",
+         "Wnt activation; anti-EGFR therapy ineffective with RAS mutation"
+        ]
+       },
+       {
+        "label": "Polycythemia vera",
+        "cells": [
+         "JAK2 V617F",
+         "Ruxolitinib in selected patients"
+        ]
+       },
+       {
+        "label": "Familial hypocalciuric hypercalcemia",
+        "cells": [
+         "Inactivating mutation of the calcium-sensing GPCR",
+         "Mild hypercalcemia, low urine calcium"
+        ]
+       },
+       {
+        "label": "Type 2 diabetes",
+        "cells": [
+         "Insulin signaling resistance (post-receptor)",
+         "Hyperglycemia; reduced GLUT4 translocation"
+        ]
+       },
+       {
+        "label": "Pulmonary arterial hypertension",
+        "cells": [
+         "BMPR2 loss and excess activin signaling",
+         "Treated with sotatercept {14}"
+        ]
+       }
+      ],
+      "label": "Condition",
+      "cite": [
+       6,
+       9
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A traveler has profuse watery 'rice-water' diarrhea after drinking untreated water. Which signaling defect underlies the secretion?",
+      "options": [
+       "Inhibition of Gi, lowering cAMP",
+       "Permanent activation of Gs-alpha, raising cAMP",
+       "Blockade of the IP3 receptor",
+       "Activation of guanylyl cyclase by ANP",
+       "Loss of PTEN"
+      ],
+      "a": 1,
+      "why": "Cholera toxin ADP-ribosylates the Gs-alpha subunit and locks it on, so cAMP stays high and CFTR chloride secretion causes watery diarrhea. Pertussis toxin acts on Gi; PTEN loss is an oncogenic mechanism.",
+      "cite": [
+       2
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A tumor from a 62-year-old non-smoker shows an EGFR exon 19 deletion. Which strategy matches the pathway?",
+      "options": [
+       "Anti-VEGF antibody alone",
+       "Third-generation EGFR tyrosine kinase inhibitor such as osimertinib",
+       "BRAF inhibitor",
+       "JAK inhibitor",
+       "Hedgehog inhibitor"
+      ],
+      "a": 1,
+      "why": "EGFR is a receptor tyrosine kinase. Activating EGFR mutations are treated with an EGFR kinase inhibitor; osimertinib improved progression-free survival versus first-generation inhibitors in FLAURA {11}.",
+      "cite": [
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "drugs",
+   "title": "Drugs that target signaling",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Drug or class",
+       "Use"
+      ],
+      "rows": [
+       {
+        "label": "Beta-1 (Gs), antagonist",
+        "cells": [
+         "Metoprolol, bisoprolol",
+         "Heart failure, angina, arrhythmias"
+        ]
+       },
+       {
+        "label": "Beta-2 (Gs), agonist",
+        "cells": [
+         "Salbutamol, formoterol, salmeterol",
+         "Asthma, COPD"
+        ]
+       },
+       {
+        "label": "Alpha-1 (Gq), antagonist",
+        "cells": [
+         "Tamsulosin, doxazosin",
+         "Benign prostatic hyperplasia"
+        ]
+       },
+       {
+        "label": "Muscarinic M3 (Gq), antagonist",
+        "cells": [
+         "Ipratropium, tiotropium",
+         "COPD"
+        ]
+       },
+       {
+        "label": "AT1 receptor (Gq), antagonist",
+        "cells": [
+         "Losartan, valsartan",
+         "Hypertension, heart failure"
+        ]
+       },
+       {
+        "label": "Opioid receptor (Gi), agonist",
+        "cells": [
+         "Morphine, fentanyl",
+         "Pain"
+        ]
+       },
+       {
+        "label": "PDE3 inhibitor",
+        "cells": [
+         "Milrinone",
+         "Acute heart failure (short term)"
+        ]
+       },
+       {
+        "label": "PDE5 inhibitor",
+        "cells": [
+         "Sildenafil, tadalafil",
+         "Erectile dysfunction, pulmonary hypertension"
+        ]
+       },
+       {
+        "label": "Soluble guanylyl cyclase stimulator",
+        "cells": [
+         "Riociguat, vericiguat",
+         "PAH, CTEPH, heart failure {13}"
+        ]
+       },
+       {
+        "label": "EGFR, ALK, BCR-ABL kinases",
+        "cells": [
+         "Osimertinib, alectinib, imatinib",
+         "Targeted cancer therapy {10, 11}"
+        ]
+       },
+       {
+        "label": "BRAF and MEK",
+        "cells": [
+         "Dabrafenib plus trametinib",
+         "BRAF-mutant melanoma {15}"
+        ]
+       },
+       {
+        "label": "JAK kinases",
+        "cells": [
+         "Tofacitinib, baricitinib",
+         "Rheumatoid arthritis and other inflammatory disease {12}"
+        ]
+       },
+       {
+        "label": "mTOR",
+        "cells": [
+         "Sirolimus, everolimus",
+         "Transplant, some cancers"
+        ]
+       },
+       {
+        "label": "PPAR-gamma",
+        "cells": [
+         "Pioglitazone",
+         "Type 2 diabetes"
+        ]
+       }
+      ],
+      "label": "Target",
+      "cite": [
+       9
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Targeted therapy by driver pathway",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Tumor with a signaling driver",
+        "items": [
+         "Genotype the tumor"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 1,
+        "k": "q",
+        "t": "EGFR mutation?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "BRAF V600 mutation?"
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 3,
+        "k": "q",
+        "t": "BCR-ABL fusion?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "EGFR TKI",
+        "items": [
+         "Osimertinib first line"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "BRAF plus MEK inhibitor",
+        "items": [
+         "Dabrafenib, trametinib"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "BCR-ABL TKI",
+        "items": [
+         "Imatinib or newer TKI"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "a",
+        "c"
+       ],
+       [
+        "a",
+        "d"
+       ],
+       [
+        "b",
+        "e",
+        "Yes"
+       ],
+       [
+        "c",
+        "f",
+        "Yes"
+       ],
+       [
+        "d",
+        "g",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       10,
+       11,
+       15
+      ],
+      "caption": "Choose the drug by the driver found on testing; doses per local protocol."
+     }
+    },
+    {
+     "h": "Key trials and controversies"
+    },
+    {
+     "ul": [
+      "**FLAURA:** osimertinib gave longer progression-free survival than first-generation EGFR inhibitors {11}.",
+      "**COMBI-v:** dabrafenib plus trametinib improved overall survival over vemurafenib in BRAF V600 melanoma {15}.",
+      "**VICTORIA:** vericiguat reduced the composite of cardiovascular death or heart failure hospitalization in patients with recent worsening HFrEF {13}.",
+      "**STELLAR:** sotatercept improved exercise capacity in pulmonary arterial hypertension {14}.",
+      "**ORAL Surveillance:** tofacitinib did not meet non-inferiority for cardiovascular and cancer events versus TNF inhibitors in higher-risk RA patients {12}.",
+      "**Controversy:** biased agonism could separate benefit from harm at a receptor, but few biased drugs have shown clear clinical advantage {9}."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "JAK inhibitors carry warnings for major cardiovascular events, malignancy, thrombosis and serious infection after ORAL Surveillance {12}."
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call: signaling at the bedside",
+   "blocks": [
+    {
+     "h": "Receptor knowledge that saves lives"
+    },
+    {
+     "ul": [
+      "**Anaphylaxis:** IM epinephrine acts on alpha-1 (Gq), beta-1 and beta-2 (Gs) to constrict vessels, support the heart and open airways. Steroids and antihistamines act too slowly to replace it.",
+      "**Beta-blocker overdose:** glucagon acts through its own Gs-coupled receptor to raise cAMP and bypass the blocked beta receptor.",
+      "**Calcium channel blocker overdose:** calcium and high-dose insulin per local protocol; vasopressors if needed.",
+      "**Opioid toxicity:** naloxone competes at mu receptors; give small titrated doses to restore breathing.",
+      "**Organophosphate poisoning:** atropine blocks muscarinic Gq and Gi receptors from excess acetylcholine.",
+      "**Bradycardia from vagal tone:** atropine blocks M2 (Gi) in the sinus node.",
+      "**Hyperkalemia:** salbutamol (beta-2, Gs) drives potassium into cells through Na+/K+ ATPase; insulin acts through its tyrosine kinase receptor.",
+      "**Nitrate plus PDE5 inhibitor within 24 to 48 hours:** avoid nitrates and treat hypotension with fluids and pressors.",
+      "**Cytokine release syndrome and JAK inhibitor infection:** call the specialist team early."
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "Airway, breathing, circulation; monitor; IV access",
+      "Identify the drug class from the history and ask which receptor it acts on",
+      "Give the antidote that matches the pathway; doses per local protocol"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Do not give more beta-agonist when the patient is already tachycardic and hypokalemic",
+      "Check potassium after repeated salbutamol",
+      "Remember that receptor desensitization limits response to repeated beta-agonist dosing"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "When a drug blocks a receptor, find a way to bypass it: glucagon for beta-blockers, calcium and insulin for calcium channel blockers. More agonist is rarely the answer."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient on a beta-blocker is bradycardic and hypotensive after an overdose and has not responded to atropine. Which drug raises cAMP in the heart through a different receptor?",
+      "options": [
+       "Naloxone",
+       "Glucagon",
+       "Flumazenil",
+       "Pralidoxime",
+       "Phentolamine"
+      ],
+      "a": 1,
+      "why": "Glucagon acts on its own Gs-coupled receptor, raising cAMP and bypassing the blocked beta receptor. The other drugs act on unrelated targets.",
+      "cite": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Gs",
+        "Adenylyl cyclase up, cAMP up, PKA (beta-1, beta-2, D1, H2, V2)"
+       ],
+       [
+        "Gi",
+        "Adenylyl cyclase down; K+ channels open (M2, alpha-2, D2, opioid)"
+       ],
+       [
+        "Gq",
+        "PLC: IP3 raises Ca2+, DAG activates PKC (alpha-1, M3, H1, AT1)"
+       ],
+       [
+        "Cholera toxin",
+        "Locks Gs on: high cAMP, watery diarrhea"
+       ],
+       [
+        "Pertussis toxin",
+        "Blocks Gi: high cAMP, lymphocytosis"
+       ],
+       [
+        "Nitric oxide",
+        "Soluble guanylyl cyclase, cGMP, vasodilation"
+       ],
+       [
+        "Sildenafil with nitrates",
+        "Dangerous hypotension; contraindicated"
+       ],
+       [
+        "Insulin receptor",
+        "Tyrosine kinase; IRS-1, PI3K, Akt, GLUT4"
+       ],
+       [
+        "Ras-MAPK pathway",
+        "Proliferation; KRAS and BRAF mutated in cancers"
+       ],
+       [
+        "JAK2 V617F",
+        "Polycythemia vera"
+       ],
+       [
+        "Nuclear receptor drugs",
+        "Slow onset; steroids, thyroid hormone, PPAR"
+       ],
+       [
+        "GPCR desensitization",
+        "GRK phosphorylation then beta-arrestin"
+       ]
+      ],
+      "cite": [
+       2,
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "GPCRs have seven transmembrane helices and act through Gs, Gi, Gq or G12/13.",
+      "Gq signals through phospholipase C, IP3 and DAG.",
+      "Cholera toxin activates Gs; pertussis toxin inhibits Gi.",
+      "Receptor tyrosine kinases dimerize and autophosphorylate; insulin receptor uses IRS-1.",
+      "PTEN is a tumor suppressor that opposes PI3K.",
+      "BCR-ABL, EGFR and BRAF are classic oncogenic drivers with targeted drugs.",
+      "Steroid and thyroid hormone receptors are intracellular and act on gene transcription.",
+      "Glucagon bypasses beta-blockade in overdose.",
+      "PDE5 inhibitors and nitrates must not be combined."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Think of Gs as 'speed up' (heart rate, cAMP up), Gi as 'inhibit', and Gq as 'squeeze' (smooth muscle contraction through calcium)."
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Rosenbaum DM, Rasmussen SGF, Kobilka BK. The structure and function of G-protein-coupled receptors. *Nature*. 2009;459(7245):356–363.",
+   "doi": "10.1038/nature08144",
+   "title": "Structure and function of GPCRs",
+   "source": "Nature · 2009"
+  },
+  {
+   "text": "Wettschureck N, Offermanns S. Mammalian G proteins and their cell type specific functions. *Physiol Rev*. 2005;85(4):1159–1204.",
+   "doi": "10.1152/physrev.00003.2005",
+   "title": "Mammalian G proteins",
+   "source": "Physiol Rev · 2005"
+  },
+  {
+   "text": "Lemmon MA, Schlessinger J. Cell signaling by receptor tyrosine kinases. *Cell*. 2010;141(7):1117–1134.",
+   "doi": "10.1016/j.cell.2010.06.011",
+   "title": "Signaling by receptor tyrosine kinases",
+   "source": "Cell · 2010"
+  },
+  {
+   "text": "Manning G, Whyte DB, Martinez R, Hunter T, Sudarsanam S. The protein kinase complement of the human genome. *Science*. 2002;298(5600):1912–1934.",
+   "doi": "10.1126/science.1075762",
+   "title": "Human protein kinome",
+   "source": "Science · 2002"
+  },
+  {
+   "text": "Cohen P. Protein kinases: the major drug targets of the twenty-first century? *Nat Rev Drug Discov*. 2002;1(4):309–315.",
+   "doi": "10.1038/nrd773",
+   "title": "Protein kinases as drug targets",
+   "source": "Nat Rev Drug Discov · 2002"
+  },
+  {
+   "text": "Hanahan D, Weinberg RA. Hallmarks of cancer: the next generation. *Cell*. 2011;144(5):646–674.",
+   "doi": "10.1016/j.cell.2011.02.013",
+   "title": "Hallmarks of cancer",
+   "source": "Cell · 2011"
+  },
+  {
+   "text": "Berridge MJ. The inositol trisphosphate/calcium signaling pathway in health and disease. *Physiol Rev*. 2016;96(4):1261–1296.",
+   "doi": "10.1152/physrev.00006.2016",
+   "title": "IP3 and calcium signaling",
+   "source": "Physiol Rev · 2016"
+  },
+  {
+   "text": "Francis SH, Busch JL, Corbin JD. cGMP-dependent protein kinases and cGMP phosphodiesterases in nitric oxide and cGMP action. *Pharmacol Rev*. 2010;62(3):525–563.",
+   "doi": "10.1124/pr.110.002907",
+   "title": "cGMP kinases and PDEs",
+   "source": "Pharmacol Rev · 2010"
+  },
+  {
+   "text": "Hauser AS, Attwood MM, Rask-Andersen M, Schiöth HB, Gloriam DE. Trends in GPCR drug discovery: new agents, targets and indications. *Nat Rev Drug Discov*. 2017;16(12):829–842.",
+   "doi": "10.1038/nrd.2017.178",
+   "title": "GPCR drug discovery trends",
+   "source": "Nat Rev Drug Discov · 2017"
+  },
+  {
+   "text": "Druker BJ, Talpaz M, Resta DJ, et al. Efficacy and safety of a specific inhibitor of the BCR-ABL tyrosine kinase in chronic myeloid leukemia. *N Engl J Med*. 2001;344(14):1031–1037.",
+   "doi": "10.1056/NEJM200104053441401",
+   "title": "Imatinib in chronic myeloid leukemia",
+   "source": "N Engl J Med · 2001"
+  },
+  {
+   "text": "Soria JC, Ohe Y, Vansteenkiste J, et al. Osimertinib in untreated EGFR-mutated advanced non-small-cell lung cancer. *N Engl J Med*. 2018;378(2):113–125.",
+   "doi": "10.1056/NEJMoa1713137",
+   "title": "FLAURA: osimertinib",
+   "source": "N Engl J Med · 2018"
+  },
+  {
+   "text": "Ytterberg SR, Bhatt DL, Mikuls TR, et al. Cardiovascular and cancer risk with tofacitinib in rheumatoid arthritis. *N Engl J Med*. 2022;386(4):316–326.",
+   "doi": "10.1056/NEJMoa2109927",
+   "title": "ORAL Surveillance: tofacitinib",
+   "source": "N Engl J Med · 2022"
+  },
+  {
+   "text": "Armstrong PW, Pieske B, Anstrom KJ, et al. Vericiguat in patients with heart failure and reduced ejection fraction. *N Engl J Med*. 2020;382(20):1883–1893.",
+   "doi": "10.1056/NEJMoa1915928",
+   "title": "VICTORIA: vericiguat",
+   "source": "N Engl J Med · 2020"
+  },
+  {
+   "text": "Hoeper MM, Badesch DB, Ghofrani HA, et al. Phase 3 trial of sotatercept for treatment of pulmonary arterial hypertension. *N Engl J Med*. 2023;388(16):1478–1490.",
+   "doi": "10.1056/NEJMoa2213558",
+   "title": "STELLAR: sotatercept",
+   "source": "N Engl J Med · 2023"
+  },
+  {
+   "text": "Robert C, Karaszewska B, Schachter J, et al. Improved overall survival in melanoma with combined dabrafenib and trametinib. *N Engl J Med*. 2015;372(1):30–39.",
+   "doi": "10.1056/NEJMoa1412690",
+   "title": "Dabrafenib plus trametinib in melanoma",
+   "source": "N Engl J Med · 2015"
+  }
+ ],
+ "glossary": {
+  "g-protein-coupled receptors": [
+   "G-protein-coupled receptor",
+   "Seven-transmembrane receptor that signals through heterotrimeric G proteins.",
+   "Pharmacology › Signal transduction"
+  ],
+  "beta-arrestin": [
+   "Beta-arrestin",
+   "Protein that binds phosphorylated GPCRs, blocks G-protein coupling and drives internalization.",
+   "Pharmacology › Signal transduction"
+  ],
+  "second messenger": [
+   "Second messenger",
+   "Small intracellular molecule that spreads a signal, such as cAMP, IP3 or Ca2+.",
+   "Pharmacology › Signal transduction"
+  ],
+  "camp": [
+   "cAMP",
+   "Cyclic AMP; second messenger made by adenylyl cyclase that activates protein kinase A.",
+   "Pharmacology › Signal transduction"
+  ],
+  "cgmp": [
+   "cGMP",
+   "Cyclic GMP; second messenger that activates protein kinase G and relaxes smooth muscle.",
+   "Pharmacology › Signal transduction"
+  ],
+  "ip3": [
+   "IP3",
+   "Inositol trisphosphate; releases calcium from the endoplasmic reticulum.",
+   "Pharmacology › Signal transduction"
+  ],
+  "dag": [
+   "DAG",
+   "Diacylglycerol; activates protein kinase C.",
+   "Pharmacology › Signal transduction"
+  ],
+  "receptor tyrosine kinase": [
+   "Receptor tyrosine kinase",
+   "Cell-surface receptor with intrinsic tyrosine kinase activity (insulin, EGF, VEGF).",
+   "Pharmacology › Signal transduction"
+  ],
+  "ras": [
+   "Ras",
+   "Small GTPase that switches on the MAPK cascade; often mutated in cancer.",
+   "Pharmacology › Signal transduction"
+  ],
+  "jak-stat": [
+   "JAK-STAT pathway",
+   "Cytokine signaling through Janus kinases and STAT transcription factors.",
+   "Pharmacology › Signal transduction"
+  ],
+  "nuclear receptor": [
+   "Nuclear receptor",
+   "Ligand-activated intracellular transcription factor (steroids, thyroid hormone, PPAR).",
+   "Pharmacology › Signal transduction"
+  ],
+  "phosphodiesterase": [
+   "Phosphodiesterase",
+   "Enzyme that breaks down cAMP or cGMP.",
+   "Pharmacology › Signal transduction"
+  ],
+  "gnas": [
+   "GNAS",
+   "Gene encoding Gs-alpha; activating mutations cause McCune-Albright syndrome.",
+   "Pharmacology › Signal transduction"
+  ],
+  "cholera toxin": [
+   "Cholera toxin",
+   "Toxin that locks Gs-alpha on, causing high cAMP and secretory diarrhea.",
+   "Microbiology › Bacterial toxins"
+  ],
+  "pertussis toxin": [
+   "Pertussis toxin",
+   "Toxin that inactivates Gi-alpha, causing high cAMP.",
+   "Microbiology › Bacterial toxins"
+  ],
+  "tyrosine kinase inhibitor": [
+   "Tyrosine kinase inhibitor",
+   "Small molecule that blocks a tyrosine kinase, such as imatinib or osimertinib.",
+   "Oncology › Targeted therapy"
+  ],
+  "pten": [
+   "PTEN",
+   "Tumor suppressor that opposes PI3K signaling.",
+   "Oncology › Tumor biology"
+  ],
+  "pde5 inhibitor": [
+   "PDE5 inhibitor",
+   "Drug such as sildenafil that raises cGMP; contraindicated with nitrates.",
+   "Pharmacology › Cardiovascular drugs"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

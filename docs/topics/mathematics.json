@@ -1,0 +1,1603 @@
+{
+ "title": "Mathematics",
+ "category": [
+  "Physics",
+  "General physics"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Medical mathematics is the small set of tools behind most bedside numbers: units and ratios, logarithms, exponentials, rates of change and probability. A few rules cover drug doses, pH, half-life, flow and test results."
+    },
+    {
+     "p": "Biology is full of two shapes of change. Things that are removed in proportion to how much is there (drugs, radioactivity, bacteria dying) follow an exponential curve. Things that span huge ranges (hydrogen ion concentration, sound, viral load) are easier to handle on a logarithmic scale."
+    },
+    {
+     "p": "Most errors at the bedside are not hard maths. They are unit slips, misplaced decimal points and ignored prevalence. Writing the units, estimating the answer first and asking a colleague to check catch most of them. {14}"
+    },
+    {
+     "p": "Probability turns a test result into a decision. Sensitivity and specificity describe the test; the predictive values also depend on how common the disease is. Risk measures such as the relative risk reduction and the ==number needed to treat== describe treatment effects. {3, 4, 5, 6}"
+    },
+    {
+     "mindmap": {
+      "root": "Medical mathematics",
+      "nodes": [
+       {
+        "t": "Units and doses",
+        "s": "units",
+        "c": [
+         "Dimensional analysis",
+         "mg, mL, % and ratios",
+         "Infusion rates"
+        ]
+       },
+       {
+        "t": "Logarithms",
+        "s": "logs",
+        "c": [
+         "pH = -log[H+]",
+         "Decibels and log scales",
+         "Henderson-Hasselbalch"
+        ]
+       },
+       {
+        "t": "Exponentials",
+        "s": "exp",
+        "c": [
+         "Half-life",
+         "Steady state",
+         "Zero-order kinetics"
+        ]
+       },
+       {
+        "t": "Rates and areas",
+        "s": "calculus",
+        "c": [
+         "Slope = rate of change",
+         "Area under the curve",
+         "Velocity time integral"
+        ]
+       },
+       {
+        "t": "Geometry",
+        "s": "geometry",
+        "c": [
+         "Area, volume, scaling",
+         "Body surface area"
+        ]
+       },
+       {
+        "t": "Probability",
+        "s": "prob",
+        "c": [
+         "Sensitivity, specificity",
+         "Predictive values",
+         "NNT, RR, OR"
+        ]
+       },
+       {
+        "t": "Clinical formulas",
+        "s": "clinical",
+        "c": [
+         "Anion gap",
+         "A-a gradient",
+         "MAP, CO, Cockcroft-Gault"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "Dosing error check",
+         "Pump and unit slips"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Quantity:** a number with a unit; the unit is part of the answer",
+      "**SI base units used in medicine**",
+      [
+       "Metre (m), kilogram (kg), second (s)",
+       "Mole (mol), kelvin (K), ampere (A)"
+      ],
+      "**Ratio:** one number divided by another with the same unit (for example 1 : 1000)",
+      "**Proportion:** a part divided by the whole, between 0 and 1",
+      "**Percent:** a proportion times 100",
+      "**Rate:** a quantity per unit time (mL/h, beats/min)",
+      "**Logarithm:** the power to which a base must be raised to give a number; log10(1000) = 3",
+      "**Exponential function:** a quantity that changes by a constant fraction per unit time",
+      "**Derivative:** the instantaneous rate of change (slope of a curve)",
+      "**Integral:** the accumulated total (area under a curve)",
+      "**Probability:** a number from 0 to 1 that describes how likely an event is",
+      "**Odds:** probability divided by (1 − probability)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "units",
+   "title": "Units, ratios and doses",
+   "blocks": [
+    {
+     "h": "Metric conversions"
+    },
+    {
+     "table": {
+      "title": "Common conversions",
+      "cols": [
+       "Equals"
+      ],
+      "rows": [
+       {
+        "label": "1 kg",
+        "cells": [
+         "1000 g"
+        ]
+       },
+       {
+        "label": "1 g",
+        "cells": [
+         "1000 mg"
+        ]
+       },
+       {
+        "label": "1 mg",
+        "cells": [
+         "1000 micrograms (mcg or µg)"
+        ]
+       },
+       {
+        "label": "1 microgram",
+        "cells": [
+         "1000 nanograms"
+        ]
+       },
+       {
+        "label": "1 L",
+        "cells": [
+         "1000 mL (1 mL = 1 cm³)"
+        ]
+       },
+       {
+        "label": "1 mmol",
+        "cells": [
+         "1000 micromoles"
+        ]
+       }
+      ],
+      "label": "Unit"
+     }
+    },
+    {
+     "ul": [
+      "**Rule:** each step of ×1000 moves the decimal point three places",
+      "Write 'mcg' rather than 'µg' on orders, because 'µ' can be misread as 'm'"
+     ]
+    },
+    {
+     "h": "Percentages and ratios of solutions"
+    },
+    {
+     "ul": [
+      "**% w/v:** grams per 100 mL",
+      [
+       "1% = 1 g/100 mL = 10 mg/mL",
+       "0.9% saline = 9 g/L",
+       "50% dextrose = 500 mg/mL"
+      ],
+      "**Ratio strengths:** 1 : N means 1 g in N mL",
+      [
+       "1 : 1000 = 1 mg/mL (adrenaline for intramuscular use)",
+       "1 : 10 000 = 0.1 mg/mL (10 mL syringe holds 1 mg)"
+      ]
+     ]
+    },
+    {
+     "h": "Dimensional analysis"
+    },
+    {
+     "ul": [
+      "Write every number with its unit",
+      "Multiply by conversion fractions so that unwanted units cancel",
+      "The unit left over must be the unit you want",
+      "Estimate the answer first; a result 10 times off is almost always a unit slip",
+      "**Worked example:** 70 kg adult, drug 5 mg/kg/day in 3 divided doses",
+      [
+       "70 × 5 = 350 mg/day",
+       "350 ÷ 3 ≈ 117 mg per dose"
+      ]
+     ]
+    },
+    {
+     "h": "Dilutions and infusion rates"
+    },
+    {
+     "ul": [
+      "**Dilution:** C1 × V1 = C2 × V2",
+      [
+       "Amount of drug is unchanged; only volume changes"
+      ],
+      "**Pump rate (mL/h):** dose per hour ÷ concentration",
+      "**Weight-based infusion:** dose (mcg/kg/min) × weight (kg) × 60 ÷ concentration (mcg/mL) = mL/h",
+      "**Worked example:** noradrenaline 8 mg in 250 mL = 32 mcg/mL; 0.1 mcg/kg/min in a 70 kg patient",
+      [
+       "0.1 × 70 × 60 = 420 mcg/h",
+       "420 ÷ 32 ≈ 13 mL/h"
+      ],
+      "**Gravity drip rate:** drops/min = volume (mL) × drop factor (drops/mL) ÷ time (min)"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Calculating an infusion rate",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Prescribed dose",
+        "k": "start",
+        "items": [
+         "Note unit and weight basis"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Convert to one unit",
+        "k": "q",
+        "items": [
+         "mg, mcg or units",
+         "per min or per h?"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "t": "Weight-based dose?",
+        "k": "q",
+        "items": [
+         "Yes: multiply by kg"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "t": "Find concentration",
+        "k": "test",
+        "items": [
+         "Amount in bag ÷ volume"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "t": "Dose per hour ÷ concentration",
+        "k": "tx",
+        "items": [
+         "Result is mL/h"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 6,
+        "c": 2,
+        "t": "Sense check and double check",
+        "k": "ok",
+        "items": [
+         "Is the answer plausible?",
+         "Second nurse or pharmacist"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "cite": [
+       14
+      ],
+      "caption": "Estimate first, then calculate, then check against the usual dose range."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 70 kg patient is to receive dopamine 5 mcg/kg/min. The bag holds 400 mg in 250 mL (1600 mcg/mL). What pump rate in mL/h is correct?",
+      "options": [
+       "6.6 mL/h",
+       "13.1 mL/h",
+       "26.3 mL/h",
+       "0.22 mL/h",
+       "65.6 mL/h"
+      ],
+      "a": 1,
+      "why": "5 × 70 = 350 mcg/min; × 60 = 21 000 mcg/h; ÷ 1600 mcg/mL = 13.1 mL/h. 0.22 mL/h forgets to multiply by 60, and 6.6 mL/h halves the dose.",
+      "cite": [
+       14
+      ]
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logs",
+   "title": "Logarithms",
+   "blocks": [
+    {
+     "h": "Rules and meaning {1}"
+    },
+    {
+     "ul": [
+      "**Definition:** log10(x) = y means 10^y = x",
+      "**Product:** log(a × b) = log a + log b",
+      "**Quotient:** log(a / b) = log a − log b",
+      "**Power:** log(a^n) = n × log a",
+      "**log10(2) ≈ 0.3:** doubling adds 0.3 on a log10 scale",
+      "**Natural log (ln):** base e ≈ 2.718; ln 2 ≈ 0.693"
+     ]
+    },
+    {
+     "h": "Why biology uses logs"
+    },
+    {
+     "ul": [
+      "Values span many orders of magnitude (H+ from 10⁻⁷ to 10⁻⁸ mol/L, viral load, sound intensity)",
+      "Equal steps on a log scale mean equal ratios, not equal differences",
+      "Skewed data (creatinine, triglycerides, hospital stay) often become symmetrical after a log transform {2}",
+      "**Log reduction:** 1-log fall = 10-fold, 2-log fall = 100-fold",
+      [
+       "Viral load of 10 000 copies/mL falling to 100 is a 2-log reduction"
+      ]
+     ]
+    },
+    {
+     "h": "pH and the Henderson-Hasselbalch equation {12}"
+    },
+    {
+     "ul": [
+      "**pH:** −log10 of the hydrogen ion concentration in mol/L",
+      "**pH 7.40 = 40 nmol/L H+**",
+      "**Each 0.3 fall in pH doubles H+**",
+      [
+       "pH 7.10 ≈ 80 nmol/L",
+       "pH 7.00 = 100 nmol/L"
+      ],
+      "**One pH unit = 10-fold change in H+**",
+      "**Henderson-Hasselbalch:** pH = pKa + log([base] / [acid])",
+      "**Blood bicarbonate buffer:** pH = 6.1 + log(HCO3 / (0.03 × PaCO2))",
+      [
+       "HCO3 in mmol/L, PaCO2 in mmHg",
+       "24 / (0.03 × 40) = 20; log 20 = 1.30; pH = 7.40"
+      ],
+      "**When pH = pKa the drug is 50% ionised**",
+      [
+       "Weak acid: more ionised at higher pH, so it is trapped in alkaline urine",
+       "Alkalinising urine speeds salicylate excretion"
+      ]
+     ]
+    },
+    {
+     "h": "Decibels"
+    },
+    {
+     "ul": [
+      "**Definition:** dB = 10 × log10(intensity / reference intensity)",
+      "+3 dB doubles intensity; +10 dB is 10-fold",
+      "See [[acoustics]] for sound and ultrasound"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "If you know that log 2 ≈ 0.3, you can convert pH to H+ in your head: pH 7.4 is 40 nmol/L; every fall of 0.3 doubles it."
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "An arterial blood gas shows pH 7.10. By how much is the hydrogen ion concentration above normal (pH 7.40, 40 nmol/L)?",
+      "options": [
+       "About 2-fold",
+       "About 10-fold",
+       "About 4-fold",
+       "No change",
+       "About 100-fold"
+      ],
+      "a": 0,
+      "why": "A fall of 0.3 pH units doubles H+: 40 nmol/L rises to about 80 nmol/L. A 10-fold rise would need a full unit.",
+      "cite": [
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exp",
+   "title": "Exponentials, half-life and kinetics",
+   "blocks": [
+    {
+     "h": "First-order (exponential) processes"
+    },
+    {
+     "ul": [
+      "**Rule:** a constant fraction is removed per unit time, not a constant amount",
+      "**Equation:** C(t) = C0 × e^(−kt)",
+      "**Half-life:** t½ = ln 2 / k = 0.693 / k",
+      "**After n half-lives:** fraction left = (1/2)^n",
+      [
+       "1: 50%",
+       "2: 25%",
+       "3: 12.5%",
+       "4: 6.25%",
+       "5: about 3%"
+      ],
+      "**A straight line on a semi-log plot** means first-order decay",
+      "**Same maths describes:** drug elimination, radioactive decay, bacterial death, wash-out of gases"
+     ]
+    },
+    {
+     "h": "Pharmacokinetic quantities"
+    },
+    {
+     "table": {
+      "title": "Key pharmacokinetic relations",
+      "cols": [
+       "Formula",
+       "Meaning"
+      ],
+      "rows": [
+       {
+        "label": "Clearance (CL)",
+        "cells": [
+         "CL = k × Vd",
+         "Volume of plasma cleared of drug per unit time"
+        ]
+       },
+       {
+        "label": "Half-life",
+        "cells": [
+         "t½ = 0.693 × Vd / CL",
+         "Longer with big Vd or low clearance"
+        ]
+       },
+       {
+        "label": "Loading dose",
+        "cells": [
+         "Target concentration × Vd (÷ F)",
+         "Fills the volume of distribution quickly"
+        ]
+       },
+       {
+        "label": "Maintenance dose rate",
+        "cells": [
+         "CL × target concentration (÷ F)",
+         "Replaces what is cleared"
+        ]
+       },
+       {
+        "label": "Steady state",
+        "cells": [
+         "Reached after about 4 to 5 half-lives",
+         "Both on starting and on changing dose"
+        ]
+       },
+       {
+        "label": "AUC",
+        "cells": [
+         "Dose × F / CL",
+         "Total exposure, area under the concentration-time curve"
+        ]
+       }
+      ],
+      "label": "Term"
+     }
+    },
+    {
+     "ul": [
+      "**Vd (volume of distribution):** amount of drug in the body ÷ plasma concentration",
+      [
+       "Large Vd: drug sits in tissue (digoxin, amiodarone)",
+       "Small Vd: drug stays in plasma (warfarin, heparin)"
+      ],
+      "**F (bioavailability):** fraction of dose reaching the circulation"
+     ]
+    },
+    {
+     "h": "Zero-order (saturable) elimination"
+    },
+    {
+     "ul": [
+      "**Rule:** a constant amount is removed per unit time",
+      "Happens when enzymes are saturated",
+      "**Examples**",
+      [
+       "Ethanol",
+       "Phenytoin at therapeutic to high levels",
+       "Aspirin in overdose"
+      ],
+      "**Consequence:** a small dose rise can cause a large rise in level, and there is no true half-life"
+     ]
+    },
+    {
+     "h": "Growth and decay in medicine"
+    },
+    {
+     "ul": [
+      "**Bacterial or tumour growth:** N = N0 × 2^(t / doubling time)",
+      "**Radioisotopes**",
+      [
+       "Technetium-99m: half-life about 6 hours",
+       "Fluorine-18: about 110 minutes",
+       "Iodine-131: about 8 days"
+      ],
+      "**Early epidemic growth** is exponential; the doubling time follows from the growth rate"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Choosing a kinetic model",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Drug level over time",
+        "k": "start"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Fraction removed per hour constant?",
+        "k": "q",
+        "items": [
+         "Plot log(level) vs time"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "t": "First-order",
+        "k": "dx",
+        "items": [
+         "Straight semi-log line",
+         "Half-life is fixed"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "t": "Zero-order (saturable)",
+        "k": "warn",
+        "items": [
+         "Curved line",
+         "Level rises disproportionately"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "t": "Dose changes are proportional",
+        "k": "tx",
+        "items": [
+         "Steady state in 4 to 5 t½"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "t": "Titrate small steps, monitor levels",
+        "k": "tx",
+        "items": [
+         "Ethanol, phenytoin"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "d",
+        "f"
+       ]
+      ],
+      "cite": [
+       12
+      ],
+      "caption": "Most drugs behave first-order at therapeutic doses."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A drug reaches steady state in about 4 to 5 half-lives, whatever the dose. A loading dose reaches the target at once, but does not shorten the time to a true steady state."
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A drug with a half-life of 8 hours is given at a constant rate. After about how long is a steady-state level reached?",
+      "options": [
+       "8 hours",
+       "16 hours",
+       "About 36 hours",
+       "1 week",
+       "It never reaches steady state"
+      ],
+      "a": 2,
+      "why": "Steady state takes about 4 to 5 half-lives, which is 32 to 40 hours. A loading dose changes the starting level but not this time."
+     }
+    }
+   ]
+  },
+  {
+   "id": "calculus",
+   "title": "Rates of change and areas",
+   "blocks": [
+    {
+     "h": "Slope and rate (derivative)"
+    },
+    {
+     "ul": [
+      "**Slope of a graph:** change in y per change in x",
+      "**Examples in medicine**",
+      [
+       "Velocity = rate of change of position",
+       "Flow = rate of change of volume (dV/dt)",
+       "dP/dt max of the left ventricle: index of contractility",
+       "Rate of rise of the QRS or action potential upstroke"
+      ]
+     ]
+    },
+    {
+     "h": "Area under a curve (integral)"
+    },
+    {
+     "ul": [
+      "**AUC of concentration vs time:** total drug exposure",
+      "**Stroke volume** = area under the flow-time curve in one beat",
+      "**Velocity time integral (VTI):** area under a Doppler velocity trace",
+      [
+       "Stroke volume = LVOT area × LVOT VTI",
+       "LVOT area = π × (diameter / 2)²",
+       "Cardiac output = stroke volume × heart rate"
+      ],
+      "**Continuity equation:** flow in = flow out, so A1 × V1 = A2 × V2",
+      [
+       "Used to estimate aortic valve area in [[aortic stenosis]] {13}"
+      ]
+     ]
+    },
+    {
+     "h": "Linear and curved relations"
+    },
+    {
+     "ul": [
+      "**Line:** y = m × x + b (m is slope, b is intercept)",
+      "**Linear regression:** best straight line through data; r² is the share of variation explained",
+      "**Hyperbola:** receptor binding and enzyme saturation (Michaelis-Menten)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geometry",
+   "title": "Geometry and scaling",
+   "blocks": [
+    {
+     "ul": [
+      "**Circle:** area = π r²; circumference = 2 π r",
+      "**Sphere:** volume = 4/3 π r³; area = 4 π r²",
+      "**Cylinder (vessel or airway):** volume = π r² × length",
+      "**Cube law:** doubling a diameter multiplies volume by 8",
+      [
+       "A 2 cm tumour becoming 4 cm is 8 times the volume"
+      ],
+      "**Surface area to volume ratio falls as size grows**",
+      [
+       "Neonates lose heat faster per kg than adults",
+       "Cells stay small to exchange gases efficiently"
+      ],
+      "**Body surface area (BSA), Mosteller:** BSA (m²) = √(height cm × weight kg / 3600)",
+      [
+       "Used for chemotherapy doses and cardiac index",
+       "Cardiac index = cardiac output ÷ BSA"
+      ],
+      "**Radius to the 4th power:** see [[basics of mechanics]] (Poiseuille law)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prob",
+   "title": "Probability, test accuracy and effect sizes",
+   "blocks": [
+    {
+     "h": "Sensitivity, specificity and predictive values {3, 4}"
+    },
+    {
+     "table": {
+      "title": "Test accuracy formulas",
+      "cols": [
+       "Formula",
+       "Answers the question"
+      ],
+      "rows": [
+       {
+        "label": "Sensitivity",
+        "cells": [
+         "TP / (TP + FN)",
+         "Of those with the disease, how many test positive?"
+        ]
+       },
+       {
+        "label": "Specificity",
+        "cells": [
+         "TN / (TN + FP)",
+         "Of those without the disease, how many test negative?"
+        ]
+       },
+       {
+        "label": "Positive predictive value",
+        "cells": [
+         "TP / (TP + FP)",
+         "Of positive tests, how many are true?"
+        ]
+       },
+       {
+        "label": "Negative predictive value",
+        "cells": [
+         "TN / (TN + FN)",
+         "Of negative tests, how many are true?"
+        ]
+       },
+       {
+        "label": "Positive likelihood ratio",
+        "cells": [
+         "Sensitivity / (1 − specificity)",
+         "How much a positive result raises the odds"
+        ]
+       },
+       {
+        "label": "Negative likelihood ratio",
+        "cells": [
+         "(1 − sensitivity) / specificity",
+         "How much a negative result lowers the odds"
+        ]
+       }
+      ],
+      "label": "Measure"
+     }
+    },
+    {
+     "ul": [
+      "**Sensitivity and specificity** do not change with prevalence",
+      "**Predictive values change with prevalence**",
+      [
+       "Worked example: sensitivity 90%, specificity 90%, prevalence 1% in 1000 people",
+       "10 diseased: 9 true positives",
+       "990 healthy: 99 false positives",
+       "PPV = 9 / 108 = about 8%"
+      ],
+      "**Bayes in odds form:** post-test odds = pre-test odds × likelihood ratio",
+      [
+       "Convert back to probability: p = odds / (1 + odds)"
+      ],
+      "**SnNout:** a very sensitive test, when negative, rules disease out",
+      "**SpPin:** a very specific test, when positive, rules disease in"
+     ]
+    },
+    {
+     "h": "Treatment effect measures {5, 6, 7}"
+    },
+    {
+     "table": {
+      "title": "Effect measures",
+      "cols": [
+       "Formula",
+       "Example: event 10% on control, 6% on drug"
+      ],
+      "rows": [
+       {
+        "label": "Absolute risk reduction (ARR)",
+        "cells": [
+         "Control risk − treatment risk",
+         "10% − 6% = 4%"
+        ]
+       },
+       {
+        "label": "Relative risk (RR)",
+        "cells": [
+         "Treatment risk / control risk",
+         "6 / 10 = 0.6"
+        ]
+       },
+       {
+        "label": "Relative risk reduction (RRR)",
+        "cells": [
+         "ARR / control risk",
+         "4 / 10 = 40%"
+        ]
+       },
+       {
+        "label": "Number needed to treat (NNT)",
+        "cells": [
+         "1 / ARR",
+         "1 / 0.04 = 25"
+        ]
+       },
+       {
+        "label": "Odds ratio (OR)",
+        "cells": [
+         "Odds in treated / odds in control",
+         "(0.06/0.94) / (0.10/0.90) = 0.57"
+        ]
+       }
+      ],
+      "label": "Measure"
+     }
+    },
+    {
+     "ul": [
+      "**OR approximates RR only when the outcome is rare**",
+      "**Hazard ratio:** ratio of event rates over time, from [[survival analysis]] {8}"
+     ]
+    },
+    {
+     "h": "Distributions and uncertainty {11}"
+    },
+    {
+     "ul": [
+      "**Normal distribution:** about 68% within 1 SD, 95% within 2 SD, 99.7% within 3 SD of the mean",
+      "**Reference range:** usually mean ± 2 SD, so 5% of healthy people fall outside it",
+      [
+       "Order 20 independent tests: about 64% chance at least one is flagged (1 − 0.95²⁰)"
+      ],
+      "**95% confidence interval:** range that would contain the true value in 95% of repeated studies",
+      "**p-value:** probability of data this extreme if there were no effect; not the probability that the hypothesis is true",
+      "**Absence of evidence is not evidence of absence** when a study is underpowered {14}"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A screening test has sensitivity 95% and specificity 95%. In a population where 0.1% have the disease, which statement is correct?",
+      "options": [
+       "Most positive results are false positives",
+       "Most positive results are true positives",
+       "PPV is 95%",
+       "Specificity falls because prevalence is low",
+       "The negative predictive value is below 50%"
+      ],
+      "a": 0,
+      "why": "At 0.1% prevalence per 100 000 people: 95 true positives, about 4995 false positives, so PPV is under 2%. Sensitivity and specificity do not depend on prevalence, but predictive values do.",
+      "cite": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "In a trial, the event rate is 20% on placebo and 15% on drug. What is the number needed to treat?",
+      "options": [
+       "5",
+       "10",
+       "20",
+       "25",
+       "4"
+      ],
+      "a": 2,
+      "why": "ARR = 20% − 15% = 5% = 0.05; NNT = 1 / 0.05 = 20. The RRR (25%) is not the NNT, and 5 is the ARR in percentage points.",
+      "cite": [
+       5,
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical formulas and where they appear",
+   "blocks": [
+    {
+     "table": {
+      "title": "Bedside formulas",
+      "cols": [
+       "Formula",
+       "Note"
+      ],
+      "rows": [
+       {
+        "group": "Acid-base and gases"
+       },
+       {
+        "label": "Anion gap",
+        "cells": [
+         "Na − (Cl + HCO3)",
+         "Normal about 8 to 12, per laboratory; raised in lactic acidosis and ketoacidosis"
+        ]
+       },
+       {
+        "label": "Albumin correction",
+        "cells": [
+         "Add about 2.5 to the gap per 1 g/dL albumin below 4",
+         "Low albumin hides a raised gap"
+        ]
+       },
+       {
+        "label": "Winter formula",
+        "cells": [
+         "Expected PaCO2 = 1.5 × HCO3 + 8 (± 2)",
+         "Tests respiratory compensation in metabolic acidosis"
+        ]
+       },
+       {
+        "label": "Alveolar PO2",
+        "cells": [
+         "FiO2 × (Patm − 47) − PaCO2 / 0.8",
+         "At sea level on room air about 150 − 1.25 × PaCO2"
+        ]
+       },
+       {
+        "label": "A-a gradient",
+        "cells": [
+         "PAO2 − PaO2",
+         "Normal rises with age; rule of thumb age / 4 + 4"
+        ]
+       },
+       {
+        "group": "Circulation"
+       },
+       {
+        "label": "Mean arterial pressure",
+        "cells": [
+         "Diastolic + (systolic − diastolic) / 3",
+         "Perfusion pressure target"
+        ]
+       },
+       {
+        "label": "Cardiac output",
+        "cells": [
+         "Heart rate × stroke volume",
+         "Normal about 4 to 8 L/min"
+        ]
+       },
+       {
+        "label": "Cerebral perfusion pressure",
+        "cells": [
+         "MAP − intracranial pressure",
+         "Neurointensive care target"
+        ]
+       },
+       {
+        "group": "Other"
+       },
+       {
+        "label": "Corrected calcium",
+        "cells": [
+         "Total Ca + 0.8 × (4 − albumin g/dL)",
+         "Rough; ionised calcium is more reliable"
+        ]
+       },
+       {
+        "label": "Cockcroft-Gault",
+        "cells": [
+         "(140 − age) × weight kg / (72 × creatinine mg/dL), × 0.85 if female",
+         "Estimate of creatinine clearance for drug dosing"
+        ]
+       },
+       {
+        "label": "Cockcroft-Gault note",
+        "cells": [
+         "Use actual, ideal or adjusted weight per local protocol",
+         "Overestimates clearance in obesity if actual weight is used"
+        ]
+       }
+      ],
+      "label": "Name",
+      "cite": [
+       12
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Diseases where maths decides**",
+      [
+       "Metabolic acidosis: anion gap, Winter formula (see [[metabolic acidosis]])",
+       "Respiratory failure: A-a gradient (see [[respiratory failure]])",
+       "Aortic stenosis: continuity equation and Doppler gradients (see [[aortic stenosis]])",
+       "Hyponatremia: osmolality and tonicity (see [[thermodynamics]])",
+       "Drug toxicity: zero-order kinetics, loading dose"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Predictive values, not sensitivity, change when the test moves from a specialist clinic to general screening. Expect a falling PPV and a rising NPV as prevalence falls."
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags in calculations"
+    },
+    {
+     "ul": [
+      "Dose looks very large or very small for the patient",
+      "Units differ between order, vial and pump (mg, mcg, mL, units)",
+      "A decimal point or trailing zero in the order",
+      "Pump rate gives a time to finish that does not match the bag"
+     ]
+    },
+    {
+     "h": "First 10 minutes after a suspected dosing error"
+    },
+    {
+     "ul": [
+      "Stop the infusion or the pump",
+      "Check airway, breathing and circulation; start monitoring",
+      "Check blood glucose and send levels if the drug has one",
+      "Call the senior doctor and the pharmacist",
+      "Look up the antidote and poison information for the drug (per local protocol)",
+      "Keep the bag, vial and pump settings for review"
+     ]
+    },
+    {
+     "h": "Preventing the error at 3 am"
+    },
+    {
+     "ul": [
+      "Estimate the answer before using the calculator",
+      "Use leading zeros (0.5 mg, never .5 mg) and no trailing zeros (5 mg, never 5.0 mg)",
+      "Write 'units' in full, not 'U'",
+      "Ask for an independent second check for high-risk drugs (insulin, heparin, opioids, potassium, chemotherapy)",
+      "Use smart pump libraries and standard concentrations",
+      "Re-check weight: actual or ideal body weight as the drug requires"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Suspected dosing error",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Dose or pump looks wrong",
+        "k": "start"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Patient unstable?",
+        "k": "q"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "t": "Resuscitate",
+        "k": "warn",
+        "items": [
+         "ABC, call for help",
+         "Stop infusion"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "t": "Stop and recheck maths",
+        "k": "test",
+        "items": [
+         "Units, weight, concentration"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "t": "Calculation was right",
+        "k": "ok",
+        "items": [
+         "Document and restart"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "t": "Error confirmed",
+        "k": "tx",
+        "items": [
+         "Antidote per protocol",
+         "Poison centre",
+         "Incident report"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Correct"
+       ],
+       [
+        "d",
+        "f",
+        "Wrong"
+       ],
+       [
+        "c",
+        "f"
+       ]
+      ],
+      "cite": [
+       14
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A nurse finds an insulin infusion running at 10 times the intended rate. What is the first action?",
+      "options": [
+       "Stop the infusion and assess the patient, including glucose",
+       "File an incident report and continue the infusion",
+       "Reduce the rate by half",
+       "Wait for the next scheduled blood glucose",
+       "Give a dose of insulin to match the infusion"
+      ],
+      "a": 0,
+      "why": "Harm is prevented first: stop the pump, check airway, circulation and glucose, then call the senior and pharmacist. Documentation follows.",
+      "cite": [
+       14
+      ]
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Ten-fold errors come from decimal points and mg versus mcg. Say the dose aloud with its unit and let a second person recalculate."
+     },
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced notes and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "**Dichotomising continuous data** (for example a blood-pressure cut-off) loses information and power {9}",
+      "**Agreement between two measuring methods:** correlation is not agreement; use the Bland-Altman plot with limits of agreement {10}",
+      "**Time-to-event data:** Kaplan-Meier curves handle censoring {8}",
+      "**Number needed to treat** depends on follow-up time and baseline risk; compare NNTs only for the same period {5, 6}",
+      "**Log scale pitfalls:** means of log-transformed data give geometric means {2}",
+      "**Dosing in obesity:** lean, ideal or adjusted weight depends on the drug; follow local protocol"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Relative measures (RRR, OR) look large and travel across populations; absolute measures (ARR, NNT) show real benefit at a given baseline risk. {5, 6, 7}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "pH 7.10 on gas",
+        "H+ about 80 nmol/L: double normal"
+       ],
+       [
+        "1 : 1000 adrenaline",
+        "1 mg/mL; the 1 : 10 000 syringe is 0.1 mg/mL"
+       ],
+       [
+        "1% lidocaine",
+        "10 mg/mL"
+       ],
+       [
+        "Drug with t½ 6 h",
+        "Steady state in about 24 to 30 h; 97% gone after 5 half-lives"
+       ],
+       [
+        "Constant amount eliminated, tiny dose rise, large level rise",
+        "Zero-order kinetics (phenytoin, ethanol)"
+       ],
+       [
+        "Loading dose",
+        "Target concentration × volume of distribution"
+       ],
+       [
+        "Maintenance dose rate",
+        "Clearance × target concentration"
+       ],
+       [
+        "Test sensitive 90%, spec 90%, prevalence 1%",
+        "PPV about 8%"
+       ],
+       [
+        "Event 10% to 6%",
+        "ARR 4%, RRR 40%, NNT 25"
+       ],
+       [
+        "Normal distribution",
+        "68, 95, 99.7% within 1, 2, 3 SD"
+       ],
+       [
+        "Anion gap",
+        "Na − Cl − HCO3; correct for albumin"
+       ],
+       [
+        "Expected PaCO2 in metabolic acidosis",
+        "1.5 × HCO3 + 8 (± 2)"
+       ],
+       [
+        "Stroke volume by echo",
+        "LVOT area × LVOT VTI"
+       ],
+       [
+        "Aortic valve area",
+        "Continuity equation: A1 × V1 = A2 × V2"
+       ]
+      ],
+      "cite": [
+       3,
+       5,
+       12,
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^pH 7.4 = 40 nmol/L H+; each 0.3 fall doubles H+^^ {12}",
+      "^^Steady state at 4 to 5 half-lives, regardless of dose^^",
+      "^^Loading dose depends on Vd; maintenance dose depends on clearance^^",
+      "^^Predictive values depend on prevalence; sensitivity and specificity do not^^ {3, 4}",
+      "^^NNT = 1 / ARR^^ {5, 6}",
+      "^^OR approximates RR only for rare outcomes^^ {7}",
+      "^^1% solution = 10 mg/mL^^",
+      "^^Zero-order drugs: ethanol, phenytoin, aspirin in overdose^^",
+      "^^Use Bayes: post-test odds = pre-test odds × LR^^ {3}",
+      "^^Doubling a diameter increases volume 8-fold^^"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Altman DG, Bland JM. Statistics notes: logarithms. *BMJ*. 1996;312:700.",
+   "doi": "10.1136/bmj.312.7032.700",
+   "title": "Statistics notes: logarithms",
+   "source": "BMJ · 1996"
+  },
+  {
+   "text": "Bland JM, Altman DG. Statistics notes: transforming data. *BMJ*. 1996;312:770.",
+   "doi": "10.1136/bmj.312.7033.770",
+   "title": "Transforming data",
+   "source": "BMJ · 1996"
+  },
+  {
+   "text": "Altman DG, Bland JM. Diagnostic tests 1: sensitivity and specificity. *BMJ*. 1994;308:1552.",
+   "doi": "10.1136/bmj.308.6943.1552",
+   "title": "Sensitivity and specificity",
+   "source": "BMJ · 1994"
+  },
+  {
+   "text": "Altman DG, Bland JM. Diagnostic tests 2: predictive values. *BMJ*. 1994;309:102.",
+   "doi": "10.1136/bmj.309.6947.102",
+   "title": "Predictive values",
+   "source": "BMJ · 1994"
+  },
+  {
+   "text": "Laupacis A, Sackett DL, Roberts RS. An assessment of clinically useful measures of the consequences of treatment. *N Engl J Med*. 1988;318:1728-1733.",
+   "doi": "10.1056/NEJM198806303182605",
+   "title": "Measures of treatment consequences",
+   "source": "NEJM · 1988"
+  },
+  {
+   "text": "Cook RJ, Sackett DL. The number needed to treat: a clinically useful measure of treatment effect. *BMJ*. 1995;310:452-454.",
+   "doi": "10.1136/bmj.310.6977.452",
+   "title": "Number needed to treat",
+   "source": "BMJ · 1995"
+  },
+  {
+   "text": "Bland JM, Altman DG. Statistics notes: the odds ratio. *BMJ*. 2000;320:1468.",
+   "doi": "10.1136/bmj.320.7247.1468",
+   "title": "The odds ratio",
+   "source": "BMJ · 2000"
+  },
+  {
+   "text": "Bland JM, Altman DG. Survival probabilities (the Kaplan-Meier method). *BMJ*. 1998;317:1572-1580.",
+   "doi": "10.1136/bmj.317.7172.1572",
+   "title": "Kaplan-Meier method",
+   "source": "BMJ · 1998"
+  },
+  {
+   "text": "Altman DG, Royston P. The cost of dichotomising continuous variables. *BMJ*. 2006;332:1080.",
+   "doi": "10.1136/bmj.332.7549.1080",
+   "title": "Cost of dichotomising",
+   "source": "BMJ · 2006"
+  },
+  {
+   "text": "Bland JM, Altman DG. Statistical methods for assessing agreement between two methods of clinical measurement. *Lancet*. 1986;327:307-310.",
+   "doi": "10.1016/S0140-6736(86)90837-8",
+   "title": "Assessing agreement",
+   "source": "Lancet · 1986"
+  },
+  {
+   "text": "Altman DG, Bland JM. Statistics notes: the normal distribution. *BMJ*. 1995;310:298.",
+   "doi": "10.1136/bmj.310.6975.298",
+   "title": "The normal distribution",
+   "source": "BMJ · 1995"
+  },
+  {
+   "text": "Berend K, de Vries APJ, Gans ROB. Physiological approach to assessment of acid-base disturbances. *N Engl J Med*. 2014;371:1434-1445.",
+   "doi": "10.1056/NEJMra1003327",
+   "title": "Acid-base assessment",
+   "source": "NEJM · 2014"
+  },
+  {
+   "text": "Baumgartner H, Hung J, Bermejo J, et al. Recommendations on the echocardiographic assessment of aortic valve stenosis: a focused update. *J Am Soc Echocardiogr*. 2017;30:372-392.",
+   "doi": "10.1016/j.echo.2017.02.009",
+   "title": "Echo assessment of aortic stenosis",
+   "source": "JASE · 2017"
+  },
+  {
+   "text": "Bates DW, Cullen DJ, Laird N, et al. Incidence of adverse drug events and potential adverse drug events. *JAMA*. 1995;274:29-34.",
+   "doi": "10.1001/jama.1995.03530010043033",
+   "title": "Adverse drug events",
+   "source": "JAMA · 1995"
+  },
+  {
+   "text": "Altman DG, Bland JM. Statistics notes: absence of evidence is not evidence of absence. *BMJ*. 1995;311:485.",
+   "doi": "10.1136/bmj.311.7003.485",
+   "title": "Absence of evidence",
+   "source": "BMJ · 1995"
+  }
+ ],
+ "glossary": {
+  "acoustics": [
+   "Acoustics",
+   "Physics of sound, including hearing and ultrasound.",
+   "Physics › General physics"
+  ],
+  "basics of mechanics": [
+   "Basics of mechanics",
+   "Forces, pressure, flow and elasticity as applied to the body.",
+   "Physics › General physics"
+  ],
+  "thermodynamics": [
+   "Thermodynamics",
+   "Heat, energy and gas laws in the body.",
+   "Physics › General physics"
+  ],
+  "survival analysis": [
+   "Survival analysis",
+   "Statistics for time until an event, handling patients lost to follow-up (censoring); Kaplan-Meier curves and hazard ratios.",
+   "Biostatistics › Study design"
+  ],
+  "aortic stenosis": [
+   "Aortic stenosis",
+   "Narrowing of the aortic valve that obstructs left ventricular outflow; graded with Doppler velocity and gradients.",
+   "Cardiology › Valvular heart diseases"
+  ],
+  "metabolic acidosis": [
+   "Metabolic acidosis",
+   "Low pH from low bicarbonate; split into high and normal anion gap types.",
+   "Nephrology › Acid-base disorders"
+  ],
+  "respiratory failure": [
+   "Respiratory failure",
+   "Failure of oxygenation or ventilation; the A-a gradient separates causes.",
+   "Pulmonology › Critical care"
+  ],
+  "half-life": [
+   "Half-life",
+   "Time for a drug level to fall by half; constant for first-order elimination.",
+   "Pharmacology › Pharmacokinetics"
+  ],
+  "volume of distribution": [
+   "Volume of distribution",
+   "Apparent volume into which a drug distributes; amount in body ÷ plasma concentration.",
+   "Pharmacology › Pharmacokinetics"
+  ],
+  "clearance": [
+   "Clearance",
+   "Volume of plasma completely cleared of drug per unit time.",
+   "Pharmacology › Pharmacokinetics"
+  ],
+  "sensitivity": [
+   "Sensitivity",
+   "Proportion of people with the disease who test positive.",
+   "Biostatistics › Diagnostic tests"
+  ],
+  "specificity": [
+   "Specificity",
+   "Proportion of people without the disease who test negative.",
+   "Biostatistics › Diagnostic tests"
+  ],
+  "positive predictive value": [
+   "Positive predictive value",
+   "Proportion of positive tests that are true positives; rises with prevalence.",
+   "Biostatistics › Diagnostic tests"
+  ],
+  "likelihood ratio": [
+   "Likelihood ratio",
+   "How much a test result changes the odds of disease: sensitivity / (1 − specificity) for a positive test.",
+   "Biostatistics › Diagnostic tests"
+  ],
+  "number needed to treat": [
+   "Number needed to treat",
+   "Patients to treat for one extra good outcome; 1 / absolute risk reduction.",
+   "Biostatistics › Effect measures"
+  ],
+  "odds ratio": [
+   "Odds ratio",
+   "Odds of an event in one group divided by odds in another.",
+   "Biostatistics › Effect measures"
+  ],
+  "anion gap": [
+   "Anion gap",
+   "Na − (Cl + HCO3); estimates unmeasured anions in acidosis.",
+   "Nephrology › Acid-base disorders"
+  ],
+  "zero-order kinetics": [
+   "Zero-order kinetics",
+   "Elimination of a constant amount per time, seen when enzymes are saturated (ethanol, phenytoin).",
+   "Pharmacology › Pharmacokinetics"
+  ],
+  "steady state": [
+   "Steady state",
+   "Point where drug intake equals elimination; reached in 4 to 5 half-lives.",
+   "Pharmacology › Pharmacokinetics"
+  ],
+  "henderson-hasselbalch equation": [
+   "Henderson-Hasselbalch equation",
+   "pH = pKa + log(base / acid); links pH, bicarbonate and CO2.",
+   "Biochemistry › Acid-base"
+  ],
+  "body surface area": [
+   "Body surface area",
+   "Estimated surface area of the body in m², used for chemotherapy and cardiac index.",
+   "Physics › General physics"
+  ],
+  "velocity time integral": [
+   "Velocity time integral",
+   "Area under the Doppler velocity curve for one beat; times cross-sectional area gives stroke volume.",
+   "Cardiology › Cardiac imaging"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "medical math",
+  "dose calculation",
+  "logarithm",
+  "half-life",
+  "pharmacokinetics maths"
+ ]
+}

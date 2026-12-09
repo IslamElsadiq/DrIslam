@@ -1,0 +1,1214 @@
+{
+ "title": "Weight-based dosing calculations",
+ "category": [
+  "Nursing",
+  "Medication administration and dosage calculation"
+ ],
+ "aliases": [
+  "mg/kg",
+  "weight based dosing",
+  "dose per kg",
+  "mcg/kg/min",
+  "BSA dosing"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "**Weight-based dosing** means the dose is calculated from the patient's weight, for example mg per kg or mcg per kg per minute. It is used for children, for many infusions and for high-alert drugs such as heparin and thrombolytics. {1, 10, 11}"
+    },
+    {
+     "p": "The size of the dose depends on the body size, so ==a wrong weight, or a weight in pounds read as kilograms, gives a wrong dose every time==. Check the weight first, then the arithmetic."
+    },
+    {
+     "p": "The method is always the same: confirm weight in kg, calculate the dose, compare it with the safe range and maximum, convert to volume or rate, and get an independent check for high-alert drugs. {2, 5}"
+    },
+    {
+     "p": "A result that looks ten times too large or small is a stop sign: do not give it. Clarify with the prescriber or pharmacist. This page covers the nursing calculation, not prescribing."
+    },
+    {
+     "mindmap": {
+      "root": "Weight-based dosing",
+      "nodes": [
+       {
+        "t": "Why weight",
+        "s": "definitions",
+        "c": [
+         "Body size changes drug effect",
+         "Children and high-alert drugs"
+        ]
+       },
+       {
+        "t": "Which weight",
+        "s": "weights",
+        "c": [
+         "Actual, ideal, adjusted",
+         "BSA for some drugs"
+        ]
+       },
+       {
+        "t": "Formulas",
+        "s": "formulas",
+        "c": [
+         "mg/kg, mg/kg/day",
+         "mcg/kg/min to mL/h"
+        ]
+       },
+       {
+        "t": "Method",
+        "s": "method",
+        "c": [
+         "Weight, dose, range, volume",
+         "Round only per protocol"
+        ]
+       },
+       {
+        "t": "Examples",
+        "s": "examples",
+        "c": [
+         "Paracetamol, heparin, alteplase",
+         "Norepinephrine, BSA"
+        ]
+       },
+       {
+        "t": "Special groups",
+        "s": "special",
+        "c": [
+         "Children and neonates",
+         "Obesity, renal disease"
+        ]
+       },
+       {
+        "t": "Safety",
+        "s": "safety",
+        "c": [
+         "kg not lb",
+         "Independent double check"
+        ]
+       },
+       {
+        "t": "Errors",
+        "s": "acute",
+        "c": [
+         "10-fold error",
+         "Stop and escalate"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Pediatric errors",
+         "Double checks"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Why weight matters",
+   "blocks": [
+    {
+     "h": "The idea"
+    },
+    {
+     "ul": [
+      "Drug effect depends on how much drug reaches the tissues",
+      "Bigger body, bigger volume of distribution, usually a larger dose needed",
+      [
+       "Water-soluble drugs stay mainly in lean tissue and body water",
+       "Fat-soluble drugs spread into body fat"
+      ],
+      "Children and neonates have different body water, fat, liver and kidney function, so doses are given per kg and need a safe range {1, 7}",
+      "Narrow therapeutic index drugs need weight-based accuracy"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Where weight-based dosing is used"
+    },
+    {
+     "ul": [
+      "**Children and infants:** most drugs",
+      "**Anticoagulants:** unfractionated heparin, enoxaparin {10, 15}",
+      "**Thrombolytics:** alteplase in acute ischemic stroke {11}",
+      "**Infusions:** vasopressors, sedatives, insulin, in mcg/kg/min or units/kg/h",
+      "**Antibiotics:** vancomycin, aminoglycosides, many pediatric regimens {14}",
+      "**Fluids:** bolus volumes in sepsis {12, 13}",
+      "**Chemotherapy:** body surface area (mg/m²)",
+      "**Emergency drugs:** epinephrine in pediatric arrest and anaphylaxis {16}"
+     ]
+    },
+    {
+     "table": {
+      "title": "Common terms",
+      "cols": [
+       "Meaning"
+      ],
+      "rows": [
+       {
+        "label": "mg/kg",
+        "cells": [
+         "Milligrams per kilogram of body weight"
+        ]
+       },
+       {
+        "label": "mg/kg/dose",
+        "cells": [
+         "Dose to give each time"
+        ]
+       },
+       {
+        "label": "mg/kg/day",
+        "cells": [
+         "Total daily dose; divide by number of doses"
+        ]
+       },
+       {
+        "label": "mcg/kg/min",
+        "cells": [
+         "Continuous infusion; convert to mL/h"
+        ]
+       },
+       {
+        "label": "units/kg",
+        "cells": [
+         "Used for heparin and insulin"
+        ]
+       },
+       {
+        "label": "mg/m²",
+        "cells": [
+         "Per square meter of body surface area"
+        ]
+       }
+      ],
+      "label": "Unit"
+     }
+    }
+   ]
+  },
+  {
+   "id": "weights",
+   "title": "Which weight to use",
+   "blocks": [
+    {
+     "ul": [
+      "Use the weight **named in the order or protocol**; if none, ask",
+      "Use a **measured, recent** weight in **kilograms**",
+      "Estimated weights (length-based tape, formula) are for emergencies only and are replaced by a measured weight as soon as possible"
+     ]
+    },
+    {
+     "table": {
+      "title": "Types of weight",
+      "cols": [
+       "How it is found",
+       "Where it is often used (per local protocol)"
+      ],
+      "rows": [
+       {
+        "label": "Actual (total) body weight",
+        "cells": [
+         "Measured on scales",
+         "Most pediatric dosing; heparin; enoxaparin; vancomycin loading dose {10, 14, 15}"
+        ]
+       },
+       {
+        "label": "Ideal body weight (IBW)",
+        "cells": [
+         "Devine: men 50 kg + 2.3 kg per inch over 5 feet; women 45.5 kg + 2.3 kg per inch",
+         "Some water-soluble drugs; ventilator tidal volume {6}"
+        ]
+       },
+       {
+        "label": "Adjusted body weight",
+        "cells": [
+         "IBW + factor × (actual − IBW); factor is usually 0.4 and drug-specific",
+         "Some drugs in obesity, as set by pharmacy {7, 8, 9}"
+        ]
+       },
+       {
+        "label": "Body surface area (BSA)",
+        "cells": [
+         "Mosteller: square root of (height cm × weight kg ÷ 3600)",
+         "Chemotherapy and some pediatric drugs {17}"
+        ]
+       }
+      ],
+      "cite": [
+       6,
+       7,
+       8,
+       9,
+       17
+      ],
+      "label": "Weight"
+     }
+    },
+    {
+     "ul": [
+      "Obesity changes distribution and clearance differently for different drugs {7, 8}",
+      "No single rule fits all drugs: pharmacist or protocol decides {9}",
+      "The nurse checks that the weight and weight type used by the prescriber is the one in the order"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Weight on the chart may be old, estimated or in the wrong unit. For high-alert drugs, confirm today's measured weight."
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formulas",
+   "title": "Core formulas",
+   "blocks": [
+    {
+     "table": {
+      "title": "Formulas",
+      "cols": [
+       "Formula",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "Dose per kg",
+        "cells": [
+         "Dose = ordered mg/kg × weight (kg)",
+         "10 mg/kg × 20 kg = 200 mg"
+        ]
+       },
+       {
+        "label": "Daily dose divided",
+        "cells": [
+         "Dose each time = (mg/kg/day × kg) ÷ number of doses",
+         "50 mg/kg/day, 12 kg, every 8 hours: 600 mg per day ÷ 3 = 200 mg"
+        ]
+       },
+       {
+        "label": "Volume to give",
+        "cells": [
+         "Volume = dose ÷ concentration",
+         "200 mg at 40 mg/mL = 5 mL"
+        ]
+       },
+       {
+        "label": "Infusion in mcg/kg/min",
+        "cells": [
+         "mcg/min = rate × kg; mcg/h = mcg/min × 60; mL/h = mcg/h ÷ concentration in mcg/mL",
+         "See examples below"
+        ]
+       },
+       {
+        "label": "Units/kg/h",
+        "cells": [
+         "units/h = rate × kg; mL/h = units/h ÷ units per mL",
+         "18 units/kg/h × 80 kg = 1440 units/h"
+        ]
+       },
+       {
+        "label": "Pounds to kilograms",
+        "cells": [
+         "kg = lb ÷ 2.2 (exact: 1 lb = 0.4536 kg)",
+         "154 lb ÷ 2.2 = 70 kg"
+        ]
+       },
+       {
+        "label": "BSA (Mosteller)",
+        "cells": [
+         "BSA m² = square root of (cm × kg ÷ 3600)",
+         "170 cm, 70 kg: square root of 3.31 = 1.82 m²"
+        ]
+       }
+      ],
+      "cite": [
+       17
+      ],
+      "label": "Item"
+     }
+    },
+    {
+     "ul": [
+      "Keep units in every line of the working",
+      "Do not round until the last step, unless the protocol says otherwise",
+      "Show your working so a second nurse can check it"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "method",
+   "title": "Method",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Weight-based dose: nursing steps",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Order with mg/kg or mcg/kg",
+        "k": "start"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Confirm the weight",
+        "k": "test",
+        "items": [
+         "In kg, measured, recent",
+         "Same weight as the order"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "t": "Weight correct?",
+        "k": "q"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "t": "Re-weigh or clarify",
+        "k": "warn",
+        "items": [
+         "Do not proceed"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "t": "Calculate the dose",
+        "k": "test",
+        "items": [
+         "Rate × weight"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "t": "Within the safe range and maximum?",
+        "k": "q"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "t": "Hold and clarify",
+        "k": "warn",
+        "items": [
+         "Prescriber or pharmacist"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "t": "Convert to volume or rate",
+        "k": "test"
+       },
+       {
+        "id": "i",
+        "r": 7,
+        "c": 2,
+        "t": "Independent double check, give, monitor",
+        "k": "tx"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "e",
+        "Yes"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ],
+       [
+        "h",
+        "i"
+       ]
+      ],
+      "cite": [
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "h": "Step by step"
+    },
+    {
+     "ul": [
+      "**1. Check the order:** patient, drug, route, time, mg/kg, weight and weight type",
+      "**2. Check the weight:** kg, measured, same as the order",
+      "**3. Calculate:** dose = mg/kg × kg",
+      "**4. Compare:** with the usual range and the maximum single and daily dose",
+      "**5. Convert:** to volume (mL) or rate (mL/h) using the concentration on the label",
+      "**6. Check reasonableness:** 10-fold errors are the commonest; ask if the result looks odd {1, 2}",
+      "**7. Second check:** independent double check for high-alert drugs or per policy {5}",
+      "**8. Give and watch:** monitoring for effect and adverse effects",
+      "**9. Document:** dose, weight used, time, double check"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Say the answer out loud with units: \"270 milligrams, eight point four milliliters.\" A wrong unit is easy to hear."
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A child weighs 33 lb. The order is 15 mg/kg per dose. What dose does the nurse calculate?",
+      "options": [
+       "495 mg",
+       "225 mg",
+       "150 mg",
+       "75 mg"
+      ],
+      "a": 1,
+      "why": "Convert first: 33 lb ÷ 2.2 = 15 kg. Then 15 mg/kg × 15 kg = 225 mg. 495 mg uses the weight in pounds directly (a unit error), and the others are miscalculations.",
+      "cite": [
+       1,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "examples",
+   "title": "Worked examples",
+   "blocks": [
+    {
+     "p": "Examples show the arithmetic only. Drug doses, concentrations and limits are illustrations: follow the label, order and local protocol."
+    },
+    {
+     "table": {
+      "title": "Examples",
+      "cols": [
+       "Question",
+       "Working",
+       "Answer"
+      ],
+      "rows": [
+       {
+        "label": "Paracetamol 15 mg/kg, child 18 kg; syrup 160 mg per 5 mL",
+        "cells": [
+         "Dose and volume",
+         "15 × 18 = 270 mg; 270 ÷ 160 × 5 = 8.4 mL",
+         "270 mg = 8.4 mL"
+        ]
+       },
+       {
+        "label": "Divided dose: 50 mg/kg/day in 3 doses, 12 kg",
+        "cells": [
+         "Daily dose then per dose",
+         "50 × 12 = 600 mg; 600 ÷ 3",
+         "200 mg per dose"
+        ]
+       },
+       {
+        "label": "Heparin bolus 80 units/kg then 18 units/kg/h, 75 kg; bag 25,000 units in 250 mL",
+        "cells": [
+         "Bolus, units/h, then mL/h",
+         "80 × 75 = 6000 units; 18 × 75 = 1350 units/h; bag = 100 units/mL; 1350 ÷ 100",
+         "6000 units; 13.5 mL/h (published nomogram, use local protocol) {10}"
+        ]
+       },
+       {
+        "label": "Norepinephrine 0.1 mcg/kg/min, 80 kg; 4 mg in 250 mL (16 mcg/mL)",
+        "cells": [
+         "mcg/min, mcg/h, mL/h",
+         "0.1 × 80 = 8 mcg/min; × 60 = 480 mcg/h; 480 ÷ 16",
+         "30 mL/h"
+        ]
+       },
+       {
+        "label": "Alteplase 0.9 mg/kg, maximum 90 mg, patient 112 kg",
+        "cells": [
+         "Calculated dose then cap",
+         "0.9 × 112 = 100.8 mg; maximum applies",
+         "90 mg total: 9 mg (10%) bolus over 1 minute, 81 mg over 60 minutes {11}"
+        ]
+       },
+       {
+        "label": "Epinephrine IM 0.01 mg/kg, child 20 kg; 1 mg/mL",
+        "cells": [
+         "Dose then volume",
+         "0.01 × 20 = 0.2 mg; 0.2 ÷ 1",
+         "0.2 mL (check local maximum) {16}"
+        ]
+       },
+       {
+        "label": "BSA dose 50 mg/m², 170 cm, 70 kg",
+        "cells": [
+         "BSA then dose",
+         "BSA = square root of (170 × 70 ÷ 3600) = 1.82; 1.82 × 50",
+         "91 mg"
+        ]
+       },
+       {
+        "label": "Fluid bolus 20 mL/kg, child 15 kg",
+        "cells": [
+         "Volume",
+         "20 × 15",
+         "300 mL (per local sepsis protocol) {13}"
+        ]
+       },
+       {
+        "label": "Adult sepsis crystalloid at 30 mL/kg, 80 kg",
+        "cells": [
+         "Volume",
+         "30 × 80",
+         "2400 mL within 3 hours, as suggested {12}"
+        ]
+       },
+       {
+        "label": "Adjusted weight: male 180 cm, actual 120 kg, factor 0.4",
+        "cells": [
+         "IBW then adjusted",
+         "IBW = 50 + 2.3 × 10.9 = 75 kg; 75 + 0.4 × (120 − 75)",
+         "93 kg"
+        ]
+       }
+      ],
+      "cite": [
+       10,
+       11,
+       12,
+       13,
+       16,
+       17
+      ],
+      "label": "Problem"
+     }
+    },
+    {
+     "ul": [
+      "Enoxaparin treatment doses are usually 1 mg/kg every 12 hours or 1.5 mg/kg once daily per label; pharmacy and protocol set rounding to the syringe size {15}",
+      "Prophylaxis doses are usually fixed, not weight-based"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "Vancomycin: consensus guidance advises a loading dose of 20-35 mg/kg of actual body weight in severe infection, with later doses guided by pharmacy using AUC or levels {14}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A heparin infusion is ordered at 18 units/kg/h. The patient weighs 80 kg and the bag contains 25,000 units in 250 mL. What rate should the pump be set to?",
+      "options": [
+       "14.4 mL/h",
+       "18 mL/h",
+       "144 mL/h",
+       "1.44 mL/h"
+      ],
+      "a": 0,
+      "why": "80 × 18 = 1440 units/h. The bag has 100 units/mL, so 1440 ÷ 100 = 14.4 mL/h. 144 and 1.44 are decimal-place errors; 18 mL/h confuses units/kg/h with mL/h.",
+      "cite": [
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special groups",
+   "blocks": [
+    {
+     "h": "Children and neonates"
+    },
+    {
+     "ul": [
+      "Use a measured weight in kg to one decimal place; neonatal weights change quickly",
+      "Check the weight is today's and in kg",
+      "Compare the dose with the pediatric range and the adult maximum",
+      "Use oral syringes with the right scale; check units (mg or mL, mcg or mg)",
+      "In emergencies use a length-based tape or protocol estimate, then re-weigh",
+      "Pediatric studies show dosing errors are frequent, so check carefully {1, 3}"
+     ]
+    },
+    {
+     "h": "Obesity"
+    },
+    {
+     "ul": [
+      "Some drugs use actual weight, some ideal or adjusted weight",
+      "Some orders have a maximum dose that applies whatever the weight",
+      "Do not guess: use the dosing weight in the order or ask pharmacy {7, 8, 9}"
+     ]
+    },
+    {
+     "h": "Older adults and organ disease"
+    },
+    {
+     "ul": [
+      "Kidney or liver disease changes clearance; doses may be reduced by the prescriber",
+      "Weight alone does not set a safe dose; check kidney function reports"
+     ]
+    },
+    {
+     "h": "Frail or underweight patients"
+    },
+    {
+     "ul": [
+      "Low body weight gives small calculated doses; decimal errors are easy",
+      "Confirm the weight has not fallen sharply with illness"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "Safety checks",
+   "blocks": [
+    {
+     "ul": [
+      "**Right weight:** current, measured, in kg",
+      "**Right unit:** mg vs mcg vs units vs mL",
+      "**Decimal point:** leading zero (0.5 mg), never a trailing zero (5.0 mg)",
+      "**Maximum dose:** single and daily",
+      "**Independent double check:** for insulin, heparin, thrombolytics, chemotherapy, opioids and pediatric infusions {5}",
+      "**Smart pumps:** use the drug library and the right weight; check the programmed rate against your calculation",
+      "**Concentration:** read the label of the bag or vial, not memory",
+      "**Look-alike drugs and strengths:** confirm the vial"
+     ]
+    },
+    {
+     "ul": [
+      "Evidence for double checking is limited and mixed: do it independently, without telling the second nurse your answer first, and keep it for high-risk steps {5}",
+      "The link between calculation tests and clinical errors is unclear, so system safeguards matter as well as skill {4}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If you cannot get the same answer as the second nurse, stop and recalculate together; do not average."
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A nurse calculates a pediatric dose that is ten times larger than the usual dose range for the drug. The order and weight appear correct. What should the nurse do first?",
+      "options": [
+       "Give the dose and monitor closely",
+       "Recheck the calculation and the units, then clarify with the prescriber or pharmacist before giving",
+       "Give one tenth of the dose",
+       "Ask a colleague to give it instead"
+      ],
+      "a": 1,
+      "why": "A result far outside the usual range is a stop sign: recheck the arithmetic and units, then clarify before giving. Giving it or changing the dose on your own is unsafe or outside scope, and passing it to a colleague does not remove the risk.",
+      "cite": [
+       1,
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "A dose that is ten times larger or smaller than normal is more likely a decimal error than a real order."
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency: suspected dosing error",
+   "blocks": [
+    {
+     "ul": [
+      "**Red flags:** drowsiness, apnea, bradycardia, hypotension, bleeding, seizures or hypoglycemia soon after a weight-based drug",
+      "**First minutes:** stop the infusion; check airway, breathing, circulation; call for help",
+      "**Monitor:** continuous oxygen saturation, ECG and blood pressure; glucose if insulin",
+      "**Call:** rapid response, prescriber and pharmacist; use [[SBAR|sbar]]",
+      "**Reversal or antidote:** per protocol only (for example naloxone for opioid overdose; protamine for heparin overdose)",
+      "**After stabilization:** keep the syringe, bag and pump settings for review; document; file an incident report; disclose to the patient and family per policy",
+      "**Pitfall at 3 am:** tired nurses accept pump settings without recalculating; ask a colleague to check"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Suspected weight-based overdose",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Dose or rate looks wrong",
+        "k": "start"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Patient unstable?",
+        "k": "q"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "t": "Stop drug, call rapid response",
+        "k": "warn",
+        "items": [
+         "ABC, oxygen, monitor"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "t": "Stop or hold the drug",
+        "k": "test",
+        "items": [
+         "Assess, vital signs, glucose"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "t": "Notify prescriber and pharmacist",
+        "k": "tx",
+        "items": [
+         "Antidote or monitoring per protocol"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "t": "Document, report, disclose",
+        "k": "ok"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Stop first, then think. Every minute of a wrong infusion adds drug."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "Pediatric inpatient studies show dosing errors among the most common medication errors {1, 3}",
+      "Errors in using dosage equations are well described, and errors of a factor of ten are among the more serious {2}",
+      "Double checks may catch errors but evidence is limited, so use them selectively {5}",
+      "Weight-based heparin nomograms improved time to therapeutic anticoagulation compared with a standard-care nomogram in a randomized trial {10}",
+      "Obesity: pharmacokinetics change differently for different drugs, so there is no single dosing-weight rule {7, 8, 9}",
+      "Ideal body weight formulas were created for drug dosing, but they have limits {6}",
+      "Sepsis fluid volumes: guidelines suggest at least 30 mL/kg in adults and 10-20 mL/kg boluses in children, with reassessment {12, 13}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Child weighs 44 lb",
+        "44 ÷ 2.2 = 20 kg"
+       ],
+       [
+        "Dose from mg/kg",
+        "mg/kg × weight in kg"
+       ],
+       [
+        "Daily dose in 3 doses",
+        "mg/kg/day × kg ÷ 3"
+       ],
+       [
+        "mL to give",
+        "Dose ÷ concentration"
+       ],
+       [
+        "mcg/kg/min to mL/h",
+        "× kg × 60 ÷ mcg per mL"
+       ],
+       [
+        "Calculated dose above maximum",
+        "Hold and clarify with prescriber or pharmacist"
+       ],
+       [
+        "Result ten times too large",
+        "Likely decimal error; recalculate"
+       ],
+       [
+        "High-alert drug",
+        "Independent double check"
+       ],
+       [
+        "Obese patient",
+        "Use weight stated in the order; ask pharmacy"
+       ],
+       [
+        "BSA (Mosteller)",
+        "Square root of cm × kg ÷ 3600"
+       ],
+       [
+        "Alteplase in stroke",
+        "0.9 mg/kg, maximum 90 mg; 10% bolus then 60-minute infusion"
+       ],
+       [
+        "Suspected overdose",
+        "Stop drug, ABC, call, antidote per protocol"
+       ]
+      ],
+      "cite": [
+       2,
+       10,
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**NCLEX-RN and SNLE:** convert units first, then calculate; round at the end as instructed",
+      "Questions with weight in pounds: divide by 2.2",
+      "Safe-dose questions: compare to the range; if outside, **do not give; notify the prescriber**",
+      "Heparin and insulin are high-alert: independent double check",
+      "**Priority:** unstable patient after a wrong dose → stop drug, ABC, call for help",
+      "**Pediatrics (CPN, RNC-NIC):** doses are per kg; verify weight and maximum dose {1}",
+      "**Critical care (CCRN):** titrated infusions use mcg/kg/min; know the formula",
+      "**Advanced practice:** understand weight choice in obesity and renal impairment {7, 8, 9}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Kaushal R. Medication Errors and Adverse Drug Events in Pediatric Inpatients. *JAMA*. 2001;285(16):2114.",
+   "doi": "10.1001/jama.285.16.2114",
+   "title": "Pediatric medication errors",
+   "source": "JAMA · 2001"
+  },
+  {
+   "text": "Lesar TS. Errors in the Use of Medication Dosage Equations. *Archives of Pediatrics & Adolescent Medicine*. 1998;152(4).",
+   "doi": "10.1001/archpedi.152.4.340",
+   "title": "Errors in dosage equations",
+   "source": "Archives of Pediatrics & Adolescent Medicine · 1998"
+  },
+  {
+   "text": "Ghaleb MA, Barber N, Franklin BD, Wong ICK. The incidence and nature of prescribing and medication administration errors in paediatric inpatients. *Archives of Disease in Childhood*. 2010;95(2):113-118.",
+   "doi": "10.1136/adc.2009.158485",
+   "title": "Pediatric prescribing and administration errors",
+   "source": "Archives of Disease in Childhood · 2010"
+  },
+  {
+   "text": "Wright K. Do calculation errors by nurses cause medication errors in clinical practice? A literature review. *Nurse Education Today*. 2010;30(1):85-97.",
+   "doi": "10.1016/j.nedt.2009.06.009",
+   "title": "Calculation errors by nurses",
+   "source": "Nurse Education Today · 2010"
+  },
+  {
+   "text": "Koyama AK, Maddox CSS, Li L, Bucknall T, Westbrook JI. Effectiveness of double checking to reduce medication administration errors: a systematic review. *BMJ Quality & Safety*. 2019;29(7):595-603.",
+   "doi": "10.1136/bmjqs-2019-009552",
+   "title": "Double checking review",
+   "source": "BMJ Quality & Safety · 2019"
+  },
+  {
+   "text": "Pai MP, Paloucek FP. The Origin of the “Ideal” Body Weight Equations. *Annals of Pharmacotherapy*. 2000;34(9):1066-1069.",
+   "doi": "10.1345/aph.19381",
+   "title": "Ideal body weight equations",
+   "source": "Annals of Pharmacotherapy · 2000"
+  },
+  {
+   "text": "Hanley MJ, Abernethy DR, Greenblatt DJ. Effect of Obesity on the Pharmacokinetics of Drugs in Humans. *Clinical Pharmacokinetics*. 2010;49(2):71-87.",
+   "doi": "10.2165/11318100-000000000-00000",
+   "title": "Obesity and pharmacokinetics",
+   "source": "Clinical Pharmacokinetics · 2010"
+  },
+  {
+   "text": "Brill MJ, Diepstraten J, van Rongen A, van Kralingen S, van den Anker JN, Knibbe CA. Impact of Obesity on Drug Metabolism and Elimination in Adults and Children. *Clinical Pharmacokinetics*. 2012;51(5):277-304.",
+   "doi": "10.2165/11599410-000000000-00000",
+   "title": "Obesity, metabolism and elimination",
+   "source": "Clinical Pharmacokinetics · 2012"
+  },
+  {
+   "text": "Erstad BL. Dosing of medications in morbidly obese patients in the intensive care unit setting. *Intensive Care Medicine*. 2004;30(1):18-32.",
+   "doi": "10.1007/s00134-003-2059-6",
+   "title": "Dosing in morbid obesity, ICU",
+   "source": "Intensive Care Medicine · 2004"
+  },
+  {
+   "text": "Raschke RA, Reilly BM, Guidry JR, Fontana JR, Srinivas S. The Weight-based Heparin Dosing Nomogram Compared with a Standard Care Nomogram. *Annals of Internal Medicine*. 1993;119(9):874-881.",
+   "doi": "10.7326/0003-4819-119-9-199311010-00002",
+   "title": "Weight-based heparin nomogram",
+   "source": "Annals of Internal Medicine · 1993"
+  },
+  {
+   "text": "Powers WJ, Rabinstein AA, Ackerson T, Adeoye OM, Bambakidis NC, Becker K, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update to the 2018 Guidelines for the Early Management of Acute Ischemic Stroke: A Guideline for Healthcare Professionals From the American Heart Association/American Stroke Association. *Stroke*. 2019;50(12).",
+   "doi": "10.1161/STR.0000000000000211",
+   "title": "2019 acute ischemic stroke guideline",
+   "source": "Stroke · 2019"
+  },
+  {
+   "text": "Evans L, Rhodes A, Alhazzani W, Antonelli M, Coopersmith CM, French C, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021. *Critical Care Medicine*. 2021;49(11):e1063-e1143.",
+   "doi": "10.1097/CCM.0000000000005337",
+   "title": "Surviving Sepsis 2021",
+   "source": "Critical Care Medicine · 2021"
+  },
+  {
+   "text": "Weiss SL, Peters MJ, Alhazzani W, Agus MSD, Flori HR, Inwald DP, et al. Surviving Sepsis Campaign International Guidelines for the Management of Septic Shock and Sepsis-Associated Organ Dysfunction in Children. *Pediatric Critical Care Medicine*. 2020;21(2):e52-e106.",
+   "doi": "10.1097/PCC.0000000000002198",
+   "title": "Surviving Sepsis pediatric 2020",
+   "source": "Pediatric Critical Care Medicine · 2020"
+  },
+  {
+   "text": "Rybak MJ, Le J, Lodise TP, Levine DP, Bradley JS, Liu C, et al. Therapeutic monitoring of vancomycin for serious methicillin-resistant Staphylococcus aureus infections: A revised consensus guideline and review by the American Society of Health-System Pharmacists, the Infectious Diseases Society of America, the Pediatric Infectious Diseases Society, and the Society of Infectious Diseases Pharmacists. *American Journal of Health-System Pharmacy*. 2020;77(11):835-864.",
+   "doi": "10.1093/ajhp/zxaa036",
+   "title": "Vancomycin consensus 2020",
+   "source": "American Journal of Health-System Pharmacy · 2020"
+  },
+  {
+   "text": "Garcia DA, Baglin TP, Weitz JI, Samama MM. Parenteral Anticoagulants. *Chest*. 2012;141(2):e24S-e43S.",
+   "doi": "10.1378/chest.11-2291",
+   "title": "Parenteral anticoagulants 2012",
+   "source": "Chest · 2012"
+  },
+  {
+   "text": "Topjian AA, Raymond TT, Atkins D, Chan M, Duff JP, Joyner BL, et al. Part 4: Pediatric Basic and Advanced Life Support: 2020 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. *Circulation*. 2020;142(16_suppl_2).",
+   "doi": "10.1161/CIR.0000000000000901",
+   "title": "Pediatric life support 2020",
+   "source": "Circulation · 2020"
+  },
+  {
+   "text": "Simplified Calculation of Body-Surface Area. *New England Journal of Medicine*. 1987;317(17):1098-1098.",
+   "doi": "10.1056/NEJM198710223171717",
+   "title": "Mosteller BSA",
+   "source": "New England Journal of Medicine · 1987"
+  }
+ ],
+ "glossary": {
+  "weight-based dosing": [
+   "Weight-based dosing",
+   "Dose calculated from body weight (mg/kg, mcg/kg/min or units/kg).",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "ibw": [
+   "Ideal body weight",
+   "Estimated lean weight from height and sex; used for some drugs.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "adjusted body weight": [
+   "Adjusted body weight",
+   "Ideal weight plus a fraction of the excess over ideal; used for some drugs in obesity.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "bsa": [
+   "Body surface area",
+   "Estimate of body surface from height and weight, used for chemotherapy doses (mg/m²).",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "mosteller": [
+   "Mosteller formula",
+   "BSA = square root of (height cm × weight kg ÷ 3600).",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "mg/kg/day": [
+   "mg/kg/day",
+   "Total daily dose per kilogram; divide by the number of doses.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "mcg/kg/min": [
+   "mcg/kg/min",
+   "Infusion rate per kilogram per minute; convert to mL per hour for the pump.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "high-alert": [
+   "High-alert medication",
+   "Drug with a higher risk of serious harm if given incorrectly, such as heparin or insulin.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "double check": [
+   "Independent double check",
+   "Second nurse separately checks the drug, dose and pump settings.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "volume of distribution": [
+   "Volume of distribution",
+   "Apparent volume into which a drug spreads; larger in some body sizes.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "therapeutic index": [
+   "Narrow therapeutic index",
+   "Small difference between effective and toxic dose.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "nomogram": [
+   "Nomogram",
+   "Protocol table that adjusts a dose, such as heparin, from a test result and weight.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "smart pump": [
+   "Smart pump",
+   "Infusion pump with a drug library and dose limits.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "trailing zero": [
+   "Trailing zero",
+   "Unnecessary zero after the decimal point (5.0 mg), which can be misread as 50 mg.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "leading zero": [
+   "Leading zero",
+   "Zero before a decimal point (0.5 mg), which prevents misreading as 5 mg.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "sbar": [
+   "SBAR",
+   "Structured escalation: situation, background, assessment, request.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "dosage calculation basics": [
+   "Dosage calculation basics",
+   "Companion page on units, formulas and oral calculations.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "oral dosage calculations": [
+   "Oral dosage calculations",
+   "Companion page on tablets, liquids and pediatric oral doses.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "protamine": [
+   "Protamine",
+   "Heparin reversal agent given per protocol.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "naloxone": [
+   "Naloxone",
+   "Opioid antagonist given per protocol for opioid overdose.",
+   "Nursing › Medication administration and dosage calculation"
+  ]
+ },
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

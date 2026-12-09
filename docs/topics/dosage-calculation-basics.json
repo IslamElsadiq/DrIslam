@@ -1,0 +1,1347 @@
+{
+ "title": "Dosage calculation basics",
+ "aliases": [
+  "Drug calculations",
+  "Dose calculation",
+  "Medication math",
+  "Drip rate",
+  "IV flow rate",
+  "Dosage calculations"
+ ],
+ "category": [
+  "Nursing",
+  "Medication administration and dosage calculation"
+ ],
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Dosage calculation turns a prescriber's order into the exact amount to give: how many tablets, how many mL, or what pump rate. A wrong decimal point can cause a ==tenfold error==, which is one of the most serious medication errors, especially in children. {5, 6}"
+    },
+    {
+     "p": "Most calculations need only a few tools: ==unit conversion, the formula (desired ÷ available × quantity), weight-based dosing and infusion rate formulas==. Choose one method (dimensional analysis or the formula method) and use it every time."
+    },
+    {
+     "p": "The calculation is never the last step. Check that the answer is reasonable, use a second nurse for high-alert drugs and children, and use barcode scanning and smart pumps where available. {9, 10}"
+    },
+    {
+     "p": "If the number looks odd (many tablets, huge volume, tiny volume), stop and clarify. ^^Never give a dose you do not understand.^^"
+    },
+    {
+     "mindmap": {
+      "root": "Dosage calculation basics",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Dose, strength, concentration",
+         "Safe abbreviations"
+        ]
+       },
+       {
+        "t": "Units",
+        "s": "units",
+        "c": [
+         "Metric conversions",
+         "Percent and ratio strengths"
+        ]
+       },
+       {
+        "t": "Methods",
+        "s": "methods",
+        "c": [
+         "Formula method",
+         "Dimensional analysis"
+        ]
+       },
+       {
+        "t": "Oral and injectable",
+        "s": "oral",
+        "c": [
+         "Tablets and liquids",
+         "Reconstitution, insulin"
+        ]
+       },
+       {
+        "t": "Weight-based",
+        "s": "weight",
+        "c": [
+         "mg/kg and daily totals",
+         "Safe dose range"
+        ]
+       },
+       {
+        "t": "IV infusions",
+        "s": "iv",
+        "c": [
+         "mL/h and drops per minute",
+         "mcg/kg/min"
+        ]
+       },
+       {
+        "t": "Safety",
+        "s": "safety",
+        "c": [
+         "Reasonableness check",
+         "Independent double check"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "Suspected overdose",
+         "Stop, assess, escalate"
+        ]
+       },
+       {
+        "t": "Practice",
+        "s": "practice",
+        "c": [
+         "Worked examples",
+         "Common errors"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Dose:** the amount of drug to give at one time",
+      "**Order (prescription):** drug, dose, route, frequency, indication where needed, and prescriber",
+      "**Strength (concentration):** drug amount per unit of volume or per tablet",
+      [
+       "Example: 125 mg per 5 mL",
+       "Example: 500 mg per tablet"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Desired dose (D):** what the order says",
+      "**Dose on hand (H):** strength of the stock supply",
+      "**Quantity (Q):** the form it comes in (tablet, mL)",
+      "**Infusion rate:** volume or dose per unit of time"
+     ]
+    },
+    {
+     "ul": [
+      "**Safe dose range:** the minimum and maximum per dose or per day for the patient's weight, age and condition",
+      [
+       "Check the drug reference, label and local protocol"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**High-alert medications:** drugs with high risk of serious harm when used wrongly",
+      [
+       "Insulin, heparin, opioids, concentrated electrolytes, chemotherapy, vasoactive infusions"
+      ]
+     ]
+    },
+    {
+     "h": "Writing doses safely"
+    },
+    {
+     "ul": [
+      "Write a **leading zero** before a decimal under 1 (0.5 mg, not .5 mg)",
+      "Never write a **trailing zero** (5 mg, not 5.0 mg)",
+      "Write \"units\", never \"U\" or \"IU\"",
+      "Write \"mcg\", not the Greek symbol",
+      "Spell out drug names and avoid error-prone abbreviations (for example MS, MSO4, MgSO4)",
+      "Do not use abbreviations for daily or every other day that can be misread",
+      "Query any order that is unclear"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "A decimal point is the smallest mark on a page and the easiest way to give ten times too much. Write leading zeros and never trailing zeros."
+     }
+    }
+   ]
+  },
+  {
+   "id": "units",
+   "title": "Units, conversions and strengths",
+   "blocks": [
+    {
+     "h": "Metric conversions"
+    },
+    {
+     "table": {
+      "title": "Conversions to know",
+      "label": "Conversion",
+      "cols": [
+       "Value"
+      ],
+      "rows": [
+       {
+        "label": "Mass",
+        "cells": [
+         "1 kg = 1000 g; 1 g = 1000 mg; 1 mg = 1000 mcg"
+        ]
+       },
+       {
+        "label": "Volume",
+        "cells": [
+         "1 L = 1000 mL"
+        ]
+       },
+       {
+        "label": "Body weight",
+        "cells": [
+         "1 kg = 2.2 lb (divide lb by 2.2 to get kg)"
+        ]
+       },
+       {
+        "label": "Household",
+        "cells": [
+         "1 teaspoon = 5 mL; 1 tablespoon = 15 mL; 1 fluid ounce = about 30 mL"
+        ]
+       },
+       {
+        "label": "Time",
+        "cells": [
+         "1 hour = 60 minutes"
+        ]
+       },
+       {
+        "label": "Temperature",
+        "cells": [
+         "°F = (°C × 9/5) + 32; °C = (°F − 32) × 5/9"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Move the decimal:** mg to mcg ×1000; mcg to mg ÷1000; g to mg ×1000",
+      "**Convert before you calculate** so that desired and available doses use the same unit",
+      "**Avoid apothecary and household units** when possible; use metric measures"
+     ]
+    },
+    {
+     "h": "Strengths written as percent or ratio"
+    },
+    {
+     "table": {
+      "title": "Percent and ratio strengths",
+      "cols": [
+       "Meaning",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "1% solution",
+        "cells": [
+         "1 g in 100 mL = 10 mg/mL",
+         "Lidocaine 1% = 10 mg/mL"
+        ]
+       },
+       {
+        "label": "0.9% sodium chloride",
+        "cells": [
+         "0.9 g in 100 mL = 9 mg/mL",
+         "Normal saline"
+        ]
+       },
+       {
+        "label": "5% dextrose",
+        "cells": [
+         "5 g in 100 mL = 50 mg/mL",
+         "D5W"
+        ]
+       },
+       {
+        "label": "Ratio 1:1000",
+        "cells": [
+         "1 g in 1000 mL = 1 mg/mL",
+         "Epinephrine 1 mg/mL"
+        ]
+       },
+       {
+        "label": "Ratio 1:10,000",
+        "cells": [
+         "1 g in 10,000 mL = 0.1 mg/mL",
+         "Epinephrine 0.1 mg/mL (1 mg in 10 mL)"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Percent solutions and ratios are a known source of confusion for clinicians {7}",
+      [
+       "Check the label and convert to mg/mL before calculating"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "Calculation methods",
+   "blocks": [
+    {
+     "h": "1. Formula method"
+    },
+    {
+     "ul": [
+      "**Dose to give = (Desired ÷ On hand) × Quantity**",
+      [
+       "Example: ordered 250 mg, stock 500 mg per 5 mL",
+       "(250 ÷ 500) × 5 = 2.5 mL"
+      ]
+     ]
+    },
+    {
+     "h": "2. Dimensional analysis (unit cancelling)"
+    },
+    {
+     "ul": [
+      "Start with the order, multiply by conversion fractions so that unwanted units cancel",
+      [
+       "Example: 250 mg × (5 mL ÷ 500 mg) = 2.5 mL",
+       "Unit check: mg cancels, mL remains"
+      ]
+     ]
+    },
+    {
+     "h": "3. Ratio and proportion"
+    },
+    {
+     "ul": [
+      "500 mg : 5 mL = 250 mg : x mL, so x = 2.5 mL",
+      "Same idea, written as a proportion"
+     ]
+    },
+    {
+     "h": "Steps for any calculation"
+    },
+    {
+     "ul": [
+      "**1.** Read the full order (drug, dose, route, frequency)",
+      "**2.** Identify the stock strength on the label",
+      "**3.** Convert units so desired and available match",
+      "**4.** Set up the equation and calculate",
+      "**5.** Round per the rules for the dosage form",
+      "**6.** Test the answer: is it a reasonable amount?",
+      "**7.** Double-check where required, then prepare the dose"
+     ]
+    },
+    {
+     "h": "Rounding"
+    },
+    {
+     "ul": [
+      "Round only at the final step",
+      "Volumes above 1 mL: round to the nearest tenth if the syringe has 0.1 mL markings",
+      "Volumes below 1 mL: round to the nearest hundredth when using a 1 mL syringe with 0.01 mL markings",
+      "Never round IV infusion doses of titrated high-alert drugs unless the protocol says so",
+      "Tablets: split only if scored and allowed; never crush or split extended-release or enteric-coated tablets",
+      "Follow local policy where it is stricter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oral",
+   "title": "Oral and injectable doses",
+   "blocks": [
+    {
+     "h": "Worked examples"
+    },
+    {
+     "table": {
+      "title": "Oral and injectable examples",
+      "cols": [
+       "Order and stock",
+       "Calculation",
+       "Give"
+      ],
+      "rows": [
+       {
+        "label": "Tablets",
+        "cells": [
+         "Ordered 0.25 mg; tablets 0.125 mg",
+         "0.25 ÷ 0.125 × 1",
+         "2 tablets"
+        ]
+       },
+       {
+        "label": "Liquid",
+        "cells": [
+         "Ordered 250 mg; suspension 125 mg/5 mL",
+         "250 ÷ 125 × 5",
+         "10 mL"
+        ]
+       },
+       {
+        "label": "Injection (mg)",
+        "cells": [
+         "Ordered 40 mg; vial 10 mg/mL",
+         "40 ÷ 10 × 1",
+         "4 mL"
+        ]
+       },
+       {
+        "label": "Unit conversion",
+        "cells": [
+         "Ordered 0.5 g; tablets 250 mg",
+         "0.5 g = 500 mg; 500 ÷ 250",
+         "2 tablets"
+        ]
+       },
+       {
+        "label": "Unit conversion (mcg)",
+        "cells": [
+         "Ordered 0.1 mg; vial 50 mcg/mL",
+         "0.1 mg = 100 mcg; 100 ÷ 50",
+         "2 mL"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "h": "Reconstitution and dilution"
+    },
+    {
+     "ul": [
+      "**Reconstitution:** read the label for diluent type and volume; the final concentration is stated there",
+      [
+       "Record date, time, concentration and your initials on the vial",
+       "Use within the stated stability time"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Dilution:** C1 × V1 = C2 × V2",
+      [
+       "Example: dilute 10 mL of 1 mg/mL to 0.1 mg/mL: V2 = 1 × 10 ÷ 0.1 = 100 mL total volume"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**IV push:** give at the rate stated in the reference or local protocol",
+      [
+       "Too fast a push can cause hypotension, arrhythmia or seizures depending on the drug"
+      ]
+     ]
+    },
+    {
+     "h": "Insulin and heparin"
+    },
+    {
+     "ul": [
+      "**Insulin:** U-100 means 100 units per mL",
+      [
+       "Use an insulin syringe or pen; never a tuberculin syringe",
+       "Write \"units\" in full",
+       "Independent double-check for IV insulin and for sliding scale dose changes per local policy"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Heparin:** check concentration (units/mL) and compare vial strengths of different products before drawing up",
+      [
+       "Independent double-check for infusion programming and pediatric flushes"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Oral liquids in children:** use an oral syringe marked in mL; avoid household spoons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weight",
+   "title": "Weight-based and pediatric doses",
+   "blocks": [
+    {
+     "h": "Method"
+    },
+    {
+     "ul": [
+      "**Weigh the patient:** use a measured weight in kilograms, recorded the same day where possible",
+      [
+       "Do not rely on estimated or lb values without converting"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Dose = (mg per kg) × weight in kg**",
+      [
+       "Daily dose divided by number of doses per day gives each dose"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Compare with the safe range:** minimum and maximum per dose and per day",
+      [
+       "Also compare with the adult maximum"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Then calculate the volume** using the formula method"
+     ]
+    },
+    {
+     "h": "Worked example"
+    },
+    {
+     "ul": [
+      "Child 18 kg; order 15 mg/kg/dose; stock suspension 160 mg/5 mL; reference maximum 500 mg/dose",
+      [
+       "Dose = 15 × 18 = 270 mg (below the maximum)",
+       "Volume = 270 ÷ 160 × 5 = 8.4375 mL",
+       "Measure 8.4 mL with an oral syringe (local rounding policy)"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "Daily-divided example: 30 mg/kg/day in 3 doses for 20 kg",
+      [
+       "Daily total 600 mg; each dose 200 mg"
+      ]
+     ]
+    },
+    {
+     "h": "Why children are higher risk {5, 6}"
+    },
+    {
+     "ul": [
+      "Doses are individually calculated, so there are more chances for error",
+      "Small volumes magnify measurement and decimal errors",
+      "Tenfold errors are a recognized cause of serious harm in children {5}",
+      "Most potentially harmful pediatric errors begin at the ordering stage, so the nurse's check is a final safeguard {6}"
+     ]
+    },
+    {
+     "ul": [
+      "**Double-check and use dose-range software**",
+      "**Check weight on the chart matches the child**",
+      "**Do not give if the dose is outside the safe range** until the prescriber and pharmacist have confirmed it"
+     ]
+    },
+    {
+     "ul": [
+      "**Obesity and extremes of weight:** some drugs use ideal, adjusted or actual body weight; follow the drug reference or pharmacist"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iv",
+   "title": "IV infusion rates",
+   "blocks": [
+    {
+     "h": "Pump rate in mL/h"
+    },
+    {
+     "ul": [
+      "**Rate (mL/h) = Volume (mL) ÷ Time (h)**",
+      [
+       "Example: 1000 mL over 8 hours = 125 mL/h"
+      ]
+     ]
+    },
+    {
+     "h": "Gravity infusion (drops per minute)"
+    },
+    {
+     "ul": [
+      "**Drops/min = Volume (mL) × Drop factor (drops/mL) ÷ Time (min)**",
+      [
+       "Macrodrip sets: 10, 15 or 20 drops/mL (check the package)",
+       "Microdrip set: 60 drops/mL; drops/min equals mL/h"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "Example: 1000 mL over 8 hours (480 min) with a 15 drops/mL set",
+      [
+       "1000 × 15 ÷ 480 = 31.25",
+       "Run at about 31 drops/min"
+      ]
+     ]
+    },
+    {
+     "flow": {
+      "title": "Calculating a safe dose or rate",
+      "cite": [
+       9,
+       10
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Read the full order"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Order complete and clear?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Stop and clarify",
+        "items": [
+         "Prescriber or pharmacist",
+         "Do not guess"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Convert units and calculate",
+        "items": [
+         "Stock strength, weight in kg",
+         "Formula or dimensional analysis"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Reasonable and within range?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Recheck",
+        "items": [
+         "Recalculate independently",
+         "Ask second nurse or pharmacist"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Independent double-check if high-alert or child",
+        "items": [
+         "Scan patient and drug",
+         "Program smart pump library"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Give, monitor, document",
+        "items": [
+         "Watch response",
+         "Chart dose, rate and checks"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g",
+        "Yes"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Dose-based infusions (mcg/kg/min, units/kg/h)"
+    },
+    {
+     "ul": [
+      "**Step 1:** dose per time × weight = total dose per time",
+      "**Step 2:** convert the time unit to hours if needed",
+      "**Step 3:** divide by concentration (amount per mL) to get mL/h"
+     ]
+    },
+    {
+     "ul": [
+      "Example: dopamine 5 mcg/kg/min for a 70 kg patient; premixed bag 400 mg in 250 mL",
+      [
+       "5 × 70 = 350 mcg/min; × 60 = 21,000 mcg/h",
+       "Concentration 400 mg ÷ 250 mL = 1.6 mg/mL = 1600 mcg/mL",
+       "21,000 ÷ 1600 = 13.1 mL/h"
+      ]
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "Example (heparin, illustrative numbers): 18 units/kg/h, 80 kg, bag 25,000 units in 500 mL (50 units/mL)",
+      [
+       "18 × 80 = 1440 units/h",
+       "1440 ÷ 50 = 28.8 mL/h",
+       "Use the written order and protocol, not this example, for real patients"
+      ]
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**Always use the pump drug library** and dose error reduction software where available",
+      "**Check the concentration on the bag** matches the order and the pump entry",
+      "**Check the line and pump** at start and at each handover"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A prescriber orders 1000 mL of 0.9% sodium chloride over 8 hours by gravity. The IV set delivers 15 drops per mL. At what rate should the nurse set the drip?",
+      "options": [
+       "21 drops/min",
+       "31 drops/min",
+       "42 drops/min",
+       "63 drops/min",
+       "125 drops/min"
+      ],
+      "a": 1,
+      "why": "Drops per minute = (1000 mL × 15 drops/mL) ÷ 480 min = about 31 drops/min. 125 is the mL/h rate, not the drop rate.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient who weighs 70 kg is ordered dopamine 5 mcg/kg/min. The bag contains 400 mg in 250 mL. At what pump rate should the nurse set the infusion?",
+      "options": [
+       "5.6 mL/h",
+       "8.8 mL/h",
+       "13.1 mL/h",
+       "21 mL/h",
+       "131 mL/h"
+      ],
+      "a": 2,
+      "why": "5 × 70 = 350 mcg/min = 21,000 mcg/h. The concentration is 1600 mcg/mL, so 21,000 ÷ 1600 = 13.1 mL/h. 21 mL/h results from forgetting to convert mg to mcg and is the dose in mg/h.",
+      "cite": [
+       9
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "Safety checks",
+   "blocks": [
+    {
+     "h": "Reasonableness check"
+    },
+    {
+     "ul": [
+      "Would the dose fit in a normal tablet count or syringe?",
+      "Is the answer far from the usual dose range?",
+      "Is the unit sensible (mg vs mcg, mL vs L)?",
+      "Does the answer feel ten times too big or small?",
+      "Estimate first: round the numbers and check the order of magnitude"
+     ]
+    },
+    {
+     "h": "Independent double-check {10, 11}"
+    },
+    {
+     "ul": [
+      "**When:** high-alert drugs, pediatric doses, IV infusions with dose rates, insulin infusions, chemotherapy, neonates, per policy",
+      "**How:** two clinicians calculate separately, then compare; neither sees the other's answer first",
+      "**What:** patient, drug, concentration, dose, route, rate, pump settings"
+     ]
+    },
+    {
+     "h": "Technology"
+    },
+    {
+     "ul": [
+      "**Barcode scanning at the bedside** reduced non-timing administration errors by about 41% and potential adverse events by about 51% in one large study {9}",
+      "**Smart pumps** with dose error reduction software add a safety net for programming errors",
+      "**Electronic calculators** are allowed but must be used with understanding; typing errors occur"
+     ]
+    },
+    {
+     "h": "Human factors {8, 11}"
+    },
+    {
+     "ul": [
+      "Interruptions and fatigue increase errors",
+      "Do the calculation away from distractions",
+      "Use a no-interruption zone where available",
+      "Know your drugs and units: maths anxiety is linked to calculation errors {2}",
+      "Evidence linking calculation errors alone to harm is limited, so combine skills with system safeguards {1}",
+      "Practice improves performance; many students have gaps in numeracy {3}"
+     ]
+    },
+    {
+     "ul": [
+      "**Speak up** if you are unsure; ask for a second check",
+      "**Document** dose given, volume, rate, time, route, site and double-check name"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If you get an answer you would not be willing to explain out loud to the patient, stop and recheck."
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency: suspected dosing error",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Drowsiness, respiratory depression, hypotension, bradycardia, seizure, low blood sugar, bleeding",
+      "A pump running faster than ordered",
+      "An unexpected volume or number of tablets",
+      "A child who looks unwell after a dose"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Overdose after a calculation or pump error",
+      "cite": [
+       10,
+       8
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "warn",
+        "t": "Dose error suspected",
+        "items": [
+         "Stop the infusion or further doses",
+         "Stay with the patient"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "ABC and vital signs",
+        "items": [
+         "Glucose, ECG, sedation score",
+         "Call rapid response if unstable"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Notify urgently",
+        "items": [
+         "Prescriber and pharmacist",
+         "Poison center advice if needed",
+         "Antidote per protocol"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Monitor and support",
+        "items": [
+         "Frequent observations",
+         "Keep drug and pump data"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Disclose, report, document",
+        "items": [
+         "Tell patient or family honestly",
+         "Safety report, no blame"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ]
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Examples of antidotes (only on order and per protocol)**",
+      [
+       "Naloxone for opioid respiratory depression",
+       "Glucose for insulin hypoglycemia",
+       "Protamine for heparin reversal",
+       "Others per pharmacy and poison center"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Do not wait for a safety report form** before treating the patient",
+      "**Keep the drug vial, bag and pump history** for review"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At night, stop the pump first, then check the patient, then call. The error report can wait; the patient cannot."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A nurse calculates that a patient should receive 12 tablets of a drug that normally comes as a single tablet dose. What should the nurse do first?",
+      "options": [
+       "Give 12 tablets with a large glass of water",
+       "Give 6 tablets to be safe",
+       "Stop, recheck the order and the calculation, and verify with the pharmacist or prescriber before giving",
+       "Ask the patient how many tablets he usually takes",
+       "Crush the tablets to make them easier to swallow"
+      ],
+      "a": 2,
+      "why": "An implausible quantity suggests an error in the order, stock strength or calculation. The nurse never gives a dose they cannot justify; they stop and verify. Guessing half the dose is not an evidence-based safety step.",
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Practice problems and common errors",
+   "blocks": [
+    {
+     "h": "Try these (answers below)"
+    },
+    {
+     "ul": [
+      "1. Ordered 0.4 mg; vial 0.2 mg/mL. How many mL?",
+      "2. Ordered 600 mg; tablets 200 mg. How many tablets?",
+      "3. Child 12 kg; 10 mg/kg/dose; syrup 100 mg/5 mL. How many mL?",
+      "4. 500 mL over 4 hours. What pump rate in mL/h?",
+      "5. 250 mL over 2 hours with a 20 drops/mL set. Drops per minute?",
+      "6. A patient weighing 154 lb needs 2 mg/kg. How many mg?"
+     ]
+    },
+    {
+     "ul": [
+      "**Answers:** 1) 2 mL; 2) 3 tablets; 3) 6 mL; 4) 125 mL/h; 5) 42 drops/min (250 × 20 ÷ 120 = 41.7); 6) 154 ÷ 2.2 = 70 kg; 70 × 2 = 140 mg"
+     ]
+    },
+    {
+     "h": "Most common errors"
+    },
+    {
+     "ul": [
+      "Skipping the unit conversion",
+      "Misplaced decimal point",
+      "Confusing mL/h with drops/min",
+      "Using lb instead of kg",
+      "Using the wrong concentration (two vial strengths)",
+      "Calculating per dose when the order is per day",
+      "Rounding too early",
+      "Forgetting to check maximum dose",
+      "Not reading the label of the available product"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Basic dose formula",
+        "Desired ÷ on hand × quantity"
+       ],
+       [
+        "mg to mcg",
+        "Multiply by 1000"
+       ],
+       [
+        "kg from lb",
+        "Divide by 2.2"
+       ],
+       [
+        "1% solution",
+        "10 mg/mL"
+       ],
+       [
+        "1:1000 solution",
+        "1 mg/mL"
+       ],
+       [
+        "mL/h rate",
+        "Volume ÷ hours"
+       ],
+       [
+        "Drops/min",
+        "Volume × drop factor ÷ minutes"
+       ],
+       [
+        "Microdrip set",
+        "60 drops/mL; drops/min equals mL/h"
+       ],
+       [
+        "Weight-based dose",
+        "mg/kg × kg, then compare with the safe range"
+       ],
+       [
+        "U-100 insulin",
+        "100 units per mL; use an insulin syringe"
+       ],
+       [
+        "Trailing zero",
+        "Never write (5 mg, not 5.0 mg)"
+       ],
+       [
+        "Implausible answer",
+        "Stop and verify before giving {10}"
+       ],
+       [
+        "Independent double-check",
+        "High-alert drugs and children, per policy {10}"
+       ],
+       [
+        "Barcode scanning",
+        "Fewer administration errors {9}"
+       ]
+      ],
+      "cite": [
+       9,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^Convert units first^^, then calculate",
+      "^^Use the formula D ÷ H × Q^^ or dimensional analysis",
+      "^^Round at the end^^; volumes over 1 mL to tenths; below 1 mL to hundredths",
+      "^^Pediatric doses are weight-based^^; check the safe range",
+      "^^Drops per minute^^ = volume × drop factor ÷ minutes",
+      "^^Do not crush extended-release or enteric-coated tablets^^",
+      "^^Question any dose that is far outside the usual range^^",
+      "^^High-alert drugs need an independent double-check^^",
+      "^^Insulin:^^ units, insulin syringe only",
+      "^^Check weight in kg^^, not lb",
+      "^^NCLEX alternate formats:^^ type the number with units as the question asks, rounded as instructed",
+      "^^The nurse is accountable^^ for the dose given even if the pharmacy prepared it"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Read the final line of the question: it states the unit and the rounding. Many wrong answers are correct numbers in the wrong unit."
+     }
+    },
+    {
+     "mcq": {
+      "q": "The prescriber orders amoxicillin 250 mg by mouth. The pharmacy supplies amoxicillin 125 mg per 5 mL oral suspension. How many mL should the nurse give?",
+      "options": [
+       "2.5 mL",
+       "5 mL",
+       "10 mL",
+       "12.5 mL",
+       "20 mL"
+      ],
+      "a": 2,
+      "why": "(250 mg ÷ 125 mg) × 5 mL = 10 mL. Choosing 5 mL ignores that the dose is double the strength per 5 mL.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Wright K. Do calculation errors by nurses cause medication errors in clinical practice? A literature review. *Nurse Educ Today*. 2010;30(1):85–97.",
+   "doi": "10.1016/j.nedt.2009.06.009",
+   "title": "Calculation errors by nurses",
+   "source": "Nurse Educ Today · 2010"
+  },
+  {
+   "text": "Williams B, Davis S. Maths anxiety and medication dosage calculation errors: a scoping review. *Nurse Educ Pract*. 2016;20:139–146.",
+   "doi": "10.1016/j.nepr.2016.08.005",
+   "title": "Maths anxiety and dosage errors",
+   "source": "Nurse Educ Pract · 2016"
+  },
+  {
+   "text": "Eastwood KJ, Boyle MJ, Williams B, Fairhall R. Numeracy skills of nursing students. *Nurse Educ Today*. 2011;31(8):815–818.",
+   "doi": "10.1016/j.nedt.2010.12.014",
+   "title": "Numeracy skills of nursing students",
+   "source": "Nurse Educ Today · 2011"
+  },
+  {
+   "text": "Parshuram CS, To T, Seto W, Trope A, Koren G, Laupacis A. Systematic evaluation of errors occurring during the preparation of intravenous medication. *CMAJ*. 2008;178(1):42–48.",
+   "doi": "10.1503/cmaj.061743",
+   "title": "Errors preparing IV medication",
+   "source": "CMAJ · 2008"
+  },
+  {
+   "text": "Doherty C, Mc Donnell C. Tenfold medication errors: 5 years' experience at a university-affiliated pediatric hospital. *Pediatrics*. 2012;129(5):916–924.",
+   "doi": "10.1542/peds.2011-2526",
+   "title": "Tenfold medication errors",
+   "source": "Pediatrics · 2012"
+  },
+  {
+   "text": "Kaushal R, Bates DW, Landrigan C, et al. Medication errors and adverse drug events in pediatric inpatients. *JAMA*. 2001;285(16):2114–2120.",
+   "doi": "10.1001/jama.285.16.2114",
+   "title": "Medication errors in pediatric inpatients",
+   "source": "JAMA · 2001"
+  },
+  {
+   "text": "Wheeler DW, Remoundos DD, Whittlestone KD, et al. Doctors' confusion over ratios and percentages in drug solutions: the case for standard labelling. *J R Soc Med*. 2004;97(8):380–383.",
+   "doi": "10.1177/014107680409700805",
+   "title": "Confusion over ratios and percentages",
+   "source": "J R Soc Med · 2004"
+  },
+  {
+   "text": "Keers RN, Williams SD, Cooke J, Ashcroft DM. Causes of medication administration errors in hospitals: a systematic review of quantitative and qualitative evidence. *Drug Saf*. 2013;36(11):1045–1067.",
+   "doi": "10.1007/s40264-013-0090-2",
+   "title": "Causes of medication administration errors",
+   "source": "Drug Saf · 2013"
+  },
+  {
+   "text": "Poon EG, Keohane CA, Yoon CS, et al. Effect of bar-code technology on the safety of medication administration. *N Engl J Med*. 2010;362(18):1698–1707.",
+   "doi": "10.1056/NEJMsa0907115",
+   "title": "Bar-code technology and medication safety",
+   "source": "N Engl J Med · 2010"
+  },
+  {
+   "text": "Donaldson LJ, Kelley ET, Dhingra-Kumar N, Kieny MP, Sheikh A. Medication without harm: WHO's third global patient safety challenge. *Lancet*. 2017;389(10080):1680–1681.",
+   "doi": "10.1016/S0140-6736(17)31047-4",
+   "title": "Medication Without Harm",
+   "source": "Lancet · 2017"
+  },
+  {
+   "text": "Keers RN, Williams SD, Cooke J, Ashcroft DM. Impact of interventions designed to reduce medication administration errors in hospitals: a systematic review. *Drug Saf*. 2014;37(5):317–332.",
+   "doi": "10.1007/s40264-014-0152-0",
+   "title": "Interventions to reduce administration errors",
+   "source": "Drug Saf · 2014"
+  }
+ ],
+ "glossary": {
+  "dosage-formula": [
+   "Dose formula",
+   "Dose to give = desired dose ÷ dose on hand × quantity.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "dimensional-analysis": [
+   "Dimensional analysis",
+   "Calculation method that multiplies by conversion fractions so unwanted units cancel.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "tenfold-error": [
+   "Tenfold error",
+   "Dosing error of ten times the intended dose, often from a misplaced decimal point or unit mix-up.",
+   "Nursing › Medication administration and safety"
+  ],
+  "leading-zero": [
+   "Leading zero",
+   "Zero written before a decimal number below 1 (0.5 mg) to prevent it being misread as 5 mg.",
+   "Nursing › Medication administration and safety"
+  ],
+  "trailing-zero": [
+   "Trailing zero",
+   "Unnecessary zero after a decimal (5.0 mg) that can be misread as 50 mg; never write it.",
+   "Nursing › Medication administration and safety"
+  ],
+  "high-alert": [
+   "High-alert medication",
+   "Drug with a high risk of serious harm when used in error, for example insulin, heparin, opioids and concentrated potassium.",
+   "Nursing › Medication administration and safety"
+  ],
+  "double-check": [
+   "Independent double-check",
+   "Two clinicians separately verify the order, calculation and pump programming before giving the drug.",
+   "Nursing › Medication administration and safety"
+  ],
+  "drop-factor": [
+   "Drop factor",
+   "Number of drops per mL delivered by an IV administration set (10, 15, 20 or 60).",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "safe-dose-range": [
+   "Safe dose range",
+   "Minimum and maximum dose per dose or per day for a given weight, age and condition.",
+   "Pharmacology › Principles"
+  ],
+  "concentration": [
+   "Concentration",
+   "Amount of drug per unit volume, for example 125 mg per 5 mL.",
+   "Pharmacology › Principles"
+  ],
+  "bcma": [
+   "Barcode medication administration",
+   "Scanning patient wristband and drug barcode at the bedside to verify the match with the order.",
+   "Nursing › Medication administration and safety"
+  ],
+  "smart-pump": [
+   "Smart infusion pump",
+   "Pump with a drug library and dose limits that warns when programmed doses are outside set ranges.",
+   "Nursing › Medication administration and safety"
+  ],
+  "u100": [
+   "U-100 insulin",
+   "Insulin at 100 units per mL, measured only with an insulin syringe or pen.",
+   "Pharmacology › Endocrine"
+  ],
+  "mcg-kg-min": [
+   "mcg/kg/min",
+   "Infusion dose unit scaled to body weight and minutes; used for vasoactive drugs.",
+   "Nursing › Medication administration and dosage calculation"
+  ],
+  "reconstitution": [
+   "Reconstitution",
+   "Adding a diluent to a powdered drug to make a solution of known concentration.",
+   "Pharmacology › Principles"
+  ],
+  "dopamine": [
+   "Dopamine",
+   "Catecholamine infusion used for hypotension and shock; dosed in mcg/kg/min.",
+   "Pharmacology › Cardiovascular"
+  ],
+  "heparin": [
+   "Heparin",
+   "Anticoagulant, a high-alert drug; dosed in units, with weight-based infusion protocols.",
+   "Pharmacology › Hematology"
+  ],
+  "safe-medication": [
+   "Safe medication administration",
+   "Nursing topic on the rights of medication administration and high-alert drug safety.",
+   "Nursing › Medication administration and safety"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

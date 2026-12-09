@@ -1,0 +1,1672 @@
+{
+ "title": "DNA replication and repair",
+ "category": [
+  "Biochemistry",
+  "Molecular biology"
+ ],
+ "aliases": [
+  "DNA repair",
+  "MMR",
+  "NER",
+  "BER",
+  "NHEJ",
+  "DNA polymerase"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "DNA replication copies the genome once per cell cycle. It is ==semiconservative==: each daughter DNA keeps one old strand and gets one new strand. {4}"
+    },
+    {
+     "p": "Replication is accurate (about one error per billion to ten billion bases) because of three layers: base selection, [[proofreading]] by the polymerase, and [[mismatch repair]] after the fork has passed. {4, 5}"
+    },
+    {
+     "p": "DNA is also damaged all the time by UV light, oxygen radicals, chemicals and radiation. Each lesion type has its own repair pathway: ==mismatch repair, base excision, nucleotide excision, homologous recombination and end joining==. {1, 2, 3}"
+    },
+    {
+     "p": "Defects cause recognisable diseases: [[Lynch syndrome]] (mismatch repair), [[xeroderma pigmentosum]] (nucleotide excision repair), BRCA-related cancer (homologous recombination) and ataxia-telangiectasia (ATM). Many cancer drugs and antibiotics work by blocking replication or exploiting repair defects. {1, 8, 9}"
+    },
+    {
+     "mindmap": {
+      "root": "DNA replication and repair",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Semiconservative",
+         "Leading vs lagging strand"
+        ]
+       },
+       {
+        "t": "Replication",
+        "s": "replication",
+        "c": [
+         "Origin, helicase, primase",
+         "Pol δ/ε, ligase",
+         "Telomerase"
+        ]
+       },
+       {
+        "t": "DNA damage",
+        "s": "damage",
+        "c": [
+         "UV, oxidation, radiation",
+         "Replication errors"
+        ]
+       },
+       {
+        "t": "Repair pathways",
+        "s": "repair",
+        "c": [
+         "MMR, BER, NER",
+         "HR and NHEJ",
+         "Translesion synthesis"
+        ]
+       },
+       {
+        "t": "Diseases",
+        "s": "clinical",
+        "c": [
+         "Lynch, XP, BRCA",
+         "Ataxia-telangiectasia",
+         "Telomere syndromes"
+        ]
+       },
+       {
+        "t": "Diagnostics",
+        "s": "diagnostics",
+        "c": [
+         "MSI and IHC testing",
+         "Chromosome breakage test"
+        ]
+       },
+       {
+        "t": "Drugs",
+        "s": "management",
+        "c": [
+         "Topoisomerase inhibitors",
+         "PARP inhibitors",
+         "DPYD testing"
+        ]
+       },
+       {
+        "t": "Emergency and on-call",
+        "s": "acute",
+        "c": [
+         "Toxicity of DNA-targeting drugs"
+        ]
+       },
+       {
+        "t": "Prognosis",
+        "s": "prognosis",
+        "c": [
+         "Cancer risk and surveillance"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and key terms",
+   "blocks": [
+    {
+     "ul": [
+      "**Semiconservative replication:** each new double helix has one parental and one new strand {4}",
+      "**Origin of replication:** site where unwinding starts; bacteria have one, human cells have thousands {4}",
+      "**Replication fork:** Y-shaped region where the helix is open and DNA is made",
+      "**Leading strand:** made continuously, in the direction of fork movement",
+      "**Lagging strand:** made in short ==Okazaki fragments==, each started by an RNA primer",
+      "**Proofreading:** 3'→5' exonuclease activity that removes a wrongly added base",
+      "**DNA lesion:** any chemical change in DNA (altered base, break, crosslink) that repair must fix {1}",
+      "**Mutation:** a change that remains in DNA after repair has failed or been bypassed",
+      "**Genome instability:** high mutation or chromosomal rate caused by failed replication or repair {2}"
+     ]
+    },
+    {
+     "h": "Key enzymes at the fork {4}"
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Job",
+       "Where"
+      ],
+      "rows": [
+       {
+        "label": "Helicase",
+        "cells": [
+         "Unwinds the helix using ATP",
+         "Bacteria: DnaB; human: CMG complex (MCM2-7 core)"
+        ]
+       },
+       {
+        "label": "Topoisomerase",
+        "cells": [
+         "Relieves supercoils ahead of the fork",
+         "Bacteria: gyrase (type II); human: topo I and II"
+        ]
+       },
+       {
+        "label": "Primase",
+        "cells": [
+         "Makes a short RNA primer",
+         "Bacteria: DnaG; human: Pol α-primase"
+        ]
+       },
+       {
+        "label": "Main DNA polymerase",
+        "cells": [
+         "Extends the strand (5'→3') with proofreading",
+         "Bacteria: Pol III; human: Pol ε (leading) and Pol δ (lagging)"
+        ]
+       },
+       {
+        "label": "Primer-removal enzymes",
+        "cells": [
+         "Remove RNA and fill the gap",
+         "Bacteria: Pol I; human: RNase H2 and FEN1 with Pol δ"
+        ]
+       },
+       {
+        "label": "Ligase",
+        "cells": [
+         "Seals the nick between fragments",
+         "Bacteria: NAD-dependent ligase; human: ligase I"
+        ]
+       },
+       {
+        "label": "Sliding clamp",
+        "cells": [
+         "Keeps the polymerase on the template",
+         "Bacteria: β clamp; human: PCNA"
+        ]
+       },
+       {
+        "label": "Single-strand binding protein",
+        "cells": [
+         "Protects and straightens single-stranded DNA",
+         "Bacteria: SSB; human: RPA"
+        ]
+       }
+      ],
+      "label": "Enzyme",
+      "cite": [
+       4
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "replication",
+   "title": "How replication works",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Steps of DNA replication",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Origin licensed in G1",
+        "items": [
+         "MCM2-7 loaded on DNA"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Helicase unwinds the helix",
+        "items": [
+         "Topoisomerase relieves supercoils",
+         "SSB/RPA coats single strands"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Primase lays an RNA primer",
+        "items": [
+         "One on leading strand",
+         "Many on lagging strand"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Polymerase extends from the primer",
+        "items": [
+         "Leading: continuous",
+         "Lagging: Okazaki fragments"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Primers removed and gaps filled"
+       },
+       {
+        "id": "f",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Ligase seals the nicks"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "cite": [
+       4
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Initiation and cell-cycle control {4}"
+    },
+    {
+     "ul": [
+      "**G1:** origins are ==licensed== (ORC, Cdc6, Cdt1 load MCM2-7)",
+      "**G1/S:** cyclin-dependent kinases and DDK \"fire\" the licensed origins",
+      "**Licensing is blocked once S phase starts**, so no origin fires twice",
+      "**Replication stress:** stalled forks activate ATR and CHK1, which slow the cycle and protect the fork {2}",
+      "**Replication is bidirectional:** two forks leave each origin"
+     ]
+    },
+    {
+     "h": "Fidelity: three layers {4, 5}"
+    },
+    {
+     "ul": [
+      "**Base selection by the polymerase**",
+      [
+       "Correct pairing fits the active site best",
+       "Error rate about 1 in 10,000 to 100,000 bases"
+      ],
+      "**Proofreading** by the 3'→5' exonuclease of Pol δ and Pol ε",
+      [
+       "Improves accuracy about 100-fold",
+       "Pol ε exonuclease-domain mutations cause hypermutated cancers"
+      ],
+      "**[[Mismatch repair]]** after the fork",
+      [
+       "Removes errors the polymerase missed",
+       "Improves accuracy a further 100- to 1000-fold"
+      ]
+     ]
+    },
+    {
+     "h": "Prokaryote versus eukaryote",
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Prokaryote (bacteria)",
+       "Eukaryote (human)"
+      ],
+      "rows": [
+       {
+        "label": "Genome",
+        "cells": [
+         "One circular chromosome",
+         "Several linear chromosomes"
+        ]
+       },
+       {
+        "label": "Origins",
+        "cells": [
+         "One (oriC)",
+         "Thousands per cell cycle"
+        ]
+       },
+       {
+        "label": "Fork speed",
+        "cells": [
+         "Fast (about 1000 nt/s)",
+         "Slower (about 50 nt/s)"
+        ]
+       },
+       {
+        "label": "Main polymerases",
+        "cells": [
+         "Pol III (Pol I for primers)",
+         "Pol δ, Pol ε, Pol α-primase"
+        ]
+       },
+       {
+        "label": "Okazaki fragments",
+        "cells": [
+         "1000–2000 nt",
+         "100–200 nt"
+        ]
+       },
+       {
+        "label": "Chromosome ends",
+        "cells": [
+         "No telomeres (circular)",
+         "Telomeres need telomerase"
+        ]
+       }
+      ],
+      "label": "Feature",
+      "cite": [
+       4
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Chromosome ends and telomerase {11}"
+    },
+    {
+     "ul": [
+      "**End-replication problem:** the lagging strand cannot copy the very 3' end, so ends shorten each division",
+      "**Telomere:** repeat sequence TTAGGG at chromosome ends, with protective proteins",
+      "**Telomerase:** a reverse transcriptase (TERT) that carries its own RNA template (TERC)",
+      "**Active in:** germ cells, stem cells and most cancers",
+      "**Silent in:** most somatic cells, which stop dividing when telomeres are critically short",
+      "**Short-telomere syndromes** (TERT, TERC, DKC1 and others)",
+      [
+       "Dyskeratosis congenita",
+       "Aplastic anemia",
+       "Pulmonary fibrosis"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Leading strand: one primer. Lagging strand: a primer for every Okazaki fragment. Remember that DNA polymerases only add to a 3'-OH, so they need a primer."
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Bacterial Pol I is the enzyme with 5'→3' exonuclease activity that removes RNA primers; Pol III has the high processivity. Human RNase H2 and FEN1 remove primers."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "damage",
+   "title": "DNA damage: sources and consequences",
+   "blocks": [
+    {
+     "ul": [
+      "**Scale:** spontaneous lesions reach tens of thousands per cell per day {1}",
+      "**UV light**",
+      [
+       "Cyclobutane pyrimidine dimers",
+       "6-4 photoproducts",
+       "Fixed by nucleotide excision repair {6}"
+      ],
+      "**Oxygen radicals (normal metabolism, inflammation)**",
+      [
+       "8-oxoguanine",
+       "Single-strand breaks",
+       "Fixed by base excision repair {7}"
+      ],
+      "**Spontaneous chemistry**",
+      [
+       "Cytosine deamination → uracil",
+       "Methylcytosine deamination → thymine (CpG hotspots)",
+       "Depurination → abasic site"
+      ],
+      "**Ionizing radiation and radiomimetic drugs**",
+      [
+       "Double-strand breaks",
+       "Fixed by homologous recombination or end joining {2}"
+      ],
+      "**Alkylating agents (temozolomide, nitrosoureas, tobacco)**",
+      [
+       "O6-methylguanine, which pairs with thymine",
+       "Removed directly by MGMT"
+      ],
+      "**Crosslinking agents (cisplatin, mitomycin C)**",
+      [
+       "Intrastrand and interstrand crosslinks",
+       "Interstrand crosslinks need the Fanconi pathway"
+      ],
+      "**Replication errors**",
+      [
+       "Mismatches and small insertion-deletion loops",
+       "Fixed by mismatch repair {5}"
+      ]
+     ]
+    },
+    {
+     "h": "The DNA damage response {2, 3}"
+    },
+    {
+     "ul": [
+      "**Sensors:** ATM (double-strand breaks), ATR (single-strand DNA, stalled forks)",
+      "**Transducers:** CHK2 (from ATM), CHK1 (from ATR)",
+      "**Effector:** [[p53]] raises p21, which arrests the cell cycle in G1",
+      "**Outcomes:** repair, senescence or apoptosis",
+      "**Failure of the response:** cells with damage keep dividing, so mutations accumulate",
+      "**Germline TP53 loss** causes Li-Fraumeni syndrome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repair",
+   "title": "Repair pathways",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Which repair pathway fixes which lesion?",
+      "cols": 4,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "DNA lesion detected",
+        "w": 2
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 1,
+        "k": "q",
+        "t": "Wrong base pair after replication"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "One damaged base or single-strand break"
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 3,
+        "k": "q",
+        "t": "Bulky, helix-distorting lesion"
+       },
+       {
+        "id": "e",
+        "r": 2,
+        "c": 4,
+        "k": "q",
+        "t": "Double-strand break"
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Mismatch repair",
+        "items": [
+         "MSH2/MSH6, MLH1/PMS2"
+        ],
+        "s": "repair"
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Base excision repair",
+        "items": [
+         "Glycosylase, APE1, Pol β"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Nucleotide excision repair",
+        "items": [
+         "XPC, TFIIH, XPA, XPG, XPF"
+        ]
+       },
+       {
+        "id": "j",
+        "r": 3,
+        "c": 4,
+        "k": "tx",
+        "t": "Homologous recombination or NHEJ",
+        "items": [
+         "BRCA1/2, RAD51 or Ku, DNA-PK"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "a",
+        "e"
+       ],
+       [
+        "b",
+        "f"
+       ],
+       [
+        "c",
+        "g"
+       ],
+       [
+        "d",
+        "i"
+       ],
+       [
+        "e",
+        "j"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3
+      ],
+      "caption": "Interstrand crosslinks use the Fanconi pathway; O6-methylguanine is reversed directly by MGMT; polymerase η bypasses UV dimers."
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Mismatch repair {5}"
+    },
+    {
+     "ul": [
+      "**Recognises:** wrong base pairs and small insertion-deletion loops made at the fork",
+      "**Sensors:** MutSα (MSH2/MSH6) for single-base mismatches; MutSβ (MSH2/MSH3) for larger loops",
+      "**Adaptor:** MutLα (MLH1/PMS2) cuts the new strand and recruits EXO1",
+      "**Strand choice:** the new strand is marked by nicks and PCNA",
+      "**Defect:** microsatellite instability (MSI), as in [[Lynch syndrome]] {10}",
+      "**Sporadic MSI:** MLH1 promoter methylation silences MLH1 in some colon and endometrial cancers"
+     ]
+    },
+    {
+     "h": "Base excision repair {7}"
+    },
+    {
+     "ul": [
+      "**Fixes:** single damaged bases and abasic sites (oxidation, deamination, alkylation)",
+      "**Step 1:** a ==glycosylase== removes the base (UNG for uracil, OGG1 for 8-oxoG)",
+      "**Step 2:** APE1 cuts the backbone at the abasic site",
+      "**Step 3:** Pol β fills the gap; ligase III/XRCC1 seals it",
+      "**PARP1** senses single-strand breaks and recruits the repair machinery",
+      "**MUTYH** removes adenine placed opposite 8-oxoG; biallelic loss gives MUTYH-associated polyposis"
+     ]
+    },
+    {
+     "h": "Nucleotide excision repair {6, 13}"
+    },
+    {
+     "ul": [
+      "**Fixes:** bulky lesions that distort the helix (UV dimers, cisplatin adducts, tobacco adducts)",
+      "**Two entry routes**",
+      [
+       "Global genome repair: XPC-RAD23B and DDB2 (XPE) find lesions anywhere",
+       "Transcription-coupled repair: CSA and CSB respond to a stalled RNA polymerase II"
+      ],
+      "**Common core:** TFIIH (helicases XPB and XPD) opens the DNA; XPA checks the lesion",
+      "**Cuts:** XPG on the 3' side, XPF-ERCC1 on the 5' side, removing about 25–30 nucleotides",
+      "**Gap filling:** Pol δ, ε or κ, then ligase",
+      "**Humans lack photolyase** (the enzyme that reverses UV dimers with visible light in many species)",
+      "**Defects**",
+      [
+       "[[Xeroderma pigmentosum]]: both routes fail",
+       "Cockayne syndrome: transcription-coupled route fails",
+       "Trichothiodystrophy: some TFIIH defects"
+      ]
+     ]
+    },
+    {
+     "h": "Double-strand break repair {2, 3}"
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Homologous recombination",
+       "Non-homologous end joining"
+      ],
+      "rows": [
+       {
+        "label": "Cell-cycle phase",
+        "cells": [
+         "S and G2 only",
+         "All phases, mostly G1"
+        ]
+       },
+       {
+        "label": "Template",
+        "cells": [
+         "Sister chromatid",
+         "None"
+        ]
+       },
+       {
+        "label": "Accuracy",
+        "cells": [
+         "Error-free",
+         "Error-prone (small deletions)"
+        ]
+       },
+       {
+        "label": "Key proteins",
+        "cells": [
+         "MRN complex, BRCA1, PALB2, BRCA2, RAD51",
+         "Ku70/Ku80, DNA-PKcs, XRCC4, ligase IV"
+        ]
+       },
+       {
+        "label": "Defect syndromes",
+        "cells": [
+         "BRCA-related cancer, ataxia-telangiectasia (ATM), Nijmegen breakage",
+         "Ligase IV syndrome, Artemis SCID (radiosensitive)"
+        ]
+       }
+      ],
+      "label": "Feature",
+      "cite": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "h": "Other mechanisms"
+    },
+    {
+     "ul": [
+      "**Direct reversal:** MGMT transfers the methyl group from O6-methylguanine to itself {15}",
+      "**Translesion synthesis:** specialised polymerases copy across a lesion at the price of accuracy",
+      [
+       "Pol η inserts two adenines opposite a UV thymine dimer, usually correctly {12}",
+       "Pol η loss causes ==xeroderma pigmentosum variant=="
+      ],
+      "**Fanconi pathway:** repairs interstrand crosslinks; loss causes [[Fanconi anemia]]",
+      "**Bloom and Werner syndromes:** RecQ helicase defects (BLM, WRN), with high rates of sister chromatid exchange in Bloom syndrome"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Match the lesion to the pathway: a Mistake in pairing → Mismatch repair; one Bad base → Base excision; a Bulky bump from UV → Nucleotide excision; Both strands cut → recombination or end joining."
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Repair is cut-and-patch: recognise, excise, resynthesise, ligate. Only the sensor and the cutting enzymes differ."
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A bacterial DNA polymerase has just finished a lagging-strand Okazaki fragment and meets an RNA primer ahead of it. Which enzyme removes the RNA and fills the gap?",
+      "options": [
+       "DNA polymerase III",
+       "DNA polymerase I",
+       "Primase",
+       "DNA gyrase",
+       "Helicase"
+      ],
+      "a": 1,
+      "why": "Bacterial Pol I has 5'→3' exonuclease activity, removes the RNA primer and fills with DNA. Pol III is the main replicative enzyme but does not remove primers. Ligase then seals the nick.",
+      "cite": [
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical relevance: diseases of replication and repair",
+   "blocks": [
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Pathway or gene",
+       "Key features"
+      ],
+      "rows": [
+       {
+        "label": "Lynch syndrome",
+        "cells": [
+         "Mismatch repair (MLH1, MSH2, MSH6, PMS2, EPCAM)",
+         "Early colorectal and endometrial cancer, microsatellite instability {10}"
+        ]
+       },
+       {
+        "label": "Xeroderma pigmentosum",
+        "cells": [
+         "Nucleotide excision repair (XPA–XPG) or POLH",
+         "Burns on minimal sun, early skin cancers, some have neurodegeneration {11}"
+        ]
+       },
+       {
+        "label": "Cockayne syndrome",
+        "cells": [
+         "Transcription-coupled NER (CSA, CSB)",
+         "Growth failure, deafness, neurodegeneration, not skin cancer {13}"
+        ]
+       },
+       {
+        "label": "Hereditary breast and ovarian cancer",
+        "cells": [
+         "Homologous recombination (BRCA1, BRCA2, PALB2)",
+         "Breast, ovarian, prostate, pancreatic cancer; PARP-inhibitor sensitive {8, 9}"
+        ]
+       },
+       {
+        "label": "Ataxia-telangiectasia",
+        "cells": [
+         "ATM (damage sensor)",
+         "Cerebellar ataxia, telangiectasia, immunodeficiency, lymphoma, radiosensitivity {2}"
+        ]
+       },
+       {
+        "label": "Nijmegen breakage syndrome",
+        "cells": [
+         "NBS1 (MRN complex)",
+         "Microcephaly, immunodeficiency, lymphoma"
+        ]
+       },
+       {
+        "label": "Fanconi anemia",
+        "cells": [
+         "Interstrand crosslink repair (FANC genes)",
+         "Marrow failure, short stature, thumb or radius anomalies, cancer"
+        ]
+       },
+       {
+        "label": "Bloom syndrome",
+        "cells": [
+         "BLM helicase",
+         "Small stature, sun-sensitive facial rash, cancers"
+        ]
+       },
+       {
+        "label": "Werner syndrome",
+        "cells": [
+         "WRN helicase",
+         "Premature ageing, cataracts, sarcoma"
+        ]
+       },
+       {
+        "label": "MUTYH-associated polyposis",
+        "cells": [
+         "Base excision repair (MUTYH)",
+         "Autosomal recessive colorectal polyposis"
+        ]
+       },
+       {
+        "label": "Li-Fraumeni syndrome",
+        "cells": [
+         "TP53 (damage response)",
+         "Sarcoma, breast cancer, brain tumors, adrenocortical cancer"
+        ]
+       },
+       {
+        "label": "Telomere syndromes",
+        "cells": [
+         "TERT, TERC, DKC1",
+         "Dyskeratosis congenita, marrow failure, pulmonary fibrosis {11}"
+        ]
+       }
+      ],
+      "label": "Disease",
+      "cite": [
+       1,
+       2,
+       10,
+       11,
+       13
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "ul": [
+      "**Common thread:** defective repair leads to cancer, ageing-like disease or neurodegeneration",
+      "**Autosomal recessive** defects (XP, ataxia-telangiectasia, Fanconi, Bloom) usually present in childhood",
+      "**Autosomal dominant** defects (Lynch, BRCA) cause adult cancer predisposition"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diagnostics",
+   "title": "Diagnostics",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Approach to a suspected DNA repair disorder",
+      "cols": 4,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Suspected repair disorder",
+        "w": 2
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 1,
+        "k": "q",
+        "t": "Sun burns, early skin cancers"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Early colon or uterine cancer"
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 3,
+        "k": "q",
+        "t": "Marrow failure with anomalies"
+       },
+       {
+        "id": "e",
+        "r": 2,
+        "c": 4,
+        "k": "q",
+        "t": "Ataxia, infections, telangiectasia"
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 1,
+        "k": "test",
+        "t": "Genetic testing",
+        "items": [
+         "XP genes and POLH",
+         "Dermatology referral"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Tumor MSI or MMR IHC",
+        "items": [
+         "Then germline testing"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 3,
+        "c": 3,
+        "k": "test",
+        "t": "Chromosome breakage test",
+        "items": [
+         "Mitomycin C or DEB"
+        ]
+       },
+       {
+        "id": "j",
+        "r": 3,
+        "c": 4,
+        "k": "test",
+        "t": "ATM testing",
+        "items": [
+         "AFP raised",
+         "Immunoglobulins"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "a",
+        "e"
+       ],
+       [
+        "b",
+        "f"
+       ],
+       [
+        "c",
+        "g"
+       ],
+       [
+        "d",
+        "i"
+       ],
+       [
+        "e",
+        "j"
+       ]
+      ],
+      "cite": [
+       2,
+       10,
+       11
+      ],
+      "caption": "Panel testing is often used first; results are interpreted with a genetics team."
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Tests used in practice {10}"
+    },
+    {
+     "ul": [
+      "**Tumor mismatch repair testing**",
+      [
+       "Immunohistochemistry for MLH1, MSH2, MSH6 and PMS2",
+       "Loss of a protein points to the defective gene",
+       "PCR for microsatellite instability (MSI-high)",
+       "MLH1 loss: test BRAF V600E or MLH1 promoter methylation to separate sporadic cases"
+      ],
+      "**Germline testing:** confirms Lynch, BRCA, MUTYH and similar syndromes",
+      "**Chromosome breakage test:** increased breaks after mitomycin C or diepoxybutane in Fanconi anemia",
+      "**Homologous recombination deficiency testing:** used to select PARP-inhibitor therapy in some cancers {14}",
+      "**Pharmacogenetic testing:** DPYD genotype or uracil level before fluoropyrimidines {16}",
+      "**Telomere length (flow-FISH):** helps in suspected telomere syndrome {11}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "management",
+   "title": "Treatment and drugs that exploit replication and repair",
+   "blocks": [
+    {
+     "flow": {
+      "title": "From a repair defect to a treatment decision",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Tumor or patient has a repair defect"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Which pathway is lost?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "BRCA / homologous recombination",
+        "items": [
+         "PARP inhibitor",
+         "Platinum chemotherapy"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Mismatch repair deficient",
+        "items": [
+         "Immune checkpoint inhibitor",
+         "Lynch surveillance"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Nucleotide excision defect (XP)",
+        "items": [
+         "Strict UV avoidance",
+         "Skin surveillance"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "b",
+        "d"
+       ],
+       [
+        "b",
+        "e"
+       ]
+      ],
+      "cite": [
+       8,
+       9,
+       14
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "Drugs acting on replication {1, 8}"
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Mechanism",
+       "Notable toxicity"
+      ],
+      "rows": [
+       {
+        "label": "Fluoroquinolones",
+        "cells": [
+         "Block bacterial gyrase and topoisomerase IV",
+         "Tendinopathy, QT prolongation, CNS effects"
+        ]
+       },
+       {
+        "label": "Irinotecan, topotecan",
+        "cells": [
+         "Block human topoisomerase I",
+         "Diarrhea, neutropenia"
+        ]
+       },
+       {
+        "label": "Etoposide",
+        "cells": [
+         "Poison topoisomerase II",
+         "Marrow suppression, secondary leukemia"
+        ]
+       },
+       {
+        "label": "Anthracyclines",
+        "cells": [
+         "Intercalate and poison topoisomerase II",
+         "Cardiomyopathy"
+        ]
+       },
+       {
+        "label": "Cisplatin, carboplatin",
+        "cells": [
+         "DNA crosslinks",
+         "Nephrotoxicity, ototoxicity, neuropathy"
+        ]
+       },
+       {
+        "label": "Alkylators (cyclophosphamide, temozolomide)",
+        "cells": [
+         "Add alkyl groups to bases",
+         "Marrow suppression; hemorrhagic cystitis with cyclophosphamide"
+        ]
+       },
+       {
+        "label": "5-fluorouracil, capecitabine",
+        "cells": [
+         "Inhibit thymidylate synthase and enter DNA/RNA",
+         "Mucositis, diarrhea; severe in DPD deficiency {16}"
+        ]
+       },
+       {
+        "label": "Methotrexate",
+        "cells": [
+         "Blocks dihydrofolate reductase, lowering dTMP",
+         "Marrow, mucosa, liver"
+        ]
+       },
+       {
+        "label": "Hydroxyurea",
+        "cells": [
+         "Inhibits ribonucleotide reductase",
+         "Marrow suppression"
+        ]
+       },
+       {
+        "label": "Cytarabine, gemcitabine",
+        "cells": [
+         "Nucleoside analogues that stop chain elongation",
+         "Marrow suppression"
+        ]
+       },
+       {
+        "label": "Acyclovir",
+        "cells": [
+         "Chain terminator of viral DNA polymerase",
+         "Crystal nephropathy if dehydrated"
+        ]
+       }
+      ],
+      "label": "Drug",
+      "cite": [
+       1,
+       8
+      ]
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "Exploiting repair defects {8, 9}"
+    },
+    {
+     "ul": [
+      "**Synthetic lethality:** loss of two pathways kills the cell, loss of either one does not",
+      "**PARP inhibitor logic**",
+      [
+       "PARP inhibitors trap PARP on single-strand breaks",
+       "Unrepaired breaks collapse forks into double-strand breaks",
+       "BRCA-deficient cells cannot repair them by homologous recombination",
+       "Normal cells can, so they survive"
+      ],
+      "**Approved uses include**",
+      [
+       "Olaparib maintenance in BRCA-mutated advanced ovarian cancer {14}",
+       "Olaparib in germline BRCA-mutated metastatic breast cancer"
+      ],
+      "**Platinum drugs** work best in homologous-recombination-deficient tumors",
+      "**MGMT methylation** predicts benefit from temozolomide in glioblastoma {15}",
+      "**Mismatch-repair-deficient tumors** respond to immune checkpoint inhibitors (they carry many neoantigens)"
+     ]
+    },
+    {
+     "h": "Managing the inherited syndromes"
+    },
+    {
+     "ul": [
+      "**Lynch syndrome:** colonoscopy surveillance at short intervals; gynecologic risk discussion {10}",
+      "**BRCA carriers:** enhanced breast screening, risk-reducing surgery options",
+      "**Xeroderma pigmentosum:** lifelong UV protection (see [[xeroderma pigmentosum]])",
+      "**Fanconi anemia:** hematology care, transplant for marrow failure",
+      "**Ataxia-telangiectasia:** avoid unnecessary ionizing radiation"
+     ]
+    },
+    {
+     "h": "Controversies and limits",
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**PARP inhibitor resistance** arises from restored homologous recombination (for example BRCA reversion mutations) {8}",
+      "**HRD testing:** definitions differ between assays, so thresholds are not interchangeable",
+      "**DPYD genotyping:** guideline dose reductions are based on genotype activity scores; testing is not yet universal {16}",
+      "**Telomerase inhibition:** attractive in principle, not established in routine cancer care"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Ask about family history of early colorectal or endometrial cancer before ordering chemotherapy decisions: mismatch repair status also guides immunotherapy."
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 34-year-old woman has a colon cancer with loss of MSH2 and MSH6 on immunohistochemistry. Her mother had endometrial cancer at 46. What is the best next step?",
+      "options": [
+       "Reassure: this is a sporadic cancer",
+       "Germline testing for Lynch syndrome and genetic counselling",
+       "BRAF V600E testing only",
+       "Start olaparib",
+       "Repeat immunohistochemistry on normal tissue only"
+      ],
+      "a": 1,
+      "why": "Loss of MSH2/MSH6 with a family history strongly suggests Lynch syndrome (germline mismatch repair defect). Germline testing and counselling follow; BRAF testing is used for MLH1 loss, not MSH2.",
+      "cite": [
+       10
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Why does a PARP inhibitor selectively kill BRCA-mutated tumor cells?",
+      "options": [
+       "It blocks translation",
+       "Both single-strand break repair and homologous recombination are impaired",
+       "It restores BRCA function",
+       "It inhibits topoisomerase II",
+       "It repairs mismatches"
+      ],
+      "a": 1,
+      "why": "PARP inhibition leaves single-strand breaks unrepaired; they become double-strand breaks that BRCA-deficient cells cannot fix by homologous recombination (synthetic lethality).",
+      "cite": [
+       8,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "ul": [
+      "**Why this matters at 3 am:** most acute problems come from drugs that damage DNA or block replication",
+      "**Red flags**",
+      [
+       "Fever with neutropenia after chemotherapy",
+       "Severe diarrhea on irinotecan",
+       "Mucositis, neutropenia, diarrhea within days of first 5-FU or capecitabine → suspect DPD deficiency {16}",
+       "Tendon pain on a fluoroquinolone",
+       "Dehydration and rising creatinine on cisplatin or acyclovir"
+      ],
+      "**First 10 minutes**",
+      [
+       "ABC and vital signs",
+       "Check temperature, hydration and mental state",
+       "Send CBC with differential, creatinine, electrolytes, cultures if febrile",
+       "Find out the drug, dose and day of cycle"
+      ],
+      "**Febrile neutropenia:** start broad-spectrum antibiotics within the hour, per local protocol",
+      "**Irinotecan diarrhea:** early (cholinergic) form → atropine; late form → loperamide, fluids, per local protocol",
+      "**Suspected DPD deficiency toxicity:** stop the fluoropyrimidine, give supportive care; uridine triacetate can be used if started early after overdose or early severe toxicity (check label)",
+      "**Fluoroquinolone tendon pain:** stop the drug, rest the limb",
+      "**Who to call:** oncology on call for any chemotherapy toxicity; ICU for sepsis or shock",
+      "**Pitfall:** restarting full-dose therapy after severe toxicity without checking DPYD status {16}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "A patient with severe early toxicity after the first dose of capecitabine or 5-FU may have DPD deficiency. Stop the drug and call oncology; do not give the next dose."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prognosis",
+   "title": "Prognosis",
+   "blocks": [
+    {
+     "ul": [
+      "**Lynch syndrome:** high lifetime risk of colorectal and endometrial cancer; surveillance reduces cancer deaths {10}",
+      "**BRCA-related cancers:** PARP inhibitors improve progression-free survival in selected patients {9, 14}",
+      "**Xeroderma pigmentosum:** outcome depends on UV protection and on neurologic involvement {11}",
+      "**Ataxia-telangiectasia and Fanconi anemia:** shortened life expectancy from cancer, infection or marrow failure",
+      "**Ageing:** accumulated DNA damage is a driver of ageing-like disease {1}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Replication in humans is semiconservative",
+        "Each daughter helix has one old and one new strand"
+       ],
+       [
+        "RNA primer needed because...",
+        "Polymerases cannot start a chain; they only extend a 3'-OH"
+       ],
+       [
+        "Lagging strand",
+        "Okazaki fragments; primers removed, then ligase seals"
+       ],
+       [
+        "Bacterial enzyme that removes RNA primers",
+        "DNA polymerase I (5'→3' exonuclease)"
+       ],
+       [
+        "Fluoroquinolone target",
+        "Bacterial DNA gyrase (topoisomerase II) and topoisomerase IV"
+       ],
+       [
+        "Colon cancer with MSI, loss of MSH2/MSH6",
+        "Lynch syndrome: germline testing"
+       ],
+       [
+        "UV pyrimidine dimers",
+        "Nucleotide excision repair; defect causes xeroderma pigmentosum"
+       ],
+       [
+        "Child with sun burns and neurologic decline",
+        "XP (XPA, XPD groups most often); strict UV avoidance"
+       ],
+       [
+        "Double-strand break in G1",
+        "Non-homologous end joining (Ku, DNA-PK)"
+       ],
+       [
+        "Double-strand break in S/G2",
+        "Homologous recombination (BRCA1/2, RAD51)"
+       ],
+       [
+        "BRCA-mutated cancer drug",
+        "PARP inhibitor (synthetic lethality)"
+       ],
+       [
+        "Severe toxicity after first 5-FU dose",
+        "DPD deficiency (DPYD): stop drug, call oncology"
+       ],
+       [
+        "Ataxia, telangiectasia, recurrent infections",
+        "Ataxia-telangiectasia: ATM defect, high AFP"
+       ],
+       [
+        "Short telomeres, pulmonary fibrosis, marrow failure",
+        "Telomere syndrome (TERT, TERC)"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       10,
+       11,
+       14,
+       16
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^Pol III^^ is the main bacterial polymerase; ^^Pol I^^ removes primers.",
+      "Human Pol δ and Pol ε do the bulk of synthesis; Pol α makes the primer.",
+      "Mismatch repair defect → microsatellite instability → ^^Lynch syndrome^^ {10}",
+      "Nucleotide excision repair defect → ^^xeroderma pigmentosum^^ (UV) {11}",
+      "Transcription-coupled NER defect without cancer → Cockayne syndrome {13}",
+      "ATM defect → ataxia-telangiectasia, radiosensitivity",
+      "Fanconi anemia → chromosome breakage with crosslinkers",
+      "PARP inhibitors rely on ==synthetic lethality== with BRCA loss {8, 9}",
+      "MGMT promoter methylation predicts temozolomide response in glioblastoma {15}",
+      "DPYD variants raise fluoropyrimidine toxicity {16}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Hoeijmakers JHJ. DNA damage, aging, and cancer. *N Engl J Med*. 2009;361(15):1475–1485.",
+   "doi": "10.1056/NEJMra0804615",
+   "title": "DNA damage, aging, and cancer",
+   "source": "NEJM · 2009"
+  },
+  {
+   "text": "Jackson SP, Bartek J. The DNA-damage response in human biology and disease. *Nature*. 2009;461:1071–1078.",
+   "doi": "10.1038/nature08467",
+   "title": "DNA-damage response",
+   "source": "Nature · 2009"
+  },
+  {
+   "text": "Ciccia A, Elledge SJ. The DNA damage response: making it safe to play with knives. *Mol Cell*. 2010;40(2):179–204.",
+   "doi": "10.1016/j.molcel.2010.09.019",
+   "title": "DNA damage response review",
+   "source": "Mol Cell · 2010"
+  },
+  {
+   "text": "Burgers PMJ, Kunkel TA. Eukaryotic DNA replication fork. *Annu Rev Biochem*. 2017;86:417–438.",
+   "doi": "10.1146/annurev-biochem-061516-044709",
+   "title": "Eukaryotic replication fork",
+   "source": "Annu Rev Biochem · 2017"
+  },
+  {
+   "text": "Modrich P. Mechanisms in eukaryotic mismatch repair. *J Biol Chem*. 2006;281(41):30305–30309.",
+   "doi": "10.1074/jbc.R600022200",
+   "title": "Eukaryotic mismatch repair",
+   "source": "JBC · 2006"
+  },
+  {
+   "text": "Marteijn JA, Lans H, Vermeulen W, Hoeijmakers JHJ. Understanding nucleotide excision repair and its roles in cancer and ageing. *Nat Rev Mol Cell Biol*. 2014;15:465–481.",
+   "doi": "10.1038/nrm3822",
+   "title": "Nucleotide excision repair",
+   "source": "Nat Rev Mol Cell Biol · 2014"
+  },
+  {
+   "text": "Krokan HE, Bjørås M. Base excision repair. *Cold Spring Harb Perspect Biol*. 2013;5(4):a012583.",
+   "doi": "10.1101/cshperspect.a012583",
+   "title": "Base excision repair",
+   "source": "CSH Perspect · 2013"
+  },
+  {
+   "text": "Lord CJ, Ashworth A. The DNA damage response and cancer therapy. *Nature*. 2012;481:287–294.",
+   "doi": "10.1038/nature10760",
+   "title": "DNA damage response and cancer therapy",
+   "source": "Nature · 2012"
+  },
+  {
+   "text": "Farmer H, McCabe N, Lord CJ, et al. Targeting the DNA repair defect in BRCA mutant cells as a therapeutic strategy. *Nature*. 2005;434:917–921.",
+   "doi": "10.1038/nature03445",
+   "title": "PARP inhibition in BRCA mutant cells",
+   "source": "Nature · 2005"
+  },
+  {
+   "text": "Lynch HT, de la Chapelle A. Hereditary colorectal cancer. *N Engl J Med*. 2003;348(10):919–932.",
+   "doi": "10.1056/NEJMra012242",
+   "title": "Hereditary colorectal cancer",
+   "source": "NEJM · 2003"
+  },
+  {
+   "text": "Armanios M, Blackburn EH. The telomere syndromes. *Nat Rev Genet*. 2012;13:693–704.",
+   "doi": "10.1038/nrg3246",
+   "title": "The telomere syndromes",
+   "source": "Nat Rev Genet · 2012"
+  },
+  {
+   "text": "Masutani C, Kusumoto R, Yamada A, et al. The XPV (xeroderma pigmentosum variant) gene encodes human DNA polymerase η. *Nature*. 1999;399:700–704.",
+   "doi": "10.1038/21447",
+   "title": "XPV gene encodes Pol η",
+   "source": "Nature · 1999"
+  },
+  {
+   "text": "Laugel V. Cockayne syndrome: the expanding clinical and mutational spectrum. *Mech Ageing Dev*. 2013;134(5–6):161–170.",
+   "doi": "10.1016/j.mad.2013.02.006",
+   "title": "Cockayne syndrome",
+   "source": "Mech Ageing Dev · 2013"
+  },
+  {
+   "text": "Moore K, Colombo N, Scambia G, et al. Maintenance olaparib in patients with newly diagnosed advanced ovarian cancer. *N Engl J Med*. 2018;379:2495–2505.",
+   "doi": "10.1056/NEJMoa1810858",
+   "title": "SOLO-1",
+   "source": "NEJM · 2018"
+  },
+  {
+   "text": "Hegi ME, Diserens AC, Gorlia T, et al. MGMT gene silencing and benefit from temozolomide in glioblastoma. *N Engl J Med*. 2005;352:997–1003.",
+   "doi": "10.1056/NEJMoa043331",
+   "title": "MGMT and temozolomide",
+   "source": "NEJM · 2005"
+  },
+  {
+   "text": "Amstutz U, Henricks LM, Offer SM, et al. CPIC guideline for dihydropyrimidine dehydrogenase genotype and fluoropyrimidine dosing: 2017 update. *Clin Pharmacol Ther*. 2018;103(2):210–216.",
+   "doi": "10.1002/cpt.911",
+   "title": "CPIC DPYD guideline",
+   "source": "Clin Pharmacol Ther · 2018"
+  }
+ ],
+ "glossary": {
+  "proofreading": [
+   "Proofreading",
+   "3'→5' exonuclease activity of replicative polymerases that removes a wrongly inserted base.",
+   "Biochemistry › Molecular biology"
+  ],
+  "mismatch repair": [
+   "Mismatch repair",
+   "Pathway that corrects mispaired bases and small loops after replication; defective in Lynch syndrome.",
+   "Biochemistry › Molecular biology"
+  ],
+  "lynch syndrome": [
+   "Lynch syndrome",
+   "Inherited mismatch repair defect causing early colorectal, endometrial and other cancers.",
+   "Biochemistry › Molecular biology"
+  ],
+  "xeroderma pigmentosum": [
+   "Xeroderma pigmentosum",
+   "Inherited nucleotide excision repair defect with extreme UV sensitivity and skin cancer.",
+   "Biochemistry › Molecular biology"
+  ],
+  "p53": [
+   "p53",
+   "Tumor suppressor protein that stops the cell cycle or triggers apoptosis after DNA damage.",
+   "Biochemistry › Molecular biology"
+  ],
+  "fanconi anemia": [
+   "Fanconi anemia",
+   "Inherited crosslink repair disorder with marrow failure, anomalies and cancer risk.",
+   "Biochemistry › Molecular biology"
+  ],
+  "okazaki fragment": [
+   "Okazaki fragment",
+   "Short DNA piece made on the lagging strand, started by an RNA primer.",
+   "Biochemistry › Molecular biology"
+  ],
+  "telomerase": [
+   "Telomerase",
+   "Reverse transcriptase that adds TTAGGG repeats to chromosome ends.",
+   "Biochemistry › Molecular biology"
+  ],
+  "synthetic lethality": [
+   "Synthetic lethality",
+   "Cell death when two pathways are lost together, though loss of either alone is survivable.",
+   "Biochemistry › Molecular biology"
+  ],
+  "microsatellite instability": [
+   "Microsatellite instability",
+   "Length changes in short repeat sequences caused by mismatch repair deficiency.",
+   "Biochemistry › Molecular biology"
+  ],
+  "parp inhibitor": [
+   "PARP inhibitor",
+   "Drug that blocks PARP-mediated single-strand break repair; kills BRCA-deficient cells.",
+   "Pharmacology › Oncology drugs"
+  ],
+  "topoisomerase": [
+   "Topoisomerase",
+   "Enzyme that cuts and rejoins DNA to relieve supercoiling; a drug target.",
+   "Biochemistry › Molecular biology"
+  ],
+  "dpd deficiency": [
+   "DPD deficiency",
+   "Reduced dihydropyrimidine dehydrogenase (DPYD variants) causing severe fluoropyrimidine toxicity.",
+   "Pharmacology › Pharmacogenetics"
+  ],
+  "translesion synthesis": [
+   "Translesion synthesis",
+   "Copying across a DNA lesion with a specialised, lower-fidelity polymerase.",
+   "Biochemistry › Molecular biology"
+  ],
+  "homologous recombination": [
+   "Homologous recombination",
+   "Error-free double-strand break repair using the sister chromatid as template.",
+   "Biochemistry › Molecular biology"
+  ],
+  "cockayne syndrome": [
+   "Cockayne syndrome",
+   "Transcription-coupled repair defect with growth failure and neurodegeneration.",
+   "Biochemistry › Molecular biology"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

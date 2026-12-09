@@ -1,0 +1,395 @@
+{
+ "title": "Advanced health assessment for nurse practitioners",
+ "aliases": ["Advanced health assessment", "NP assessment", "Clinical reasoning", "Hypothesis-driven history", "Physical examination for NPs", "Diagnostic reasoning"],
+ "category": ["Nursing", "Advanced practice nursing"],
+ "updated": "2026-12-09",
+ "sections": [
+  {"id": "summary", "title": "Summary", "blocks": [
+   {"p": "Advanced health assessment is the skill of finding out what is wrong, how serious it is and what to do next. It joins a focused history, a targeted examination, clinical reasoning and well-chosen tests {1, 2}."},
+   {"p": "Most diagnoses come from the history. The examination tests hypotheses, and investigations change decisions only when the chance of disease is neither very low nor very high {1, 6, 7}."},
+   {"p": "Diagnostic errors are common and mostly come from thinking traps such as anchoring and premature closure, plus gaps in knowledge. Structured reasoning, second looks and safety-netting reduce harm {2, 3, 4, 5}."},
+   {"p": "The advanced practice nurse also recognises the unstable patient quickly, screens for depression, anxiety and substance use, documents clearly and knows when to escalate or refer {11, 13}."},
+   {"mindmap": {"root": "Advanced health assessment", "nodes": [
+    {"t": "Process", "s": "process", "c": ["Triage the problem", "Hypotheses first", "Test, then plan"]},
+    {"t": "History", "s": "history", "c": ["Chief concern, HPI", "Medicines, risks", "Context and goals"]},
+    {"t": "Examination", "s": "examination", "c": ["Systems with red flags", "Consent and chaperone", "GCS, vitals"]},
+    {"t": "Reasoning", "s": "reasoning", "c": ["Pre-test probability", "Likelihood ratios", "Cognitive biases"]},
+    {"t": "Screening tools", "s": "screening", "c": ["PHQ-9, GAD-7", "AUDIT-C", "Suicide questions"]},
+    {"t": "Tests and plan", "s": "diagnostics", "c": ["Change a decision", "Shared decisions", "Safety-net, refer"]},
+    {"t": "Special groups", "s": "special", "c": ["Older adults", "Children, pregnancy", "Telehealth"]},
+    {"t": "Emergency", "s": "acute", "c": ["ABCDE", "qSOFA, early warning", "SBAR escalation"]}
+   ]}}
+  ]},
+  {"id": "definitions", "title": "Definitions and scope", "blocks": [
+   {"ul": [
+    "**Comprehensive assessment:** full history and head-to-toe examination; for new patients or annual review",
+    "**Focused (problem-oriented) assessment:** history and exam aimed at one problem",
+    "**Episodic assessment:** urgent or acute visit with a narrow scope",
+    "**Follow-up assessment:** review of a known problem and response to treatment",
+    "**[[Clinical reasoning|clinical reasoning]]:** the thinking that turns data into a diagnosis and plan {2}",
+    "**[[Differential diagnosis|differential diagnosis]]:** a ranked list of possible causes, including the dangerous ones",
+    "**[[Pre-test probability|pre-test probability]]:** the chance of disease before a test",
+    "**[[Red flag|red flag]]:** a feature that raises the chance of serious disease",
+    "**[[Safety-netting|safety-netting]]:** telling the patient what to watch for and when to return",
+    "**Scope of practice:** what the NP is licensed, trained and competent to do; see [[Role of the nurse practitioner|role of the nurse practitioner]]"
+   ]},
+   {"h": "What the NP adds to nursing assessment"},
+   {"ul": [
+    "Builds a differential, not only a problem list",
+    "Orders and interprets tests",
+    "Makes a diagnosis and plans treatment within scope",
+    "Prescribes per local law",
+    "Takes responsibility for follow-up and referral",
+    "Evidence: nurse-led first-contact care can give similar outcomes and higher satisfaction in selected settings {15}"
+   ], "lv": ["res", "board", "cons"]}
+  ]},
+  {"id": "process", "title": "The assessment process", "blocks": [
+   {"ul": [
+    "**Step 1: Triage the problem**",
+    ["Look at the patient: colour, effort of breathing, mental state", "Vital signs and early warning score", "Spot red flags before settling in"],
+    "**Step 2: Set the agenda**",
+    ["Ask what worries the patient most", "Agree what to cover in the time"],
+    "**Step 3: Take a hypothesis-driven history**",
+    ["Start with open questions", "Form three to five hypotheses early", "Ask questions that separate them"],
+    "**Step 4: Examine to test hypotheses**",
+    ["Target the exam; include the vital negatives", "Use consent, privacy and a chaperone"],
+    "**Step 5: Synthesise**",
+    ["Summarise in one line", "Rank the differential: most likely, dangerous, treatable"],
+    "**Step 6: Decide on tests and plan**",
+    ["Order tests that can change the decision", "Share the plan; arrange follow-up and safety-net"],
+    "**Step 7: Document and review**",
+    ["Record findings, reasoning and advice", "Re-check results and outcomes"]
+   ]},
+   {"flow": {"title": "Hypothesis-driven assessment of a new problem", "cite": [1, 2, 7], "cols": 3, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "Patient presents with a problem"},
+    {"id": "b", "r": 2, "c": 2, "k": "test", "t": "Triage the problem", "items": ["Vital signs, general look", "Chief concern and agenda", "Red flags"]},
+    {"id": "c", "r": 3, "c": 2, "k": "q", "t": "Unstable or red flags?"},
+    {"id": "d", "r": 3, "c": 3, "k": "warn", "t": "Emergency pathway", "items": ["ABCDE; call for help", "Treat per protocol", "Transfer with SBAR"]},
+    {"id": "e", "r": 4, "c": 2, "k": "test", "t": "Focused history", "items": ["Three to five hypotheses", "Questions that separate them", "Medicines, risks, context"]},
+    {"id": "f", "r": 5, "c": 2, "k": "test", "t": "Targeted examination", "items": ["Test each hypothesis", "Include key negatives", "Consent and chaperone"]},
+    {"id": "g", "r": 6, "c": 2, "k": "q", "t": "Clear enough to act?"},
+    {"id": "h", "r": 6, "c": 3, "k": "tx", "t": "Plan and safety-net", "items": ["Treat, teach, share decision", "Follow-up and return advice"]},
+    {"id": "i", "r": 7, "c": 2, "k": "test", "t": "Tests or referral", "items": ["Tests that change decisions", "Consult beyond scope", "Re-assess with results"]}
+   ], "edges": [["a", "b"], ["b", "c"], ["c", "d", "Yes"], ["c", "e", "No"], ["e", "f"], ["f", "g"], ["g", "h", "Yes"], ["g", "i", "No"]]}, "lv": ["ck", "intern", "res"]},
+   {"pearl": {"kind": "student", "text": "Let the patient talk for the first minute. Interrupting early is the quickest way to miss the real reason for the visit."}}
+  ]},
+  {"id": "history", "title": "The advanced history", "blocks": [
+   {"ul": [
+    "**Chief concern** in the patient's words",
+    "**History of present illness**",
+    ["Onset: sudden or gradual", "Location and spread", "Character and severity", "Timing, duration and pattern", "What makes it better or worse", "Associated symptoms, including negatives", "Impact on daily life", "Treatments tried and their effect"],
+    "**Past history**",
+    ["Chronic illness", "Surgery and admissions", "Allergies and reactions"],
+    "**Medicines**",
+    ["Prescribed, over-the-counter, herbal", "Adherence; recent changes", "Anticoagulants, steroids and immunosuppressants"],
+    "**Family history**",
+    ["Premature heart disease, cancer, clotting, genetic disease"],
+    "**Social history**",
+    ["Smoking, alcohol, drugs", "Occupation and exposures", "Home, support, safety", "Sexual health, as relevant", "Travel"],
+    "**Review of systems** guided by hypotheses",
+    "**Patient's ideas, concerns and expectations**",
+    "**Risk and safety**",
+    ["Self-harm and suicide questions", "Domestic violence and abuse", "Falls and driving"],
+    "**Cultural and language needs**",
+    ["Use a qualified interpreter; not family members", "Ask about health beliefs"]
+   ]},
+   {"ul": [
+    "**The history gives most diagnoses** {1}",
+    "**Ask the discriminating question:** one that separates two likely diagnoses, such as pain with exertion versus pain after meals",
+    "**Close the loop:** summarise and check you have understood",
+    "**Ask 'anything else?'** twice; the main concern often arrives last",
+    "**Trauma-informed approach:** ask permission, offer control, explain before you touch"
+   ]},
+   {"pearl": {"kind": "clinical", "text": "A patient's own words about a symptom ('worst headache of my life', 'my chest feels like a vice') are data. Quote them in the note."}}
+  ]},
+  {"id": "examination", "title": "The examination and red flags", "blocks": [
+   {"ul": [
+    "**Before you start**",
+    ["Wash hands; explain; consent; privacy", "Chaperone for intimate examinations", "Light, warmth, equipment ready", "Compare sides"],
+    "**Order of approach**",
+    ["General appearance and vital signs", "Inspection, palpation, percussion, auscultation", "Abdomen: inspect, auscultate, then palpate", "Finish with function: gait, movement, speech"],
+    "**Vital signs**",
+    ["Heart rate, blood pressure (both arms if needed), respiratory rate, temperature, oxygen saturation, pain", "Early warning score such as [[NEWS2|news2]] {17}", "Orthostatic blood pressure when dizzy or after falls"]
+   ]},
+   {"ul": [
+    "**Physiology behind the signs**",
+    ["Percussion: air-filled lung is resonant, fluid or consolidation is dull, a pneumothorax is hyper-resonant", "Heart sounds: S1 is closure of the mitral and tricuspid valves, S2 closure of the aortic and pulmonary valves", "Raised jugular venous pressure reflects high right atrial pressure", "Ankle oedema comes from raised venous pressure or low albumin", "Reflexes test a spinal reflex arc; brisk reflexes suggest an upper motor neuron lesion"]
+   ], "lv": ["s1"]},
+   {"table": {"title": "Focused examination and red flags by system", "label": "System", "cols": ["Key examination steps", "Red flags to act on"], "rows": [
+    {"label": "Cardiovascular", "cells": ["JVP, pulses, heart sounds, murmurs, oedema, perfusion", "Chest pain with exertion or ischaemic features; syncope; new murmur with fever; unilateral leg swelling"]},
+    {"label": "Respiratory", "cells": ["Work of breathing, trachea, chest expansion, percussion, breath sounds", "Stridor; SpO2 falling; silent chest; haemoptysis; unilateral absent breath sounds"]},
+    {"label": "Abdomen", "cells": ["Inspect, listen, light then deep palpation, guarding, hernia orifices", "Rigid abdomen; peritonism; severe pain with normal exam; GI bleeding; jaundice with fever"]},
+    {"label": "Neurological", "cells": ["Mental state, cranial nerves, tone, power, sensation, reflexes, coordination, gait", "Sudden severe headache; new focal deficit; neck stiffness; seizure; saddle numbness"]},
+    {"label": "Musculoskeletal", "cells": ["Look, feel, move; joint stability; neurovascular status", "Hot swollen joint; fracture signs; cauda equina features; limb ischaemia"]},
+    {"label": "Skin", "cells": ["Distribution, morphology, colour, blanching, wounds", "Non-blanching rash with fever; rapidly spreading redness; changing pigmented lesion"]},
+    {"label": "Ears, eyes, nose, throat", "cells": ["Otoscopy, red reflex, visual acuity, fundi, mouth and neck", "Sudden vision loss; painful red eye; airway swelling; drooling"]},
+    {"label": "Genitourinary", "cells": ["With chaperone: inspect and palpate as indicated", "Acute testicular pain; urinary retention; vaginal bleeding in pregnancy"]},
+    {"label": "Mental state", "cells": ["Appearance, behaviour, speech, mood, thought, perception, cognition, insight", "Suicidal plan; psychosis; delirium; threats to others"]},
+    {"label": "Older adult", "cells": ["Gait, cognition, hearing, vision, feet, orthostatic BP", "New confusion; falls; weight loss; self-neglect"]}
+   ], "cite": [1]}, "lv": ["ck", "intern", "res"]},
+   {"h": "Neurological screen: [[Glasgow Coma Scale|glasgow coma scale]] {14}"},
+   {"calc": {"title": "Glasgow Coma Scale", "cite": [14], "items": [
+    {"t": "Eye opening", "opts": [["Spontaneous (4)", 4], ["To voice (3)", 3], ["To pain (2)", 2], ["None (1)", 1]]},
+    {"t": "Verbal response", "opts": [["Oriented (5)", 5], ["Confused (4)", 4], ["Inappropriate words (3)", 3], ["Incomprehensible sounds (2)", 2], ["None (1)", 1]]},
+    {"t": "Motor response", "opts": [["Obeys commands (6)", 6], ["Localises pain (5)", 5], ["Withdraws from pain (4)", 4], ["Abnormal flexion (3)", 3], ["Extension (2)", 2], ["None (1)", 1]]}
+   ], "bands": [
+    {"min": 13, "t": "Mild impairment (13 to 15)", "d": "Observe and repeat; look for cause."},
+    {"min": 9, "max": 12, "t": "Moderate impairment (9 to 12)", "d": "Urgent medical review; protect airway."},
+    {"max": 8, "t": "Severe impairment (3 to 8)", "d": "Airway at risk; call emergency team; consider definitive airway."}
+   ]}},
+   {"pearl": {"kind": "oncall", "text": "Document the GCS by component, for example E3 V4 M5, not just the total. The trend and the motor score matter more than the sum."}}
+  ]},
+  {"id": "reasoning", "title": "Clinical reasoning and avoiding error", "blocks": [
+   {"ul": [
+    "**Two ways of thinking** {2}",
+    ["Fast, intuitive pattern recognition (System 1)", "Slow, analytic reasoning (System 2)", "Use fast thinking for familiar problems, slow thinking for uncertain or high-risk ones"],
+    "**Common cognitive traps** {2, 3}",
+    ["[[Anchoring bias|anchoring bias]]: sticking to the first idea", "[[Premature closure|premature closure]]: stopping the search too soon", "Confirmation bias: seeking only supporting evidence", "Availability: overweighting recent or dramatic cases", "Diagnostic momentum: accepting a label from a previous note", "Framing: being swayed by how the story is told", "Search satisficing: stopping after the first abnormal finding"],
+    "**Habits that help**",
+    ["Ask 'What else could this be?' and 'What must I not miss?'", "Reconsider the diagnosis if the patient does not improve", "Check key results yourself", "Ask for a second opinion", "Know your own knowledge gaps {3}"],
+    "**Size of the problem** {5, 18}",
+    ["About 1 in 20 adult outpatients in the US may experience a diagnostic error each year", "Serious harm clusters in vascular events, infections and cancers", "Most errors involve both thinking and system factors {4}"]
+   ]},
+   {"h": "Using test accuracy at the bedside {6}"},
+   {"ul": [
+    "**Sensitivity:** proportion of people with disease who test positive",
+    "**Specificity:** proportion of people without disease who test negative",
+    "**Positive [[likelihood ratio|likelihood ratio]] (LR+)** = sensitivity ÷ (1 − specificity)",
+    "**Negative likelihood ratio (LR−)** = (1 − sensitivity) ÷ specificity",
+    "**Post-test odds** = pre-test odds × LR",
+    "**Rough guide to LR size**",
+    ["LR+ above 10 or LR− below 0.1: large, often decisive shift", "LR+ 5 to 10 or LR− 0.1 to 0.2: moderate shift", "LR+ 2 to 5 or LR− 0.2 to 0.5: small shift", "LR 0.5 to 2: little change"],
+    "**Memory aids for choosing tests**",
+    ["A highly sensitive test, if negative, helps rule out (SnNout)", "A highly specific test, if positive, helps rule in (SpPin)"],
+    "**Thresholds** {7}",
+    ["Below the testing threshold: no test, no treatment", "Between thresholds: test to decide", "Above the treatment threshold: treat without more testing"]
+   ], "lv": ["res", "board", "cons"]},
+   {"pearl": {"kind": "clinical", "text": "A test result is only as useful as the question you asked before ordering it. If no result would change the plan, do not order it."}}
+  ]},
+  {"id": "screening", "title": "Screening tools in the advanced assessment", "blocks": [
+   {"ul": [
+    "**Depression:** [[PHQ-9|phq-9]] {8}",
+    ["9 items scored 0 to 3; total 0 to 27", "10 or more is a common cut-off for further assessment {19}", "Any positive answer to item 9 needs a direct suicide risk assessment the same day"],
+    "**Anxiety:** [[GAD-7|gad-7]] {9}",
+    ["7 items scored 0 to 3; total 0 to 21", "5, 10 and 15 mark mild, moderate and severe"],
+    "**Alcohol:** [[AUDIT-C|audit-c]] {10}",
+    ["3 items scored 0 to 4; total 0 to 12", "Positive at 4 or more in men and 3 or more in women"],
+    "**Other**",
+    ["Suicide risk questions or C-SSRS", "Intimate partner violence screen", "Cognitive screen in older adults", "Falls and frailty screen"],
+    "**Principles**",
+    ["Screening is not diagnosis", "Follow a positive screen with a clinical interview", "Ask in private, without family where possible", "Have a plan for what you will do with a positive result"]
+   ]},
+   {"calc": {"title": "PHQ-9 depression severity", "cite": [8], "items": [
+    {"t": "Little interest or pleasure in doing things", "opts": [["Not at all", 0], ["Several days", 1], ["More than half the days", 2], ["Nearly every day", 3]]},
+    {"t": "Feeling down, depressed or hopeless", "opts": [["Not at all", 0], ["Several days", 1], ["More than half the days", 2], ["Nearly every day", 3]]},
+    {"t": "Trouble falling or staying asleep, or sleeping too much", "opts": [["Not at all", 0], ["Several days", 1], ["More than half the days", 2], ["Nearly every day", 3]]},
+    {"t": "Feeling tired or having little energy", "opts": [["Not at all", 0], ["Several days", 1], ["More than half the days", 2], ["Nearly every day", 3]]},
+    {"t": "Poor appetite or overeating", "opts": [["Not at all", 0], ["Several days", 1], ["More than half the days", 2], ["Nearly every day", 3]]},
+    {"t": "Feeling bad about yourself, or that you are a failure", "opts": [["Not at all", 0], ["Several days", 1], ["More than half the days", 2], ["Nearly every day", 3]]},
+    {"t": "Trouble concentrating", "opts": [["Not at all", 0], ["Several days", 1], ["More than half the days", 2], ["Nearly every day", 3]]},
+    {"t": "Moving or speaking slowly, or being fidgety or restless", "opts": [["Not at all", 0], ["Several days", 1], ["More than half the days", 2], ["Nearly every day", 3]]},
+    {"t": "Thoughts of being better off dead or of hurting yourself", "opts": [["Not at all", 0], ["Several days", 1], ["More than half the days", 2], ["Nearly every day", 3]]}
+   ], "bands": [
+    {"max": 4, "t": "Minimal (0 to 4)", "d": "Monitor; ask about item 9 if positive."},
+    {"min": 5, "max": 9, "t": "Mild (5 to 9)", "d": "Watchful waiting, support and re-screen."},
+    {"min": 10, "max": 14, "t": "Moderate (10 to 14)", "d": "Clinical assessment; treatment plan."},
+    {"min": 15, "max": 19, "t": "Moderately severe (15 to 19)", "d": "Active treatment; consider specialist input."},
+    {"min": 20, "t": "Severe (20 to 27)", "d": "Urgent assessment of risk and active treatment; refer."}
+   ]}},
+   {"pearl": {"kind": "clinical", "text": "Whatever the total, a score above zero on item 9 means you ask directly about suicidal thoughts, plans and means before the patient leaves."}}
+  ]},
+  {"id": "diagnostics", "title": "Choosing investigations and making a plan", "blocks": [
+   {"ul": [
+    "**Choosing tests**",
+    ["State the question the test answers", "Ask whether the result will change management", "Choose the most accurate, least harmful, available test", "Consider cost, radiation, incidental findings", "Explain to the patient why and what happens with the result"],
+    "**Common first-line tests**",
+    ["Point-of-care: glucose, urinalysis, pregnancy test, ECG, peak flow, oximetry", "Laboratory: full blood count, electrolytes, renal and liver function, inflammatory markers, glucose, HbA1c, thyroid, troponin per pathway", "Imaging: choose per guideline for the question"],
+    "**Interpreting results**",
+    ["Compare with the patient's baseline", "Consider the pre-test probability {6}", "A normal result does not exclude disease if the chance was high", "An abnormal result in a low-risk person is often a false positive"],
+    "**Making the plan**",
+    ["Name the working diagnosis and uncertainty", "Offer options, benefits, harms, costs", "Use [[shared decision-making|shared decision-making]] {16}", "Agree who does what and by when"],
+    "**Safety-netting**",
+    ["Tell the patient what to watch for", "Say when and how to seek help", "Arrange follow-up and a way to get results", "Write it down"],
+    "**Consult or refer when**",
+    ["The diagnosis is uncertain after the planned work-up", "The problem is outside your scope or competence", "Red flags or deterioration", "Patient or family requests it", "Local protocol requires it"]
+   ]}
+  ]},
+  {"id": "special", "title": "Special populations and settings", "blocks": [
+   {"ul": [
+    "**Older adults**",
+    ["Atypical presentation: confusion, falls, weakness", "Polypharmacy and altered drug handling", "Use a comprehensive geriatric approach (see [[Comprehensive geriatric assessment nursing|comprehensive geriatric assessment nursing]])", "Check cognition, mood, function, hearing, vision"],
+    "**Children**",
+    ["Age-specific vital signs; growth and development", "History from parent and child", "Consider abuse and neglect", "See [[Growth and development milestones for nurses|growth and development milestones for nurses]]"],
+    "**Pregnancy**",
+    ["Physiological changes alter normal ranges", "Ask about last period and pregnancy before tests or drugs", "Red flags: bleeding, severe headache, reduced fetal movements"],
+    "**Adolescents**",
+    ["Time alone; confidentiality and its limits", "Psychosocial history", "Consent rules vary by law"],
+    "**People with communication needs**",
+    ["Use interpreters and aids; allow time", "Observe behaviour and pain scales if non-verbal"],
+    "**Telehealth**",
+    ["Check identity, location and a call-back number", "Use video for a visual assessment", "Ask the patient to measure vitals at home if possible", "Low threshold to examine in person; safety-net clearly"],
+    "**Occupational and community settings**",
+    ["Consider exposures and work", "Home visits give functional information"]
+   ]}
+  ]},
+  {"id": "management", "title": "Documentation and communication", "blocks": [
+   {"ul": [
+    "**[[SOAP note|soap note]] structure**",
+    ["Subjective: history in the patient's words", "Objective: findings and results", "Assessment: diagnosis or differential and reasoning", "Plan: tests, treatment, education, follow-up"],
+    "**Good notes**",
+    ["Clear, timely, dated and signed", "Include pertinent negatives", "Record advice and safety-netting", "Avoid copy-forward without checking", "Record consent, chaperone and interpreter"],
+    "**Handover**",
+    ["Use [[SBAR|sbar]] for urgent escalation", "State what you need: review, transfer, advice"],
+    "**Collaboration**",
+    ["Refer with a clear question", "Keep the patient informed of the plan", "Close the loop on results and referrals"]
+   ]}
+  ]},
+  {"id": "acute", "title": "The acutely unwell patient", "blocks": [
+   {"ul": [
+    "**Red flags**",
+    ["Airway or breathing compromise", "Low blood pressure, rapid pulse, poor perfusion", "New confusion or reduced GCS", "Chest pain with instability", "Severe sudden headache, focal deficit", "Signs of sepsis", "Severe bleeding", "Suicidal intent with plan"],
+    "**First 10 minutes**",
+    ["ABCDE assessment", "Oxygen if needed, monitor, IV access per setting", "Glucose, ECG, early warning score", "Call for help; do not wait for a full history", "Prepare SBAR"],
+    "**Sepsis screening** {11, 12, 13}",
+    ["Look for infection plus organ dysfunction", "[[qSOFA|qsofa]] has limited sensitivity and should not be the only screening tool", "Use local sepsis pathway and early warning scores"],
+    "**Who to call**",
+    ["Emergency team or ambulance for instability", "Physician or senior colleague for diagnostic uncertainty", "Specialist on call for organ-specific emergencies"],
+    "**Pitfalls**",
+    ["Anchoring on a benign cause", "Missing hypoglycaemia or hypoxia as the cause of confusion", "Delaying escalation because vitals 'look fine'", "Discharging without safety-net"]
+   ], "lv": ["oncall", "intern"]},
+   {"calc": {"title": "qSOFA (outside intensive care)", "cite": [12], "items": [
+    {"t": "Respiratory rate 22 per minute or more", "p": 1},
+    {"t": "Altered mentation (GCS below 15)", "p": 1},
+    {"t": "Systolic blood pressure 100 mmHg or less", "p": 1}
+   ], "bands": [
+    {"max": 1, "t": "Low qSOFA (0 to 1)", "d": "Does not exclude sepsis; use clinical judgement and an early warning score."},
+    {"min": 2, "t": "Positive qSOFA (2 or 3)", "d": "Higher risk of poor outcome; evaluate for organ dysfunction and escalate."}
+   ]}},
+   {"flow": {"title": "Acute algorithm: acutely unwell adult in clinic or urgent care", "cite": [11, 13, 17], "cols": 3, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "Patient looks unwell"},
+    {"id": "b", "r": 2, "c": 2, "k": "test", "t": "ABCDE and vitals", "items": ["Airway, breathing, circulation", "GCS or AVPU, glucose", "Early warning score"]},
+    {"id": "c", "r": 3, "c": 2, "k": "q", "t": "Life-threatening problem?"},
+    {"id": "d", "r": 3, "c": 3, "k": "warn", "t": "Resuscitate and call", "items": ["Emergency team or ambulance", "Oxygen, access, monitor", "SBAR handover"]},
+    {"id": "e", "r": 4, "c": 2, "k": "test", "t": "Focused history and exam", "items": ["Sepsis, ACS, stroke, PE, bleed", "Medicines, allergies"]},
+    {"id": "f", "r": 5, "c": 2, "k": "q", "t": "High score or sepsis suspected?"},
+    {"id": "g", "r": 5, "c": 3, "k": "warn", "t": "Escalate urgently", "items": ["Sepsis pathway per protocol", "Senior input and transfer"]},
+    {"id": "h", "r": 6, "c": 2, "k": "tx", "t": "Treat and observe", "items": ["Treat cause; repeat vitals", "Document and safety-net", "Arrange follow-up"]}
+   ], "edges": [["a", "b"], ["b", "c"], ["c", "d", "Yes"], ["c", "e", "No"], ["e", "f"], ["f", "g", "Yes"], ["f", "h", "No"]]}, "lv": ["oncall"]},
+   {"pearl": {"kind": "oncall", "text": "If you are worried but cannot say why, treat the worry as a finding. Repeat vitals, ask a colleague to look, and keep the patient where you can see them."}}
+  ]},
+  {"id": "complications", "title": "Common pitfalls", "blocks": [
+   {"ul": [
+    "**Premature closure** on the first plausible diagnosis",
+    "**Over-testing:** incidental findings, false positives, anxiety",
+    "**Under-testing:** missing a dangerous diagnosis",
+    "**Skipping the exam** because a test is available",
+    "**Ignoring the patient's concern** ('something is wrong')",
+    "**Poor follow-up** of results and referrals",
+    "**Practising outside scope** without consultation",
+    "**Weak documentation** that hides reasoning",
+    "**Assuming** that normal vital signs exclude serious illness"
+   ]}
+  ]},
+  {"id": "evidence", "title": "Evidence, guidelines and controversies", "blocks": [
+   {"h": "Key evidence"},
+   {"table": {"title": "Key evidence", "cols": ["Finding", "Source"], "rows": [
+    {"label": "History gives the diagnosis in most outpatients", "cells": ["Exam and tests add smaller shares", "Hampton 1975 {1}"]},
+    {"label": "Dual-process model of diagnostic reasoning", "cells": ["Fast and slow thinking; bias awareness", "Croskerry {2}"]},
+    {"label": "Debiasing alone has limited effect", "cells": ["Knowledge deficits matter as much as bias", "Norman {3}"]},
+    {"label": "Outpatient diagnostic error is common", "cells": ["About 5% of adults per year in US estimates", "Singh {5}"]},
+    {"label": "Likelihood ratios revise probabilities", "cells": ["Large LRs change decisions", "Users' Guides {6}"]},
+    {"label": "Threshold approach to testing and treatment", "cells": ["Test only between thresholds", "Pauker and Kassirer {7}"]},
+    {"label": "qSOFA is a prognostic tool, not a screening tool alone", "cells": ["Surviving Sepsis 2021 advises against its use as a single screen", "SSC {13}; Seymour {12}"]},
+    {"label": "Nurse-led first-contact care", "cells": ["Similar outcomes; higher satisfaction in selected settings", "Cochrane {15}"]}
+   ]}, "lv": ["board", "cons"]},
+   {"h": "Controversies"},
+   {"ul": [
+    "**Cognitive bias training** has mixed results; system fixes (checklists, second opinions, decision support) may help more {3}",
+    "**Screening tools:** accuracy depends on cut-offs and setting {19}",
+    "**Over-reliance on early warning scores:** they support, not replace, judgement {17}",
+    "**Imaging and biomarkers:** more tests can mean more incidental findings",
+    "**Telehealth:** convenience against limited examination"
+   ], "lv": ["cons", "board"]}
+  ]},
+  {"id": "rapid", "title": "Rapid review", "blocks": [
+   {"rapid": {"rows": [
+    ["Most useful part of the assessment", "The history"],
+    ["Type of assessment for a single acute problem", "Focused or episodic"],
+    ["First step in the unstable patient", "ABCDE and call for help"],
+    ["LR+ above 10", "Large increase in the probability of disease"],
+    ["LR− below 0.1", "Large decrease in the probability of disease"],
+    ["SnNout", "Sensitive test, negative result rules out"],
+    ["SpPin", "Specific test, positive result rules in"],
+    ["Anchoring bias", "Sticking to the first diagnosis"],
+    ["Premature closure", "Stopping the search too early"],
+    ["PHQ-9 range", "0 to 27; 10 or more prompts assessment"],
+    ["Any positive PHQ-9 item 9", "Ask directly about suicide the same day"],
+    ["qSOFA criteria", "RR 22 or more, altered mentation, SBP 100 or less"],
+    ["GCS components", "Eye 4, verbal 5, motor 6; range 3 to 15"],
+    ["Safety-netting", "Tell the patient what to watch for and when to return"],
+    ["Documentation format", "SOAP"],
+    ["Interpreter for the history", "Qualified interpreter, not family"]
+   ], "cite": [1, 2, 6, 8, 12, 14]}}
+  ]},
+  {"id": "exam", "title": "High-yield exam points", "blocks": [
+   {"ul": [
+    "**Order:** inspect, palpate, percuss, auscultate; in the abdomen, auscultate before palpation",
+    "**Test hypotheses**, not everything",
+    "**Safety first:** unstable patient means ABCDE before history",
+    "**Do not stop** at the first abnormal finding",
+    "**Consent and chaperone** for intimate exams",
+    "**Report** any positive item 9 on PHQ-9 and assess risk",
+    "**Interpreter:** use qualified services",
+    "**Scope:** know limits, consult and refer"
+   ]},
+   {"mcq": {"q": "A 55-year-old man presents with chest discomfort for 20 minutes. His heart rate is 110, blood pressure 90/60 mmHg and he is sweating and pale. Which is the nurse practitioner's best first action?", "options": ["Complete a full review of systems before examination", "Order outpatient blood tests and arrange follow-up next week", "Assess ABCDE, attach a monitor, obtain an ECG and call the emergency team", "Give reassurance and advice to rest", "Ask him to complete a depression questionnaire"], "a": 2, "why": "Chest discomfort with low blood pressure, tachycardia and sweating is an emergency. The priority is immediate stabilisation, a monitor and ECG and activation of emergency care. A full review of systems, delayed testing or reassurance would delay time-critical care.", "cite": [13, 17]}},
+   {"mcq": {"q": "A nurse practitioner estimates the pre-test probability of pulmonary embolism as moderate. A test has an LR− of 0.05 and the result is negative. What is the best interpretation?", "options": ["Pulmonary embolism is certain", "The result barely changes the probability", "The probability falls substantially, making pulmonary embolism unlikely", "The test should be repeated immediately", "The result should be ignored because the pre-test probability was moderate"], "a": 2, "why": "An LR− below 0.1 produces a large fall in the probability of disease, so a negative result makes the diagnosis unlikely. The pre-test probability determines the starting point, but a strongly negative LR still shifts it markedly.", "cite": [6]}},
+   {"mcq": {"q": "A 34-year-old woman's PHQ-9 total is 12, and she scores 1 on the item about thoughts of being better off dead. What should the nurse practitioner do?", "options": ["Record 'moderate depression' and re-screen in six months", "Ask directly about suicidal thoughts, plans and means, and complete a risk assessment before she leaves", "Assume the score is a false positive", "Prescribe immediately without more assessment", "Refer to a dietitian"], "a": 1, "why": "A total of 10 to 14 suggests moderate depressive symptoms and requires clinical assessment. Any positive item 9 needs a direct, same-day risk assessment. The screen does not diagnose and should not be dismissed or left without follow-up.", "cite": [8, 19]}},
+   {"mcq": {"q": "A nurse practitioner diagnoses viral gastroenteritis in a 3-day illness. Later the patient's abdominal pain localises to the right lower quadrant, but the practitioner continues to attribute it to gastroenteritis. Which cognitive error best describes this?", "options": ["Availability bias", "Anchoring and premature closure", "Framing effect", "Search satisficing", "Overconfidence in a negative test"], "a": 1, "why": "Holding onto the first diagnosis despite new, discordant information is anchoring, and failing to revisit the differential is premature closure. The remedy is to ask what else it could be when the course changes.", "cite": [2, 3]}}
+  ]}
+ ],
+ "references": [
+  {"text": "Hampton JR, Harrison MJ, Mitchell JR, Prichard JS, Seymour C. Relative contributions of history-taking, physical examination, and laboratory investigation to diagnosis and management of medical outpatients. *BMJ*. 1975;2:486-489.", "doi": "10.1136/bmj.2.5969.486", "title": "Contributions of history, examination and investigations to diagnosis", "source": "BMJ · 1975"},
+  {"text": "Croskerry P. A universal model of diagnostic reasoning. *Acad Med*. 2009;84(8):1022-1028.", "doi": "10.1097/ACM.0b013e3181ace703", "title": "A universal model of diagnostic reasoning", "source": "Acad Med · 2009"},
+  {"text": "Norman GR, Monteiro SD, Sherbino J, Ilgen JS, Schmidt HG, Mamede S. The causes of errors in clinical reasoning: cognitive biases, knowledge deficits, and dual process thinking. *Acad Med*. 2017;92(1):23-30.", "doi": "10.1097/ACM.0000000000001421", "title": "Causes of errors in clinical reasoning", "source": "Acad Med · 2017"},
+  {"text": "Graber ML, Franklin N, Gordon R. Diagnostic error in internal medicine. *Arch Intern Med*. 2005;165(13):1493-1499.", "doi": "10.1001/archinte.165.13.1493", "title": "Diagnostic error in internal medicine", "source": "Arch Intern Med · 2005"},
+  {"text": "Singh H, Meyer AND, Thomas EJ. The frequency of diagnostic errors in outpatient care: estimations from three large observational studies involving US adult populations. *BMJ Qual Saf*. 2014;23:727-731.", "doi": "10.1136/bmjqs-2013-002627", "title": "Frequency of diagnostic errors in outpatient care", "source": "BMJ Qual Saf · 2014"},
+  {"text": "Jaeschke R, Guyatt GH, Sackett DL. Users' guides to the medical literature. III. How to use an article about a diagnostic test. B. What are the results and will they help me in caring for my patients? *JAMA*. 1994;271(9):703-707.", "doi": "10.1001/jama.1994.03510330081039", "title": "Users' guides: diagnostic test results", "source": "JAMA · 1994"},
+  {"text": "Pauker SG, Kassirer JP. The threshold approach to clinical decision making. *N Engl J Med*. 1980;302:1109-1117.", "doi": "10.1056/NEJM198005153022003", "title": "The threshold approach to clinical decision making", "source": "NEJM · 1980"},
+  {"text": "Kroenke K, Spitzer RL, Williams JBW. The PHQ-9: validity of a brief depression severity measure. *J Gen Intern Med*. 2001;16(9):606-613.", "doi": "10.1046/j.1525-1497.2001.016009606.x", "title": "The PHQ-9", "source": "J Gen Intern Med · 2001"},
+  {"text": "Spitzer RL, Kroenke K, Williams JBW, Löwe B. A brief measure for assessing generalized anxiety disorder: the GAD-7. *Arch Intern Med*. 2006;166(10):1092-1097.", "doi": "10.1001/archinte.166.10.1092", "title": "GAD-7", "source": "Arch Intern Med · 2006"},
+  {"text": "Bush K, Kivlahan DR, McDonell MB, Fihn SD, Bradley KA. The AUDIT alcohol consumption questions (AUDIT-C). *Arch Intern Med*. 1998;158(16):1789-1795.", "doi": "10.1001/archinte.158.16.1789", "title": "AUDIT-C", "source": "Arch Intern Med · 1998"},
+  {"text": "Singer M, Deutschman CS, Seymour CW, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). *JAMA*. 2016;315(8):801-810.", "doi": "10.1001/jama.2016.0287", "title": "Sepsis-3 definitions", "source": "JAMA · 2016"},
+  {"text": "Seymour CW, Liu VX, Iwashyna TJ, et al. Assessment of clinical criteria for sepsis: for the Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). *JAMA*. 2016;315(8):762-774.", "doi": "10.1001/jama.2016.0288", "title": "Assessment of clinical criteria for sepsis", "source": "JAMA · 2016"},
+  {"text": "Evans L, Rhodes A, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021. *Crit Care Med*. 2021;49(11):e1063-e1143.", "doi": "10.1097/CCM.0000000000005337", "title": "Surviving Sepsis Campaign 2021", "source": "Crit Care Med · 2021"},
+  {"text": "Teasdale G, Jennett B. Assessment of coma and impaired consciousness: a practical scale. *Lancet*. 1974;2:81-84.", "doi": "10.1016/S0140-6736(74)91639-0", "title": "Assessment of coma and impaired consciousness", "source": "Lancet · 1974"},
+  {"text": "Laurant M, van der Biezen M, Wijers N, Watananirun K, Kontopantelis E, van Vught AJ. Nurses as substitutes for doctors in primary care. *Cochrane Database Syst Rev*. 2018;7:CD001271.", "doi": "10.1002/14651858.CD001271.pub3", "title": "Nurses as substitutes for doctors in primary care", "source": "Cochrane · 2018"},
+  {"text": "Elwyn G, Frosch D, Thomson R, et al. Shared decision making: a model for clinical practice. *J Gen Intern Med*. 2012;27:1361-1367.", "doi": "10.1007/s11606-012-2077-6", "title": "Shared decision making: a model for clinical practice", "source": "J Gen Intern Med · 2012"},
+  {"text": "Smith GB, Prytherch DR, Meredith P, Schmidt PE, Featherstone PI. The ability of the National Early Warning Score (NEWS) to discriminate patients at risk of early cardiac arrest, unanticipated intensive care unit admission, and death. *Resuscitation*. 2013;84(4):465-470.", "doi": "10.1016/j.resuscitation.2012.12.016", "title": "NEWS discrimination of risk", "source": "Resuscitation · 2013"},
+  {"text": "Newman-Toker DE, Schaffer AC, Yu-Moe CW, et al. Rate of diagnostic errors and serious misdiagnosis-related harms for major vascular events, infections, and cancers: toward a national incidence estimate using the 'Big Three'. *Diagnosis*. 2020.", "doi": "10.1515/dx-2019-0104", "title": "Diagnostic errors and harms for the Big Three", "source": "Diagnosis · 2020"},
+  {"text": "Levis B, Benedetti A, Thombs BD. Accuracy of Patient Health Questionnaire-9 (PHQ-9) for screening to detect major depression: individual participant data meta-analysis. *BMJ*. 2019;365:l1476.", "doi": "10.1136/bmj.l1476", "title": "Accuracy of PHQ-9", "source": "BMJ · 2019"}
+ ],
+ "glossary": {
+  "clinical reasoning": ["Clinical reasoning", "The thinking process that turns history, examination and test data into a diagnosis and plan.", "Nursing › Advanced practice nursing"],
+  "differential diagnosis": ["Differential diagnosis", "A ranked list of possible explanations for a patient's problem.", "Nursing › Advanced practice nursing"],
+  "red flag": ["Red flag", "A finding that raises the chance of serious disease and prompts urgent action.", "Nursing › Advanced practice nursing"],
+  "pre-test probability": ["Pre-test probability", "The chance that the patient has the disease before a test is done.", "Nursing › Advanced practice nursing"],
+  "likelihood ratio": ["Likelihood ratio", "How much a test result changes the odds of disease; sensitivity ÷ (1 − specificity) for a positive result.", "Nursing › Advanced practice nursing"],
+  "anchoring bias": ["Anchoring bias", "Sticking to an early diagnosis despite new information.", "Nursing › Advanced practice nursing"],
+  "premature closure": ["Premature closure", "Accepting a diagnosis before it has been fully verified.", "Nursing › Advanced practice nursing"],
+  "safety-netting": ["Safety-netting", "Advice on warning signs and when and how to seek help.", "Nursing › Advanced practice nursing"],
+  "soap note": ["SOAP note", "Subjective, objective, assessment and plan documentation.", "Nursing › Advanced practice nursing"],
+  "glasgow coma scale": ["Glasgow Coma Scale", "Score from 3 to 15 for eye, verbal and motor responses.", "Nursing › Advanced practice nursing"],
+  "phq-9": ["PHQ-9", "Nine-item depression questionnaire scored 0 to 27.", "Nursing › Advanced practice nursing"],
+  "gad-7": ["GAD-7", "Seven-item anxiety questionnaire scored 0 to 21.", "Nursing › Advanced practice nursing"],
+  "audit-c": ["AUDIT-C", "Three-item alcohol use screen scored 0 to 12.", "Nursing › Advanced practice nursing"],
+  "qsofa": ["qSOFA", "Bedside score of respiratory rate, mental state and systolic pressure for risk of poor outcome in infection.", "Nursing › Critical care and emergency nursing"],
+  "news2": ["NEWS2", "National Early Warning Score 2; aggregate score of vital signs to detect deterioration.", "Nursing › Fundamentals and assessment"],
+  "sbar": ["SBAR", "Situation, Background, Assessment, Request: structured handover format.", "Nursing › Leadership, ethics & research"],
+  "shared decision-making": ["Shared decision-making", "Clinician and patient decide together after sharing evidence and preferences.", "Nursing › Advanced practice nursing"],
+  "role of the nurse practitioner": ["Role of the nurse practitioner", "Nursing page on NP education, scope and practice.", "Nursing › Advanced practice nursing"],
+  "comprehensive geriatric assessment nursing": ["Comprehensive geriatric assessment nursing", "Nursing page on the structured assessment of older adults.", "Nursing › Geriatric nursing"],
+  "growth and development milestones for nurses": ["Growth and development milestones for nurses", "Nursing page on child growth, milestones and screening.", "Nursing › Pediatric nursing"]
+ },
+ "changes": [{"date": "2026-12-09", "text": "First version: one fact per line, flowcharts, calculators and practice questions"}]
+}

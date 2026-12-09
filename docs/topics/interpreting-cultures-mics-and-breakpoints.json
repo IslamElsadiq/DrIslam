@@ -1,0 +1,1464 @@
+{
+ "title": "Interpreting cultures, MICs and breakpoints",
+ "category": [
+  "Pharmacy",
+  "Infectious diseases pharmacotherapy"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A culture report answers three questions: **what grew, is it causing the infection, and which drugs are likely to work**. The pharmacist reads it together with the patient, the specimen and the antibiotic history. {5, 14}"
+    },
+    {
+     "p": "The **[[MIC|mic]]** (minimum inhibitory concentration) is the lowest drug concentration that stops visible growth. A **[[breakpoint|breakpoint]]** is the cut-off that turns an MIC or zone size into **S, I or R**. Breakpoints come from MIC distributions, [[PK/PD|pk/pd]] and clinical outcomes, and differ by species, drug, dose and infection site. {1, 2}"
+    },
+    {
+     "p": "Do not compare MICs between drugs: a lower number does not mean a better drug. ==Compare each MIC with its own breakpoint, then choose by site of infection, PK/PD, toxicity and resistance mechanism==. {3, 4}"
+    },
+    {
+     "p": "Resistance phenotypes ([[ESBL|esbl]], [[AmpC|ampc]], [[carbapenemase|carbapenemase]], [[MRSA|mrsa]], [[VRE|vre]], inducible clindamycin resistance) change the choice more than the S/I/R letter does. Guidance from IDSA covers the main ones. {6, 7, 11}"
+    },
+    {
+     "mindmap": {
+      "root": "Cultures, MICs and breakpoints",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "MIC, MBC",
+         "Breakpoint, S/I/R"
+        ]
+       },
+       {
+        "t": "Test methods",
+        "s": "methods",
+        "c": [
+         "Disk, broth, gradient strip",
+         "Automated and rapid tests"
+        ]
+       },
+       {
+        "t": "Reading a report",
+        "s": "report",
+        "c": [
+         "Good specimen? Real pathogen?",
+         "Contaminant vs infection"
+        ]
+       },
+       {
+        "t": "Interpreting MICs",
+        "s": "mic",
+        "c": [
+         "Compare with breakpoint",
+         "PK/PD targets"
+        ]
+       },
+       {
+        "t": "Resistance phenotypes",
+        "s": "resistance",
+        "c": [
+         "ESBL, AmpC, carbapenemase",
+         "MRSA, VRE, D-test"
+        ]
+       },
+       {
+        "t": "Choosing therapy",
+        "s": "therapy",
+        "c": [
+         "Site and drug exposure",
+         "De-escalate"
+        ]
+       },
+       {
+        "t": "Urgent situations",
+        "s": "acute",
+        "c": [
+         "Positive blood culture call",
+         "Check coverage now"
+        ]
+       },
+       {
+        "t": "Rapid review",
+        "s": "rapid",
+        "c": [
+         "Cases and answers"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**MIC:** lowest concentration of an antimicrobial that prevents visible growth in vitro {1}",
+      [
+       "Reported in mg/L (same as µg/mL)",
+       "Measured in doubling dilutions: 0.25, 0.5, 1, 2, 4, 8 …",
+       "Reproducibility is within one doubling dilution, so 1 vs 2 mg/L may be the same result {1}"
+      ],
+      "**MBC (minimum bactericidal concentration):** lowest concentration that kills 99.9% of the inoculum",
+      [
+       "Rarely reported; used for endocarditis or meningitis research and tolerance concepts"
+      ],
+      "**Breakpoint:** the MIC (or zone diameter) cut-off used to assign a category {2}",
+      [
+       "**Clinical breakpoint:** based on PK/PD, MIC distributions and outcome data",
+       "**Epidemiological cut-off value (ECOFF):** separates wild-type from isolates with acquired resistance; not a clinical category",
+       "**PK/PD breakpoint:** drug exposure needed to reach a target"
+      ],
+      "**S (susceptible):** therapy at the approved dose is likely to work",
+      "**I (intermediate):** in CLSI, uncertain or works in body sites where the drug concentrates or with higher dose",
+      [
+       "EUCAST renamed it 'susceptible, increased exposure': works if exposure is raised by dose or infusion {16}",
+       "CLSI also uses 'susceptible-dose dependent' (SDD) where higher doses are needed {10}"
+      ],
+      "**R (resistant):** therapy is likely to fail even at maximum dose",
+      "**CLSI vs EUCAST:** two systems with different breakpoints for some drug-bug pairs",
+      [
+       "US laboratories mostly follow CLSI and FDA breakpoints",
+       "Many European labs follow EUCAST",
+       "Check which one your laboratory uses before comparing reports"
+      ],
+      "**[[Antibiogram|antibiogram]]:** cumulative % susceptible by organism and drug for a hospital or unit",
+      [
+       "Usually one isolate per patient per period and a minimum number of isolates (30 in CLSI M39)",
+       "Guides empiric therapy, not definitive therapy"
+      ],
+      "**[[Intrinsic resistance|intrinsic resistance]]:** every isolate of that species is naturally resistant (e.g. Pseudomonas aeruginosa and ceftriaxone)",
+      "**Acquired resistance:** mutation or gene acquisition (ESBL, carbapenemase, mecA)"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "MIC is a property of the drug-bug pair in a test tube. The breakpoint is the bridge to the patient."
+     }
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "How susceptibility is tested",
+   "blocks": [
+    {
+     "table": {
+      "title": "Susceptibility testing methods",
+      "cols": [
+       "What it gives",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "Disk diffusion (Kirby-Bauer)",
+        "cells": [
+         "Zone diameter → S/I/R",
+         "Cheap, flexible; no MIC; good for many bacteria"
+        ]
+       },
+       {
+        "label": "Broth microdilution",
+        "cells": [
+         "MIC",
+         "Reference method; used in manual panels and automated systems"
+        ]
+       },
+       {
+        "label": "Gradient strip (Etest and similar)",
+        "cells": [
+         "MIC",
+         "Useful for single drugs, fastidious organisms, or newer agents"
+        ]
+       },
+       {
+        "label": "Automated systems (e.g. Vitek, Phoenix, MicroScan)",
+        "cells": [
+         "MIC and S/I/R",
+         "Fast, standard in hospitals; some drug-bug pairs need confirmation"
+        ]
+       },
+       {
+        "label": "Agar dilution",
+        "cells": [
+         "MIC",
+         "Reference for some organisms; rarely routine"
+        ]
+       },
+       {
+        "label": "Phenotypic confirmatory tests",
+        "cells": [
+         "ESBL, carbapenemase, [[D-test|d-test]]",
+         "Add information to the S/I/R letter"
+        ]
+       },
+       {
+        "label": "PCR resistance-gene panels",
+        "cells": [
+         "mecA, vanA/B, KPC, NDM, CTX-M",
+         "Fast; detects genes, not all mechanisms; confirm phenotype"
+        ]
+       }
+      ],
+      "label": "Method",
+      "cite": [
+       1,
+       10
+      ]
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Identification and rapid diagnostics {5}"
+    },
+    {
+     "ul": [
+      "**Gram stain:** minutes; guides empiric therapy",
+      "**[[MALDI-TOF|maldi-tof]] mass spectrometry:** identifies the organism within minutes of growth",
+      "**Multiplex PCR from positive blood cultures:** organism and key resistance genes within about an hour",
+      "**[[Stewardship|antimicrobial stewardship]] value:** rapid results plus pharmacist or ID review shorten time to effective therapy {8}"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Limits of testing"
+    },
+    {
+     "ul": [
+      "Tests growth in broth, not in an abscess, biofilm, CSF or urine",
+      "No standard test or breakpoint exists for some new agents or organisms {15}",
+      "Heteroresistance and inoculum effects can be missed",
+      "Susceptibility results come 24 to 72 hours after growth; start empiric therapy first"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "title": "Reading a culture report",
+   "blocks": [
+    {
+     "h": "Step 1: is the specimen meaningful? {5}"
+    },
+    {
+     "ul": [
+      "**Specimen type and quality**",
+      [
+       "Sputum with many squamous cells is saliva, not lower respiratory tract",
+       "Urine from a catheter bag is unreliable; use a fresh catheter specimen",
+       "Swabs of open wounds grow colonisers"
+      ],
+      "**Colonisation or infection?**",
+      [
+       "Match the organism to symptoms, signs and the site",
+       "Candida in urine or sputum is usually colonisation in a non-immunocompromised patient",
+       "MRSA nares screening shows carriage, not infection"
+      ],
+      "**Contamination**",
+      [
+       "Blood: coagulase-negative staphylococci, Corynebacterium, Cutibacterium and Bacillus in 1 of 2 sets are usually contaminants",
+       "Staphylococcus aureus, Candida and Gram-negative rods in blood are never dismissed as contaminants",
+       "Draw adequate volume from separate sites with skin antisepsis; two or more sets in adults {5}"
+      ],
+      "**[[Asymptomatic bacteriuria|asymptomatic bacteriuria]]**",
+      [
+       "A positive urine culture without symptoms usually does not need treatment",
+       "Exceptions: pregnancy, and before urological procedures with mucosal trauma {9}"
+      ]
+     ]
+    },
+    {
+     "h": "Step 2: read the susceptibility table"
+    },
+    {
+     "ul": [
+      "Check the organism name and the specimen",
+      "Check which method and breakpoint set (CLSI or EUCAST) the report uses",
+      "Read the MIC or zone as well as the letter",
+      "Look for flags: ESBL, AmpC, carbapenemase, MRSA, VRE, inducible clindamycin resistance",
+      "Look for suppressed agents: **selective ([[cascade|cascade reporting]]) reporting** hides broad-spectrum drugs when narrow ones are susceptible",
+      [
+       "Ask microbiology to release them if the patient needs a broad agent"
+      ],
+      "Match the breakpoint to the site: some are site-specific",
+      [
+       "Penicillin and ceftriaxone breakpoints for pneumococcus differ for meningitis and non-meningitis",
+       "Nitrofurantoin and fosfomycin breakpoints apply to urine only"
+      ]
+     ]
+    },
+    {
+     "table": {
+      "title": "Intrinsic resistance: examples",
+      "cols": [
+       "Intrinsically resistant to"
+      ],
+      "rows": [
+       {
+        "label": "Pseudomonas aeruginosa",
+        "cells": [
+         "Ceftriaxone, ertapenem, trimethoprim-sulfamethoxazole"
+        ]
+       },
+       {
+        "label": "Enterococci",
+        "cells": [
+         "Cephalosporins; trimethoprim-sulfamethoxazole is not reliable in vivo"
+        ]
+       },
+       {
+        "label": "Klebsiella species",
+        "cells": [
+         "Ampicillin"
+        ]
+       },
+       {
+        "label": "Enterobacter cloacae complex, Klebsiella aerogenes, Citrobacter freundii",
+        "cells": [
+         "Ampicillin, amoxicillin-clavulanate, first-generation cephalosporins (chromosomal AmpC)"
+        ]
+       },
+       {
+        "label": "Serratia marcescens, Proteus mirabilis",
+        "cells": [
+         "Colistin; nitrofurantoin for most strains"
+        ]
+       },
+       {
+        "label": "Stenotrophomonas maltophilia",
+        "cells": [
+         "Carbapenems"
+        ]
+       },
+       {
+        "label": "Anaerobes",
+        "cells": [
+         "Aminoglycosides"
+        ]
+       },
+       {
+        "label": "Listeria",
+        "cells": [
+         "Cephalosporins"
+        ]
+       },
+       {
+        "label": "MRSA",
+        "cells": [
+         "All beta-lactams except ceftaroline and ceftobiprole"
+        ]
+       }
+      ],
+      "label": "Organism",
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "ck",
+      "res",
+      "board"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Interpreting a culture report",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Culture result available",
+        "items": [
+         "Patient, site, antibiotics now"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Good specimen and likely pathogen?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 1,
+        "k": "ok",
+        "t": "Contaminant or colonisation",
+        "items": [
+         "Do not treat",
+         "Repeat if still suspected"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Read MIC and S/I/R",
+        "items": [
+         "Site-specific breakpoint"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Resistance flag present?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "ESBL, AmpC, CRE, MRSA, VRE, D-test",
+        "items": [
+         "Follow resistance-specific guidance"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Choose the narrowest effective drug",
+        "items": [
+         "Site, PK/PD, toxicity, allergy"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "test",
+        "t": "Optimise dose and duration",
+        "items": [
+         "Review at 48 to 72 hours"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ],
+      "cite": [
+       5,
+       6,
+       8
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A previously well 45-year-old with no lines is afebrile. One of two blood culture sets grows coagulase-negative staphylococci in 36 hours. What is the best action?",
+      "options": [
+       "Start vancomycin for 14 days",
+       "Treat as bacteremia and remove all cultures",
+       "Consider it a likely contaminant; do not treat and re-culture only if clinical concern persists",
+       "Add rifampin to the regimen",
+       "Order a transesophageal echocardiogram"
+      ],
+      "a": 2,
+      "why": "A single positive set of a typical skin commensal in a patient without prosthetic material or signs of infection is usually a contaminant. Staphylococcus aureus, in contrast, is never dismissed.",
+      "cite": [
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mic",
+   "title": "Interpreting MICs and breakpoints",
+   "blocks": [
+    {
+     "h": "Rules of thumb {1, 3}"
+    },
+    {
+     "ul": [
+      "**Never compare raw MICs across drugs**",
+      [
+       "Each drug has its own breakpoint and PK",
+       "A drug with MIC 4 and breakpoint ≤ 8 can be better than a drug with MIC 0.5 and breakpoint ≤ 0.5"
+      ],
+      "**Compare the MIC with the breakpoint and with achievable exposure**",
+      "**An MIC at the breakpoint carries more risk than one many dilutions below**",
+      [
+       "Think of a margin of safety, especially for narrow-margin drugs, bacteremia and difficult sites",
+       "Higher dose or extended infusion can recover a shortfall"
+      ],
+      "**One dilution difference is assay variability**",
+      "**S does not guarantee success**",
+      [
+       "Poor penetration, abscess, biofilm, foreign material, immunosuppression, source control"
+      ],
+      "**R does not always mean failure at every site**",
+      [
+       "High urine concentrations can treat some resistant urinary isolates (drug specific)"
+      ]
+     ]
+    },
+    {
+     "h": "PK/PD indices {4, 17}"
+    },
+    {
+     "table": {
+      "title": "PK/PD target by drug class",
+      "cols": [
+       "Driver",
+       "What it means"
+      ],
+      "rows": [
+       {
+        "label": "Beta-lactams",
+        "cells": [
+         "fT>MIC (time free drug is above the MIC)",
+         "Dose frequently or extend or continuously infuse; targets differ by class (roughly 40% for carbapenems, 50% for penicillins, 60–70% for cephalosporins) {4}"
+        ]
+       },
+       {
+        "label": "Aminoglycosides",
+        "cells": [
+         "Cmax/MIC",
+         "High peak, once-daily dosing; monitor trough for toxicity"
+        ]
+       },
+       {
+        "label": "Fluoroquinolones",
+        "cells": [
+         "AUC24/MIC",
+         "Higher AUC/MIC needed for Gram-negatives than for pneumococci"
+        ]
+       },
+       {
+        "label": "Vancomycin",
+        "cells": [
+         "AUC24/MIC",
+         "Target AUC24 400–600 mg·h/L assuming MIC 1 mg/L by [[broth microdilution|broth microdilution]]; if MIC is 2 or higher the target is unlikely to be safely reached {17}"
+        ]
+       }
+      ],
+      "label": "Class",
+      "cite": [
+       4,
+       17
+      ]
+     },
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Dose, infusion and site"
+    },
+    {
+     "ul": [
+      "Raise exposure for borderline MICs: higher dose, extended infusion, therapeutic drug monitoring",
+      "Choose drugs that reach the site (CSF, bone, prostate, intracellular)",
+      "Adjust for renal function, augmented clearance, obesity and critical illness; see [[drug clearance]]"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Different methods, different numbers {3, 15}"
+    },
+    {
+     "ul": [
+      "Etest and automated systems can differ from broth microdilution by about one dilution",
+      "Vancomycin MIC by Etest tends to read higher than by broth microdilution",
+      "Do not chase small MIC differences; look at breakpoint category and clinical response"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "An E. coli isolate has gentamicin MIC 1 mg/L (S ≤ 2) and ciprofloxacin MIC 0.25 mg/L (S ≤ 0.25). Which statement is most accurate?",
+      "options": [
+       "Ciprofloxacin is more active because its MIC is lower",
+       "Gentamicin is more active because its breakpoint is higher",
+       "The numbers cannot be compared across drugs; both are susceptible and the choice depends on site, PK/PD, toxicity and patient factors",
+       "Both are resistant",
+       "Ciprofloxacin MIC 0.25 is far below the breakpoint"
+      ],
+      "a": 2,
+      "why": "Each MIC must be read against its own breakpoint and PK/PD. The ciprofloxacin MIC sits exactly at its breakpoint, so the margin is small despite the lower number.",
+      "cite": [
+       1,
+       3,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "resistance",
+   "title": "Resistance mechanisms and what to do",
+   "blocks": [
+    {
+     "table": {
+      "title": "Common phenotypes",
+      "cols": [
+       "Meaning",
+       "Practical response"
+      ],
+      "rows": [
+       {
+        "label": "ESBL-producing Enterobacterales",
+        "cells": [
+         "Hydrolyse penicillins, cephalosporins (not cephamycins), aztreonam",
+         "Carbapenem preferred for serious infections; piperacillin-tazobactam not suggested outside the urinary tract even if susceptible {6, 7, 11}"
+        ]
+       },
+       {
+        "label": "AmpC (inducible) in E. cloacae complex, K. aerogenes, C. freundii",
+        "cells": [
+         "Can emerge on third-generation cephalosporins during treatment",
+         "Avoid ceftriaxone for invasive infection; cefepime reasonable if MIC ≤ 2, otherwise a carbapenem {6, 12}"
+        ]
+       },
+       {
+        "label": "Carbapenem-resistant Enterobacterales (CRE)",
+        "cells": [
+         "Carbapenemase (KPC, NDM, VIM, IMP, OXA-48-like) or porin loss with AmpC/ESBL",
+         "Identify the enzyme; choose per IDSA 2024 guidance by mechanism {6}"
+        ]
+       },
+       {
+        "label": "MRSA (mecA, PBP2a)",
+        "cells": [
+         "Resistant to all beta-lactams except ceftaroline",
+         "Vancomycin (AUC-guided), daptomycin, linezolid depending on site {17}"
+        ]
+       },
+       {
+        "label": "VRE (vanA, vanB)",
+        "cells": [
+         "Vancomycin-resistant enterococci",
+         "Linezolid or daptomycin per site"
+        ]
+       },
+       {
+        "label": "Inducible clindamycin resistance (D-test positive)",
+        "cells": [
+         "Erythromycin R, clindamycin S, D-shaped zone",
+         "Do not use clindamycin for serious infection; alternative agent {13}"
+        ]
+       },
+       {
+        "label": "Carbapenem-resistant P. aeruginosa, A. baumannii",
+        "cells": [
+         "Multiple mechanisms",
+         "Use IDSA 2024 guidance and ID consult {6}"
+        ]
+       }
+      ],
+      "label": "Phenotype",
+      "cite": [
+       6,
+       7,
+       12
+      ]
+     },
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Treating resistant Enterobacterales",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Enterobacterales resistant to ceftriaxone",
+        "items": [
+         "Check site and severity"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Carbapenem non-susceptible?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Suspect carbapenemase",
+        "items": [
+         "Identify KPC, NDM, OXA-48",
+         "Follow IDSA 2024 by enzyme",
+         "ID consult"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "AmpC organism, ESBL-negative?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Cefepime if MIC at most 2",
+        "items": [
+         "Otherwise a carbapenem"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "ESBL-E: meropenem or ertapenem",
+        "items": [
+         "Imipenem if critically ill"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Oral step-down if stable",
+        "items": [
+         "Source controlled, isolate susceptible"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "e",
+        "g"
+       ]
+      ],
+      "cite": [
+       6,
+       7,
+       12
+      ]
+     }
+    },
+    {
+     "h": "Key trial: MERINO {11}"
+    },
+    {
+     "ul": [
+      "Piperacillin-tazobactam vs meropenem for ceftriaxone-resistant E. coli or K. pneumoniae bloodstream infection",
+      "30-day mortality was higher with piperacillin-tazobactam (12.3% vs 3.7%)",
+      "Result drives the guidance to prefer carbapenems for ESBL bacteremia even when pip-tazo tests susceptible"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Therapy guidance {6, 7}"
+    },
+    {
+     "ul": [
+      "**ESBL-E, outside urinary tract:** meropenem, imipenem or ertapenem; ertapenem is reasonable except in critical illness or hypoalbuminemia",
+      "**ESBL-E, uncomplicated cystitis:** nitrofurantoin or TMP-SMX preferred when susceptible; others per guidance",
+      "**Oral step-down** (TMP-SMX, ciprofloxacin, levofloxacin) is reasonable once the patient is stable, source controlled and the isolate susceptible",
+      "**CRE by enzyme (IDSA 2024):**",
+      [
+       "KPC: meropenem-vaborbactam, ceftazidime-avibactam or imipenem-relebactam",
+       "Metallo-beta-lactamase (NDM, VIM, IMP): cefiderocol, or ceftazidime-avibactam plus aztreonam",
+       "OXA-48-like: ceftazidime-avibactam preferred"
+      ]
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A hospitalised patient has E. coli bacteremia from a urinary source. The isolate is ESBL-positive but reported susceptible to piperacillin-tazobactam. She is stable and responding poorly to ceftriaxone. What is the best choice?",
+      "options": [
+       "Piperacillin-tazobactam, because it is susceptible",
+       "Meropenem",
+       "Cefepime, because it is susceptible",
+       "Ceftriaxone at a higher dose",
+       "Ciprofloxacin regardless of the MIC"
+      ],
+      "a": 1,
+      "why": "MERINO showed higher 30-day mortality with piperacillin-tazobactam than meropenem in ESBL-type bloodstream infection. IDSA guidance recommends a carbapenem; cefepime and pip-tazo are not suggested even if susceptible.",
+      "cite": [
+       6,
+       7,
+       11
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A Staphylococcus aureus skin abscess isolate is erythromycin-resistant and clindamycin-susceptible on the report. What should be done before using clindamycin?",
+      "options": [
+       "Nothing, clindamycin is reported susceptible",
+       "Check the D-test for inducible resistance",
+       "Add rifampin",
+       "Use doxycycline instead of clindamycin without testing",
+       "Switch to cefazolin without testing"
+      ],
+      "a": 1,
+      "why": "Erythromycin resistance with apparent clindamycin susceptibility can hide inducible erm-mediated resistance. A positive D-test means clindamycin may fail and should be avoided for serious infection.",
+      "cite": [
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "therapy",
+   "title": "Applying results to therapy",
+   "blocks": [
+    {
+     "ul": [
+      "**Start empiric therapy per local antibiogram and syndrome**; do not wait for results in sepsis {8}",
+      "**Narrow when results arrive:** de-escalate to the narrowest effective agent {8}",
+      "**Match drug to site:** CSF, bone, endocarditis, urine each need different exposure",
+      "**Check susceptibility for the exact agent** and look for surrogate tests",
+      [
+       "Cefazolin results predict oral cephalosporins for uncomplicated urinary infection in many reports",
+       "Oxacillin or cefoxitin results predict beta-lactam activity against S. aureus"
+      ],
+      "**Combination therapy** is not usually needed for a susceptible isolate",
+      "**Duration:** shorter courses are often as effective for uncomplicated infection; follow current guidelines",
+      "**Review at 48 to 72 hours:** culture, clinical response, renal function, IV-to-oral switch, stop date",
+      "**Penicillin allergy label:** evaluate it; many patients can receive beta-lactams {8}"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "'S' means the drug can work at the approved dose. It does not tell you the dose, the penetration or the duration."
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags in a micro call-in"
+    },
+    {
+     "ul": [
+      "Positive blood culture Gram stain, any organism",
+      "Gram-positive cocci in clusters: possible S. aureus until proven otherwise",
+      "Gram-negative rods in a septic patient",
+      "Yeast in blood (candidemia)",
+      "Positive CSF Gram stain or culture",
+      "Carbapenemase or other high-risk resistance flag"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Critical positive culture at night",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Critical result called",
+        "items": [
+         "Verify patient and specimen"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Check chart",
+        "items": [
+         "Source, allergies, renal function",
+         "Current antibiotics"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Does the regimen cover the organism?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Call prescriber now",
+        "items": [
+         "Change or add cover",
+         "Dose for renal function"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "ok",
+        "t": "Continue, document",
+        "items": [
+         "Await ID and susceptibilities"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Plan 24 hours",
+        "items": [
+         "Repeat cultures, source control, ID consult"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "cite": [
+       5,
+       8
+      ]
+     }
+    },
+    {
+     "h": "First steps"
+    },
+    {
+     "ul": [
+      "Identify the patient and confirm the result was called for the right chart",
+      "Check clinical status: hemodynamics, lactate, source",
+      "Match Gram stain to the current regimen using the local antibiogram",
+      [
+       "Clusters: include MRSA cover (e.g. vancomycin) until identification",
+       "Gram-negative rods: cover per local resistance; consider extended-spectrum cover if risk factors for ESBL",
+       "Yeast: start an echinocandin per local protocol, remove central lines"
+      ],
+      "Check dose: renal function, loading dose, extended infusion for beta-lactams",
+      "Call the prescriber and document the recommendation and response"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Treating a likely [[contaminant|blood culture contamination]]",
+      "Ignoring a single positive S. aureus or Candida culture",
+      "Assuming 'S' means no dose issue in renal failure or obesity",
+      "Not re-checking after final susceptibilities",
+      "Missing a suppressed agent because of cascade reporting"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Positive blood culture + unstable patient: widen the net first, narrow when the identification and susceptibilities return."
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key evidence and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "Breakpoints rest on MIC distributions, PK/PD and clinical data and are periodically revised {2}",
+      "MIC-based dose adjustment is promising but needs reliable MICs and target attainment data {3}",
+      "PK/PD targets for beta-lactams come from animal and clinical data and remain debated {4}",
+      "Pip-tazo vs carbapenem for ESBL: MERINO supports carbapenems; debate remains about low-risk urinary sources {11}",
+      "EUCAST and CLSI differ for several breakpoints; harmonisation is incomplete {10, 16}",
+      "Lack of standardised testing for new agents hampers pharmacist and clinician decisions {15}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Extended or continuous infusion of beta-lactams: PK/PD logic is strong but outcome trials are mixed",
+      "Role of oral step-down in bacteremia",
+      "Treating Gram-negative bacteremia for 7 days vs longer",
+      "Rapid PCR resistance genes without phenotype confirmation"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "MIC 1 vs 2 mg/L for the same drug",
+        "Within one doubling dilution: same result"
+       ],
+       [
+        "Lower MIC on drug A than on drug B",
+        "Cannot compare; read each against its own breakpoint"
+       ],
+       [
+        "Breakpoint set",
+        "CLSI (US) or EUCAST (Europe): know which your lab uses"
+       ],
+       [
+        "EUCAST 'I'",
+        "Susceptible, increased exposure"
+       ],
+       [
+        "ESBL E. coli bacteremia, pip-tazo reported S",
+        "Meropenem preferred (MERINO)"
+       ],
+       [
+        "Enterobacter cloacae on ceftriaxone with rising MIC",
+        "AmpC derepression; use cefepime or carbapenem per MIC"
+       ],
+       [
+        "Erythromycin R, clindamycin S S. aureus",
+        "D-test for inducible resistance"
+       ],
+       [
+        "1 of 2 blood cultures with CoNS, no prosthetic",
+        "Probable contaminant"
+       ],
+       [
+        "S. aureus in one blood culture",
+        "Never a contaminant; ID and echo work-up"
+       ],
+       [
+        "Positive urine culture, no symptoms",
+        "Asymptomatic bacteriuria: no treatment (exceptions: pregnancy, urological procedures)"
+       ],
+       [
+        "Pseudomonas and ceftriaxone",
+        "Intrinsic resistance"
+       ],
+       [
+        "Vancomycin AUC24 target",
+        "400–600 mg·h/L (assuming MIC 1 mg/L)"
+       ],
+       [
+        "KPC carbapenemase",
+        "Meropenem-vaborbactam, ceftazidime-avibactam or imipenem-relebactam"
+       ],
+       [
+        "NDM metallo-beta-lactamase",
+        "Cefiderocol or ceftazidime-avibactam plus aztreonam"
+       ]
+      ],
+      "cite": [
+       2,
+       6,
+       9,
+       11,
+       13,
+       17
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "MIC is the lowest concentration that inhibits visible growth; MBC kills 99.9% {1}",
+      "Compare each MIC with its own breakpoint, never across drugs {1, 3}",
+      "Beta-lactams: time above MIC; aminoglycosides: Cmax/MIC; fluoroquinolones and vancomycin: AUC/MIC {4}",
+      "Vancomycin AUC24 400–600 mg·h/L for serious MRSA infection {17}",
+      "ESBL bacteremia: carbapenem, not pip-tazo or cefepime {6, 11}",
+      "AmpC risk organisms: E. cloacae complex, K. aerogenes, C. freundii; avoid ceftriaxone for invasive infection {6}",
+      "D-test for erythromycin-resistant, clindamycin-susceptible staphylococci {13}",
+      "Do not treat asymptomatic bacteriuria except in pregnancy or before invasive urological procedures {9}",
+      "Selective (cascade) reporting hides broad-spectrum agents; ask the lab",
+      "Antibiograms guide empiric therapy; they need at least 30 isolates per organism"
+     ],
+     "lv": [
+      "board",
+      "ck",
+      "s1"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Kowalska-Krochmal B, Dudek-Wicher R. The minimum inhibitory concentration of antibiotics: methods, interpretation, clinical relevance. *Pathogens*. 2021;10(2):165.",
+   "doi": "10.3390/pathogens10020165",
+   "title": "MIC methods and interpretation",
+   "source": "Pathogens · 2021"
+  },
+  {
+   "text": "Turnidge J, Paterson DL. Setting and revising antibacterial susceptibility breakpoints. *Clin Microbiol Rev*. 2007;20(3):391–408.",
+   "doi": "10.1128/cmr.00047-06",
+   "title": "Setting breakpoints",
+   "source": "Clin Microbiol Rev · 2007"
+  },
+  {
+   "text": "Mouton JW, Muller AE, Canton R, et al. MIC-based dose adjustment: facts and fables. *J Antimicrob Chemother*. 2018;73(3):564–568.",
+   "doi": "10.1093/jac/dkx427",
+   "title": "MIC-based dose adjustment",
+   "source": "J Antimicrob Chemother · 2018"
+  },
+  {
+   "text": "Craig WA. Pharmacokinetic/pharmacodynamic parameters: rationale for antibacterial dosing of mice and men. *Clin Infect Dis*. 1998;26(1):1–10.",
+   "doi": "10.1086/516284",
+   "title": "PK/PD parameters",
+   "source": "Clin Infect Dis · 1998"
+  },
+  {
+   "text": "Miller JM, Binnicker MJ, Campbell S, et al. A guide to utilization of the microbiology laboratory for diagnosis of infectious diseases: 2018 update by the IDSA and the ASM. *Clin Infect Dis*. 2018;67(6):e1–e94.",
+   "doi": "10.1093/cid/ciy381",
+   "title": "IDSA/ASM microbiology guide",
+   "source": "Clin Infect Dis · 2018"
+  },
+  {
+   "text": "Tamma PD, Heil EL, Justo JA, et al. Infectious Diseases Society of America 2024 guidance on the treatment of antimicrobial-resistant gram-negative infections. *Clin Infect Dis*. 2024; ciae403.",
+   "doi": "10.1093/cid/ciae403",
+   "title": "IDSA 2024 resistant Gram-negative guidance",
+   "source": "Clin Infect Dis · 2024"
+  },
+  {
+   "text": "Tamma PD, Aitken SL, Bonomo RA, et al. Infectious Diseases Society of America 2022 guidance on the treatment of extended-spectrum beta-lactamase producing Enterobacterales (ESBL-E), carbapenem-resistant Enterobacterales (CRE), and Pseudomonas aeruginosa with difficult-to-treat resistance. *Clin Infect Dis*. 2022;75(2):187–212.",
+   "doi": "10.1093/cid/ciac268",
+   "title": "IDSA 2022 resistant Gram-negative guidance",
+   "source": "Clin Infect Dis · 2022"
+  },
+  {
+   "text": "Barlam TF, Cosgrove SE, Abbo LM, et al. Implementing an antibiotic stewardship program: guidelines by the IDSA and SHEA. *Clin Infect Dis*. 2016;62(10):e51–e77.",
+   "doi": "10.1093/cid/ciw118",
+   "title": "IDSA/SHEA stewardship guideline",
+   "source": "Clin Infect Dis · 2016"
+  },
+  {
+   "text": "Nicolle LE, Gupta K, Bradley SF, et al. Clinical practice guideline for the management of asymptomatic bacteriuria: 2019 update by the IDSA. *Clin Infect Dis*. 2019;68(10):e83–e110.",
+   "doi": "10.1093/cid/ciy1121",
+   "title": "Asymptomatic bacteriuria guideline",
+   "source": "Clin Infect Dis · 2019"
+  },
+  {
+   "text": "Humphries RM, Ambler J, Mitchell SL, et al. CLSI Methods Development and Standardization Working Group best practices for evaluation of antimicrobial susceptibility tests. *J Clin Microbiol*. 2018;56(4):e01934-17.",
+   "doi": "10.1128/JCM.01934-17",
+   "title": "CLSI best practices for AST",
+   "source": "J Clin Microbiol · 2018"
+  },
+  {
+   "text": "Harris PNA, Tambyah PA, Lye DC, et al. Effect of piperacillin-tazobactam vs meropenem on 30-day mortality for patients with E coli or Klebsiella pneumoniae bloodstream infection and ceftriaxone resistance: a randomized clinical trial (MERINO). *JAMA*. 2018;320(10):984–994.",
+   "doi": "10.1001/jama.2018.12163",
+   "title": "MERINO trial",
+   "source": "JAMA · 2018"
+  },
+  {
+   "text": "Rodríguez-Baño J, Gutiérrez-Gutiérrez B, Machuca I, Pascual A. Treatment of infections caused by extended-spectrum-beta-lactamase-, AmpC-, and carbapenemase-producing Enterobacteriaceae. *Clin Microbiol Rev*. 2018;31(2):e00079-17.",
+   "doi": "10.1128/CMR.00079-17",
+   "title": "Treatment of ESBL, AmpC, carbapenemase infections",
+   "source": "Clin Microbiol Rev · 2018"
+  },
+  {
+   "text": "Fiebelkorn KR, Crawford SA, McElmeel ML, Jorgensen JH. Practical disk diffusion method for detection of inducible clindamycin resistance in Staphylococcus aureus and coagulase-negative staphylococci. *J Clin Microbiol*. 2003;41(10):4740–4744.",
+   "doi": "10.1128/JCM.41.10.4740-4744.2003",
+   "title": "D-test method",
+   "source": "J Clin Microbiol · 2003"
+  },
+  {
+   "text": "Leekha S, Terrell CL, Edson RS. General principles of antimicrobial therapy. *Mayo Clin Proc*. 2011;86(2):156–167.",
+   "doi": "10.4065/mcp.2010.0639",
+   "title": "General principles of antimicrobial therapy",
+   "source": "Mayo Clin Proc · 2011"
+  },
+  {
+   "text": "Humphries RM, Hindler JA. Emerging resistance, new antimicrobial agents … but no tests! The challenge of antimicrobial susceptibility testing in the current US regulatory landscape. *Clin Infect Dis*. 2016;63(1):83–88.",
+   "doi": "10.1093/cid/ciw201",
+   "title": "New agents, no tests",
+   "source": "Clin Infect Dis · 2016"
+  },
+  {
+   "text": "Aupaix A, Mzougui S, Soleimani R. Impact of susceptible, increased exposure, a new definition of the former intermediate susceptibility category, introduced by EUCAST on antimicrobial susceptibility testing evaluation. *Clin Microbiol Infect*. 2024;30(12):1494–1496.",
+   "doi": "10.1016/j.cmi.2024.07.010",
+   "title": "Susceptible, increased exposure",
+   "source": "Clin Microbiol Infect · 2024"
+  },
+  {
+   "text": "Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious MRSA infections: a revised consensus guideline. *Am J Health Syst Pharm*. 2020;77(11):835–864.",
+   "doi": "10.1093/ajhp/zxaa036",
+   "title": "Vancomycin AUC guideline",
+   "source": "Am J Health-Syst Pharm · 2020"
+  }
+ ],
+ "glossary": {
+  "mic": [
+   "MIC",
+   "Minimum inhibitory concentration: lowest drug concentration that prevents visible growth in vitro.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "breakpoint": [
+   "Breakpoint",
+   "MIC or zone-diameter cut-off used to categorise an isolate as susceptible, intermediate or resistant.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "antibiogram": [
+   "Antibiogram",
+   "Cumulative percentage of isolates susceptible to each drug; used to guide empiric therapy.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "esbl": [
+   "ESBL",
+   "Extended-spectrum beta-lactamase; hydrolyses penicillins and cephalosporins; carbapenems are preferred for serious infection.",
+   "Infectious diseases › Bacterial infections"
+  ],
+  "ampc": [
+   "AmpC beta-lactamase",
+   "Chromosomal or plasmid enzyme that hydrolyses cephalosporins; inducible in some Enterobacterales.",
+   "Infectious diseases › Bacterial infections"
+  ],
+  "carbapenemase": [
+   "Carbapenemase",
+   "Enzyme (KPC, NDM, VIM, IMP, OXA-48-like) that inactivates carbapenems.",
+   "Infectious diseases › Bacterial infections"
+  ],
+  "mrsa": [
+   "MRSA",
+   "Methicillin-resistant Staphylococcus aureus carrying mecA/PBP2a.",
+   "Infectious diseases › Bacterial infections"
+  ],
+  "vre": [
+   "VRE",
+   "Vancomycin-resistant enterococci.",
+   "Infectious diseases › Bacterial infections"
+  ],
+  "d-test": [
+   "D-test",
+   "Disk test that detects inducible clindamycin resistance in staphylococci.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "kirby-bauer": [
+   "Disk diffusion",
+   "Agar test that measures zone of inhibition around an antibiotic disk.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "broth microdilution": [
+   "Broth microdilution",
+   "Reference method for determining MICs in wells with serial dilutions of drug.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "maldi-tof": [
+   "MALDI-TOF",
+   "Mass-spectrometry identification of bacteria and yeast within minutes of growth.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "pk/pd": [
+   "PK/PD",
+   "Pharmacokinetic/pharmacodynamic relationship linking exposure to antimicrobial effect (fT>MIC, AUC/MIC, Cmax/MIC).",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "intrinsic resistance": [
+   "Intrinsic resistance",
+   "Natural resistance of all isolates of a species to a drug.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "cascade reporting": [
+   "Selective (cascade) reporting",
+   "Laboratory suppresses broad-spectrum results when narrower drugs are susceptible.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "asymptomatic bacteriuria": [
+   "Asymptomatic bacteriuria",
+   "Bacteria in urine without symptoms; usually not treated except in pregnancy or before urological procedures.",
+   "Infectious diseases › Urinary tract infections"
+  ],
+  "antimicrobial stewardship": [
+   "Antimicrobial stewardship",
+   "Coordinated efforts to optimise antimicrobial use; see the stewardship page.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "drug clearance": [
+   "Drug clearance",
+   "Volume of plasma cleared of drug per unit time; sets maintenance dose.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "blood culture contamination": [
+   "Blood culture contamination",
+   "Growth of skin flora in a culture set that does not reflect true bacteremia.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "vancomycin auc": [
+   "Vancomycin AUC-guided dosing",
+   "Dosing to an AUC24 of 400–600 mg·h/L (MIC 1 mg/L) rather than trough only.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "MIC",
+  "Breakpoints",
+  "Susceptibility testing",
+  "AST",
+  "Antibiogram",
+  "Culture and sensitivity",
+  "Culture interpretation"
+ ]
+}

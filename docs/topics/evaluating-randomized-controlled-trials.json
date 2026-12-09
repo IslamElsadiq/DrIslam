@@ -1,0 +1,1677 @@
+{
+ "title": "Evaluating randomized controlled trials",
+ "category": [
+  "Pharmacy",
+  "Drug information and literature evaluation"
+ ],
+ "aliases": [
+  "RCT",
+  "CONSORT",
+  "NNT",
+  "ITT",
+  "critical appraisal",
+  "trial appraisal",
+  "noninferiority",
+  "Jadad"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A ==randomized controlled trial (RCT)== assigns people by chance to treatments so the groups differ only by the treatment. This is the best design for testing whether a drug works. {2, 19}"
+    },
+    {
+     "p": "A trial can still mislead. Weak randomization, open allocation, no blinding, many dropouts, outcome switching and early stopping can all inflate effects. {3, 5, 15, 18}"
+    },
+    {
+     "p": "Appraise in three steps: is it ==valid==, are the results ==important== (effect size and confidence interval), and do they ==apply== to my patient? {19}"
+    },
+    {
+     "p": "Pharmacists use this for drug information requests, journal clubs, formulary decisions and BCPS-style exam questions. Calculate the NNT, read the confidence interval, and check what was prespecified. {2, 6}"
+    },
+    {
+     "mindmap": {
+      "root": "Evaluating RCTs",
+      "nodes": [
+       {
+        "t": "Design",
+        "s": "definitions",
+        "c": [
+         "Parallel, crossover, cluster",
+         "Superiority or noninferiority"
+        ]
+       },
+       {
+        "t": "Validity",
+        "s": "validity",
+        "c": [
+         "Randomization, concealment",
+         "Blinding, attrition, ITT"
+        ]
+       },
+       {
+        "t": "Outcomes",
+        "s": "outcomes",
+        "c": [
+         "Primary, surrogate, composite",
+         "Subgroups, multiplicity"
+        ]
+       },
+       {
+        "t": "Results",
+        "s": "results",
+        "c": [
+         "ARR, RRR, NNT",
+         "Confidence intervals"
+        ]
+       },
+       {
+        "t": "Reporting",
+        "s": "reporting",
+        "c": [
+         "CONSORT, registration",
+         "RoB 2, Jadad, GRADE"
+        ]
+       },
+       {
+        "t": "Applying",
+        "s": "applying",
+        "c": [
+         "Patient like the trial?",
+         "Baseline risk and NNT"
+        ]
+       },
+       {
+        "t": "Quick appraisal",
+        "s": "acute",
+        "c": [
+         "Five questions in minutes"
+        ]
+       },
+       {
+        "t": "Controversies",
+        "s": "evidence",
+        "c": [
+         "Early stopping, fragility",
+         "Noninferiority margins"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "h": "Core terms"
+    },
+    {
+     "ul": [
+      "**RCT:** participants are randomly allocated to an intervention or a comparator",
+      "**Internal validity:** are the results true for the people in the trial?",
+      "**External validity:** do they apply to patients outside the trial?",
+      "**Bias:** a systematic error that pushes the result in one direction",
+      "**Confounding:** a third factor mixes up the link; randomization balances known and unknown confounders on average",
+      "**Primary outcome:** the one outcome the trial was designed and powered to test",
+      "**Power:** the chance of detecting a real effect of the planned size; usually 80–90%",
+      "**Superiority trial:** tests whether A is better than B",
+      "**Noninferiority trial:** tests whether A is not worse than B by more than a set margin {8}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Common designs"
+    },
+    {
+     "table": {
+      "cols": [
+       "Idea",
+       "Pharmacy example"
+      ],
+      "rows": [
+       {
+        "label": "Parallel group",
+        "cells": [
+         "Each person gets one treatment",
+         "Drug versus placebo for hypertension"
+        ]
+       },
+       {
+        "label": "Crossover",
+        "cells": [
+         "Each person gets both in sequence, with washout",
+         "Analgesic comparison in chronic pain"
+        ]
+       },
+       {
+        "label": "Factorial",
+        "cells": [
+         "Two interventions tested in one trial",
+         "Drug A, drug B, both, neither"
+        ]
+       },
+       {
+        "label": "Cluster",
+        "cells": [
+         "Groups (wards, clinics) are randomized",
+         "Antimicrobial stewardship intervention by ward"
+        ]
+       },
+       {
+        "label": "Noninferiority",
+        "cells": [
+         "New option must be no worse than a margin",
+         "Oral versus IV antibiotic step-down"
+        ]
+       },
+       {
+        "label": "Pragmatic",
+        "cells": [
+         "Real-world setting and broad patients",
+         "Pharmacist-led adherence programme"
+        ]
+       }
+      ],
+      "label": "Design",
+      "cite": [
+       2,
+       8
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "==Randomization balances the groups at the start; blinding keeps them treated and measured alike afterwards.=="
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "p": "For general study designs and bias, see [[interpreting medical evidence|medical evidence]] and [[statistical analysis of data|statistics]]."
+    }
+   ]
+  },
+  {
+   "id": "validity",
+   "title": "Internal validity: is the trial believable?",
+   "blocks": [
+    {
+     "h": "Key questions",
+     "cite": [
+      3,
+      4,
+      5,
+      19
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Good practice",
+       "Why it matters"
+      ],
+      "rows": [
+       {
+        "label": "Random sequence",
+        "cells": [
+         "Computer-generated or random numbers; not alternation or birth date",
+         "Prevents predictable allocation"
+        ]
+       },
+       {
+        "label": "Allocation concealment",
+        "cells": [
+         "Central or sealed opaque method so staff cannot know the next assignment",
+         "Prevents selection bias at enrolment {4}"
+        ]
+       },
+       {
+        "label": "Blinding",
+        "cells": [
+         "Participants, clinicians, outcome assessors and analysts masked where possible; identical placebo or double-dummy",
+         "Prevents performance and detection bias"
+        ]
+       },
+       {
+        "label": "Baseline balance",
+        "cells": [
+         "Table 1 comparable between groups",
+         "Flags failed randomization"
+        ]
+       },
+       {
+        "label": "Follow-up",
+        "cells": [
+         "Few and similar dropouts; reasons given",
+         "Attrition can break randomization"
+        ]
+       },
+       {
+        "label": "Analysis",
+        "cells": [
+         "Intention to treat for the primary analysis",
+         "Keeps randomized groups intact {7}"
+        ]
+       },
+       {
+        "label": "Same care",
+        "cells": [
+         "Groups treated alike apart from the intervention",
+         "Limits co-intervention bias"
+        ]
+       },
+       {
+        "label": "Prespecification",
+        "cells": [
+         "Registered protocol and one primary outcome",
+         "Prevents outcome switching {18}"
+        ]
+       }
+      ],
+      "label": "Question",
+      "cite": [
+       3,
+       4,
+       7,
+       18,
+       19
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "ul": [
+      "**Concealment is not blinding:** concealment protects allocation before it happens; blinding protects after",
+      "Trials with unclear or inadequate concealment tend to show larger treatment effects {5}",
+      "Trials called double-blind need a stated method: look for identical placebo"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Intention to treat versus per protocol",
+     "cite": [
+      7
+     ]
+    },
+    {
+     "ul": [
+      "**Intention to treat (ITT):** analyse everyone in the group they were randomized to",
+      [
+       "Preserves randomization",
+       "Usually the primary analysis for superiority",
+       "Can dilute an effect if many do not take the drug"
+      ],
+      "**Per protocol:** analyse only those who followed the protocol",
+      [
+       "Can bias results because adherers differ from non-adherers",
+       "Complements ITT in noninferiority trials {8}"
+      ],
+      "**Modified ITT:** definitions vary; read what was excluded"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Is the trial valid?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Read the methods"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Random sequence and concealed allocation?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "High risk of selection bias",
+        "items": [
+         "Effects may be exaggerated",
+         "Downgrade confidence"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Blinded, or objective outcome?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Risk of performance or detection bias",
+        "items": [
+         "Be cautious with soft outcomes"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Few dropouts; ITT analysis?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Attrition or analysis bias",
+        "items": [
+         "Look for sensitivity analysis"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Outcome as registered?"
+       },
+       {
+        "id": "i",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "Outcome switching possible",
+        "items": [
+         "Compare with registry"
+        ]
+       },
+       {
+        "id": "j",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Reasonably valid: move to results"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ],
+       [
+        "h",
+        "i",
+        "No"
+       ],
+       [
+        "h",
+        "j",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       3,
+       4,
+       5,
+       18
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outcomes",
+   "title": "Outcomes, subgroups and multiplicity",
+   "blocks": [
+    {
+     "h": "Types of outcome",
+     "cite": [
+      9,
+      10,
+      13,
+      14
+     ]
+    },
+    {
+     "ul": [
+      "**Clinical outcome:** how a patient feels, functions or survives (death, stroke, fracture)",
+      "**Surrogate outcome:** a marker thought to predict a clinical outcome (LDL-C, HbA1c, blood pressure)",
+      [
+       "Benefit on the marker does not always mean benefit on the outcome"
+      ],
+      "**Composite outcome:** several events combined to raise event rate",
+      [
+       "Components should be similar in importance and in effect {13, 14}",
+       "Read the components: a composite driven by the softest event can mislead {13}"
+      ],
+      "**Patient-reported outcome:** needs a validated, blinded measure"
+     ],
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "h": "Subgroups and secondary analyses",
+     "cite": [
+      11,
+      12
+     ]
+    },
+    {
+     "ul": [
+      "Prespecified subgroup with a test of interaction is more credible {11}",
+      "Post hoc subgroups are hypothesis-generating, not proof {12}",
+      "Many subgroups raise the chance of a false positive",
+      "A positive subgroup in a negative trial is rarely a basis for practice change {9}"
+     ],
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Multiplicity",
+     "cite": [
+      9
+     ]
+    },
+    {
+     "ul": [
+      "Many outcomes or looks inflate the false-positive rate",
+      "Look for a hierarchy or correction (e.g., Bonferroni)",
+      "Unadjusted secondary outcomes are exploratory"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "h": "When the primary outcome fails or succeeds",
+     "cite": [
+      9,
+      10
+     ]
+    },
+    {
+     "ul": [
+      "A failed primary outcome should not be rescued by secondary results {9}",
+      "A positive primary outcome still needs size of effect, safety and consistency {10}"
+     ],
+     "lv": [
+      "cons",
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A trial of a new drug is negative for its primary outcome. In a post hoc analysis, women had a significant benefit (p = 0.03). What is the best interpretation?",
+      "options": [
+       "The drug should be recommended for women",
+       "The finding is hypothesis-generating and needs confirmation in a trial designed for it",
+       "The overall result should be ignored",
+       "The p-value proves the drug works in women"
+      ],
+      "a": 1,
+      "why": "Post hoc subgroups after a negative primary outcome are prone to false positives, and an interaction test and replication are needed. They do not justify practice change by themselves.",
+      "cite": [
+       9,
+       11,
+       12
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "results",
+   "title": "Reading the results",
+   "blocks": [
+    {
+     "h": "Effect measures",
+     "cite": [
+      2
+     ]
+    },
+    {
+     "ul": [
+      "**Control event rate (CER):** proportion with the event in the control group",
+      "**Experimental event rate (EER):** proportion with the event in the treatment group",
+      "**Absolute risk reduction (ARR):** CER − EER",
+      "**Relative risk (RR):** EER ÷ CER",
+      "**Relative risk reduction (RRR):** 1 − RR, or ARR ÷ CER",
+      "**Number needed to treat (NNT):** 1 ÷ ARR",
+      "**Number needed to harm (NNH):** 1 ÷ absolute risk increase",
+      "**Hazard ratio (HR):** relative rate of events over time",
+      "**Odds ratio (OR):** ratio of odds; approximates RR when events are rare"
+     ],
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "h": "Worked examples"
+    },
+    {
+     "table": {
+      "cols": [
+       "Treatment event rate",
+       "ARR",
+       "RR",
+       "RRR",
+       "NNT"
+      ],
+      "rows": [
+       {
+        "label": "20%",
+        "cells": [
+         "15%",
+         "5%",
+         "0.75",
+         "25%",
+         "20"
+        ]
+       },
+       {
+        "label": "10%",
+        "cells": [
+         "8%",
+         "2%",
+         "0.80",
+         "20%",
+         "50"
+        ]
+       },
+       {
+        "label": "4%",
+        "cells": [
+         "2%",
+         "2%",
+         "0.50",
+         "50%",
+         "50"
+        ]
+       },
+       {
+        "label": "30%",
+        "cells": [
+         "20%",
+         "10%",
+         "0.67",
+         "33%",
+         "10"
+        ]
+       }
+      ],
+      "label": "Control event rate"
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "ul": [
+      "Same RRR can have very different NNTs when baseline risk differs",
+      "Report NNT with the time period of the trial",
+      "**Adjust to your patient:** NNT = 1 ÷ (RRR × patient baseline risk)",
+      [
+       "RRR 25%, patient baseline risk 8% → ARR 2% → NNT 50"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Confidence intervals and p-values"
+    },
+    {
+     "ul": [
+      "**95% CI:** the range consistent with the data at that confidence level",
+      "**Ratio measures** (RR, OR, HR): significant if the CI does not include 1",
+      "**Difference measures** (ARR, mean difference): significant if the CI does not include 0",
+      "A wide CI means imprecise; it may include both benefit and harm",
+      "A p-value is not the probability the drug works",
+      "**Not significant** does not mean no difference: check power and CI",
+      "A statistically significant result can be clinically trivial"
+     ],
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "h": "Fragility and precision",
+     "cite": [
+      16
+     ]
+    },
+    {
+     "ul": [
+      "**Fragility index:** the number of patients whose outcome would need to change to lose significance {16}",
+      "A small fragility index with many dropouts is a warning sign",
+      "Few events make results unstable"
+     ],
+     "lv": [
+      "cons",
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "In a 3-year RCT the stroke rate is 12% with placebo and 8% with the study drug. What is the NNT?",
+      "options": [
+       "4",
+       "8",
+       "25",
+       "33"
+      ],
+      "a": 2,
+      "why": "ARR = 12% − 8% = 4% = 0.04. NNT = 1 ÷ 0.04 = 25 over 3 years. RRR is 33%, which is a common distractor.",
+      "cite": [
+       2
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "h": "Noninferiority trials",
+     "cite": [
+      8
+     ]
+    },
+    {
+     "ul": [
+      "Choose a margin (the largest loss of efficacy still acceptable) before the trial",
+      "The margin must be justified by the effect of the active control versus placebo",
+      "Noninferior if the upper bound of the CI for the difference is below the margin (for a harm outcome)",
+      "Analyse both ITT and per protocol; sloppy trials tend to look noninferior",
+      "A small treatment difference is not enough if the CI crosses the margin"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Interpreting a noninferiority result",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Difference (new − standard) with 95% CI"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Upper CI bound below the margin?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Noninferiority not shown",
+        "items": [
+         "Result may be inconclusive",
+         "Check power and margin"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Upper CI bound below zero?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "dx",
+        "t": "Noninferior, not superior",
+        "items": [
+         "Consider cost and safety"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "dx",
+        "t": "Superior as well",
+        "items": [
+         "Both ITT and per protocol agree"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       8
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A noninferiority trial sets a margin of 10 percentage points for treatment failure. The difference in failure (new − standard) is 3% with 95% CI −2% to +8%. What is the correct conclusion?",
+      "options": [
+       "The new drug is noninferior",
+       "The new drug is superior",
+       "The result is inconclusive because p > 0.05",
+       "The new drug is inferior"
+      ],
+      "a": 0,
+      "why": "The upper bound of the CI (8%) is below the margin (10%), so noninferiority is shown. The CI includes zero, so superiority is not shown.",
+      "cite": [
+       8
+      ]
+     },
+     "lv": [
+      "board",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reporting",
+   "title": "Reporting, registration and tools",
+   "blocks": [
+    {
+     "h": "CONSORT and registration",
+     "cite": [
+      1,
+      2,
+      18
+     ]
+    },
+    {
+     "ul": [
+      "**CONSORT:** guideline for reporting RCTs {1, 2}",
+      [
+       "Checklist of essential items",
+       "Participant flow diagram: enrolled, allocated, followed, analysed",
+       "Updated in 2025 {1}"
+      ],
+      "**Trial registration** before enrolment; compare registry and publication {18}",
+      "**Protocol and statistical plan** show what was prespecified",
+      "Extensions exist for noninferiority, cluster and other designs {8}"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Risk of bias, quality and certainty",
+     "cite": [
+      3,
+      6,
+      17
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Purpose",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "RoB 2",
+        "cells": [
+         "Risk of bias in an RCT by domain {3}",
+         "Domains: randomization process, deviations from intended interventions, missing outcome data, outcome measurement, selection of reported result; judgments low, some concerns, high"
+        ]
+       },
+       {
+        "label": "Jadad score",
+        "cells": [
+         "Quality of reporting, 0–5 {17}",
+         "Rates randomization, blinding and withdrawals; does not assess allocation concealment"
+        ]
+       },
+       {
+        "label": "GRADE",
+        "cells": [
+         "Certainty of evidence across studies {6}",
+         "RCTs start high; downgrade for bias, inconsistency, indirectness, imprecision, publication bias"
+        ]
+       }
+      ],
+      "label": "Tool",
+      "cite": [
+       3,
+       6,
+       17
+      ]
+     },
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "calc": {
+      "title": "Jadad score for a randomized trial report",
+      "items": [
+       {
+        "t": "Randomization",
+        "opts": [
+         [
+          "Not described as randomized",
+          0
+         ],
+         [
+          "Described as randomized, method not stated",
+          1
+         ],
+         [
+          "Randomized, appropriate method (e.g., computer-generated)",
+          2
+         ],
+         [
+          "Randomized, inappropriate method (e.g., alternation)",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Blinding",
+        "opts": [
+         [
+          "Not double-blind",
+          0
+         ],
+         [
+          "Described as double-blind, method not stated",
+          1
+         ],
+         [
+          "Double-blind, appropriate method (e.g., identical placebo)",
+          2
+         ],
+         [
+          "Double-blind, inappropriate method",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Withdrawals and dropouts described",
+        "p": 1
+       }
+      ],
+      "bands": [
+       {
+        "min": 0,
+        "max": 2,
+        "t": "Low-quality report",
+        "d": "Weak reporting of key methods; interpret with caution"
+       },
+       {
+        "min": 3,
+        "max": 5,
+        "t": "Higher-quality report",
+        "d": "Good reporting does not prove low bias: also assess concealment and analysis"
+       }
+      ],
+      "cite": [
+       17
+      ]
+     },
+     "lv": [
+      "res",
+      "intern"
+     ]
+    },
+    {
+     "ul": [
+      "The Jadad score rates what was reported, not how well the trial was done",
+      "Use RoB 2 for a more complete appraisal {3}"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "applying",
+   "title": "Applying results to patients",
+   "blocks": [
+    {
+     "h": "External validity checklist",
+     "cite": [
+      19
+     ]
+    },
+    {
+     "ul": [
+      "Are my patient's age, comorbidity and disease severity like the trial population?",
+      "Were the setting, dose and comparator appropriate to practice?",
+      "Were important outcomes measured (not only surrogates)?",
+      "Are the benefits worth the harms and costs for this patient?",
+      "What is my patient's baseline risk? Adjust the NNT {19}",
+      "How long is the benefit expected to last, and was follow-up long enough?",
+      "Were people like mine excluded (older adults, kidney disease, pregnancy)?",
+      "Does patient preference change the choice?"
+     ],
+     "lv": [
+      "res",
+      "intern"
+     ]
+    },
+    {
+     "h": "Sponsor and comparator issues"
+    },
+    {
+     "ul": [
+      "Industry sponsorship: check who designed, analysed and wrote the report",
+      "Check that the comparator dose was adequate; a low-dose comparator inflates the benefit",
+      "Placebo comparator may be unethical when effective therapy exists",
+      "Short trials may miss late harms; look for long-term follow-up and post-marketing data",
+      "Selective reporting of positive outcomes is common {18}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "==Always convert a relative result to an absolute one.== A 50% RRR is small if baseline risk is 1%."
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Quick appraisal at the point of need",
+   "blocks": [
+    {
+     "h": "Five minutes, five questions",
+     "cite": [
+      19
+     ]
+    },
+    {
+     "ul": [
+      "**Question:** what is the clinical question (patient, intervention, comparator, outcome)?",
+      "**Design:** randomized with concealed allocation and blinding?",
+      "**Outcome:** primary outcome clinical or surrogate; registered?",
+      "**Result:** absolute difference, CI and NNT",
+      "**Fit:** is my patient like those enrolled?"
+     ],
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Quick appraisal for a drug information call",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Clinician asks about a new trial"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Find the full paper and registry",
+        "items": [
+         "Abstract alone is not enough"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "RCT with sound methods?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Limit the advice",
+        "items": [
+         "Say what is uncertain",
+         "Offer to review later"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Clinical outcome, meaningful effect?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Surrogate or tiny benefit",
+        "items": [
+         "Compare with guideline"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Give an answer with numbers",
+        "items": [
+         "ARR, NNT, CI",
+         "Patient fit and harms"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "e",
+        "Yes"
+       ],
+       [
+        "e",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       19
+      ]
+     },
+     "lv": [
+      "oncall",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "==When you are rushed, do not rely on the abstract or press release.== Check the primary outcome, ARR and who was excluded before answering."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key evidence and controversies",
+   "blocks": [
+    {
+     "h": "Evidence on bias in trials",
+     "cite": [
+      5,
+      15,
+      18
+     ]
+    },
+    {
+     "ul": [
+      "**Empirical bias (Schulz 1995):** inadequate or unclear concealment and lack of blinding are linked with larger effects {5}",
+      "**Early stopping for benefit** tends to overestimate effects, especially with few events {15}",
+      "**Outcome reporting bias:** significant outcomes are more likely to be fully reported {18}",
+      "**Fragility:** many trials' significance rests on a few events {16}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies",
+     "cite": [
+      7,
+      8,
+      9,
+      13
+     ]
+    },
+    {
+     "ul": [
+      "Intention to treat versus per protocol for noninferiority {7, 8}",
+      "How to set noninferiority margins",
+      "Surrogates as endpoints for approval",
+      "Composite endpoints with unequal components {13}",
+      "Value of subgroup claims and post hoc analyses {9}",
+      "Pragmatic versus explanatory designs"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which feature of an RCT most directly protects against selection bias at enrolment?",
+      "options": [
+       "Double-blind placebo",
+       "Allocation concealment",
+       "Intention-to-treat analysis",
+       "Large sample size"
+      ],
+      "a": 1,
+      "why": "Concealment keeps the person enrolling participants from knowing the next assignment. Blinding and ITT address later biases. A large sample does not remove bias.",
+      "cite": [
+       4,
+       5
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "In a drug trial, 15% of participants randomized to the study drug stopped treatment and were excluded from the analysis. What is the main concern?",
+      "options": [
+       "Lack of power",
+       "Loss of randomization by excluding randomized patients, biasing the result",
+       "Placebo effect",
+       "Publication bias"
+      ],
+      "a": 1,
+      "why": "Excluding randomized participants who stopped treatment breaks the balance created by randomization. Intention-to-treat analysis keeps everyone in the group they were assigned.",
+      "cite": [
+       7
+      ]
+     },
+     "lv": [
+      "ck",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Protects against selection bias",
+        "Concealed allocation"
+       ],
+       [
+        "Protects against performance and detection bias",
+        "Blinding"
+       ],
+       [
+        "Primary analysis for superiority",
+        "Intention to treat"
+       ],
+       [
+        "ARR",
+        "CER − EER"
+       ],
+       [
+        "NNT",
+        "1 ÷ ARR"
+       ],
+       [
+        "RRR",
+        "1 − RR"
+       ],
+       [
+        "Ratio CI crossing 1",
+        "Not statistically significant"
+       ],
+       [
+        "Noninferior if",
+        "CI bound inside the margin"
+       ],
+       [
+        "Positive subgroup in a negative trial",
+        "Hypothesis-generating only"
+       ],
+       [
+        "Early stopping for benefit",
+        "May overestimate effect"
+       ],
+       [
+        "Composite outcome pitfall",
+        "Driven by the least important component"
+       ],
+       [
+        "Reporting standard for RCTs",
+        "CONSORT"
+       ],
+       [
+        "Risk of bias tool",
+        "RoB 2 (5 domains)"
+       ],
+       [
+        "Certainty of evidence",
+        "GRADE"
+       ]
+      ],
+      "cite": [
+       1,
+       3,
+       6,
+       7,
+       8,
+       15
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "==Randomization removes confounding on average; concealment prevents selection bias; blinding prevents performance and detection bias== {3, 4}",
+      "^^ITT keeps randomized groups intact; per-protocol can bias, but is needed alongside ITT in noninferiority^^ {7, 8}",
+      "NNT = 1 ÷ ARR; adjust to patient baseline risk",
+      "CI crossing 1 (ratio) or 0 (difference) means not significant",
+      "Noninferiority: CI bound versus prespecified margin {8}",
+      "Early stopping and subgroup claims inflate effects {11, 15}",
+      "CONSORT: reporting; RoB 2: bias domains; Jadad: reporting quality; GRADE: certainty {1, 3, 6, 17}",
+      "Surrogate and composite endpoints need scrutiny {13, 14}"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A pharmacist reviews an RCT where the sponsor reports a 40% relative risk reduction in events. Event rates are 0.5% versus 0.3%. What is the best interpretation?",
+      "options": [
+       "The NNT is 2.5, so the drug is highly effective",
+       "The ARR is 0.2%, NNT 500; the benefit is small in absolute terms",
+       "The result is not significant",
+       "The relative risk reduction is the best measure for decisions"
+      ],
+      "a": 1,
+      "why": "ARR = 0.5% − 0.3% = 0.2% (0.002), so NNT = 1 ÷ 0.002 = 500. RRR (40%) exaggerates the practical benefit when baseline risk is low.",
+      "cite": [
+       2
+      ]
+     },
+     "lv": [
+      "board",
+      "res"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Hopewell S, Chan AW, Collins GS, et al. CONSORT 2025 statement: updated guideline for reporting randomised trials. *BMJ*. 2025;389:e081123.",
+   "doi": "10.1136/bmj-2024-081123",
+   "title": "CONSORT 2025",
+   "source": "BMJ · 2025"
+  },
+  {
+   "text": "Schulz KF, Altman DG, Moher D; CONSORT Group. CONSORT 2010 statement: updated guidelines for reporting parallel group randomised trials. *BMJ*. 2010;340:c332.",
+   "doi": "10.1136/bmj.c332",
+   "title": "CONSORT 2010",
+   "source": "BMJ · 2010"
+  },
+  {
+   "text": "Sterne JAC, Savović J, Page MJ, et al. RoB 2: a revised tool for assessing risk of bias in randomised trials. *BMJ*. 2019;366:l4898.",
+   "doi": "10.1136/bmj.l4898",
+   "title": "RoB 2",
+   "source": "BMJ · 2019"
+  },
+  {
+   "text": "Schulz KF, Grimes DA. Allocation concealment in randomised trials: defending against deciphering. *Lancet*. 2002;359(9306):614–618.",
+   "doi": "10.1016/S0140-6736(02)07750-4",
+   "title": "Allocation concealment",
+   "source": "Lancet · 2002"
+  },
+  {
+   "text": "Schulz KF, Chalmers I, Hayes RJ, Altman DG. Empirical evidence of bias: dimensions of methodological quality associated with estimates of treatment effects in controlled trials. *JAMA*. 1995;273(5):408–412.",
+   "doi": "10.1001/jama.1995.03520290060030",
+   "title": "Empirical evidence of bias",
+   "source": "JAMA · 1995"
+  },
+  {
+   "text": "Guyatt GH, Oxman AD, Vist GE, et al. GRADE: an emerging consensus on rating quality of evidence and strength of recommendations. *BMJ*. 2008;336(7650):924–926.",
+   "doi": "10.1136/bmj.39489.470347.AD",
+   "title": "GRADE",
+   "source": "BMJ · 2008"
+  },
+  {
+   "text": "Hernán MA, Hernández-Díaz S. Beyond the intention-to-treat in comparative effectiveness research. *Clin Trials*. 2012;9(1):48–55.",
+   "doi": "10.1177/1740774511420743",
+   "title": "Beyond intention to treat",
+   "source": "Clin Trials · 2012"
+  },
+  {
+   "text": "Piaggio G, Elbourne DR, Pocock SJ, Evans SJ, Altman DG; CONSORT Group. Reporting of noninferiority and equivalence randomized trials: extension of the CONSORT 2010 statement. *JAMA*. 2012;308(24):2594–2604.",
+   "doi": "10.1001/jama.2012.87802",
+   "title": "Noninferiority reporting",
+   "source": "JAMA · 2012"
+  },
+  {
+   "text": "Pocock SJ, Stone GW. The primary outcome fails: what next? *N Engl J Med*. 2016;375(9):861–870.",
+   "doi": "10.1056/NEJMra1510064",
+   "title": "Primary outcome fails",
+   "source": "N Engl J Med · 2016"
+  },
+  {
+   "text": "Pocock SJ, Stone GW. The primary outcome is positive: is that good enough? *N Engl J Med*. 2016;375(10):971–979.",
+   "doi": "10.1056/NEJMra1601511",
+   "title": "Primary outcome is positive",
+   "source": "N Engl J Med · 2016"
+  },
+  {
+   "text": "Sun X, Briel M, Busse JW, et al. Credibility of claims of subgroup effects in randomised controlled trials: systematic review. *BMJ*. 2012;344:e1553.",
+   "doi": "10.1136/bmj.e1553",
+   "title": "Subgroup credibility",
+   "source": "BMJ · 2012"
+  },
+  {
+   "text": "Wang R, Lagakos SW, Ware JH, Hunter DJ, Drazen JM. Statistics in medicine: reporting of subgroup analyses in clinical trials. *N Engl J Med*. 2007;357(21):2189–2194.",
+   "doi": "10.1056/NEJMsr077003",
+   "title": "Subgroup reporting",
+   "source": "N Engl J Med · 2007"
+  },
+  {
+   "text": "Ferreira-González I, Busse JW, Heels-Ansdell D, et al. Problems with use of composite end points in cardiovascular trials: systematic review of randomised controlled trials. *BMJ*. 2007;334(7597):786.",
+   "doi": "10.1136/bmj.39136.682083.AE",
+   "title": "Composite end points",
+   "source": "BMJ · 2007"
+  },
+  {
+   "text": "Montori VM, Permanyer-Miralda G, Ferreira-González I, et al. Validity of composite end points in clinical trials. *BMJ*. 2005;330(7491):594–596.",
+   "doi": "10.1136/bmj.330.7491.594",
+   "title": "Validity of composite end points",
+   "source": "BMJ · 2005"
+  },
+  {
+   "text": "Bassler D, Briel M, Montori VM, et al. Stopping randomized trials early for benefit and estimation of treatment effects: systematic review and meta-regression analysis. *JAMA*. 2010;303(12):1180–1187.",
+   "doi": "10.1001/jama.2010.310",
+   "title": "Stopping trials early",
+   "source": "JAMA · 2010"
+  },
+  {
+   "text": "Walsh M, Srinathan SK, McAuley DF, et al. The statistical significance of randomized controlled trial results is frequently fragile: a case for a fragility index. *J Clin Epidemiol*. 2014;67(6):622–628.",
+   "doi": "10.1016/j.jclinepi.2013.10.019",
+   "title": "Fragility index",
+   "source": "J Clin Epidemiol · 2014"
+  },
+  {
+   "text": "Jadad AR, Moore RA, Carroll D, et al. Assessing the quality of reports of randomized clinical trials: is blinding necessary? *Control Clin Trials*. 1996;17(1):1–12.",
+   "doi": "10.1016/0197-2456(95)00134-4",
+   "title": "Jadad score",
+   "source": "Control Clin Trials · 1996"
+  },
+  {
+   "text": "Dwan K, Altman DG, Arnaiz JA, et al. Systematic review of the empirical evidence of study publication bias and outcome reporting bias. *PLoS One*. 2008;3(8):e3081.",
+   "doi": "10.1371/journal.pone.0003081",
+   "title": "Publication and outcome reporting bias",
+   "source": "PLoS One · 2008"
+  },
+  {
+   "text": "Guyatt GH, Sackett DL, Cook DJ. Users' guides to the medical literature. II. How to use an article about therapy or prevention. A. Are the results of the study valid? *JAMA*. 1993;270(21):2598–2601.",
+   "doi": "10.1001/jama.1993.03510210084032",
+   "title": "Users' guides: therapy",
+   "source": "JAMA · 1993"
+  }
+ ],
+ "glossary": {
+  "randomized controlled trial": [
+   "Randomized controlled trial",
+   "Study in which participants are randomly assigned to an intervention or comparator.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "randomization": [
+   "Randomization",
+   "Chance-based assignment that balances known and unknown factors between groups on average.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "allocation concealment": [
+   "Allocation concealment",
+   "Keeping the next assignment hidden from those enrolling participants.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "blinding": [
+   "Blinding",
+   "Masking participants, clinicians, assessors or analysts to the assigned treatment.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "intention to treat": [
+   "Intention-to-treat analysis",
+   "Analysis of all participants in the groups to which they were randomized.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "per protocol": [
+   "Per-protocol analysis",
+   "Analysis limited to participants who followed the protocol.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "confidence interval": [
+   "Confidence interval",
+   "Range of values compatible with the data at a stated confidence level, usually 95%.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "absolute risk reduction": [
+   "Absolute risk reduction",
+   "Control event rate minus treatment event rate.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "relative risk reduction": [
+   "Relative risk reduction",
+   "1 minus the relative risk; ARR divided by the control event rate.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "nnt": [
+   "Number needed to treat",
+   "Number of patients to treat for one extra good outcome; 1 divided by ARR.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "hazard ratio": [
+   "Hazard ratio",
+   "Relative rate of events over time between groups.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "noninferiority trial": [
+   "Noninferiority trial",
+   "Trial testing whether a new treatment is not worse than a comparator by more than a margin.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "surrogate outcome": [
+   "Surrogate outcome",
+   "Laboratory or physiological marker used in place of a clinical outcome.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "composite outcome": [
+   "Composite outcome",
+   "Several events combined into one outcome.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "consort": [
+   "CONSORT",
+   "Reporting guideline for randomized trials, with a checklist and flow diagram.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "rob 2": [
+   "RoB 2",
+   "Cochrane tool for assessing risk of bias in randomized trials.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "grade": [
+   "GRADE",
+   "Framework rating certainty of evidence and strength of recommendations.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "fragility index": [
+   "Fragility index",
+   "Number of events that would need to change to lose statistical significance.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "outcome switching": [
+   "Outcome switching",
+   "Changing the primary outcome after the trial starts, differing from the registered plan.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "medical evidence": [
+   "Interpreting medical evidence",
+   "Companion page on study designs, bias and appraisal.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "statistics": [
+   "Statistical analysis of data",
+   "Companion page on inference and tests.",
+   "Pharmacy › Drug information and literature evaluation"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

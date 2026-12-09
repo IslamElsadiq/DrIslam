@@ -1,0 +1,455 @@
+{
+ "title": "Hemophagocytic lymphohistiocytosis",
+ "category": ["Internal medicine", "Hematology and oncology"],
+ "aliases": ["HLH", "HPS", "hemophagocytic syndrome", "MAS", "macrophage activation syndrome", "FHL", "haemophagocytic"],
+ "updated": "2026-12-07",
+ "sections": [
+  {"id": "summary", "title": "Summary", "blocks": [
+   {"p": "Hemophagocytic lymphohistiocytosis (HLH) is a life-threatening hyperinflammatory syndrome. ==Cytotoxic T cells and NK cells fail to switch off the immune response, and macrophages and cytokines run out of control.== {1, 8}"},
+   {"p": "It is either genetic (primary, mostly in infants) or triggered in adults and children by infection, cancer, autoimmune disease or immunotherapy (secondary). Untreated, it causes multi-organ failure and death within weeks. {1, 4}"},
+   {"p": "Think of it in anyone with ==persistent fever, cytopenias, big spleen, and a very high ferritin==. Diagnosis uses the [[HLH-2004]] criteria or the [[HScore]]; a marrow biopsy showing hemophagocytosis supports the diagnosis but is neither needed nor sufficient. {1, 5}"},
+   {"p": "Treatment is urgent: ==dexamethasone and etoposide (HLH-94 protocol), treat the trigger, support the organs==. [[Emapalumab]] or ruxolitinib are used for refractory disease and [[stem cell transplantation|hematopoietic stem cell transplantation]] cures primary HLH. {2, 3, 4, 6}"},
+   {"mindmap": {"root": "HLH", "nodes": [
+    {"t": "Definitions", "s": "definitions", "c": ["Primary vs secondary", "MAS in rheumatic disease"]},
+    {"t": "Causes", "s": "etiology", "c": ["Infection (EBV, CMV)", "Lymphoma and leukemia", "Autoimmune, drugs, CAR-T"]},
+    {"t": "Pathophysiology", "s": "pathophysiology", "c": ["Defective cytotoxicity", "Interferon-gamma storm"]},
+    {"t": "Clinical features", "s": "clinical", "c": ["Persistent fever", "Splenomegaly, cytopenias"]},
+    {"t": "Diagnostics", "s": "diagnostics", "c": ["HLH-2004 criteria", "HScore", "Ferritin, sCD25"]},
+    {"t": "Management", "s": "management", "c": ["Dexamethasone + etoposide", "Treat the trigger", "Emapalumab, HSCT"]},
+    {"t": "Emergency and ICU", "s": "acute", "c": ["Do not wait for confirmation", "Support, cultures, call hematology"]},
+    {"t": "Prognosis", "s": "prognosis", "c": ["High early mortality", "Worst with malignancy"]}
+   ]}}
+  ]},
+  {"id": "definitions", "title": "Definitions", "blocks": [
+   {"ul": [
+    "**Hemophagocytic lymphohistiocytosis (HLH):** a syndrome of excessive immune activation with fever, cytopenias, organ infiltration and a high ferritin {1}",
+    ["It is a clinical syndrome, not a single disease", "Several different triggers lead to the same cytokine storm"],
+    "**Primary (familial) HLH:** inherited defect of lymphocyte cytotoxicity {8, 11}",
+    ["Autosomal recessive: perforin (PRF1), UNC13D, STX11, STXBP2", "Immune-deficiency syndromes with albinism: Griscelli type 2 (RAB27A), Chediak-Higashi (LYST), Hermansky-Pudlak type 2 (AP3B1)", "X-linked: XLP1 (SH2D1A) and XLP2 (XIAP)", "Usually presents under 1 year of age but can appear in adults"],
+    "**Secondary (acquired) HLH:** no classic genetic defect, a trigger drives it {4, 8}",
+    ["Infection, malignancy, autoimmune disease, drugs, transplant"],
+    "**Macrophage activation syndrome (MAS):** HLH in rheumatic disease {12}",
+    ["Classically systemic JIA, adult-onset [[adult-onset Still disease|still disease]], SLE, Kawasaki disease"],
+    "**Hemophagocytosis:** macrophages engulf blood cells in marrow, spleen or nodes",
+    ["Helps the diagnosis but can be absent early", "Also seen in sepsis, transfusion and hemolysis without HLH"]
+   ]}
+  ]},
+  {"id": "epidemiology", "title": "Epidemiology", "blocks": [
+   {"ul": [
+    "**Primary HLH:** about 1 case per million children per year in Sweden {1}",
+    ["Probably under-diagnosed"],
+    "**Secondary HLH:** more common than primary, mostly in adults {8}",
+    ["Malignancy (especially lymphoma) is the most frequent adult trigger", "Infection is the most frequent trigger in children and in many regions"],
+    "**Age:** primary HLH peaks in infancy; adult cases are often older with comorbid disease",
+    "**Rising recognition:** ICU patients, checkpoint inhibitors and CAR-T cell therapy {10}"
+   ]}
+  ]},
+  {"id": "etiology", "title": "Causes and triggers", "blocks": [
+   {"h": "Genetic causes", "cite": [8, 11]},
+   {"table": {"title": "Genetic HLH", "label": "Disorder", "cols": ["Gene", "Defect", "Clue"], "rows": [
+    {"label": "FHL2", "cells": ["PRF1", "Perforin: pore-forming protein", "Absent perforin on flow cytometry"]},
+    {"label": "FHL3", "cells": ["UNC13D", "Granule priming (Munc13-4)", "Normal perforin, low CD107a degranulation"]},
+    {"label": "FHL4", "cells": ["STX11", "Syntaxin 11, granule fusion", "Often milder, relapsing"]},
+    {"label": "FHL5", "cells": ["STXBP2", "Munc18-2, granule fusion", "Can also cause diarrhea"]},
+    {"label": "Griscelli type 2", "cells": ["RAB27A", "Granule docking", "Partial albinism, silvery hair"]},
+    {"label": "Chediak-Higashi", "cells": ["LYST", "Lysosomal trafficking", "Oculocutaneous albinism, giant granules, neuropathy"]},
+    {"label": "XLP1", "cells": ["SH2D1A (SAP)", "Signaling in T and NK cells", "Boys, fulminant EBV infection, lymphoma"]},
+    {"label": "XLP2", "cells": ["XIAP", "Apoptosis inhibitor", "Boys, EBV HLH, inflammatory bowel disease"]}
+   ]}},
+   {"h": "Acquired triggers"},
+   {"ul": [
+    "**Infection**",
+    ["Epstein-Barr virus (most common viral trigger)", "Cytomegalovirus, HIV, parvovirus, influenza, adenovirus", "Visceral leishmaniasis, tuberculosis, histoplasmosis, bacterial sepsis", "Severe SARS-CoV-2 can produce an HLH-like state"],
+    "**Malignancy**",
+    ["Lymphoma, especially T-cell and NK-cell lymphoma", "Acute leukemia, myeloma", "Can be the first sign of the cancer, or follow chemotherapy"],
+    "**Autoimmune and autoinflammatory (MAS)**",
+    ["Systemic JIA and adult-onset Still disease", "SLE", "Kawasaki disease, dermatomyositis"],
+    "**Immunotherapy**",
+    ["CAR-T cell therapy (immune effector cell-associated HLH-like syndrome)", "Immune checkpoint inhibitors, bispecific antibodies"],
+    "**Other**",
+    ["Solid organ and stem cell transplant", "Pregnancy", "Some drugs (rarely)"],
+    "**Immunosuppression:** raises the chance that a trigger causes HLH {5}"
+   ]},
+   {"pearl": {"kind": "clinical", "text": "A triggered adult with HLH always has two tasks: ==control the cytokine storm and find the trigger==. Lymphoma is the trigger you cannot afford to miss, so look repeatedly (PET-CT, repeat biopsies) if the first search is negative. {4}"}}
+  ]},
+  {"id": "pathophysiology", "title": "Pathophysiology", "blocks": [
+   {"h": "Normal immune termination", "cite": [8]},
+   {"ul": [
+    "Cytotoxic T cells and NK cells kill infected or malignant cells",
+    ["They release perforin and granzymes through a lytic granule", "Perforin forms pores in the target cell membrane"],
+    "Killing removes antigen and ends antigen presentation",
+    "Activated T cells are also removed by their own cytotoxic cells"
+   ], "lv": ["s1"]},
+   {"h": "What goes wrong", "cite": [8, 11]},
+   {"ul": [
+    "Cytotoxicity fails (genetic defect, or overwhelmed in secondary HLH)",
+    ["The target is not cleared, so antigen stimulation continues", "Activated T cells are not eliminated"],
+    "T cells keep producing ==interferon-gamma==",
+    "Interferon-gamma activates macrophages",
+    ["Macrophages release IL-1, IL-6, IL-18, TNF and ferritin", "Macrophages engulf blood cells (hemophagocytosis)"],
+    "Result: a self-amplifying cytokine storm"
+   ], "lv": ["s1"]},
+   {"h": "How the lab and clinical picture follow", "cite": [1, 8]},
+   {"ul": [
+    "**Fever:** IL-1, IL-6 and TNF",
+    "**Cytopenias:** cytokine suppression of marrow, hemophagocytosis, consumption in the spleen",
+    "**Very high ferritin:** macrophage release",
+    "**High soluble CD25 (sIL-2R):** shed from activated T cells",
+    "**Low fibrinogen:** macrophage plasminogen activator and consumption",
+    "**High triglycerides:** TNF inhibits lipoprotein lipase",
+    "**Liver injury and coagulopathy:** infiltration and cytokine damage",
+    "**Low or absent NK function:** the underlying defect in primary HLH"
+   ]},
+   {"figure": {"svg": "<svg viewBox=\"0 0 560 250\" width=\"560\" role=\"img\" aria-label=\"HLH cytokine loop\"><g font-family=\"sans-serif\" font-size=\"13\" fill=\"currentColor\"><rect x=\"20\" y=\"100\" width=\"140\" height=\"50\" rx=\"8\" fill=\"#ea580c\" fill-opacity=\".18\" stroke=\"#ea580c\" data-tip=\"**Trigger or gene defect:** infection, cancer, autoimmune disease or an inherited defect of cytotoxicity. Antigen is not cleared.\"/><text x=\"90\" y=\"120\" text-anchor=\"middle\">Trigger or</text><text x=\"90\" y=\"138\" text-anchor=\"middle\">cytotoxic defect</text><rect x=\"210\" y=\"20\" width=\"140\" height=\"50\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\".18\" stroke=\"#2563eb\" data-tip=\"**T and NK cells:** keep being stimulated and are not removed. They release interferon-gamma.\"/><text x=\"280\" y=\"40\" text-anchor=\"middle\">T and NK cells</text><text x=\"280\" y=\"58\" text-anchor=\"middle\">IFN-gamma</text><rect x=\"210\" y=\"180\" width=\"140\" height=\"50\" rx=\"8\" fill=\"#7c3aed\" fill-opacity=\".18\" stroke=\"#7c3aed\" data-tip=\"**Macrophages:** activated by interferon-gamma. They release IL-1, IL-6, IL-18, TNF and ferritin, and engulf blood cells.\"/><text x=\"280\" y=\"200\" text-anchor=\"middle\">Macrophages</text><text x=\"280\" y=\"218\" text-anchor=\"middle\">IL-6, IL-18, ferritin</text><rect x=\"400\" y=\"100\" width=\"140\" height=\"50\" rx=\"8\" fill=\"#dc2626\" fill-opacity=\".18\" stroke=\"#dc2626\" data-tip=\"**Clinical picture:** fever, cytopenias, hepatosplenomegaly, coagulopathy, liver and neurologic injury, multi-organ failure.\"/><text x=\"470\" y=\"120\" text-anchor=\"middle\">Fever, cytopenias</text><text x=\"470\" y=\"138\" text-anchor=\"middle\">organ failure</text><g stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\"><path d=\"M160 112 L210 60\"/><path d=\"M280 70 L280 180\"/><path d=\"M210 205 C150 200 140 170 130 150\" stroke-dasharray=\"4 3\"/><path d=\"M350 50 L430 100\"/><path d=\"M350 205 L430 150\"/></g></g></svg>", "caption": "The loop: failed clearance keeps T cells active, interferon-gamma activates macrophages, cytokines feed back.", "credit": "Original DrKard diagram", "hint": "Hover or tap a box."}}
+  ]},
+  {"id": "clinical", "title": "Clinical features", "blocks": [
+   {"ul": [
+    "**General**",
+    ["Persistent high fever (almost always)", "Fatigue, malaise", "Weight loss in subacute cases"],
+    "**Examination**",
+    ["Splenomegaly", "Hepatomegaly", "Lymphadenopathy", "Rash, jaundice, edema", "Bleeding or bruising"],
+    "**Neurologic (up to a large minority, especially children)**",
+    ["Seizures", "Irritability or altered consciousness", "Meningism, cranial nerve palsies, ataxia"],
+    "**Respiratory and others**",
+    ["Cough, ARDS-like picture", "Acute liver failure", "Renal failure, capillary leak", "Hypotension and shock"]
+   ]},
+   {"h": "Laboratory pattern", "cite": [1, 4]},
+   {"ul": [
+    "**Cytopenias:** anemia, thrombocytopenia, neutropenia (often 2 or 3 lineages)",
+    "**Ferritin:** very high, often thousands of µg/L",
+    "**Triglycerides:** high; **fibrinogen:** low (fall in ESR from low fibrinogen)",
+    "**Liver tests:** high AST, ALT, LDH, bilirubin; low albumin",
+    "**Coagulation:** prolonged PT/aPTT, high D-dimer",
+    "**Sodium:** low",
+    "**CSF (if neurologic):** pleocytosis and high protein"
+   ]},
+   {"pearl": {"kind": "student", "text": "Fever + big spleen + falling counts + ferritin in the thousands = ==think HLH==. A normal ferritin makes HLH unlikely."}},
+   {"pearl": {"kind": "clinical", "text": "==Ferritin rising by the day matters more than one value.== Ferritin above 10,000 µg/L in a child is highly suggestive; adults with sepsis, liver failure or Still disease can also reach thousands, so use the whole picture. {4, 5}"}}
+  ]},
+  {"id": "subtypes", "title": "Special forms", "blocks": [
+   {"ul": [
+    "**Macrophage activation syndrome (MAS)** {12}",
+    ["Occurs in systemic JIA, adult Still disease, SLE", "Clue: ferritin rises while ESR and platelets fall", "Treated with high-dose steroids, anakinra, ciclosporin; etoposide only if refractory"],
+    "**EBV-associated HLH**",
+    ["Rituximab can help by removing infected B cells", "Check for XLP in boys and for lymphoma"],
+    "**Malignancy-associated HLH**",
+    ["Treat the lymphoma, as that is the driver", "Etoposide may be given before chemotherapy to gain control"],
+    "**Immune effector cell-associated HLH-like syndrome (CAR-T)**",
+    ["Late and ferritin-high after cytokine release syndrome", "Steroids, anakinra; treatment per local protocol"],
+    "**Infection-associated HLH (leishmaniasis, TB, histoplasmosis)**",
+    ["Antimicrobial therapy is the key treatment"],
+    "**Adult-onset primary HLH**",
+    ["Partial gene defects can present late; consider testing"]
+   ]}
+  ]},
+  {"id": "diagnostics", "title": "Diagnostics", "blocks": [
+   {"h": "HLH-2004 diagnostic criteria", "cite": [1]},
+   {"ul": [
+    "**Either**",
+    ["A molecular diagnosis consistent with HLH (for example biallelic PRF1, UNC13D, STX11, STXBP2, RAB27A, SH2D1A or XIAP mutations)"],
+    "**Or at least 5 of 8:**",
+    ["Fever ≥ 38.5 °C", "Splenomegaly", "Cytopenias in ≥ 2 of 3 lineages (Hb < 9 g/dL, platelets < 100 × 10⁹/L, neutrophils < 1.0 × 10⁹/L)", "Hypertriglyceridemia (fasting ≥ 265 mg/dL, 3.0 mmol/L) and/or hypofibrinogenemia (≤ 150 mg/dL, 1.5 g/L)", "Hemophagocytosis in marrow, spleen, lymph node or liver", "Low or absent NK-cell activity", "Ferritin ≥ 500 µg/L", "Soluble CD25 (sIL-2R) ≥ 2400 U/mL"]
+   ]},
+   {"calc": {"title": "HLH-2004 criteria (count)", "cite": [1], "items": [
+    {"t": "Fever ≥ 38.5 °C", "p": 1},
+    {"t": "Splenomegaly", "p": 1},
+    {"t": "Cytopenias in ≥ 2 lineages (Hb < 9 g/dL, platelets < 100, neutrophils < 1.0)", "p": 1},
+    {"t": "Triglycerides ≥ 3.0 mmol/L (fasting) and/or fibrinogen ≤ 1.5 g/L", "p": 1},
+    {"t": "Hemophagocytosis in marrow, spleen, node or liver", "p": 1},
+    {"t": "Low or absent NK-cell activity", "p": 1},
+    {"t": "Ferritin ≥ 500 µg/L", "p": 1},
+    {"t": "Soluble CD25 ≥ 2400 U/mL", "p": 1}
+   ], "bands": [
+    {"max": 4, "t": "Criteria not met (fewer than 5 of 8)", "d": "HLH is not excluded: criteria were made for children and tests (sCD25, NK function) may be pending. Repeat labs daily if still suspicious. A molecular diagnosis alone also qualifies."},
+    {"min": 5, "t": "HLH-2004 criteria met", "d": "Diagnosis of HLH. Start treatment, look for the trigger, and discuss with hematology today."}
+   ]}},
+   {"h": "HScore for reactive hemophagocytic syndrome", "cite": [5]},
+   {"p": "Made for adults and validated against expert diagnosis. It gives a probability and does not need NK function or sCD25. Use it for a quick bedside estimate. {5}"},
+   {"calc": {"title": "HScore", "cite": [5], "items": [
+    {"group": "History"},
+    {"t": "Known underlying immunosuppression (HIV, long-term immunosuppressive therapy)", "p": 18},
+    {"group": "Examination"},
+    {"t": "Highest temperature", "opts": [["< 38.4 °C", 0], ["38.4–39.4 °C", 33], ["> 39.4 °C", 49]]},
+    {"t": "Organomegaly", "opts": [["None", 0], ["Hepatomegaly or splenomegaly", 23], ["Hepatomegaly and splenomegaly", 38]]},
+    {"group": "Laboratory"},
+    {"t": "Cytopenias (Hb ≤ 9.2 g/dL, WBC ≤ 5 × 10⁹/L, platelets ≤ 110 × 10⁹/L)", "opts": [["One lineage", 0], ["Two lineages", 24], ["Three lineages", 34]]},
+    {"t": "Ferritin", "opts": [["< 2000 µg/L", 0], ["2000–6000 µg/L", 35], ["> 6000 µg/L", 50]]},
+    {"t": "Triglycerides", "opts": [["< 1.5 mmol/L", 0], ["1.5–4 mmol/L", 44], ["> 4 mmol/L", 64]]},
+    {"t": "Fibrinogen", "opts": [["> 2.5 g/L", 0], ["≤ 2.5 g/L", 30]]},
+    {"t": "AST ≥ 30 U/L", "p": 19},
+    {"t": "Hemophagocytosis on bone marrow aspirate", "p": 35}
+   ], "bands": [
+    {"max": 168, "t": "Below the 169 cut-off", "d": "HLH less likely but not excluded; the score rises as labs evolve. Recalculate if the patient worsens."},
+    {"min": 169, "t": "At or above 169: HLH likely", "d": "Cut-off 169 had sensitivity 93% and specificity 86% in the derivation study. Proceed to confirmation and early treatment."}
+   ]}},
+   {"h": "Diagnostic approach", "cite": [1, 4, 5]},
+   {"flow": {"title": "Diagnosing suspected HLH", "cite": [1, 4, 5], "cols": 3, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "Fever, cytopenias, big spleen", "items": ["Ferritin high"]},
+    {"id": "b", "r": 2, "c": 2, "k": "test", "t": "First-line tests", "items": ["CBC and smear, ferritin", "Triglycerides, fibrinogen", "LFTs, LDH, coagulation"]},
+    {"id": "c", "r": 2, "c": 3, "k": "test", "t": "Second-line tests", "items": ["sCD25, NK function, CD107a", "Perforin, SAP, XIAP flow", "Marrow aspirate and biopsy"]},
+    {"id": "d", "r": 3, "c": 2, "t": "HScore ≥ 169 or HLH-2004 ≥ 5?", "items": ["Use the calculators below"]},
+    {"id": "e", "r": 4, "c": 1, "k": "ok", "t": "HLH unlikely", "items": ["Sepsis, liver disease", "Still disease, lymphoma", "Repeat if worsening"]},
+    {"id": "f", "r": 4, "c": 3, "k": "dx", "t": "HLH diagnosed", "items": ["Start treatment now"]},
+    {"id": "g", "r": 5, "c": 3, "k": "test", "t": "Find the trigger", "items": ["Viral PCRs, cultures", "CT or PET-CT", "Lymph node or marrow biopsy", "Genetics if young or familial"]}
+   ], "edges": [["a", "b"], ["b", "c", "Also send"], ["b", "d"], ["d", "e", "No"], ["d", "f", "Yes"], ["f", "g"]], "caption": "Do not delay treatment of a sick patient to wait for sCD25, NK function or genetics."}},
+   {"h": "Investigations to order", "cite": [4, 10]},
+   {"ul": [
+    "**Blood**",
+    ["CBC with differential and blood film", "Ferritin (repeat every 1 to 2 days)", "Triglycerides, fibrinogen, D-dimer, PT, aPTT", "AST, ALT, bilirubin, LDH, albumin, creatinine, sodium"],
+    "**Immune tests**",
+    ["Soluble CD25 (sIL-2R)", "NK-cell function and CD107a degranulation", "Perforin, SAP and XIAP by flow cytometry", "Genetic panel if primary HLH is possible", "CXCL9 or IFN-gamma level where available"],
+    "**Trigger search**",
+    ["Blood cultures", "EBV and CMV PCR, HIV, hepatitis, parvovirus", "Leishmania serology or PCR, TB and fungal studies where relevant", "ANA, dsDNA, complement if autoimmune disease suspected"],
+    "**Imaging and tissue**",
+    ["CT chest, abdomen, pelvis or PET-CT for lymphoma", "Bone marrow aspirate and biopsy", "Biopsy of any suspicious node or mass", "Brain MRI and lumbar puncture if neurologic symptoms"]
+   ], "lv": ["intern", "res"]},
+   {"pearl": {"kind": "clinical", "text": "A negative marrow does not exclude HLH. ==Hemophagocytosis is neither sensitive nor specific==; treat on the whole picture. {1, 4}"}},
+   {"mcq": {"q": "A 54-year-old man has 10 days of fever 39.5 °C, splenomegaly, Hb 8.4 g/dL, platelets 62 and neutrophils 0.9 × 10⁹/L. Ferritin is 18,000 µg/L, triglycerides 5.1 mmol/L and fibrinogen 1.1 g/L. Cultures are negative. What is the most likely diagnosis?", "options": ["Hemophagocytic lymphohistiocytosis", "Aplastic anemia", "Autoimmune hemolytic anemia", "Iron deficiency anemia", "Acute leukemia only"], "a": 0, "why": "Fever, splenomegaly, two or more cytopenias, high triglycerides, low fibrinogen and a markedly raised ferritin meet at least 5 HLH-2004 criteria, and the HScore is far above 169. Aplastic anemia has no fever or splenomegaly and a low ferritin trend is not seen; hemolysis does not give this ferritin and coagulation pattern.", "cite": [1, 5]}, "lv": ["ck", "intern"]}
+  ]},
+  {"id": "differential", "title": "Differential diagnosis", "blocks": [
+   {"table": {"title": "Differential of HLH", "label": "Condition", "cols": ["Overlap", "Helps to separate"], "rows": [
+    {"label": "Sepsis and septic shock", "cells": ["Fever, cytopenias, high ferritin, DIC", "Positive cultures; ferritin usually lower; HLH can coexist"]},
+    {"label": "Lymphoma or leukemia", "cells": ["Fever, cytopenias, high LDH", "Biopsy; may also be the HLH trigger"]},
+    {"label": "Adult-onset Still disease", "cells": ["Very high ferritin, fever, rash", "Evanescent rash, arthritis; MAS is the HLH-like complication"]},
+    {"label": "Acute liver failure", "cells": ["High ferritin, coagulopathy", "Liver injury dominates, no cytopenias early"]},
+    {"label": "TTP or DIC", "cells": ["Cytopenias, organ injury", "Schistocytes, ADAMTS13; see [[thrombotic thrombocytopenic purpura]]"]},
+    {"label": "Aplastic anemia", "cells": ["Pancytopenia", "No fever or organomegaly; low ferritin trend; see [[aplastic anemia]]"]},
+    {"label": "Catastrophic antiphospholipid syndrome", "cells": ["Multi-organ failure, cytopenia", "Thrombosis, antiphospholipid antibodies"]},
+    {"label": "Hemochromatosis, transfusion overload", "cells": ["High ferritin", "No fever, normal cytokine pattern"]}
+   ]}}
+  ]},
+  {"id": "management", "title": "Management", "blocks": [
+   {"h": "Principles", "cite": [1, 4, 7]},
+   {"ul": [
+    "Treat early; do not wait for all confirmatory tests in a deteriorating patient",
+    "Control the cytokine storm (steroid, etoposide, IL-1 or IFN-gamma targeted therapy)",
+    "Treat the trigger (antimicrobial, rituximab for EBV, chemotherapy for lymphoma)",
+    "Support organs and prevent infection",
+    "Primary HLH, relapse or persistent disease → hematopoietic stem cell transplantation"
+   ]},
+   {"flow": {"title": "Treating HLH", "cite": [1, 3, 4, 6], "cols": 3, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "HLH confirmed or strongly suspected"},
+    {"id": "b", "r": 2, "c": 2, "t": "Primary, severe or CNS disease?"},
+    {"id": "c", "r": 3, "c": 1, "k": "tx", "t": "Trigger-directed therapy", "items": ["Treat trigger (antimicrobial, rituximab)", "Dexamethasone ± IVIG", "Anakinra in MAS"]},
+    {"id": "d", "r": 3, "c": 3, "k": "tx", "t": "HLH-94 backbone", "items": ["Dexamethasone + etoposide", "Intrathecal MTX if CNS", "Adults: dose per local protocol"]},
+    {"id": "e", "r": 4, "c": 2, "t": "Response at 1 to 2 weeks?", "items": ["Fever, ferritin, counts"]},
+    {"id": "f", "r": 5, "c": 1, "k": "ok", "t": "Responding", "items": ["Taper steroids", "Control trigger", "Monitor ferritin"]},
+    {"id": "g", "r": 5, "c": 3, "k": "tx", "t": "Refractory", "items": ["Emapalumab", "Ruxolitinib", "Alemtuzumab or salvage"]},
+    {"id": "h", "r": 6, "c": 3, "k": "tx", "t": "HSCT", "items": ["Primary HLH", "Relapse or persistent disease"]}
+   ], "edges": [["a", "b"], ["b", "c", "No"], ["b", "d", "Yes"], ["c", "e"], ["d", "e"], ["e", "f", "Yes"], ["e", "g", "No"], ["g", "h"]], "caption": "Adults with secondary HLH often start with steroids and the trigger therapy and add etoposide early if they worsen. Decide with hematology."}},
+   {"h": "HLH-94 and HLH-2004 protocol (children, adapted in adults)", "cite": [1, 2, 3]},
+   {"ul": [
+    "**Etoposide:** 150 mg/m² IV twice weekly for 2 weeks, then weekly (weeks 3 to 8)",
+    ["Reduce dose in older, frail or organ-failure adults (per local protocol) {4}", "Avoid or adjust in severe renal or hepatic dysfunction per local protocol"],
+    "**Dexamethasone:** 10 mg/m²/day for 2 weeks, then taper to week 8",
+    ["10 → 5 → 2.5 → 1.25 mg/m²/day, then withdraw"],
+    "**Ciclosporin:** started at week 1 in HLH-2004 (trough about 200 µg/L)",
+    ["Did not improve survival over starting it at week 9 {3}"],
+    "**Intrathecal methotrexate and hydrocortisone** for progressing CNS disease (per protocol)",
+    "**Continuation:** until transplant in primary HLH; stop after 8 weeks if resolved in secondary HLH"
+   ], "lv": ["intern", "res"]},
+   {"h": "Second-line and targeted therapy", "cite": [4, 6]},
+   {"ul": [
+    "**[[Emapalumab]]:** anti-interferon-gamma antibody",
+    ["For primary HLH that is refractory, recurrent, progressive or intolerant to conventional therapy {6}", "Start 1 mg/kg IV twice weekly and titrate to response per label", "Give antimicrobial prophylaxis (including for herpes viruses, PJP) as per label/protocol"],
+    "**[[Ruxolitinib]]:** JAK1/2 inhibitor",
+    ["Off-label; growing use in secondary and refractory HLH", "Dosing and duration per local protocol"],
+    "**[[Anakinra]]:** IL-1 receptor antagonist, first choice in MAS and CAR-T HLH-like syndrome (per local protocol)",
+    "**IVIG:** adjunct, especially infection-triggered HLH",
+    "**Rituximab:** EBV-driven HLH, B-cell lymphoma",
+    "**Alemtuzumab, ATG:** salvage in specialised centers"
+   ]},
+   {"h": "Supportive care", "cite": [10]},
+   {"ul": [
+    "Transfusion support to usual thresholds, with attention to bleeding",
+    "Fibrinogen replacement with cryoprecipitate or fibrinogen concentrate if bleeding or low",
+    "Prophylaxis during therapy",
+    ["PJP prophylaxis", "Antifungal and antiviral prophylaxis per local protocol", "Immunoglobulin replacement if infections recur"],
+    "Allopurinol and fluids for tumor lysis risk in malignancy-associated HLH",
+    "Avoid live vaccines during therapy"
+   ]},
+   {"h": "Hematopoietic stem cell transplantation", "cite": [1, 2, 3]},
+   {"ul": [
+    "Indicated for primary HLH, familial disease, relapse, persistent disease or CNS involvement",
+    "Also considered for refractory secondary HLH and malignancy-related disease",
+    "Best results when disease is in remission before transplant",
+    "5-year survival after HLH-94 was 54% overall and 61% in HLH-2004 {2, 3}"
+   ], "lv": ["board", "cons"]},
+   {"h": "Key trials", "cite": [2, 3, 6]},
+   {"ul": [
+    "**HLH-94:** etoposide + dexamethasone ± ciclosporin; 5-year survival 54% overall, better after transplant {2}",
+    "**HLH-2004:** adding ciclosporin up-front did not improve outcome; 5-year overall survival 61% {3}",
+    "**Emapalumab (Locatelli 2020):** overall response about 63% in previously treated primary HLH, with a bridge to transplant {6}"
+   ], "lv": ["board", "cons"]},
+   {"h": "Guideline recommendations", "cite": [1, 4, 10]},
+   {"table": {"title": "Guideline recommendations", "label": "Topic", "cols": ["Recommendation", "Source"], "rows": [
+    {"label": "Diagnosis", "cells": ["HLH-2004 criteria (5 of 8) or molecular diagnosis", "HLH-2004 {1}"]},
+    {"label": "Adult diagnosis", "cells": ["HScore, then confirmatory tests; search for lymphoma and infection", "Adult recommendations {4, 5}"]},
+    {"label": "First-line therapy", "cells": ["Dexamethasone and etoposide, adjusted for age and organ function", "HLH-94, HLH-2004, adult recommendations {2, 3, 4}"]},
+    {"label": "Critically ill", "cells": ["Early recognition, parallel trigger search, steroid-based therapy with specialist input", "Critical-care consensus {10}"]},
+    {"label": "Refractory", "cells": ["Emapalumab, ruxolitinib or salvage regimens in expert centers", "{4, 6}"]}
+   ]}, "lv": ["cons"]},
+   {"h": "Controversies", "cite": [4, 10]},
+   {"ul": [
+    "Etoposide dose and timing in adults; some start steroids and IVIG first, others add etoposide early",
+    "Role of ruxolitinib and anakinra as first-line therapy; evidence mostly from series",
+    "How high a ferritin threshold should be to trigger testing",
+    "When to treat empirically before confirmation, especially in ICU patients with sepsis"
+   ], "lv": ["cons", "board"]},
+   {"mcq": {"q": "A 6-month-old boy with fever, splenomegaly and pancytopenia is diagnosed with HLH meeting 6 criteria. A PRF1 mutation is found on both alleles. Which plan is appropriate?", "options": ["Dexamethasone and etoposide, then plan hematopoietic stem cell transplantation", "Steroids alone for 8 weeks, then stop", "Rituximab alone", "Observation and repeat ferritin in a month", "Splenectomy"], "a": 0, "why": "Biallelic PRF1 mutations define familial HLH (FHL2). The HLH-94 backbone controls the disease and stem cell transplantation is the only cure. Steroids alone or stopping therapy lead to relapse.", "cite": [1, 2]}}
+  ]},
+  {"id": "acute", "title": "Emergency, ICU and on-call", "blocks": [
+   {"h": "Red flags", "cite": [4, 10]},
+   {"ul": [
+    "Fever with falling platelets and neutrophils and a ferritin that doubles in 24 hours",
+    "Hypotension, rising lactate, or multi-organ failure with negative cultures",
+    "Seizures or altered consciousness",
+    "Bleeding with very low fibrinogen",
+    "Liver failure with coagulopathy",
+    "Known lymphoma, Still disease, SLE or recent CAR-T with fever and cytopenia"
+   ], "lv": ["oncall"]},
+   {"h": "First 10 minutes", "cite": [4, 10]},
+   {"ul": [
+    "ABC, oxygen, large-bore access, continuous monitoring",
+    "Treat as sepsis until proven otherwise (cultures, empiric antibiotics per local protocol)",
+    "Send together:",
+    ["CBC and film, ferritin, triglycerides, fibrinogen, PT/aPTT, D-dimer", "AST, ALT, LDH, bilirubin, creatinine, lactate, glucose", "Blood cultures, viral PCRs (EBV, CMV)", "Save serum and EDTA blood for sCD25, NK function and genetics"],
+    "Examine spleen, nodes, skin; look for CNS signs",
+    "Call the senior and hematology early"
+   ], "lv": ["intern", "oncall"]},
+   {"h": "Immediate treatment", "cite": [1, 4, 10]},
+   {"ul": [
+    "If HLH criteria are met or the patient is deteriorating, start steroids without waiting for the marrow result",
+    ["Dexamethasone 10 mg/m²/day per HLH-94; methylprednisolone pulses are used in MAS and in adults (per local protocol)"],
+    "Treat the trigger in parallel (antimicrobials, anti-EBV rituximab, lymphoma-directed therapy)",
+    "Add etoposide per hematology, with dose adjusted for liver, renal function and age",
+    "IVIG may be added in infection-triggered disease",
+    "Correct coagulopathy only if bleeding or before procedures",
+    "Give prophylaxis against infection while on therapy per local protocol"
+   ]},
+   {"h": "ICU care", "cite": [10]},
+   {"ul": [
+    "Vasopressors and ventilation as in septic shock",
+    "Renal replacement for AKI; consider plasma exchange or CRRT in selected refractory cases (specialist decision)",
+    "Daily ferritin, fibrinogen, counts, LFTs; adjust therapy to trend",
+    "Daily review for infection; fungal and viral surveillance"
+   ], "lv": ["oncall", "res"]},
+   {"flow": {"title": "HLH at 3 am", "cite": [4, 10], "cols": 2, "nodes": [
+    {"id": "a", "r": 1, "c": 1, "k": "start", "t": "Fever, cytopenias, ferritin rising"},
+    {"id": "b", "r": 2, "c": 1, "k": "warn", "t": "Resuscitate and look for sepsis", "items": ["Cultures, antibiotics", "ICU review"]},
+    {"id": "c", "r": 3, "c": 1, "k": "test", "t": "Send the HLH panel", "items": ["Ferritin, TG, fibrinogen", "sCD25, NK function, PCRs"]},
+    {"id": "d", "r": 2, "c": 2, "k": "dx", "t": "HScore ≥ 169 or ≥ 5 criteria"},
+    {"id": "e", "r": 3, "c": 2, "k": "tx", "t": "Start steroid and treat trigger", "items": ["Hematology today", "Etoposide per hematology"]}
+   ], "edges": [["a", "b"], ["b", "c"], ["b", "d", "HLH likely"], ["d", "e"]], "caption": "Call hematology before the marrow result; do not wait for NK function or genetics."}},
+   {"h": "Who to call", "cite": [4]},
+   {"ul": [
+    "Hematology (same day, sooner if unstable)",
+    "ICU or critical care outreach",
+    "Rheumatology for suspected MAS or Still disease",
+    "Infectious disease if infection or immunosuppression",
+    "Neurology/neuroradiology for seizures or CNS signs",
+    "Transplant center for primary or refractory HLH"
+   ], "lv": ["oncall"]},
+   {"h": "Pitfalls at 3 am", "cite": [4, 10]},
+   {"ul": [
+    "Labeling as sepsis and stopping the work-up; HLH and sepsis coexist",
+    "Waiting for sCD25 or NK function before treating a deteriorating patient",
+    "Normal ferritin in an early, unwell patient: repeat; ferritin may be lower in some malignancy- or CAR-T-associated forms",
+    "Giving etoposide at full dose in liver or renal failure without discussion",
+    "Missing lymphoma because the first CT is clear",
+    "Forgetting PJP and antifungal prophylaxis"
+   ], "lv": ["oncall"]},
+   {"pearl": {"kind": "oncall", "text": "In an unwell adult with fever, cytopenias and a ferritin in the thousands, ==start the HLH work-up and call hematology at the same time as you start sepsis care==. Waiting 48 hours for tests costs organ function. {4, 10}"}}
+  ]},
+  {"id": "complications", "title": "Complications", "blocks": [
+   {"ul": [
+    "**Hemorrhage:** thrombocytopenia, low fibrinogen, liver failure",
+    "**Infection:** neutropenia, steroids, etoposide",
+    "**Multi-organ failure:** liver, kidney, lung (ARDS), shock",
+    "**CNS disease:** seizures, cognitive deficits, motor deficits",
+    "**Relapse:** especially primary HLH and during taper",
+    "**Treatment toxicity**",
+    ["Etoposide: myelosuppression, secondary leukemia (rare)", "Steroids: infection, hyperglycemia, psychiatric effects", "Emapalumab: infections, including herpes viruses and TB reactivation"],
+    "**Transplant complications:** graft-versus-host disease, veno-occlusive disease, graft failure"
+   ]}
+  ]},
+  {"id": "prognosis", "title": "Prognosis", "blocks": [
+   {"ul": [
+    "**Primary HLH:** fatal within months without treatment and transplant",
+    ["HLH-94: 5-year survival 54% {2}", "HLH-2004: 5-year overall survival 61% {3}"],
+    "**Adults:** high mortality, especially with malignancy, advanced age, or severe organ failure {4, 8}",
+    "**Poor prognostic signs:** persisting high ferritin after therapy, CNS disease, liver failure, malignant trigger",
+    "**Good prognostic signs:** transient infectious trigger, prompt treatment, response to first-line therapy",
+    "**Follow-up:** ferritin, counts, neurologic review; HLA typing early in primary disease"
+   ]}
+  ]},
+  {"id": "rapid", "title": "Rapid review", "blocks": [
+   {"rapid": {"cite": [1, 4, 5], "rows": [
+    ["Infant with fever, splenomegaly, pancytopenia, ferritin 12,000", "HLH until proven otherwise → HLH-94 and early HSCT planning"],
+    ["Adult with fever, big spleen, cytopenias, high triglycerides, low fibrinogen", "Check HScore and HLH-2004; start treatment if met"],
+    ["Boy with fulminant EBV infection and HLH", "XLP: check SH2D1A; early HSCT"],
+    ["Silvery hair, partial albinism, HLH", "Griscelli type 2 (RAB27A)"],
+    ["Child with systemic JIA, ferritin rises but ESR and platelets fall", "Macrophage activation syndrome → steroids and anakinra"],
+    ["Adult with fever, cytopenias and lymphoma on PET-CT", "Malignancy-associated HLH → treat HLH and lymphoma"],
+    ["Perforin deficiency", "FHL2: impaired killing by T and NK cells"],
+    ["Which cytokine is central in HLH?", "Interferon-gamma → emapalumab blocks it"],
+    ["Refractory primary HLH", "Emapalumab as a bridge to HSCT"],
+    ["Marrow shows hemophagocytosis, patient has sepsis", "Not diagnostic; correlate with the HLH-2004 criteria"],
+    ["Seizures in a child with HLH", "CNS HLH → intrathecal therapy and MRI"],
+    ["CAR-T patient with high fever, cytopenias and rising ferritin", "Immune effector cell-associated HLH-like syndrome → steroids and anakinra per protocol"]
+   ]}}
+  ]},
+  {"id": "exam", "title": "High-yield exam points", "blocks": [
+   {"ul": [
+    "==HLH = uncontrolled activation of T cells and macrophages, with interferon-gamma central==",
+    "^^Five of 8 HLH-2004 criteria, or a molecular diagnosis^^: fever, splenomegaly, ≥ 2 cytopenias, high TG or low fibrinogen, hemophagocytosis, low NK activity, ferritin ≥ 500, sCD25 ≥ 2400",
+    "==Ferritin in the thousands with fever and cytopenias is the red flag==",
+    "^^Marrow hemophagocytosis is neither sensitive nor specific^^",
+    "Perforin (PRF1), UNC13D, STX11, STXBP2 = familial HLH; RAB27A = Griscelli type 2; LYST = Chediak-Higashi; SH2D1A = XLP1; XIAP = XLP2",
+    "EBV is the commonest viral trigger; lymphoma the commonest malignant trigger",
+    "MAS: HLH in rheumatic disease; ESR and platelets fall as ferritin rises",
+    "==HLH-94: etoposide + dexamethasone, then HSCT for primary HLH== {2, 3}",
+    "Emapalumab (anti-IFN-gamma) is approved for refractory, recurrent or progressive primary HLH {6}",
+    "HScore cut-off 169 (sensitivity 93%, specificity 86%) {5}"
+   ]}
+  ]}
+ ],
+ "references": [
+  {"text": "Henter JI, Horne A, Aricó M, et al. HLH-2004: diagnostic and therapeutic guidelines for hemophagocytic lymphohistiocytosis. *Pediatr Blood Cancer*. 2007;48(2):124–131.", "doi": "10.1002/pbc.21039", "title": "HLH-2004 guidelines", "source": "Pediatr Blood Cancer · 2007"},
+  {"text": "Trottestam H, Horne A, Aricó M, et al. Chemoimmunotherapy for hemophagocytic lymphohistiocytosis: long-term results of the HLH-94 treatment protocol. *Blood*. 2011;118(17):4577–4584.", "doi": "10.1182/blood-2011-06-356261", "title": "HLH-94 long-term results", "source": "Blood · 2011"},
+  {"text": "Bergsten E, Horne A, Aricó M, et al. Confirmed efficacy of etoposide and dexamethasone in HLH treatment: long-term results of the cooperative HLH-2004 study. *Blood*. 2017;130(25):2728–2738.", "doi": "10.1182/blood-2017-06-788349", "title": "HLH-2004 trial results", "source": "Blood · 2017"},
+  {"text": "La Rosée P, Horne A, Hines M, et al. Recommendations for the management of hemophagocytic lymphohistiocytosis in adults. *Blood*. 2019;133(23):2465–2477.", "doi": "10.1182/blood.2018894618", "title": "Adult HLH recommendations", "source": "Blood · 2019"},
+  {"text": "Fardet L, Galicier L, Lambotte O, et al. Development and validation of the HScore, a score for the diagnosis of reactive hemophagocytic syndrome. *Arthritis Rheumatol*. 2014;66(9):2613–2620.", "doi": "10.1002/art.38690", "title": "HScore", "source": "Arthritis Rheumatol · 2014"},
+  {"text": "Locatelli F, Jordan MB, Allen C, et al. Emapalumab in children with primary hemophagocytic lymphohistiocytosis. *N Engl J Med*. 2020;382(19):1811–1822.", "doi": "10.1056/NEJMoa1911326", "title": "Emapalumab in primary HLH", "source": "N Engl J Med · 2020"},
+  {"text": "Jordan MB, Allen CE, Weitzman S, Filipovich AH, McClain KL. How I treat hemophagocytic lymphohistiocytosis. *Blood*. 2011;118(15):4041–4052.", "doi": "10.1182/blood-2011-03-278127", "title": "How I treat HLH", "source": "Blood · 2011"},
+  {"text": "Ramos-Casals M, Brito-Zerón P, López-Guillermo A, Khamashta MA, Bosch X. Adult haemophagocytic syndrome. *Lancet*. 2014;383(9927):1503–1516.", "doi": "10.1016/S0140-6736(13)61048-X", "title": "Adult haemophagocytic syndrome", "source": "Lancet · 2014"},
+  {"text": "Schram AM, Berliner N. How I treat hemophagocytic lymphohistiocytosis in the adult patient. *Blood*. 2015;125(19):2908–2914.", "doi": "10.1182/blood-2015-01-551622", "title": "How I treat adult HLH", "source": "Blood · 2015"},
+  {"text": "Hines MR, von Bahr Greenwood T, Beutel G, et al. Consensus-based guidelines for the recognition, diagnosis, and management of hemophagocytic lymphohistiocytosis in critically ill children and adults. *Crit Care Med*. 2022;50(5):860–872.", "doi": "10.1097/CCM.0000000000005361", "title": "Critical care HLH consensus", "source": "Crit Care Med · 2022"},
+  {"text": "Stepp SE, Dufourcq-Lagelouse R, Le Deist F, et al. Perforin gene defects in familial hemophagocytic lymphohistiocytosis. *Science*. 1999;286(5446):1957–1959.", "doi": "10.1126/science.286.5446.1957", "title": "Perforin defects in FHL", "source": "Science · 1999"},
+  {"text": "Ravelli A, Minoia F, Davì S, et al. 2016 classification criteria for macrophage activation syndrome complicating systemic juvenile idiopathic arthritis. *Ann Rheum Dis*. 2016;75(3):481–489.", "doi": "10.1136/annrheumdis-2015-208982", "title": "MAS classification criteria", "source": "Ann Rheum Dis · 2016"}
+ ],
+ "glossary": {
+  "hemophagocytic lymphohistiocytosis": ["Hemophagocytic lymphohistiocytosis", "Hyperinflammatory syndrome from uncontrolled T-cell and macrophage activation.", "Hematology › Histiocytic and immune disorders"],
+  "hlh-2004": ["HLH-2004 criteria", "Diagnostic criteria: molecular diagnosis or at least 5 of 8 clinical and laboratory findings.", "Hematology › Histiocytic and immune disorders"],
+  "hscore": ["HScore", "Adult scoring system estimating the probability of reactive hemophagocytic syndrome; cut-off 169.", "Hematology › Histiocytic and immune disorders"],
+  "emapalumab": ["Emapalumab", "Monoclonal antibody against interferon-gamma, used for refractory primary HLH.", "Pharmacology › Immunomodulators"],
+  "ruxolitinib": ["Ruxolitinib", "JAK1/2 inhibitor used off-label in refractory HLH.", "Pharmacology › Kinase inhibitors"],
+  "anakinra": ["Anakinra", "Recombinant IL-1 receptor antagonist; used in MAS and secondary HLH.", "Pharmacology › Immunomodulators"],
+  "etoposide": ["Etoposide", "Topoisomerase II inhibitor that removes activated T cells in HLH.", "Pharmacology › Chemotherapy"],
+  "perforin": ["Perforin", "Pore-forming protein released by cytotoxic cells; PRF1 mutations cause FHL2.", "Immunology › Cytotoxic lymphocytes"],
+  "natural killer cells": ["Natural killer cells", "Innate lymphocytes that kill infected and abnormal cells; function is reduced in HLH.", "Immunology › Cytotoxic lymphocytes"],
+  "soluble cd25": ["Soluble CD25 (sIL-2R)", "Shed receptor from activated T cells; markedly raised in HLH.", "Hematology › Histiocytic and immune disorders"],
+  "ferritin": ["Ferritin", "Iron storage protein; acute-phase reactant that is very high in HLH.", "Hematology › Iron metabolism"],
+  "macrophage activation syndrome": ["Macrophage activation syndrome", "HLH occurring in rheumatic disease such as systemic JIA or adult Still disease.", "Rheumatology › Autoinflammatory diseases"],
+  "still disease": ["Still disease", "Systemic autoinflammatory disease with fever, rash, arthritis and very high ferritin.", "Rheumatology › Autoinflammatory diseases"],
+  "epstein-barr virus": ["Epstein-Barr virus", "Herpesvirus that is the commonest viral trigger of HLH.", "Infectious diseases › Viral infections"],
+  "hematopoietic stem cell transplantation": ["Hematopoietic stem cell transplantation", "Curative therapy for primary HLH by replacing defective immune cells.", "Hematology › Transplantation"],
+  "interferon-gamma": ["Interferon-gamma", "Cytokine from T and NK cells that drives macrophage activation in HLH.", "Immunology › Cytokines"],
+  "cytokine release syndrome": ["Cytokine release syndrome", "Systemic inflammatory reaction after CAR-T or bispecific antibodies; can overlap with HLH.", "Hematology › Histiocytic and immune disorders"],
+  "thrombotic thrombocytopenic purpura": ["Thrombotic thrombocytopenic purpura", "Microangiopathy due to ADAMTS13 deficiency; part of the cytopenia differential.", "Hematology › Platelet disorders"],
+  "aplastic anemia": ["Aplastic anemia", "Pancytopenia from marrow failure; no organomegaly or fever at onset.", "Hematology › Marrow failure"],
+  "hemophagocytosis": ["Hemophagocytosis", "Macrophages engulf blood cells; supportive but not diagnostic of HLH.", "Hematology › Histiocytic and immune disorders"],
+  "ivig": ["Intravenous immunoglobulin", "Pooled antibody product used as adjunct therapy in HLH.", "Pharmacology › Immunomodulators"]
+ },
+ "changes": [{"date": "2026-12-07", "text": "First version: one fact per line, flowcharts, calculators and practice questions"}]
+}

@@ -1,0 +1,1308 @@
+{
+ "title": "Radiation physics for dentists",
+ "category": [
+  "Dentistry",
+  "Oral radiology"
+ ],
+ "updated": "2026-12-09",
+ "aliases": [
+  "dental x-ray physics",
+  "dental radiation protection",
+  "ALARA",
+  "CBCT dose"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Dental x-rays are ==electromagnetic photons made when fast electrons hit a tungsten target==. About 99% of the electron energy becomes heat, and only about 1% becomes x-rays."
+    },
+    {
+     "p": "As the beam passes through tissue it is absorbed (photoelectric effect, which makes contrast) or scattered ([[Compton scatter|compton scatter]], which blurs the image and exposes the operator). Dense structures such as enamel absorb more than soft tissue."
+    },
+    {
+     "p": "The patient dose from a dental image is small, but it is not zero. [[Effective dose|effective dose]] is roughly a few microsieverts for bitewings and up to hundreds of microsieverts for a large-field CBCT. {1, 2, 3}"
+    },
+    {
+     "p": "The dentist applies ==justification, optimization and dose limitation== ([[ALARA|alara]]): take an image only when it will change management, use the lowest exposure that answers the question, and protect staff by distance and position. {7, 8}"
+    },
+    {
+     "mindmap": {
+      "root": "Radiation physics",
+      "nodes": [
+       {
+        "t": "X-ray production",
+        "s": "production",
+        "c": [
+         "Tube, kVp, mA, filtration",
+         "Bremsstrahlung, characteristic"
+        ]
+       },
+       {
+        "t": "Interactions",
+        "s": "interactions",
+        "c": [
+         "Photoelectric, Compton",
+         "Attenuation, HVL"
+        ]
+       },
+       {
+        "t": "Exposure factors",
+        "s": "factors",
+        "c": [
+         "kVp, mAs, distance",
+         "Collimation, receptors"
+        ]
+       },
+       {
+        "t": "Techniques and doses",
+        "s": "techniques",
+        "c": [
+         "Intraoral, panoramic, CBCT",
+         "Dose comparison"
+        ]
+       },
+       {
+        "t": "Biological effects",
+        "s": "biology",
+        "c": [
+         "Stochastic vs deterministic",
+         "Radiosensitive organs"
+        ]
+       },
+       {
+        "t": "Protection",
+        "s": "protection",
+        "c": [
+         "ALARA, collimation",
+         "Operator distance"
+        ]
+       },
+       {
+        "t": "Clinical use",
+        "s": "clinical",
+        "c": [
+         "Selecting radiographs",
+         "Pregnancy, children"
+        ]
+       },
+       {
+        "t": "Urgent imaging",
+        "s": "acute",
+        "c": [
+         "Trauma, swelling",
+         "Out-of-hours pitfalls"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Quantities and units",
+   "blocks": [
+    {
+     "table": {
+      "title": "Radiation quantities",
+      "cols": [
+       "SI unit",
+       "Old unit",
+       "Meaning"
+      ],
+      "rows": [
+       {
+        "label": "Exposure",
+        "cells": [
+         "C/kg",
+         "Roentgen (R)",
+         "Ionization in air"
+        ]
+       },
+       {
+        "label": "Absorbed dose",
+        "cells": [
+         "Gray (Gy)",
+         "rad",
+         "Energy absorbed per kilogram of tissue; 1 Gy = 100 rad"
+        ]
+       },
+       {
+        "label": "Equivalent dose",
+        "cells": [
+         "Sievert (Sv)",
+         "rem",
+         "Absorbed dose weighted for radiation type; for x-rays the weighting is 1"
+        ]
+       },
+       {
+        "label": "Effective dose",
+        "cells": [
+         "Sievert (Sv)",
+         "rem",
+         "Equivalent dose weighted by tissue sensitivity; allows comparison between examinations; 1 Sv = 100 rem"
+        ]
+       },
+       {
+        "label": "Activity (not used for x-ray)",
+        "cells": [
+         "Becquerel",
+         "Curie",
+         "Radioactive decay rate"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2
+      ],
+      "label": "Quantity"
+     }
+    },
+    {
+     "ul": [
+      "**Dental doses** are quoted in microsieverts (µSv) or milligray (mGy)",
+      "**Background radiation:** a few millisieverts per year for most people (varies by place)",
+      "**Kilovoltage peak ([[kVp|kvp]]):** the highest energy of the beam; sets penetration and contrast",
+      "**Milliamperage (mA):** tube current; sets how many photons are made",
+      "**mAs:** mA × exposure time; sets quantity (and density)",
+      "**[[Half-value layer (HVL)|half-value layer]]:** thickness of a material that halves the beam intensity",
+      "**Linear attenuation coefficient:** fraction of the beam removed per unit thickness",
+      "**[[Inverse square law|inverse square law]]:** intensity falls with the square of the distance from the source"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "==kVp = quality== (penetration and contrast). ==mA and time = quantity== (how dark). Doubling the distance cuts intensity to one quarter."
+     }
+    }
+   ]
+  },
+  {
+   "id": "production",
+   "title": "X-ray production",
+   "blocks": [
+    {
+     "h": "The tube {4}"
+    },
+    {
+     "ul": [
+      "**Cathode (negative)**",
+      [
+       "Tungsten filament heated by a low-voltage circuit",
+       "Emits electrons by thermionic emission",
+       "Focusing cup directs them to the anode"
+      ],
+      "**Anode (positive)**",
+      [
+       "Tungsten target set in a copper stem that carries heat away",
+       "Angled target gives a small effective focal spot (sharper image)",
+       "Dental tubes use a stationary anode"
+      ],
+      "**Glass envelope**",
+      [
+       "Vacuum so electrons are not slowed by air"
+      ],
+      "**Tube head**",
+      [
+       "Oil for insulation and heat removal",
+       "Aluminum filter removes low-energy photons that only add dose",
+       "Lead collimator shapes the beam",
+       "[[Position-indicating device (PID|pid]], cone) sets target-to-skin distance"
+      ]
+     ]
+    },
+    {
+     "flow": {
+      "title": "From switch to x-ray beam",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Exposure button pressed"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Filament heated",
+        "items": [
+         "Cloud of electrons"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "High voltage across tube",
+        "items": [
+         "Electrons driven to anode"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Electrons hit tungsten",
+        "items": [
+         "About 99% becomes heat",
+         "About 1% becomes x-rays"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 1,
+        "k": "tx",
+        "t": "Bremsstrahlung",
+        "items": [
+         "Electron slowed by nucleus",
+         "Most of the beam"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 3,
+        "k": "tx",
+        "t": "Characteristic",
+        "items": [
+         "Inner shell electron ejected",
+         "Small share at dental kVp"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "d",
+        "f"
+       ]
+      ],
+      "cite": [
+       4
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**[[Bremsstrahlung|bremsstrahlung]] (braking radiation)**",
+      [
+       "Electron is deflected near the nucleus and slows",
+       "Gives a continuous spectrum of energies up to the kVp",
+       "Makes most of a dental beam"
+      ],
+      "**[[Characteristic radiation|characteristic radiation]]**",
+      [
+       "Incoming electron ejects an inner-shell electron",
+       "Outer electron drops down and a photon is emitted",
+       "In tungsten the K-shell needs about 70 kVp, so it contributes little at dental settings"
+      ]
+     ]
+    },
+    {
+     "h": "Beam filtration and collimation {5}"
+    },
+    {
+     "ul": [
+      "**Filtration**",
+      [
+       "Inherent filtration: glass, oil and housing",
+       "Added filtration: aluminum discs",
+       "US rules require a total of at least 1.5 mm aluminum up to 70 kVp (more above 70 kVp)",
+       "Filtering removes soft photons and lowers skin dose"
+      ],
+      "**Collimation**",
+      [
+       "Round collimation: beam about 7 cm at the skin",
+       "[[Rectangular collimation|collimation]]: beam matches the receptor and sharply reduces the irradiated tissue",
+       "Rectangular collimation is the single biggest dose saver for intraoral films {1}"
+      ],
+      "**Long PID**",
+      [
+       "A longer cone (about 40 cm) gives a more parallel beam, less magnification and a slightly lower skin dose than a short cone"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interactions",
+   "title": "Interactions with matter",
+   "blocks": [
+    {
+     "table": {
+      "title": "Photon interactions at dental energies",
+      "cols": [
+       "What happens",
+       "Effect on the image and the patient"
+      ],
+      "rows": [
+       {
+        "label": "Coherent scatter",
+        "cells": [
+         "Low-energy photon changes direction, no energy loss",
+         "Minor; small fog"
+        ]
+       },
+       {
+        "label": "Photoelectric absorption",
+        "cells": [
+         "Photon is absorbed and ejects an inner-shell electron",
+         "Makes contrast; more likely with high atomic number (bone, enamel, metal) and lower kVp; all the energy goes to the patient"
+        ]
+       },
+       {
+        "label": "Compton scatter",
+        "cells": [
+         "Photon ejects an outer-shell electron and changes direction with lower energy",
+         "Adds fog and reduces contrast; main source of scatter dose to staff; more of it as kVp rises"
+        ]
+       },
+       {
+        "label": "Pair production, photodisintegration",
+        "cells": [
+         "Need photon energies in the MeV range",
+         "Do not occur in diagnostic radiology"
+        ]
+       }
+      ],
+      "cite": [
+       4
+      ],
+      "label": "Interaction"
+     }
+    },
+    {
+     "ul": [
+      "[[Photoelectric absorption|photoelectric effect]] rises steeply with atomic number and falls with photon energy",
+      "Higher kVp gives more penetration, less absorption and lower contrast",
+      "Radiopaque structures absorb more of the beam; radiolucent ones let it through",
+      "Attenuation depends on tissue thickness, density and atomic number"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "==Photoelectric effect gives the picture; Compton scatter spoils it==. Low kVp gives high contrast but more patient absorption."
+     }
+    }
+   ]
+  },
+  {
+   "id": "factors",
+   "title": "Exposure factors and image quality",
+   "blocks": [
+    {
+     "table": {
+      "title": "What each factor changes",
+      "cols": [
+       "Effect on image",
+       "Effect on dose"
+      ],
+      "rows": [
+       {
+        "label": "kVp up",
+        "cells": [
+         "More penetration, lower contrast (longer gray scale)",
+         "Lower skin dose for the same density, less absorbed"
+        ]
+       },
+       {
+        "label": "mA or time up",
+        "cells": [
+         "Darker image",
+         "Dose rises in proportion"
+        ]
+       },
+       {
+        "label": "Distance up (long PID)",
+        "cells": [
+         "Sharper, less magnification, less intensity",
+         "Intensity falls by the inverse square"
+        ]
+       },
+       {
+        "label": "Smaller focal spot",
+        "cells": [
+         "Sharper edges (less penumbra)",
+         "No change"
+        ]
+       },
+       {
+        "label": "Rectangular collimation",
+        "cells": [
+         "Less scatter and fog",
+         "Large reduction"
+        ]
+       },
+       {
+        "label": "Faster receptor (F-speed film, digital)",
+        "cells": [
+         "Same quality at lower exposure",
+         "Large reduction against D-speed"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       4
+      ],
+      "label": "Factor"
+     }
+    },
+    {
+     "ul": [
+      "**Image receptors**",
+      [
+       "Film: D, E and F speed; F is the fastest in common dental use",
+       "Digital sensors: CCD or CMOS with a cable",
+       "Photostimulable phosphor plates: wireless, read in a scanner",
+       "Digital systems have wide dynamic range; overexposure may go unnoticed (dose creep) {7}"
+      ],
+      "**Geometry**",
+      [
+       "Small focal spot, long target-to-object distance, short object-to-receptor distance: sharp",
+       "Receptor parallel to the tooth and beam perpendicular to both: little distortion",
+       "Paralleling technique gives accurate lengths; bisecting angle is more distortion-prone"
+      ],
+      "**Image defects**",
+      [
+       "Elongation or foreshortening: wrong vertical angulation",
+       "Overlap: wrong horizontal angulation",
+       "Cone cut: beam misses the receptor",
+       "Herringbone or backscatter: receptor reversed (film)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "techniques",
+   "title": "Techniques and typical doses",
+   "blocks": [
+    {
+     "h": "Effective dose by examination {1, 2, 3}"
+    },
+    {
+     "table": {
+      "title": "Approximate effective doses (ICRP 2007 weights)",
+      "cols": [
+       "Effective dose (µSv)",
+       "Comment"
+      ],
+      "rows": [
+       {
+        "label": "Four posterior bitewings, rectangular collimation",
+        "cells": [
+         "About 5",
+         "F-speed film or phosphor plate"
+        ]
+       },
+       {
+        "label": "Full-mouth series, rectangular collimation",
+        "cells": [
+         "About 35",
+         "F-speed or phosphor plate"
+        ]
+       },
+       {
+        "label": "Full-mouth series, round collimation, fast receptor",
+        "cells": [
+         "About 171",
+         "Shows the effect of collimation"
+        ]
+       },
+       {
+        "label": "Full-mouth series, round collimation, D-speed",
+        "cells": [
+         "About 388",
+         "Old technique"
+        ]
+       },
+       {
+        "label": "Panoramic",
+        "cells": [
+         "About 14 to 24",
+         "Depends on unit and settings"
+        ]
+       },
+       {
+        "label": "Lateral cephalogram",
+        "cells": [
+         "About 5.6",
+         "Phosphor plate"
+        ]
+       },
+       {
+        "label": "CBCT, dentoalveolar to large field",
+        "cells": [
+         "Range from about 19 to 1,073 across units and fields",
+         "Field size is the main driver"
+        ]
+       },
+       {
+        "label": "Medium-field multislice CT of the head",
+        "cells": [
+         "About 860",
+         "Comparison"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2,
+       3
+      ],
+      "label": "Examination"
+     }
+    },
+    {
+     "ul": [
+      "Doses vary a lot between machines; a unit's own dose data should be known",
+      "A [[CBCT|cbct]] of a small field can approach the dose of a few panoramic images",
+      "Dental CBCT usually gives less dose than medical CT of the same region {2}"
+     ]
+    },
+    {
+     "h": "Panoramic and cone-beam imaging {4}"
+    },
+    {
+     "ul": [
+      "**Panoramic**",
+      [
+       "Tube and receptor rotate around the head with a narrow slit beam",
+       "[[Focal trough|focal trough]]: the layer that is sharp; outside it, blur and distortion",
+       "Positioning errors change width and cause ghost images"
+      ],
+      "**CBCT**",
+      [
+       "Cone-shaped beam and flat-panel detector rotate once about the head",
+       "Raw data are rebuilt into a volume of voxels",
+       "Field of view, voxel size and exposure are chosen for the question",
+       "Metal causes streaks; Hounsfield units are not reliable for bone density"
+      ],
+      "**Dose levers in CBCT**",
+      [
+       "Smallest field of view that covers the area",
+       "Larger voxel when fine detail is not needed",
+       "Lower mA and fewer projections where acceptable",
+       "Pediatric protocols whenever possible {6}"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "For routine implant sites or impacted teeth a ==limited field== may be enough; a large-field CBCT for a single tooth is a justification problem, not a technique problem. {5, 7}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "biology",
+   "title": "Biological effects",
+   "blocks": [
+    {
+     "ul": [
+      "**Mechanisms**",
+      [
+       "Direct action: ionization damages DNA itself",
+       "Indirect action: water radiolysis makes free radicals that damage DNA (the main path at diagnostic energies)",
+       "Cells repair most damage; misrepair or unrepaired damage causes mutation or death"
+      ],
+      "**[[Deterministic (tissue reaction) effects|deterministic effect]]**",
+      [
+       "Have a threshold dose; severity rises with dose",
+       "Examples: skin erythema, cataract, mucositis, xerostomia",
+       "Not seen with diagnostic dental doses; seen in radiotherapy"
+      ],
+      "**[[Stochastic effects|stochastic effect]]**",
+      [
+       "No threshold assumed; probability rises with dose, severity does not",
+       "Cancer and heritable effects",
+       "Modeled with the linear no-threshold assumption"
+      ],
+      "**Radiosensitivity**",
+      [
+       "Cells that divide often, are undifferentiated and have a long future are more sensitive",
+       "Most sensitive: lymphocytes, bone marrow, gonads, intestinal crypt cells",
+       "Least sensitive: nerve, muscle, mature bone"
+      ],
+      "**Dental-relevant organs**",
+      [
+       "Thyroid",
+       "Salivary glands",
+       "Bone marrow of the jaws",
+       "Lens of the eye",
+       "Brain and meninges"
+      ]
+     ]
+    },
+    {
+     "h": "Evidence about small doses {8, 9, 10, 11}"
+    },
+    {
+     "ul": [
+      "Risk from a single dental image is very small and cannot be measured directly {8}",
+      "A case-control study linked bitewing and panoramic exposure to meningioma, but it relied on self-report and old high-dose techniques {10}",
+      "A case-control study linked antepartum dental x-rays above 0.4 mGy to low birth weight, an association not replicated at modern doses {11}",
+      "These findings support limiting exposures but do not mean that necessary images should be withheld {8, 9}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "protection",
+   "title": "Radiation protection",
+   "blocks": [
+    {
+     "h": "Principles and patient measures {7, 8}"
+    },
+    {
+     "ul": [
+      "**Justification:** the benefit must exceed the risk",
+      "**Optimization (ALARA):** lowest dose that answers the question; some authors prefer [[ALADA|alada]] (as low as diagnostically acceptable) to stress image adequacy {7}",
+      "**Dose limitation:** limits apply to workers and the public, not to patients",
+      "**Patient measures**",
+      [
+       "Select the image by clinical need and [[caries|dental caries]] or disease risk",
+       "Use rectangular collimation and fast receptors",
+       "Use thyroid collar only where it does not hide the area of interest and local rules ask for it",
+       "Retake only when needed; avoid repeat errors by good positioning",
+       "Choose the smallest CBCT field that fits the question"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Operator measures**",
+      [
+       "Stand at least about 2 m from the tube head and the patient",
+       "Stand behind a barrier or out of the room where practical",
+       "Stay out of the direct beam; stand at roughly 90 to 135 degrees to it",
+       "Do not hold the receptor or the tube head for a patient",
+       "Wear a personal dosimeter where required",
+       "Keep the tube head stable (no drift)"
+      ],
+      "**Typical limits (differ by country)**",
+      [
+       "Members of the public: about 1 mSv per year above background",
+       "Radiation workers: about 20 mSv per year averaged (ICRP, UK); the US limit is higher, 50 mSv per year",
+       "Declared pregnant worker: a much lower limit for the fetus, per local law"
+      ],
+      "**Quality assurance**",
+      [
+       "Periodic tube output and kVp checks",
+       "Check processing or sensor performance",
+       "Record the justification and the exposure for every image"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical relevance and selection of images",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Choosing the right image",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Patient needs imaging?"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Will the result change care?",
+        "items": [
+         "History and exam first"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "No image",
+        "items": [
+         "Do not expose"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Which question?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "k": "test",
+        "t": "Caries, bone level",
+        "items": [
+         "Bitewings; interval by risk"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Apex, root, trauma",
+        "items": [
+         "Periapical by paralleling technique"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "test",
+        "t": "Wide survey",
+        "items": [
+         "Panoramic"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "Need 3D detail?",
+        "items": [
+         "Implants, impactions, complex pathology",
+         "Smallest field CBCT, if 2D cannot answer"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Caries"
+       ],
+       [
+        "d",
+        "f",
+        "Local"
+       ],
+       [
+        "d",
+        "g",
+        "Broad"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ],
+      "cite": [
+       5,
+       7
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Recall bitewings**",
+      [
+       "High-risk patients are imaged more often, about every 6 to 18 months",
+       "Low-risk patients are imaged less often, about every 2 to 3 years",
+       "A new patient gets images chosen by history and exam, not a fixed set",
+       "Do not take images for medico-legal comfort alone"
+      ]
+     ],
+     "lv": [
+      "ck",
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Pregnancy**",
+      [
+       "A needed dental image is not contraindicated at any stage",
+       "Dose to the fetus from a dental image is very low if the beam is collimated and the abdomen is away from the beam",
+       "Delay routine images; take diagnostic images for pain, swelling or trauma",
+       "Document justification",
+       "Teach the staff that shielding practice has changed in some countries; follow local law"
+      ],
+      "**Children**",
+      [
+       "More sensitive to radiation and have more years to express risk",
+       "Use smaller sensors, short exposure and the smallest CBCT field; avoid CBCT unless needed {6}"
+      ],
+      "**Radiographs for patients with implants, orthodontics or after trauma**",
+      [
+       "Plan the series before exposure",
+       "Use CBCT only where 2D cannot answer, per guideline {5, 7}"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If a child's ==panoramic plus bitewings== already answers the question, a CBCT adds nothing but dose. Ask what decision the CBCT will change. {6}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Urgent imaging and on-call issues",
+   "blocks": [
+    {
+     "ul": [
+      "**When to image out of hours**",
+      [
+       "Acute dental pain with swelling: a periapical image usually answers the question",
+       "Trauma: periapical or occlusal images of the injured teeth and a soft-tissue film for fragments",
+       "Facial swelling with airway signs: do not delay urgent medical imaging for dental reasons; follow medical protocol",
+       "Suspected jaw fracture: panoramic or CT per local protocol"
+      ],
+      "**Pregnant patient with an abscess**",
+      [
+       "Take the minimum diagnostic image with collimation; do not withhold a needed image",
+       "Treat the infection; avoid delaying care"
+      ],
+      "**Pitfalls at 3 am**",
+      [
+       "Keeping a patient waiting while you repeat poor images",
+       "Holding the sensor for a child or a patient who cannot stay still",
+       "Missing a sinus or maxillary tooth root displaced into the sinus",
+       "Forgetting to record the exposure"
+      ]
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "An unconscious or uncooperative patient needing an image should have it taken with ==a holder or by the carer in protective position==, never by the operator holding the sensor in the beam. {8}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Beam energy and penetration",
+        "kVp"
+       ],
+       [
+        "Quantity of photons",
+        "mA and time (mAs)"
+       ],
+       [
+        "Distance doubled",
+        "Intensity falls to one quarter"
+       ],
+       [
+        "Most dental x-rays are made by",
+        "Bremsstrahlung (braking) radiation"
+       ],
+       [
+        "Interaction that makes contrast",
+        "Photoelectric absorption"
+       ],
+       [
+        "Interaction that causes scatter fog and staff dose",
+        "Compton scatter"
+       ],
+       [
+        "Biggest dose cut for intraoral films",
+        "Rectangular collimation plus fast receptor"
+       ],
+       [
+        "SI unit of effective dose",
+        "Sievert"
+       ],
+       [
+        "Largest source of dose in CBCT",
+        "Field of view, with exposure settings"
+       ],
+       [
+        "Stochastic effect",
+        "Probability rises with dose, no threshold assumed"
+       ],
+       [
+        "Most radiosensitive cells",
+        "Lymphocytes and rapidly dividing cells"
+       ],
+       [
+        "Staff position",
+        "About 2 m from the tube head, at 90 to 135 degrees to the beam"
+       ],
+       [
+        "Principle for CBCT referral",
+        "Justification: will it change management?"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       7,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Tungsten is the anode target (high atomic number, high melting point)",
+      "About ==99% of tube energy is heat==",
+      "Filament current controls mA; high voltage controls kVp",
+      "Total filtration is at least 1.5 mm aluminum up to 70 kVp in US rules",
+      "Round beam about 7 cm at the skin; rectangular reduces the irradiated area strongly",
+      "HVL describes beam quality (penetrating power)",
+      "Absorbed dose is in Gy; equivalent and effective dose are in Sv; 1 Gy = 100 rad",
+      "ICRP 2007 weights raised the effective dose estimates by about a quarter or more over ICRP 1990 for many dental exams {1, 2}",
+      "Full-mouth series: round collimation and slow film give the highest dose; rectangular collimation and fast receptors the lowest {1}",
+      "CBCT dose ranges widely; large fields give more dose than small fields {2, 3}",
+      "Thyroid and salivary glands are the main organs affected in dental x-ray dose {3}"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "h": "Controversies and guideline positions {5, 6, 7, 8}",
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "Linear no-threshold model is a risk assumption, not proof; small-dose risk is uncertain {8, 9}",
+      "Routine thyroid collars and aprons: positions vary and some bodies no longer advise them",
+      "Large-field CBCT as a routine screening image is not justified; EADMFR and DIMITRA advise justified, small-field use {5, 6}",
+      "ALADA places image adequacy beside dose reduction {7}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A dentist wants to reduce patient dose from bitewing radiographs without losing diagnostic quality. Which change has the largest effect?",
+      "options": [
+       "Switching to rectangular collimation with a fast receptor",
+       "Raising kVp from 60 to 90",
+       "Using a short 20 cm cone",
+       "Doubling the exposure time"
+      ],
+      "a": 0,
+      "why": "Rectangular collimation shrinks the exposed tissue, and a fast receptor allows lower exposure; together they cut dose several fold. A very short cone and longer exposure raise dose, and very high kVp reduces contrast.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which interaction mainly produces contrast between enamel and soft tissue on a dental radiograph?",
+      "options": [
+       "Photoelectric absorption",
+       "Compton scatter",
+       "Coherent scatter",
+       "Pair production"
+      ],
+      "a": 0,
+      "why": "Photoelectric absorption depends strongly on atomic number, so calcified tissue absorbs more than soft tissue. Compton scatter is independent of atomic number and adds fog.",
+      "cite": [
+       4
+      ]
+     },
+     "lv": [
+      "s1",
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "An operator takes a panoramic image and wants to minimize scatter exposure. Where should they stand?",
+      "options": [
+       "Within 1 m, directly in front of the tube head",
+       "About 2 m away, behind a barrier if possible, out of the beam",
+       "Holding the head of the patient in place",
+       "Directly behind the sensor"
+      ],
+      "a": 1,
+      "why": "Distance (inverse square law) and a barrier cut scatter dose from Compton interaction. Standing in the beam or close to the patient raises dose.",
+      "cite": [
+       8
+      ]
+     },
+     "lv": [
+      "intern",
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which statement about effective dose is correct?",
+      "options": [
+       "It is measured in gray and equals absorbed dose",
+       "It weights equivalent dose by tissue sensitivity and is measured in sieverts",
+       "It is the dose to the skin only",
+       "It is the same for every CBCT scan"
+      ],
+      "a": 1,
+      "why": "Effective dose uses tissue weighting factors (ICRP) and allows comparison between exams. CBCT doses vary widely with field size and unit.",
+      "cite": [
+       2,
+       3
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Ludlow JB, Davies-Ludlow LE, White SC. Patient risk related to common dental radiographic examinations: the impact of 2007 International Commission on Radiological Protection recommendations regarding dose calculation. *J Am Dent Assoc*. 2008;139:1237–1243.",
+   "doi": "10.14219/jada.archive.2008.0339",
+   "title": "Patient risk from common dental radiographs",
+   "source": "J Am Dent Assoc · 2008"
+  },
+  {
+   "text": "Ludlow JB, Ivanovic M. Comparative dosimetry of dental CBCT devices and 64-slice CT for oral and maxillofacial radiology. *Oral Surg Oral Med Oral Pathol Oral Radiol Endod*. 2008;106:106–114.",
+   "doi": "10.1016/j.tripleo.2008.03.018",
+   "title": "Dosimetry of dental CBCT and CT",
+   "source": "Oral Surg Oral Med Oral Pathol · 2008"
+  },
+  {
+   "text": "Pauwels R, Beinsberger J, Collaert B, et al. Effective dose range for dental cone beam computed tomography scanners. *Eur J Radiol*. 2012;81:267–271.",
+   "doi": "10.1016/j.ejrad.2010.11.028",
+   "title": "Effective dose range for dental CBCT",
+   "source": "Eur J Radiol · 2012"
+  },
+  {
+   "text": "Scarfe WC, Farman AG. What is cone-beam CT and how does it work? *Dent Clin North Am*. 2008;52:707–730.",
+   "doi": "10.1016/j.cden.2008.05.005",
+   "title": "What is cone-beam CT?",
+   "source": "Dent Clin North Am · 2008"
+  },
+  {
+   "text": "Horner K, Islam M, Flygare L, Tsiklakis K, Whaites E. Basic principles for use of dental cone beam computed tomography: consensus guidelines of the European Academy of Dental and Maxillofacial Radiology. *Dentomaxillofac Radiol*. 2009;38:187–195.",
+   "doi": "10.1259/dmfr/74941012",
+   "title": "EADMFR CBCT basic principles",
+   "source": "Dentomaxillofac Radiol · 2009"
+  },
+  {
+   "text": "Oenning AC, Jacobs R, Pauwels R, et al. Cone-beam CT in paediatric dentistry: DIMITRA project position statement. *Pediatr Radiol*. 2018;48:308–316.",
+   "doi": "10.1007/s00247-017-4012-9",
+   "title": "DIMITRA paediatric CBCT statement",
+   "source": "Pediatr Radiol · 2018"
+  },
+  {
+   "text": "Jaju PP, Jaju SP. Cone-beam computed tomography: time to move from ALARA to ALADA. *Imaging Sci Dent*. 2015;45:263–265.",
+   "doi": "10.5624/isd.2015.45.4.263",
+   "title": "From ALARA to ALADA",
+   "source": "Imaging Sci Dent · 2015"
+  },
+  {
+   "text": "Hall EJ, Brenner DJ. Cancer risks from diagnostic radiology. *Br J Radiol*. 2008;81:362–378.",
+   "doi": "10.1259/bjr/01948454",
+   "title": "Cancer risks from diagnostic radiology",
+   "source": "Br J Radiol · 2008"
+  },
+  {
+   "text": "Brenner DJ, Hall EJ. Computed tomography — an increasing source of radiation exposure. *N Engl J Med*. 2007;357:2277–2284.",
+   "doi": "10.1056/NEJMra072149",
+   "title": "CT as a growing radiation source",
+   "source": "N Engl J Med · 2007"
+  },
+  {
+   "text": "Claus EB, Calvocoressi L, Bondy ML, et al. Dental x-rays and risk of meningioma. *Cancer*. 2012;118:4530–4537.",
+   "doi": "10.1002/cncr.26625",
+   "title": "Dental x-rays and meningioma",
+   "source": "Cancer · 2012"
+  },
+  {
+   "text": "Hujoel PP, et al. Antepartum dental radiography and infant low birth weight. *JAMA*. 2004;291:1987–1993.",
+   "doi": "10.1001/jama.291.16.1987",
+   "title": "Antepartum dental radiography and low birth weight",
+   "source": "JAMA · 2004"
+  }
+ ],
+ "glossary": {
+  "kvp": [
+   "Kilovoltage peak (kVp)",
+   "Highest energy of the x-ray beam; controls penetration and contrast.",
+   "Dentistry › Oral radiology"
+  ],
+  "bremsstrahlung": [
+   "Bremsstrahlung",
+   "Continuous x-rays made when electrons are slowed by tungsten nuclei; most of a dental beam.",
+   "Dentistry › Oral radiology"
+  ],
+  "characteristic radiation": [
+   "Characteristic radiation",
+   "X-rays of fixed energy made when an outer electron fills an ejected inner-shell hole.",
+   "Dentistry › Oral radiology"
+  ],
+  "photoelectric effect": [
+   "Photoelectric effect",
+   "Photon is absorbed and ejects an inner-shell electron; the source of radiographic contrast.",
+   "Dentistry › Oral radiology"
+  ],
+  "compton scatter": [
+   "Compton scatter",
+   "Photon deflected by an outer-shell electron with energy loss; causes fog and staff exposure.",
+   "Dentistry › Oral radiology"
+  ],
+  "half-value layer": [
+   "Half-value layer",
+   "Thickness of material that halves the beam intensity; measures beam quality.",
+   "Dentistry › Oral radiology"
+  ],
+  "inverse square law": [
+   "Inverse square law",
+   "Intensity falls with the square of the distance from the source.",
+   "Dentistry › Oral radiology"
+  ],
+  "effective dose": [
+   "Effective dose",
+   "Tissue-weighted equivalent dose in sieverts; lets different examinations be compared.",
+   "Dentistry › Oral radiology"
+  ],
+  "alara": [
+   "ALARA",
+   "As low as reasonably achievable: keep dose as low as possible while meeting the diagnostic need.",
+   "Dentistry › Oral radiology"
+  ],
+  "alada": [
+   "ALADA",
+   "As low as diagnostically acceptable: dose reduction without losing the image needed.",
+   "Dentistry › Oral radiology"
+  ],
+  "collimation": [
+   "Collimation",
+   "Shaping the beam with lead; rectangular collimation greatly reduces dose.",
+   "Dentistry › Oral radiology"
+  ],
+  "cbct": [
+   "Cone-beam CT (CBCT)",
+   "3D dental imaging with a cone beam and flat-panel detector; dose varies with field of view.",
+   "Dentistry › Oral radiology"
+  ],
+  "stochastic effect": [
+   "Stochastic effect",
+   "Radiation effect whose probability, not severity, rises with dose; cancer is an example.",
+   "Dentistry › Oral radiology"
+  ],
+  "deterministic effect": [
+   "Deterministic effect",
+   "Radiation effect with a threshold dose and severity that rises with dose.",
+   "Dentistry › Oral radiology"
+  ],
+  "focal trough": [
+   "Focal trough",
+   "Three-dimensional zone in a panoramic machine where structures appear sharp.",
+   "Dentistry › Oral radiology"
+  ],
+  "pid": [
+   "Position-indicating device (PID)",
+   "The cone on the tube head that sets target-to-skin distance and beam size.",
+   "Dentistry › Oral radiology"
+  ],
+  "tooth development": [
+   "Tooth development",
+   "Odontogenesis from dental lamina to eruption; see the page on tooth development.",
+   "Dentistry › Dental histology and embryology"
+  ],
+  "dental caries": [
+   "Dental caries",
+   "Biofilm disease that bitewings detect; see the dental caries page.",
+   "Dentistry › Cariology"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

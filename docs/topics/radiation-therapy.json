@@ -1,0 +1,1038 @@
+{
+ "title": "Radiation therapy",
+ "category": [
+  "Internal medicine",
+  "Hematology and oncology"
+ ],
+ "aliases": [
+  "radiotherapy",
+  "RT",
+  "SBRT",
+  "SRS",
+  "brachytherapy",
+  "XRT"
+ ],
+ "updated": "2026-12-08",
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "ul": [
+      "**What it is:** treatment with ionizing radiation that damages tumor DNA, given as external beams, implanted sources or radioactive drugs {1}",
+      "**Why it works:** cancer cells repair DNA damage less well than normal tissue, and dose is split into fractions to spare normal tissue {1, 2}",
+      "**How it is planned:** imaging-based planning sets the target, the total dose in gray (Gy), the fraction size and the organs at risk {1, 2}",
+      "**What to watch:** acute effects (skin, mucosa, fatigue) and late effects (fibrosis, second cancers, organ damage), and oncologic emergencies such as cord compression {2, 4}"
+     ]
+    },
+    {
+     "mindmap": {
+      "root": "Radiation therapy",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Gy, fractionation",
+         "Curative vs palliative"
+        ]
+       },
+       {
+        "t": "Radiobiology",
+        "s": "radiobiology",
+        "c": [
+         "DNA double-strand breaks",
+         "4 Rs, oxygen effect"
+        ]
+       },
+       {
+        "t": "Modalities",
+        "s": "modalities",
+        "c": [
+         "Photons, protons",
+         "Brachytherapy, SBRT",
+         "Radiopharmaceuticals"
+        ]
+       },
+       {
+        "t": "Indications",
+        "s": "indications",
+        "c": [
+         "Curative and adjuvant",
+         "Palliation"
+        ]
+       },
+       {
+        "t": "Toxicity",
+        "s": "clinical",
+        "c": [
+         "Acute: skin, mucosa",
+         "Late: fibrosis, second cancers"
+        ]
+       },
+       {
+        "t": "Planning",
+        "s": "diagnostics",
+        "c": [
+         "Simulation CT, contouring",
+         "Dose constraints"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "Cord compression",
+         "SVC syndrome, bleeding"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "management",
+        "c": [
+         "Hypofractionation",
+         "Chemoradiotherapy"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Gray (Gy):** unit of absorbed dose; 1 Gy equals 1 joule per kilogram",
+      "**Fraction:** one treatment session; standard schedules are 1.8–2 Gy daily, five days a week",
+      "**Hypofractionation:** larger doses per fraction in fewer sessions {6, 7}",
+      "**Curative (radical) intent:** aims to cure, alone or with chemotherapy",
+      "**Adjuvant or neoadjuvant:** after or before surgery",
+      "**Palliative intent:** symptom control",
+      "**Radiosensitizer:** drug that enhances radiation effect, such as cisplatin or 5-fluorouracil",
+      "**Organs at risk:** normal tissues limiting the dose"
+     ]
+    },
+    {
+     "h": "Radiosensitivity of tumors"
+    },
+    {
+     "table": {
+      "title": "Radiosensitivity",
+      "label": "Group",
+      "cols": [
+       "Examples"
+      ],
+      "rows": [
+       {
+        "label": "Highly sensitive",
+        "cells": [
+         "Lymphoma, seminoma, leukemia, small cell lung cancer"
+        ]
+       },
+       {
+        "label": "Moderately sensitive",
+        "cells": [
+         "Squamous cell carcinomas, breast, prostate, cervix"
+        ]
+       },
+       {
+        "label": "Relatively resistant",
+        "cells": [
+         "Melanoma, sarcoma, renal cell carcinoma, glioma (needs high dose)"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "radiobiology",
+   "title": "Radiobiology",
+   "blocks": [
+    {
+     "ul": [
+      "**Mechanism:** ionizing radiation causes DNA single- and double-strand breaks, directly or via free radicals from water",
+      "**Oxygen effect:** hypoxic cells are about 2.5–3 times more resistant because oxygen fixes DNA damage",
+      "**Cell cycle:** G2/M cells are most sensitive; late S phase is most resistant",
+      "**Linear-quadratic model:** alpha/beta ratio describes fractionation sensitivity; late-responding tissues have low alpha/beta, so large fractions raise late toxicity",
+      "**Prostate cancer:** low alpha/beta supports hypofractionation {7}"
+     ]
+    },
+    {
+     "h": "The 4 Rs of fractionation {1}"
+    },
+    {
+     "ul": [
+      "**Repair:** normal tissue repairs sublethal damage between fractions",
+      "**Repopulation:** surviving cells regrow during treatment",
+      "**Redistribution:** cells move into more sensitive phases",
+      "**Reoxygenation:** hypoxic cells become better oxygenated",
+      "**Fifth R:** intrinsic radiosensitivity"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Fractionation spares normal tissue (repair, repopulation) and hits tumors (redistribution, reoxygenation) more."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "modalities",
+   "title": "Modalities",
+   "blocks": [
+    {
+     "table": {
+      "title": "Radiation modalities",
+      "label": "Modality",
+      "cols": [
+       "Characteristics",
+       "Examples"
+      ],
+      "rows": [
+       {
+        "label": "External beam photons (IMRT, VMAT, IGRT)",
+        "cells": [
+         "High-energy x-rays from a linac; conformal dose",
+         "Most solid tumors"
+        ]
+       },
+       {
+        "label": "Electrons",
+        "cells": [
+         "Shallow penetration",
+         "Skin cancers, chest wall boost"
+        ]
+       },
+       {
+        "label": "Proton or particle therapy",
+        "cells": [
+         "Bragg peak; no exit dose",
+         "Pediatric tumors, skull base, chordoma"
+        ]
+       },
+       {
+        "label": "Stereotactic radiosurgery or SBRT (SABR)",
+        "cells": [
+         "Very precise, high dose in 1–5 fractions",
+         "Brain metastases, early lung cancer, oligometastases {9, 10}"
+        ]
+       },
+       {
+        "label": "Brachytherapy",
+        "cells": [
+         "Sealed source placed in or next to tumor",
+         "Cervix, prostate, skin, esophagus"
+        ]
+       },
+       {
+        "label": "Radiopharmaceuticals",
+        "cells": [
+         "Systemic radionuclides",
+         "Iodine-131 (thyroid), radium-223, lutetium-177"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       9,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "indications",
+   "title": "Indications",
+   "blocks": [
+    {
+     "h": "Common settings {1, 3, 5, 6, 8, 11}"
+    },
+    {
+     "ul": [
+      "**Curative alone or with chemotherapy**",
+      [
+       "Early prostate cancer",
+       "Anal and cervical cancers {11}",
+       "Larynx and other head and neck cancers",
+       "Early lung cancer in non-surgical patients (SBRT)",
+       "Skin cancers"
+      ],
+      "**Adjuvant**",
+      [
+       "Breast cancer after breast-conserving surgery {5}",
+       "Positive margins or high-risk features"
+      ],
+      "**Neoadjuvant:** rectal cancer, esophageal cancer",
+      "**Consolidation:** stage III non-small cell lung cancer, with durvalumab after chemoradiotherapy {8}",
+      "**Palliative**",
+      [
+       "Bone metastases (pain) {3}",
+       "Brain metastases {9}",
+       "Bleeding, obstruction"
+      ]
+     ]
+    },
+    {
+     "h": "Contraindications and cautions"
+    },
+    {
+     "ul": [
+      "**Pregnancy:** generally avoided; discuss with the team",
+      "**Previous irradiation** to the same area",
+      "**Connective tissue disease** (scleroderma, SLE): increased late toxicity",
+      "**Ataxia-telangiectasia:** extreme sensitivity",
+      "**Implanted cardiac devices:** dose limits and device checks"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Next best step for a cancer patient with new back pain and a neurologic deficit: dexamethasone and urgent whole-spine MRI, then radiotherapy or surgery."
+     },
+     "lv": [
+      "ck",
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Toxicity",
+   "blocks": [
+    {
+     "h": "Acute effects (during or within weeks) {2}"
+    },
+    {
+     "ul": [
+      "**Skin:** erythema, dry or moist desquamation",
+      "**Mucosa:** mucositis, esophagitis, diarrhea, cystitis",
+      "**Marrow:** cytopenias if large marrow volume",
+      "**General:** fatigue, nausea, alopecia in the field"
+     ]
+    },
+    {
+     "h": "Late effects (months to years) {2}"
+    },
+    {
+     "ul": [
+      "**Fibrosis and atrophy** of skin and subcutaneous tissue",
+      "**Pneumonitis, then pulmonary fibrosis**",
+      "**Heart:** coronary disease, pericarditis, valve disease",
+      "**Spinal cord:** myelopathy; risk about 0.2% at 50 Gy {2}",
+      "**Endocrine:** hypothyroidism, infertility",
+      "**Xerostomia and osteoradionecrosis** after head and neck therapy",
+      "**Second cancers** years later"
+     ]
+    },
+    {
+     "h": "Management of common toxicities"
+    },
+    {
+     "ul": [
+      "**Dermatitis:** moisturizers and gentle skin care; steroid cream per local protocol",
+      "**Mucositis:** oral care, analgesia, nutrition",
+      "**Esophagitis:** diet modification and analgesia",
+      "**Pneumonitis:** corticosteroids per local protocol",
+      "**Radiation recall:** inflammation in the old field after chemotherapy"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Late toxicity rises with dose per fraction; acute toxicity tracks total dose in rapidly dividing tissues."
+     },
+     "lv": [
+      "res",
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diagnostics",
+   "title": "Planning and delivery",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Radiotherapy pathway",
+      "cite": [
+       1,
+       2
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Decision for radiotherapy",
+        "items": [
+         "Multidisciplinary meeting",
+         "Consent, device, pregnancy check"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Simulation CT, MRI or PET",
+        "items": [
+         "Immobilization",
+         "Positioning"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Contouring and planning",
+        "items": [
+         "Target volumes",
+         "Organs at risk",
+         "Dose constraints"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Quality assurance and image guidance",
+        "items": [
+         "Daily verification"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Delivery of fractions",
+        "items": [
+         "Weekly toxicity review"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Follow-up",
+        "items": [
+         "Response imaging",
+         "Late effect surveillance"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "caption": "Each step has a safety check; plans are peer reviewed."
+     }
+    },
+    {
+     "h": "Key concepts"
+    },
+    {
+     "ul": [
+      "**Target volumes:** gross tumor, clinical, planning volume",
+      "**Dose constraints:** QUANTEC and local protocols {2}",
+      "**Image-guided therapy:** reduces margins",
+      "**Adaptive therapy:** adjust the plan to tumor changes"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient with prostate cancer receives radiotherapy. Trials such as CHHiP found 60 Gy in 20 fractions non-inferior to 74 Gy in 37 fractions. Which radiobiologic feature explains the interest in hypofractionation here?",
+      "options": [
+       "High alpha/beta ratio",
+       "Low alpha/beta ratio of prostate cancer",
+       "Intrinsic hypoxia",
+       "Short cell cycle",
+       "Resistance to DNA damage"
+      ],
+      "a": 1,
+      "why": "Prostate cancer is thought to have a low alpha/beta ratio, so it responds well to larger fractions, supporting moderate hypofractionation.",
+      "cite": [
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "management",
+   "title": "Evidence and clinical use",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Choosing radiotherapy intent",
+      "cite": [
+       1,
+       3,
+       5
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Patient with cancer"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Intent?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Curative",
+        "items": [
+         "Standard fractionation",
+         "With chemotherapy if indicated"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Adjuvant or neoadjuvant",
+        "items": [
+         "Based on stage and margins"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Palliative",
+        "items": [
+         "Short course",
+         "Often single 8 Gy fraction for bone pain"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Cure"
+       ],
+       [
+        "b",
+        "d",
+        "Combined"
+       ],
+       [
+        "b",
+        "e",
+        "Symptoms"
+       ]
+      ],
+      "caption": "Intent determines dose, fractionation and acceptable toxicity."
+     }
+    },
+    {
+     "h": "Key trials and guidelines {3, 5, 6, 7, 8, 9, 10, 11}"
+    },
+    {
+     "table": {
+      "title": "Selected evidence",
+      "label": "Trial",
+      "cols": [
+       "Setting",
+       "Finding"
+      ],
+      "rows": [
+       {
+        "label": "EBCTCG meta-analysis {5}",
+        "cells": [
+         "Breast radiotherapy after conserving surgery",
+         "Reduced 10-year recurrence and 15-year breast cancer death"
+        ]
+       },
+       {
+        "label": "FAST-Forward {6}",
+        "cells": [
+         "Breast, 26 Gy in 5 fractions vs 40 Gy in 15",
+         "Non-inferior local control at 5 years"
+        ]
+       },
+       {
+        "label": "CHHiP {7}",
+        "cells": [
+         "Prostate, 60 Gy in 20 vs 74 Gy in 37",
+         "Hypofractionation non-inferior"
+        ]
+       },
+       {
+        "label": "PACIFIC {8}",
+        "cells": [
+         "Stage III NSCLC after chemoradiotherapy",
+         "Durvalumab improved progression-free survival"
+        ]
+       },
+       {
+        "label": "Brown et al. {9}",
+        "cells": [
+         "1–3 brain metastases",
+         "Radiosurgery alone caused less cognitive decline than adding whole-brain RT"
+        ]
+       },
+       {
+        "label": "SABR-COMET {10}",
+        "cells": [
+         "Oligometastatic cancer",
+         "Stereotactic ablative radiotherapy improved overall survival"
+        ]
+       },
+       {
+        "label": "Morris et al. {11}",
+        "cells": [
+         "High-risk cervical cancer",
+         "Pelvic RT with cisplatin and 5-FU improved survival over extended-field RT"
+        ]
+       }
+      ],
+      "cite": [
+       3,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Controversies:** optimal hypofractionation schedules; proton versus photon benefit; SABR for oligometastases outside trials {6, 7, 10}",
+      "**ASTRO guidance:** single 8 Gy fraction gives pain relief similar to multiple fractions with a higher retreatment rate {3}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 68-year-old man with painful uncomplicated vertebral metastases from prostate cancer needs palliative radiotherapy. Which schedule is evidence-based and convenient?",
+      "options": [
+       "60 Gy in 30 fractions",
+       "8 Gy in a single fraction",
+       "40 Gy in 20 fractions",
+       "Whole-body irradiation",
+       "No radiotherapy; opioids only"
+      ],
+      "a": 1,
+      "why": "A single 8 Gy fraction provides pain relief similar to multi-fraction regimens, with more retreatment.",
+      "cite": [
+       3
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Which statement about the oxygen effect is correct?",
+      "options": [
+       "Hypoxic tumor cells are more radiosensitive",
+       "Hypoxic cells are about 2.5–3 times more resistant",
+       "Oxygen has no effect on radiation damage",
+       "Oxygen reduces free radical formation",
+       "Anemia improves radiosensitivity"
+      ],
+      "a": 1,
+      "why": "Oxygen fixes radiation-induced DNA damage; hypoxia therefore protects cells.",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Oncologic emergencies treated with radiotherapy"
+    },
+    {
+     "ul": [
+      "**Metastatic spinal cord compression**",
+      [
+       "Back pain, leg weakness, sensory level, sphincter loss",
+       "Urgent MRI of the whole spine",
+       "Dexamethasone per local protocol (commonly 16 mg daily)",
+       "Radiotherapy, often 8 Gy in one fraction, or surgery plus radiotherapy in selected patients {4}"
+      ],
+      "**Superior vena cava syndrome**",
+      [
+       "Facial swelling, dyspnea, dilated chest veins",
+       "CT venography; stent or radiotherapy, chemotherapy for sensitive tumors"
+      ],
+      "**Bleeding tumor**",
+      [
+       "Hemostatic radiotherapy for hemoptysis, hematuria, GI bleeding"
+      ],
+      "**Brain metastases with edema**",
+      [
+       "Dexamethasone and radiosurgery or whole-brain radiotherapy per local protocol {9}"
+      ]
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "ABC, monitoring and analgesia",
+      "Early MRI for neurologic deficits",
+      "Steroids per local protocol",
+      "Call radiation oncology and spine surgery"
+     ]
+    },
+    {
+     "h": "Toxicity emergencies"
+    },
+    {
+     "ul": [
+      "**Radiation pneumonitis:** hypoxia and cough weeks after chest RT; steroids per local protocol",
+      "**Severe mucositis or esophagitis:** hydration, analgesia, feeding support",
+      "**Neutropenic fever** after chemoradiotherapy: sepsis pathway"
+     ]
+    },
+    {
+     "h": "Common 3 am pitfalls"
+    },
+    {
+     "ul": [
+      "Delaying MRI in back pain with neurologic findings",
+      "Missing radiation recall as infection",
+      "Giving radiotherapy to a pregnant patient without discussion"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Cancer plus new back pain and leg weakness: steroids, whole-spine MRI and oncology within hours, not days."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "complications",
+   "title": "Complications",
+   "blocks": [
+    {
+     "ul": [
+      "**Local:** necrosis, ulcers, fistulas, strictures",
+      "**Organ-specific:** pneumonitis, cardiac disease, myelopathy, hypothyroidism, infertility",
+      "**Second cancers** (sarcoma, breast, lung, leukemia) years after exposure",
+      "**Psychosocial:** fatigue, body image, financial burden"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prognosis",
+   "title": "Prognosis and follow-up",
+   "blocks": [
+    {
+     "ul": [
+      "**Outcomes** depend on tumor type, stage and intent {1}",
+      "**Surveillance:** response imaging and late-effects clinics",
+      "**Long-term survivors:** monitor for cardiac, pulmonary, endocrine and second cancer risks {2}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Unit of absorbed dose",
+        "Gray (Gy)"
+       ],
+       [
+        "Standard daily fraction",
+        "1.8–2 Gy"
+       ],
+       [
+        "Most radiosensitive cell cycle phase",
+        "G2/M"
+       ],
+       [
+        "Hypoxic cells",
+        "More resistant (oxygen effect)"
+       ],
+       [
+        "Bragg peak",
+        "Protons; sparing of distal tissue"
+       ],
+       [
+        "Pain from uncomplicated bone metastasis",
+        "Single 8 Gy fraction"
+       ],
+       [
+        "Cord compression with neurologic deficit",
+        "Dexamethasone, MRI, urgent radiotherapy or surgery"
+       ],
+       [
+        "Prostate cancer radiobiology",
+        "Low alpha/beta; hypofractionation"
+       ],
+       [
+        "Late toxicity depends on",
+        "Dose per fraction"
+       ],
+       [
+        "Cisplatin with radiotherapy",
+        "Radiosensitizer; cervical cancer"
+       ],
+       [
+        "Stage III NSCLC after chemoradiotherapy",
+        "Durvalumab consolidation"
+       ]
+      ],
+      "cite": [
+       3,
+       4,
+       7,
+       8,
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "==1 Gy = 1 J/kg;== standard fractionation 1.8–2 Gy daily",
+      "^^4 Rs:^^ repair, repopulation, redistribution, reoxygenation",
+      "^^Hypoxia^^ raises radioresistance",
+      "^^Late effects^^ depend on fraction size; low alpha/beta tissues are most at risk",
+      "^^Hypofractionation^^ validated in breast and prostate cancer {6, 7}",
+      "^^SBRT^^ for oligometastases and early lung cancer {10}",
+      "^^Single 8 Gy^^ for bone pain {3}",
+      "^^Spinal cord tolerance^^ about 50 Gy {2}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Baskar R, Lee KA, Yeo R, Yeoh KW. Cancer and radiation therapy: current advances and future directions. *Int J Med Sci*. 2012;9(3):193–199.",
+   "doi": "10.7150/ijms.3635",
+   "title": "Cancer and radiation therapy review",
+   "source": "Int J Med Sci · 2012"
+  },
+  {
+   "text": "Marks LB, Yorke ED, Jackson A, et al. Use of normal tissue complication probability models in the clinic. *Int J Radiat Oncol Biol Phys*. 2010;76(3 Suppl):S10–S19.",
+   "doi": "10.1016/j.ijrobp.2009.07.1754",
+   "title": "QUANTEC normal tissue complication models",
+   "source": "Int J Radiat Oncol Biol Phys · 2010"
+  },
+  {
+   "text": "Lutz S, Balboni T, Jones J, et al. Palliative radiation therapy for bone metastases: update of an ASTRO evidence-based guideline. *Pract Radiat Oncol*. 2017;7(1):4–12.",
+   "doi": "10.1016/j.prro.2016.08.001",
+   "title": "ASTRO bone metastases guideline update",
+   "source": "Pract Radiat Oncol · 2017"
+  },
+  {
+   "text": "Patchell RA, Tibbs PA, Regine WF, et al. Direct decompressive surgical resection in the treatment of spinal cord compression caused by metastatic cancer: a randomised trial. *Lancet*. 2005;366(9486):643–648.",
+   "doi": "10.1016/S0140-6736(05)66954-1",
+   "title": "Surgery plus radiotherapy for spinal cord compression",
+   "source": "Lancet · 2005"
+  },
+  {
+   "text": "Early Breast Cancer Trialists' Collaborative Group. Effect of radiotherapy after breast-conserving surgery on 10-year recurrence and 15-year breast cancer death: meta-analysis of individual patient data for 10,801 women in 17 randomised trials. *Lancet*. 2011;378(9804):1707–1716.",
+   "doi": "10.1016/S0140-6736(11)61629-2",
+   "title": "EBCTCG radiotherapy meta-analysis",
+   "source": "Lancet · 2011"
+  },
+  {
+   "text": "Brunt AM, Haviland JS, Wheatley DA, et al. Hypofractionated breast radiotherapy for 1 week versus 3 weeks (FAST-Forward): 5-year efficacy and late normal tissue effects results from a multicentre, non-inferiority, randomised, phase 3 trial. *Lancet*. 2020;395(10237):1613–1626.",
+   "doi": "10.1016/S0140-6736(20)30932-6",
+   "title": "FAST-Forward trial",
+   "source": "Lancet · 2020"
+  },
+  {
+   "text": "Dearnaley D, Syndikus I, Mossop H, et al. Conventional versus hypofractionated high-dose intensity-modulated radiotherapy for prostate cancer: 5-year outcomes of the randomised, non-inferiority, phase 3 CHHiP trial. *Lancet Oncol*. 2016;17(8):1047–1060.",
+   "doi": "10.1016/S1470-2045(16)30102-4",
+   "title": "CHHiP trial",
+   "source": "Lancet Oncol · 2016"
+  },
+  {
+   "text": "Antonia SJ, Villegas A, Daniel D, et al. Durvalumab after chemoradiotherapy in stage III non-small-cell lung cancer. *N Engl J Med*. 2017;377(20):1919–1929.",
+   "doi": "10.1056/NEJMoa1709937",
+   "title": "PACIFIC durvalumab trial",
+   "source": "N Engl J Med · 2017"
+  },
+  {
+   "text": "Brown PD, Jaeckle K, Ballman KV, et al. Effect of radiosurgery alone vs radiosurgery with whole brain radiation therapy on cognitive function in patients with 1 to 3 brain metastases: a randomized clinical trial. *JAMA*. 2016;316(4):401–409.",
+   "doi": "10.1001/jama.2016.9839",
+   "title": "Radiosurgery with or without whole brain radiotherapy",
+   "source": "JAMA · 2016"
+  },
+  {
+   "text": "Palma DA, Olson R, Harrow S, et al. Stereotactic ablative radiotherapy versus standard of care palliative treatment in patients with oligometastatic cancers (SABR-COMET): a randomised, phase 2, open-label trial. *Lancet*. 2019;393(10185):2051–2058.",
+   "doi": "10.1016/S0140-6736(18)32487-5",
+   "title": "SABR-COMET trial",
+   "source": "Lancet · 2019"
+  },
+  {
+   "text": "Morris M, Eifel PJ, Lu J, et al. Pelvic radiation with concurrent chemotherapy compared with pelvic and para-aortic radiation for high-risk cervical cancer. *N Engl J Med*. 1999;340(15):1137–1143.",
+   "doi": "10.1056/nejm199904153401501",
+   "title": "Cisplatin chemoradiation in cervical cancer",
+   "source": "N Engl J Med · 1999"
+  }
+ ],
+ "glossary": {
+  "gray": [
+   "Gray (Gy)",
+   "Unit of absorbed dose; 1 Gy = 1 joule per kilogram.",
+   "Physics › General physics"
+  ],
+  "fractionation": [
+   "Fractionation",
+   "Division of total dose into daily treatments to spare normal tissue.",
+   "Internal medicine › Hematology and oncology"
+  ],
+  "hypofractionation": [
+   "Hypofractionation",
+   "Fewer fractions with higher dose per fraction.",
+   "Internal medicine › Hematology and oncology"
+  ],
+  "sbrt": [
+   "SBRT",
+   "Stereotactic body radiotherapy: precise high-dose treatment in 1–5 fractions.",
+   "Internal medicine › Hematology and oncology"
+  ],
+  "brachytherapy": [
+   "Brachytherapy",
+   "Radiation from sealed sources placed in or near the tumor.",
+   "Internal medicine › Hematology and oncology"
+  ],
+  "oxygen effect": [
+   "Oxygen effect",
+   "Greater radiosensitivity of oxygenated than hypoxic cells.",
+   "Pathology › Neoplasia"
+  ],
+  "alpha/beta ratio": [
+   "Alpha/beta ratio",
+   "Describes tissue sensitivity to fraction size in the linear-quadratic model.",
+   "Physics › General physics"
+  ],
+  "bragg peak": [
+   "Bragg peak",
+   "Dose maximum of protons at depth with no exit dose.",
+   "Physics › General physics"
+  ],
+  "radiosensitizer": [
+   "Radiosensitizer",
+   "Drug that enhances radiation-induced cell killing.",
+   "Pharmacology › Anticancer drugs"
+  ],
+  "radiation pneumonitis": [
+   "Radiation pneumonitis",
+   "Lung inflammation after thoracic radiotherapy.",
+   "Internal medicine › Pulmonology"
+  ],
+  "spinal cord compression": [
+   "Metastatic spinal cord compression",
+   "Oncologic emergency; steroids, MRI and urgent radiotherapy or surgery.",
+   "Internal medicine › Hematology and oncology"
+  ],
+  "organs at risk": [
+   "Organs at risk",
+   "Normal tissues whose tolerance limits the radiation dose.",
+   "Internal medicine › Hematology and oncology"
+  ],
+  "imrt": [
+   "IMRT",
+   "Intensity-modulated radiotherapy: beams shaped to conform dose.",
+   "Internal medicine › Hematology and oncology"
+  ],
+  "radiation recall": [
+   "Radiation recall",
+   "Inflammatory reaction in a prior radiation field triggered by a drug.",
+   "Internal medicine › Hematology and oncology"
+  ],
+  "quantec": [
+   "QUANTEC",
+   "Quantitative analysis of normal tissue effects in the clinic; dose-volume constraints.",
+   "Internal medicine › Hematology and oncology"
+  ]
+ }
+}

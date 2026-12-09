@@ -1,0 +1,1643 @@
+{
+ "title": "Ionizing radiation",
+ "category": [
+  "Physics",
+  "General physics"
+ ],
+ "aliases": [
+  "Radiation",
+  "X-ray",
+  "Radiation exposure",
+  "Acute radiation syndrome",
+  "ARS",
+  "Radiation protection"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Ionizing radiation carries enough energy to strip electrons from atoms. It includes alpha and beta particles, gamma rays, X-rays and neutrons. {1, 5}"
+    },
+    {
+     "p": "It harms cells mostly by breaking DNA, directly or through free radicals made from water. Dividing, undifferentiated cells are the most sensitive. High doses cause predictable tissue damage (deterministic effects); low doses add a small chance of cancer (stochastic effects). {1, 4, 6}"
+    },
+    {
+     "p": "Medicine uses it for imaging, nuclear medicine and radiotherapy. The rule is ==justify the test, then keep the dose as low as reasonably achievable (ALARA)==. Time, distance and shielding protect staff. {2, 5, 7}"
+    },
+    {
+     "p": "Large exposures cause acute radiation syndrome. Care is: treat life threats, decontaminate, estimate the dose, give supportive care and G-CSF, and use antidotes for internal contamination. {8}"
+    },
+    {
+     "mindmap": {
+      "root": "Ionizing radiation",
+      "nodes": [
+       {
+        "t": "Types and units",
+        "s": "definitions",
+        "c": [
+         "Alpha, beta, gamma, X-ray, neutron",
+         "Gy, Sv, Bq"
+        ]
+       },
+       {
+        "t": "Interaction with matter",
+        "s": "physics",
+        "c": [
+         "Photoelectric, Compton",
+         "Half-life, attenuation"
+        ]
+       },
+       {
+        "t": "Sources and doses",
+        "s": "sources",
+        "c": [
+         "Background about 2–3 mSv/yr",
+         "CT and nuclear medicine"
+        ]
+       },
+       {
+        "t": "Biological effects",
+        "s": "effects",
+        "c": [
+         "DNA breaks, ROS",
+         "Deterministic vs stochastic"
+        ]
+       },
+       {
+        "t": "Clinical uses",
+        "s": "uses",
+        "c": [
+         "Imaging, radiotherapy",
+         "Radionuclide therapy"
+        ]
+       },
+       {
+        "t": "Radiation protection",
+        "s": "protection",
+        "c": [
+         "ALARA",
+         "Pregnancy and children"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "Acute radiation syndrome",
+         "Decontamination, antidotes"
+        ]
+       },
+       {
+        "t": "Rapid review",
+        "s": "rapid",
+        "c": [
+         "Key numbers"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "h": "Types of ionizing radiation {5}"
+    },
+    {
+     "table": {
+      "cols": [
+       "What it is",
+       "Penetration",
+       "Main hazard",
+       "Shield"
+      ],
+      "rows": [
+       {
+        "label": "Alpha",
+        "cells": [
+         "Helium nucleus (2 protons, 2 neutrons)",
+         "Stopped by paper or skin",
+         "Internal emitters (polonium, plutonium, radium, radon progeny); very high ionization density",
+         "Not needed externally"
+        ]
+       },
+       {
+        "label": "Beta",
+        "cells": [
+         "Electron or positron",
+         "Millimetres of tissue",
+         "Skin burns; internal emitters",
+         "Plastic or glass (lead makes bremsstrahlung X-rays)"
+        ]
+       },
+       {
+        "label": "Gamma",
+        "cells": [
+         "Photon from the nucleus",
+         "Whole body",
+         "External whole-body dose",
+         "Lead, concrete"
+        ]
+       },
+       {
+        "label": "X-ray",
+        "cells": [
+         "Photon from electron interactions",
+         "Whole body",
+         "Medical imaging dose",
+         "Lead apron, walls"
+        ]
+       },
+       {
+        "label": "Neutron",
+        "cells": [
+         "Uncharged particle",
+         "Very deep",
+         "Reactor and criticality accidents; makes materials radioactive",
+         "Hydrogen-rich: water, polyethylene"
+        ]
+       }
+      ],
+      "label": "Type"
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Units"
+    },
+    {
+     "table": {
+      "cols": [
+       "SI unit",
+       "Meaning",
+       "Old unit"
+      ],
+      "rows": [
+       {
+        "label": "Activity",
+        "cells": [
+         "Becquerel (Bq)",
+         "1 decay per second",
+         "Curie: 3.7 × 10¹⁰ Bq"
+        ]
+       },
+       {
+        "label": "Absorbed dose",
+        "cells": [
+         "Gray (Gy)",
+         "1 joule per kg of tissue",
+         "1 Gy = 100 rad"
+        ]
+       },
+       {
+        "label": "Equivalent dose",
+        "cells": [
+         "Sievert (Sv)",
+         "Absorbed dose × radiation weighting factor",
+         "1 Sv = 100 rem"
+        ]
+       },
+       {
+        "label": "Effective dose",
+        "cells": [
+         "Sievert (Sv)",
+         "Sum over organs of equivalent dose × tissue weighting factor; compares risk of different exposures",
+         "rem"
+        ]
+       }
+      ],
+      "label": "Quantity",
+      "cite": [
+       5
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Radiation weighting factor:** photons and electrons 1, protons 2, alpha particles 20, neutrons 2.5–20 by energy",
+      "**Tissue weighting factors (examples)**",
+      [
+       "0.12: red marrow, colon, lung, stomach, breast",
+       "0.08: gonads",
+       "0.04: bladder, oesophagus, liver, thyroid",
+       "0.01: bone surface, brain, salivary glands, skin"
+      ],
+      "**Linear energy transfer (LET):** energy deposited per path length; high for alpha and neutrons, low for X-rays",
+      "**Effective dose is for protection, not for an individual's risk:** do not use it to predict a single patient's outcome"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Gy measures what tissue absorbs; Sv adjusts for how harmful the radiation type is; Bq counts decays."
+     }
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "title": "Physics of radiation and matter",
+   "blocks": [
+    {
+     "h": "Radioactive decay"
+    },
+    {
+     "ul": [
+      "**Decay law:** N = N₀ × e^(−λt)",
+      "**Half-life (t½):** time for activity to halve; t½ = 0.693 ÷ λ",
+      "**After n half-lives:** activity is (½)ⁿ of the start",
+      "**Effective half-life:** combines physical decay and biological clearance",
+      "**Alpha decay:** lowers atomic number by 2",
+      "**Beta-minus decay:** neutron becomes proton; atomic number rises by 1",
+      "**Positron decay (β+):** proton becomes neutron; the positron annihilates to two 511 keV photons (PET)",
+      "**Electron capture and isomeric transition:** give gamma photons (Tc-99m)"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Half-life",
+       "Emission",
+       "Medical use"
+      ],
+      "rows": [
+       {
+        "label": "Technetium-99m",
+        "cells": [
+         "6 hours",
+         "Gamma 140 keV",
+         "Most nuclear imaging (bone, cardiac, thyroid, renal)"
+        ]
+       },
+       {
+        "label": "Fluorine-18",
+        "cells": [
+         "110 minutes",
+         "Positron",
+         "FDG PET"
+        ]
+       },
+       {
+        "label": "Iodine-123",
+        "cells": [
+         "13 hours",
+         "Gamma",
+         "Thyroid imaging, MIBG"
+        ]
+       },
+       {
+        "label": "Iodine-131",
+        "cells": [
+         "8 days",
+         "Beta and gamma",
+         "Thyroid cancer and hyperthyroidism therapy"
+        ]
+       },
+       {
+        "label": "Thallium-201",
+        "cells": [
+         "73 hours",
+         "Gamma (X-ray)",
+         "Myocardial perfusion"
+        ]
+       },
+       {
+        "label": "Lutetium-177",
+        "cells": [
+         "6.7 days",
+         "Beta and gamma",
+         "PSMA and DOTATATE therapy"
+        ]
+       },
+       {
+        "label": "Radium-223",
+        "cells": [
+         "11 days",
+         "Alpha",
+         "Bone metastases in prostate cancer"
+        ]
+       },
+       {
+        "label": "Cesium-137",
+        "cells": [
+         "30 years",
+         "Beta and gamma",
+         "Contamination incidents"
+        ]
+       },
+       {
+        "label": "Cobalt-60",
+        "cells": [
+         "5.3 years",
+         "Gamma",
+         "Teletherapy sources"
+        ]
+       }
+      ],
+      "label": "Radionuclide",
+      "cite": [
+       10
+      ]
+     }
+    },
+    {
+     "h": "Interaction of photons with tissue"
+    },
+    {
+     "ul": [
+      "**Photoelectric effect:** photon absorbed by an inner electron; dominates at low energy and in high-Z material (bone, contrast, lead); creates image contrast",
+      "**Compton scatter:** photon scatters off an outer electron; dominates in soft tissue at diagnostic and therapeutic energies; major source of staff dose",
+      "**Pair production:** photon above 1.02 MeV becomes an electron and positron",
+      "**Attenuation:** I = I₀ × e^(−μx); the half-value layer (HVL) halves the beam",
+      "**Inverse square law:** intensity falls with the square of the distance; double the distance, quarter the dose rate"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Time, distance, shielding: spend less time, stand farther away, put something dense in the way."
+     }
+    }
+   ]
+  },
+  {
+   "id": "sources",
+   "title": "Sources and typical doses",
+   "blocks": [
+    {
+     "h": "Exposure sources {5, 7, 11}"
+    },
+    {
+     "ul": [
+      "**Natural background**",
+      [
+       "Radon progeny: the largest share",
+       "Cosmic rays, rising with altitude and flying",
+       "Terrestrial gamma rays",
+       "Internal potassium-40"
+      ],
+      "**Medical**",
+      [
+       "The largest man-made source in high-income countries",
+       "CT is the main contributor to collective dose",
+       "Use of CT and nuclear imaging rose sharply over the last decades {2, 7}"
+      ],
+      "**Occupational**",
+      [
+       "Interventional staff, radiographers, nuclear medicine, nuclear industry, aircrew"
+      ],
+      "**Other:** fallout, accidents, deliberate release"
+     ]
+    },
+    {
+     "h": "Approximate effective doses of common tests {5}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Approximate effective dose (mSv)"
+      ],
+      "rows": [
+       {
+        "label": "Chest radiograph (PA and lateral)",
+        "cells": [
+         "0.1"
+        ]
+       },
+       {
+        "label": "Mammography",
+        "cells": [
+         "0.4"
+        ]
+       },
+       {
+        "label": "CT head",
+        "cells": [
+         "2"
+        ]
+       },
+       {
+        "label": "CT chest",
+        "cells": [
+         "7"
+        ]
+       },
+       {
+        "label": "CT abdomen and pelvis",
+        "cells": [
+         "8–10"
+        ]
+       },
+       {
+        "label": "Bone scan (Tc-99m)",
+        "cells": [
+         "about 6"
+        ]
+       },
+       {
+        "label": "FDG PET",
+        "cells": [
+         "about 14"
+        ]
+       },
+       {
+        "label": "Natural background per year",
+        "cells": [
+         "about 2–3"
+        ]
+       }
+      ],
+      "label": "Examination",
+      "cite": [
+       5
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Values vary** by scanner, protocol and patient size; use local figures when counselling",
+      "**Compare with background:** a chest radiograph equals a few days of natural background"
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "effects",
+   "title": "Biological effects",
+   "blocks": [
+    {
+     "h": "Mechanisms {1, 10}"
+    },
+    {
+     "ul": [
+      "**Direct action:** radiation ionizes DNA",
+      "**Indirect action:** water radiolysis makes hydroxyl radicals and other ROS that attack DNA",
+      "**Lesions:** base damage, single-strand breaks, double-strand breaks, crosslinks",
+      "**Double-strand breaks:** the critical lesion; repaired by non-homologous end joining or homologous recombination",
+      "**Outcomes**",
+      [
+       "Correct repair",
+       "Mutation and genomic instability",
+       "Apoptosis or mitotic death",
+       "Senescence"
+      ],
+      "**Oxygen effect:** oxygen fixes radical damage; hypoxic tumour cells are about 2–3 times more resistant",
+      "**Cell cycle:** G2/M cells are the most sensitive; late S phase the most resistant"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Radiosensitivity"
+    },
+    {
+     "ul": [
+      "**Bergonié-Tribondeau law:** cells that divide fast and are undifferentiated are the most sensitive",
+      "**Sensitive tissues**",
+      [
+       "Lymphocytes",
+       "Bone marrow stem cells",
+       "Intestinal crypt cells",
+       "Gonads",
+       "Skin basal layer",
+       "Lens epithelium"
+      ],
+      "**Resistant tissues**",
+      [
+       "Neurons",
+       "Muscle",
+       "Mature bone and cartilage"
+      ],
+      "**Radiosensitive tumours:** lymphoma, seminoma, small cell lung cancer",
+      "**Relatively radioresistant tumours:** melanoma, renal cell carcinoma, sarcoma"
+     ]
+    },
+    {
+     "h": "Deterministic (tissue) effects"
+    },
+    {
+     "ul": [
+      "**Rule:** a dose threshold exists; severity rises with dose",
+      "**Approximate thresholds (acute dose)**",
+      [
+       "Testis: temporary sterility about 0.15 Gy",
+       "Lens: opacity about 0.5 Gy",
+       "Transient skin erythema about 2 Gy",
+       "Bone marrow depression about 0.5–1 Gy",
+       "Epilation about 3 Gy",
+       "Permanent skin damage and necrosis: many Gy"
+      ],
+      "**Interventional radiology:** skin injury appears days to weeks after fluoroscopy"
+     ]
+    },
+    {
+     "h": "Stochastic effects {4, 6}"
+    },
+    {
+     "ul": [
+      "**Rule:** no threshold assumed (linear no-threshold model); probability rises with dose, severity does not",
+      "**Cancer:** leukemia first (2–5 years); solid cancers later (10 years or more)",
+      "**Evidence**",
+      [
+       "Atomic bomb survivors: clear excess of solid cancer; dose-response consistent with linearity {6}",
+       "Nuclear workers (INWORKS): excess cancer mortality at low cumulative doses {4}",
+       "Children after CT: higher leukemia and brain tumour risk, small absolute risk {3}"
+      ],
+      "**Hereditary effects:** seen in animals; not shown clearly in humans"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Radiation in pregnancy {9}"
+    },
+    {
+     "ul": [
+      "**Fetal dose below 50 mGy:** not associated with increased anomalies or pregnancy loss",
+      "**High doses (above about 100 mGy)** in early gestation can cause death, malformation or growth restriction",
+      "**Weeks 8–15:** most sensitive for brain development",
+      "**Childhood cancer:** small increase in risk after in utero exposure"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uses",
+   "title": "Clinical use of radiation",
+   "blocks": [
+    {
+     "h": "Imaging {2, 5}"
+    },
+    {
+     "ul": [
+      "**Radiography and fluoroscopy:** low dose per exam; fluoroscopy dose depends on time",
+      "**CT:** highest dose of everyday imaging; dose depends on protocol",
+      "**Nuclear medicine and PET:** tracer in the body; dose from the radionuclide's half-life",
+      "**Not ionizing:** ultrasound and MRI"
+     ]
+    },
+    {
+     "h": "Radiotherapy {10}"
+    },
+    {
+     "ul": [
+      "**External beam:** photons or electrons, sometimes protons",
+      "**Brachytherapy:** sealed source placed in or near the tumour",
+      "**Radionuclide therapy:** I-131, Lu-177, Ra-223, Y-90, Sr-89",
+      "**Typical curative course:** about 60–70 Gy for many solid tumours in 1.8–2 Gy daily fractions",
+      "**Fractionation helps because of the 5 Rs**",
+      [
+       "Repair of normal tissue",
+       "Reassortment into sensitive phases",
+       "Repopulation",
+       "Reoxygenation of hypoxic tumour",
+       "Radiosensitivity differences"
+      ],
+      "**Acute effects:** dermatitis, mucositis, nausea, fatigue, cytopenias",
+      "**Late effects:** fibrosis, pneumonitis, myelopathy, cataract, hypothyroidism, second cancers"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Patients treated with radioactive iodine: follow local rules for isolation, separate bathroom use, and distance from children and pregnant women."
+     }
+    }
+   ]
+  },
+  {
+   "id": "protection",
+   "title": "Radiation protection",
+   "blocks": [
+    {
+     "h": "Principles {5, 7, 9}"
+    },
+    {
+     "ul": [
+      "**Justification:** the benefit must outweigh the risk; ask if the result will change management",
+      "**Optimization (ALARA):** lowest dose that answers the question",
+      "**Dose limits:** apply to workers and the public, not to patients",
+      "**Alternatives first:** ultrasound or MRI when equally good (children, pregnancy, young adults)",
+      "**Repeat imaging:** avoid duplication; use guidelines and decision rules"
+     ]
+    },
+    {
+     "h": "Staff safety"
+    },
+    {
+     "ul": [
+      "**Time:** shorten fluoroscopy; pulsed mode",
+      "**Distance:** step back; the scattered dose falls rapidly",
+      "**Shielding:** lead apron and thyroid collar, leaded glasses, mobile screens",
+      "**Monitoring:** personal dosimeter worn at the collar outside the apron; second one under it for pregnancy",
+      "**Pregnant workers:** declare early; follow local limits"
+     ]
+    },
+    {
+     "h": "Children and pregnancy"
+    },
+    {
+     "ul": [
+      "**Children:** more sensitive and longer life ahead; use child-sized protocols (Image Gently)",
+      "**Pregnancy:** do not withhold a necessary scan; choose ultrasound or MRI first where it answers the question; document the counselling {9}",
+      "**Contrast:** iodinated contrast may be used when needed; avoid gadolinium unless essential",
+      "**Breastfeeding:** most imaging needs no interruption; some radionuclides need a pause (per local protocol)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diagnostics",
+   "title": "Assessing an exposure",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Suspected radiation exposure: triage",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Radiation incident patient"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Life-threatening injury?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "warn",
+        "t": "Treat first",
+        "items": [
+         "Airway, bleeding, shock",
+         "Contamination is secondary"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "test",
+        "t": "Contamination survey",
+        "items": [
+         "Monitor with a survey meter",
+         "Staff wear PPE"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Remove clothing, wash",
+        "items": [
+         "Bag and label clothes",
+         "Collect samples"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Estimate dose",
+        "items": [
+         "Time to vomiting",
+         "Lymphocyte count, repeated",
+         "Dosimeters, exposure history"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Symptoms or high dose?"
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 3,
+        "k": "tx",
+        "t": "Admit, treat ARS",
+        "items": [
+         "See management"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 5,
+        "c": 1,
+        "k": "ok",
+        "t": "Low dose",
+        "items": [
+         "Follow-up and counselling"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "g",
+        "h",
+        "Yes"
+       ],
+       [
+        "g",
+        "i",
+        "No"
+       ]
+      ],
+      "cite": [
+       8
+      ]
+     }
+    },
+    {
+     "h": "Dose estimation {8}"
+    },
+    {
+     "ul": [
+      "**Time to onset of vomiting:** earlier means higher dose",
+      "**Absolute lymphocyte count:** check every 6–8 hours for 2–3 days; steep fall means high dose",
+      "**Other early signs:** diarrhea, fever, erythema, headache, hypotension",
+      "**Dicentric chromosome assay:** reference biodosimetry method; needs a specialist lab",
+      "**Physical dosimetry:** badges, source distance and time",
+      "**Repeat counts:** CBC with differential serially for weeks"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "differential",
+   "title": "Acute radiation syndrome",
+   "blocks": [
+    {
+     "h": "Phases {8}"
+    },
+    {
+     "ul": [
+      "**Prodrome:** nausea, vomiting, fatigue, within minutes to hours; shorter delay means higher dose",
+      "**Latent phase:** feels well; length shrinks as dose rises",
+      "**Manifest illness:** organ failure from the damaged system",
+      "**Recovery or death**"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Dose (whole body)",
+       "Main problems",
+       "Timing"
+      ],
+      "rows": [
+       {
+        "label": "Hematopoietic",
+        "cells": [
+         "From about 1 Gy",
+         "Pancytopenia, infection, bleeding",
+         "Weeks"
+        ]
+       },
+       {
+        "label": "Gastrointestinal",
+        "cells": [
+         "From about 6 Gy",
+         "Severe diarrhea, dehydration, sepsis, bleeding",
+         "Days to 2 weeks"
+        ]
+       },
+       {
+        "label": "Neurovascular",
+        "cells": [
+         "Above about 20 Gy",
+         "Confusion, hypotension, seizures, coma",
+         "Hours to days; usually fatal"
+        ]
+       },
+       {
+        "label": "Cutaneous (partial body)",
+        "cells": [
+         "Variable",
+         "Erythema, blisters, ulceration, necrosis",
+         "Days to weeks"
+        ]
+       }
+      ],
+      "label": "Subsyndrome",
+      "cite": [
+       8
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Doses above about 6 Gy** cause multi-organ failure; survival needs intensive care and may not be possible",
+      "**Skin injury** evolves in waves; healing is slow; wound care by specialists"
+     ],
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "management",
+   "title": "Management",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Managing radiation injury",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Confirmed exposure"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Which problem?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "External contamination",
+        "items": [
+         "Remove clothes",
+         "Wash skin and wounds",
+         "Contain runoff"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Acute radiation syndrome",
+        "items": [
+         "Supportive care",
+         "G-CSF early",
+         "Antimicrobials, irradiated blood"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Internal contamination",
+        "items": [
+         "Identify isotope",
+         "Give decorporation agent",
+         "Bioassay: urine, feces"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "warn",
+        "t": "Call radiation experts",
+        "items": [
+         "REAC/TS or local service",
+         "Radiation safety officer"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "b",
+        "d"
+       ],
+       [
+        "b",
+        "e"
+       ],
+       [
+        "d",
+        "f"
+       ]
+      ],
+      "cite": [
+       8
+      ]
+     }
+    },
+    {
+     "h": "Hematopoietic ARS {8}"
+    },
+    {
+     "ul": [
+      "**Supportive care first:** fluids, antiemetics (ondansetron), pain relief",
+      "**Cytokines:** G-CSF (filgrastim, pegfilgrastim) or GM-CSF started early; dosing per label or local protocol",
+      "**Infection:** antimicrobial prophylaxis and treatment of neutropenic fever per protocol",
+      "**Transfusion:** irradiated, leukoreduced blood products",
+      "**Hematopoietic cell transplant:** rarely, in selected cases with expert advice"
+     ],
+     "lv": [
+      "res",
+      "intern"
+     ]
+    },
+    {
+     "h": "Internal contamination: decorporation {8}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Agent",
+       "Action"
+      ],
+      "rows": [
+       {
+        "label": "Radioiodine (I-131, I-125)",
+        "cells": [
+         "Potassium iodide (KI)",
+         "Blocks thyroid uptake; most effective given before or within hours of exposure; dose by age per local protocol"
+        ]
+       },
+       {
+        "label": "Cesium-137, thallium",
+        "cells": [
+         "Prussian blue",
+         "Binds in the gut and interrupts recirculation"
+        ]
+       },
+       {
+        "label": "Plutonium, americium, curium",
+        "cells": [
+         "Ca-DTPA first, then Zn-DTPA",
+         "Chelation; best early"
+        ]
+       },
+       {
+        "label": "Strontium, radium",
+        "cells": [
+         "Alginate, calcium salts",
+         "Reduce absorption"
+        ]
+       },
+       {
+        "label": "Tritium",
+        "cells": [
+         "Fluids, diuresis",
+         "Dilutes body water"
+        ]
+       }
+      ],
+      "label": "Contaminant",
+      "cite": [
+       8
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Do not delay life-saving care** because of contamination; staff dose from a contaminated patient is small",
+      "**Universal precautions** (gown, gloves, mask) are protective for most contamination",
+      "**Wound with embedded fragment:** irrigate, remove, monitor",
+      "**Radiotherapy toxicities:** supportive care per oncology protocol"
+     ],
+     "lv": [
+      "oncall",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "**Vomiting within an hour of exposure**",
+      "**Profuse early diarrhea**",
+      "**Erythema within hours**",
+      "**Hypotension or neurologic change**",
+      "**Very high Geiger readings on skin**"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "**Treat life threats** (ABC, bleeding, trauma) before decontamination",
+      "**Protect staff:** gown, gloves, mask, eye protection; dosimeter; wear PPE; limit time near the patient",
+      "**Monitor:** survey the patient; mark hot spots",
+      "**Remove clothes:** removes most surface contamination; bag, seal and label",
+      "**Wash:** soap and lukewarm water, from clean to dirty; cover wounds first",
+      "**Send:** CBC with differential at 0, then every 6–8 h; electrolytes, creatinine, type and screen; HLA typing if high dose; urine and feces for bioassay if internal exposure",
+      "**Record:** time of exposure, time of first vomiting, symptoms"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "Immediate treatment"
+    },
+    {
+     "ul": [
+      "**IV fluids** and antiemetics for vomiting",
+      "**KI for radioiodine:** give early; dose per age band, per local protocol",
+      "**Prussian blue or DTPA** by isotope, after advice from a radiation expert",
+      "**G-CSF** for expected severe marrow suppression; per label or protocol",
+      "**Analgesia and burn-type wound care** for skin injury"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "Who to call"
+    },
+    {
+     "ul": [
+      "**Radiation safety officer and hospital incident lead**",
+      "**Radiation emergency assistance centre (REAC/TS in the USA) or national equivalent**",
+      "**Poison control**",
+      "**Hematology/oncology and burn services**",
+      "**Public health authorities** for a public incident"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "The patient is not a danger to staff in the way people fear: treat first, decontaminate second, and use PPE."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Imaging a pregnant or young trauma patient: do the CT that is needed. The fetal dose from one abdominal CT is below the 50 mGy level of concern."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Deciding on an ionizing-radiation test",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Imaging request"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Will it change management?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "ok",
+        "t": "Do not image",
+        "items": [
+         "Watchful waiting",
+         "Clinical decision rule"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "Ultrasound or MRI adequate?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "test",
+        "t": "Use non-ionizing test"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Pregnant or child?"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 1,
+        "k": "tx",
+        "t": "Image with protocol",
+        "items": [
+         "Lowest dose that answers",
+         "Shield per protocol",
+         "Document counselling"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 3,
+        "k": "tx",
+        "t": "Standard protocol",
+        "items": [
+         "ALARA"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       9,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "controversies",
+   "title": "Key evidence and controversies",
+   "blocks": [
+    {
+     "h": "Evidence {2, 3, 4, 6}"
+    },
+    {
+     "ul": [
+      "**Linear no-threshold model:** used for protection; risk at doses below about 100 mSv is uncertain and debated",
+      "**Cohort data:** the atomic bomb survivors and nuclear workers show cancer risk rising with dose {4, 6}",
+      "**CT in children:** association with leukemia and brain tumour; confounding by indication is possible {3}",
+      "**CT projections:** estimates that a small percentage of future cancers could come from CT use; models are uncertain {1, 2}",
+      "**Open questions**",
+      [
+       "Risk of repeated low-dose imaging",
+       "Radiation and cardiovascular disease",
+       "Value of screening CT versus its dose"
+      ]
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Radiation type that is most harmful when inhaled or ingested",
+        "Alpha emitter (high LET)"
+       ],
+       [
+        "Unit of absorbed dose",
+        "Gray (1 J/kg)"
+       ],
+       [
+        "Unit adjusting for biological effect",
+        "Sievert"
+       ],
+       [
+        "Unit of activity",
+        "Becquerel (1 decay/s)"
+       ],
+       [
+        "Most radiosensitive blood cell",
+        "Lymphocyte"
+       ],
+       [
+        "Earliest sign in ARS",
+        "Nausea and vomiting; earlier means higher dose"
+       ],
+       [
+        "Best simple dose marker in the first days",
+        "Serial lymphocyte count"
+       ],
+       [
+        "Cesium-137 or thallium contamination",
+        "Prussian blue"
+       ],
+       [
+        "Plutonium or americium contamination",
+        "Ca-DTPA then Zn-DTPA"
+       ],
+       [
+        "Radioiodine exposure",
+        "Potassium iodide, early"
+       ],
+       [
+        "Fetal dose below 50 mGy",
+        "No increase in anomalies or loss"
+       ],
+       [
+        "Dose falls fourfold when distance doubles",
+        "Inverse square law"
+       ],
+       [
+        "Hypoxic tumour cells",
+        "About 2–3 times more radioresistant"
+       ]
+      ],
+      "cite": [
+       8,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^Alpha^^ particles: stopped by skin; dangerous internally",
+      "^^Beta^^ shielding is plastic, not lead",
+      "^^Gamma^^ and ^^X-rays^^ need lead or concrete",
+      "==Lymphocytes are the most radiosensitive circulating cells==",
+      "==Cataract, skin erythema and sterility are deterministic effects==",
+      "==Cancer and hereditary effects are stochastic effects==",
+      "^^Tc-99m^^ half-life 6 h; ^^I-131^^ half-life 8 days",
+      "^^Time to vomiting^^ and ^^lymphocyte kinetics^^ estimate ARS dose",
+      "^^Pregnancy:^^ under 50 mGy is not linked with anomalies or loss {9}"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient swallows a sealed source leaking polonium-210, an alpha emitter. Why is internal contamination much more dangerous than the same activity outside the body?",
+      "options": [
+       "Alpha particles penetrate deeply through tissue",
+       "Alpha particles deposit all their energy in a tiny volume of tissue",
+       "Alpha particles are neutral and uncharged",
+       "Polonium emits only gamma rays",
+       "Alpha particles have low LET"
+      ],
+      "a": 1,
+      "why": "Alpha particles have a very short range but very high LET, so internal emitters deliver intense local damage. Externally, the skin stops them.",
+      "cite": [
+       5
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 28-year-old at 10 weeks of pregnancy has a high-speed car crash and a possible splenic injury. Which approach is best?",
+      "options": [
+       "Defer CT until after delivery",
+       "Perform the CT with ordinary protocols; the fetal dose is below the level of concern",
+       "Use only chest radiography",
+       "Terminate pregnancy",
+       "Give prophylactic fetal radioprotectors"
+      ],
+      "a": 1,
+      "why": "Necessary imaging should not be withheld. A single abdominal CT gives a fetal dose well below 50 mGy, the level below which no increase in anomalies or loss is seen. Document counselling.",
+      "cite": [
+       9
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "After a radiological dispersal incident, a patient has cesium-137 internal contamination confirmed by whole-body counting. Which agent increases fecal elimination?",
+      "options": [
+       "Potassium iodide",
+       "Ca-DTPA",
+       "Prussian blue",
+       "Dimercaprol",
+       "Sodium bicarbonate"
+      ],
+      "a": 2,
+      "why": "Prussian blue binds cesium and thallium in the gut and interrupts enterohepatic recirculation. Potassium iodide protects the thyroid from radioiodine, and DTPA is for transuranic elements.",
+      "cite": [
+       8
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A worker receives an accidental whole-body dose and vomits 30 minutes later. What is the most useful laboratory test to follow in the first 48 hours?",
+      "options": [
+       "Serial absolute lymphocyte count",
+       "Serum amylase",
+       "Troponin",
+       "ESR",
+       "Serum ferritin"
+      ],
+      "a": 0,
+      "why": "Lymphocytes fall quickly after irradiation; a steeper fall means a higher dose. Repeated counts guide triage and treatment.",
+      "cite": [
+       8
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Hall EJ, Brenner DJ. Cancer risks from diagnostic radiology. *Br J Radiol*. 2008;81:362–378.",
+   "doi": "10.1259/bjr/01948454",
+   "title": "Cancer risks from diagnostic radiology",
+   "source": "Br J Radiol · 2008"
+  },
+  {
+   "text": "Brenner DJ, Hall EJ. Computed tomography — an increasing source of radiation exposure. *N Engl J Med*. 2007;357:2277–2284.",
+   "doi": "10.1056/NEJMra072149",
+   "title": "CT: increasing radiation exposure",
+   "source": "N Engl J Med · 2007"
+  },
+  {
+   "text": "Pearce MS, Salotti JA, Little MP, et al. Radiation exposure from CT scans in childhood and subsequent risk of leukaemia and brain tumours. *Lancet*. 2012;380:499–505.",
+   "doi": "10.1016/S0140-6736(12)60815-0",
+   "title": "Childhood CT and cancer",
+   "source": "Lancet · 2012"
+  },
+  {
+   "text": "Richardson DB, Cardis E, Daniels RD, et al. Risk of cancer from occupational exposure to ionising radiation (INWORKS). *BMJ*. 2015;351:h5359.",
+   "doi": "10.1136/bmj.h5359",
+   "title": "INWORKS cancer risk",
+   "source": "BMJ · 2015"
+  },
+  {
+   "text": "Mettler FA, Huda W, Yoshizumi TT, Mahesh M. Effective doses in radiology and diagnostic nuclear medicine: a catalog. *Radiology*. 2008;248:254–263.",
+   "doi": "10.1148/radiol.2481071451",
+   "title": "Effective doses catalog",
+   "source": "Radiology · 2008"
+  },
+  {
+   "text": "Ozasa K, Shimizu Y, Suyama A, et al. Studies of the mortality of atomic bomb survivors, Report 14, 1950–2003. *Radiat Res*. 2012;177:229–243.",
+   "doi": "10.1667/RR2629.1",
+   "title": "Atomic bomb survivors, Report 14",
+   "source": "Radiat Res · 2012"
+  },
+  {
+   "text": "Smith-Bindman R, Miglioretti DL, Johnson E, et al. Use of diagnostic imaging studies and associated radiation exposure for patients enrolled in large integrated health care systems, 1996–2010. *JAMA*. 2012;307:2400–2409.",
+   "doi": "10.1001/jama.2012.5960",
+   "title": "Imaging use and radiation exposure",
+   "source": "JAMA · 2012"
+  },
+  {
+   "text": "Dainiak N. Medical management of acute radiation syndrome and associated infections in a high-casualty incident. *J Radiat Res*. 2018;59(suppl 2):ii54–ii64.",
+   "doi": "10.1093/jrr/rry004",
+   "title": "Management of acute radiation syndrome",
+   "source": "J Radiat Res · 2018"
+  },
+  {
+   "text": "ACOG Committee on Obstetric Practice. Committee Opinion No. 723: guidelines for diagnostic imaging during pregnancy and lactation. *Obstet Gynecol*. 2017;130:e210–e216.",
+   "doi": "10.1097/AOG.0000000000002355",
+   "title": "ACOG imaging in pregnancy",
+   "source": "Obstet Gynecol · 2017"
+  },
+  {
+   "text": "Baskar R, Lee KA, Yeo R, Yeoh KW. Cancer and radiation therapy: current advances and future directions. *Int J Med Sci*. 2012;9:193–199.",
+   "doi": "10.7150/ijms.3635",
+   "title": "Cancer and radiation therapy",
+   "source": "Int J Med Sci · 2012"
+  },
+  {
+   "text": "Fazel R, Krumholz HM, Wang Y, et al. Exposure to low-dose ionizing radiation from medical imaging procedures. *N Engl J Med*. 2009;361:849–857.",
+   "doi": "10.1056/NEJMoa0901249",
+   "title": "Low-dose radiation from medical imaging",
+   "source": "N Engl J Med · 2009"
+  }
+ ],
+ "glossary": {
+  "gray": [
+   "Gray",
+   "Unit of absorbed dose: 1 joule of energy per kilogram of tissue.",
+   "Physics › Ionizing radiation"
+  ],
+  "sievert": [
+   "Sievert",
+   "Unit of equivalent and effective dose; adjusts absorbed dose for radiation type and organ sensitivity.",
+   "Physics › Ionizing radiation"
+  ],
+  "becquerel": [
+   "Becquerel",
+   "Unit of radioactivity: one nuclear decay per second.",
+   "Physics › Ionizing radiation"
+  ],
+  "half-life": [
+   "Half-life",
+   "Time for the activity of a radionuclide to fall by half.",
+   "Physics › Ionizing radiation"
+  ],
+  "let": [
+   "Linear energy transfer",
+   "Energy a particle deposits per unit path length; high for alpha particles.",
+   "Physics › Ionizing radiation"
+  ],
+  "alara": [
+   "ALARA",
+   "As low as reasonably achievable: the optimization principle of radiation protection.",
+   "Radiology › Radiation protection"
+  ],
+  "deterministic effect": [
+   "Deterministic effect",
+   "Radiation injury with a dose threshold and severity rising with dose, such as skin burns or cataract.",
+   "Physics › Ionizing radiation"
+  ],
+  "stochastic effect": [
+   "Stochastic effect",
+   "Chance effect such as cancer; probability, not severity, rises with dose.",
+   "Physics › Ionizing radiation"
+  ],
+  "acute radiation syndrome": [
+   "Acute radiation syndrome",
+   "Illness after a large whole-body dose in a short time, with hematopoietic, gastrointestinal and neurovascular forms.",
+   "Emergency medicine › Toxicology"
+  ],
+  "dicentric assay": [
+   "Dicentric chromosome assay",
+   "Reference biodosimetry method counting abnormal chromosomes in lymphocytes.",
+   "Emergency medicine › Toxicology"
+  ],
+  "prussian blue": [
+   "Prussian blue",
+   "Insoluble ferric ferrocyanide that binds cesium and thallium in the gut.",
+   "Pharmacology › Antidotes"
+  ],
+  "dtpa": [
+   "DTPA",
+   "Chelator (calcium and zinc salts) used for plutonium, americium and curium contamination.",
+   "Pharmacology › Antidotes"
+  ],
+  "potassium iodide": [
+   "Potassium iodide",
+   "Saturates the thyroid to block radioiodine uptake; most effective if given early.",
+   "Pharmacology › Antidotes"
+  ],
+  "g-csf": [
+   "G-CSF",
+   "Growth factor (filgrastim, pegfilgrastim) that shortens neutropenia.",
+   "Hematology › Supportive care"
+  ],
+  "inverse square law": [
+   "Inverse square law",
+   "Radiation intensity falls with the square of the distance from a point source.",
+   "Physics › Ionizing radiation"
+  ],
+  "compton scatter": [
+   "Compton scatter",
+   "Photon scattering from an outer electron; main interaction in soft tissue at diagnostic energies.",
+   "Physics › Ionizing radiation"
+  ],
+  "photoelectric effect": [
+   "Photoelectric effect",
+   "Photon absorbed by an inner electron; produces contrast in bone and contrast media.",
+   "Physics › Ionizing radiation"
+  ],
+  "brachytherapy": [
+   "Brachytherapy",
+   "Radiotherapy with a sealed source placed in or next to the tumour.",
+   "Oncology › Radiation oncology"
+  ],
+  "fractionation": [
+   "Fractionation",
+   "Splitting a radiotherapy dose into daily fractions to spare normal tissue.",
+   "Oncology › Radiation oncology"
+  ],
+  "radon": [
+   "Radon",
+   "Radioactive gas from uranium decay; the largest natural source of exposure and a cause of lung cancer.",
+   "Pulmonology › Lung cancer risk"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

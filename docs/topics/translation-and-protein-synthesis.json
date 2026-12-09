@@ -1,0 +1,1304 @@
+{
+ "title": "Translation and protein synthesis",
+ "category": [
+  "Biochemistry",
+  "Molecular biology"
+ ],
+ "aliases": [
+  "translation",
+  "ribosome",
+  "tRNA",
+  "protein synthesis",
+  "genetic code"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Translation turns the mRNA code into a protein on the ribosome. Every three bases (a ==codon==) specify one amino acid, delivered by a charged [[tRNA]]. {1}"
+    },
+    {
+     "p": "The process has three steps: ==initiation== (start codon AUG, initiator tRNA, small then large subunit), ==elongation== (A site, peptide bond, translocation) and ==termination== (a stop codon and release factors). {1, 2}"
+    },
+    {
+     "p": "New chains must fold, often with help from chaperones, and are modified in the ER and Golgi. Misfolded proteins trigger the unfolded protein response and are degraded. {7, 8}"
+    },
+    {
+     "p": "Bacterial ribosomes differ from human ones, so many antibiotics block them selectively. Toxins such as diphtheria toxin and ricin, and drugs such as sirolimus, also act on translation. {4, 5, 10, 12}"
+    },
+    {
+     "mindmap": {
+      "root": "Translation and protein synthesis",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Genetic code",
+         "tRNA and ribosome"
+        ]
+       },
+       {
+        "t": "Mechanism",
+        "s": "mechanism",
+        "c": [
+         "Initiation",
+         "Elongation",
+         "Termination"
+        ]
+       },
+       {
+        "t": "Regulation",
+        "s": "regulation",
+        "c": [
+         "eIF2 phosphorylation",
+         "mTOR and 4E-BP"
+        ]
+       },
+       {
+        "t": "Folding and modification",
+        "s": "folding",
+        "c": [
+         "Chaperones",
+         "Glycosylation",
+         "Targeting to ER"
+        ]
+       },
+       {
+        "t": "Antibiotics and toxins",
+        "s": "management",
+        "c": [
+         "30S and 50S inhibitors",
+         "Diphtheria toxin"
+        ]
+       },
+       {
+        "t": "Disease",
+        "s": "clinical",
+        "c": [
+         "Ribosomopathies",
+         "Misfolding: CF, AAT"
+        ]
+       },
+       {
+        "t": "Emergency and on-call",
+        "s": "acute",
+        "c": [
+         "Aminoglycoside toxicity",
+         "Linezolid interactions"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and the genetic code",
+   "blocks": [
+    {
+     "ul": [
+      "**Codon:** three mRNA bases that code for one amino acid or a signal",
+      "**Anticodon:** three bases on tRNA that pair with the codon",
+      "**Reading frame:** the grouping of bases into codons, set by the start codon",
+      "**Start codon:** AUG (methionine; formylmethionine in bacteria and mitochondria)",
+      "**Stop codons:** UAA, UAG, UGA; no tRNA matches them",
+      "**The code is**",
+      [
+       "Degenerate: most amino acids have several codons",
+       "Unambiguous: one codon gives one amino acid",
+       "Non-overlapping",
+       "Nearly universal across species"
+      ],
+      "**Wobble:** the third base pairs loosely, so one tRNA reads more than one codon",
+      "**Polysome:** several ribosomes translating one mRNA at once"
+     ]
+    },
+    {
+     "h": "tRNA and aminoacyl-tRNA synthetases {1}"
+    },
+    {
+     "ul": [
+      "**tRNA:** cloverleaf shape; anticodon loop at one end, amino acid on the 3' CCA end",
+      "**Aminoacyl-tRNA synthetase:** attaches the correct amino acid to its tRNA",
+      [
+       "Uses ATP (two high-energy phosphate bonds)",
+       "Proofreads the amino acid choice",
+       "Accuracy of this step matters as much as codon-anticodon pairing"
+      ],
+      "**Mupirocin** blocks bacterial isoleucyl-tRNA synthetase"
+     ]
+    },
+    {
+     "h": "Ribosome structure",
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Prokaryote",
+       "Eukaryote (cytosol)"
+      ],
+      "rows": [
+       {
+        "label": "Whole ribosome",
+        "cells": [
+         "70S",
+         "80S"
+        ]
+       },
+       {
+        "label": "Small subunit",
+        "cells": [
+         "30S (16S rRNA)",
+         "40S (18S rRNA)"
+        ]
+       },
+       {
+        "label": "Large subunit",
+        "cells": [
+         "50S (23S and 5S rRNA)",
+         "60S (28S, 5.8S and 5S rRNA)"
+        ]
+       },
+       {
+        "label": "Initiator",
+        "cells": [
+         "Formylmethionine-tRNA",
+         "Methionine-tRNA"
+        ]
+       },
+       {
+        "label": "mRNA binding",
+        "cells": [
+         "Shine-Dalgarno sequence pairs with 16S rRNA",
+         "5' cap and scanning to the Kozak AUG {14}"
+        ]
+       }
+      ],
+      "label": "Feature",
+      "cite": [
+       1,
+       14
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "**Three tRNA sites:** A (aminoacyl), P (peptidyl), E (exit)",
+      "**Peptidyl transferase** is a ribozyme: the large-subunit rRNA does the chemistry {1}",
+      "**Mitochondrial ribosomes** resemble bacterial ones, which explains some antibiotic toxicity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "title": "How translation works",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Steps of translation",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Initiation",
+        "items": [
+         "Initiator tRNA at AUG",
+         "Small and large subunits join"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "A site accepts charged tRNA",
+        "items": [
+         "Delivered by EF-Tu (eEF1α) with GTP"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Peptide bond forms",
+        "items": [
+         "Peptidyl transferase moves chain to A site"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Translocation",
+        "items": [
+         "EF-G (eEF2) with GTP",
+         "Ribosome shifts one codon"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Stop codon in the A site?"
+       },
+       {
+        "id": "f",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Termination",
+        "items": [
+         "Release factor frees the chain",
+         "Subunits dissociate"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       1,
+       2
+      ],
+      "caption": "If the next codon is not a stop codon, the cycle repeats from step 2."
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Initiation {2, 14}"
+    },
+    {
+     "ul": [
+      "**Eukaryotes**",
+      [
+       "eIF4E binds the 5' cap",
+       "The 43S complex (40S, eIF2-GTP, Met-tRNA) scans for the first AUG",
+       "Kozak context around AUG improves start-site choice {14}",
+       "60S joins; the poly-A tail and PABP loop the mRNA"
+      ],
+      "**Bacteria**",
+      [
+       "Shine-Dalgarno sequence pairs with 16S rRNA",
+       "IF1, IF2 and IF3 help; fMet-tRNA enters the P site"
+      ]
+     ]
+    },
+    {
+     "h": "Elongation and termination {1}"
+    },
+    {
+     "ul": [
+      "**Elongation cycle**",
+      [
+       "Charged tRNA enters the A site",
+       "Peptide bond forms",
+       "Translocation moves tRNAs to P and E sites"
+      ],
+      "**Energy cost:** about four high-energy phosphate bonds per amino acid",
+      [
+       "Two for charging the tRNA",
+       "One GTP for tRNA delivery",
+       "One GTP for translocation"
+      ],
+      "**Termination:** release factors (RF1, RF2 in bacteria; eRF1 with eRF3 in humans) read stop codons",
+      "**Nonsense mutation:** a premature stop codon gives a truncated protein and often mRNA decay"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Peptide bond formation does not need GTP; delivery of tRNA and translocation do. The ribosome catalytic centre is made of RNA."
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "A, P, E: Arrives, Peptide, Exits."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regulation",
+   "title": "Regulation of translation",
+   "blocks": [
+    {
+     "ul": [
+      "**Integrated stress response** {3}",
+      [
+       "Stress kinases (PERK, GCN2, PKR, HRI) phosphorylate eIF2α",
+       "Global translation falls",
+       "Selected mRNAs such as ATF4 are made more"
+      ],
+      "**mTORC1 and 4E-BP** {12}",
+      [
+       "mTORC1 phosphorylates 4E-BP, freeing eIF4E",
+       "Growth factors and amino acids raise translation",
+       "Sirolimus and everolimus block mTOR and slow translation"
+      ],
+      "**Iron:** iron-responsive elements in ferritin and transferrin-receptor mRNA tune translation and stability",
+      "**Heme:** deficiency activates HRI, lowering globin synthesis",
+      "**microRNA** can block translation or cut mRNA",
+      "**Many cancers** raise the translation of growth-promoting mRNAs {3}"
+     ]
+    },
+    {
+     "h": "Protein abundance",
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Transcript level only partly predicts protein level**",
+      "**Translation rate and protein half-life** carry much of the control {3}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "folding",
+   "title": "Folding, modification and targeting",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Fate of a newly made protein",
+      "cols": 4,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Nascent chain emerges",
+        "w": 2
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 1,
+        "k": "q",
+        "t": "Signal peptide present?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "q",
+        "t": "No signal peptide",
+        "w": 2
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "SRP takes ribosome to rough ER",
+        "items": [
+         "Glycosylation, folding"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Folds in cytosol",
+        "items": [
+         "Hsp70 and chaperonins help"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Golgi: sorting",
+        "items": [
+         "M6P tag sends enzymes to lysosome"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Misfolded?",
+        "items": [
+         "Ubiquitin-proteasome degradation",
+         "UPR if load is high"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "a",
+        "c"
+       ],
+       [
+        "b",
+        "d"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "d",
+        "f"
+       ],
+       [
+        "e",
+        "g"
+       ]
+      ],
+      "cite": [
+       7,
+       8
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Chaperones and quality control {7, 8}"
+    },
+    {
+     "ul": [
+      "**Chaperones (Hsp70, Hsp60 chaperonins)** hold chains while they fold",
+      "**ER quality control:** misfolded proteins are retro-translocated and degraded (ERAD)",
+      "**Unfolded protein response:** reduces translation, raises chaperones, and triggers apoptosis if stress persists",
+      "**Proteasome inhibitors** (bortezomib) exploit this in multiple myeloma"
+     ]
+    },
+    {
+     "h": "Post-translational modifications"
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Example",
+       "Clinical link"
+      ],
+      "rows": [
+       {
+        "label": "Hydroxylation of proline and lysine",
+        "cells": [
+         "Collagen",
+         "Needs vitamin C; deficiency causes scurvy"
+        ]
+       },
+       {
+        "label": "Gamma-carboxylation of glutamate",
+        "cells": [
+         "Factors II, VII, IX, X, proteins C and S",
+         "Needs vitamin K; blocked by warfarin"
+        ]
+       },
+       {
+        "label": "N-linked glycosylation",
+        "cells": [
+         "Secreted and membrane proteins",
+         "Congenital disorders of glycosylation"
+        ]
+       },
+       {
+        "label": "Mannose-6-phosphate tagging",
+        "cells": [
+         "Lysosomal enzymes",
+         "Missing in I-cell disease (enzymes leak out of cells)"
+        ]
+       },
+       {
+        "label": "Proteolytic cleavage",
+        "cells": [
+         "Proinsulin to insulin and C-peptide; zymogens",
+         "C-peptide marks endogenous insulin"
+        ]
+       },
+       {
+        "label": "Phosphorylation, ubiquitination, acetylation",
+        "cells": [
+         "Signalling and degradation",
+         "Drug targets (kinase inhibitors, proteasome inhibitors)"
+        ]
+       }
+      ],
+      "label": "Modification"
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Low C-peptide with high insulin suggests exogenous insulin; high C-peptide suggests endogenous secretion. C-peptide is cut off during proinsulin processing."
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical relevance: diseases of translation and folding",
+   "blocks": [
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Problem",
+       "Key features"
+      ],
+      "rows": [
+       {
+        "label": "Diamond-Blackfan anemia",
+        "cells": [
+         "Ribosomal protein defect (RPS19 and others)",
+         "Macrocytic anemia in infancy, thumb anomalies {6}"
+        ]
+       },
+       {
+        "label": "5q- myelodysplastic syndrome",
+        "cells": [
+         "RPS14 haploinsufficiency",
+         "Macrocytic anemia, lenalidomide-responsive {6}"
+        ]
+       },
+       {
+        "label": "Shwachman-Diamond syndrome",
+        "cells": [
+         "Ribosome maturation (SBDS)",
+         "Neutropenia, pancreatic insufficiency {6}"
+        ]
+       },
+       {
+        "label": "Treacher Collins syndrome",
+        "cells": [
+         "Ribosome biogenesis (TCOF1)",
+         "Craniofacial malformation {6}"
+        ]
+       },
+       {
+        "label": "Cystic fibrosis (F508del)",
+        "cells": [
+         "CFTR misfolds and is degraded",
+         "Corrected by CFTR correctors plus potentiator {11}"
+        ]
+       },
+       {
+        "label": "Alpha-1 antitrypsin deficiency (Z allele)",
+        "cells": [
+         "Misfolded protein polymerises in the liver",
+         "Cirrhosis in the liver, emphysema in the lung {13}"
+        ]
+       },
+       {
+        "label": "I-cell disease",
+        "cells": [
+         "No mannose-6-phosphate tag",
+         "Coarse features, high plasma lysosomal enzymes"
+        ]
+       },
+       {
+        "label": "Diphtheria",
+        "cells": [
+         "Toxin inactivates eEF2",
+         "Pseudomembrane, myocarditis, neuropathy {10}"
+        ]
+       },
+       {
+        "label": "Hemolytic-uremic syndrome (Shiga toxin)",
+        "cells": [
+         "Toxin cleaves 28S rRNA",
+         "Diarrhea, hemolysis, kidney injury"
+        ]
+       }
+      ],
+      "label": "Disease",
+      "cite": [
+       6,
+       10,
+       11,
+       13
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 6-month-old has severe macrocytic anemia with low reticulocytes and a triphalangeal thumb. A defect in which process is the likely basis?",
+      "options": [
+       "Heme synthesis",
+       "Ribosome biogenesis and translation",
+       "Hemoglobin gene transcription",
+       "Iron absorption",
+       "Folate absorption"
+      ],
+      "a": 1,
+      "why": "This picture is Diamond-Blackfan anemia, a ribosomopathy caused by mutations in ribosomal protein genes (RPS19 most often). Erythroid progenitors are especially sensitive to reduced ribosome function.",
+      "cite": [
+       6
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A teenager with cystic fibrosis is homozygous for F508del. What does elexacaftor-tezacaftor-ivacaftor do?",
+      "options": [
+       "Replaces the CFTR gene",
+       "Helps mutant CFTR fold, reach the membrane and open",
+       "Blocks sodium channels in the airway",
+       "Inhibits bacterial protein synthesis",
+       "Raises CFTR mRNA"
+      ],
+      "a": 1,
+      "why": "Elexacaftor and tezacaftor are correctors that improve folding and trafficking of F508del CFTR; ivacaftor is a potentiator that increases channel opening.",
+      "cite": [
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "management",
+   "title": "Drugs and toxins that act on protein synthesis",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Which antibiotic class blocks which step?",
+      "cols": 4,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Bacterial protein synthesis inhibitors",
+        "w": 2
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 1,
+        "k": "q",
+        "t": "30S subunit"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "50S: elongation"
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 3,
+        "k": "q",
+        "t": "50S: initiation"
+       },
+       {
+        "id": "e",
+        "r": 2,
+        "c": 4,
+        "k": "q",
+        "t": "tRNA synthetase"
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Aminoglycosides, tetracyclines",
+        "items": [
+         "Misreading or A-site block"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Macrolides, clindamycin, chloramphenicol",
+        "items": [
+         "Translocation or peptidyl transferase"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Linezolid",
+        "items": [
+         "Blocks initiation complex"
+        ]
+       },
+       {
+        "id": "j",
+        "r": 3,
+        "c": 4,
+        "k": "tx",
+        "t": "Mupirocin",
+        "items": [
+         "Topical, MRSA decolonisation"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "a",
+        "e"
+       ],
+       [
+        "b",
+        "f"
+       ],
+       [
+        "c",
+        "g"
+       ],
+       [
+        "d",
+        "i"
+       ],
+       [
+        "e",
+        "j"
+       ]
+      ],
+      "cite": [
+       4,
+       5
+      ],
+      "caption": "Toxicities and cautions are listed in the table below."
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "Antibiotics acting on the ribosome {4, 5}"
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Target and effect",
+       "Key toxicity or caution"
+      ],
+      "rows": [
+       {
+        "group": "30S inhibitors"
+       },
+       {
+        "label": "Aminoglycosides (gentamicin, tobramycin, amikacin, streptomycin)",
+        "cells": [
+         "Cause misreading; bactericidal; need oxygen-dependent uptake, so no activity against anaerobes {9}",
+         "Nephrotoxicity, ototoxicity, neuromuscular blockade; monitor levels per local protocol"
+        ]
+       },
+       {
+        "label": "Tetracyclines (doxycycline)",
+        "cells": [
+         "Block aminoacyl-tRNA binding to the A site",
+         "Avoid in pregnancy and young children; photosensitivity; chelate with calcium and iron"
+        ]
+       },
+       {
+        "group": "50S inhibitors"
+       },
+       {
+        "label": "Macrolides (azithromycin, clarithromycin)",
+        "cells": [
+         "Block translocation",
+         "QT prolongation; clarithromycin inhibits CYP3A4"
+        ]
+       },
+       {
+        "label": "Clindamycin",
+        "cells": [
+         "Blocks translocation",
+         "Clostridioides difficile infection"
+        ]
+       },
+       {
+        "label": "Chloramphenicol",
+        "cells": [
+         "Blocks peptidyl transferase",
+         "Aplastic anemia; gray baby syndrome"
+        ]
+       },
+       {
+        "label": "Linezolid",
+        "cells": [
+         "Blocks the initiation complex {5}",
+         "Myelosuppression, serotonin syndrome, neuropathy, lactic acidosis with prolonged use"
+        ]
+       }
+      ],
+      "label": "Drug",
+      "cite": [
+       4,
+       5,
+       9
+      ]
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Other agents {3, 10, 12}"
+    },
+    {
+     "ul": [
+      "**Diphtheria toxin and Pseudomonas exotoxin A:** ADP-ribosylate eEF2 {10}",
+      "**Ricin and Shiga toxin:** remove an adenine from 28S rRNA, stopping elongation",
+      "**mTOR inhibitors (sirolimus, everolimus):** reduce 4E-BP phosphorylation {12}",
+      "**Omacetaxine:** inhibits translation; used in resistant chronic myeloid leukemia",
+      "**CFTR correctors:** repair folding and trafficking {11}"
+     ]
+    },
+    {
+     "h": "Resistance {5}"
+    },
+    {
+     "ul": [
+      "**Erm methylation of 23S rRNA:** macrolide, lincosamide, streptogramin B resistance",
+      "**Ribosomal protection proteins:** tetracycline resistance",
+      "**Aminoglycoside-modifying enzymes:** common in Gram-negative rods",
+      "**Efflux pumps** and target mutations"
+     ]
+    },
+    {
+     "h": "Controversies",
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**Once-daily versus multiple daily aminoglycoside dosing:** choice depends on the infection and protocol {9}",
+      "**Duration of linezolid:** longer courses raise haematological and neurological toxicity {5}",
+      "**Correctors for rare CFTR variants** need individual evidence {11}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Aminoglycosides are inactive against anaerobes because uptake needs oxygen-dependent transport. Bacterial protein synthesis inhibitors are largely bacteriostatic, with aminoglycosides the main bactericidal exception."
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient treated with gentamicin for pyelonephritis develops tinnitus and a rise in creatinine. The drug acts by which mechanism?",
+      "options": [
+       "Blocks peptidyl transferase on the 50S subunit",
+       "Binds the 30S subunit and causes mRNA misreading",
+       "Inhibits DNA gyrase",
+       "Blocks cell-wall cross-linking",
+       "Inhibits translocation on the 50S subunit"
+      ],
+      "a": 1,
+      "why": "Aminoglycosides bind the 30S subunit, cause misreading and block initiation. Nephrotoxicity and ototoxicity are dose and duration dependent; stop or adjust the drug and check levels.",
+      "cite": [
+       4,
+       9
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A child has a grey pseudomembrane on the tonsils and myocarditis. The responsible toxin acts by:",
+      "options": [
+       "Inactivating eEF2 by ADP-ribosylation",
+       "Cleaving 28S rRNA",
+       "Raising cAMP",
+       "Blocking acetylcholine release",
+       "Activating protein kinase A"
+      ],
+      "a": 0,
+      "why": "Diphtheria toxin ADP-ribosylates eEF2 and stops elongation. Antitoxin and an antibiotic are given with airway readiness.",
+      "cite": [
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "ul": [
+      "**Red flags**",
+      [
+       "Rising creatinine, tinnitus or vertigo on aminoglycoside",
+       "Agitation, clonus, fever, diarrhea with linezolid plus an SSRI or other serotonergic drug",
+       "Falling platelets on a long linezolid course",
+       "Pallor and bleeding on chloramphenicol",
+       "Bull-neck swelling, membrane and stridor in suspected diphtheria"
+      ],
+      "**First 10 minutes**",
+      [
+       "ABC and vital signs",
+       "Review the drug list for serotonergic agents",
+       "Send creatinine, CBC, electrolytes, drug level if available",
+       "ECG if a macrolide or QT-prolonging drug is on the chart"
+      ],
+      "**Aminoglycoside toxicity:** stop or switch the drug, rehydrate, adjust dose to kidney function, check levels per local protocol",
+      "**Serotonin syndrome (linezolid with SSRI):** stop both drugs, benzodiazepines for agitation, cooling; cyproheptadine can be added per local protocol",
+      "**Suspected diphtheria:** airway first, isolate, give antitoxin and antibiotics per public-health protocol {10}",
+      "**Shiga-toxin hemolytic-uremic syndrome:** supportive care, avoid antimotility drugs, call nephrology",
+      "**Who to call:** ICU for airway or severe toxicity; infectious diseases for resistant infections; poison centre",
+      "**Pitfall:** giving linezolid to someone on an SSRI without monitoring"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "On any night call, check the chart for linezolid plus serotonergic drugs before treating fever and agitation as sepsis."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Start codon",
+        "AUG (Met; fMet in bacteria)"
+       ],
+       [
+        "Stop codons",
+        "UAA, UAG, UGA; release factors act"
+       ],
+       [
+        "Prokaryotic ribosome",
+        "70S = 30S + 50S"
+       ],
+       [
+        "Eukaryotic ribosome",
+        "80S = 40S + 60S"
+       ],
+       [
+        "tRNA charging enzyme",
+        "Aminoacyl-tRNA synthetase (uses ATP)"
+       ],
+       [
+        "Energy per amino acid",
+        "About 4 high-energy phosphate bonds"
+       ],
+       [
+        "Gentamicin target",
+        "30S subunit: misreading; nephro- and ototoxic"
+       ],
+       [
+        "Macrolide target",
+        "50S: blocks translocation; QT prolongation"
+       ],
+       [
+        "Chloramphenicol",
+        "50S peptidyl transferase; aplastic anemia, gray baby"
+       ],
+       [
+        "Linezolid",
+        "50S initiation; serotonin syndrome, myelosuppression"
+       ],
+       [
+        "Diphtheria toxin",
+        "ADP-ribosylates eEF2"
+       ],
+       [
+        "Ricin or Shiga toxin",
+        "Removes adenine from 28S rRNA"
+       ],
+       [
+        "Infant macrocytic anemia, thumb anomaly",
+        "Diamond-Blackfan anemia (ribosomal protein)"
+       ],
+       [
+        "F508del CFTR",
+        "Misfolding; corrector + potentiator"
+       ]
+      ],
+      "cite": [
+       1,
+       4,
+       5,
+       6,
+       10,
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Peptidyl transferase is rRNA (a ribozyme) {1}",
+      "eIF2α phosphorylation cuts global translation and raises ATF4 {3}",
+      "mTORC1 phosphorylates 4E-BP; sirolimus blocks this axis {12}",
+      "Aminoglycosides fail against anaerobes {9}",
+      "Chloramphenicol: gray baby syndrome; aplastic anemia {5}",
+      "Diphtheria toxin and Pseudomonas exotoxin A target eEF2 {10}",
+      "Ribosomopathies: Diamond-Blackfan, Shwachman-Diamond, 5q- MDS {6}",
+      "Misfolding: cystic fibrosis F508del, alpha-1 antitrypsin Z {11, 13}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Schmeing TM, Ramakrishnan V. What recent ribosome structures have revealed about the mechanism of translation. *Nature*. 2009;461:1234–1242.",
+   "doi": "10.1038/nature08403",
+   "title": "Ribosome structures and translation",
+   "source": "Nature · 2009"
+  },
+  {
+   "text": "Jackson RJ, Hellen CUT, Pestova TV. The mechanism of eukaryotic translation initiation and principles of its regulation. *Nat Rev Mol Cell Biol*. 2010;11:113–127.",
+   "doi": "10.1038/nrm2838",
+   "title": "Eukaryotic translation initiation",
+   "source": "Nat Rev Mol Cell Biol · 2010"
+  },
+  {
+   "text": "Sonenberg N, Hinnebusch AG. Regulation of translation initiation in eukaryotes: mechanisms and biological targets. *Cell*. 2009;136(4):731–745.",
+   "doi": "10.1016/j.cell.2009.01.042",
+   "title": "Regulation of translation initiation",
+   "source": "Cell · 2009"
+  },
+  {
+   "text": "Poehlsgaard J, Douthwaite S. The bacterial ribosome as a target for antibiotics. *Nat Rev Microbiol*. 2005;3:870–881.",
+   "doi": "10.1038/nrmicro1265",
+   "title": "Ribosome as antibiotic target",
+   "source": "Nat Rev Microbiol · 2005"
+  },
+  {
+   "text": "Wilson DN. Ribosome-targeting antibiotics and mechanisms of bacterial resistance. *Nat Rev Microbiol*. 2014;12:35–48.",
+   "doi": "10.1038/nrmicro3155",
+   "title": "Ribosome-targeting antibiotics",
+   "source": "Nat Rev Microbiol · 2014"
+  },
+  {
+   "text": "Narla A, Ebert BL. Ribosomopathies: human disorders of ribosome dysfunction. *Blood*. 2010;115(16):3196–3205.",
+   "doi": "10.1182/blood-2009-10-178129",
+   "title": "Ribosomopathies",
+   "source": "Blood · 2010"
+  },
+  {
+   "text": "Hartl FU, Bracher A, Hayer-Hartl M. Molecular chaperones in protein folding and proteostasis. *Nature*. 2011;475:324–332.",
+   "doi": "10.1038/nature10317",
+   "title": "Chaperones and proteostasis",
+   "source": "Nature · 2011"
+  },
+  {
+   "text": "Walter P, Ron D. The unfolded protein response: from stress pathway to homeostatic regulation. *Science*. 2011;334:1081–1086.",
+   "doi": "10.1126/science.1209038",
+   "title": "Unfolded protein response",
+   "source": "Science · 2011"
+  },
+  {
+   "text": "Krause KM, Serio AW, Kane TR, Connolly LE. Aminoglycosides: an overview. *Cold Spring Harb Perspect Med*. 2016;6(6):a027029.",
+   "doi": "10.1101/cshperspect.a027029",
+   "title": "Aminoglycosides",
+   "source": "CSH Perspect Med · 2016"
+  },
+  {
+   "text": "Collier RJ. Understanding the mode of action of diphtheria toxin: a perspective on progress during the 20th century. *Toxicon*. 2001;39(11):1793–1803.",
+   "doi": "10.1016/s0041-0101(01)00165-9",
+   "title": "Diphtheria toxin mode of action",
+   "source": "Toxicon · 2001"
+  },
+  {
+   "text": "Middleton PG, Mall MA, Dřevínek P, et al. Elexacaftor–tezacaftor–ivacaftor for cystic fibrosis with a single Phe508del allele. *N Engl J Med*. 2019;381:1809–1819.",
+   "doi": "10.1056/NEJMoa1908639",
+   "title": "Triple therapy for CF",
+   "source": "NEJM · 2019"
+  },
+  {
+   "text": "Saxton RA, Sabatini DM. mTOR signaling in growth, metabolism, and disease. *Cell*. 2017;168(6):960–976.",
+   "doi": "10.1016/j.cell.2017.02.004",
+   "title": "mTOR signaling",
+   "source": "Cell · 2017"
+  },
+  {
+   "text": "Greene CM, Marciniak SJ, Teckman J, et al. α1-Antitrypsin deficiency. *Nat Rev Dis Primers*. 2016;2:16051.",
+   "doi": "10.1038/nrdp.2016.51",
+   "title": "Alpha-1 antitrypsin deficiency",
+   "source": "Nat Rev Dis Primers · 2016"
+  },
+  {
+   "text": "Kozak M. Initiation of translation in prokaryotes and eukaryotes. *Gene*. 1999;234(2):187–208.",
+   "doi": "10.1016/S0378-1119(99)00210-3",
+   "title": "Initiation of translation",
+   "source": "Gene · 1999"
+  }
+ ],
+ "glossary": {
+  "trna": [
+   "tRNA",
+   "Transfer RNA that carries an amino acid and reads a codon through its anticodon.",
+   "Biochemistry › Molecular biology"
+  ],
+  "codon": [
+   "Codon",
+   "Three-base mRNA unit that specifies an amino acid or a stop signal.",
+   "Biochemistry › Molecular biology"
+  ],
+  "ribosome": [
+   "Ribosome",
+   "RNA-protein machine that synthesises proteins from mRNA.",
+   "Biochemistry › Molecular biology"
+  ],
+  "shine-dalgarno": [
+   "Shine-Dalgarno sequence",
+   "Bacterial mRNA sequence that pairs with 16S rRNA to start translation.",
+   "Biochemistry › Molecular biology"
+  ],
+  "kozak sequence": [
+   "Kozak sequence",
+   "Sequence around the eukaryotic start codon that favours initiation.",
+   "Biochemistry › Molecular biology"
+  ],
+  "chaperone": [
+   "Chaperone",
+   "Protein that helps others fold and prevents aggregation.",
+   "Biochemistry › Molecular biology"
+  ],
+  "unfolded protein response": [
+   "Unfolded protein response",
+   "Stress pathway that reduces translation and raises chaperones when ER proteins misfold.",
+   "Biochemistry › Molecular biology"
+  ],
+  "ribosomopathy": [
+   "Ribosomopathy",
+   "Disease caused by defects in ribosomal proteins or ribosome assembly.",
+   "Biochemistry › Molecular biology"
+  ],
+  "aminoglycoside": [
+   "Aminoglycoside",
+   "30S-binding antibiotic; nephrotoxic and ototoxic; inactive against anaerobes.",
+   "Pharmacology › Antimicrobials"
+  ],
+  "linezolid": [
+   "Linezolid",
+   "Oxazolidinone antibiotic that blocks bacterial initiation; can cause serotonin syndrome.",
+   "Pharmacology › Antimicrobials"
+  ],
+  "macrolide": [
+   "Macrolide",
+   "50S-binding antibiotic (azithromycin, clarithromycin) that blocks translocation.",
+   "Pharmacology › Antimicrobials"
+  ],
+  "mtor": [
+   "mTOR",
+   "Kinase that senses nutrients and growth factors and raises protein synthesis.",
+   "Biochemistry › Molecular biology"
+  ],
+  "diamond-blackfan anemia": [
+   "Diamond-Blackfan anemia",
+   "Congenital ribosomopathy with pure red cell aplasia.",
+   "Hematology › Marrow failure"
+  ],
+  "cystic fibrosis": [
+   "Cystic fibrosis",
+   "Autosomal recessive CFTR disorder; F508del causes misfolding.",
+   "Pulmonology › Genetic lung disease"
+  ],
+  "wobble": [
+   "Wobble",
+   "Loose pairing of the third codon base that lets one tRNA read several codons.",
+   "Biochemistry › Molecular biology"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

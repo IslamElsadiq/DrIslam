@@ -1,0 +1,1347 @@
+{
+ "title": "Chemical reactions",
+ "category": [
+  "Chemistry",
+  "General chemistry"
+ ],
+ "aliases": [
+  "Reaction kinetics",
+  "Enzyme kinetics",
+  "Michaelis-Menten",
+  "Thermodynamics",
+  "Equilibrium",
+  "Enzyme inhibition"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A chemical reaction rearranges atoms: bonds break and new ones form. Whether it happens depends on thermodynamics (is it favourable?) and kinetics (how fast?)."
+    },
+    {
+     "p": "==ΔG = ΔH − TΔS== decides direction; the equilibrium constant gives the balance of products and reactants. Catalysts and enzymes speed reactions without changing ΔG or K. {2, 3, 4}"
+    },
+    {
+     "p": "Enzyme kinetics follow ==Michaelis–Menten: v = Vmax[S] ÷ (Km + [S])==. Inhibitors change Km and Vmax in typical patterns, and many drugs are enzyme inhibitors. {1, 6, 7}"
+    },
+    {
+     "p": "The same rules explain drug elimination (first-order versus saturable), antidotes for toxic alcohols and organophosphates, and drug interactions through CYP enzymes. {10, 11, 12, 14, 17}"
+    },
+    {
+     "mindmap": {
+      "root": "Chemical reactions",
+      "nodes": [
+       {
+        "t": "Reaction types",
+        "s": "types",
+        "c": [
+         "Hydrolysis, condensation",
+         "Redox, acid-base"
+        ]
+       },
+       {
+        "t": "Thermodynamics",
+        "s": "thermo",
+        "c": [
+         "ΔG = ΔH − TΔS",
+         "ATP coupling"
+        ]
+       },
+       {
+        "t": "Kinetics",
+        "s": "kinetics",
+        "c": [
+         "Rate law, order",
+         "Activation energy"
+        ]
+       },
+       {
+        "t": "Enzyme catalysis",
+        "s": "enzymes",
+        "c": [
+         "Michaelis–Menten",
+         "Inhibition types"
+        ]
+       },
+       {
+        "t": "Equilibrium and pH",
+        "s": "equilibrium",
+        "c": [
+         "Le Chatelier",
+         "Henderson-Hasselbalch"
+        ]
+       },
+       {
+        "t": "Drug reactions",
+        "s": "drugs",
+        "c": [
+         "CYP450, conjugation",
+         "Zero- vs first-order"
+        ]
+       },
+       {
+        "t": "Clinical examples",
+        "s": "clinical",
+        "c": [
+         "Antidotes, statins",
+         "Glycation"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "Phenytoin toxicity",
+         "Organophosphates"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "types",
+   "title": "Types of reactions",
+   "blocks": [
+    {
+     "h": "Common reaction types in biology"
+    },
+    {
+     "table": {
+      "cols": [
+       "What happens",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "Hydrolysis",
+        "cells": [
+         "Water breaks a bond",
+         "Peptide, ester, ATP hydrolysis; digestive enzymes"
+        ]
+       },
+       {
+        "label": "Condensation (dehydration)",
+        "cells": [
+         "Bond formed, water released",
+         "Peptide and glycosidic bonds"
+        ]
+       },
+       {
+        "label": "Oxidation–reduction",
+        "cells": [
+         "Electron transfer",
+         "NADH oxidation; see [[redox chemistry]]"
+        ]
+       },
+       {
+        "label": "Acid–base",
+        "cells": [
+         "Proton transfer",
+         "Bicarbonate buffer; carbonic anhydrase"
+        ]
+       },
+       {
+        "label": "Phosphorylation",
+        "cells": [
+         "Phosphate group added (kinase) or removed (phosphatase)",
+         "Regulation of enzymes; glycolysis"
+        ]
+       },
+       {
+        "label": "Isomerization",
+        "cells": [
+         "Atoms rearranged within a molecule",
+         "Glucose-6-phosphate ↔ fructose-6-phosphate"
+        ]
+       },
+       {
+        "label": "Addition and elimination",
+        "cells": [
+         "Group added to, or lost from, a double bond",
+         "Fumarase; enolase"
+        ]
+       },
+       {
+        "label": "Substitution",
+        "cells": [
+         "One group replaces another",
+         "Methylation of DNA and drugs"
+        ]
+       },
+       {
+        "label": "Decarboxylation",
+        "cells": [
+         "CO₂ lost",
+         "Pyruvate dehydrogenase; amino acid decarboxylation"
+        ]
+       },
+       {
+        "label": "Conjugation",
+        "cells": [
+         "Group attached to a drug or toxin",
+         "Glucuronidation, sulfation, glutathione"
+        ]
+       }
+      ],
+      "label": "Type"
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Enzyme classes"
+    },
+    {
+     "ul": [
+      "**Oxidoreductases:** redox (dehydrogenases, oxidases)",
+      "**Transferases:** move a group (kinases, aminotransferases)",
+      "**Hydrolases:** cleave with water (proteases, lipases)",
+      "**Lyases:** cleave without water or oxidation (decarboxylases)",
+      "**Isomerases:** rearrange atoms",
+      "**Ligases:** join molecules using ATP (synthetases)"
+     ],
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thermo",
+   "title": "Thermodynamics",
+   "blocks": [
+    {
+     "h": "Direction of reactions {2}"
+    },
+    {
+     "ul": [
+      "**Gibbs free energy:** ΔG = ΔH − TΔS",
+      [
+       "ΔG < 0: spontaneous (exergonic)",
+       "ΔG > 0: needs energy input (endergonic)",
+       "ΔG = 0: equilibrium"
+      ],
+      "**Enthalpy (ΔH):** heat released (negative) or absorbed (positive)",
+      "**Entropy (ΔS):** disorder; the hydrophobic effect is entropy-driven",
+      "**Actual and standard:** ΔG = ΔG°' + RT ln Q; ΔG°' = −RT ln K'eq",
+      "**Catalysts and enzymes:** lower the activation barrier; they do not alter ΔG or K",
+      "**Coupling:** an unfavourable reaction runs when linked to a favourable one"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Approximate ΔG°' (kJ/mol)",
+       "Comment"
+      ],
+      "rows": [
+       {
+        "label": "ATP → ADP + Pi",
+        "cells": [
+         "−30",
+         "Drives most cellular work {20}"
+        ]
+       },
+       {
+        "label": "Phosphoenolpyruvate hydrolysis",
+        "cells": [
+         "−62",
+         "Higher energy than ATP; makes ATP in glycolysis"
+        ]
+       },
+       {
+        "label": "Glucose + Pi → glucose-6-phosphate",
+        "cells": [
+         "+13.8",
+         "Needs coupling to ATP (hexokinase)"
+        ]
+       },
+       {
+        "label": "NADH + ½ O₂ → NAD⁺ + H₂O",
+        "cells": [
+         "About −220",
+         "Powers the electron transport chain"
+        ]
+       }
+      ],
+      "label": "Reaction",
+      "cite": [
+       20
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "ΔG tells you whether a reaction can go; enzymes decide only how fast it gets there."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kinetics",
+   "title": "Kinetics",
+   "blocks": [
+    {
+     "h": "Rates and order"
+    },
+    {
+     "ul": [
+      "**Rate law:** rate = k × [A]ⁿ",
+      "**Zero order:** rate independent of concentration; constant amount per time (saturated enzymes)",
+      "**First order:** rate proportional to concentration; constant fraction per time",
+      "**First-order half-life:** t½ = 0.693 ÷ k; constant",
+      "**Zero-order half-life:** shortens as concentration falls",
+      "**Arrhenius:** k = A × e^(−Ea ÷ RT); rate rises with temperature and falls with activation energy",
+      "**Temperature:** reaction rates roughly double or triple per 10 °C rise (non-enzymatic)",
+      "**Enzymes denature** at high temperature; activity then falls"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "How enzymes speed reactions {2, 3, 4, 5}"
+    },
+    {
+     "ul": [
+      "**Proximity and orientation** of substrates",
+      "**Transition-state stabilization:** the main source of rate enhancement",
+      "**Acid–base and covalent catalysis** by active-site residues",
+      "**Metal ions** stabilize charges",
+      "**Magnitude:** some enzymes accelerate reactions by 10¹⁷-fold or more {3}",
+      "**Dynamics:** conformational changes help catalysis {5}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enzymes",
+   "title": "Enzyme kinetics and inhibition",
+   "blocks": [
+    {
+     "h": "Michaelis–Menten {1}"
+    },
+    {
+     "ul": [
+      "**Equation:** v = Vmax × [S] ÷ (Km + [S])",
+      "**Vmax:** maximal rate when all enzyme is saturated",
+      "**Km:** substrate concentration at half Vmax; low Km means high affinity",
+      "**kcat:** turnover number = Vmax ÷ total enzyme",
+      "**kcat/Km:** catalytic efficiency",
+      "**Lineweaver–Burk plot:** 1/v against 1/[S]; y-intercept 1/Vmax, x-intercept −1/Km",
+      "**Cooperative enzymes:** sigmoidal curve described by the Hill equation {9}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Reading enzyme inhibition from the plot",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Inhibitor added to enzyme"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Vmax changed?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "dx",
+        "t": "Competitive",
+        "items": [
+         "Km up",
+         "Vmax unchanged",
+         "Overcome with more substrate"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "Km changed?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "dx",
+        "t": "Noncompetitive",
+        "items": [
+         "Vmax down",
+         "Km unchanged"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "dx",
+        "t": "Uncompetitive",
+        "items": [
+         "Vmax down",
+         "Km down"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       1,
+       6
+      ]
+     }
+    },
+    {
+     "table": {
+      "cols": [
+       "Binds",
+       "Vmax",
+       "Km",
+       "Clinical example"
+      ],
+      "rows": [
+       {
+        "label": "Competitive",
+        "cells": [
+         "Active site (free enzyme)",
+         "Unchanged",
+         "Increased",
+         "Statins on HMG-CoA reductase {7}; fomepizole and ethanol on alcohol dehydrogenase; methotrexate on DHFR"
+        ]
+       },
+       {
+        "label": "Noncompetitive",
+        "cells": [
+         "Allosteric site",
+         "Decreased",
+         "Unchanged",
+         "Cyanide on cytochrome c oxidase (classic exam example)"
+        ]
+       },
+       {
+        "label": "Uncompetitive",
+        "cells": [
+         "Enzyme–substrate complex",
+         "Decreased",
+         "Decreased",
+         "Lithium on inositol monophosphatase"
+        ]
+       },
+       {
+        "label": "Irreversible",
+        "cells": [
+         "Covalent",
+         "Decreased",
+         "Unchanged",
+         "Aspirin on COX; penicillin on transpeptidase; organophosphates on cholinesterase {6}"
+        ]
+       }
+      ],
+      "label": "Inhibition",
+      "cite": [
+       6,
+       7
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "h": "Regulation of enzymes"
+    },
+    {
+     "ul": [
+      "**Allosteric:** regulators bind a separate site (phosphofructokinase-1)",
+      "**Covalent modification:** phosphorylation and others",
+      "**Zymogen activation:** proteolytic cleavage (trypsinogen, clotting factors)",
+      "**Feedback inhibition:** end product inhibits the first step",
+      "**Gene expression:** induction and repression (CYP enzymes)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "equilibrium",
+   "title": "Equilibrium, acids and bases",
+   "blocks": [
+    {
+     "h": "Equilibrium"
+    },
+    {
+     "ul": [
+      "**K'eq:** ratio of products to reactants at equilibrium",
+      "**Le Chatelier:** a system disturbed from equilibrium shifts to oppose the change",
+      "**Examples**",
+      [
+       "Hyperventilation lowers CO₂ and shifts the bicarbonate buffer to the left",
+       "Removing a product pulls a reaction forward (the PFK-1 and pyruvate kinase steps)"
+      ],
+      "**Keq and catalysts:** catalysts do not change K"
+     ]
+    },
+    {
+     "h": "pH and buffers {19}"
+    },
+    {
+     "ul": [
+      "**Acid:** proton donor; **base:** proton acceptor",
+      "**pH:** −log[H⁺]",
+      "**Henderson–Hasselbalch:** pH = pKa + log([A⁻] ÷ [HA])",
+      "**Buffer works best** within about 1 pH unit of its pKa",
+      "**Bicarbonate buffer:** pH = 6.1 + log([HCO₃⁻] ÷ (0.03 × PCO₂))",
+      "**Drugs:** weak acids are more ionized at higher pH, so ion trapping occurs in the urine",
+      [
+       "Alkalinizing urine speeds salicylate elimination",
+       "Acidic urine speeds elimination of weak bases"
+      ]
+     ],
+     "lv": [
+      "s1",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drugs",
+   "title": "Drug reactions and pharmacokinetics",
+   "blocks": [
+    {
+     "h": "Drug metabolism {16, 17}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Reactions",
+       "Enzymes",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "Phase I (functionalization)",
+        "cells": [
+         "Oxidation, reduction, hydrolysis",
+         "CYP450, esterases",
+         "Often makes active or toxic metabolites"
+        ]
+       },
+       {
+        "label": "Phase II (conjugation)",
+        "cells": [
+         "Glucuronidation, sulfation, acetylation, glutathione",
+         "UGT, SULT, NAT, GST",
+         "Makes polar products for excretion"
+        ]
+       }
+      ],
+      "label": "Phase",
+      "cite": [
+       16,
+       17
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**CYP inducers:** rifampin, carbamazepine, phenytoin, St John's wort, chronic alcohol; lower drug levels",
+      "**CYP inhibitors:** ketoconazole, ritonavir, clarithromycin, cimetidine, grapefruit juice; raise drug levels",
+      "**Genetic variation:** CYP2D6, CYP2C19, NAT2 (slow acetylators)",
+      "**Pro-drugs:** need activation (clopidogrel by CYP2C19, codeine by CYP2D6)",
+      "**Ester hydrolysis:** esmolol, remifentanil, succinylcholine (pseudocholinesterase)"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Order of elimination {10, 11}"
+    },
+    {
+     "table": {
+      "cols": [
+       "First-order",
+       "Zero-order (saturable)"
+      ],
+      "rows": [
+       {
+        "label": "Elimination",
+        "cells": [
+         "Constant fraction per time",
+         "Constant amount per time"
+        ]
+       },
+       {
+        "label": "Half-life",
+        "cells": [
+         "Constant",
+         "Varies with concentration"
+        ]
+       },
+       {
+        "label": "Dose change",
+        "cells": [
+         "Level changes in proportion",
+         "Small increase can raise level steeply"
+        ]
+       },
+       {
+        "label": "Examples",
+        "cells": [
+         "Most drugs at usual doses",
+         "Ethanol; phenytoin near the therapeutic range; high-dose aspirin"
+        ]
+       }
+      ],
+      "label": "Feature",
+      "cite": [
+       10,
+       11
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Steady state:** about 4–5 half-lives for first-order drugs",
+      "**Ethanol:** roughly 10–20 mg/dL per hour in many adults; wide variation {10}",
+      "**Phenytoin:** Michaelis–Menten kinetics; increase doses in small steps and recheck levels {11}"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Phenytoin follows saturable kinetics: a small dose increase near the top of the range can cause toxicity (nystagmus, ataxia)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical relevance",
+   "blocks": [
+    {
+     "h": "Examples of reaction chemistry at the bedside"
+    },
+    {
+     "table": {
+      "cols": [
+       "Chemistry",
+       "Consequence"
+      ],
+      "rows": [
+       {
+        "label": "Methanol or ethylene glycol poisoning",
+        "cells": [
+         "Alcohol dehydrogenase makes toxic acids; fomepizole competes",
+         "Antidote stops formation of toxic metabolites {12, 13}"
+        ]
+       },
+       {
+        "label": "Statins",
+        "cells": [
+         "Competitive inhibition of HMG-CoA reductase",
+         "Lower LDL-cholesterol {7}"
+        ]
+       },
+       {
+        "label": "Allopurinol, febuxostat",
+        "cells": [
+         "Inhibit xanthine oxidase",
+         "Less uric acid in gout {8}"
+        ]
+       },
+       {
+        "label": "Aspirin",
+        "cells": [
+         "Irreversible acetylation of COX-1",
+         "Platelet effect lasts the platelet lifespan"
+        ]
+       },
+       {
+        "label": "Organophosphates",
+        "cells": [
+         "Irreversible phosphorylation of acetylcholinesterase",
+         "Cholinergic crisis; aging reduces pralidoxime benefit {14, 15}"
+        ]
+       },
+       {
+        "label": "Acetaminophen",
+        "cells": [
+         "Saturated sulfation and glucuronidation; excess goes to NAPQI via CYP2E1",
+         "Glutathione depletion; N-acetylcysteine {21}"
+        ]
+       },
+       {
+        "label": "Hemoglobin A1c",
+        "cells": [
+         "Non-enzymatic glycation of hemoglobin",
+         "Marker of average glucose {18}"
+        ]
+       },
+       {
+        "label": "Pseudocholinesterase deficiency",
+        "cells": [
+         "Slow hydrolysis of succinylcholine",
+         "Prolonged paralysis"
+        ]
+       },
+       {
+        "label": "Disulfiram",
+        "cells": [
+         "Blocks aldehyde dehydrogenase",
+         "Acetaldehyde flush after alcohol"
+        ]
+       },
+       {
+        "label": "Drug–drug interactions",
+        "cells": [
+         "CYP inhibition or induction",
+         "Toxicity or therapeutic failure {17}"
+        ]
+       }
+      ],
+      "label": "Setting",
+      "cite": [
+       7,
+       8,
+       12,
+       13,
+       14,
+       15,
+       17,
+       18,
+       21
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient with ethylene glycol poisoning is given fomepizole. Which kinetic statement best describes its action on alcohol dehydrogenase?",
+      "options": [
+       "Noncompetitive inhibition",
+       "Competitive inhibition raising apparent Km for ethylene glycol",
+       "Irreversible inhibition",
+       "Uncompetitive inhibition",
+       "Allosteric activation"
+      ],
+      "a": 1,
+      "why": "Fomepizole binds the active site with higher affinity than ethylene glycol and methanol, so it is a competitive inhibitor; it prevents the formation of toxic glycolic and oxalic acids.",
+      "cite": [
+       12,
+       13
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A Lineweaver–Burk plot with an inhibitor shows the same y-intercept as without the inhibitor but a smaller (less negative) x-intercept magnitude. Which inhibition pattern is this?",
+      "options": [
+       "Competitive",
+       "Noncompetitive",
+       "Uncompetitive",
+       "Irreversible",
+       "No inhibition"
+      ],
+      "a": 0,
+      "why": "The unchanged y-intercept means Vmax is unchanged. A shift of the x-intercept toward zero means Km is higher. This is competitive inhibition.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient on phenytoin has a level at the low end of the therapeutic range. The dose is raised by 50% and the patient returns with nystagmus and ataxia. Why?",
+      "options": [
+       "Phenytoin is renally cleared by first-order kinetics",
+       "Saturable metabolism causes a disproportionate rise in level",
+       "CYP induction",
+       "Albumin increase",
+       "Decreased absorption"
+      ],
+      "a": 1,
+      "why": "Phenytoin metabolism is saturable (Michaelis–Menten), so small dose increases near the therapeutic range cause large level increases.",
+      "cite": [
+       11
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "**Cholinergic crisis:** miosis, secretions, bronchospasm, bradycardia, fasciculations",
+      "**Toxic alcohol:** high anion-gap acidosis and raised osmolal gap",
+      "**Phenytoin toxicity:** nystagmus, ataxia, confusion",
+      "**Acetaminophen:** unknown or staggered ingestion"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Organophosphate poisoning",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Cholinergic toxidrome"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "warn",
+        "t": "ABC and decontamination",
+        "items": [
+         "Airway and oxygen",
+         "Remove clothes, wash skin",
+         "Staff wear PPE"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Atropine",
+        "items": [
+         "Titrate to dry chest secretions",
+         "Dose per local protocol"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Pralidoxime",
+        "items": [
+         "Per local protocol",
+         "Benefit uncertain"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Benzodiazepine for seizures",
+        "items": [
+         "ICU for ventilation"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "b",
+        "d"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "d",
+        "e"
+       ]
+      ],
+      "cite": [
+       14,
+       15
+      ]
+     }
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "**ABC, oxygen, IV access, ECG, glucose**",
+      "**Send:** blood gas, anion gap, osmolality, electrolytes, creatinine, liver tests, paracetamol level, phenytoin level, cholinesterase level if organophosphate suspected",
+      "**Organophosphates:** atropine titrated to clear bronchial secretions (end point is the chest, not heart rate or pupils); pralidoxime per local protocol; benzodiazepines for seizures; protect staff from contamination {14}",
+      "**Toxic alcohol:** fomepizole 15 mg/kg IV loading dose, then per label; hemodialysis for severe acidosis or end-organ damage {12, 13}",
+      "**Acetaminophen:** N-acetylcysteine regimen per label or protocol {21}",
+      "**Phenytoin toxicity:** stop the drug, supportive care; level-guided restart at a lower dose",
+      "**Call toxicology** early; ICU for ventilation and refractory seizures"
+     ],
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Organophosphate poisoning is treated by the lungs: titrate atropine until chest secretions dry."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Never double a phenytoin dose near the therapeutic range; check the level and adjust in small steps."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "controversies",
+   "title": "Key evidence and controversies",
+   "blocks": [
+    {
+     "h": "Evidence {14, 15}"
+    },
+    {
+     "ul": [
+      "**Pralidoxime in organophosphate poisoning:** a randomized trial of the WHO regimen found no clear benefit {15}",
+      "**Atropine** remains the core antidote {14}",
+      "**Enzyme inhibitors:** many treat disease; selectivity is the main challenge {6}",
+      "**Covalent inhibitors:** growing drug class (kinase inhibitors, KRAS); require kinetic characterization {6}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Reaction proceeds spontaneously",
+        "ΔG negative"
+       ],
+       [
+        "Enzymes change",
+        "Rate, not equilibrium or ΔG"
+       ],
+       [
+        "Km low",
+        "High substrate affinity"
+       ],
+       [
+        "Competitive inhibitor",
+        "Km up, Vmax unchanged; overcome with substrate"
+       ],
+       [
+        "Noncompetitive inhibitor",
+        "Vmax down, Km unchanged"
+       ],
+       [
+        "Uncompetitive inhibitor",
+        "Both Vmax and Km down"
+       ],
+       [
+        "First-order elimination",
+        "Constant half-life"
+       ],
+       [
+        "Zero-order elimination",
+        "Ethanol, phenytoin, high-dose aspirin"
+       ],
+       [
+        "Henderson–Hasselbalch",
+        "pH = pKa + log (base ÷ acid)"
+       ],
+       [
+        "Fomepizole",
+        "Competitive inhibitor of alcohol dehydrogenase"
+       ],
+       [
+        "Organophosphate antidote",
+        "Atropine titrated to dry secretions; pralidoxime"
+       ],
+       [
+        "Aspirin",
+        "Irreversible COX inhibitor"
+       ],
+       [
+        "HbA1c",
+        "Non-enzymatic glycation"
+       ]
+      ],
+      "cite": [
+       1,
+       6,
+       11,
+       12,
+       14
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "==Catalysts lower activation energy and do not change ΔG or K==",
+      "==Competitive inhibition: Km increases, Vmax unchanged==",
+      "^^Noncompetitive:^^ Vmax decreases, Km unchanged",
+      "^^Michaelis–Menten:^^ v = Vmax[S]/(Km + [S])",
+      "^^First-order:^^ constant half-life; ^^zero-order:^^ constant rate",
+      "^^Phase II^^ reactions (conjugation) are preserved longer in liver disease than phase I {16}",
+      "^^CYP inducers^^ lower drug levels; ^^inhibitors^^ raise them",
+      "^^Organophosphates^^ inhibit cholinesterase irreversibly after aging"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which of the following enzyme inhibitors acts irreversibly?",
+      "options": [
+       "Simvastatin",
+       "Aspirin",
+       "Methotrexate",
+       "Fomepizole",
+       "Allopurinol at low dose"
+      ],
+      "a": 1,
+      "why": "Aspirin acetylates a serine in COX-1 permanently. Statins, methotrexate and fomepizole are competitive and reversible.",
+      "cite": [
+       6
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Johnson KA, Goody RS. The original Michaelis constant: translation of the 1913 Michaelis–Menten paper. *Biochemistry*. 2011;50:8264–8269.",
+   "doi": "10.1021/bi201284u",
+   "title": "Original Michaelis constant",
+   "source": "Biochemistry · 2011"
+  },
+  {
+   "text": "Wolfenden R, Snider MJ. The depth of chemical time and the power of enzymes as catalysts. *Acc Chem Res*. 2001;34:938–945.",
+   "doi": "10.1021/ar000058i",
+   "title": "Power of enzymes as catalysts",
+   "source": "Acc Chem Res · 2001"
+  },
+  {
+   "text": "Radzicka A, Wolfenden R. A proficient enzyme. *Science*. 1995;267:90–93.",
+   "doi": "10.1126/science.7809611",
+   "title": "A proficient enzyme",
+   "source": "Science · 1995"
+  },
+  {
+   "text": "Benkovic SJ, Hammes-Schiffer S. A perspective on enzyme catalysis. *Science*. 2003;301:1196–1202.",
+   "doi": "10.1126/science.1085515",
+   "title": "Enzyme catalysis perspective",
+   "source": "Science · 2003"
+  },
+  {
+   "text": "Hammes GG. Multiple conformational changes in enzyme catalysis. *Biochemistry*. 2002;41:8221–8228.",
+   "doi": "10.1021/bi0260839",
+   "title": "Conformational changes in catalysis",
+   "source": "Biochemistry · 2002"
+  },
+  {
+   "text": "Strelow JM. A perspective on the kinetics of covalent and irreversible inhibition. *SLAS Discov*. 2017;22:3–20.",
+   "doi": "10.1177/1087057116671509",
+   "title": "Covalent and irreversible inhibition",
+   "source": "SLAS Discov · 2017"
+  },
+  {
+   "text": "Istvan ES, Deisenhofer J. Structural mechanism for statin inhibition of HMG-CoA reductase. *Science*. 2001;292:1160–1164.",
+   "doi": "10.1126/science.1059344",
+   "title": "Statin inhibition of HMG-CoA reductase",
+   "source": "Science · 2001"
+  },
+  {
+   "text": "Pacher P, Nivorozhkin A, Szabó C. Therapeutic effects of xanthine oxidase inhibitors. *Pharmacol Rev*. 2006;58:87–114.",
+   "doi": "10.1124/pr.58.1.6",
+   "title": "Xanthine oxidase inhibitors",
+   "source": "Pharmacol Rev · 2006"
+  },
+  {
+   "text": "Goutelle S, Maurin M, Rougier F, et al. The Hill equation: a review of its capabilities in pharmacological modelling. *Fundam Clin Pharmacol*. 2008;22:633–648.",
+   "doi": "10.1111/j.1472-8206.2008.00633.x",
+   "title": "The Hill equation",
+   "source": "Fundam Clin Pharmacol · 2008"
+  },
+  {
+   "text": "Jones AW. Evidence-based survey of the elimination rates of ethanol from blood with applications in forensic casework. *Forensic Sci Int*. 2010;200:1–20.",
+   "doi": "10.1016/j.forsciint.2010.02.021",
+   "title": "Ethanol elimination rates",
+   "source": "Forensic Sci Int · 2010"
+  },
+  {
+   "text": "Richens A. Clinical pharmacokinetics of phenytoin. *Clin Pharmacokinet*. 1979;4:153–169.",
+   "doi": "10.2165/00003088-197904030-00001",
+   "title": "Phenytoin pharmacokinetics",
+   "source": "Clin Pharmacokinet · 1979"
+  },
+  {
+   "text": "Brent J, McMartin K, Phillips S, et al. Fomepizole for the treatment of ethylene glycol poisoning. *N Engl J Med*. 1999;340:832–838.",
+   "doi": "10.1056/NEJM199903183401102",
+   "title": "Fomepizole in ethylene glycol poisoning",
+   "source": "N Engl J Med · 1999"
+  },
+  {
+   "text": "Kraut JA, Kurtz I. Toxic alcohol ingestions: clinical features, diagnosis, and management. *Clin J Am Soc Nephrol*. 2008;3:208–225.",
+   "doi": "10.2215/CJN.03220807",
+   "title": "Toxic alcohol ingestions",
+   "source": "Clin J Am Soc Nephrol · 2008"
+  },
+  {
+   "text": "Eddleston M, Buckley NA, Eyer P, Dawson AH. Management of acute organophosphorus pesticide poisoning. *Lancet*. 2008;371:597–607.",
+   "doi": "10.1016/S0140-6736(07)61202-1",
+   "title": "Organophosphorus poisoning management",
+   "source": "Lancet · 2008"
+  },
+  {
+   "text": "Eddleston M, Eyer P, Worek F, et al. Pralidoxime in acute organophosphorus insecticide poisoning: a randomised controlled trial. *PLoS Med*. 2009;6:e1000104.",
+   "doi": "10.1371/journal.pmed.1000104",
+   "title": "Pralidoxime RCT",
+   "source": "PLoS Med · 2009"
+  },
+  {
+   "text": "Guengerich FP. Common and uncommon cytochrome P450 reactions related to metabolism and chemical toxicity. *Chem Res Toxicol*. 2001;14:611–650.",
+   "doi": "10.1021/tx0002583",
+   "title": "Cytochrome P450 reactions",
+   "source": "Chem Res Toxicol · 2001"
+  },
+  {
+   "text": "Zanger UM, Schwab M. Cytochrome P450 enzymes in drug metabolism: regulation of gene expression, enzyme activities, and impact of genetic variation. *Pharmacol Ther*. 2013;138:103–141.",
+   "doi": "10.1016/j.pharmthera.2012.12.007",
+   "title": "CYP450 in drug metabolism",
+   "source": "Pharmacol Ther · 2013"
+  },
+  {
+   "text": "Sherwani SI, Khan HA, Ekhzaimy A, Masood A, Sakharkar MK. Significance of HbA1c test in diagnosis and prognosis of diabetic patients. *Biomark Insights*. 2016;11:95–104.",
+   "doi": "10.4137/BMI.S38440",
+   "title": "HbA1c significance",
+   "source": "Biomark Insights · 2016"
+  },
+  {
+   "text": "Po HN, Senozan NM. The Henderson-Hasselbalch equation: its history and limitations. *J Chem Educ*. 2001;78:1499–1503.",
+   "doi": "10.1021/ed078p1499",
+   "title": "Henderson-Hasselbalch equation",
+   "source": "J Chem Educ · 2001"
+  },
+  {
+   "text": "Bonora M, Patergnani S, Rimessi A, et al. ATP synthesis and storage. *Purinergic Signal*. 2012;8:343–357.",
+   "doi": "10.1007/s11302-012-9305-8",
+   "title": "ATP synthesis and storage",
+   "source": "Purinergic Signal · 2012"
+  },
+  {
+   "text": "Heard KJ. Acetylcysteine for acetaminophen poisoning. *N Engl J Med*. 2008;359:285–292.",
+   "doi": "10.1056/NEJMct0708278",
+   "title": "Acetylcysteine for acetaminophen poisoning",
+   "source": "N Engl J Med · 2008"
+  }
+ ],
+ "glossary": {
+  "redox chemistry": [
+   "Redox chemistry",
+   "Reactions in which electrons are transferred between species.",
+   "Chemistry › General chemistry"
+  ],
+  "gibbs free energy": [
+   "Gibbs free energy",
+   "ΔG = ΔH − TΔS; negative values mean a reaction is spontaneous.",
+   "Chemistry › General chemistry"
+  ],
+  "activation energy": [
+   "Activation energy",
+   "Energy barrier that reactants must cross; lowered by catalysts.",
+   "Chemistry › General chemistry"
+  ],
+  "equilibrium constant": [
+   "Equilibrium constant",
+   "Ratio of products to reactants at equilibrium; unaffected by catalysts.",
+   "Chemistry › General chemistry"
+  ],
+  "le chatelier": [
+   "Le Chatelier's principle",
+   "A system at equilibrium responds to a disturbance by shifting to oppose it.",
+   "Chemistry › General chemistry"
+  ],
+  "michaelis-menten": [
+   "Michaelis–Menten kinetics",
+   "v = Vmax[S] ÷ (Km + [S]); describes enzyme rate versus substrate concentration.",
+   "Biochemistry › Enzymes"
+  ],
+  "km": [
+   "Km",
+   "Substrate concentration at half of Vmax; inverse measure of affinity.",
+   "Biochemistry › Enzymes"
+  ],
+  "vmax": [
+   "Vmax",
+   "Maximal enzyme reaction rate at saturating substrate.",
+   "Biochemistry › Enzymes"
+  ],
+  "competitive inhibition": [
+   "Competitive inhibition",
+   "Inhibitor competes with substrate for the active site: Km rises, Vmax unchanged.",
+   "Biochemistry › Enzymes"
+  ],
+  "noncompetitive inhibition": [
+   "Noncompetitive inhibition",
+   "Inhibitor binds elsewhere: Vmax falls, Km unchanged.",
+   "Biochemistry › Enzymes"
+  ],
+  "zero-order kinetics": [
+   "Zero-order kinetics",
+   "Constant amount eliminated per time because the process is saturated.",
+   "Pharmacology › Pharmacokinetics"
+  ],
+  "first-order kinetics": [
+   "First-order kinetics",
+   "Constant fraction eliminated per time; constant half-life.",
+   "Pharmacology › Pharmacokinetics"
+  ],
+  "henderson-hasselbalch": [
+   "Henderson–Hasselbalch equation",
+   "pH = pKa + log([base] ÷ [acid]).",
+   "Chemistry › General chemistry"
+  ],
+  "cytochrome p450": [
+   "Cytochrome P450",
+   "Family of oxidizing enzymes that perform phase I drug metabolism.",
+   "Pharmacology › Pharmacokinetics"
+  ],
+  "conjugation": [
+   "Conjugation",
+   "Phase II attachment of glucuronide, sulfate, acetyl or glutathione to a drug.",
+   "Pharmacology › Pharmacokinetics"
+  ],
+  "fomepizole": [
+   "Fomepizole",
+   "Competitive inhibitor of alcohol dehydrogenase used in methanol and ethylene glycol poisoning.",
+   "Pharmacology › Antidotes"
+  ],
+  "organophosphate poisoning": [
+   "Organophosphate poisoning",
+   "Irreversible cholinesterase inhibition causing cholinergic crisis; treated with atropine.",
+   "Emergency medicine › Toxicology"
+  ],
+  "glycation": [
+   "Glycation",
+   "Non-enzymatic attachment of glucose to proteins; basis of HbA1c.",
+   "Endocrinology › Diabetes"
+  ],
+  "hydrolysis": [
+   "Hydrolysis",
+   "Cleavage of a bond by addition of water.",
+   "Chemistry › General chemistry"
+  ],
+  "acid-base balance": [
+   "Acid-base balance",
+   "Regulation of blood pH by buffers, lungs and kidneys.",
+   "Nephrology › Acid-base"
+  ],
+  "atp hydrolysis": [
+   "ATP hydrolysis",
+   "Exergonic reaction (about −30 kJ/mol) that powers cellular work.",
+   "Biochemistry › Metabolism"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

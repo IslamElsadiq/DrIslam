@@ -1,0 +1,290 @@
+{
+"title": "The cell cycle",
+"aliases": ["Cell cycle", "Mitosis", "Checkpoints", "Cyclins", "CDK", "p53", "Rb", "Cell division", "G1 S G2 M"],
+"category": ["Biochemistry", "Cellular biology"],
+"updated": "2026-12-07",
+"sections": [
+{"id": "summary", "title": "Summary", "blocks": [
+{"p": "The cell cycle is the ordered series of steps by which a cell copies its DNA and divides: ==G1, S, G2 and M phases==, with G0 as the resting state. Cells that never divide again are in G0 or have left the cycle for good. {1, 2}"},
+{"p": "The engine is the ==cyclin-dependent kinases (CDKs)==, switched on by cyclins and switched off by CDK inhibitors. Checkpoints at G1/S, G2/M and in metaphase stop the cycle when DNA is damaged or chromosomes are not attached. {1, 3, 4, 5}"},
+{"p": "==Rb and p53 are the two main brakes.== Cancer is a disease of lost brakes: mutations in the genes that read, repair or stop the cycle. {6, 8}"},
+{"p": "This explains drug choice. Antimetabolites act in S phase, vinca alkaloids and taxanes in M phase, and CDK4/6 inhibitors hold cells in G1 in hormone receptor-positive breast cancer. Fast-dividing normal tissues (marrow, gut) bear the toxicity. {9, 10, 11}"},
+{"mindmap": {"root": "The cell cycle", "nodes": [
+{"t": "Phases", "s": "phases", "c": ["G1, S, G2, M, G0", "Labile, stable, permanent"]},
+{"t": "CDKs and cyclins", "s": "engine", "c": ["Cyclin-CDK pairs", "CKIs: p21, p27, p16"]},
+{"t": "Checkpoints", "s": "checkpoints", "c": ["Rb and E2F, p53", "Spindle checkpoint"]},
+{"t": "Mitosis", "s": "mitosis", "c": ["Prophase to telophase", "Nondisjunction"]},
+{"t": "Cancer", "s": "cancer", "c": ["Li-Fraumeni, retinoblastoma", "HPV E6, E7, cyclin D1"]},
+{"t": "Drugs", "s": "drugs", "c": ["Phase-specific agents", "CDK4/6 inhibitors"]},
+{"t": "Emergency", "s": "acute", "c": ["Febrile neutropenia", "Tumour lysis"]},
+{"t": "Rapid review", "s": "rapid", "c": ["Gene → clinical clue"]}
+]}}
+]},
+{"id": "phases", "title": "Phases of the cycle", "blocks": [
+{"h": "The four phases {1, 2}"},
+{"table": {"label": "Phase", "cols": ["What happens", "Key regulators"], "rows": [
+{"label": "G1", "cells": ["Growth, protein and organelle synthesis; decision to commit", "Cyclin D–CDK4/6; Rb; p53, p21"]},
+{"label": "S", "cells": ["DNA replication; centrosome duplication", "Cyclin E–CDK2 at entry, cyclin A–CDK2"]},
+{"label": "G2", "cells": ["Check replication, prepare for mitosis", "Cyclin A or B–CDK1; Chk1, Wee1"]},
+{"label": "M", "cells": ["Mitosis and cytokinesis", "Cyclin B–CDK1 (MPF); APC/C"]},
+{"label": "G0", "cells": ["Quiescent, not dividing", "High Rb activity, low cyclins"]}
+], "cite": [1, 2]}},
+{"ul": [
+"**Interphase:** G1, S and G2 together",
+"**Longest and most variable phase:** G1",
+"**Restriction point:** late G1, after which the cell is committed to divide without more growth signals",
+"**Mitogens:** growth factors raise cyclin D to start the cycle"
+]},
+{"h": "Cell types by division capacity"},
+{"table": {"label": "Type", "cols": ["Behaviour", "Examples"], "rows": [
+{"label": "Labile", "cells": ["Divide continuously from stem cells", "Bone marrow, gut epithelium, skin, hair follicles"]},
+{"label": "Stable (quiescent)", "cells": ["In G0; re-enter G1 after injury", "Hepatocytes, renal tubular cells, fibroblasts"]},
+{"label": "Permanent", "cells": ["Left the cycle; no regeneration", "Neurons, cardiac myocytes, skeletal muscle (limited), red blood cells"]}
+]}},
+{"pearl": {"kind": "student", "text": "==Labile tissues are hit first by chemotherapy and radiation== because they divide most. Expect mucositis, diarrhoea, alopecia and cytopenias."}}
+]},
+{"id": "engine", "title": "Cyclins, CDKs and inhibitors", "blocks": [
+{"h": "Cyclin and CDK pairs {2}"},
+{"table": {"label": "Complex", "cols": ["Active in", "Target or effect"], "rows": [
+{"label": "Cyclin D–CDK4/6", "cells": ["Early to mid G1", "Phosphorylates Rb partly"]},
+{"label": "Cyclin E–CDK2", "cells": ["Late G1, G1/S", "Completes Rb phosphorylation, starts S"]},
+{"label": "Cyclin A–CDK2", "cells": ["S phase", "Drives DNA replication, then G2 entry"]},
+{"label": "Cyclin B–CDK1", "cells": ["G2/M", "Maturation promoting factor; nuclear envelope breakdown, spindle formation"]}
+], "cite": [2]}},
+{"h": "CDK inhibitors {3}"},
+{"ul": [
+"**p21 (CIP1/WAF1):** induced by p53; blocks cyclin-CDK complexes",
+"**p27 (KIP1):** blocks cyclin E and A with CDK2; degraded when cells enter S",
+"**p16 (INK4a) and p15:** block cyclin D–CDK4/6; loss removes the brake on Rb phosphorylation",
+"**Wee1 and Cdc25:** add or remove the inhibitory phosphate on CDK1 to time mitosis"
+]},
+{"h": "Rb and E2F {6}"},
+{"flow": {"title": "Rb gate at G1/S", "cite": [6], "cols": 3, "nodes": [
+{"id": "a", "r": 1, "c": 1, "k": "start", "t": "Mitogen signal", "items": ["Cyclin D rises"]},
+{"id": "b", "r": 2, "c": 1, "k": "test", "t": "Cyclin D–CDK4/6", "items": ["Partial Rb phosphorylation"]},
+{"id": "c", "r": 2, "c": 3, "k": "ok", "t": "p16 blocks CDK4/6", "items": ["Rb stays hypophosphorylated", "G1 arrest"]},
+{"id": "d", "r": 3, "c": 1, "k": "test", "t": "Cyclin E–CDK2", "items": ["Rb hyperphosphorylated"]},
+{"id": "e", "r": 3, "c": 3, "k": "ok", "t": "p21, p27 block CDK2", "items": ["Arrest at G1/S"]},
+{"id": "f", "r": 4, "c": 1, "k": "tx", "t": "E2F released", "items": ["S-phase genes transcribed"]},
+{"id": "g", "r": 5, "c": 1, "k": "dx", "t": "Cell enters S phase", "items": ["DNA replication"]}
+], "edges": [["a", "b"], ["b", "c", "Blocked"], ["b", "d"], ["d", "e", "Blocked"], ["d", "f"], ["f", "g"]]}},
+{"ul": [
+"**Hypophosphorylated Rb:** binds E2F and holds the cell in G1",
+"**Phosphorylated Rb:** releases E2F, which switches on genes for S phase",
+"**HPV E7:** binds Rb and frees E2F",
+"**Loss of Rb:** unlimited G1/S passage (retinoblastoma, osteosarcoma)"
+], "lv": ["s1"]},
+{"mcq": {"q": "Which event must occur for a cell to leave G1 and begin DNA synthesis?", "options": ["Dephosphorylation of Rb", "Phosphorylation of Rb so E2F is released", "Binding of p21 to cyclin E–CDK2", "Degradation of cyclin D by the proteasome", "Phosphorylation of p53 by Chk2"], "a": 1, "why": "Cyclin D–CDK4/6 and then cyclin E–CDK2 phosphorylate Rb. E2F is freed and transcribes S-phase genes. p21 and p53 act as brakes, not as the signal to proceed.", "cite": [2, 6]}, "lv": ["s1"]}
+]},
+{"id": "checkpoints", "title": "Checkpoints and p53", "blocks": [
+{"h": "Three main checkpoints {1, 4, 5}"},
+{"table": {"label": "Checkpoint", "cols": ["Question asked", "Key players"], "rows": [
+{"label": "G1/S", "cells": ["Is DNA intact and is the environment right?", "p53, p21, Rb"]},
+{"label": "G2/M", "cells": ["Is replication complete and DNA undamaged?", "Chk1, Wee1, Cdc25, cyclin B–CDK1"]},
+{"label": "Spindle (metaphase to anaphase)", "cells": ["Is every chromosome attached to the spindle?", "Mad2, BubR1, APC/C-Cdc20, securin, separase"]}
+], "cite": [1, 4, 5]}},
+{"h": "DNA damage response {4}"},
+{"flow": {"title": "p53 response to DNA damage", "cite": [4, 6], "cols": 3, "nodes": [
+{"id": "a", "r": 1, "c": 2, "k": "start", "t": "DNA damage", "items": ["Radiation, chemotherapy, oncogenes"]},
+{"id": "b", "r": 2, "c": 2, "k": "test", "t": "ATM and ATR kinases", "items": ["Activate Chk2 and Chk1"]},
+{"id": "c", "r": 3, "c": 2, "k": "test", "t": "p53 stabilized", "items": ["MDM2 no longer degrades it"]},
+{"id": "d", "r": 4, "c": 1, "k": "tx", "t": "p21 rises", "items": ["CDK arrest, time to repair"]},
+{"id": "e", "r": 4, "c": 3, "k": "warn", "t": "BAX, PUMA rise", "items": ["Damage too severe"]},
+{"id": "f", "r": 5, "c": 1, "k": "ok", "t": "Repair, resume cycle"},
+{"id": "g", "r": 5, "c": 3, "k": "dx", "t": "Apoptosis"}
+], "edges": [["a", "b"], ["b", "c"], ["c", "d", "Repairable"], ["c", "e", "Severe"], ["d", "f"], ["e", "g"]]}},
+{"ul": [
+"**p53:** transcription factor, \"guardian of the genome\"",
+"**MDM2:** ubiquitin ligase that keeps p53 low in healthy cells",
+"**Mutant p53:** cells with damaged DNA keep dividing and accumulate mutations",
+"**TP53 is among the most commonly mutated genes in human cancer** {7, 8}"
+]},
+{"h": "Spindle assembly checkpoint {5}"},
+{"ul": [
+"Unattached kinetochores signal through Mad2 and BubR1",
+"APC/C-Cdc20 stays off, so securin is not degraded",
+"When all chromosomes align, APC/C degrades securin",
+"Separase cleaves cohesin and sister chromatids separate",
+"Failure leads to aneuploidy"
+], "lv": ["board"]},
+{"pearl": {"kind": "board", "text": "^^Cyclin B degradation by APC/C is needed to exit mitosis;^^ a non-degradable cyclin B arrests cells in late mitosis. {5}"}}
+]},
+{"id": "mitosis", "title": "Mitosis and meiosis", "blocks": [
+{"h": "Stages of mitosis {5}"},
+{"table": {"label": "Stage", "cols": ["Events"], "rows": [
+{"label": "Prophase", "cells": ["Chromosomes condense, centrosomes move apart"]},
+{"label": "Prometaphase", "cells": ["Nuclear envelope breaks down, kinetochores attach to microtubules"]},
+{"label": "Metaphase", "cells": ["Chromosomes line up at the plate"]},
+{"label": "Anaphase", "cells": ["Sister chromatids pulled apart"]},
+{"label": "Telophase", "cells": ["Nuclear envelopes re-form, chromosomes decondense"]},
+{"label": "Cytokinesis", "cells": ["Actin-myosin contractile ring divides the cell"]}
+], "cite": [5]}},
+{"h": "Meiosis in brief"},
+{"ul": [
+"**Meiosis I:** homologous chromosomes separate; crossing over in prophase I",
+"**Meiosis II:** sister chromatids separate; like mitosis",
+"**Oocytes:** arrested in prophase I until ovulation; arrested again in metaphase II until fertilization",
+"**Nondisjunction:** failure to separate; leads to trisomy (Down syndrome, 21) or monosomy",
+"**Risk of nondisjunction:** rises with maternal age"
+], "lv": ["s1"]},
+{"h": "Aneuploidy and cancer {7}"},
+{"ul": [
+"Chromosome instability is common in tumours",
+"Errors of the spindle checkpoint can cause it",
+"Cells with the wrong chromosome number often die, so surviving tumour clones carry selected changes"
+], "lv": ["cons"]}
+]},
+{"id": "cancer", "title": "When the cycle goes wrong", "blocks": [
+{"h": "Cell cycle genes in disease {6, 7, 8, 12}"},
+{"table": {"label": "Gene or event", "cols": ["Mechanism", "Disease"], "rows": [
+{"label": "RB1 loss (two-hit)", "cells": ["No Rb brake on E2F", "Retinoblastoma, osteosarcoma"]},
+{"label": "TP53 mutation", "cells": ["No arrest or apoptosis after damage", "Li-Fraumeni syndrome and most sporadic cancers"]},
+{"label": "CDKN2A (p16) loss", "cells": ["CDK4/6 unopposed", "Familial melanoma, pancreatic cancer"]},
+{"label": "t(11;14), cyclin D1 up", "cells": ["Constant push through G1", "Mantle cell lymphoma"]},
+{"label": "HPV E6 and E7", "cells": ["E6 degrades p53; E7 binds Rb", "Cervical and other HPV cancers"]},
+{"label": "ATM loss", "cells": ["Poor DNA damage sensing", "Ataxia-telangiectasia"]},
+{"label": "Cyclin D1 or CDK4 amplification", "cells": ["Extra G1 drive", "Breast, oesophageal and other cancers"]}
+], "cite": [6, 7, 8, 12]}},
+{"h": "Li-Fraumeni syndrome {12}"},
+{"ul": [
+"**Inheritance:** autosomal dominant germline TP53 variant",
+"**Cancers:** sarcoma, breast, brain, adrenocortical carcinoma, leukaemia",
+"**Surveillance:** whole-body MRI and organ-specific protocols for carriers {12}",
+"**Radiation:** avoid when alternatives exist"
+]},
+{"pearl": {"kind": "clinical", "text": "A young woman with breast cancer, a family history of sarcoma and a brain tumour in a relative should prompt ==TP53 testing and genetics referral== before radiotherapy decisions."}},
+{"mcq": {"q": "A 38-year-old woman has premenopausal breast cancer. Her brother had a sarcoma at 19, her mother died of adrenocortical carcinoma, and her uncle had a glioma. Which gene is most likely mutated?", "options": ["BRCA1", "TP53", "RB1", "APC", "MLH1"], "a": 1, "why": "This cluster of sarcoma, breast, brain and adrenal tumours at young age is Li-Fraumeni syndrome from germline TP53 variants. BRCA1 gives breast and ovarian cancer, not this spectrum.", "cite": [12]}, "lv": ["ck", "res"]}
+]},
+{"id": "drugs", "title": "Drugs and the cell cycle", "blocks": [
+{"h": "Phase-specific agents {11}"},
+{"table": {"label": "Phase", "cols": ["Drugs", "Toxicity to expect"], "rows": [
+{"label": "S", "cells": ["Methotrexate, 5-fluorouracil, 6-mercaptopurine, cytarabine, gemcitabine, hydroxyurea", "Myelosuppression, mucositis"]},
+{"label": "G2", "cells": ["Bleomycin, etoposide (topoisomerase II)", "Pulmonary fibrosis (bleomycin), myelosuppression"]},
+{"label": "M", "cells": ["Vinca alkaloids, taxanes", "Neuropathy, neutropenia"]},
+{"label": "Any phase", "cells": ["Alkylators, platinum agents, anthracyclines", "Marrow suppression, organ-specific toxicity"]}
+], "cite": [11]}},
+{"h": "CDK4/6 inhibitors {9, 10}"},
+{"ul": [
+"**Palbociclib and ribociclib:** added to endocrine therapy in hormone receptor-positive, HER2-negative advanced breast cancer",
+"**PALOMA-2:** palbociclib plus letrozole prolonged progression-free survival versus letrozole alone {9}",
+"**MONALEESA-2:** ribociclib plus letrozole did the same in the first-line setting {10}",
+"**Dosing:** per label; palbociclib and ribociclib are taken for 21 days with 7 days off in the usual schedule",
+"**Main toxicity:** neutropenia; check blood counts before each cycle",
+"**Ribociclib:** monitor QTc and liver tests"
+]},
+{"flow": {"title": "Choosing a cell cycle-targeted approach", "cite": [9, 10], "cols": 3, "nodes": [
+{"id": "a", "r": 1, "c": 2, "k": "start", "t": "Advanced breast cancer"},
+{"id": "b", "r": 2, "c": 2, "t": "HR positive, HER2 negative?"},
+{"id": "c", "r": 3, "c": 1, "k": "tx", "t": "Endocrine therapy plus CDK4/6 inhibitor", "items": ["Palbociclib or ribociclib", "CBC every cycle"]},
+{"id": "d", "r": 3, "c": 3, "k": "tx", "t": "Other first-line therapy", "items": ["HER2-targeted, chemotherapy", "Per oncology protocol"]},
+{"id": "e", "r": 4, "c": 1, "k": "ok", "t": "Neutropenia?", "items": ["Hold or reduce dose per label"]}
+], "edges": [["a", "b"], ["b", "c", "Yes"], ["b", "d", "No"], ["c", "e"]]}},
+{"h": "Controversies {7}"},
+{"ul": [
+"CDK4/6 inhibitors cause arrest more than cell kill, so resistance often follows",
+"Mechanisms of resistance include loss of Rb and cyclin E amplification {7}",
+"Sequence of CDK4/6 inhibitor and other targeted therapy is debated"
+], "lv": ["cons", "board"]},
+{"mcq": {"q": "Which statement about chemotherapy and the cell cycle is correct?", "options": ["Vincristine blocks DNA synthesis in S phase", "Paclitaxel stabilizes microtubules and arrests cells in mitosis", "Methotrexate acts mainly in M phase", "Bleomycin is cell-cycle independent in G0", "Ribociclib acts as a taxane"], "a": 1, "why": "Taxanes stabilize microtubules so the spindle cannot disassemble; vinca alkaloids prevent assembly. Methotrexate is an S-phase antimetabolite. Ribociclib is a CDK4/6 inhibitor acting in G1.", "cite": [11]}, "lv": ["s1", "ck"]}
+]},
+{"id": "acute", "title": "Emergency, ICU and on-call", "blocks": [
+{"h": "Complications of chemotherapy on dividing cells {13, 14}"},
+{"ul": [
+"**Red flags**",
+["Fever ≥38.3 °C once, or ≥38.0 °C sustained over one hour, with neutropenia {14}", "Rigors or hypotension after chemotherapy", "Rapid rise in potassium, phosphate, uric acid or creatinine after starting therapy {13}", "Arrhythmia, seizures or oliguria in a patient with bulky or fast-growing tumour"],
+"**First 10 minutes**",
+["Airway, breathing, circulation, oxygen, IV access", "Full blood count, urea and electrolytes, calcium, phosphate, uric acid, LDH, lactate, blood cultures from all lines", "Start empiric antibiotics within the first hour for neutropenic fever per local protocol {14}", "ECG if potassium high"],
+"**Immediate treatment**",
+["Febrile neutropenia: antipseudomonal beta-lactam such as cefepime, piperacillin-tazobactam or a carbapenem, dose per local protocol {14}", "Tumour lysis: vigorous IV hydration, treat hyperkalaemia per protocol, rasburicase per label for hyperuricaemia, check G6PD first when possible {13}", "Escalate to ICU for sepsis, renal failure or arrhythmia"]
+], "lv": ["oncall", "intern"]},
+{"flow": {"title": "Acute problem after chemotherapy", "cite": [13, 14], "cols": 3, "nodes": [
+{"id": "a", "r": 1, "c": 2, "k": "start", "t": "Unwell after chemotherapy"},
+{"id": "b", "r": 2, "c": 2, "k": "warn", "t": "ABC, access, bloods, cultures"},
+{"id": "c", "r": 3, "c": 1, "t": "Fever with ANC below 500?"},
+{"id": "d", "r": 3, "c": 3, "t": "High K, phosphate, uric acid?"},
+{"id": "e", "r": 4, "c": 1, "k": "tx", "t": "Empiric antibiotics within 1 hour", "items": ["Antipseudomonal beta-lactam", "Sepsis bundle, call senior"]},
+{"id": "f", "r": 4, "c": 3, "k": "tx", "t": "Treat tumour lysis", "items": ["IV fluids, rasburicase", "ECG, nephrology if oliguria"]}
+], "edges": [["a", "b"], ["b", "c"], ["b", "d"], ["c", "e", "Yes"], ["d", "f", "Yes"]]}},
+{"h": "Laboratory tumour lysis syndrome (Cairo-Bishop) {13}"},
+{"calc": {"title": "Laboratory tumour lysis syndrome: tick abnormal values", "cite": [13], "items": [
+{"t": "Uric acid ≥ 476 µmol/L (8 mg/dL) or 25% above baseline", "p": 1},
+{"t": "Potassium ≥ 6.0 mmol/L or 25% above baseline", "p": 1},
+{"t": "Phosphate ≥ 1.45 mmol/L (4.5 mg/dL) in adults or 25% above baseline", "p": 1},
+{"t": "Calcium ≤ 1.75 mmol/L (7 mg/dL) or 25% below baseline", "p": 1}
+], "bands": [
+{"max": 1, "t": "Laboratory criteria not met", "d": "Keep monitoring; high-risk patients need repeat checks every 4 to 6 hours"},
+{"min": 2, "t": "Laboratory tumour lysis syndrome", "d": "Two or more abnormal values within 3 days before to 7 days after therapy; treat now and call the senior"}
+]}},
+{"ul": [
+"**Who to call:** oncology on call, ICU, nephrology for dialysis, haematology for neutropenic sepsis",
+"**3 am pitfall:** neutropenic patients may have no fever or no pus; treat early on suspicion",
+"**3 am pitfall:** giving calcium for asymptomatic hypocalcaemia in tumour lysis can precipitate calcium phosphate; treat only if symptomatic or arrhythmic",
+"**3 am pitfall:** missing G6PD deficiency before rasburicase"
+]},
+{"pearl": {"kind": "oncall", "text": "==In neutropenic fever the first dose of antibiotics should not wait for the full workup.== Draw cultures, give the first dose within the hour and then look for a source."}}
+]},
+{"id": "rapid", "title": "Rapid review", "blocks": [
+{"rapid": {"rows": [
+["Cell cycle phase with DNA replication", "S phase (cyclin E and A with CDK2)"],
+["Phase length varies most between cell types", "G1"],
+["Hypophosphorylated Rb", "Binds E2F and blocks entry into S phase"],
+["Child with leukocoria and bilateral eye tumours", "Retinoblastoma: RB1 two-hit loss"],
+["Sarcoma, breast, brain, adrenal tumours in one family", "Li-Fraumeni: germline TP53"],
+["Cervical cancer and HPV oncoproteins", "E6 degrades p53, E7 inhibits Rb"],
+["Mantle cell lymphoma t(11;14)", "Cyclin D1 overexpression"],
+["Cells arrested in mitosis with microtubule drug", "Taxane (stabilizes) or vinca alkaloid (blocks assembly)"],
+["HR-positive HER2-negative metastatic breast cancer, first-line", "CDK4/6 inhibitor plus endocrine therapy"],
+["Fever and ANC under 500 after chemo", "Empiric broad-spectrum antibiotic within 1 hour"],
+["High K, phosphate, uric acid after starting chemotherapy", "Tumour lysis syndrome: fluids, rasburicase"],
+["Cell fails to separate chromosomes at meiosis", "Nondisjunction, trisomy 21"]
+], "cite": [6, 9, 12, 13, 14]}}
+]},
+{"id": "exam", "title": "High-yield exam points", "blocks": [
+{"ul": [
+"^^G1 → S needs cyclin E–CDK2 and phosphorylation of Rb; G2 → M needs cyclin B–CDK1.^^ {2}",
+"^^p53 induces p21, which inhibits CDKs; p53 loss allows replication of damaged DNA.^^ {4}",
+"^^p16 inhibits CDK4/6; MDM2 degrades p53.^^ {3, 4}",
+"^^HPV E6 targets p53 and E7 targets Rb.^^ {8}",
+"^^Antimetabolites act in S phase; vinca alkaloids and taxanes act in M phase; bleomycin in G2.^^ {11}",
+"^^CDK4/6 inhibitors (palbociclib, ribociclib) improve progression-free survival with endocrine therapy in HR-positive HER2-negative disease.^^ {9, 10}",
+"^^Spindle checkpoint: Mad2 and BubR1 inhibit APC/C-Cdc20 until all chromosomes are attached.^^ {5}",
+"^^Tumour lysis syndrome: high K, phosphate, uric acid and low calcium; prevent with hydration and rasburicase.^^ {13}"
+]}
+]}
+],
+"references": [
+{"text": "Hartwell LH, Weinert TA. Checkpoints: controls that ensure the order of cell cycle events. *Science*. 1989;246:629–634.", "doi": "10.1126/science.2683079", "title": "Cell cycle checkpoints", "source": "Science · 1989"},
+{"text": "Malumbres M, Barbacid M. Cell cycle, CDKs and cancer: a changing paradigm. *Nat Rev Cancer*. 2009;9:153–166.", "doi": "10.1038/nrc2602", "title": "Cell cycle, CDKs and cancer", "source": "Nat Rev Cancer · 2009"},
+{"text": "Sherr CJ, Roberts JM. CDK inhibitors: positive and negative regulators of G1-phase progression. *Genes Dev*. 1999;13:1501–1512.", "doi": "10.1101/gad.13.12.1501", "title": "CDK inhibitors", "source": "Genes Dev · 1999"},
+{"text": "Kastan MB, Bartek J. Cell-cycle checkpoints and cancer. *Nature*. 2004;432:316–323.", "doi": "10.1038/nature03097", "title": "Cell-cycle checkpoints and cancer", "source": "Nature · 2004"},
+{"text": "Musacchio A, Salmon ED. The spindle-assembly checkpoint in space and time. *Nat Rev Mol Cell Biol*. 2007;8:379–393.", "doi": "10.1038/nrm2163", "title": "Spindle-assembly checkpoint", "source": "Nat Rev Mol Cell Biol · 2007"},
+{"text": "Dick FA, Rubin SM. Molecular mechanisms underlying RB protein function. *Nat Rev Mol Cell Biol*. 2013;14:297–306.", "doi": "10.1038/nrm3567", "title": "RB protein function", "source": "Nat Rev Mol Cell Biol · 2013"},
+{"text": "Matthews HK, Bertoli C, de Bruin RAM. Cell cycle control in cancer. *Nat Rev Mol Cell Biol*. 2022;23:74–88.", "doi": "10.1038/s41580-021-00404-3", "title": "Cell cycle control in cancer", "source": "Nat Rev Mol Cell Biol · 2022"},
+{"text": "Hanahan D, Weinberg RA. Hallmarks of cancer: the next generation. *Cell*. 2011;144:646–674.", "doi": "10.1016/j.cell.2011.02.013", "title": "Hallmarks of cancer", "source": "Cell · 2011"},
+{"text": "Finn RS, Martin M, Rugo HS, et al. Palbociclib and letrozole in advanced breast cancer. *N Engl J Med*. 2016;375:1925–1936.", "doi": "10.1056/NEJMoa1607303", "title": "PALOMA-2", "source": "N Engl J Med · 2016"},
+{"text": "Hortobagyi GN, Stemmer SM, Burris HA, et al. Ribociclib as first-line therapy for HR-positive, advanced breast cancer. *N Engl J Med*. 2016;375:1738–1748.", "doi": "10.1056/NEJMoa1609709", "title": "MONALEESA-2", "source": "N Engl J Med · 2016"},
+{"text": "Jordan MA, Wilson L. Microtubules as a target for anticancer drugs. *Nat Rev Cancer*. 2004;4:253–265.", "doi": "10.1038/nrc1317", "title": "Microtubules as drug targets", "source": "Nat Rev Cancer · 2004"},
+{"text": "Kratz CP, Achatz MI, Brugières L, et al. Cancer screening recommendations for individuals with Li-Fraumeni syndrome. *Clin Cancer Res*. 2017;23:e38–e45.", "doi": "10.1158/1078-0432.CCR-17-0408", "title": "Li-Fraumeni screening", "source": "Clin Cancer Res · 2017"},
+{"text": "Howard SC, Jones DP, Pui CH. The tumor lysis syndrome. *N Engl J Med*. 2011;364:1844–1854.", "doi": "10.1056/NEJMra0904569", "title": "The tumor lysis syndrome", "source": "N Engl J Med · 2011"},
+{"text": "Freifeld AG, Bow EJ, Sepkowitz KA, et al. Clinical practice guideline for the use of antimicrobial agents in neutropenic patients with cancer: 2010 update by the IDSA. *Clin Infect Dis*. 2011;52:e56–e93.", "doi": "10.1093/cid/cir073", "title": "IDSA neutropenic fever guideline", "source": "Clin Infect Dis · 2011"}
+],
+"glossary": {
+"cyclin": ["Cyclin", "Regulatory protein whose level rises and falls through the cell cycle and activates its CDK partner.", "Biochemistry › Cellular biology"],
+"cdk": ["Cyclin-dependent kinase (CDK)", "Kinase that drives cell cycle transitions once bound to a cyclin.", "Biochemistry › Cellular biology"],
+"rb": ["Retinoblastoma protein (Rb)", "Tumour suppressor that binds E2F in G1; phosphorylation releases E2F.", "Biochemistry › Cellular biology"],
+"e2f": ["E2F", "Transcription factor for S-phase genes, held in check by Rb.", "Biochemistry › Cellular biology"],
+"p53": ["p53", "Tumour suppressor transcription factor that arrests the cycle or triggers apoptosis after DNA damage.", "Biochemistry › Cellular biology"],
+"p21": ["p21", "CDK inhibitor induced by p53.", "Biochemistry › Cellular biology"],
+"mdm2": ["MDM2", "Ubiquitin ligase that degrades p53.", "Biochemistry › Cellular biology"],
+"apc/c": ["APC/C", "Ubiquitin ligase that degrades securin and cyclin B to allow anaphase and mitotic exit.", "Biochemistry › Cellular biology"],
+"spindle checkpoint": ["Spindle assembly checkpoint", "Delays anaphase until every chromosome is attached to the spindle.", "Biochemistry › Cellular biology"],
+"nondisjunction": ["Nondisjunction", "Failure of chromosomes or chromatids to separate, causing aneuploidy.", "Biochemistry › Cellular biology"],
+"li-fraumeni syndrome": ["Li-Fraumeni syndrome", "Germline TP53 variant with early sarcoma, breast, brain and adrenal cancers.", "Biochemistry › Cellular biology"],
+"retinoblastoma": ["Retinoblastoma", "Childhood eye tumour from biallelic RB1 loss.", "Biochemistry › Cellular biology"],
+"cdk4/6 inhibitor": ["CDK4/6 inhibitor", "Palbociclib, ribociclib, abemaciclib; block G1 progression.", "Biochemistry › Cellular biology"],
+"tumour lysis syndrome": ["Tumour lysis syndrome", "Metabolic emergency from rapid tumour cell death: high K, phosphate, uric acid, low calcium.", "Biochemistry › Cellular biology"],
+"febrile neutropenia": ["Febrile neutropenia", "Fever with ANC below 500 per µL, or expected to fall below it; a medical emergency.", "Biochemistry › Cellular biology"],
+"g0": ["G0 phase", "Resting state outside the active cell cycle.", "Biochemistry › Cellular biology"]
+},
+"changes": [{"date": "2026-12-07", "text": "First version: one fact per line, flowcharts, calculators and practice questions"}]
+}

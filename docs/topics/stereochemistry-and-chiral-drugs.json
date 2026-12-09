@@ -1,0 +1,1608 @@
+{
+ "title": "Stereochemistry and chiral drugs",
+ "category": [
+  "Pharmacy",
+  "Medicinal chemistry"
+ ],
+ "aliases": [
+  "chirality",
+  "enantiomer",
+  "racemate",
+  "racemic",
+  "R/S",
+  "chiral switch",
+  "optical isomer",
+  "stereoisomer"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A ==chiral== molecule has a non-superimposable mirror image. The two mirror images are ==enantiomers==, and an equal mix of them is a ==racemate==. {1, 15}"
+    },
+    {
+     "p": "Enantiomers have identical melting points and solubility, but body proteins are chiral. Receptors, enzymes and transporters can tell the two forms apart, so potency, metabolism and toxicity can differ. {1, 5}"
+    },
+    {
+     "p": "Many older drugs are sold as racemates. Newer drugs are usually single enantiomers, and some \"chiral switches\" re-launch one enantiomer of an old racemate. {2, 3, 4}"
+    },
+    {
+     "p": "Pharmacists use this for dose conversion (levoleucovorin, dexmethylphenidate), interaction prediction (S-warfarin and CYP2C9) and order checking. {11, 17, 18}"
+    },
+    {
+     "mindmap": {
+      "root": "Chiral drugs",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Enantiomer, racemate, diastereomer",
+         "R/S vs d/l vs (+)/(−)"
+        ]
+       },
+       {
+        "t": "Structure",
+        "s": "structure",
+        "c": [
+         "CIP priority rules",
+         "Number of stereoisomers = 2^n"
+        ]
+       },
+       {
+        "t": "Pharmacology",
+        "s": "pharmacology",
+        "c": [
+         "Eutomer and distomer",
+         "Stereoselective PK and PD"
+        ]
+       },
+       {
+        "t": "Examples",
+        "s": "examples",
+        "c": [
+         "Warfarin, ibuprofen, sotalol",
+         "Thalidomide"
+        ]
+       },
+       {
+        "t": "Chiral switches",
+        "s": "switches",
+        "c": [
+         "Esomeprazole, escitalopram",
+         "Regulation"
+        ]
+       },
+       {
+        "t": "Calculations",
+        "s": "calc",
+        "c": [
+         "Enantiomeric excess",
+         "Specific rotation"
+        ]
+       },
+       {
+        "t": "Practice",
+        "s": "practice",
+        "c": [
+         "Dose conversion on switching",
+         "Labels and naming"
+        ]
+       },
+       {
+        "t": "On-call checks",
+        "s": "acute",
+        "c": [
+         "Levoleucovorin half dose",
+         "d-sotalol harm"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "h": "Core terms"
+    },
+    {
+     "ul": [
+      "**Chirality:** a molecule that cannot be laid over its mirror image",
+      "**Stereocentre:** usually a carbon with four different groups",
+      "**Enantiomers:** mirror-image stereoisomers",
+      [
+       "Same physical properties in an achiral setting",
+       "Opposite sign of optical rotation",
+       "Different behaviour toward chiral receptors and enzymes"
+      ],
+      "**Racemate:** 1:1 mixture of two enantiomers",
+      [
+       "Optically inactive",
+       "Written (±), rac or RS, or d,l"
+      ],
+      "**Diastereomers:** stereoisomers that are not mirror images",
+      [
+       "Different melting points, solubility and chromatography",
+       "Arise when a molecule has two or more stereocentres"
+      ],
+      "**Epimers:** diastereomers that differ at one stereocentre only",
+      "**Meso compound:** has stereocentres but an internal mirror plane, so it is achiral",
+      "**Geometric isomers:** cis/trans or E/Z about a double bond or ring"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Three labelling systems that are not the same"
+    },
+    {
+     "table": {
+      "cols": [
+       "What it describes",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "R / S",
+        "cells": [
+         "Absolute 3D arrangement by CIP rules",
+         "(S)-ibuprofen"
+        ]
+       },
+       {
+        "label": "(+) / (−) or d / l",
+        "cells": [
+         "Direction light is rotated: measured, not predicted from the structure",
+         "(+)-ibuprofen"
+        ]
+       },
+       {
+        "label": "D / L",
+        "cells": [
+         "Relative configuration to glyceraldehyde (sugars, amino acids)",
+         "L-dopa"
+        ]
+       }
+      ],
+      "label": "System",
+      "cite": [
+       8
+      ]
+     },
+     "lv": [
+      "s1",
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "R/S and (+)/(−) have no fixed link: an (S) compound can be (+) or (−)",
+      "Lowercase d/l means rotation; small-capital D/L means configuration",
+      "Prefixes in names: dex- (d, right), lev- or levo- (l, left), es- (S), ar- (R)",
+      "Prefix names are a convention, not a guarantee of the form: check the label {3}"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "==Enantiomers differ only in a chiral environment.== A chiral receptor is that environment, like a right hand fitting a right glove."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "structure",
+   "title": "Structure and nomenclature",
+   "blocks": [
+    {
+     "h": "Assigning R and S (CIP rules)",
+     "cite": [
+      8
+     ]
+    },
+    {
+     "flow": {
+      "title": "Assign R or S at a stereocentre",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "One stereocentre"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Rank the four groups",
+        "items": [
+         "Higher atomic number ranks higher",
+         "Tie: compare the next atoms out",
+         "Double bond counts as two bonds"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Point the lowest group away",
+        "items": [
+         "View from the opposite side",
+         "If it faces you, reverse the answer"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Is 1 → 2 → 3 clockwise?"
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 1,
+        "k": "dx",
+        "t": "R (rectus)"
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 3,
+        "k": "dx",
+        "t": "S (sinister)"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "cite": [
+       8
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "How many stereoisomers?"
+    },
+    {
+     "ul": [
+      "**Maximum number:** 2^n for n stereocentres",
+      [
+       "1 centre → 2 (one enantiomer pair)",
+       "2 centres → up to 4 (two enantiomer pairs, which are diastereomers of each other)",
+       "3 centres → up to 8"
+      ],
+      "**Fewer than 2^n** if the molecule has a meso form",
+      "Real drugs often have just one or two centres, but each extra centre multiplies the testing burden {5}"
+     ],
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "h": "Why shape matters: three-point contact"
+    },
+    {
+     "ul": [
+      "A receptor binds a drug at three or more points",
+      "One enantiomer can match all points; its mirror image can match only two",
+      "The better-fitting form is the ==eutomer==; the poorer form is the ==distomer==",
+      "**Eudismic ratio:** eutomer potency divided by distomer potency",
+      "A large ratio means the distomer adds little activity but may add side effects or load {1, 5, 15}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pharmacology",
+   "title": "Stereoselective pharmacology",
+   "blocks": [
+    {
+     "h": "Pharmacodynamics: four possible patterns",
+     "cite": [
+      1,
+      15
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Meaning",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "One active, one inert",
+        "cells": [
+         "Distomer is inactive; racemate is half-strength drug",
+         "Ibuprofen: (S) inhibits COX"
+        ]
+       },
+       {
+        "label": "Different actions",
+        "cells": [
+         "Each enantiomer has a different useful effect",
+         "Sotalol: d is class III, l adds beta-block"
+        ]
+       },
+       {
+        "label": "Same action, different potency",
+        "cells": [
+         "Both bind, one binds better",
+         "Warfarin: (S) is more potent than (R)"
+        ]
+       },
+       {
+        "label": "One active, one toxic",
+        "cells": [
+         "Distomer causes the adverse effect",
+         "Thalidomide: (S) is linked to teratogenicity"
+        ]
+       }
+      ],
+      "label": "Pattern",
+      "cite": [
+       1,
+       7,
+       11,
+       15
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "h": "Pharmacokinetics: every step can be stereoselective",
+     "cite": [
+      1,
+      15
+     ]
+    },
+    {
+     "ul": [
+      "**Absorption:** active transport can prefer one form",
+      "**Distribution:** protein binding can differ between enantiomers",
+      [
+       "Albumin and alpha-1 acid glycoprotein bind enantiomers unequally"
+      ],
+      "**Metabolism:** the main source of difference",
+      [
+       "Each CYP can handle each enantiomer at a different rate",
+       "Example: (S)-warfarin by CYP2C9; (R)-warfarin by CYP1A2 and CYP3A4 {11}"
+      ],
+      "**Excretion:** renal tubular secretion can be stereoselective",
+      "**Plasma levels:** a standard assay does not separate enantiomers; a total level can hide a shift in ratio"
+     ],
+     "lv": [
+      "s1",
+      "res"
+     ]
+    },
+    {
+     "h": "Chiral inversion",
+     "cite": [
+      12,
+      13
+     ]
+    },
+    {
+     "ul": [
+      "Some drugs convert from one enantiomer to the other in the body",
+      "**Unidirectional:** (R)-ibuprofen → (S)-ibuprofen through an acyl-CoA intermediate",
+      [
+       "The profens (2-arylpropionic acids) behave this way",
+       "The racemate acts partly like a prodrug of the (S) form"
+      ],
+      "**Bidirectional:** thalidomide racemises at physiological pH, so a single enantiomer does not stay single {6, 9}"
+     ],
+     "lv": [
+      "board",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "==Ibuprofen:== (R) is converted to (S), so the racemate gives a large share of the active form. Dexibuprofen is simply the (S) form at about half the dose, where marketed. {12, 13}"
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Which form should a drug company develop?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Chiral candidate drug"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Do enantiomers differ in PD, PK or toxicity?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "Racemate is acceptable"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Does one form invert in vivo?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Racemate may be simpler",
+        "items": [
+         "Inversion limits the benefit"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Develop the single enantiomer",
+        "items": [
+         "Chiral assays and stereo-specific PK",
+         "Toxicology of both forms"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Is the distomer harmful?"
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "Strong case for single form",
+        "items": [
+         "Distomer toxicity",
+         "or interactions"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Benefit is mainly commercial",
+        "items": [
+         "Needs real clinical gain"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "g",
+        "h",
+        "Yes"
+       ],
+       [
+        "g",
+        "i",
+        "No"
+       ]
+      ],
+      "cite": [
+       2,
+       3,
+       4,
+       10
+      ]
+     },
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "examples",
+   "title": "Key examples",
+   "blocks": [
+    {
+     "h": "Chiral drugs a pharmacist meets",
+     "cite": [
+      1,
+      4,
+      11,
+      12,
+      15,
+      16,
+      17
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Stereochemical point",
+       "Pharmacist point"
+      ],
+      "rows": [
+       {
+        "group": "Racemates with different enantiomer roles"
+       },
+       {
+        "label": "Warfarin (racemate)",
+        "cells": [
+         "(S) is the more potent form; cleared by CYP2C9",
+         "CYP2C9 inhibitors raise INR; start low in *2 or *3 carriers"
+        ]
+       },
+       {
+        "label": "Ibuprofen (racemate)",
+        "cells": [
+         "(S) inhibits COX; (R) inverts to (S)",
+         "Racemate dosing is standard; dexibuprofen is a half-dose (S) product where sold"
+        ]
+       },
+       {
+        "label": "Propranolol (racemate)",
+        "cells": [
+         "(S) carries nearly all beta-blockade",
+         "No practical dose change; a reason to know why isomers matter"
+        ]
+       },
+       {
+        "label": "Carvedilol (racemate)",
+        "cells": [
+         "(S) blocks beta and alpha-1; (R) blocks alpha-1",
+         "One racemic tablet gives both actions"
+        ]
+       },
+       {
+        "label": "Sotalol (racemate)",
+        "cells": [
+         "l-form is a beta-blocker; both forms prolong QT",
+         "d-sotalol alone raised mortality; never assume \"d\" is safer"
+        ]
+       },
+       {
+        "label": "Methadone (racemate)",
+        "cells": [
+         "(R) has most opioid activity",
+         "Levomethadone is the (R) form, used in some countries"
+        ]
+       },
+       {
+        "group": "Single-enantiomer products and their parent racemates"
+       },
+       {
+        "label": "Esomeprazole",
+        "cells": [
+         "(S)-omeprazole",
+         "Higher exposure than omeprazole at the same dose"
+        ]
+       },
+       {
+        "label": "Escitalopram",
+        "cells": [
+         "(S)-citalopram",
+         "Starting dose 10 mg versus citalopram 20 mg"
+        ]
+       },
+       {
+        "label": "Levocetirizine",
+        "cells": [
+         "(R)-cetirizine",
+         "Adult dose 5 mg versus cetirizine 10 mg"
+        ]
+       },
+       {
+        "label": "Levalbuterol",
+        "cells": [
+         "(R)-albuterol",
+         "Clinical advantage over albuterol is modest"
+        ]
+       },
+       {
+        "label": "Levobupivacaine",
+        "cells": [
+         "(S)-bupivacaine",
+         "Less cardiotoxic than racemic bupivacaine"
+        ]
+       },
+       {
+        "label": "Dexmethylphenidate",
+        "cells": [
+         "d-threo form of methylphenidate",
+         "Dose is half of methylphenidate on conversion"
+        ]
+       },
+       {
+        "label": "Levoleucovorin",
+        "cells": [
+         "l-form of leucovorin",
+         "Dose is half of leucovorin (racemic)"
+        ]
+       },
+       {
+        "label": "Esketamine",
+        "cells": [
+         "(S)-ketamine",
+         "Different product, route and REMS than racemic ketamine"
+        ]
+       },
+       {
+        "group": "Same skeleton, different drug"
+       },
+       {
+        "label": "Dextromethorphan vs levomethorphan",
+        "cells": [
+         "d-form is a non-opioid antitussive; l-form is an opioid",
+         "Mirror images can be entirely different drug classes"
+        ]
+       }
+      ],
+      "label": "Drug",
+      "cite": [
+       1,
+       2,
+       4,
+       11,
+       12,
+       15,
+       16,
+       17
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "h": "Thalidomide: the lesson and the myth",
+     "cite": [
+      6,
+      7,
+      9
+     ]
+    },
+    {
+     "ul": [
+      "**History:** racemic thalidomide caused severe limb defects in the 1950s and 1960s",
+      "**Myth:** giving only the (R) form would have been safe",
+      [
+       "The two forms interconvert in plasma, so the (S) form appears anyway",
+       "Teratogenicity is not rescued by a single enantiomer {9}"
+      ],
+      "**Target:** cereblon, a substrate receptor of a ubiquitin ligase",
+      [
+       "Binding changes which proteins are degraded",
+       "Linked to the teratogenic effect and to the benefit in myeloma {7}"
+      ],
+      "**Modern use:** analogues need pregnancy-prevention programmes (REMS in the US)"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "^^Thalidomide racemises in vivo.^^ This is why the \"single enantiomer would have avoided the disaster\" story is wrong. {6, 9}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "switches",
+   "title": "Chiral switches and regulation",
+   "blocks": [
+    {
+     "h": "What is a chiral switch?",
+     "cite": [
+      2,
+      10
+     ]
+    },
+    {
+     "ul": [
+      "A single-enantiomer product developed from an existing racemate",
+      "Reasons offered",
+      [
+       "Lower dose and less metabolic load",
+       "Fewer interactions or less toxicity",
+       "Simpler PK without opposing actions"
+      ],
+      "Reasons critics raise",
+      [
+       "Extends patent life",
+       "Clinical gain is sometimes small or unproven {10}"
+      ]
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "h": "Regulation",
+     "cite": [
+      3,
+      4
+     ]
+    },
+    {
+     "ul": [
+      "**US FDA 1992 policy:** characterise each enantiomer of a new chiral drug",
+      "**Result:** a racemate can still be approved if justified",
+      "Since the 1990s, most newly approved chiral drugs are single enantiomers {3, 4}",
+      "Generic products must match the reference product's stereochemical composition"
+     ],
+     "lv": [
+      "cons",
+      "board"
+     ]
+    },
+    {
+     "h": "Controversies",
+     "cite": [
+      2,
+      10
+     ]
+    },
+    {
+     "ul": [
+      "Is a switch a real advance or a repackaging?",
+      "Does the distomer act as a useful partner or as an impurity?",
+      [
+       "Some racemates may need both forms (sotalol, carvedilol)"
+      ],
+      "Value and cost: the single enantiomer is often priced higher than the old racemate"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calc",
+   "title": "Calculations and analysis",
+   "blocks": [
+    {
+     "h": "Formulas and worked examples"
+    },
+    {
+     "ul": [
+      "**Enantiomeric excess:** ee (%) = |R − S| / (R + S) × 100",
+      "**Racemate:** ee = 0%; **pure enantiomer:** ee = 100%",
+      "**Specific rotation:** [α] = α observed / (path length in dm × concentration in g/mL)",
+      "**Optical purity:** observed [α] of the sample ÷ [α] of the pure enantiomer × 100",
+      "**Maximum stereoisomers:** 2^n"
+     ],
+     "lv": [
+      "s1",
+      "board"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Working",
+       "Answer"
+      ],
+      "rows": [
+       {
+        "label": "Sample is 90% R and 10% S. ee?",
+        "cells": [
+         "|90 − 10| / 100 × 100",
+         "80% ee (R)"
+        ]
+       },
+       {
+        "label": "Sample is 75% S and 25% R. ee?",
+        "cells": [
+         "|75 − 25| / 100 × 100",
+         "50% ee (S)"
+        ]
+       },
+       {
+        "label": "Observed rotation +2.4°, 1 dm tube, 0.10 g/mL. [α]?",
+        "cells": [
+         "2.4 / (1 × 0.10)",
+         "+24°"
+        ]
+       },
+       {
+        "label": "Pure form [α] +60°; sample +45°. Optical purity?",
+        "cells": [
+         "45 / 60 × 100",
+         "75%"
+        ]
+       },
+       {
+        "label": "A drug has 3 stereocentres, no meso form. Isomers?",
+        "cells": [
+         "2^3",
+         "8 (4 enantiomer pairs)"
+        ]
+       }
+      ],
+      "label": "Question"
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "h": "Analytical methods"
+    },
+    {
+     "ul": [
+      "**Chiral HPLC or GC:** the standard way to separate and quantify enantiomers",
+      "**Polarimetry:** measures net rotation, not each enantiomer",
+      "**Capillary electrophoresis:** used in chiral purity assays",
+      "A conventional drug level assay does not separate enantiomers {1}"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A sample of a drug contains 75% of the (S) enantiomer and 25% of the (R) enantiomer. What is the enantiomeric excess?",
+      "options": [
+       "25% ee",
+       "50% ee",
+       "75% ee",
+       "100% ee"
+      ],
+      "a": 1,
+      "why": "ee = |75 − 25| / (75 + 25) × 100 = 50%. A racemate has 0% ee and a pure enantiomer 100%. 75% is the share of the major form, not the excess.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Pharmacist practice",
+   "blocks": [
+    {
+     "h": "Reading names and orders"
+    },
+    {
+     "ul": [
+      "Check whether the product is a racemate or a single enantiomer before any substitution",
+      "Prefixes help but are not proof: confirm in the product label",
+      "Never convert between racemate and enantiomer by mg-for-mg substitution",
+      "Document the form when you record a dose conversion",
+      "Use the generic name on orders; brand names hide the form"
+     ],
+     "lv": [
+      "intern",
+      "ck"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Switching between racemate and enantiomer",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Order names a chiral drug"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Switch from racemate or to it?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "Verify dose on the named product's label"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Find the labelled equivalent dose",
+        "items": [
+         "Levoleucovorin: half of leucovorin",
+         "Dexmethylphenidate: half of methylphenidate",
+         "Escitalopram: about half of citalopram"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Is the conversion intended and written?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Clarify with the prescriber",
+        "items": [
+         "Do not dispense on assumption"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Dispense and counsel",
+        "items": [
+         "Record the switch",
+         "Monitor response"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       3,
+       16,
+       18
+      ]
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Monitoring and interactions"
+    },
+    {
+     "ul": [
+      "**Warfarin:** CYP2C9 inhibitors lower (S)-warfarin clearance and raise INR {11}",
+      "**Esomeprazole and omeprazole:** both use CYP2C19; poor metabolisers have higher exposure",
+      "**Racemic NSAIDs:** (S) form drives GI and renal effects",
+      "Total drug levels hide changes in enantiomer ratio; interpret with the clinical picture {1}"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Counselling"
+    },
+    {
+     "ul": [
+      "Say whether the new product replaces the old one, not adds to it",
+      "Tell the patient the new tablet may be a different strength for the same effect",
+      "Do not take both the old and new product at once",
+      "Report new symptoms after a brand or form change"
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Urgent checks and toxicity",
+   "blocks": [
+    {
+     "h": "Red flags at verification"
+    },
+    {
+     "ul": [
+      "**Leucovorin and levoleucovorin** are not mg-for-mg: levoleucovorin is the active l-form, so the dose is half {18}",
+      [
+       "Methotrexate rescue: wrong dose leads to marrow and mucosal toxicity",
+       "Ask for the protocol and a second check"
+      ],
+      "**d-sotalol vs sotalol:** the d-form alone raised mortality in post-MI left ventricular dysfunction {17}",
+      "**Methylphenidate vs dexmethylphenidate:** doubling the dose by converting incorrectly",
+      "**Esketamine vs ketamine:** different products, doses and REMS",
+      "**Thalidomide analogues:** pregnancy test and REMS before dispensing"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "==Order says \"levo\" or \"dex\"?== Stop and check whether the dose is half or equal to the parent. A mg-for-mg swap can double or halve the exposure. {18}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "Overdose of a single enantiomer"
+    },
+    {
+     "ul": [
+      "Treat as for the parent drug: poison centre or local protocol",
+      "Standard assays rarely distinguish the form, so do not wait for an enantiomer-specific level",
+      "Antidotes are not enantiomer-specific"
+     ],
+     "lv": [
+      "oncall",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient on methotrexate rescue is ordered levoleucovorin 15 mg IV every 6 hours. The hospital protocol for leucovorin uses 15 mg every 6 hours. What is the best pharmacist action?",
+      "options": [
+       "Dispense as ordered, since 15 mg is the standard rescue dose",
+       "Hold the order and clarify, because levoleucovorin is the active l-form and its dose is half that of racemic leucovorin",
+       "Double the order to match racemic leucovorin",
+       "Replace with folic acid"
+      ],
+      "a": 1,
+      "why": "Racemic leucovorin contains the inactive d-form; levoleucovorin is the pure l-form, so the labelled dose is half. A mg-for-mg order is an error to clarify, not to copy. Folic acid is not rescue for methotrexate.",
+      "cite": [
+       18
+      ]
+     },
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key evidence and controversies",
+   "blocks": [
+    {
+     "h": "Landmark data",
+     "cite": [
+      17,
+      11,
+      7
+     ]
+    },
+    {
+     "ul": [
+      "**SWORD:** d-sotalol increased mortality after MI with LV dysfunction {17}",
+      [
+       "Shows an isolated enantiomer can behave differently from the racemate",
+       "The marketed sotalol is racemic"
+      ],
+      "**Cereblon work (Ito 2010):** identified a primary target of thalidomide teratogenicity {7}",
+      "**Warfarin stereochemistry:** (S) potency and CYP2C9 handling underpin genotype dosing {11}",
+      "**Chiral switches (Agranat, Tucker):** the benefit is real for some drugs, small or unproven for others {2, 10}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which statement about thalidomide is most accurate?",
+      "options": [
+       "Giving only the (R) enantiomer eliminates teratogenicity",
+       "The enantiomers interconvert in vivo, so a single enantiomer does not prevent teratogenicity",
+       "Teratogenicity is caused by the racemate's optical rotation",
+       "Thalidomide has only one stereocentre, so it cannot be a racemate"
+      ],
+      "a": 1,
+      "why": "Thalidomide racemises at physiological pH, so the (S) form appears even after giving (R). The effect relates to cereblon, not optical rotation. Thalidomide does have one stereocentre and is sold as a racemate.",
+      "cite": [
+       6,
+       7,
+       9
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient on stable warfarin starts sulfamethoxazole-trimethoprim and the INR rises sharply. Which mechanism best explains this?",
+      "options": [
+       "Increased clearance of (R)-warfarin",
+       "Inhibition of CYP2C9 reducing clearance of the more potent (S)-warfarin",
+       "Chiral inversion of (R)-warfarin to (S)-warfarin",
+       "Displacement of vitamin K from albumin"
+      ],
+      "a": 1,
+      "why": "(S)-warfarin is the more potent enantiomer and is cleared mainly by CYP2C9. Inhibiting it raises the effective exposure. Warfarin does not undergo chiral inversion of clinical importance.",
+      "cite": [
+       11
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient takes ibuprofen 400 mg (racemate). Which statement about its stereochemistry is correct?",
+      "options": [
+       "Only the (R) form is active",
+       "The (R) form is converted in the body to the active (S) form",
+       "The (S) form is converted to the (R) form",
+       "The two forms do not interconvert and act equally"
+      ],
+      "a": 1,
+      "why": "(S)-ibuprofen inhibits COX, and (R)-ibuprofen undergoes unidirectional chiral inversion to the (S) form, so the racemate delivers more active drug than its 50% content suggests.",
+      "cite": [
+       12,
+       13
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Non-superimposable mirror-image molecules",
+        "Enantiomers"
+       ],
+       [
+        "1:1 mixture of enantiomers",
+        "Racemate (ee 0%)"
+       ],
+       [
+        "More active enantiomer",
+        "Eutomer (distomer is the less active one)"
+       ],
+       [
+        "Stereocentres n → maximum isomers",
+        "2^n"
+       ],
+       [
+        "R/S vs (+)/(−)",
+        "Configuration versus rotation: no fixed link"
+       ],
+       [
+        "Active warfarin enantiomer, enzyme",
+        "(S), CYP2C9"
+       ],
+       [
+        "Ibuprofen chiral inversion",
+        "(R) → (S), one direction"
+       ],
+       [
+        "Thalidomide in vivo",
+        "Racemises; cereblon is the target"
+       ],
+       [
+        "Levoleucovorin versus leucovorin dose",
+        "Half dose (active l-form)"
+       ],
+       [
+        "Dexmethylphenidate versus methylphenidate",
+        "Half dose on conversion"
+       ],
+       [
+        "d-sotalol alone in post-MI LV dysfunction",
+        "Increased mortality (SWORD)"
+       ],
+       [
+        "Esomeprazole is",
+        "(S)-omeprazole"
+       ]
+      ],
+      "cite": [
+       11,
+       12,
+       17,
+       18
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "==Chirality needs a stereocentre or a chiral axis==; enantiomers share physical properties except rotation",
+      "^^R/S is the CIP descriptor; (+)/(−) is measured optical rotation^^ and the two are unrelated {8}",
+      "Racemate: ee = 0%; optical purity = observed / pure rotation × 100",
+      "(S)-warfarin is more potent and cleared by CYP2C9; (R)-warfarin by CYP1A2 and CYP3A4 {11}",
+      "Chiral inversion: the profens invert (R) to (S) {12, 13}",
+      "Chiral switch: esomeprazole, escitalopram, levocetirizine, levalbuterol, levobupivacaine {2, 4, 16}",
+      "Dose halves for levoleucovorin and dexmethylphenidate; do not convert mg-for-mg {18}",
+      "SWORD: d-sotalol raised mortality {17}",
+      "Thalidomide racemises in vivo; teratogenic effect linked to cereblon {7, 9}"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which of the following pairs correctly matches a single-enantiomer drug with its racemic parent?",
+      "options": [
+       "Escitalopram and (R)-citalopram",
+       "Esomeprazole and (S)-omeprazole",
+       "Levocetirizine and (S)-cetirizine",
+       "Levoleucovorin and d-leucovorin"
+      ],
+      "a": 1,
+      "why": "Esomeprazole is (S)-omeprazole. Escitalopram is (S)-citalopram, levocetirizine is (R)-cetirizine and levoleucovorin is the l-form of leucovorin.",
+      "cite": [
+       2,
+       4
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Smith SW. Chiral toxicology: it's the same thing…only different. *Toxicol Sci*. 2009;110(1):4–30.",
+   "doi": "10.1093/toxsci/kfp097",
+   "title": "Chiral toxicology",
+   "source": "Toxicol Sci · 2009"
+  },
+  {
+   "text": "Agranat I, Caner H, Caldwell J. Putting chirality to work: the strategy of chiral switches. *Nat Rev Drug Discov*. 2002;1:753–768.",
+   "doi": "10.1038/nrd915",
+   "title": "Chiral switches",
+   "source": "Nat Rev Drug Discov · 2002"
+  },
+  {
+   "text": "Caner H, Groner E, Levy L, Agranat I. Trends in the development of chiral drugs. *Drug Discov Today*. 2004;9(3):105–110.",
+   "doi": "10.1016/S1359-6446(03)02904-0",
+   "title": "Trends in chiral drugs",
+   "source": "Drug Discov Today · 2004"
+  },
+  {
+   "text": "Calcaterra A, D'Acquarica I. The market of chiral drugs: chiral switches versus de novo enantiomerically pure compounds. *J Pharm Biomed Anal*. 2018;147:323–340.",
+   "doi": "10.1016/j.jpba.2017.07.008",
+   "title": "Market of chiral drugs",
+   "source": "J Pharm Biomed Anal · 2018"
+  },
+  {
+   "text": "Brooks WH, Guida WC, Daniel KG. The significance of chirality in drug design and development. *Curr Top Med Chem*. 2011;11(7):760–770.",
+   "doi": "10.2174/156802611795165098",
+   "title": "Chirality in drug design",
+   "source": "Curr Top Med Chem · 2011"
+  },
+  {
+   "text": "Vargesson N. Thalidomide-induced teratogenesis: history and mechanisms. *Birth Defects Res C Embryo Today*. 2015;105(2):140–156.",
+   "doi": "10.1002/bdrc.21096",
+   "title": "Thalidomide teratogenesis",
+   "source": "Birth Defects Res C · 2015"
+  },
+  {
+   "text": "Ito T, Ando H, Suzuki T, et al. Identification of a primary target of thalidomide teratogenicity. *Science*. 2010;327(5971):1345–1350.",
+   "doi": "10.1126/science.1177319",
+   "title": "Thalidomide target",
+   "source": "Science · 2010"
+  },
+  {
+   "text": "Cahn RS, Ingold C, Prelog V. Specification of molecular chirality. *Angew Chem Int Ed*. 1966;5(4):385–415.",
+   "doi": "10.1002/anie.196603851",
+   "title": "Specification of chirality",
+   "source": "Angew Chem · 1966"
+  },
+  {
+   "text": "Eriksson T, Björkman S, Höglund P. Clinical pharmacology of thalidomide. *Eur J Clin Pharmacol*. 2001;57(5):365–376.",
+   "doi": "10.1007/s002280100320",
+   "title": "Clinical pharmacology of thalidomide",
+   "source": "Eur J Clin Pharmacol · 2001"
+  },
+  {
+   "text": "Tucker GT. Chiral switches. *Lancet*. 2000;355(9209):1085–1087.",
+   "doi": "10.1016/S0140-6736(00)02047-X",
+   "title": "Chiral switches",
+   "source": "Lancet · 2000"
+  },
+  {
+   "text": "Kaminsky LS, Zhang ZY. Human P450 metabolism of warfarin. *Pharmacol Ther*. 1997;73(1):67–74.",
+   "doi": "10.1016/S0163-7258(96)00140-4",
+   "title": "P450 metabolism of warfarin",
+   "source": "Pharmacol Ther · 1997"
+  },
+  {
+   "text": "Rainsford KD. Ibuprofen: pharmacology, efficacy and safety. *Inflammopharmacology*. 2009;17(6):275–342.",
+   "doi": "10.1007/s10787-009-0016-x",
+   "title": "Ibuprofen review",
+   "source": "Inflammopharmacology · 2009"
+  },
+  {
+   "text": "Hutt AJ, Caldwell J. The importance of stereochemistry in the clinical pharmacokinetics of the 2-arylpropionic acid non-steroidal anti-inflammatory drugs. *Clin Pharmacokinet*. 1984;9(4):371–373.",
+   "doi": "10.2165/00003088-198409040-00007",
+   "title": "Stereochemistry of profens",
+   "source": "Clin Pharmacokinet · 1984"
+  },
+  {
+   "text": "Vakily M, Mehvar R, Brocks DR. Stereoselective pharmacokinetics and pharmacodynamics of anti-asthma agents. *Ann Pharmacother*. 2002;36(4):693–701.",
+   "doi": "10.1345/aph.1a248",
+   "title": "Anti-asthma stereochemistry",
+   "source": "Ann Pharmacother · 2002"
+  },
+  {
+   "text": "Hutt AJ, Tan SC. Drug chirality and its clinical significance. *Drugs*. 1996;52(Suppl 5):1–12.",
+   "doi": "10.2165/00003495-199600525-00003",
+   "title": "Drug chirality",
+   "source": "Drugs · 1996"
+  },
+  {
+   "text": "Burlacu CL, Buggy DJ. Update on local anesthetics: focus on levobupivacaine. *Ther Clin Risk Manag*. 2008;4(2):381–392.",
+   "doi": "10.2147/tcrm.s1433",
+   "title": "Levobupivacaine",
+   "source": "Ther Clin Risk Manag · 2008"
+  },
+  {
+   "text": "Waldo AL, Camm AJ, deRuyter H, et al. Effect of d-sotalol on mortality in patients with left ventricular dysfunction after recent and remote myocardial infarction (SWORD). *Lancet*. 1996;348(9019):7–12.",
+   "doi": "10.1016/S0140-6736(96)02149-6",
+   "title": "SWORD trial",
+   "source": "Lancet · 1996"
+  },
+  {
+   "text": "Kovoor PA, Karim SM, Marshall J. Is levoleucovorin an alternative to racemic leucovorin? A literature review. *Clin Colorectal Cancer*. 2009;8(4):200–206.",
+   "doi": "10.3816/CCC.2009.n.034",
+   "title": "Levoleucovorin review",
+   "source": "Clin Colorectal Cancer · 2009"
+  }
+ ],
+ "glossary": {
+  "chirality": [
+   "Chirality",
+   "Property of a molecule that cannot be superimposed on its mirror image.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "stereocentre": [
+   "Stereocentre",
+   "Atom, usually carbon, bearing four different groups; makes a molecule chiral.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "enantiomer": [
+   "Enantiomer",
+   "One of two mirror-image stereoisomers.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "racemate": [
+   "Racemate",
+   "Equal (1:1) mixture of two enantiomers; optically inactive.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "diastereomer": [
+   "Diastereomer",
+   "Stereoisomer that is not a mirror image; has different physical properties.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "epimer": [
+   "Epimer",
+   "Diastereomer differing at a single stereocentre.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "meso compound": [
+   "Meso compound",
+   "Molecule with stereocentres and an internal mirror plane; achiral.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "eutomer": [
+   "Eutomer",
+   "The enantiomer with the desired (greater) activity.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "distomer": [
+   "Distomer",
+   "The less active enantiomer; may be inert, antagonistic or toxic.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "eudismic ratio": [
+   "Eudismic ratio",
+   "Potency of the eutomer divided by that of the distomer.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "chiral switch": [
+   "Chiral switch",
+   "Developing a single enantiomer of a drug already marketed as a racemate.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "cip rules": [
+   "CIP rules",
+   "Cahn-Ingold-Prelog priority rules used to assign R or S.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "enantiomeric excess": [
+   "Enantiomeric excess",
+   "|R − S| / (R + S) × 100; 0% for a racemate, 100% for a pure enantiomer.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "optical rotation": [
+   "Optical rotation",
+   "Angle by which a chiral sample rotates plane-polarised light; (+) is dextrorotatory, (−) is levorotatory.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "chiral inversion": [
+   "Chiral inversion",
+   "In vivo conversion of one enantiomer into its mirror image, e.g. (R)- to (S)-ibuprofen.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "cereblon": [
+   "Cereblon",
+   "Substrate receptor of an E3 ubiquitin ligase; binding target of thalidomide and analogues.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "cyp2c9": [
+   "CYP2C9",
+   "Cytochrome P450 enzyme that clears (S)-warfarin and many NSAIDs.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "leucovorin": [
+   "Leucovorin",
+   "Racemic folinic acid; only the l-form is active (levoleucovorin).",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "warfarin": [
+   "Warfarin",
+   "Vitamin K antagonist given as a racemate; (S) is more potent.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "sword trial": [
+   "SWORD trial",
+   "Trial in which d-sotalol increased mortality after MI with LV dysfunction.",
+   "Pharmacy › Medicinal chemistry"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

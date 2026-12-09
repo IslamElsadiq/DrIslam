@@ -1,0 +1,313 @@
+{
+ "title": "Descriptive statistics for pharmacists",
+ "category": ["Pharmacy", "Biostatistics and pharmacoeconomics"],
+ "aliases": ["biostatistics", "mean median mode", "standard deviation", "SD", "SEM", "IQR", "percentile", "normal distribution", "NNT", "sensitivity specificity", "geometric mean", "days of therapy"],
+ "updated": "2026-12-09",
+ "sections": [
+  {"id": "summary", "title": "Summary", "blocks": [
+   {"p": "Descriptive statistics summarize a data set: where the middle is, how spread out it is, what shape it has, and how often events happen. They come before any test of significance. {4, 5}"},
+   {"p": "The right summary depends on the data type and the shape. Symmetric data use mean and standard deviation. Skewed data use median and interquartile range. Ratio-type data such as drug exposures often use the geometric mean. {3, 6}"},
+   {"p": "Pharmacists use these tools for therapeutic drug levels, drug-use reports, adverse-event rates and reading trial results: risk, relative risk, NNT, sensitivity and predictive values. {11, 12, 8, 9}"},
+   {"p": "Common errors are using the mean for skewed data, mixing up SD and SEM, quoting relative effects without absolute ones, and ignoring prevalence when reading test results. {2, 9}"},
+   {"mindmap": {"root": "Descriptive statistics", "nodes": [
+    {"t": "Data types", "s": "definitions", "c": ["Nominal, ordinal", "Interval, ratio"]},
+    {"t": "Center", "s": "center", "c": ["Mean, median, mode", "Geometric mean"]},
+    {"t": "Spread", "s": "spread", "c": ["SD, variance, CV", "Range, IQR, SEM"]},
+    {"t": "Shape", "s": "shape", "c": ["Normal curve, z-score", "Skew and outliers"]},
+    {"t": "Graphs", "s": "graphs", "c": ["Histogram, box plot", "Honest axes"]},
+    {"t": "Rates and ratios", "s": "rates", "c": ["Incidence, prevalence", "DOT per 1000 patient-days"]},
+    {"t": "Effect measures", "s": "effect", "c": ["ARR, RR, OR, NNT", "Sensitivity, PPV, LR"]},
+    {"t": "In practice", "s": "practice", "c": ["Choosing a summary", "Pitfalls"]},
+    {"t": "Review", "s": "rapid", "c": ["Rapid review", "High-yield exam points"]}
+   ]}}
+  ]},
+  {"id": "definitions", "title": "Data types and populations", "blocks": [
+   {"h": "Types of variables {5, 7}"},
+   {"table": {"title": "Types of variables", "cols": ["Meaning", "Examples", "Usual summary"], "label": "Type", "rows": [
+    {"label": "Nominal", "cells": ["Categories with no order", "Sex, drug class, route", "Count, percent, mode"]},
+    {"label": "Ordinal", "cells": ["Ordered categories, unequal gaps", "Pain score, NYHA class, Likert scale", "Median, IQR, counts"]},
+    {"label": "Interval", "cells": ["Equal gaps, no true zero", "Temperature in °C", "Mean, SD"]},
+    {"label": "Ratio", "cells": ["Equal gaps, true zero", "Weight, creatinine clearance, drug level, cost", "Mean, SD or median, IQR"]},
+    {"label": "Discrete count", "cells": ["Whole numbers", "Tablets taken, hospital stays, ADEs", "Median or mean; rate"]}
+   ], "cite": [5, 7]}},
+   {"ul": [
+    "**Continuous:** can take any value in a range (weight, drug level)",
+    "**Binary:** two categories (event or no event); proportions and risks",
+    "**Population:** everyone of interest; parameters (μ, σ) describe it",
+    "**Sample:** the subset measured; statistics (x̄, s) describe it and estimate the parameters {7}",
+    "**Descriptive vs inferential:** description summarizes the data you have; inference generalizes to the population (see [[statistical analysis of data|statistical analysis of data]])"
+   ]},
+   {"pearl": {"kind": "student", "text": "Ask two questions before choosing a summary: ==what type of variable is it?== and ==what does the distribution look like?== {5}"}, "lv": ["s1", "ck"]}
+  ]},
+  {"id": "center", "title": "Measures of central tendency", "blocks": [
+   {"h": "Mean, median and mode {3, 4}"},
+   {"ul": [
+    "**Mean:** sum of values divided by n",
+    ["Uses every value, so it is pulled by outliers", "Best for symmetric data"],
+    "**Median:** middle value after sorting (average of the two middle values when n is even)",
+    ["Not affected by extreme values", "Best for skewed data and ordinal data"],
+    "**Mode:** most frequent value",
+    ["Only measure for nominal data", "A data set can have more than one mode"],
+    "**Weighted mean:** each group weighted by its size",
+    ["Two wards: mean length of stay 4 days (n = 100) and 8 days (n = 50)", "Weighted mean = (4 × 100 + 8 × 50) / 150 = 5.3 days, not 6"],
+    "**Geometric mean:** n-th root of the product, or antilog of the mean of the logs {6}",
+    ["For ratios, titers and log-normal data such as AUC and Cmax", "Always smaller than the arithmetic mean for skewed positive data"]
+   ]},
+   {"h": "Worked example: vancomycin trough levels"},
+   {"table": {"title": "Worked example: trough levels (mg/L), n = 8", "cols": ["All 8 values", "Without the 29"], "label": "Statistic", "rows": [
+    {"label": "Values", "cells": ["8, 10, 11, 12, 12, 13, 15, 29", "8, 10, 11, 12, 12, 13, 15"]},
+    {"label": "Mean", "cells": ["13.75", "11.6"]},
+    {"label": "Median", "cells": ["12", "12"]},
+    {"label": "Mode", "cells": ["12", "12"]},
+    {"label": "SD (sample, n − 1)", "cells": ["6.50", "2.23"]},
+    {"label": "Range", "cells": ["8 to 29", "8 to 15"]}
+   ], "cite": [3]}},
+   {"ul": ["One extreme value moved the mean by more than 2 mg/L and tripled the SD, while the median did not move. For skewed or outlier-prone data, report the median {3, 4}"]},
+   {"table": {"title": "Geometric versus arithmetic mean", "cols": ["Values", "Arithmetic mean", "Geometric mean"], "label": "Example", "rows": [
+    {"label": "AUC (mg·h/L) in 4 volunteers", "cells": ["100, 120, 150, 400", "192.5", "163.8"]},
+    {"label": "Doubling series", "cells": ["10, 20, 40", "23.3", "20"]}
+   ], "cite": [6]}},
+   {"mcq": {"q": "Eight trough levels are 8, 10, 11, 12, 12, 13, 15 and 29 mg/L. The 29 came from a sample drawn from the infusion arm. Which summary best describes the typical patient before the error is investigated?", "options": ["Mean 13.75", "Median 12", "Range 8 to 29", "Mode only", "SEM"], "a": 1, "why": "The median (12) is unaffected by the extreme value, whereas the mean is pulled up. Investigate the extreme value separately; it may be a sampling error.", "cite": [3, 4]}}
+  ]},
+  {"id": "spread", "title": "Measures of spread", "blocks": [
+   {"h": "Range, quartiles and IQR {3}"},
+   {"ul": [
+    "**Range:** maximum minus minimum; depends on two values only",
+    "**Percentile:** value below which a given percent of the data fall",
+    "**Quartiles:** Q1 (25th), median (50th), Q3 (75th)",
+    "**Interquartile range (IQR):** Q3 − Q1, the spread of the middle half",
+    ["Pair with the median", "Example above: Q1 10.75, Q3 13.5, IQR 2.75 (software uses slightly different quartile methods)"],
+    "**Outlier rule (box plot):** beyond Q3 + 1.5 × IQR or below Q1 − 1.5 × IQR",
+    ["Example: 13.5 + 1.5 × 2.75 = 17.6, so 29 is flagged"]
+   ]},
+   {"h": "Variance, SD and CV {2, 3}"},
+   {"ul": [
+    "**Variance:** average squared distance from the mean; sample uses n − 1 in the denominator",
+    "**Standard deviation (SD):** square root of the variance; same units as the data",
+    ["Describes the spread of individual values", "Does not shrink as n rises"],
+    "**Coefficient of variation (CV):** SD divided by mean, as a percent",
+    ["Compares spread between variables with different units", "Example: SD 6.50 / mean 13.75 = 47%"],
+    "**Standard error of the mean (SEM):** SD divided by the square root of n",
+    ["Describes how precisely the mean is estimated, not the spread of patients {2}", "Shrinks as n rises, so it makes data look tighter than they are", "Use SD to describe patients; use CI or SEM to describe an estimate"]
+   ]},
+   {"pearl": {"kind": "clinical", "text": "When a report gives ==mean ± a small number==, check whether it is SD or SEM. SEM is always smaller and is not a description of patients. {2}"}, "lv": ["intern", "res"]},
+   {"mcq": {"q": "A paper reports mean age 64 years ± 2 (SEM) in 100 patients. What is the SD?", "options": ["2", "20", "200", "0.2", "Cannot be known"], "a": 1, "why": "SEM = SD / √n, so SD = SEM × √100 = 2 × 10 = 20 years. The SEM describes precision of the mean, not the spread of ages.", "cite": [2]}}
+  ]},
+  {"id": "shape", "title": "Distribution shape", "blocks": [
+   {"h": "Normal distribution {1, 3}"},
+   {"ul": [
+    "**Symmetric bell shape:** mean, median and mode are equal",
+    "**Empirical rule:** about 68% within 1 SD, 95% within 2 SD, 99.7% within 3 SD",
+    ["More exactly 95% within ±1.96 SD"],
+    "**z-score:** (value − mean) / SD; number of SDs from the mean",
+    ["Example: systolic BP mean 130, SD 15; a value of 160 has z = 2.0", "About 95% of values lie between 100.6 and 159.4 (130 ± 1.96 × 15)"]
+   ]},
+   {"h": "Skew, outliers and transformation {3, 6, 17}"},
+   {"ul": [
+    "**Right (positive) skew:** long tail to the high side; mean > median",
+    ["Length of stay, costs, triglycerides, many drug exposures"],
+    "**Left (negative) skew:** long tail to the low side; mean < median",
+    "**Outlier:** value far from the rest; check for error before dropping it",
+    "**Log transformation:** turns right-skewed positive data into a more symmetric shape {6, 17}",
+    ["Summarize with the geometric mean", "Back-transform results for reporting"],
+    "**Check normality** with a histogram or Q-Q plot first; tests such as Shapiro-Wilk help but are sensitive with large n {3}",
+    "**Bioequivalence uses log-transformed AUC and Cmax;** the 90% CI of the geometric mean ratio must fall within 80% to 125% {16}"
+   ]},
+   {"flow": {"title": "Choosing how to summarize a variable", "cite": [3, 5], "cols": 4, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "Variable to describe"},
+    {"id": "b", "r": 2, "c": 2, "k": "q", "t": "What type of data?"},
+    {"id": "n", "r": 3, "c": 1, "k": "tx", "t": "Nominal", "items": ["Counts and percent", "Mode"]},
+    {"id": "o", "r": 3, "c": 2, "k": "tx", "t": "Ordinal", "items": ["Median and IQR", "Counts per category"]},
+    {"id": "c", "r": 3, "c": 3, "k": "q", "t": "Numeric: symmetric, few outliers?"},
+    {"id": "m", "r": 4, "c": 3, "k": "tx", "t": "Mean and SD"},
+    {"id": "d", "r": 4, "c": 4, "k": "tx", "t": "Median and IQR", "items": ["Geometric mean for log-normal ratio data"]}
+   ], "edges": [["a", "b"], ["b", "n", "Nominal"], ["b", "o", "Ordinal"], ["b", "c", "Numeric"], ["c", "m", "Yes"], ["c", "d", "No"]],
+   "caption": "Always show n, and a plot when you can."}}
+  ]},
+  {"id": "graphs", "title": "Displaying data", "blocks": [
+   {"ul": [
+    "**Table 1:** baseline characteristics: n (%) for categories, mean (SD) or median (IQR) for numbers",
+    "**Histogram:** shape of one numeric variable; bar width matters",
+    "**Box plot:** median line, box from Q1 to Q3, whiskers to the last value within 1.5 × IQR, dots for outliers {3}",
+    "**Bar chart:** categories; bars start at zero",
+    "**Scatter plot:** two numeric variables; shows relationship and outliers",
+    "**Line chart:** change over time, such as monthly antibiotic use",
+    "**Honest graphs**",
+    ["Start bar axes at zero", "Label units and n", "Show individual points for small groups", "Do not hide skew behind mean bars"]
+   ]}
+  ]},
+  {"id": "rates", "title": "Proportions, rates and ratios", "blocks": [
+   {"h": "Definitions {4}"},
+   {"ul": [
+    "**Proportion:** part of a whole (0 to 1 or %); numerator is in the denominator",
+    "**Ratio:** one quantity over another; numerator is not part of the denominator",
+    "**Rate:** events per unit of time or exposure",
+    "**Incidence proportion (risk):** new cases / population at risk over a period",
+    "**Incidence rate:** new cases / person-time",
+    "**Prevalence:** existing cases / population at a point or over a period",
+    ["Prevalence ≈ incidence × average duration"]
+   ]},
+   {"h": "Pharmacy metrics {15}"},
+   {"table": {"title": "Pharmacy metrics", "cols": ["Formula", "Example"], "label": "Metric", "rows": [
+    {"label": "ADE rate", "cells": ["Events / patient-days × 1000", "12 ADEs in 3,000 patient-days = 4 per 1000 patient-days"]},
+    {"label": "Days of therapy (DOT) per 1000 patient-days", "cells": ["Antibiotic days / patient-days × 1000", "450 DOT in 600 patient-days = 750 per 1000 patient-days"]},
+    {"label": "Defined daily doses (DDD)", "cells": ["Grams used / WHO DDD in grams", "Depends on assigned adult maintenance dose; DOT does not"]},
+    {"label": "Time in therapeutic range (TTR)", "cells": ["Days in range / days observed, or Rosendaal interpolation {14}", "TTR 65% means in range about two-thirds of the time"]},
+    {"label": "Adherence (proportion of days covered)", "cells": ["Days with drug on hand / days in period", "292 / 365 = 80%"]}
+   ], "cite": [14, 15]}},
+   {"ul": ["DOT and DDD can disagree: DOT counts days of therapy regardless of dose, DDD counts dose against a standard value {15}"]}
+  ]},
+  {"id": "effect", "title": "Effect measures and test accuracy", "blocks": [
+   {"h": "Binary outcomes: risk, RR, OR, NNT {11, 12, 13}"},
+   {"table": {"title": "Effect measures from event rates", "cols": ["Formula", "Example (control 10%, treated 6%)"], "label": "Measure", "rows": [
+    {"label": "Absolute risk reduction (ARR)", "cells": ["Control risk − treated risk", "10% − 6% = 4%"]},
+    {"label": "Relative risk (RR)", "cells": ["Treated risk / control risk", "6 / 10 = 0.60"]},
+    {"label": "Relative risk reduction (RRR)", "cells": ["1 − RR, or ARR / control risk", "40%"]},
+    {"label": "Odds ratio (OR)", "cells": ["(odds treated) / (odds control)", "(0.06/0.94) / (0.10/0.90) = 0.57"]},
+    {"label": "Number needed to treat (NNT)", "cells": ["1 / ARR", "1 / 0.04 = 25"]},
+    {"label": "Number needed to harm (NNH)", "cells": ["1 / absolute risk increase", "Harm rises 2% → NNH 50"]}
+   ], "cite": [11, 12, 13]}},
+   {"ul": [
+    "**Relative measures hide baseline risk:** the same RRR gives a bigger ARR and smaller NNT in high-risk patients",
+    "**OR approximates RR only when the event is rare;** when it is common, OR exaggerates",
+    "**Round NNT up;** give a time frame and a confidence interval {13}"
+   ]},
+   {"h": "Diagnostic accuracy {8, 9, 10}"},
+   {"table": {"title": "Diagnostic accuracy from a 2×2 table", "cols": ["Formula", "Example (TP 90, FN 10, FP 180, TN 720)"], "label": "Measure", "rows": [
+    {"label": "Sensitivity", "cells": ["TP / (TP + FN)", "90 / 100 = 90%"]},
+    {"label": "Specificity", "cells": ["TN / (TN + FP)", "720 / 900 = 80%"]},
+    {"label": "Positive predictive value", "cells": ["TP / (TP + FP)", "90 / 270 = 33%"]},
+    {"label": "Negative predictive value", "cells": ["TN / (TN + FN)", "720 / 730 = 99%"]},
+    {"label": "Positive likelihood ratio", "cells": ["Sensitivity / (1 − specificity)", "0.9 / 0.2 = 4.5"]},
+    {"label": "Negative likelihood ratio", "cells": ["(1 − sensitivity) / specificity", "0.1 / 0.8 = 0.125"]}
+   ], "cite": [8, 9, 10]}},
+   {"ul": [
+    "**Sensitivity and specificity** are properties of the test",
+    "**Predictive values** change with prevalence (here 10%)",
+    "**Rule of thumb:** SnNout (high sensitivity, negative rules out), SpPin (high specificity, positive rules in)"
+   ]},
+   {"mcq": {"q": "A trial reports an event rate of 10% on placebo and 6% on a new drug over 2 years. What is the NNT?", "options": ["4", "10", "25", "40", "60"], "a": 2, "why": "ARR = 10% − 6% = 4% = 0.04. NNT = 1 / 0.04 = 25 over 2 years. The 40% figure is the relative risk reduction, which does not give the NNT.", "cite": [11, 12]}},
+   {"mcq": {"q": "A screening test has sensitivity 90% and specificity 80%. In 1,000 people with 10% prevalence, what is the positive predictive value?", "options": ["90%", "80%", "50%", "33%", "10%"], "a": 3, "why": "True positives are 90 of 100 diseased. False positives are 20% of 900 = 180. PPV = 90 / (90 + 180) = 33%. At lower prevalence PPV falls further.", "cite": [9]}}
+  ]},
+  {"id": "practice", "title": "Practical application and pitfalls", "blocks": [
+   {"h": "Workflow for describing data {4, 5}"},
+   {"ul": [
+    "**Check the data:** missing values, units, impossible values, duplicates",
+    "**Identify variable types**",
+    "**Plot first:** histogram or box plot",
+    "**Pick summaries** by type and shape",
+    "**Report n** and missing data",
+    "**State the method:** mean (SD), median (IQR), geometric mean",
+    "**Give both absolute and relative effects** for binary outcomes"
+   ]},
+   {"flow": {"title": "Handling an extreme value", "cite": [3, 4], "cols": 3, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "Extreme value found"},
+    {"id": "b", "r": 2, "c": 2, "k": "q", "t": "Error or wrong unit?"},
+    {"id": "c", "r": 2, "c": 3, "k": "tx", "t": "Correct or exclude", "items": ["Document the reason"]},
+    {"id": "d", "r": 3, "c": 2, "k": "q", "t": "Plausible for a real patient?"},
+    {"id": "e", "r": 4, "c": 2, "k": "tx", "t": "Keep it", "items": ["Report median (IQR)", "Analyse with and without it"]},
+    {"id": "f", "r": 3, "c": 1, "k": "test", "t": "Investigate source", "items": ["Timing of sample", "Line draw, wrong site"]}
+   ], "edges": [["a", "b"], ["b", "c", "Yes"], ["b", "d", "No"], ["d", "e", "Yes"], ["d", "f", "No"]],
+   "caption": "Never drop a value only because it is inconvenient."}},
+   {"h": "Common pitfalls {2, 5, 9, 18}"},
+   {"ul": [
+    "**Mean for skewed data:** misleading; use median (IQR)",
+    "**SEM for spread:** hides variability",
+    "**Percent versus percentage points:** a fall from 10% to 6% is 4 percentage points and 40% relative",
+    "**Averaging percentages** without weighting by group size",
+    "**Relative effects alone:** exaggerate benefit when baseline risk is low",
+    "**Ignoring prevalence** when interpreting test results",
+    "**Truncated axes** that magnify small differences",
+    "**Reporting too many decimals** for the precision of the measurement",
+    "**Treating ordinal scales as interval** without justification"
+   ]},
+   {"pearl": {"kind": "oncall", "text": "One wildly abnormal drug level or lab value at 3 am is more often a ==sampling or timing error== than a true change. Check draw time, site and unit before changing the dose, then repeat the level. {3}"}, "lv": ["oncall"]}
+  ]},
+  {"id": "evidence", "title": "Controversies and advanced points", "blocks": [
+   {"h": "Debates {2, 3, 18}"},
+   {"ul": [
+    "**Normality testing:** formal tests are underpowered in small samples and over-sensitive in large ones; look at the plot {3}",
+    "**Parametric versus non-parametric summaries:** choose by shape and sample size, not by habit {18}",
+    "**Mean ± SD for non-normal data:** can give impossible lower limits (negative concentrations)",
+    "**NNT:** not a fixed property of a drug; depends on baseline risk and time frame {13}",
+    "**Odds ratios in common outcomes:** often misread as risk ratios {11}",
+    "**Likelihood ratios:** more stable across settings than predictive values, but less used at the bedside {10}"
+   ]},
+   {"pearl": {"kind": "board", "text": "Exam trap: ==SEM = SD / √n== and the 95% CI of a mean is about ±1.96 × SEM. SD describes patients; SEM and CI describe the estimate. {2}"}, "lv": ["board", "cons"]}
+  ]},
+  {"id": "rapid", "title": "Rapid review", "blocks": [
+   {"rapid": {"rows": [
+    ["Skewed or outlier-prone numeric data", "Median and IQR"],
+    ["Symmetric numeric data", "Mean and SD"],
+    ["Nominal data", "Counts, percent, mode"],
+    ["Log-normal ratio data (AUC, Cmax, titers)", "Geometric mean"],
+    ["Right-skewed data", "Mean greater than median"],
+    ["Within 2 SD of the mean in a normal curve", "About 95%"],
+    ["SD from SEM and n", "SD = SEM × √n"],
+    ["Compare spread across different units", "Coefficient of variation"],
+    ["Box plot outlier rule", "Beyond 1.5 × IQR from the quartiles"],
+    ["NNT from event rates", "1 / ARR"],
+    ["Control 10%, treated 6%", "ARR 4%, RR 0.6, RRR 40%, NNT 25"],
+    ["Predictive values change with", "Prevalence"],
+    ["Likelihood ratios use", "Sensitivity and specificity"],
+    ["Antibiotic use metric", "Days of therapy per 1000 patient-days"],
+    ["Bioequivalence criterion", "90% CI of geometric mean ratio within 80% to 125%"]
+   ], "cite": [1, 2, 3, 6, 8, 9, 11, 12, 15, 16]}}
+  ]},
+  {"id": "exam", "title": "High-yield exam points", "blocks": [
+   {"ul": [
+    "**Scales:** nominal, ordinal, interval, ratio {5}",
+    "**Center:** mean (outlier-sensitive), median (robust), mode (nominal) {3}",
+    "**Spread:** SD for patients, SEM for precision of the mean {2}",
+    "**IQR:** Q3 − Q1; pairs with the median {3}",
+    "**Normal curve:** 68%, 95%, 99.7% within 1, 2, 3 SD {1}",
+    "**Skew:** mean is pulled toward the tail {3}",
+    "**Log-normal data:** use geometric mean; bioequivalence on log scale {6, 16}",
+    "**Effect measures:** ARR, RR, RRR, OR, NNT = 1/ARR {11, 12}",
+    "**Test accuracy:** sensitivity, specificity, PPV, NPV, LR; PPV depends on prevalence {8, 9, 10}",
+    "**Pharmacy metrics:** DOT per 1000 patient-days, TTR, proportion of days covered {14, 15}",
+    "**Related:** [[statistical analysis of data|statistical analysis of data]]"
+   ]}
+  ]}
+ ],
+ "references": [
+  {"text": "Altman DG, Bland JM. Statistics notes: the normal distribution. *BMJ*. 1995;310:298.", "doi": "10.1136/bmj.310.6975.298", "title": "The normal distribution", "source": "BMJ · 1995"},
+  {"text": "Altman DG, Bland JM. Standard deviations and standard errors. *BMJ*. 2005;331:903.", "doi": "10.1136/bmj.331.7521.903", "title": "Standard deviations and standard errors", "source": "BMJ · 2005"},
+  {"text": "Mishra P, Pandey CM, Singh U, Gupta A, Sahu C, Keshri A. Descriptive statistics and normality tests for statistical data. *Ann Card Anaesth*. 2019;22:67–72.", "doi": "10.4103/aca.ACA_157_18", "title": "Descriptive statistics and normality tests", "source": "Ann Card Anaesth · 2019"},
+  {"text": "Vetter TR. Descriptive statistics: reporting the answers to the 5 basic questions of who, what, why, when, where, and a sixth, so what? *Anesth Analg*. 2017;125:1797–802.", "doi": "10.1213/ANE.0000000000002471", "title": "Descriptive statistics", "source": "Anesth Analg · 2017"},
+  {"text": "Vetter TR. Fundamentals of research data and variables: the devil is in the details. *Anesth Analg*. 2017;125:1375–80.", "doi": "10.1213/ANE.0000000000002370", "title": "Research data and variables", "source": "Anesth Analg · 2017"},
+  {"text": "Bland JM, Altman DG. Statistics notes: transforming data. *BMJ*. 1996;312:770.", "doi": "10.1136/bmj.312.7033.770", "title": "Transforming data", "source": "BMJ · 1996"},
+  {"text": "Altman DG, Bland JM. Statistics notes: variables and parameters. *BMJ*. 1999;318:1667.", "doi": "10.1136/bmj.318.7199.1667", "title": "Variables and parameters", "source": "BMJ · 1999"},
+  {"text": "Altman DG, Bland JM. Statistics notes: diagnostic tests 1: sensitivity and specificity. *BMJ*. 1994;308:1552.", "doi": "10.1136/bmj.308.6943.1552", "title": "Sensitivity and specificity", "source": "BMJ · 1994"},
+  {"text": "Altman DG, Bland JM. Statistics notes: diagnostic tests 2: predictive values. *BMJ*. 1994;309:102.", "doi": "10.1136/bmj.309.6947.102", "title": "Predictive values", "source": "BMJ · 1994"},
+  {"text": "Deeks JJ, Altman DG. Diagnostic tests 4: likelihood ratios. *BMJ*. 2004;329:168–9.", "doi": "10.1136/bmj.329.7458.168", "title": "Likelihood ratios", "source": "BMJ · 2004"},
+  {"text": "Laupacis A, Sackett DL, Roberts RS. An assessment of clinically useful measures of the consequences of treatment. *N Engl J Med*. 1988;318:1728–33.", "doi": "10.1056/NEJM198806303182605", "title": "Measures of treatment consequences", "source": "N Engl J Med · 1988"},
+  {"text": "Cook RJ, Sackett DL. The number needed to treat: a clinically useful measure of treatment effect. *BMJ*. 1995;310:452–4.", "doi": "10.1136/bmj.310.6977.452", "title": "Number needed to treat", "source": "BMJ · 1995"},
+  {"text": "Altman DG. Confidence intervals for the number needed to treat. *BMJ*. 1998;317:1309–12.", "doi": "10.1136/bmj.317.7168.1309", "title": "Confidence intervals for NNT", "source": "BMJ · 1998"},
+  {"text": "Rosendaal FR, Cannegieter SC, van der Meer FJ, Briët E. A method to determine the optimal intensity of oral anticoagulant therapy. *Thromb Haemost*. 1993;69:236–9.", "doi": "10.1055/s-0038-1651587", "title": "Rosendaal TTR method", "source": "Thromb Haemost · 1993"},
+  {"text": "Polk RE, Fox C, Mahoney A, Letcavage J, MacDougall C. Measurement of adult antibacterial drug use in 130 US hospitals: comparison of defined daily dose and days of therapy. *Clin Infect Dis*. 2007;44:664–70.", "doi": "10.1086/511640", "title": "DDD versus DOT", "source": "Clin Infect Dis · 2007"},
+  {"text": "Davit BM, Nwakama PE, Buehler GJ, et al. Comparing generic and innovator drugs: a review of 12 years of bioequivalence data from the United States Food and Drug Administration. *Ann Pharmacother*. 2009;43:1583–97.", "doi": "10.1345/aph.1M141", "title": "FDA bioequivalence data", "source": "Ann Pharmacother · 2009"},
+  {"text": "Bland JM, Altman DG. Statistics notes: the use of transformation when comparing two means. *BMJ*. 1996;312:1153.", "doi": "10.1136/bmj.312.7039.1153", "title": "Transformation when comparing means", "source": "BMJ · 1996"},
+  {"text": "Altman DG, Bland JM. Parametric v non-parametric methods for data analysis. *BMJ*. 2009;338:a3167.", "doi": "10.1136/bmj.a3167", "title": "Parametric v non-parametric methods", "source": "BMJ · 2009"}
+ ],
+ "glossary": {
+  "mean": ["Mean", "Sum of the values divided by n; sensitive to outliers.", "Pharmacy › Biostatistics and pharmacoeconomics"],
+  "median": ["Median", "Middle value of the sorted data; robust to outliers.", "Pharmacy › Biostatistics and pharmacoeconomics"],
+  "mode": ["Mode", "Most frequent value.", "Pharmacy › Biostatistics and pharmacoeconomics"],
+  "standard deviation": ["Standard deviation", "Square root of the variance; spread of individual values.", "Pharmacy › Biostatistics and pharmacoeconomics"],
+  "sem": ["Standard error of the mean", "SD divided by the square root of n; precision of the mean.", "Pharmacy › Biostatistics and pharmacoeconomics"],
+  "iqr": ["Interquartile range", "Q3 minus Q1; spread of the middle half of the data.", "Pharmacy › Biostatistics and pharmacoeconomics"],
+  "geometric mean": ["Geometric mean", "Antilog of the mean of log values; used for log-normal data.", "Pharmacy › Biostatistics and pharmacoeconomics"],
+  "coefficient of variation": ["Coefficient of variation", "SD divided by mean as a percent.", "Pharmacy › Biostatistics and pharmacoeconomics"],
+  "z-score": ["z-score", "Number of SDs a value lies from the mean.", "Pharmacy › Biostatistics and pharmacoeconomics"],
+  "skewness": ["Skewness", "Asymmetry of a distribution; right skew has a long high tail.", "Pharmacy › Biostatistics and pharmacoeconomics"],
+  "outlier": ["Outlier", "Value far from the rest; check for error before excluding.", "Pharmacy › Biostatistics and pharmacoeconomics"],
+  "arr": ["Absolute risk reduction", "Control risk minus treated risk.", "Pharmacy › Biostatistics and pharmacoeconomics"],
+  "nnt": ["Number needed to treat", "1 divided by the absolute risk reduction.", "Pharmacy › Biostatistics and pharmacoeconomics"],
+  "odds ratio": ["Odds ratio", "Ratio of odds; approximates risk ratio only for rare outcomes.", "Pharmacy › Biostatistics and pharmacoeconomics"],
+  "positive predictive value": ["Positive predictive value", "Share of positive tests that are true positives; depends on prevalence.", "Pharmacy › Biostatistics and pharmacoeconomics"],
+  "days of therapy": ["Days of therapy", "Count of days a patient receives an antimicrobial, regardless of dose.", "Pharmacy › Infectious diseases pharmacotherapy"],
+  "statistical analysis of data": ["Statistical analysis of data", "Medical page on inferential statistics, tests and p-values.", "Biostatistics and epidemiology › Interpreting medical evidence"]
+ },
+ "changes": [{"date": "2026-12-09", "text": "First version: one fact per line, flowcharts, calculators and practice questions"}]
+}

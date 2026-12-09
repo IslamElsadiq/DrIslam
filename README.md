@@ -10,7 +10,8 @@ and kept current by `sync.py`.
 - `capture/` — the record: `manifest.json` (one entry per file, with path and size),
   `urls.txt` (every URL captured) and `state.json` (every topic with the site's own `updated`
   date and the images it uses).
-- `sync.py` — the updater, described below.
+- `docs/` — the same mirror prepared for GitHub Pages (relative paths, works from a subpath).
+- `sync.py` — the updater, and `build_pages.py` — the `docs/` builder. Both described below.
 
 ### Numbers at capture time
 
@@ -65,6 +66,27 @@ One deliberate difference from the live HTML: Cloudflare injects its analytics b
 (`static.cloudflareinsights.com/beacon.min.js`) into responses at the edge. `sync.py` strips that
 line, since it is not part of the site's own files, does nothing offline, and would otherwise make
 every page look changed on every run.
+
+## GitHub Pages copy (`docs/`)
+
+`docs/` holds the same mirror with every internal absolute path rewritten to a relative one, so it
+works when served from a project subpath such as <https://islamelsadiq.github.io/MedLibrary/>
+instead of the domain root. Rebuild it with:
+
+```
+python3 build_pages.py
+```
+
+To publish, in the repository: Settings → Pages → Source "Deploy from a branch", branch `main`,
+folder `/docs`. The site is then at <https://islamelsadiq.github.io/MedLibrary/>.
+
+Rewritten: `href`/`src`/`action` attributes, the inline scripts' `fetch()` targets (`/topics/...`,
+`/nav/...`), `url(/img/...)` in inline CSS, and the `"/img/..."` paths inside the article JSON,
+which the article page two levels down resolves. Absolute URLs that belong to the live site
+(canonical, `og:`, JSON-LD) are left alone.
+
+`docs/` is a build output: `sync.py` updates `site/`, and `build_pages.py` regenerates `docs/`
+from it.
 
 ## What does not work offline
 

@@ -1,0 +1,1473 @@
+{
+ "title": "Enzymes and biocatalysis",
+ "category": [
+  "Pharmacology",
+  "General pharmacology"
+ ],
+ "aliases": [
+  "Enzyme kinetics",
+  "Michaelis-Menten",
+  "Enzyme inhibition",
+  "Lineweaver-Burk"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Enzymes are protein catalysts (a few are RNA) that speed up reactions without being used up. They lower the activation energy by stabilizing the ==[[transition state]]== at the active site, and they are highly specific for their substrates. {3}"
+    },
+    {
+     "p": "Their rate follows ==Michaelis-Menten kinetics==. [[Km]] marks the substrate level at half-maximal rate (low Km means high affinity) and [[Vmax]] is the top speed. Inhibitors change these in typical patterns that appear on a [[Lineweaver-Burk plot]]. {1}"
+    },
+    {
+     "p": "Cells control enzymes by [[allosteric effects|allosteric regulation]], covalent modification such as phosphorylation, [[zymogen]] activation and changes in gene expression. Failure of an enzyme causes ==[[inborn errors of metabolism|inborn error of metabolism]]==; blood enzymes act as markers of organ injury. {2}"
+    },
+    {
+     "p": "Many drugs are enzyme inhibitors: [[statins]], ACE inhibitors, NSAIDs, allopurinol and kinase inhibitors. Several poisons are enzyme inhibitors too, and they have specific antidotes. {2, 8, 10}"
+    },
+    {
+     "mindmap": {
+      "root": "Enzymes and biocatalysis",
+      "nodes": [
+       {
+        "t": "Basics",
+        "s": "definitions",
+        "c": [
+         "Active site, specificity",
+         "Cofactors and coenzymes",
+         "Six EC classes"
+        ]
+       },
+       {
+        "t": "Mechanism",
+        "s": "mechanism",
+        "c": [
+         "Lower activation energy",
+         "Induced fit"
+        ]
+       },
+       {
+        "t": "Kinetics",
+        "s": "kinetics",
+        "c": [
+         "Km and Vmax",
+         "Lineweaver-Burk"
+        ]
+       },
+       {
+        "t": "Regulation",
+        "s": "regulation",
+        "c": [
+         "Allosteric",
+         "Phosphorylation",
+         "Zymogens"
+        ]
+       },
+       {
+        "t": "Inhibition",
+        "s": "inhibition",
+        "c": [
+         "Competitive",
+         "Noncompetitive",
+         "Irreversible"
+        ]
+       },
+       {
+        "t": "Enzymes as drug targets",
+        "s": "drugs",
+        "c": [
+         "Statins, ACE inhibitors",
+         "Kinase inhibitors"
+        ]
+       },
+       {
+        "t": "Disease",
+        "s": "disease",
+        "c": [
+         "Inborn errors",
+         "Diagnostic enzymes"
+        ]
+       },
+       {
+        "t": "Poisoning",
+        "s": "acute",
+        "c": [
+         "Organophosphates",
+         "Toxic alcohols, cyanide"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and classification",
+   "blocks": [
+    {
+     "ul": [
+      "**[[Enzyme]]:** a biological catalyst that raises reaction rate without changing the equilibrium.",
+      "**Substrate:** the molecule the enzyme acts on.",
+      "**Active site:** the pocket that binds the substrate and carries out catalysis.",
+      "**[[Cofactor]]:** a non-protein helper needed for activity.",
+      [
+       "Metal ions: zinc, magnesium, iron, copper",
+       "Coenzymes: organic molecules, often from vitamins (NAD from niacin, FAD from riboflavin, thiamine pyrophosphate, pyridoxal phosphate, biotin)"
+      ],
+      "**Holoenzyme** = apoenzyme (protein) + cofactor.",
+      "**[[Isoenzymes|isoenzyme]]:** different proteins that catalyze the same reaction (CK-MM, CK-MB, CK-BB; LDH-1 to 5).",
+      "**Specificity:** an enzyme usually acts on one substrate or one reaction type.",
+      "**Turnover number (kcat):** substrates converted per enzyme per second at saturation."
+     ]
+    },
+    {
+     "h": "EC classes"
+    },
+    {
+     "table": {
+      "cols": [
+       "Reaction",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "1 Oxidoreductases",
+        "cells": [
+         "Transfer electrons (oxidation, reduction)",
+         "Lactate dehydrogenase, cytochrome P450"
+        ]
+       },
+       {
+        "label": "2 Transferases",
+        "cells": [
+         "Move a functional group",
+         "Aminotransferases (AST, ALT), kinases"
+        ]
+       },
+       {
+        "label": "3 Hydrolases",
+        "cells": [
+         "Cleave bonds with water",
+         "Lipase, proteases, phosphatases"
+        ]
+       },
+       {
+        "label": "4 Lyases",
+        "cells": [
+         "Cleave bonds without water or oxidation",
+         "Aldolase, carbonic anhydrase"
+        ]
+       },
+       {
+        "label": "5 Isomerases",
+        "cells": [
+         "Rearrange within a molecule",
+         "Phosphohexose isomerase"
+        ]
+       },
+       {
+        "label": "6 Ligases",
+        "cells": [
+         "Join two molecules using ATP",
+         "DNA ligase, pyruvate carboxylase"
+        ]
+       }
+      ],
+      "label": "Class"
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Names help: dehydrogenase and oxidase are oxidoreductases, kinase is a transferase, phosphatase is a hydrolase, synthetase is a ligase."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "title": "Mechanism of catalysis",
+   "blocks": [
+    {
+     "ul": [
+      "**Activation energy:** the enzyme lowers the energy barrier; the free energy change of the reaction stays the same.",
+      "**Transition state stabilization:** the active site binds the transition state more tightly than the substrate {3}.",
+      "**Induced fit:** substrate binding reshapes the active site for best catalysis.",
+      "**Catalytic strategies**",
+      [
+       "Acid-base catalysis (histidine in many active sites)",
+       "Covalent catalysis (serine in serine proteases, cysteine in caspases)",
+       "Metal ion catalysis",
+       "Proximity and orientation of substrates"
+      ],
+      "**Effects of the environment**",
+      [
+       "Temperature: rate rises then falls as the protein denatures",
+       "pH: each enzyme has an optimum (pepsin about 2; trypsin about 8)"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Fever raises metabolic rate, but very high temperatures denature proteins. This is why hyperthermia above about 41 °C is an emergency (see malignant hyperthermia)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kinetics",
+   "title": "Enzyme kinetics",
+   "blocks": [
+    {
+     "h": "Michaelis-Menten {1}"
+    },
+    {
+     "ul": [
+      "**Equation:** v = Vmax [S] / (Km + [S]).",
+      "**Vmax:** the rate when all enzyme is saturated; proportional to the amount of enzyme.",
+      "**Km:** the substrate concentration at half of Vmax.",
+      [
+       "Low Km: high affinity",
+       "High Km: low affinity"
+      ],
+      "**At low [S]** the rate rises linearly (first-order). **At high [S]** it plateaus (zero-order).",
+      "**Catalytic efficiency:** kcat / Km.",
+      "**Cooperative enzymes** (allosteric) give a sigmoidal curve, not a hyperbola."
+     ]
+    },
+    {
+     "h": "Lineweaver-Burk plot"
+    },
+    {
+     "ul": [
+      "**Plot:** 1/v on the y-axis against 1/[S] on the x-axis.",
+      "**Y-intercept** = 1/Vmax.",
+      "**X-intercept** = −1/Km.",
+      "**Slope** = Km / Vmax.",
+      "A larger Km moves the x-intercept toward zero; a larger Vmax moves the y-intercept toward zero."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Drug example of zero-order kinetics: ethanol (alcohol dehydrogenase saturates), phenytoin and high-dose aspirin. A small dose rise gives a large rise in level."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regulation",
+   "title": "Regulation of enzymes",
+   "blocks": [
+    {
+     "ul": [
+      "**Allosteric regulation:** a regulator binds a site other than the active site.",
+      [
+       "Positive effector raises activity (AMP on phosphofructokinase-1)",
+       "Negative effector lowers it (ATP and citrate on PFK-1)"
+      ],
+      "**Covalent modification**",
+      [
+       "Phosphorylation by kinases; dephosphorylation by phosphatases",
+       "Glycogen phosphorylase is activated by phosphorylation; glycogen synthase is inhibited by it",
+       "Insulin tends to dephosphorylate; glucagon and epinephrine tend to phosphorylate"
+      ],
+      "**Proenzymes (zymogens)**",
+      [
+       "Trypsinogen to trypsin by enteropeptidase",
+       "Pepsinogen to pepsin by acid",
+       "Clotting factors, caspases"
+      ],
+      "**Feedback inhibition:** the end product blocks an early enzyme of its own pathway.",
+      "**Changes in amount**",
+      [
+       "Induction: more enzyme made (CYP450 by rifampin)",
+       "Repression and degradation (the proteasome)"
+      ],
+      "**Compartments:** enzymes are separated in organelles (lysosomes, mitochondria)."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Premature trypsinogen activation inside the pancreas is a key event in [[acute pancreatitis|pancreatitis]], which is why pancreatic enzymes (lipase, amylase) rise in blood."
+     }
+    }
+   ]
+  },
+  {
+   "id": "inhibition",
+   "title": "Enzyme inhibition",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Binds",
+       "Km",
+       "Vmax",
+       "Overcome by more substrate?"
+      ],
+      "rows": [
+       {
+        "label": "Competitive",
+        "cells": [
+         "Active site",
+         "Increases",
+         "Unchanged",
+         "Yes"
+        ]
+       },
+       {
+        "label": "Noncompetitive",
+        "cells": [
+         "Allosteric site, equally free or bound enzyme",
+         "Unchanged",
+         "Decreases",
+         "No"
+        ]
+       },
+       {
+        "label": "Uncompetitive",
+        "cells": [
+         "Enzyme-substrate complex only",
+         "Decreases",
+         "Decreases",
+         "No"
+        ]
+       },
+       {
+        "label": "Mixed",
+        "cells": [
+         "Both, different affinity",
+         "Variable",
+         "Decreases",
+         "No"
+        ]
+       },
+       {
+        "label": "Irreversible (covalent)",
+        "cells": [
+         "Active site (covalent)",
+         "Unchanged",
+         "Decreases",
+         "No"
+        ]
+       }
+      ],
+      "label": "Type",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "flow": {
+      "title": "Reading a Lineweaver-Burk plot",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Plot with and without inhibitor",
+        "items": [
+         "1/v against 1/[S]"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Lines meet on the y-axis?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "dx",
+        "t": "Competitive",
+        "items": [
+         "Km up",
+         "Vmax same"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Lines meet on the x-axis?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "dx",
+        "t": "Noncompetitive",
+        "items": [
+         "Vmax down",
+         "Km same"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Lines are parallel?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "dx",
+        "t": "Uncompetitive",
+        "items": [
+         "Km down",
+         "Vmax down"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Mixed inhibition",
+        "items": [
+         "Lines meet off the axes"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "In an in-vitro assay a new compound raises the apparent Km of an enzyme but leaves Vmax unchanged. What is the most likely conclusion?",
+      "options": [
+       "It is a noncompetitive inhibitor",
+       "It is a competitive inhibitor and high substrate levels can overcome it",
+       "It is an uncompetitive inhibitor",
+       "It irreversibly destroys the enzyme",
+       "It is an allosteric activator"
+      ],
+      "a": 1,
+      "why": "A higher Km with the same Vmax is the signature of competitive inhibition: the inhibitor and the substrate compete for the active site, so more substrate restores the rate {1}. Noncompetitive and irreversible inhibitors lower Vmax; uncompetitive inhibitors lower both.",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "h": "Examples"
+    },
+    {
+     "ul": [
+      "**Competitive**",
+      [
+       "[[Statins]]: HMG-CoA reductase {5}",
+       "ACE inhibitors: angiotensin-converting enzyme",
+       "Methotrexate: human dihydrofolate reductase",
+       "Sulfonamides: bacterial dihydropteroate synthase",
+       "Fomepizole and ethanol: alcohol dehydrogenase",
+       "Neostigmine and edrophonium: acetylcholinesterase"
+      ],
+      "**Irreversible**",
+      [
+       "Aspirin: acetylates COX-1 and COX-2",
+       "Proton pump inhibitors: H+/K+ ATPase",
+       "Organophosphates: acetylcholinesterase",
+       "Disulfiram: aldehyde dehydrogenase",
+       "Penicillins: bacterial transpeptidase",
+       "MAO inhibitors (older, non-selective)"
+      ],
+      "**Uncompetitive**",
+      [
+       "Lithium: inositol monophosphatase"
+      ],
+      "**Allosteric or other**",
+      [
+       "Allopurinol: xanthine oxidase (its metabolite oxypurinol binds tightly)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drugs",
+   "title": "Enzymes as drug targets",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Drug class or drug",
+       "Clinical use"
+      ],
+      "rows": [
+       {
+        "label": "HMG-CoA reductase",
+        "cells": [
+         "Statins",
+         "Lower LDL; fewer cardiovascular events {5}"
+        ]
+       },
+       {
+        "label": "Angiotensin-converting enzyme",
+        "cells": [
+         "ACE inhibitors",
+         "Hypertension, heart failure"
+        ]
+       },
+       {
+        "label": "Cyclooxygenase",
+        "cells": [
+         "NSAIDs, aspirin",
+         "Pain, inflammation, platelet inhibition"
+        ]
+       },
+       {
+        "label": "Xanthine oxidase",
+        "cells": [
+         "Allopurinol, febuxostat",
+         "Gout prevention {6, 7}"
+        ]
+       },
+       {
+        "label": "Vitamin K epoxide reductase",
+        "cells": [
+         "[[Warfarin]]",
+         "Anticoagulation"
+        ]
+       },
+       {
+        "label": "Factor Xa, thrombin (serine proteases)",
+        "cells": [
+         "Apixaban, rivaroxaban, dabigatran",
+         "Anticoagulation"
+        ]
+       },
+       {
+        "label": "Dipeptidyl peptidase-4",
+        "cells": [
+         "Sitagliptin and related drugs",
+         "Type 2 diabetes"
+        ]
+       },
+       {
+        "label": "Phosphodiesterase-5",
+        "cells": [
+         "Sildenafil, tadalafil",
+         "Erectile dysfunction, pulmonary hypertension"
+        ]
+       },
+       {
+        "label": "H+/K+ ATPase",
+        "cells": [
+         "Proton pump inhibitors",
+         "Acid-related disease"
+        ]
+       },
+       {
+        "label": "Carbonic anhydrase",
+        "cells": [
+         "Acetazolamide",
+         "Glaucoma, altitude sickness"
+        ]
+       },
+       {
+        "label": "5-alpha-reductase",
+        "cells": [
+         "Finasteride",
+         "Benign prostatic hyperplasia"
+        ]
+       },
+       {
+        "label": "Aromatase",
+        "cells": [
+         "Anastrozole, letrozole",
+         "Hormone-receptor-positive breast cancer"
+        ]
+       },
+       {
+        "label": "BCR-ABL tyrosine kinase",
+        "cells": [
+         "Imatinib",
+         "Chronic myeloid leukemia {10, 11}"
+        ]
+       },
+       {
+        "label": "Viral protease and reverse transcriptase",
+        "cells": [
+         "HIV antiretrovirals",
+         "HIV infection"
+        ]
+       },
+       {
+        "label": "Proteasome",
+        "cells": [
+         "Bortezomib",
+         "Multiple myeloma"
+        ]
+       },
+       {
+        "label": "Thymidylate synthase",
+        "cells": [
+         "5-fluorouracil",
+         "Colorectal and other cancers"
+        ]
+       }
+      ],
+      "label": "Enzyme",
+      "cite": [
+       2,
+       12
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "Pharmacogenetic enzyme issues"
+    },
+    {
+     "ul": [
+      "**[[CYP2D6|cyp450]]:** codeine to morphine; ultra-rapid metabolizers risk toxicity {3}.",
+      "**CYP2C19:** clopidogrel activation; poor metabolizers get less benefit.",
+      "**TPMT and NUDT15:** thiopurine inactivation; deficiency causes severe marrow suppression.",
+      "**G6PD deficiency:** hemolysis after oxidant drugs.",
+      "**HLA-B*58:01** carriers get severe skin reactions with allopurinol {9}."
+     ]
+    },
+    {
+     "h": "Enzymes used as therapy"
+    },
+    {
+     "ul": [
+      "**Enzyme replacement:** imiglucerase for Gaucher disease, agalsidase for Fabry disease, alglucosidase for Pompe disease.",
+      "**Fibrinolytics:** alteplase and tenecteplase are plasminogen activators.",
+      "**Asparaginase:** depletes asparagine in acute lymphoblastic leukemia.",
+      "**Rasburicase:** breaks down uric acid in tumor lysis syndrome (contraindicated in G6PD deficiency)."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "When a patient says 'my statin makes my muscles ache', think of CYP3A4 interactions and SLCO1B1 first; do not blame the enzyme target itself."
+     }
+    }
+   ]
+  },
+  {
+   "id": "disease",
+   "title": "Enzymes in disease",
+   "blocks": [
+    {
+     "h": "Inborn errors of metabolism"
+    },
+    {
+     "table": {
+      "cols": [
+       "Enzyme defect",
+       "Key point"
+      ],
+      "rows": [
+       {
+        "label": "[[Phenylketonuria]]",
+        "cells": [
+         "Phenylalanine hydroxylase (or its cofactor BH4)",
+         "Low-phenylalanine diet; musty odor; newborn screening {13}"
+        ]
+       },
+       {
+        "label": "Maple syrup urine disease",
+        "cells": [
+         "Branched-chain alpha-ketoacid dehydrogenase",
+         "Sweet-smelling urine; thiamine in some"
+        ]
+       },
+       {
+        "label": "Galactosemia",
+        "cells": [
+         "Galactose-1-phosphate uridyltransferase",
+         "Cataracts, liver disease; stop lactose and galactose"
+        ]
+       },
+       {
+        "label": "Lesch-Nyhan syndrome",
+        "cells": [
+         "HGPRT (purine salvage)",
+         "Gout, self-mutilation, intellectual disability"
+        ]
+       },
+       {
+        "label": "Gaucher disease",
+        "cells": [
+         "Glucocerebrosidase",
+         "Hepatosplenomegaly, bone pain; enzyme replacement"
+        ]
+       },
+       {
+        "label": "Fabry disease",
+        "cells": [
+         "Alpha-galactosidase A (X-linked)",
+         "Neuropathic pain, angiokeratomas, renal failure"
+        ]
+       },
+       {
+        "label": "Pompe disease",
+        "cells": [
+         "Acid alpha-glucosidase",
+         "Cardiomegaly and hypotonia in infants"
+        ]
+       },
+       {
+        "label": "Tay-Sachs disease",
+        "cells": [
+         "Hexosaminidase A",
+         "Cherry-red macula, neurodegeneration"
+        ]
+       },
+       {
+        "label": "Von Gierke disease",
+        "cells": [
+         "Glucose-6-phosphatase",
+         "Fasting hypoglycemia, hepatomegaly, lactic acidosis"
+        ]
+       },
+       {
+        "label": "[[G6PD deficiency]]",
+        "cells": [
+         "Glucose-6-phosphate dehydrogenase",
+         "Hemolysis with oxidant stress; Heinz bodies"
+        ]
+       }
+      ],
+      "label": "Disease"
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Enzymes as markers of injury"
+    },
+    {
+     "table": {
+      "cols": [
+       "Raised in",
+       "Comment"
+      ],
+      "rows": [
+       {
+        "label": "ALT, AST",
+        "cells": [
+         "Hepatocyte injury",
+         "ALT is more liver-specific; AST also in muscle and heart"
+        ]
+       },
+       {
+        "label": "Alkaline phosphatase",
+        "cells": [
+         "Cholestasis, bone disease",
+         "Check GGT to confirm liver origin"
+        ]
+       },
+       {
+        "label": "GGT",
+        "cells": [
+         "Cholestasis, alcohol use",
+         "Not raised in bone disease"
+        ]
+       },
+       {
+        "label": "Lipase, amylase",
+        "cells": [
+         "Acute pancreatitis",
+         "Lipase more specific; diagnostic if above 3 times the upper limit with typical pain"
+        ]
+       },
+       {
+        "label": "Creatine kinase",
+        "cells": [
+         "Rhabdomyolysis, myocardial infarction",
+         "Troponin has replaced CK-MB for infarction"
+        ]
+       },
+       {
+        "label": "Lactate dehydrogenase",
+        "cells": [
+         "Hemolysis, tissue injury, lymphoma",
+         "Nonspecific, but a prognostic marker in some cancers"
+        ]
+       }
+      ],
+      "label": "Enzyme"
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 5-day-old breast-fed infant is lethargic, feeds poorly and has urine that smells like maple syrup. Which enzyme complex is deficient, and what is the dietary principle?",
+      "options": [
+       "Phenylalanine hydroxylase; restrict phenylalanine",
+       "Branched-chain alpha-ketoacid dehydrogenase; restrict leucine, isoleucine and valine",
+       "Galactose-1-phosphate uridyltransferase; avoid lactose",
+       "Glucocerebrosidase; give enzyme replacement only",
+       "HGPRT; give allopurinol"
+      ],
+      "a": 1,
+      "why": "Maple syrup urine disease is caused by a defect of branched-chain alpha-ketoacid dehydrogenase, so branched-chain amino acids and their keto acids accumulate. Treatment is a diet restricted in these amino acids, with thiamine trial in some. PKU gives a musty odor and a different enzyme defect {13}.",
+      "cite": [
+       13
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "ALT greater than AST suggests viral or drug-induced injury. AST at least twice ALT suggests alcohol-related liver disease."
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call: enzyme-inhibiting poisons",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Miosis, bradycardia, secretions, bronchospasm and fasciculations (cholinesterase inhibition)",
+      "Anion-gap acidosis with an osmolar gap (toxic alcohols)",
+      "Lactic acidosis, shock or coma after smoke inhalation (cyanide)",
+      "Flushing, hypotension and tachycardia after alcohol while on disulfiram or metronidazole-like drugs",
+      "Dark urine and very high CK (rhabdomyolysis)"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "Airway, breathing, circulation; oxygen; monitor; IV access",
+      "Glucose, ECG, blood gas, lactate, electrolytes, creatinine, CK, osmolality",
+      "Remove contaminated clothing and wash skin for pesticide exposure; protect staff",
+      "Call the poison center and the ICU early"
+     ]
+    },
+    {
+     "h": "Immediate treatment"
+    },
+    {
+     "table": {
+      "cols": [
+       "Enzyme blocked",
+       "Treatment"
+      ],
+      "rows": [
+       {
+        "label": "Organophosphate, carbamate",
+        "cells": [
+         "[[Acetylcholinesterase]]",
+         "Atropine until secretions dry; benzodiazepines for seizures; pralidoxime per local protocol {14, 15}"
+        ]
+       },
+       {
+        "label": "Methanol, ethylene glycol",
+        "cells": [
+         "Alcohol dehydrogenase makes toxic acids",
+         "[[Fomepizole]]: load 15 mg/kg IV, then per label; dialysis for severe acidosis {8}"
+        ]
+       },
+       {
+        "label": "Cyanide",
+        "cells": [
+         "Cytochrome c oxidase",
+         "Hydroxocobalamin 5 g IV in adults (label), 100% oxygen"
+        ]
+       },
+       {
+        "label": "Warfarin overdose",
+        "cells": [
+         "Vitamin K epoxide reductase",
+         "Vitamin K, prothrombin complex concentrate for major bleeding"
+        ]
+       },
+       {
+        "label": "Methotrexate toxicity",
+        "cells": [
+         "Dihydrofolate reductase",
+         "Leucovorin, glucarpidase per local protocol"
+        ]
+       }
+      ],
+      "label": "Poison"
+     },
+     "lv": [
+      "intern",
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Suspected enzyme-inhibitor poisoning",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "warn",
+        "t": "Poisoned, unwell",
+        "items": [
+         "Unknown agent"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Cholinergic toxidrome?",
+        "items": [
+         "Miosis, secretions, bradycardia"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Atropine, decontaminate",
+        "items": [
+         "Pralidoxime per protocol",
+         "Benzodiazepine for seizures"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "High anion gap and osmolar gap?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Fomepizole, consider dialysis",
+        "items": [
+         "Bicarbonate for acidosis"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Smoke, lactate high, shock?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Hydroxocobalamin",
+        "items": [
+         "High-flow oxygen"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Other toxidrome",
+        "items": [
+         "Supportive care and poison center"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       8,
+       14
+      ],
+      "caption": "All doses per local protocol unless stated; call the poison center."
+     }
+    },
+    {
+     "h": "Inborn error of metabolism in a sick neonate"
+    },
+    {
+     "ul": [
+      "**Clues:** poor feeding, vomiting, lethargy, seizures, odor, hypoglycemia, metabolic acidosis.",
+      "**Send:** glucose, ammonia, lactate, gas, ketones, urine organic acids, plasma amino acids, acylcarnitine, before treating when possible.",
+      "**Stop** protein and offending sugars; start IV glucose; treat sepsis in parallel.",
+      "**Call** the metabolic team; dialysis may be needed for high ammonia, per local protocol."
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Atropine is dosed to dry secretions, not to heart rate",
+      "Fomepizole is not harmful if the diagnosis is wrong: start it when the story fits",
+      "Do not wait for methanol levels in a patient with a high anion gap",
+      "Always send the extra blood and urine tests before dextrose or protein feeds in a neonate"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "A big anion gap with an osmolar gap after drinking means toxic alcohol until proven otherwise. Start fomepizole, then call toxicology."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A farmer is brought in with drooling, tearing, miosis, wheeze and a heart rate of 48 after spraying a pesticide. Which enzyme is inhibited, and what is the first drug?",
+      "options": [
+       "Monoamine oxidase; naloxone",
+       "Acetylcholinesterase; atropine",
+       "Cytochrome oxidase; hydroxocobalamin",
+       "Alcohol dehydrogenase; fomepizole",
+       "Carbonic anhydrase; acetazolamide"
+      ],
+      "a": 1,
+      "why": "Organophosphates covalently inhibit acetylcholinesterase and cause a cholinergic toxidrome. Atropine blocks muscarinic effects and is given first until secretions dry. Pralidoxime may be added per local protocol; evidence for it is mixed {14, 15}.",
+      "cite": [
+       14,
+       15
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A man presents with confusion, a high anion-gap metabolic acidosis, an osmolar gap and calcium oxalate crystals in the urine. What is the mechanism of the best antidote?",
+      "options": [
+       "Competitive inhibition of alcohol dehydrogenase",
+       "Irreversible inhibition of cytochrome oxidase",
+       "Reactivation of acetylcholinesterase",
+       "Binding of the toxin in the gut",
+       "Increased renal excretion by alkalinization"
+      ],
+      "a": 0,
+      "why": "Ethylene glycol is converted by alcohol dehydrogenase into toxic acids and oxalate. Fomepizole competitively inhibits the enzyme and stops that conversion {8}. Ethanol would also work as an alternative substrate.",
+      "cite": [
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key trials and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "**Statins** lower cardiovascular events in proportion to the LDL reduction in meta-analysis {5}.",
+      "**Gout:** the ACR guideline recommends allopurinol first, with HLA-B*58:01 testing in higher-risk groups {6, 9}.",
+      "**CARES:** febuxostat was non-inferior to allopurinol for the primary cardiovascular outcome, but had higher cardiovascular and all-cause mortality {7}.",
+      "**Imatinib:** specific BCR-ABL inhibition gave high response rates in chronic myeloid leukemia {10}.",
+      "**Pralidoxime:** a randomized trial of the WHO regimen in organophosphate poisoning did not show a benefit {14}.",
+      "**Review of enzyme-targeted drugs** shows that mechanism (competitive, covalent, transition-state analog) predicts clinical behavior {2, 12}."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "In CARES, febuxostat had more cardiovascular death than allopurinol {7}; the ACR guideline still favors allopurinol first {6}."
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Km is low",
+        "High substrate affinity"
+       ],
+       [
+        "Competitive inhibitor",
+        "Km up, Vmax unchanged; overcome by more substrate"
+       ],
+       [
+        "Noncompetitive inhibitor",
+        "Vmax down, Km unchanged"
+       ],
+       [
+        "Uncompetitive inhibitor (lithium on inositol monophosphatase)",
+        "Both Km and Vmax fall; parallel Lineweaver-Burk lines"
+       ],
+       [
+        "Aspirin",
+        "Irreversible COX inhibitor"
+       ],
+       [
+        "Organophosphate poisoning",
+        "Irreversible acetylcholinesterase inhibition; atropine"
+       ],
+       [
+        "Methanol or ethylene glycol poisoning",
+        "Alcohol dehydrogenase makes toxic acids; fomepizole"
+       ],
+       [
+        "Cyanide poisoning",
+        "Cytochrome c oxidase blocked; hydroxocobalamin"
+       ],
+       [
+        "Neonate with vomiting, lethargy and high ammonia",
+        "Suspect urea cycle or organic acid disorder; stop protein"
+       ],
+       [
+        "Newborn with musty odor, light skin",
+        "Phenylketonuria (phenylalanine hydroxylase)"
+       ],
+       [
+        "ALT greater than AST in a young adult",
+        "Hepatocellular injury (viral, drug-induced)"
+       ],
+       [
+        "Lipase three times above normal with epigastric pain",
+        "Acute pancreatitis"
+       ]
+      ],
+      "cite": [
+       1,
+       8,
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Enzymes lower activation energy; they do not change equilibrium or free energy of reaction.",
+      "Km is the substrate level at half Vmax; low Km means high affinity.",
+      "Competitive: Km up, Vmax same. Noncompetitive: Vmax down, Km same. Uncompetitive: both down.",
+      "On a Lineweaver-Burk plot the y-intercept is 1/Vmax and the x-intercept is −1/Km.",
+      "Zymogens (trypsinogen, pepsinogen, clotting factors) are activated by cleavage.",
+      "Phosphorylation can activate (glycogen phosphorylase) or inhibit (glycogen synthase).",
+      "Aspirin, PPIs, organophosphates and disulfiram bind irreversibly.",
+      "Antidotes: atropine for organophosphates, fomepizole for toxic alcohols, hydroxocobalamin for cyanide.",
+      "Enzyme replacement exists for Gaucher, Fabry and Pompe diseases."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "In competitive inhibition the inhibitor 'competes for the seat' (active site), so a crowd of substrate (high [S]) can win the seat back and Vmax is unchanged."
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Johnson KA, Goody RS. The original Michaelis constant: translation of the 1913 Michaelis-Menten paper. *Biochemistry*. 2011;50(39):8264–8269.",
+   "doi": "10.1021/bi201284u",
+   "title": "Original Michaelis constant",
+   "source": "Biochemistry · 2011"
+  },
+  {
+   "text": "Robertson JG. Mechanistic basis of enzyme-targeted drugs. *Biochemistry*. 2005;44(15):5561–5571.",
+   "doi": "10.1021/bi050247e",
+   "title": "Mechanistic basis of enzyme-targeted drugs",
+   "source": "Biochemistry · 2005"
+  },
+  {
+   "text": "Benkovic SJ, Hammes-Schiffer S. A perspective on enzyme catalysis. *Science*. 2003;301(5637):1196–1202.",
+   "doi": "10.1126/science.1085515",
+   "title": "Perspective on enzyme catalysis",
+   "source": "Science · 2003"
+  },
+  {
+   "text": "Zanger UM, Schwab M. Cytochrome P450 enzymes in drug metabolism: regulation of gene expression, enzyme activities, and impact of genetic variation. *Pharmacol Ther*. 2013;138(1):103–141.",
+   "doi": "10.1016/j.pharmthera.2012.12.007",
+   "title": "CYP450 in drug metabolism",
+   "source": "Pharmacol Ther · 2013"
+  },
+  {
+   "text": "Cholesterol Treatment Trialists' (CTT) Collaboration. Efficacy and safety of more intensive lowering of LDL cholesterol: a meta-analysis of data from 170 000 participants in 26 randomized trials. *Lancet*. 2010;376(9753):1670–1681.",
+   "doi": "10.1016/S0140-6736(10)61350-5",
+   "title": "CTT meta-analysis of LDL lowering",
+   "source": "Lancet · 2010"
+  },
+  {
+   "text": "FitzGerald JD, Dalbeth N, Mikuls T, et al. 2020 American College of Rheumatology guideline for the management of gout. *Arthritis Care Res*. 2020;72(6):744–760.",
+   "doi": "10.1002/acr.24180",
+   "title": "ACR 2020 gout guideline",
+   "source": "Arthritis Care Res · 2020"
+  },
+  {
+   "text": "White WB, Saag KG, Becker MA, et al. Cardiovascular safety of febuxostat or allopurinol in patients with gout. *N Engl J Med*. 2018;378(13):1200–1210.",
+   "doi": "10.1056/NEJMoa1710895",
+   "title": "CARES: febuxostat vs allopurinol",
+   "source": "N Engl J Med · 2018"
+  },
+  {
+   "text": "Brent J, McMartin K, Phillips S, et al. Fomepizole for the treatment of ethylene glycol poisoning. *N Engl J Med*. 1999;340(11):832–838.",
+   "doi": "10.1056/NEJM199903183401102",
+   "title": "Fomepizole for ethylene glycol",
+   "source": "N Engl J Med · 1999"
+  },
+  {
+   "text": "Hershfield MS, Callaghan JT, Tassaneeyakul W, et al. Clinical Pharmacogenetics Implementation Consortium guidelines for human leukocyte antigen-B genotype and allopurinol dosing. *Clin Pharmacol Ther*. 2013;93(2):153–158.",
+   "doi": "10.1038/clpt.2012.209",
+   "title": "CPIC HLA-B and allopurinol",
+   "source": "Clin Pharmacol Ther · 2013"
+  },
+  {
+   "text": "Druker BJ, Talpaz M, Resta DJ, et al. Efficacy and safety of a specific inhibitor of the BCR-ABL tyrosine kinase in chronic myeloid leukemia. *N Engl J Med*. 2001;344(14):1031–1037.",
+   "doi": "10.1056/NEJM200104053441401",
+   "title": "Imatinib in chronic myeloid leukemia",
+   "source": "N Engl J Med · 2001"
+  },
+  {
+   "text": "Cohen P. Protein kinases: the major drug targets of the twenty-first century? *Nat Rev Drug Discov*. 2002;1(4):309–315.",
+   "doi": "10.1038/nrd773",
+   "title": "Protein kinases as drug targets",
+   "source": "Nat Rev Drug Discov · 2002"
+  },
+  {
+   "text": "Copeland RA, Harpel MR, Tummino PJ. Targeting enzyme inhibitors in drug discovery. *Expert Opin Ther Targets*. 2007;11(7):967–978.",
+   "doi": "10.1517/14728222.11.7.967",
+   "title": "Targeting enzyme inhibitors",
+   "source": "Expert Opin Ther Targets · 2007"
+  },
+  {
+   "text": "Vockley J, Andersson HC, Antshel KM, et al. Phenylalanine hydroxylase deficiency: diagnosis and management guideline. *Genet Med*. 2014;16(2):188–200.",
+   "doi": "10.1038/gim.2013.157",
+   "title": "PKU management guideline",
+   "source": "Genet Med · 2014"
+  },
+  {
+   "text": "Eddleston M, Buckley NA, Eyer P, Dawson AH. Management of acute organophosphorus pesticide poisoning. *Lancet*. 2008;371(9612):597–607.",
+   "doi": "10.1016/S0140-6736(07)61202-1",
+   "title": "Management of organophosphate poisoning",
+   "source": "Lancet · 2008"
+  },
+  {
+   "text": "Eddleston M, Eyer P, Worek F, et al. Pralidoxime in acute organophosphorus insecticide poisoning: a randomized controlled trial. *PLoS Med*. 2009;6(6):e1000104.",
+   "doi": "10.1371/journal.pmed.1000104",
+   "title": "Pralidoxime RCT",
+   "source": "PLoS Med · 2009"
+  }
+ ],
+ "glossary": {
+  "enzyme": [
+   "Enzyme",
+   "Protein catalyst that speeds up a reaction without being consumed.",
+   "Biochemistry › Enzymes"
+  ],
+  "transition state": [
+   "Transition state",
+   "Highest-energy, unstable arrangement between substrate and product; enzymes bind it tightly.",
+   "Biochemistry › Enzymes"
+  ],
+  "cofactor": [
+   "Cofactor",
+   "Non-protein helper (metal ion or coenzyme) needed for enzyme activity.",
+   "Biochemistry › Enzymes"
+  ],
+  "isoenzyme": [
+   "Isoenzyme",
+   "Distinct proteins that catalyze the same reaction, such as CK-MB and CK-MM.",
+   "Biochemistry › Enzymes"
+  ],
+  "km": [
+   "Km",
+   "Michaelis constant: substrate concentration at half of Vmax; inverse measure of affinity.",
+   "Biochemistry › Enzymes"
+  ],
+  "vmax": [
+   "Vmax",
+   "Maximum reaction rate when the enzyme is saturated with substrate.",
+   "Biochemistry › Enzymes"
+  ],
+  "lineweaver-burk plot": [
+   "Lineweaver-Burk plot",
+   "Double-reciprocal plot (1/v against 1/[S]) used to read Km, Vmax and inhibition type.",
+   "Biochemistry › Enzymes"
+  ],
+  "competitive inhibitor": [
+   "Competitive inhibitor",
+   "Binds the active site; raises Km and leaves Vmax unchanged.",
+   "Biochemistry › Enzymes"
+  ],
+  "noncompetitive inhibitor": [
+   "Noncompetitive inhibitor",
+   "Binds elsewhere on the enzyme; lowers Vmax and leaves Km unchanged.",
+   "Biochemistry › Enzymes"
+  ],
+  "zymogen": [
+   "Zymogen",
+   "Inactive enzyme precursor activated by cleavage, such as trypsinogen.",
+   "Biochemistry › Enzymes"
+  ],
+  "allosteric regulation": [
+   "Allosteric regulation",
+   "Control of an enzyme by a molecule binding outside the active site.",
+   "Biochemistry › Enzymes"
+  ],
+  "acetylcholinesterase": [
+   "Acetylcholinesterase",
+   "Enzyme that breaks down acetylcholine; blocked by organophosphates.",
+   "Pharmacology › Toxicology"
+  ],
+  "fomepizole": [
+   "Fomepizole",
+   "Competitive inhibitor of alcohol dehydrogenase used for methanol and ethylene glycol poisoning.",
+   "Pharmacology › Toxicology"
+  ],
+  "inborn error of metabolism": [
+   "Inborn error of metabolism",
+   "Inherited enzyme defect that blocks a metabolic pathway.",
+   "Biochemistry › Metabolic disorders"
+  ],
+  "statins": [
+   "Statins",
+   "Competitive inhibitors of HMG-CoA reductase used to lower LDL cholesterol.",
+   "Pharmacology › Cardiovascular drugs"
+  ],
+  "phenylketonuria": [
+   "[[Phenylketonuria]]",
+   "Phenylalanine hydroxylase deficiency treated with a low-phenylalanine diet.",
+   "Biochemistry › Metabolic disorders"
+  ],
+  "pancreatitis": [
+   "Acute pancreatitis",
+   "Inflammation of the pancreas with premature activation of pancreatic enzymes.",
+   "Gastroenterology › Pancreas"
+  ],
+  "warfarin": [
+   "Warfarin",
+   "Vitamin K epoxide reductase inhibitor used as an oral anticoagulant.",
+   "Pharmacology › Cardiovascular drugs"
+  ],
+  "cyp450": [
+   "Cytochrome P450",
+   "Hepatic oxidase family responsible for most phase I drug metabolism.",
+   "Pharmacology › General pharmacology"
+  ],
+  "g6pd deficiency": [
+   "G6PD deficiency",
+   "X-linked enzyme defect causing hemolysis after oxidant stress.",
+   "Hematology › Red cell disorders"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

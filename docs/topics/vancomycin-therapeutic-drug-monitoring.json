@@ -1,0 +1,768 @@
+{
+  "title": "Vancomycin: clinical pharmacology and therapeutic drug monitoring",
+  "aliases": [
+    "Vancomycin TDM",
+    "Vancomycin AUC/MIC",
+    "Glycopeptide monitoring",
+    "Vancomycin infusion reaction",
+    "Vancomycin dosing"
+  ],
+  "category": ["Pharmacy", "Pharmacokinetics and TDM"],
+  "updated": "2026-12-08",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "p": "[[Vancomycin|vancomycin]] is a tricyclic [[glycopeptide|glycopeptide]] antibiotic active exclusively against gram-positive organisms, serving as a primary parenteral therapy for serious [[MRSA|mrsa]] infections and oral therapy for *Clostridioides difficile* infection {1, 2}."
+        },
+        {
+          "p": "Its bactericidal pharmacodynamic index is the 24-hour area under the concentration-time curve to minimum inhibitory concentration ratio ([[AUC/MIC|auc-mic]]), with a guideline-recommended target of 400–600 mg·h/L (assuming a broth microdilution MIC of 1 mg/L) for serious MRSA infections {1}."
+        },
+        {
+          "p": "The 2020 ASHP/IDSA/PIDS/SIDP consensus guidelines replaced routine trough-only targeting of 15–20 mg/L with ==AUC-guided monitoring== (via Bayesian software or two-level first-order equations) to maintain efficacy while significantly lowering [[nephrotoxicity|nephrotoxicity]] risk {1}."
+        },
+        {
+          "p": "Safe pharmacy practice requires weight-based loading doses in critically ill patients, infusion rates ≤ 10–15 mg/min (≥ 1 hour per gram) to prevent histamine-mediated [[vancomycin infusion reaction|vir]], renal dose adjustments, and active surveillance for concomitant nephrotoxins {1, 3, 5}."
+        },
+        {
+          "mindmap": {
+            "root": "Vancomycin TDM",
+            "nodes": [
+              {
+                "t": "Mechanism & spectrum",
+                "s": "pathophysiology",
+                "c": [
+                  "Binds D-Ala-D-Ala peptidoglycan",
+                  "Gram-positive only (MRSA)",
+                  "Oral stays in GI lumen (C. diff)"
+                ]
+              },
+              {
+                "t": "PK/PD & AUC/MIC",
+                "s": "classification",
+                "c": [
+                  "Target AUC/MIC 400–600",
+                  "Renal GFR elimination (>80%)",
+                  "Avoid routine trough 15–20"
+                ]
+              },
+              {
+                "t": "Dosing strategy",
+                "s": "management",
+                "c": [
+                  "15–20 mg/kg ABW q8–12h",
+                  "Load 20–35 mg/kg if severe",
+                  "Infuse ≤ 10–15 mg/min"
+                ]
+              },
+              {
+                "t": "Monitoring & Bayesian",
+                "s": "diagnostics",
+                "c": [
+                  "Bayesian 1–2 samples",
+                  "Two-level peak + trough",
+                  "Daily SCr & urine output"
+                ]
+              },
+              {
+                "t": "Adverse effects",
+                "s": "complications",
+                "c": [
+                  "Nephrotoxicity (AUC > 600)",
+                  "Vancomycin infusion reaction",
+                  "Ototoxicity & neutropenia"
+                ]
+              },
+              {
+                "t": "Toxicity & on-call",
+                "s": "acute",
+                "c": [
+                  "Pause infusion for flushing",
+                  "Hold/adjust for rising SCr",
+                  "Switch if MIC ≥ 2 mg/L"
+                ]
+              },
+              {
+                "t": "Special populations",
+                "s": "special-populations",
+                "c": [
+                  "Obesity: cap load at 3,000 mg",
+                  "Hemodialysis & CRRT dosing",
+                  "Pediatrics: AUC 400–600"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "definitions",
+      "title": "Definitions and therapeutic scope",
+      "blocks": [
+        {
+          "ul": [
+            "**[[AUC/MIC|auc-mic]]:** Ratio of the 24-hour area under the serum concentration-time curve (mg·h/L) to the pathogen's minimum inhibitory concentration (mg/L); the primary PK/PD predictor of clinical success and toxicity for vancomycin against MRSA {1, 5}.",
+            "**Bayesian-derived AUC monitoring:** Estimation of individual pharmacokinetic parameters and 24-hour AUC using a population pharmacokinetic model updated with 1 or 2 measured serum vancomycin concentrations (does not require strict steady state) {1}.",
+            "**First-order PK two-concentration AUC:** Calculation of AUC₂₄ using steady-state post-distributional peak (1–2 hours after infusion end) and trough concentrations via Sawchuk-Zaske equations {1}.",
+            "**Vancomycin-associated acute kidney injury (AKI):** Commonly defined in TDM literature as an increase in serum creatinine ≥ 0.3 mg/dL within 48 hours or ≥ 1.5× baseline (KDIGO Stage 1) occurring after ≥ 48 hours of therapy without an alternative cause {1, 4}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pathophysiology",
+      "title": "Mechanism of action, spectrum, and resistance",
+      "blocks": [
+        {
+          "ul": [
+            "**Mechanism of action:** Binds with high affinity to the ==D-alanyl-D-alanine (D-Ala-D-Ala)== terminus of nascent [[peptidoglycan|peptidoglycan]] pentapeptides, sterically inhibiting transglycosylation and transpeptidation → impaired cell wall synthesis and bactericidal lysis {5}.",
+            "**Antimicrobial spectrum**",
+            [
+              "**Active:** MRSA, methicillin-susceptible *S. aureus* (MSSA — though anti-staphylococcal β-lactams like cefazolin or nafcillin are superior for MSSA!), coagulase-negative staphylococci, *Streptococcus* spp., *Enterococcus faecalis*, and *Clostridioides difficile* (oral only) {2, 5}.",
+              "**Inactive:** All gram-negative bacilli (molecule is too large, ~1,450 Da, to cross outer-membrane porins) {5}."
+            ],
+            "**Resistance mechanisms**",
+            [
+              "**VRE (*vanA* / *vanB*):** Replaces D-Ala-D-Ala with ==D-Ala-D-Lactate==, reducing vancomycin binding affinity ~1,000-fold {5}.",
+              "**VISA / hVISA:** Thickened cell wall with abundant free D-Ala-D-Ala decoy sites that trap vancomycin before it reaches the division septum {5}."
+            ]
+          ],
+          "lv": [
+            "s1"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "student",
+            "text": "Vancomycin cannot cross gram-negative outer membrane porins because of its bulky tricyclic glycopeptide structure. In VRE, swapping one terminal amino acid (D-Ala → D-Lactate) eliminates a single hydrogen bond and cuts binding affinity 1,000-fold {5}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "classification",
+      "title": "Pharmacokinetics and pharmacodynamics",
+      "blocks": [
+        {
+          "table": {
+            "title": "Core vancomycin pharmacokinetic and pharmacodynamic parameters",
+            "label": "Parameter",
+            "cols": [
+              "Typical adult value",
+              "Clinical pharmacy implication"
+            ],
+            "rows": [
+              {
+                "label": "Oral bioavailability",
+                "cells": [
+                  "< 5% (negligible systemic absorption)",
+                  "Oral vancomycin treats *C. difficile* colitis ONLY; never use orally for systemic MRSA"
+                ]
+              },
+              {
+                "label": "Volume of distribution (Vd)",
+                "cells": [
+                  "0.4–1.0 L/kg (~0.7 L/kg)",
+                  "Two-compartment distribution (1–2 h distribution phase); do NOT draw peaks immediately after infusion"
+                ]
+              },
+              {
+                "label": "Protein binding",
+                "cells": [
+                  "~50–55%",
+                  "Total serum concentrations are used for routine AUC calculations"
+                ]
+              },
+              {
+                "label": "Elimination route",
+                "cells": [
+                  "> 80–90% unchanged via glomerular filtration",
+                  "Clearance tracks CrCl directly; half-life 4–6 h in normal kidneys vs > 7 days in anuria"
+                ]
+              },
+              {
+                "label": "PK/PD efficacy & safety target",
+                "cells": [
+                  "==AUC₂₄/MIC 400–600== (assuming MIC = 1 mg/L)",
+                  "AUC < 400 risks treatment failure; AUC > 600–650 sharply increases AKI risk"
+                ]
+              }
+            ],
+            "cite": [
+              1,
+              5
+            ]
+          }
+        },
+        {
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 220\" width=\"600\" role=\"img\" aria-label=\"Vancomycin concentration-time curve illustrating therapeutic AUC window versus trough-only pitfalls\"><line x1=\"56\" y1=\"180\" x2=\"568\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"56\" y1=\"24\" x2=\"56\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"265\" y=\"206\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\">Time (hours across 12 h dosing interval)</text><text x=\"16\" y=\"110\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\" transform=\"rotate(-90 16 110)\">Serum conc (mg/L)</text><rect x=\"57\" y=\"28\" width=\"510\" height=\"42\" fill=\"#dc2626\" fill-opacity=\"0.10\"/><text x=\"398\" y=\"46\" fill=\"#dc2626\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Excess exposure (AUC &gt; 600 → AKI)</text><rect x=\"57\" y=\"70\" width=\"510\" height=\"74\" fill=\"#16a34a\" fill-opacity=\"0.10\"/><text x=\"414\" y=\"88\" fill=\"#16a34a\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Target AUC/MIC 400–600</text><line x1=\"56\" y1=\"128\" x2=\"568\" y2=\"128\" stroke=\"#ea580c\" stroke-dasharray=\"4 4\" stroke-width=\"1.2\"/><text x=\"64\" y=\"123\" fill=\"#ea580c\" font-family=\"Inter,sans-serif\" font-size=\"10\">Old trough band (15–20 mg/L often overshoots AUC &gt; 600)</text><g data-tip=\"**AUC-guided curve (blue):** Achieves target AUC₂₄ 400–600 mg·h/L often with troughs of 10–15 mg/L, minimizing nephrotoxicity.\"><path d=\"M 56 142 L 106 58 Q 145 106 235 128 T 390 144 L 440 58 Q 485 108 558 140\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"145\" cy=\"96\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"152\" y=\"92\" fill=\"#2563eb\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Post-dist. peak (1–2 h post)</text><circle cx=\"386\" cy=\"144\" r=\"4.5\" fill=\"#0891b2\"/><text x=\"316\" y=\"166\" fill=\"#0891b2\" font-family=\"Inter,sans-serif\" font-size=\"10.5\" font-weight=\"700\">Pre-dose trough (30 min pre)</text></g><g data-tip=\"**Infusion & distribution phase:** Infuse over ≥ 1–2 h (≤ 10–15 mg/min) and wait 1–2 h post-infusion before drawing a peak.\"><rect x=\"56\" y=\"174\" width=\"50\" height=\"6\" fill=\"#7c3aed\"/><text x=\"58\" y=\"196\" fill=\"#7c3aed\" font-family=\"Inter,sans-serif\" font-size=\"10\" font-weight=\"600\">Infusion</text></g></svg>",
+            "caption": "Schematic vancomycin serum concentration-time profile showing post-distributional peak and trough sampling for AUC₂₄ estimation. Trough-only targeting of 15–20 mg/L frequently drives AUC₂₄ above 600 mg·h/L {1}.",
+            "credit": "Original DrKard diagram",
+            "hint": "Hover or tap curve markers for sampling timing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "title": "Therapeutic drug monitoring protocol",
+      "blocks": [
+        {
+          "h": "Who requires AUC-guided TDM",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "ul": [
+            "**Strongly recommended (AUC/MIC 400–600):** All patients with serious or invasive MRSA infections (bacteremia, endocarditis, osteomyelitis, prosthetic joint infection, meningitis, hospital-acquired/ventilator-associated pneumonia, necrotizing soft-tissue infection) {1}.",
+            "**High-risk populations needing close TDM:** ICU patients, unstable renal function, concomitant nephrotoxins, morbid obesity, and prolonged courses (> 3–5 days) {1}.",
+            "**Generally NOT required:** Short-course (< 48–72 h) surgical prophylaxis, uncomplicated skin/soft-tissue infection with stable normal renal function, or oral vancomycin for *C. difficile* (except rare systemic absorption in severe colitis with renal failure) {1}."
+          ],
+          "lv": [
+            "ck",
+            "res"
+          ]
+        },
+        {
+          "h": "Two guideline-endorsed AUC estimation methods",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "ul": [
+            "**Method 1 — Bayesian software (preferred):** Uses validated population PK priors + 1–2 measured levels (preferably a post-distributional peak 1–2 h after infusion end AND a trough, though a single trough can be used in stable non-obese adults); allows early AUC estimation within the first 24–48 hours before steady state {1}.",
+            "**Method 2 — First-order analytic equations:** Draw two steady-state levels within the same dosing interval (before the 4th–5th dose): a post-distributional peak (1–2 h post-infusion) and a pre-dose trough (within 30 min prior to next dose) to compute elimination rate (*ke*), Cmax, Cmin, and trapezoidal AUC₂₄ {1}.",
+            "**MIC assumption:** Assume MIC = 1 mg/L when broth microdilution MIC is ≤ 1 mg/L or pending; ==do NOT routinely escalate vancomycin doses to chase AUC ≥ 800 when MIC = 2 mg/L== — switch to an alternative agent (e.g., daptomycin or linezolid depending on site) because achieving AUC ≥ 800 causes prohibitive nephrotoxicity {1, 2}."
+          ],
+          "lv": [
+            "intern",
+            "res"
+          ]
+        },
+        {
+          "flow": {
+            "title": "AUC-guided vancomycin dosing and monitoring workflow",
+            "cite": [
+              1,
+              2
+            ],
+            "cols": 3,
+            "nodes": [
+              {
+                "id": "a",
+                "r": 1,
+                "c": 2,
+                "k": "start",
+                "t": "Serious MRSA suspected",
+                "items": [
+                  "Check ABW, SCr, CrCl, allergies",
+                  "Review concurrent nephrotoxins"
+                ]
+              },
+              {
+                "id": "b",
+                "r": 2,
+                "c": 2,
+                "k": "q",
+                "t": "Critically ill / severe sepsis?"
+              },
+              {
+                "id": "c",
+                "r": 2,
+                "c": 3,
+                "k": "tx",
+                "t": "Loading dose",
+                "items": [
+                  "20–35 mg/kg ABW (max 3,000 mg)",
+                  "Infuse ≤ 10–15 mg/min"
+                ]
+              },
+              {
+                "id": "d",
+                "r": 3,
+                "c": 2,
+                "k": "tx",
+                "t": "Maintenance regimen",
+                "items": [
+                  "15–20 mg/kg ABW q8–12h",
+                  "(Extend interval if ↓ CrCl)"
+                ]
+              },
+              {
+                "id": "e",
+                "r": 4,
+                "c": 2,
+                "k": "test",
+                "t": "Estimate AUC₂₄ (24–48 h)",
+                "items": [
+                  "Bayesian 1–2 levels, or",
+                  "2-level steady-state peak + trough"
+                ]
+              },
+              {
+                "id": "f",
+                "r": 5,
+                "c": 1,
+                "k": "ok",
+                "t": "AUC 400–600",
+                "items": [
+                  "Continue; check SCr daily",
+                  "Repeat AUC weekly / if change"
+                ]
+              },
+              {
+                "id": "g",
+                "r": 5,
+                "c": 3,
+                "k": "warn",
+                "t": "AUC < 400 or > 600",
+                "items": [
+                  "Adjust dose or interval",
+                  "If MIC ≥ 2 → switch agent"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "b",
+                "c",
+                "Yes"
+              ],
+              [
+                "b",
+                "d",
+                "No"
+              ],
+              [
+                "c",
+                "d"
+              ],
+              [
+                "d",
+                "e"
+              ],
+              [
+                "e",
+                "f",
+                "On target"
+              ],
+              [
+                "e",
+                "g",
+                "Off target"
+              ]
+            ]
+          }
+        },
+        {
+          "mcq": {
+            "q": "A 58-year-old man (weight 80 kg, SCr 0.9 mg/dL) with MRSA bacteremia has a blood isolate with vancomycin broth microdilution MIC = 2 mg/L. His current regimen produces an AUC₂₄ of 480 mg·h/L. What is the best clinical pharmacy recommendation?",
+            "options": [
+              "Double the vancomycin dose to achieve an AUC₂₄ of 800–1,200 mg·h/L",
+              "Maintain the current vancomycin regimen since AUC₂₄ is between 400 and 600 mg·h/L",
+              "Recommend switching to an alternative anti-MRSA agent (such as daptomycin) rather than escalating vancomycin to target AUC ≥ 800 mg·h/L",
+              "Switch to oral vancomycin 500 mg four times daily",
+              "Add gentamicin to lower the vancomycin MIC"
+            ],
+            "a": 2,
+            "why": "With an MIC of 2 mg/L, achieving an AUC/MIC ≥ 400 requires an AUC₂₄ ≥ 800 mg·h/L, which carries a very high risk of nephrotoxicity and clinical failure. The 2020 ASHP/IDSA/PIDS/SIDP guidelines recommend considering an alternative agent (such as daptomycin for bacteremia; note daptomycin is inactivated by pulmonary surfactant and cannot be used for pneumonia).",
+            "cite": [
+              1,
+              2
+            ]
+          },
+          "lv": [
+            "ck",
+            "res"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "title": "Dosing, administration, and clinical counseling",
+      "blocks": [
+        {
+          "h": "Adult empiric dosing and safe infusion",
+          "cite": [
+            1,
+            5
+          ]
+        },
+        {
+          "ul": [
+            "**Loading dose (critically ill / serious MRSA):** ==20–35 mg/kg based on actual body weight (ABW)==, capped at 3,000 mg, to rapidly attain target concentrations on Day 1 (even in renal impairment, because Vd is unchanged) {1}.",
+            "**Maintenance dosing (normal renal function):** 15–20 mg/kg ABW every 8–12 hours, rounded to the nearest 250 mg increment and adjusted by AUC₂₄ monitoring {1}.",
+            "**Safe infusion rate (ISMP / guideline standard):** Infuse at ==≤ 10–15 mg/min== (at least 1 hour for doses ≤ 1 g; 1.5–2 hours for 1.5 g; 2–3 hours for ≥ 2 g) at a peripheral concentration ≤ 5 mg/mL to minimize [[vancomycin infusion reaction|vir]] and phlebitis {1, 5}.",
+            "**De-escalation stewardship:** If cultures grow ==MSSA== (methicillin-susceptible *S. aureus*), immediately de-escalate from vancomycin to cefazolin or an anti-staphylococcal penicillin (nafcillin/oxacillin) — β-lactams reduce mortality in MSSA bacteremia compared with vancomycin {2}."
+          ],
+          "lv": [
+            "intern"
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "clinical",
+            "text": "Do NOT reduce the vancomycin loading dose for renal impairment: loading dose depends on volume of distribution (Vd), not clearance. Adjust the *maintenance* interval and dose for reduced CrCl instead {1}."
+          }
+        },
+        {
+          "h": "Evidence appraisal and guideline controversies",
+          "cite": [
+            1,
+            3,
+            4
+          ],
+          "lv": [
+            "board",
+            "cons"
+          ]
+        },
+        {
+          "ul": [
+            "**Why trough 15–20 mg/L was abandoned:** Modeling and prospective cohort studies summarized in the 2020 consensus guideline demonstrated that many patients achieve AUC₂₄ ≥ 400 mg·h/L with troughs of 10–15 mg/L, whereas forcing troughs into 15–20 mg/L frequently drives AUC₂₄ > 600–700 mg·h/L and increases AKI without improving outcomes {1}.",
+            "**Vancomycin + piperacillin-tazobactam AKI controversy:** A 2018 meta-analysis of observational data (Luther et al., n = 24,799) found higher odds of AKI with vancomycin plus piperacillin-tazobactam versus vancomycin plus cefepime or meropenem (OR 3.40) {4}. However, the pragmatic **ACORN randomized clinical trial** (Qian et al., *JAMA* 2023, n = 2,511; ~77% received concurrent vancomycin) found ==no difference in Day-14 AKI or death== between piperacillin-tazobactam and cefepime (OR 0.95, *P* = 0.56), while cefepime caused significantly more neurological dysfunction (delirium/coma) {3}. Potential pseudo-nephrotoxicity (tubular creatinine secretion inhibition by piperacillin via OAT1/3) versus true tubular injury remains actively debated {3, 4}."
+          ],
+          "lv": [
+            "board",
+            "cons"
+          ]
+        },
+        {
+          "mcq": {
+            "q": "In the 2023 ACORN randomized trial comparing empirical cefepime versus piperacillin-tazobactam in hospitalized adults (most receiving concurrent vancomycin), what was the key clinical finding?",
+            "options": [
+              "Piperacillin-tazobactam doubled Day-14 dialysis rates compared with cefepime",
+              "No significant difference in Day-14 AKI or death between groups, but cefepime caused more acute neurological dysfunction (delirium and coma)",
+              "Cefepime had significantly lower 30-day mortality than piperacillin-tazobactam",
+              "Both arms required mandatory switching to meropenem due to universal AKI",
+              "Vancomycin AUC/MIC was lower with cefepime"
+            ],
+            "a": 1,
+            "why": "Contrary to prior observational meta-analyses suggesting higher AKI with vancomycin plus piperacillin-tazobactam, the ACORN RCT (n = 2,511) showed no significant difference in highest AKI stage or death at Day 14 (OR 0.95; P = 0.56), while patients randomized to cefepime experienced fewer days alive and free of delirium and coma.",
+            "cite": [
+              3,
+              4
+            ]
+          },
+          "lv": [
+            "board",
+            "cons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "special-populations",
+      "title": "Special populations and renal replacement",
+      "blocks": [
+        {
+          "ul": [
+            "**Obesity (BMI ≥ 30 kg/m²):** Use actual body weight for the loading dose (20–25 mg/kg, max 3,000 mg); maintenance dosing rarely exceeds 4,500 mg/day and should be guided early by AUC₂₄ monitoring to avoid accumulation {1}.",
+            "**Intermittent hemodialysis (IHD):** Administer a weight-based load (e.g., 25 mg/kg ABW per local protocol for high-flux dialyzers) followed by maintenance doses given post-dialysis (or during the last 1–2 h of IHD) guided by pre-dialysis serum concentrations targeting 15–20 mg/L (corresponding to predicted AUC 400–600) {1}.",
+            "**Continuous renal replacement therapy (CRRT):** Load 20–25 mg/kg ABW, then maintenance 7.5–10 mg/kg q12h adjusted via early serum concentration / AUC monitoring and effluent flow rate (per local protocol) {1}.",
+            "**Pediatrics:** Target the same AUC₂₄/MIC of 400–600 mg·h/L (starting 60–80 mg/kg/day divided q6–8h depending on age and renal function, with early Bayesian AUC monitoring; consult pediatric protocol) {1}.",
+            "**Pregnancy & lactation:** Crosses the placenta (monitor maternal AUC and renal function closely; use when clinically indicated for serious MRSA); minimal oral absorption in breastfed infants {5}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acute",
+      "title": "Emergency, toxicity, and on-call management",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Vancomycin infusion reaction|vir]] (non-IgE histamine release — formerly \"red man syndrome\")**",
+            [
+              "**Presentation:** Erythema, pruritus, warmth of face/neck/upper torso, occasionally hypotension or chest tightness during rapid infusion {5}.",
+              "**Immediate action:** ==Stop the infusion immediately==; assess airway, breathing, BP, and wheezing to exclude true IgE-mediated anaphylaxis {5}.",
+              "**Management:** Give IV/PO H1-antihistamine (e.g., diphenhydramine, per local protocol) ± H2-blocker; once resolved, resume at 50% slower rate (infuse over ≥ 2–4 hours) and premedicate future doses {5}."
+            ],
+            "**True IgE-mediated anaphylaxis:** Bronchospasm, angioedema, urticaria, refractory hypotension → emergency IM epinephrine, airway support, and ==permanent discontinuation== of vancomycin (switch to non-glycopeptide) {5}.",
+            "**Acute nephrotoxicity (rising SCr ≥ 0.3 mg/dL or oliguria):** Hold next dose, check random/trough level, audit concurrent nephrotoxins (aminoglycosides, NSAIDs, amphotericin B, loop diuretics, IV contrast), optimize volume status, and transition to an alternative anti-MRSA agent if persistent AKI develops {1, 4}.",
+            "**Severe cutaneous adverse reactions (SCAR):** DRESS, SJS/TEN, or linear IgA bullous dermatosis → stop vancomycin immediately and never rechallenge {5}."
+          ],
+          "lv": [
+            "oncall"
+          ]
+        },
+        {
+          "flow": {
+            "title": "Managing acute infusion reaction during vancomycin administration",
+            "cite": [
+              1,
+              5
+            ],
+            "cols": 3,
+            "nodes": [
+              {
+                "id": "a",
+                "r": 1,
+                "c": 2,
+                "k": "warn",
+                "t": "Flushing / rash during infusion",
+                "items": [
+                  "Pause vancomycin immediately",
+                  "Check ABC, BP, SpO₂, lungs"
+                ]
+              },
+              {
+                "id": "b",
+                "r": 2,
+                "c": 2,
+                "k": "q",
+                "t": "Anaphylaxis signs?",
+                "items": [
+                  "Wheezing, angioedema, shock"
+                ]
+              },
+              {
+                "id": "c",
+                "r": 2,
+                "c": 3,
+                "k": "warn",
+                "t": "Treat anaphylaxis now",
+                "items": [
+                  "IM epinephrine + fluids",
+                  "Never restart vancomycin"
+                ]
+              },
+              {
+                "id": "d",
+                "r": 3,
+                "c": 2,
+                "k": "tx",
+                "t": "Vancomycin infusion reaction",
+                "items": [
+                  "Give H1 antihistamine (per protocol)",
+                  "Wait for symptoms to resolve"
+                ]
+              },
+              {
+                "id": "e",
+                "r": 4,
+                "c": 2,
+                "k": "ok",
+                "t": "Resume at slower rate",
+                "items": [
+                  "Extend infusion to 2–4 hours",
+                  "Premedicate future doses"
+                ]
+              }
+            ],
+            "edges": [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "b",
+                "c",
+                "Yes"
+              ],
+              [
+                "b",
+                "d",
+                "No"
+              ],
+              [
+                "d",
+                "e"
+              ]
+            ]
+          }
+        },
+        {
+          "pearl": {
+            "kind": "oncall",
+            "text": "Do NOT automatically label flushing during a fast vancomycin infusion as a \"vancomycin allergy\" — histamine-mediated vancomycin infusion reaction is rate-dependent and usually allows safe continuation at a slower infusion rate (≥ 2 h) with antihistamine premedication {5}."
+          }
+        },
+        {
+          "mcq": {
+            "q": "Fifteen minutes into an infusion of vancomycin 1,500 mg ordered over 60 minutes, a patient develops intense itching and diffuse redness of the face, neck, and upper chest. Blood pressure is 124/76 mmHg, SpO₂ is 99%, and lungs are clear without wheezing or lip swelling. What is the best next step?",
+            "options": [
+              "Continue the infusion at the same rate because the patient is hemodynamically stable",
+              "Administer IM epinephrine and document a lifelong anaphylactic allergy to vancomycin",
+              "Pause the infusion, administer an H1-antihistamine per protocol, and once resolved resume the infusion over at least 2–3 hours",
+              "Switch immediately to oral vancomycin",
+              "Double the infusion rate to finish before symptoms worsen"
+            ],
+            "a": 2,
+            "why": "Infusing 1,500 mg over 60 minutes (25 mg/min) exceeds the safe rate of ≤ 10–15 mg/min and triggered a non-IgE mast-cell histamine release (vancomycin infusion reaction). Without anaphylaxis features (wheezing, angioedema, shock), pausing the infusion, giving an antihistamine, and resuming at a slower rate (≥ 2–3 h) is appropriate.",
+            "cite": [
+              1,
+              5
+            ]
+          },
+          "lv": [
+            "oncall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "complications",
+      "title": "Adverse effects and drug interactions",
+      "blocks": [
+        {
+          "ul": [
+            "**[[Nephrotoxicity|nephrotoxicity]]:** Acute tubular necrosis or acute interstitial nephritis; risk rises steeply with AUC₂₄ > 600 mg·h/L, duration > 7 days, baseline CKD, and concomitant nephrotoxins (aminoglycosides, amphotericin B, loop diuretics, NSAIDs, calcineurin inhibitors) {1, 4}.",
+            "**[[Vancomycin infusion reaction|vir]]:** Rate-dependent direct mast-cell degranulation (MRGPRX2 receptor); prevented by slow infusion (≤ 10–15 mg/min) {5}.",
+            "**Hematologic toxicity:** Reversible neutropenia (typically after ≥ 1–2 weeks of therapy; monitor weekly CBC) and drug-induced immune thrombocytopenia {5}.",
+            "**Ototoxicity:** Rare (< 2%), associated with extreme peak/AUC exposure or concomitant aminoglycosides/loop diuretics {5}.",
+            "**Severe dermatologic reactions:** DRESS syndrome and linear IgA bullous dermatosis {5}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapid",
+      "title": "Rapid review",
+      "blocks": [
+        {
+          "rapid": {
+            "rows": [
+              [
+                "Primary PK/PD target for serious MRSA infections (2020 ASHP/IDSA guideline)",
+                "AUC₂₄/MIC 400–600 mg·h/L (assuming MIC = 1 mg/L)"
+              ],
+              [
+                "Preferred monitoring approach over routine trough-only 15–20 mg/L",
+                "Bayesian-derived AUC (1–2 samples) or steady-state 2-level peak + trough AUC"
+              ],
+              [
+                "MRSA blood isolate with broth microdilution MIC ≥ 2 mg/L",
+                "Consider switching to an alternative agent (e.g., daptomycin) rather than pushing AUC ≥ 800"
+              ],
+              [
+                "Blood cultures finalize as MSSA on empiric vancomycin",
+                "De-escalate immediately to cefazolin or nafcillin/oxacillin"
+              ],
+              [
+                "Maximum safe peripheral IV infusion rate to prevent infusion reaction",
+                "≤ 10–15 mg/min (≥ 1 h per gram)"
+              ],
+              [
+                "Loading dose in septic shock with AKI (CrCl 20 mL/min)",
+                "Give full weight-based load (20–35 mg/kg ABW, max 3,000 mg); extend maintenance interval"
+              ]
+            ],
+            "cite": [
+              1,
+              2,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "High-yield exam points",
+      "blocks": [
+        {
+          "ul": [
+            "^^Target AUC₂₄/MIC is 400–600 mg·h/L^^ for serious MRSA infections; routine trough-only targeting of 15–20 mg/L is NO LONGER recommended because it increases nephrotoxicity {1}.",
+            "^^Do not draw a vancomycin peak immediately after infusion^^ — wait 1–2 hours after the end of infusion to clear the distribution phase {1}.",
+            "^^Never reduce the loading dose for renal impairment^^; adjust only the maintenance dose/interval {1}.",
+            "^^Oral vancomycin is NOT absorbed^^ and is used exclusively for *Clostridioides difficile* colitis, never for systemic MRSA {2, 5}.",
+            "^^Always de-escalate vancomycin to cefazolin or nafcillin/oxacillin for MSSA bacteremia^^ {2}."
+          ]
+        },
+        {
+          "pearl": {
+            "kind": "mnemonic",
+            "text": "Original DrKard pharmacy aid — **VANC-46**: **V**olume drives full loading dose (even in AKI), **A**UC target **4**00–**6**00, **N**ephrotoxicity jumps above AUC 600, **C**ontrol rate ≤ 10–15 mg/min to avoid flushing."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "text": "Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious methicillin-resistant Staphylococcus aureus infections: A revised consensus guideline and review by the ASHP, IDSA, PIDS, and SIDP. *Am J Health Syst Pharm*. 2020;77(11):835–864.",
+      "doi": "10.1093/ajhp/zxaa036",
+      "title": "2020 ASHP/IDSA/PIDS/SIDP Vancomycin Consensus Guideline",
+      "source": "Am J Health Syst Pharm · 2020"
+    },
+    {
+      "text": "Liu C, Bayer A, Cosgrove SE, et al. Clinical practice guidelines by the Infectious Diseases Society of America for the treatment of methicillin-resistant Staphylococcus aureus infections in adults and children. *Clin Infect Dis*. 2011;52(3):e18–e55.",
+      "doi": "10.1093/cid/ciq146",
+      "title": "IDSA MRSA Clinical Practice Guidelines",
+      "source": "Clin Infect Dis · 2011"
+    },
+    {
+      "text": "Qian ET, Casey JD, Wright A, et al. Cefepime vs Piperacillin-Tazobactam in Adults Hospitalized With Acute Infection: The ACORN Randomized Clinical Trial. *JAMA*. 2023;330(16):1557–1567.",
+      "doi": "10.1001/jama.2023.20583",
+      "title": "ACORN Randomized Clinical Trial",
+      "source": "JAMA · 2023"
+    },
+    {
+      "text": "Luther MK, Timbrook TT, Caffrey AR, Dosa D, Lodise TP, LaPlante KL. Vancomycin Plus Piperacillin-Tazobactam and Acute Kidney Injury in Adults: A Systematic Review and Meta-Analysis. *Crit Care Med*. 2018;46(1):12–20.",
+      "doi": "10.1097/CCM.0000000000002769",
+      "title": "Vancomycin + Piperacillin-Tazobactam AKI Meta-Analysis",
+      "source": "Crit Care Med · 2018"
+    },
+    {
+      "text": "Álvarez R, López Cortés LE, Molina J, Cisneros JM, Pachón J. Optimizing the Clinical Use of Vancomycin. *Antimicrob Agents Chemother*. 2016;60(5):2601–2609.",
+      "doi": "10.1128/AAC.03147-14",
+      "title": "Optimizing the Clinical Use of Vancomycin",
+      "source": "Antimicrob Agents Chemother · 2016"
+    }
+  ],
+  "glossary": {
+    "vancomycin": [
+      "Vancomycin",
+      "Tricyclic glycopeptide antibiotic inhibiting gram-positive cell wall synthesis by binding D-Ala-D-Ala peptidoglycan precursors.",
+      "Pharmacy › Antimicrobials"
+    ],
+    "glycopeptide": [
+      "Glycopeptide antibiotic",
+      "Class of large glycosylated non-ribosomal peptide antibiotics (e.g., vancomycin, teicoplanin) active exclusively against gram-positive bacteria.",
+      "Pharmacy › Pharmacology"
+    ],
+    "mrsa": [
+      "Methicillin-resistant Staphylococcus aureus",
+      "Staphylococcus aureus harboring the mecA gene (encoding altered PBP2a), conferring resistance to most β-lactam antibiotics.",
+      "Microbiology › Bacteria"
+    ],
+    "auc-mic": [
+      "AUC/MIC ratio",
+      "Ratio of the 24-hour area under the serum drug concentration-time curve to the pathogen's minimum inhibitory concentration.",
+      "Pharmacy › Pharmacokinetics"
+    ],
+    "peptidoglycan": [
+      "Peptidoglycan",
+      "Cross-linked polymer of N-acetylglucosamine and N-acetylmuramic acid chains providing structural rigidity to bacterial cell walls.",
+      "Microbiology › Structure"
+    ],
+    "nephrotoxicity": [
+      "Vancomycin nephrotoxicity",
+      "Dose- and exposure-dependent acute kidney injury linked to oxidative stress and proximal tubular injury, rising sharply when AUC₂₄ exceeds 600 mg·h/L.",
+      "Pharmacy › Drug safety"
+    ],
+    "vir": [
+      "Vancomycin infusion reaction",
+      "Rate-dependent, non-IgE-mediated mast-cell histamine release causing upper-body flushing and pruritus (formerly called red man syndrome).",
+      "Pharmacy › Drug safety"
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-12-08",
+      "text": "Initial evidence-based clinical pharmacy article aligned with 2020 ASHP/IDSA/PIDS/SIDP guidelines and ACORN trial"
+    }
+  ]
+}

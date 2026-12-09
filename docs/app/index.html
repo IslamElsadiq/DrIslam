@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ7QSFCFMM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQ7QSFCFMM');</script>
+<script defer src="../analytics.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DrKard app for iPhone and Android — coming soon</title>
+<meta name="description" content="The free DrKard medical library is coming to iPhone and Android: guideline-cited topics, flashcards and quizzes, offline. Leave your email and we'll tell you the day it launches.">
+<link rel="canonical" href="https://drkard.com/app/">
+<meta property="og:site_name" content="DrKard"><meta property="og:type" content="website"><meta property="og:url" content="https://drkard.com/app/">
+<meta property="og:title" content="DrKard for iPhone and Android — coming soon">
+<meta property="og:description" content="Free guideline-cited medicine in your pocket. Get notified at launch.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e5322d'/%3E%3Cpath d='M10 8h6.2C21.6 8 25 11.2 25 16s-3.4 8-8.8 8H10z' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#0b0b0c,#f4f4f5);--muted:light-dark(#6b6b74,#a1a1aa);--bg:light-dark(#fff,#0b0b0c);--card:light-dark(#fff,#141517);--soft:light-dark(#f4f4f5,#1c1d20);--line:light-dark(#ececef,#26272b);--red:#e5322d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{display:flex;align-items:center;gap:10px;max-width:1080px;margin:0 auto;padding:18px 22px}
+.top a{display:flex;align-items:center;gap:9px;text-decoration:none;font:700 18px "Inter Tight",Inter,sans-serif}
+.top svg{width:30px;height:30px}
+.top nav{margin-left:auto;display:flex;gap:18px;font-size:14.5px}.top nav a{font:500 14.5px Inter,sans-serif;color:var(--muted)}.top nav a:hover{color:var(--ink)}
+.hero{max-width:1080px;margin:0 auto;padding:36px 22px 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:light-dark(#fdeceb,#2a1514);color:#c2261f;font-size:13px;font-weight:600}
+.pill i{width:7px;height:7px;border-radius:50%;background:#e5322d;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{margin:16px 0 12px;font:700 clamp(36px,5vw,56px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.035em}
+.sub{margin:0 0 26px;font-size:18px;color:var(--muted);max-width:520px}
+.plat{display:flex;gap:6px;padding:4px;border-radius:14px;background:var(--soft);width:fit-content;margin-bottom:12px}
+.plat button{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;font-size:14px;font-weight:500;color:var(--muted)}
+.plat button svg{width:16px;height:16px}
+.plat button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.plat button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+form{display:flex;gap:8px;max-width:460px}
+input[type=email]{flex:1;min-width:0;height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+input[type=email]:focus{outline:none;border-color:light-dark(#f3a29f,#6b2522);box-shadow:0 0 0 3px light-dark(#fdeceb,#2a1514)}
+.go{all:unset;cursor:pointer;height:48px;padding:0 20px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;white-space:nowrap}
+.go:hover{opacity:.9}.go:disabled{opacity:.5;cursor:default}
+.go:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.hp{position:absolute;left:-9999px}
+.msg{min-height:22px;margin:10px 2px 0;font-size:14px;color:var(--muted)}.msg.ok{color:#15803d;font-weight:500}.msg.err{color:#c2261f}
+.proof{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:var(--muted)}
+.proof[hidden]{display:none}.dots{display:flex}.dots span{width:26px;height:26px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}.dots span:first-child{margin-left:0}
+/* App icon */
+.appicon{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:16px;padding:40px}
+.ai{position:relative;display:block;width:220px;height:220px;border-radius:52px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(229,50,45,.55),0 0 0 1px rgba(0,0,0,.04)}
+.ai svg{display:block;width:100%;height:100%}
+.ai::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%)}
+.appicon b{font:600 17px Inter,sans-serif;color:var(--muted)}
+/* Features */
+.feat{max-width:1080px;margin:0 auto;padding:20px 22px 70px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.f{padding:18px;border-radius:18px;background:color-mix(in srgb,var(--c) 7%,var(--card))}
+.f .fi{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,var(--card));color:var(--c);margin-bottom:12px}.f .fi svg{width:19px;height:19px}
+.f b{display:block;font-size:15px;margin-bottom:3px}.f p{margin:0;font-size:14px;color:var(--muted)}
+footer{max-width:1080px;margin:0 auto;padding:0 22px 40px;font-size:13px;color:var(--muted)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:16px}.appicon{padding:10px 0 0}.ai{width:140px;height:140px;border-radius:34px}.feat{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){form{flex-direction:column}.feat{grid-template-columns:1fr}.top nav{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><a href="../" aria-label="DrKard home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e5322d"/><path d="M10 8h6.2C21.6 8 25 11.2 25 16s-3.4 8-8.8 8H10z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg>DrKard</a><nav aria-label="Primary"><a href="../">Search</a><a href="../specialties/">Topics</a></nav></header>
+<main>
+<section class="hero">
+  <div>
+    <span class="pill"><i></i>Coming soon</span>
+    <h1>DrKard in your pocket.</h1>
+    <p class="sub">The free, guideline-cited medical library for iPhone and Android. Read offline, study with flashcards and quizzes, and pick up where you left off.</p>
+    <div class="plat" role="group" aria-label="Your phone">
+      <button type="button" data-p="ios" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>iPhone</button>
+      <button type="button" data-p="android" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5l1.7-3a.4.4 0 0 0-.7-.4l-1.7 3a10.6 10.6 0 0 0-9.8 0l-1.7-3a.4.4 0 0 0-.7.4l1.7 3A9.6 9.6 0 0 0 2 17h20a9.6 9.6 0 0 0-4.4-7.5zM7 14.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</button>
+      <button type="button" data-p="both" aria-pressed="false">Both</button>
+    </div>
+    <form id="nf" novalidate>
+      <label for="em" class="hp">Email</label><input id="em" type="email" placeholder="you@example.com" autocomplete="email" required>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="go" type="submit">Notify me</button>
+    </form>
+    <p class="msg" id="msg" role="status"></p>
+    <div class="proof" id="proof" hidden><span class="dots"><span style="background:#6d5dd3">M</span><span style="background:#16a34a">S</span><span style="background:#ea580c">A</span></span><span id="pc"></span></div>
+  </div>
+  <div class="appicon" aria-hidden="true"><span class="ai"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e5322d"/><path d="M10 8h6.2C21.6 8 25 11.2 25 16s-3.4 8-8.8 8H10z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg></span><b>DrKard</b></div>
+</section>
+<section class="feat" aria-label="What's in the app">
+  <div class="f" style="--c:#2563eb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a1.5 1.5 0 0 0-1.5-1.5h-5A1.5 1.5 0 0 1 4 17zM20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a1.5 1.5 0 0 1 1.5-1.5h5A1.5 1.5 0 0 0 20 17z"/></svg></span><b>Every topic, cited</b><p>The full library, with the guideline behind each fact.</p></div>
+  <div class="f" style="--c:#16a34a"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><b>Works offline</b><p>Save topics for the ward, the bus or the exam hall.</p></div>
+  <div class="f" style="--c:#7c3aed"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span><b>Study mode</b><p>Flashcards, quizzes and rapid review with your score.</p></div>
+  <div class="f" style="--c:#ea580c"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><b>Free, always</b><p>No paywall and no account needed to read.</p></div>
+</section>
+</main>
+<footer>One email on launch day. No spam, unsubscribe any time. · <a href="../">drkard.com</a></footer>
+<script>
+const $ = s => document.querySelector(s), API = "https://api.drkard.com";
+let plat = /android/i.test(navigator.userAgent) ? "android" : "ios";
+const setP = p => { plat = p; document.querySelectorAll(".plat button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p)); };
+setP(plat);
+document.querySelectorAll(".plat button").forEach(b => b.onclick = () => setP(b.dataset.p));
+const showCount = n => { if (n >= 10){ $("#pc").textContent = `${n.toLocaleString()} people are waiting`; $("#proof").hidden = false; } };
+fetch(API + "/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).then(r => r.json()).then(d => d.ok && showCount(d.count)).catch(() => {});
+$("#nf").addEventListener("submit", async e => {
+  e.preventDefault();
+  const em = $("#em").value.trim(), m = $("#msg"), b = $(".go");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ m.className = "msg err"; m.textContent = "Enter a valid email."; $("#em").focus(); return; }
+  b.disabled = true; m.className = "msg"; m.textContent = "Saving…";
+  try {
+    const r = await fetch(API + "/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em, source: plat, website: e.target.website.value }) });
+    const d = await r.json(); if (!d.ok) throw new Error(d.error);
+    const name = { ios: "iPhone", android: "Android", both: "iPhone and Android" }[plat];
+    m.className = "msg ok"; m.textContent = `You're on the list. We'll email you when the ${name} app launches.`; $("#em").value = "";
+    try { localStorage.setItem("dk-signed", "1"); } catch {}
+    if (typeof gtag === "function") gtag("event", "app_waitlist", { platform: plat });
+  } catch (err){ m.className = "msg err"; m.textContent = (err?.message || "Something went wrong") + ". Please try again."; }
+  b.disabled = false;
+});
+</script>
+<script src="../fb.js" defer></script>
+</body>
+</html>

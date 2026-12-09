@@ -1,0 +1,1764 @@
+{
+ "title": "Basics of infectious diseases",
+ "category": [
+  "Internal medicine",
+  "Infectious diseases"
+ ],
+ "aliases": [
+  "ID basics",
+  "sepsis",
+  "fever",
+  "antimicrobials",
+  "infection control"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Infectious disease practice rests on one chain: a pathogen reaches a host, overcomes defenses, causes injury, and is found and treated by matching the drug to the bug and the site. Most errors come from skipping a link, such as treating without a culture or missing the source."
+    },
+    {
+     "p": "Disease depends on the organism (virulence, inoculum, route) and on the host (age, immunity, devices, comorbidity). [[Sepsis|sepsis]] is the failure of the host response, defined as life-threatening organ dysfunction {1}."
+    },
+    {
+     "p": "Diagnosis combines the syndrome, the likely source, and targeted microbiology: cultures before antibiotics when it does not delay care, Gram stain, molecular tests, serology and biomarkers {3}."
+    },
+    {
+     "p": "Treatment is empiric first, then narrowed to the pathogen. Give effective drugs early in shock, control the source, dose by pharmacodynamics, and stop on time {2, 4, 6}."
+    },
+    {
+     "mindmap": {
+      "root": "Basics of infectious diseases",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Colonization vs infection",
+         "Sepsis and septic shock"
+        ]
+       },
+       {
+        "t": "Pathogens and host",
+        "s": "etiology",
+        "c": [
+         "Bacteria, viruses, fungi, parasites",
+         "Host risk factors"
+        ]
+       },
+       {
+        "t": "Mechanisms",
+        "s": "pathophysiology",
+        "c": [
+         "Virulence and inoculum",
+         "Host response and sepsis"
+        ]
+       },
+       {
+        "t": "Clinical approach",
+        "s": "clinical",
+        "c": [
+         "Fever and source search",
+         "Syndromes by site"
+        ]
+       },
+       {
+        "t": "Diagnostics",
+        "s": "diagnostics",
+        "c": [
+         "Cultures and stains",
+         "PCR, serology, biomarkers"
+        ]
+       },
+       {
+        "t": "Antimicrobial therapy",
+        "s": "management",
+        "c": [
+         "Empiric to targeted",
+         "PK/PD and duration"
+        ]
+       },
+       {
+        "t": "Emergency and ICU",
+        "s": "acute",
+        "c": [
+         "Sepsis hour-1 bundle",
+         "Source control"
+        ]
+       },
+       {
+        "t": "Prevention",
+        "s": "prevention",
+        "c": [
+         "Hand hygiene, isolation",
+         "Vaccines, prophylaxis"
+        ]
+       },
+       {
+        "t": "Key trials",
+        "s": "evidence",
+        "c": [
+         "Timing of antibiotics",
+         "Short courses"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**[[Colonization|colonization]]:** organisms live on or in the host without damage or immune response",
+      "**Infection:** invasion by a pathogen with tissue injury or a host response",
+      "**Commensal:** a normal flora member that can become pathogenic at the wrong site",
+      "**Opportunistic infection:** disease from a low-virulence organism in an impaired host",
+      "**[[Bacteremia|bacteremia]]:** viable bacteria in the blood",
+      "**Contaminant:** organism grown in culture that was not in the patient, usually skin flora",
+      "**Source control:** drainage, debridement or device removal that eliminates the focus"
+     ]
+    },
+    {
+     "h": "Sepsis definitions {1}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Definition"
+      ],
+      "rows": [
+       {
+        "label": "SIRS",
+        "cells": [
+         "Two or more of: temperature above 38 °C or below 36 °C; heart rate above 90; respiratory rate above 20; white cells above 12,000 or below 4,000/µL. Sensitive, not specific"
+        ]
+       },
+       {
+        "label": "Sepsis",
+        "cells": [
+         "Life-threatening organ dysfunction caused by a dysregulated response to infection; acute rise in [[SOFA|sofa]] score of 2 or more"
+        ]
+       },
+       {
+        "label": "[[Septic shock|septic shock]]",
+        "cells": [
+         "Sepsis with vasopressors needed to keep MAP at 65 mm Hg or more and lactate above 2 mmol/L despite adequate fluids"
+        ]
+       },
+       {
+        "label": "[[qSOFA|qsofa]]",
+        "cells": [
+         "Bedside prompt: respiratory rate 22 or more, altered mentation, systolic BP 100 or less; two or more is high risk"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ],
+      "label": "Term"
+     }
+    },
+    {
+     "calc": {
+      "title": "qSOFA (Sepsis-3 bedside prompt)",
+      "items": [
+       {
+        "t": "Respiratory rate 22/min or more",
+        "p": 1
+       },
+       {
+        "t": "Altered mentation (GCS below 15)",
+        "p": 1
+       },
+       {
+        "t": "Systolic blood pressure 100 mm Hg or less",
+        "p": 1
+       }
+      ],
+      "bands": [
+       {
+        "max": 1,
+        "t": "Lower risk by qSOFA",
+        "d": "Does not rule out sepsis. Look at lactate, SOFA and clinical gestalt."
+       },
+       {
+        "min": 2,
+        "t": "High risk of poor outcome",
+        "d": "Assess for organ dysfunction, send lactate and cultures, consider sepsis pathway {1}. SSC 2021 advises against qSOFA as a single screening tool."
+       }
+      ],
+      "cite": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "calc": {
+      "title": "SIRS criteria",
+      "items": [
+       {
+        "t": "Temperature above 38 °C or below 36 °C",
+        "p": 1
+       },
+       {
+        "t": "Heart rate above 90/min",
+        "p": 1
+       },
+       {
+        "t": "Respiratory rate above 20/min or PaCO2 below 32 mm Hg",
+        "p": 1
+       },
+       {
+        "t": "White cells above 12,000 or below 4,000/µL, or above 10% bands",
+        "p": 1
+       }
+      ],
+      "bands": [
+       {
+        "max": 1,
+        "t": "SIRS not met",
+        "d": "Infection is still possible, especially in the elderly or immunosuppressed."
+       },
+       {
+        "min": 2,
+        "t": "SIRS met",
+        "d": "Nonspecific. Also caused by pancreatitis, trauma, burns, PE. Look for a source."
+       }
+      ],
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "epidemiology",
+   "title": "Epidemiology",
+   "blocks": [
+    {
+     "ul": [
+      "**Syndromes with the highest burden**",
+      [
+       "Lower respiratory tract infections",
+       "Diarrheal disease",
+       "Bloodstream infections and sepsis",
+       "Urinary tract infections",
+       "Skin and soft tissue infections"
+      ],
+      "**Healthcare-associated infections**",
+      [
+       "Central line and urinary catheter infections",
+       "Surgical site infections",
+       "Ventilator-associated pneumonia",
+       "[[C. difficile infection|clostridioides difficile infection]]"
+      ],
+      "**Sepsis** is a leading cause of in-hospital death and ICU admission",
+      "**Resistance** is a rising cause of treatment failure and is covered in the multidrug-resistant organism page",
+      "**Vulnerable hosts**",
+      [
+       "Neonates and the elderly",
+       "Diabetes, cirrhosis, kidney disease",
+       "Cancer and transplant",
+       "[[HIV|hiv and aids]] and other immune defects"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "etiology",
+   "title": "Pathogens and host factors",
+   "blocks": [
+    {
+     "h": "Pathogen groups"
+    },
+    {
+     "table": {
+      "cols": [
+       "Features",
+       "Examples"
+      ],
+      "rows": [
+       {
+        "label": "Gram-positive cocci",
+        "cells": [
+         "Staining purple; clusters or chains",
+         "Staphylococcus aureus, Streptococcus pneumoniae, enterococci"
+        ]
+       },
+       {
+        "label": "Gram-negative bacilli",
+        "cells": [
+         "Outer membrane with endotoxin (LPS)",
+         "Escherichia coli, Klebsiella, Pseudomonas aeruginosa"
+        ]
+       },
+       {
+        "label": "Anaerobes",
+        "cells": [
+         "Grow without oxygen; abscesses, gut and oral sources",
+         "Bacteroides, Clostridium, Fusobacterium"
+        ]
+       },
+       {
+        "label": "Atypical bacteria",
+        "cells": [
+         "No cell wall or intracellular; not seen on Gram stain",
+         "Mycoplasma, Legionella, Chlamydia, Rickettsia"
+        ]
+       },
+       {
+        "label": "Mycobacteria",
+        "cells": [
+         "Acid-fast; slow growth",
+         "Mycobacterium tuberculosis, nontuberculous mycobacteria"
+        ]
+       },
+       {
+        "label": "Viruses",
+        "cells": [
+         "Obligate intracellular; DNA or RNA",
+         "Influenza, HSV, CMV, HIV, SARS-CoV-2"
+        ]
+       },
+       {
+        "label": "Fungi",
+        "cells": [
+         "Yeasts and molds; ergosterol membrane",
+         "Candida, Aspergillus, Cryptococcus"
+        ]
+       },
+       {
+        "label": "Parasites",
+        "cells": [
+         "Protozoa and helminths",
+         "Plasmodium, Giardia, Strongyloides"
+        ]
+       }
+      ],
+      "cite": [
+       3
+      ],
+      "label": "Group"
+     }
+    },
+    {
+     "h": "Host risk factors"
+    },
+    {
+     "ul": [
+      "**Extremes of age**",
+      [
+       "Immature immunity in neonates",
+       "Immune senescence in the elderly"
+      ],
+      "**Barrier breaks**",
+      [
+       "Surgery, burns, wounds",
+       "Central lines, urinary catheters, ventilators",
+       "Loss of skin or mucosal integrity"
+      ],
+      "**Impaired immunity**",
+      [
+       "Neutropenia: bacteria and fungi",
+       "T-cell defects (HIV, steroids, transplant): intracellular organisms, viruses, fungi",
+       "B-cell and complement defects: encapsulated bacteria",
+       "Asplenia: encapsulated bacteria and severe sepsis"
+      ],
+      "**Chronic disease**",
+      [
+       "Diabetes mellitus",
+       "Cirrhosis",
+       "Chronic kidney disease",
+       "Malnutrition and alcohol use"
+      ],
+      "**Exposure**",
+      [
+       "Travel, animals, food and water",
+       "Sexual and injection drug exposures",
+       "Recent antibiotics and hospital stay"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "[[Encapsulated bacteria|encapsulated bacteria]] (pneumococcus, Haemophilus influenzae type b, meningococcus) are cleared by opsonization and the spleen. Asplenia and complement deficiency leave patients open to them."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pathophysiology",
+   "title": "Pathophysiology",
+   "blocks": [
+    {
+     "h": "From exposure to infection"
+    },
+    {
+     "ul": [
+      "**Steps**",
+      [
+       "Exposure and entry through skin, mucosa, respiratory, gut, urinary or genital tract, or bite",
+       "Adherence to host cells (pili, adhesins)",
+       "Invasion and replication",
+       "Evasion of immunity (capsule, antigenic variation, intracellular life)",
+       "Tissue injury by toxins or by the host inflammatory response"
+      ],
+      "**Inoculum and virulence** decide whether a small exposure becomes disease",
+      "**Toxins:** exotoxins act at distance (diphtheria, tetanus, cholera); [[endotoxin|endotoxin]] (LPS) drives sepsis in gram-negative infection",
+      "**[[Biofilm|biofilm]]s** on catheters and prostheses protect bacteria from drugs and immune cells; removal of the device is often needed"
+     ]
+    },
+    {
+     "h": "Host defenses"
+    },
+    {
+     "ul": [
+      "**Innate**",
+      [
+       "Skin, mucus, cilia, stomach acid, normal flora",
+       "Neutrophils, macrophages, complement",
+       "Pattern recognition receptors (Toll-like receptors) sense microbial patterns"
+      ],
+      "**Adaptive**",
+      [
+       "T cells clear intracellular pathogens",
+       "B cells make antibodies against extracellular pathogens and toxins"
+      ]
+     ]
+    },
+    {
+     "h": "Sepsis {1}"
+    },
+    {
+     "ul": [
+      "Pathogen products trigger release of TNF, IL-1 and IL-6",
+      "Vasodilation and capillary leak cause relative hypovolemia and hypotension",
+      "Endothelial injury and coagulation activation cause microthrombi and DIC",
+      "Mitochondrial dysfunction and hypoperfusion cause organ failure and lactate rise",
+      "Immune paralysis follows and predisposes to secondary infection"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Endotoxin (lipid A of LPS) binds TLR4 and starts the cytokine cascade. This is why gram-negative bacteremia can cause shock within hours."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical approach",
+   "blocks": [
+    {
+     "h": "History"
+    },
+    {
+     "ul": [
+      "**Syndrome and tempo**",
+      [
+       "Onset, fever pattern, focal symptoms",
+       "Which organ system is the source"
+      ],
+      "**Exposures**",
+      [
+       "Travel, animals, insects, food, water",
+       "Sick contacts, occupation",
+       "Sexual history, drug use"
+      ],
+      "**Host**",
+      [
+       "Immunosuppression, diabetes, cirrhosis, asplenia",
+       "Devices, recent surgery, hospital stay",
+       "Vaccination status"
+      ],
+      "**Drugs**",
+      [
+       "Recent antibiotics and prior resistant organisms",
+       "Allergy history in detail (what, when, how severe)"
+      ]
+     ]
+    },
+    {
+     "h": "Examination"
+    },
+    {
+     "ul": [
+      "**Vital signs and perfusion**",
+      [
+       "Temperature, heart rate, blood pressure, respiratory rate",
+       "Mental status, capillary refill, skin mottling"
+      ],
+      "**Look for a source**",
+      [
+       "Skin and soft tissue, lines, wounds, pressure sores",
+       "Mouth, throat, sinuses, ears",
+       "Lungs, heart murmur, abdomen, costovertebral angle",
+       "Joints, spine, perineum, prostate if indicated",
+       "Meningism and neurologic signs"
+      ],
+      "**Stigmata**",
+      [
+       "Petechiae and purpura suggest meningococcemia or endocarditis",
+       "Splinter hemorrhages, Janeway lesions, Osler nodes",
+       "Lymphadenopathy, hepatosplenomegaly"
+      ]
+     ]
+    },
+    {
+     "h": "Fever"
+    },
+    {
+     "ul": [
+      "Fever is a regulated rise in hypothalamic set point driven by pyrogenic cytokines (IL-1, IL-6, TNF) and prostaglandin E2",
+      "Fever may be absent in the elderly, in uremia and with steroids or NSAIDs",
+      "Hypothermia in sepsis carries a worse prognosis than fever",
+      "Fever of unknown origin: fever above 38.3 °C on several occasions for 3 weeks or more without a diagnosis after appropriate evaluation",
+      [
+       "Infection, malignancy and non-infectious inflammatory disease are the three big groups"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Always ask what the fever is attached to: no focal symptoms, a new device, a rash, a new drug, or travel. The answer picks the test."
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diagnostics",
+   "title": "Diagnostics {3}",
+   "blocks": [
+    {
+     "h": "Cultures and stains"
+    },
+    {
+     "ul": [
+      "**[[Blood culture|blood culture]]s**",
+      [
+       "Two sets from separate sites before antibiotics when it does not delay therapy",
+       "Fill each bottle adequately; volume is the main driver of yield",
+       "Draw from a peripheral vein; skin antisepsis reduces contamination",
+       "One positive set of coagulase-negative staphylococci is usually contamination",
+       "S. aureus, Candida and gram-negative bacilli in blood are never contaminants"
+      ],
+      "**Gram stain** gives a result in minutes and guides empiric therapy",
+      "**Site cultures:** urine, sputum, wound, CSF, joint fluid, tissue",
+      [
+       "Tissue and pus beat swabs",
+       "Culture before antibiotics for normally sterile sites"
+      ],
+      "**Susceptibility testing** gives [[MIC|mic]] and resistance mechanisms"
+     ]
+    },
+    {
+     "h": "Rapid and molecular tests"
+    },
+    {
+     "ul": [
+      "Multiplex PCR panels for blood, CSF, respiratory and gastrointestinal pathogens",
+      "Rapid blood culture identification (PCR, MALDI-TOF) shortens time to targeted therapy",
+      "Antigen tests: urinary Legionella and pneumococcal, cryptococcal, Histoplasma",
+      "Nucleic acid tests for viruses: HIV, hepatitis, influenza, SARS-CoV-2, HSV",
+      "Positive PCR shows nucleic acid, not necessarily live disease: link to the syndrome"
+     ]
+    },
+    {
+     "h": "Serology and biomarkers"
+    },
+    {
+     "ul": [
+      "Serology: IgM suggests recent infection; IgG rising fourfold in paired sera suggests acute infection",
+      "Interferon-gamma release assay for latent tuberculosis",
+      "White cell count and differential, C-reactive protein",
+      "[[Procalcitonin|procalcitonin]]: rises more in bacterial infection; helps stop antibiotics, not start them {5}",
+      "Lactate: marker of hypoperfusion; repeat it to guide resuscitation {2}",
+      "Beta-D-glucan and galactomannan for invasive fungal infection"
+     ]
+    },
+    {
+     "h": "Imaging"
+    },
+    {
+     "ul": [
+      "Ultrasound at the bedside: abscess, effusion, gallbladder, hydronephrosis, IVC",
+      "CT for deep abscess, necrotizing infection, sinusitis complications",
+      "MRI for spine, brain and bone infection"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Approach to suspected infection",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Fever or suspected infection"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Shock or organ dysfunction?",
+        "items": [
+         "qSOFA, lactate, MAP"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Sepsis pathway",
+        "items": [
+         "Cultures, then antibiotics",
+         "Fluids, lactate"
+        ],
+        "s": "acute"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Source identified?",
+        "items": [
+         "History, exam, imaging"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "k": "test",
+        "t": "Targeted tests",
+        "items": [
+         "Site culture, stain",
+         "Urine, CXR, PCR as indicated"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "test",
+        "t": "Broaden search",
+        "items": [
+         "Blood cultures, lines",
+         "CT, echo, drug fever, non-infectious causes"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Syndrome diagnosed",
+        "items": [
+         "Empiric then targeted therapy"
+        ],
+        "s": "management"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient with fever and a central line has 1 of 2 blood culture sets growing coagulase-negative staphylococci. The patient is stable and the line is not infected on exam. What is the most likely interpretation?",
+      "options": [
+       "True bacteremia needing 14 days of vancomycin",
+       "Contaminant",
+       "Endocarditis",
+       "Septic thrombophlebitis",
+       "Laboratory error in species identification"
+      ],
+      "a": 1,
+      "why": "A single positive set of skin flora such as coagulase-negative staphylococci is most often a contaminant. Repeat cultures if clinical concern persists. S. aureus or gram-negatives in one set are never dismissed.",
+      "cite": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "differential",
+   "title": "Differential diagnosis",
+   "blocks": [
+    {
+     "ul": [
+      "**Non-infectious fever and SIRS**",
+      [
+       "Pancreatitis, trauma, burns",
+       "Pulmonary embolism, venous thrombosis",
+       "Drug fever and transfusion reaction",
+       "Malignancy: lymphoma, renal cell cancer",
+       "Autoimmune disease: lupus, vasculitis, adult Still disease",
+       "Thyroid storm, adrenal crisis, heat stroke",
+       "Neuroleptic malignant syndrome, serotonin syndrome, malignant hyperthermia"
+      ],
+      "**Mimics of sepsis shock**",
+      [
+       "Cardiogenic shock, hemorrhage, anaphylaxis",
+       "Adrenal insufficiency",
+       "Toxic ingestion"
+      ],
+      "**Treat infection and the mimic together** when the picture is unstable and unclear"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "management",
+   "title": "Antimicrobial therapy and principles",
+   "blocks": [
+    {
+     "h": "Choosing the drug {2, 4}"
+    },
+    {
+     "ul": [
+      "**Five questions**",
+      [
+       "What is the likely organism at this site?",
+       "What are the local resistance patterns and the patient prior cultures?",
+       "Does the drug reach the site (CSF, bone, abscess, urine)?",
+       "Is the patient allergic or at risk of toxicity?",
+       "Can the source be drained or the device removed?"
+      ],
+      "**[[Empiric therapy|empiric therapy]]** is chosen from the syndrome, the host and local antibiograms",
+      "**Broad when unstable, narrow when stable:** start broad in shock, narrow as soon as data return",
+      "**Targeted therapy** follows culture and susceptibility results",
+      "**[[Source control|source control]]** is often more important than the drug: drain, debride, remove infected devices"
+     ]
+    },
+    {
+     "h": "Pharmacodynamics {8}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Drug classes",
+       "Dosing consequence"
+      ],
+      "rows": [
+       {
+        "label": "Time-dependent",
+        "cells": [
+         "Beta-lactams, vancomycin (AUC), carbapenems",
+         "Keep concentration above the MIC for as long as possible; extended infusion in critical illness"
+        ]
+       },
+       {
+        "label": "Concentration-dependent",
+        "cells": [
+         "Aminoglycosides, fluoroquinolones, daptomycin",
+         "High peak versus MIC; once-daily aminoglycoside dosing"
+        ]
+       },
+       {
+        "label": "Bacteriostatic versus bactericidal",
+        "cells": [
+         "Macrolides, tetracyclines versus beta-lactams",
+         "Bactericidal drugs for endocarditis, meningitis and neutropenia"
+        ]
+       }
+      ],
+      "cite": [
+       8
+      ],
+      "label": "Pattern"
+     }
+    },
+    {
+     "ul": [
+      "**Drug penetration**",
+      [
+       "Meningitis needs drugs that cross inflamed meninges: ceftriaxone, vancomycin, meropenem",
+       "Bone and prosthetic infections need drugs with good bone and biofilm activity",
+       "Daptomycin is inactivated by lung surfactant; do not use for pneumonia",
+       "Nitrofurantoin works only in the bladder"
+      ]
+     ]
+    },
+    {
+     "h": "Dosing and monitoring"
+    },
+    {
+     "ul": [
+      "Give the first dose at full loading strength; adjust for kidney function from dose two on",
+      "Use drug levels where toxicity is dose-linked",
+      [
+       "Vancomycin: AUC-guided dosing rather than trough only",
+       "Aminoglycosides: peak or area-under-curve and renal function"
+      ],
+      "Monitor kidney function, liver tests, blood counts and drug interactions",
+      "Switch from IV to oral once the patient is improving and absorbing, with a drug of good bioavailability"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "Duration, de-escalation and stewardship {4, 9, 10}"
+    },
+    {
+     "ul": [
+      "Review at 48 to 72 hours: [[de-escalate|de-escalation]], stop or switch to oral",
+      "Shorter courses are noninferior for many infections when the source is controlled",
+      [
+       "Uncomplicated gram-negative bacteremia: 7 days versus 14 days {10}",
+       "Bloodstream infections overall: 7 versus 14 days {9}",
+       "The BALANCE trial excluded S. aureus, fungi, severe immunosuppression and uncontrolled source {9}"
+      ],
+      "S. aureus bacteremia, endocarditis, osteomyelitis and undrained abscesses need longer or special courses",
+      "Procalcitonin-guided stopping reduces duration in the ICU {5}"
+     ]
+    },
+    {
+     "ul": [
+      "**Stewardship tools** {4}",
+      [
+       "Prospective audit with feedback",
+       "Formulary restriction and preauthorization",
+       "Local guidelines and antibiograms",
+       "Time-outs and IV-to-oral switch"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Beta-lactam allergy {11}"
+    },
+    {
+     "ul": [
+      "Most labeled penicillin allergies are not true allergy on evaluation",
+      "Low-risk history (remote, mild, benign rash) can often be cleared by direct oral amoxicillin challenge",
+      "Do not give a drug after a severe cutaneous reaction (SJS, TEN, DRESS) or serum sickness",
+      "Cephalosporin cross-reactivity is low and depends on shared side chains",
+      "A mislabel leads to broader, costlier, less effective drugs and more resistance"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Antimicrobial treatment steps",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Infection suspected"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Cultures first",
+        "items": [
+         "Blood and site cultures",
+         "Do not delay in shock"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Unstable?",
+        "items": [
+         "Shock or organ failure"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Broad drugs now",
+        "items": [
+         "Within 1 hour",
+         "Cover resistant risk"
+        ],
+        "s": "acute"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Narrow empiric drug",
+        "items": [
+         "Syndrome and local antibiogram"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Culture result at 48 to 72 h?",
+        "items": [
+         "Source controlled?"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 6,
+        "c": 1,
+        "k": "tx",
+        "t": "De-escalate",
+        "items": [
+         "Narrow to pathogen",
+         "IV to oral"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 3,
+        "k": "ok",
+        "t": "Stop on time",
+        "items": [
+         "Short course if source controlled"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g",
+        "Pathogen found"
+       ],
+       [
+        "f",
+        "h",
+        "Complete"
+       ]
+      ],
+      "cite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A hemodynamically stable patient with pyelonephritis has E. coli bacteremia and a controlled source, and is improving on day 3 with a susceptible isolate. Which duration is best supported?",
+      "options": [
+       "3 days in total",
+       "7 days in total",
+       "14 days in total",
+       "21 days in total",
+       "Until the CRP normalizes"
+      ],
+      "a": 1,
+      "why": "Seven days is noninferior to 14 days for uncomplicated gram-negative bacteremia with a controlled source. Three days is not studied for bacteremia; longer is needed for S. aureus or undrained foci.",
+      "cite": [
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient reports a rash to penicillin 20 years ago, with no breathing difficulty or blistering, and needs treatment for cellulitis. What is the best approach?",
+      "options": [
+       "Avoid all beta-lactams for life",
+       "Use vancomycin alone",
+       "Assess as low-risk and consider a direct oral amoxicillin challenge or a cephalosporin",
+       "Give penicillin with epinephrine ready without further thought",
+       "Order a skin test for every cephalosporin"
+      ],
+      "a": 2,
+      "why": "A remote benign rash is low risk, and allergy labels are usually removed on evaluation. Avoiding beta-lactams leads to worse outcomes and more resistance.",
+      "cite": [
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Hypotension or MAP below 65",
+      "Altered mentation",
+      "Respiratory rate 22 or more or hypoxia",
+      "Lactate above 2 mmol/L",
+      "Oliguria",
+      "Petechial or purpuric rash",
+      "Fever with neutropenia, asplenia or an indwelling device",
+      "Rigid abdomen or crepitus with severe pain out of proportion (necrotizing infection)"
+     ]
+    },
+    {
+     "h": "First 10 minutes {2}"
+    },
+    {
+     "ul": [
+      "Airway, breathing, circulation; give oxygen; two large IV lines",
+      "Monitor: ECG, SpO2, blood pressure, urine output",
+      "Send blood cultures (two sets), lactate, blood count, chemistry, liver tests, coagulation, blood gas",
+      "Send urinalysis and culture, chest imaging, site cultures where relevant",
+      "Start antimicrobials within 1 hour for shock or probable sepsis; do not wait for the full workup",
+      "Start fluids for hypoperfusion: at least 30 mL/kg of IV crystalloid within the first 3 hours is suggested"
+     ]
+    },
+    {
+     "h": "Immediate treatment {2}"
+    },
+    {
+     "ul": [
+      "Antimicrobials by syndrome and local protocol; broaden for resistance risk",
+      "Balanced crystalloids preferred over saline",
+      "Norepinephrine is first-line vasopressor; start peripherally if needed rather than delay; target MAP 65 mm Hg",
+      "Add vasopressin when norepinephrine dose rises (around 0.25 to 0.5 µg/kg/min)",
+      "Hydrocortisone 200 mg per day for ongoing vasopressor requirement",
+      "Re-measure lactate; use capillary refill time as a guide",
+      "Identify and control the source within hours: drain, debride, remove line, relieve obstruction"
+     ]
+    },
+    {
+     "h": "ICU-level management"
+    },
+    {
+     "ul": [
+      "Invasive monitoring and arterial line",
+      "Lung-protective ventilation for ARDS",
+      "Renal replacement therapy per indications",
+      "Venous thromboembolism prophylaxis, stress-ulcer prophylaxis where indicated, glucose control",
+      "Early enteral nutrition"
+     ]
+    },
+    {
+     "h": "Who to call"
+    },
+    {
+     "ul": [
+      "ICU and senior early if lactate is high or pressors are needed",
+      "Surgery or interventional radiology for source control",
+      "Infectious diseases for S. aureus bacteremia, resistant organisms, immunocompromised hosts",
+      "Infection control for airborne, droplet or resistant organisms"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Delaying antibiotics to wait for a culture or imaging",
+      "Missing the source (abscess, obstructed kidney, necrotizing infection)",
+      "Under-dosing the first antibiotic dose because of kidney function",
+      "Treating a contaminated culture and missing the true cause",
+      "Fluid overload with continued fluid pushing after refractory hypotension"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Blood cultures first only if they cost minutes. In shock, antibiotics are the emergency, not the culture."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Sepsis first hour",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Suspected sepsis"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Immediate tests",
+        "items": [
+         "Blood cultures, lactate",
+         "Gas, chemistry, imaging"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Antimicrobials within 1 h",
+        "items": [
+         "Broad empiric drugs",
+         "Per local protocol"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Fluids",
+        "items": [
+         "30 mL/kg crystalloid",
+         "Balanced fluid"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "MAP below 65 after fluids?",
+        "items": [
+         "Or lactate rising"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 1,
+        "k": "ok",
+        "t": "Reassess",
+        "items": [
+         "Source control",
+         "Narrow at 48 to 72 h"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "Vasopressors and ICU",
+        "items": [
+         "Norepinephrine first",
+         "Add vasopressin",
+         "Hydrocortisone 200 mg/day"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "complications",
+   "title": "Complications",
+   "blocks": [
+    {
+     "ul": [
+      "**Sepsis and septic shock**",
+      [
+       "Acute kidney injury",
+       "ARDS",
+       "DIC and bleeding or thrombosis",
+       "Liver injury, encephalopathy",
+       "Myocardial depression"
+      ],
+      "**Metastatic infection**",
+      [
+       "[[Endocarditis|infective endocarditis]], septic arthritis, spinal infection",
+       "Abscess formation"
+      ],
+      "**Drug-related harm**",
+      [
+       "C. difficile infection",
+       "Nephrotoxicity, ototoxicity",
+       "Anaphylaxis and severe cutaneous reactions",
+       "Resistance selection"
+      ],
+      "**Post-sepsis syndrome**",
+      [
+       "Cognitive and functional decline",
+       "Readmission and recurrent infection"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prevention",
+   "title": "Prevention",
+   "blocks": [
+    {
+     "h": "Standard and transmission-based precautions {12}"
+    },
+    {
+     "table": {
+      "cols": [
+       "When",
+       "What"
+      ],
+      "rows": [
+       {
+        "label": "Standard",
+        "cells": [
+         "All patients",
+         "Hand hygiene, gloves and gowns for body fluids, respiratory etiquette, safe sharps"
+        ]
+       },
+       {
+        "label": "[[Contact|contact precautions]]",
+        "cells": [
+         "C. difficile, MRSA, VRE, resistant gram-negatives, scabies",
+         "Gown and gloves; dedicated equipment; soap and water for C. difficile"
+        ]
+       },
+       {
+        "label": "Droplet",
+        "cells": [
+         "Influenza, meningococcus, pertussis",
+         "Surgical mask within 1 to 2 m"
+        ]
+       },
+       {
+        "label": "[[Airborne|airborne precautions]]",
+        "cells": [
+         "[[Tuberculosis|tuberculosis]], measles, varicella",
+         "Negative-pressure room and N95 respirator"
+        ]
+       }
+      ],
+      "cite": [
+       12
+      ],
+      "label": "Precaution"
+     }
+    },
+    {
+     "h": "Other measures"
+    },
+    {
+     "ul": [
+      "**Vaccination**",
+      [
+       "Influenza, pneumococcal, tetanus, hepatitis B, HPV, zoster, COVID-19, MMR",
+       "Asplenia: pneumococcal, meningococcal and Hib vaccines"
+      ],
+      "**Line and catheter care:** remove when not needed; insertion bundles",
+      "**Antibiotic prophylaxis:** surgical (within 1 hour before incision), post-exposure, endocarditis in high-risk dental procedures",
+      "**Decolonization** in selected ICU patients {12}",
+      "**[[Stewardship|stewardship]]** reduces resistance and C. difficile {4}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prognosis",
+   "title": "Prognosis",
+   "blocks": [
+    {
+     "ul": [
+      "Outcome depends on host, organism, source and time to effective therapy",
+      "Each hour of delay in effective antibiotics in septic shock lowers survival {6}",
+      "In sepsis, delay to bolus antibiotics is linked with higher odds of death per hour {7}",
+      "Source control failure and inappropriate empiric therapy raise mortality",
+      "Survivors may have long-term functional and cognitive impairment"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key trials and guidelines",
+   "blocks": [
+    {
+     "h": "Timing of antibiotics {6, 7}"
+    },
+    {
+     "ul": [
+      "Kumar: in septic shock, survival fell with each hour of delay to effective antimicrobials, by about 7.6% per hour {6}",
+      "Seymour: in a state sepsis mandate, each hour to antibiotic bolus gave a small rise in in-hospital mortality {7}"
+     ]
+    },
+    {
+     "h": "Duration {9, 10}"
+    },
+    {
+     "ul": [
+      "Yahav: 7 days noninferior to 14 for uncomplicated gram-negative bacteremia {10}",
+      "BALANCE: 7 days noninferior to 14 days for bloodstream infection at 90-day mortality {9}"
+     ]
+    },
+    {
+     "h": "Guideline recommendations"
+    },
+    {
+     "table": {
+      "cols": [
+       "Key points"
+      ],
+      "rows": [
+       {
+        "label": "Surviving Sepsis 2021 {2}",
+        "cells": [
+         "Antibiotics within 1 h for shock; balanced crystalloids; norepinephrine first; MAP 65; do not use qSOFA alone as screen"
+        ]
+       },
+       {
+        "label": "IDSA/SHEA stewardship 2016 {4}",
+        "cells": [
+         "Prospective audit and feedback, preauthorization, local guidelines"
+        ]
+       },
+       {
+        "label": "IDSA/ASM microbiology guide 2024 {3}",
+        "cells": [
+         "Culture technique, rapid diagnostics, appropriate testing"
+        ]
+       },
+       {
+        "label": "Drug allergy practice parameter 2022 {11}",
+        "cells": [
+         "Delabel low-risk penicillin allergy; direct oral challenge"
+        ]
+       }
+      ],
+      "cite": [
+       2,
+       3,
+       4,
+       11
+      ],
+      "label": "Source"
+     }
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Fixed 30 mL/kg fluid bolus versus individualized, restrictive strategies",
+      "Antibiotic timing in possible sepsis without shock: rapid assessment versus fixed hour-1 targets",
+      "Procalcitonin to start versus stop antibiotics {5}",
+      "Combination therapy and extended infusion of beta-lactams {8}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Fever with hypotension and lactate 4",
+        "Sepsis: cultures, antibiotics within 1 hour, 30 mL/kg crystalloid, norepinephrine if MAP below 65"
+       ],
+       [
+        "One of two blood culture sets with coagulase-negative staph",
+        "Contaminant; do not treat"
+       ],
+       [
+        "S. aureus in a single blood culture",
+        "Never a contaminant; treat; search for source; ID consult"
+       ],
+       [
+        "qSOFA 2 or more",
+        "High risk for poor outcome; assess for organ dysfunction; not a stand-alone screen"
+       ],
+       [
+        "Time-dependent antibiotic in critical illness",
+        "Extended or continuous infusion of beta-lactam"
+       ],
+       [
+        "Aminoglycoside dosing pattern",
+        "Concentration-dependent: high peak, once daily"
+       ],
+       [
+        "Uncomplicated gram-negative bacteremia, source controlled",
+        "7 days of therapy"
+       ],
+       [
+        "Remote benign penicillin rash",
+        "Low risk; evaluate and consider direct oral amoxicillin challenge"
+       ],
+       [
+        "Asplenia and encapsulated organisms",
+        "Pneumococcal, meningococcal, Hib vaccines; urgent antibiotics for fever"
+       ],
+       [
+        "C. difficile on a ward",
+        "Contact precautions; soap and water, not only alcohol rub"
+       ],
+       [
+        "Procalcitonin falling",
+        "Supports stopping antibiotics in lower respiratory or ICU infection"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Colonization is not infection; do not treat a positive swab without disease",
+      "Sepsis-3: organ dysfunction (SOFA 2 or more); septic shock needs vasopressors and lactate above 2 despite fluids {1}",
+      "In shock, effective antibiotics within 1 hour; each hour counts {2, 6}",
+      "Beta-lactams are time-dependent; aminoglycosides are concentration-dependent {8}",
+      "S. aureus in blood is never a contaminant",
+      "Shorter courses for gram-negative bacteremia with source control {9, 10}",
+      "Contact precautions with soap and water for C. difficile; airborne for tuberculosis, measles, varicella {12}",
+      "Most penicillin allergies are not true allergies {11}",
+      "Procalcitonin helps stop antibiotics {5}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "The SSC 2021 recommends against using qSOFA as a single screening tool for sepsis, in favor of SIRS, NEWS or MEWS, and gives time-limited targets for antibiotic delivery {2}."
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Singer M, Deutschman CS, Seymour CW, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). *JAMA*. 2016;315:801–810.",
+   "doi": "10.1001/jama.2016.0287",
+   "title": "Sepsis-3",
+   "source": "JAMA · 2016"
+  },
+  {
+   "text": "Evans L, Rhodes A, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021. *Intensive Care Med*. 2021;47:1181–1247.",
+   "doi": "10.1007/s00134-021-06506-y",
+   "title": "Surviving Sepsis 2021",
+   "source": "Intensive Care Med · 2021"
+  },
+  {
+   "text": "Miller JM, Binnicker MJ, Campbell S, et al. Guide to utilization of the microbiology laboratory for diagnosis of infectious diseases: 2024 update by the IDSA and ASM. *Clin Infect Dis*. 2024.",
+   "doi": "10.1093/cid/ciae104",
+   "title": "IDSA/ASM microbiology guide 2024",
+   "source": "Clin Infect Dis · 2024"
+  },
+  {
+   "text": "Barlam TF, Cosgrove SE, Abbo LM, et al. Implementing an antibiotic stewardship program: guidelines by the IDSA and SHEA. *Clin Infect Dis*. 2016;62:e51–e77.",
+   "doi": "10.1093/cid/ciw118",
+   "title": "Antibiotic stewardship guideline",
+   "source": "Clin Infect Dis · 2016"
+  },
+  {
+   "text": "de Jong E, van Oers JA, Beishuizen A, et al. Efficacy and safety of procalcitonin guidance in reducing the duration of antibiotic treatment in critically ill patients: a randomised, controlled, open-label trial. *Lancet Infect Dis*. 2016;16:819–827.",
+   "doi": "10.1016/S1473-3099(16)00053-0",
+   "title": "Procalcitonin guidance in ICU",
+   "source": "Lancet Infect Dis · 2016"
+  },
+  {
+   "text": "Kumar A, Roberts D, Wood KE, et al. Duration of hypotension before initiation of effective antimicrobial therapy is the critical determinant of survival in human septic shock. *Crit Care Med*. 2006;34:1589–1596.",
+   "doi": "10.1097/01.CCM.0000217961.75225.E9",
+   "title": "Delay and survival in septic shock",
+   "source": "Crit Care Med · 2006"
+  },
+  {
+   "text": "Seymour CW, Gesten F, Prescott HC, et al. Time to treatment and mortality during mandated emergency care for sepsis. *N Engl J Med*. 2017;376:2235–2244.",
+   "doi": "10.1056/NEJMoa1703058",
+   "title": "Time to treatment in sepsis",
+   "source": "N Engl J Med · 2017"
+  },
+  {
+   "text": "Craig WA. Pharmacokinetic/pharmacodynamic parameters: rationale for antibacterial dosing of mice and men. *Clin Infect Dis*. 1998;26:1–10.",
+   "doi": "10.1086/516284",
+   "title": "PK/PD of antibacterials",
+   "source": "Clin Infect Dis · 1998"
+  },
+  {
+   "text": "BALANCE Investigators. Antibiotic treatment for 7 versus 14 days in patients with bloodstream infections. *N Engl J Med*. 2025;392:1065–1078.",
+   "doi": "10.1056/NEJMoa2404991",
+   "title": "BALANCE trial",
+   "source": "N Engl J Med · 2025"
+  },
+  {
+   "text": "Yahav D, Franceschini E, Koppel F, et al. Seven versus 14 days of antibiotic therapy for uncomplicated gram-negative bacteremia: a noninferiority randomized controlled trial. *Clin Infect Dis*. 2019;69:1091–1098.",
+   "doi": "10.1093/cid/ciy1054",
+   "title": "7 vs 14 days gram-negative bacteremia",
+   "source": "Clin Infect Dis · 2019"
+  },
+  {
+   "text": "Khan DA, Banerji A, Blumenthal KG, et al. Drug allergy: a 2022 practice parameter update. *J Allergy Clin Immunol*. 2022;150:1333–1393.",
+   "doi": "10.1016/j.jaci.2022.08.028",
+   "title": "Drug allergy practice parameter",
+   "source": "J Allergy Clin Immunol · 2022"
+  },
+  {
+   "text": "Siegel JD, Rhinehart E, Jackson M, Chiarello L. Management of multidrug-resistant organisms in health care settings, 2006. *Am J Infect Control*. 2007;35:S165–S193.",
+   "doi": "10.1016/j.ajic.2007.10.006",
+   "title": "CDC MDRO management and precautions",
+   "source": "Am J Infect Control · 2007"
+  }
+ ],
+ "glossary": {
+  "sepsis": [
+   "Sepsis",
+   "Life-threatening organ dysfunction caused by a dysregulated host response to infection.",
+   "Infectious diseases › Basics"
+  ],
+  "septic shock": [
+   "Septic shock",
+   "Sepsis with vasopressor need and lactate above 2 mmol/L despite fluid resuscitation.",
+   "Infectious diseases › Basics"
+  ],
+  "qsofa": [
+   "qSOFA",
+   "Bedside score of respiratory rate, mentation and systolic pressure that flags high risk in suspected infection.",
+   "Infectious diseases › Basics"
+  ],
+  "sofa": [
+   "SOFA score",
+   "Sequential Organ Failure Assessment; a rise of 2 or more defines sepsis organ dysfunction.",
+   "Infectious diseases › Basics"
+  ],
+  "colonization": [
+   "Colonization",
+   "Presence of organisms on or in the host without tissue damage or immune response.",
+   "Infectious diseases › Basics"
+  ],
+  "bacteremia": [
+   "Bacteremia",
+   "Viable bacteria in the bloodstream.",
+   "Infectious diseases › Basics"
+  ],
+  "source control": [
+   "Source control",
+   "Drainage, debridement or device removal that eliminates the infected focus.",
+   "Infectious diseases › Basics"
+  ],
+  "empiric therapy": [
+   "Empiric therapy",
+   "Antimicrobials started on the likely pathogen before results are known.",
+   "Infectious diseases › Antimicrobial therapy"
+  ],
+  "de-escalation": [
+   "De-escalation",
+   "Narrowing or stopping antimicrobials once culture and clinical data are available.",
+   "Infectious diseases › Antimicrobial therapy"
+  ],
+  "mic": [
+   "Minimum inhibitory concentration",
+   "Lowest concentration of a drug that stops visible growth of an organism.",
+   "Infectious diseases › Antimicrobial therapy"
+  ],
+  "procalcitonin": [
+   "Procalcitonin",
+   "Peptide that rises more in bacterial infection; used to guide stopping antibiotics.",
+   "Infectious diseases › Diagnostics"
+  ],
+  "blood culture": [
+   "Blood culture",
+   "Culture of venous blood in aerobic and anaerobic bottles to detect bacteremia or fungemia.",
+   "Infectious diseases › Diagnostics"
+  ],
+  "endotoxin": [
+   "Endotoxin",
+   "Lipopolysaccharide of the gram-negative outer membrane that triggers the cytokine cascade of sepsis.",
+   "Infectious diseases › Pathogenesis"
+  ],
+  "biofilm": [
+   "Biofilm",
+   "Surface-attached bacterial community in a matrix that resists drugs and immune cells.",
+   "Infectious diseases › Pathogenesis"
+  ],
+  "encapsulated bacteria": [
+   "Encapsulated bacteria",
+   "Pneumococcus, meningococcus and Hib; need opsonization and the spleen for clearance.",
+   "Infectious diseases › Pathogenesis"
+  ],
+  "stewardship": [
+   "Antimicrobial stewardship",
+   "Program to optimize antimicrobial choice, dose, route and duration.",
+   "Infectious diseases › Antimicrobial therapy"
+  ],
+  "contact precautions": [
+   "Contact precautions",
+   "Gown and glove use for organisms spread by touch, such as MRSA and C. difficile.",
+   "Infectious diseases › Infection control"
+  ],
+  "airborne precautions": [
+   "Airborne precautions",
+   "Negative-pressure room and N95 respirator for tuberculosis, measles and varicella.",
+   "Infectious diseases › Infection control"
+  ],
+  "clostridioides difficile infection": [
+   "Clostridioides difficile infection",
+   "Toxin-mediated colitis after gut flora disruption; see the dedicated topic.",
+   "Infectious diseases › Gastrointestinal infections"
+  ],
+  "hiv and aids": [
+   "HIV and AIDS",
+   "Retroviral infection that causes progressive T-cell loss; see the dedicated topic.",
+   "Infectious diseases › Viral infections"
+  ],
+  "tuberculosis": [
+   "Tuberculosis",
+   "Mycobacterial infection requiring airborne precautions; see the dedicated topic.",
+   "Infectious diseases › Mycobacterial infections"
+  ],
+  "infective endocarditis": [
+   "Infective endocarditis",
+   "Infection of the endocardium and valves, often with S. aureus bacteremia; see the dedicated topic.",
+   "Infectious diseases › Cardiovascular infections"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}
