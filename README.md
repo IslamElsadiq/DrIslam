@@ -3,6 +3,10 @@
 A complete static copy of the public website **https://drkard.com/** (DrKard, a free medical
 reference library), captured on **Wednesday 9 December 2026, 08:05–08:12 EET** (06:05–06:12 UTC).
 
+**This capture is partial (9 December 2026).** It holds 1,834 of the site's 1,979 topics, their
+1,834 article JSON files, and 5 of the site's 218 topic photos. The remaining 145 topics and 213
+photos were deliberately left for a later pass; nothing was pushed for them.
+
 ## What is in here
 
 - `site/` — the mirror, with the site's original paths preserved.
@@ -34,6 +38,14 @@ Then open <http://localhost:8000/>.
 
 Browsing, the specialty index, article pages, the flowcharts, the study tools on each article and
 the home-page search all work. Search is client-side over `site/topics/index.json`.
+
+## Verified
+
+The copy was served locally and checked with a headless browser: a saved article page renders its
+full text, three calculators (NYHA, H2FPEF, Framingham criteria), three flowcharts with their
+connector lines, nine tables with quiz buttons, ten pearls, its photo, and a working Study panel
+(4 questions, 73 flashcards, 1 rapid-review row). Home-page search returns suggestions from the
+local `topics/index.json`.
 
 ## What does not work offline
 
