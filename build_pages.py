@@ -1,16 +1,26 @@
 #!/usr/bin/env python3
-"""Build docs/ — the GitHub Pages copy of the mirror.
+"""Build docs/ — the GitHub Pages copy of the mirror, with the DrIslam overlay.
 
 GitHub Pages serves a project site from a subpath (/MedLibrary/), but the
 capture keeps the site's absolute paths, so every "/topic/..." reference would
 resolve to the domain root. This rewrites every internal absolute path to a
 relative one, per page depth, so the copy works under any subpath.
+
+While it writes each page it also applies the overlay (overlay/build_overlay.py):
+the DrKard -> DrIslam rebrand for this copy, and the stylesheet/script/manifest
+tags. The overlay's own files, the full-text index and the flashcard counts are
+copied and built afterwards. site/ is never modified, and sync.py rebuilds
+docs/ through this script, so a sync keeps the overlay in place.
 """
-import os, re, json, shutil
+import os, re, json, shutil, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "site")
 DST = os.path.join(ROOT, "docs")
+CACHE = os.path.join(ROOT, ".overlay-cache")
+
+sys.path.insert(0, os.path.join(ROOT, "overlay"))
+import build_overlay  # noqa: E402
 
 NAMES = ("topic|topics|nav|img|category|specialties|app|amboss-alternative|"
          "analytics\\.js|chat\\.js|fb\\.js|llms\\.txt|llms-full\\.txt|sitemap\\.xml|robots\\.txt")
@@ -41,18 +51,21 @@ def main():
             if f.endswith(".html"):
                 prefix = "../" * depth_of(rel)
                 text = open(src, encoding="utf-8", errors="surrogateescape").read()
-                open(out, "w", encoding="utf-8", errors="surrogateescape").write(fix_html(text, prefix))
+                text = build_overlay.inject(build_overlay.rebrand(fix_html(text, prefix)), prefix)
+                open(out, "w", encoding="utf-8", errors="surrogateescape").write(text)
                 n_html += 1
             elif f.endswith(".json") and rel.startswith("topics" + os.sep):
                 # article data is rendered by pages two levels down (/topic/<slug>/)
                 text = open(src, encoding="utf-8", errors="surrogateescape").read()
-                open(out, "w", encoding="utf-8", errors="surrogateescape").write(JSONIMG.sub('"../../img/', text))
+                text = build_overlay.rebrand(JSONIMG.sub('"../../img/', text))
+                open(out, "w", encoding="utf-8", errors="surrogateescape").write(text)
                 n_json += 1
             else:
                 shutil.copy2(src, out)
                 n_other += 1
     open(os.path.join(DST, ".nojekyll"), "w").write("")
     print("docs/: %d html rewritten, %d article json rewritten, %d files copied" % (n_html, n_json, n_other))
+    build_overlay.apply(SRC, DST, CACHE)
 
 if __name__ == "__main__":
     main()
