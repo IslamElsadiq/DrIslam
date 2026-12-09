@@ -1,0 +1,1589 @@
+{
+ "title": "Patient safety",
+ "category": [
+  "Social sciences",
+  "Public health and health care systems"
+ ],
+ "updated": "2026-12-07",
+ "aliases": [
+  "Medical errors",
+  "Adverse events",
+  "Patient harm",
+  "Clinical safety",
+  "NEWS2"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Patient safety is ==avoiding preventable harm== from health care. Harm comes mostly from faulty systems, not from bad people. {1, 4, 5}"
+    },
+    {
+     "p": "The [[Swiss cheese model]] shows how holes in several layers of defense line up: hidden [[latent failures|latent failure]] plus a front-line slip. {4}"
+    },
+    {
+     "p": "Hospital harm is common. Voluntary reports capture only a fraction of it, and trigger tools find far more. {3, 12}"
+    },
+    {
+     "p": "Fixes work best when they change the system: checklists, structured handoffs, bundles, forcing functions and a culture where people report. {6, 7, 8}"
+    },
+    {
+     "mindmap": {
+      "root": "Patient safety",
+      "nodes": [
+       {
+        "t": "Concepts",
+        "s": "definitions",
+        "c": [
+         "Adverse event, near miss",
+         "Never event, sentinel event"
+        ]
+       },
+       {
+        "t": "Size of the problem",
+        "s": "epidemiology",
+        "c": [
+         "Harvard study: 3.7% of stays",
+         "About 6% preventable harm"
+        ]
+       },
+       {
+        "t": "Why errors happen",
+        "s": "etiology",
+        "c": [
+         "Swiss cheese model",
+         "Fatigue, handoffs, cognition"
+        ]
+       },
+       {
+        "t": "Medication safety",
+        "s": "medication",
+        "c": [
+         "High-alert drugs",
+         "Barcodes, reconciliation"
+        ]
+       },
+       {
+        "t": "Finding problems",
+        "s": "diagnostics",
+        "c": [
+         "Incident reports, triggers",
+         "RCA and FMEA"
+        ]
+       },
+       {
+        "t": "Prevention",
+        "s": "management",
+        "c": [
+         "Checklists, bundles, I-PASS",
+         "Strong versus weak fixes"
+        ]
+       },
+       {
+        "t": "Emergency, ICU, on-call",
+        "s": "acute",
+        "c": [
+         "Make safe, escalate, disclose",
+         "Early warning scores"
+        ]
+       },
+       {
+        "t": "Controversies",
+        "s": "controversies",
+        "c": [
+         "How many deaths?",
+         "Do checklists always work?"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "h": "Terms"
+    },
+    {
+     "ul": [
+      "**Patient safety:** freedom from accidental or preventable injury during care.",
+      "**Error:** failure of a planned action, or use of the wrong plan.",
+      "**[[Adverse event]]:** harm caused by care, not by the disease.",
+      [
+       "Not all adverse events are errors (for example a known drug reaction)",
+       "Preventable adverse events are those linked to error"
+      ],
+      "**[[Near miss]]:** error caught before it reaches the patient.",
+      "**[[Never event]]:** wrong-site surgery, retained object, wrong-blood transfusion.",
+      "**[[Sentinel event]]:** death, permanent harm or severe temporary harm; always reviewed.",
+      "**Harm:** impaired structure or function of the body, or any effect that results from it."
+     ]
+    },
+    {
+     "h": "Types of human error",
+     "cite": [
+      4,
+      5
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Meaning",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "Slip",
+        "cells": [
+         "Right plan, wrong execution (attention failure)",
+         "Picking up the wrong vial that looks alike"
+        ]
+       },
+       {
+        "label": "Lapse",
+        "cells": [
+         "Memory failure",
+         "Forgetting to restart an anticoagulant"
+        ]
+       },
+       {
+        "label": "Rule-based mistake",
+        "cells": [
+         "Wrong rule applied",
+         "Using adult dosing for a child"
+        ]
+       },
+       {
+        "label": "Knowledge-based mistake",
+        "cells": [
+         "Plan wrong because knowledge lacking",
+         "Misreading an unfamiliar ECG pattern"
+        ]
+       },
+       {
+        "label": "Violation",
+        "cells": [
+         "Deliberate deviation from a rule",
+         "Skipping a check to save time"
+        ]
+       }
+      ],
+      "label": "Type",
+      "cite": [
+       4
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Slips and lapses are best prevented by design; mistakes by training and decision support; violations by culture and workload."
+     }
+    }
+   ]
+  },
+  {
+   "id": "epidemiology",
+   "title": "Epidemiology",
+   "blocks": [
+    {
+     "h": "How common is harm",
+     "cite": [
+      1,
+      3,
+      12
+     ]
+    },
+    {
+     "ul": [
+      "**Harvard Medical Practice Study (New York, 1984):** {1}",
+      [
+       "Adverse events in 3.7% of hospitalizations",
+       "27.6% of these were due to negligence",
+       "13.6% of adverse events led to death"
+      ],
+      "**Meta-analysis of preventable harm:** about 6% of patients across settings had preventable harm; about 12% of it was severe or fatal. {3}",
+      "**Global Trigger Tool:** found about one-third of admissions with an adverse event, roughly ten times more than voluntary reports. {12}",
+      "**Adverse drug events:** about 6.5 per 100 admissions in one study, 28% preventable. {10}"
+     ]
+    },
+    {
+     "h": "Common types of hospital harm"
+    },
+    {
+     "ul": [
+      "Medication events",
+      "Health care-associated infection: CLABSI, CAUTI, SSI, [[Clostridioides difficile infection]]",
+      "Venous thromboembolism",
+      "Falls and pressure injury",
+      "Surgical and procedural events",
+      "Diagnostic error",
+      "Handoff and communication failure"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Voluntary incident reports catch a small fraction of events. A low report rate does not mean a safe unit."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Voluntary reporting underestimates harm: the Global Trigger Tool found roughly ten times more events. {12}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "etiology",
+   "title": "Why errors happen",
+   "blocks": [
+    {
+     "h": "Reason's model",
+     "cite": [
+      4
+     ]
+    },
+    {
+     "ul": [
+      "**Person approach:** blame the last person who touched the patient; discourages reporting.",
+      "**System approach:** assume that people err and build defenses. {4}",
+      "**[[Active failures|active failure]]:** unsafe acts at the front line.",
+      "**[[Latent failures|latent failure]]:** design, staffing, policy, equipment, culture.",
+      "**Defense layers:** alerts, checks, barriers; each has holes. {4}"
+     ]
+    },
+    {
+     "h": "Contributing factors"
+    },
+    {
+     "ul": [
+      "**Patient**",
+      [
+       "Complex illness, many drugs",
+       "Language barrier, low health literacy"
+      ],
+      "**Task**",
+      [
+       "Look-alike labels and sound-alike names",
+       "No standard protocol"
+      ],
+      "**Individual**",
+      [
+       "Fatigue: interns on extended shifts made more serious errors in ICUs {9}",
+       "Interruptions and multitasking",
+       "Cognitive bias: [[anchoring bias]], premature closure"
+      ],
+      "**Team**",
+      [
+       "Weak handoffs",
+       "Hierarchy: juniors do not speak up"
+      ],
+      "**Environment**",
+      [
+       "Understaffing, noise, poor design",
+       "Poor IT interfaces and alert fatigue"
+      ],
+      "**Organization**",
+      [
+       "Production pressure",
+       "Blame culture"
+      ]
+     ]
+    },
+    {
+     "h": "Landrigan study",
+     "cite": [
+      9
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "Interns on a traditional schedule with extended shifts made about 36% more serious medical errors in the ICU than interns on an intervention schedule with shorter shifts. {9}",
+      "The result drove duty-hour limits and the focus on fatigue as a safety hazard. {9}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medication",
+   "title": "Medication safety",
+   "blocks": [
+    {
+     "h": "Where drug errors arise",
+     "cite": [
+      10
+     ]
+    },
+    {
+     "ul": [
+      "Prescribing (wrong drug, dose, route, patient)",
+      "Transcription and order entry",
+      "Dispensing and look-alike packages",
+      "Administration (wrong time, rate, patient)",
+      "Monitoring (missed labs, drug interactions)"
+     ]
+    },
+    {
+     "h": "[[High-alert medications|high-alert medication]]"
+    },
+    {
+     "ul": [
+      "Insulin",
+      "Anticoagulants: heparin, LMWH, warfarin, DOACs",
+      "Opioids",
+      "Concentrated potassium chloride and other electrolytes",
+      "Chemotherapy",
+      "Neuromuscular blockers",
+      "Sedatives"
+     ]
+    },
+    {
+     "h": "Defenses"
+    },
+    {
+     "ul": [
+      "**Five rights:** right patient, drug, dose, route, time (documentation is a sixth in some lists)",
+      "**Barcode scanning** at the bedside",
+      "**Computerized order entry** with dose-range checks",
+      "**[[Medication reconciliation]]** at admission, transfer and discharge",
+      "**Independent double check** for high-alert drugs, used selectively",
+      "**Remove concentrated potassium** from ward stock; use premixed bags",
+      "**Tall-man lettering** and separate storage for look-alike names",
+      "**Smart pumps** with drug libraries",
+      "**Pharmacist** on ward rounds and in ICU"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Never push concentrated potassium. Check the dose and the pump rate again before starting a high-alert infusion."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diagnostics",
+   "title": "Finding and analyzing problems",
+   "blocks": [
+    {
+     "h": "Detecting events",
+     "cite": [
+      12
+     ]
+    },
+    {
+     "ul": [
+      "**Incident reporting systems:** voluntary, cheap, biased toward certain events.",
+      "**[[Global Trigger Tool|global trigger tool]] review:** chart review for triggers such as naloxone use or INR above 6. {12}",
+      "**Morbidity and mortality conferences**",
+      "**Patient complaints and claims**",
+      "**Direct observation, walk-rounds, safety culture surveys**"
+     ]
+    },
+    {
+     "flow": {
+      "title": "After a safety event is reported",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Event or near miss reported"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Did harm reach the patient?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "ok",
+        "t": "Near miss",
+        "items": [
+         "Learn and share",
+         "Fix the hazard"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Serious harm or never event?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "test",
+        "t": "Unit-level review",
+        "items": [
+         "Huddle and 5 whys",
+         "Local fix"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "warn",
+        "t": "[[Sentinel event]]",
+        "items": [
+         "Root cause analysis",
+         "Disclose and support staff"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Strong system fix",
+        "items": [
+         "Forcing function",
+         "Standardize",
+         "Measure afterward"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "h": "[[Root cause analysis]]",
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "Form a team including front-line staff.",
+      "Build a timeline from records and interviews.",
+      "Ask why repeatedly until system causes appear; use a fishbone diagram.",
+      "Find contributing factors, not a culprit.",
+      "Choose actions, owners and measures; follow up."
+     ]
+    },
+    {
+     "h": "[[FMEA]] (proactive)",
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "Map a process step by step.",
+      "List how each step could fail.",
+      "Score severity, how likely it is and how hard it is to detect.",
+      "Multiply to a risk priority number to rank fixes.",
+      "Redesign the highest-risk steps before harm happens."
+     ]
+    },
+    {
+     "h": "Strength of fixes",
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Examples"
+      ],
+      "rows": [
+       {
+        "group": "Strong"
+       },
+       {
+        "label": "Forcing function or architecture",
+        "cells": [
+         "Connectors that cannot be misconnected; remove concentrated KCl from wards"
+        ]
+       },
+       {
+        "label": "Simplify and standardize",
+        "cells": [
+         "Single concentration for heparin; fewer steps"
+        ]
+       },
+       {
+        "group": "Intermediate"
+       },
+       {
+        "label": "Checklist, cognitive aid, redundancy",
+        "cells": [
+         "Surgical checklist; second nurse check for high-alert drugs"
+        ]
+       },
+       {
+        "label": "Software enhancement",
+        "cells": [
+         "Dose limit hard stop in order entry"
+        ]
+       },
+       {
+        "group": "Weak"
+       },
+       {
+        "label": "Training, policy, warnings",
+        "cells": [
+         "Memo or one-time education session"
+        ]
+       }
+      ],
+      "label": "Type of fix"
+     }
+    },
+    {
+     "mcq": {
+      "q": "Concentrated potassium chloride vials are stored beside saline on a ward. A nurse mistakes a vial for saline and a patient arrests. Which action is the strongest fix?",
+      "options": [
+       "Re-educate all nurses",
+       "Add a warning sentence to the policy",
+       "Remove concentrated potassium from ward stock and supply premixed bags",
+       "Discipline the nurse involved",
+       "Ask nurses to be more careful"
+      ],
+      "a": 2,
+      "why": "Removing the hazard from the environment is a forcing function and a strong action. Training, policy reminders and discipline are weak actions that rely on memory and do not fix the latent failure.",
+      "cite": [
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "management",
+   "title": "Prevention and improvement",
+   "blocks": [
+    {
+     "h": "Teamwork and communication",
+     "cite": [
+      8
+     ]
+    },
+    {
+     "ul": [
+      "**[[SBAR]]** for urgent calls",
+      "**[[Closed-loop communication]]** for orders",
+      "**Speak-up phrases:** concern, uncomfortable, safety issue (stop-the-line)",
+      "**Briefings and huddles**",
+      "**[[I-PASS]] handoff:** {8}",
+      [
+       "Illness severity",
+       "Patient summary",
+       "Action list",
+       "Situation awareness and contingencies",
+       "Synthesis by the receiver"
+      ]
+     ]
+    },
+    {
+     "h": "Checklists and bundles",
+     "cite": [
+      6,
+      7,
+      13
+     ]
+    },
+    {
+     "ul": [
+      "**WHO surgical safety checklist:** in 8 hospitals, major complications fell from 11.0% to 7.0% and death from 1.5% to 0.8%. {6}",
+      "**Ontario experience:** mandating a checklist was not followed by a significant drop in mortality, so implementation and teamwork matter. {16}",
+      "**Surgical crisis checklists:** in simulated emergencies, failure to adhere to critical steps was 6.1% with the checklist and 23% without. {13}",
+      "**[[CLABSI]] bundle (Keystone ICU):** {7}",
+      [
+       "Hand hygiene",
+       "Chlorhexidine skin preparation",
+       "Full-barrier precautions",
+       "Avoid the femoral site when possible",
+       "Remove unneeded catheters daily"
+      ],
+      "Median infection rate fell from 2.7 to 0 per 1000 catheter-days within 3 months and the effect was sustained. {7}"
+     ]
+    },
+    {
+     "h": "[[Universal Protocol]] for procedures"
+    },
+    {
+     "ul": [
+      "Pre-procedure verification of patient, procedure, site and consent.",
+      "Mark the site with the patient awake, by the operator.",
+      "Time-out: whole team stops and states the plan aloud before incision or puncture.",
+      "Count sponges, needles and instruments."
+     ]
+    },
+    {
+     "h": "Culture",
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**[[Just culture]]:** distinguish human error, at-risk behavior and reckless behavior.",
+      "**[[High-reliability organization|high reliability organization]]** traits",
+      [
+       "Preoccupation with failure",
+       "Reluctance to simplify",
+       "Sensitivity to operations",
+       "Commitment to resilience",
+       "Deference to expertise"
+      ],
+      "Leaders visibly support reporting and act on reports."
+     ]
+    },
+    {
+     "h": "Diagnostic safety",
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "Take a 'diagnostic time-out' when the course does not fit.",
+      "Ask 'what else could this be and what is the worst case?'",
+      "Close the loop on pending tests at discharge.",
+      "Reassess patients who return within days."
+     ]
+    },
+    {
+     "h": "Supporting clinicians",
+     "cite": [
+      11
+     ]
+    },
+    {
+     "ul": [
+      "A [[second victim]] may have guilt, anxiety and sleep problems. {11}",
+      "Offer peer support and time, not isolation.",
+      "Encourage reporting and disclosure; protect the clinician from blame."
+     ]
+    },
+    {
+     "h": "Disclosure to the patient",
+     "cite": [
+      11
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "Tell the patient and family early.",
+      "State what is known, without speculation.",
+      "Apologize and express concern.",
+      "Describe what will be done to treat and to prevent recurrence.",
+      "Offer a contact and update after the review.",
+      "Document the facts."
+     ]
+    },
+    {
+     "mcq": {
+      "q": "In a trial, a structured handoff program with training and a mnemonic was introduced on pediatric wards. Which outcome improved?",
+      "options": [
+       "Rate of preventable adverse events fell by about 30%",
+       "Length of stay fell by 2 days",
+       "Mortality fell by half",
+       "Readmissions fell to zero",
+       "Nurse turnover fell"
+      ],
+      "a": 0,
+      "why": "I-PASS cut medical errors by 23% and preventable adverse events by 30% without lengthening handoff time. There was no mortality benefit shown.",
+      "cite": [
+       8
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A resident gives a double dose of enoxaparin. The patient has no harm and a normal hemoglobin. What is the best next step?",
+      "options": [
+       "Say nothing because there was no harm",
+       "Tell the patient what happened and apologize, monitor, report the event and tell the team",
+       "Alter the chart so the dose looks correct",
+       "Wait for the patient to ask",
+       "Report only if the patient complains"
+      ],
+      "a": 1,
+      "why": "Honest, early disclosure with an apology, monitoring and reporting is standard, even without harm. Hiding it erodes trust and prevents system learning.",
+      "cite": [
+       11
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags that need action now"
+    },
+    {
+     "ul": [
+      "Wrong drug, wrong dose or wrong patient suspected",
+      "Wrong-blood transfusion: fever, chills, hypotension, back pain, red urine",
+      "Tubing connected to the wrong route (for example feed into a vein)",
+      "Overdose of insulin, anticoagulant or opioid",
+      "Unexpected deterioration (early warning score rising)",
+      "Retained object or wrong-site procedure"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "**Make the patient safe:** airway, breathing, circulation; stop the infusion or transfusion.",
+      "**Call for help:** senior doctor, nurse in charge; rapid response if unstable.",
+      "**Monitor:** continuous ECG and SpO2, frequent vital signs, glucose if relevant.",
+      "**Send tests** that guide treatment (glucose, K, INR/anti-Xa, cultures, group and screen).",
+      "**Secure evidence:** keep the bag, syringe, label, pump and lot number.",
+      "**Do not alter the chart;** write facts, times and actions."
+     ]
+    },
+    {
+     "h": "Immediate treatment by event",
+     "lv": [
+      "intern",
+      "oncall"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "First actions"
+      ],
+      "rows": [
+       {
+        "label": "Opioid overdose",
+        "cells": [
+         "Stop drug; support airway; naloxone titrated per local protocol; monitor for re-sedation"
+        ]
+       },
+       {
+        "label": "Heparin overdose",
+        "cells": [
+         "Stop infusion; protamine per label: 1 mg neutralizes about 100 units heparin (max 50 mg single dose); watch for allergy and hypotension"
+        ]
+       },
+       {
+        "label": "Insulin overdose",
+        "cells": [
+         "Check glucose; IV dextrose per local protocol; glucagon 1 mg IM if no access; recheck often and keep feeding"
+        ]
+       },
+       {
+        "label": "Wrong-blood transfusion",
+        "cells": [
+         "Stop transfusion; keep line open with saline; recheck patient and bag labels; call blood bank; send samples; treat shock; monitor urine output"
+        ]
+       },
+       {
+        "label": "Concentrated potassium push",
+        "cells": [
+         "Cardiac monitor; stop; ECG; calcium and potassium-lowering treatment per local protocol"
+        ]
+       },
+       {
+        "label": "Wrong route (for example IV feed)",
+        "cells": [
+         "Stop; aspirate if possible; call senior and toxicology or ICU"
+        ]
+       }
+      ],
+      "label": "Event"
+     }
+    },
+    {
+     "h": "ICU level",
+     "lv": [
+      "res",
+      "oncall"
+     ]
+    },
+    {
+     "ul": [
+      "Admit or review in ICU for organ support when unstable.",
+      "Use vasopressors, ventilation or renal replacement as the harm requires.",
+      "Involve pharmacy and toxicology early for drug events.",
+      "Keep one person as team leader and one as scribe."
+     ]
+    },
+    {
+     "h": "Early warning scores",
+     "cite": [
+      14,
+      15
+     ]
+    },
+    {
+     "ul": [
+      "An [[early warning score]] converts vital signs to a number that triggers escalation. {14}",
+      "NEWS predicted cardiac arrest, unplanned ICU admission and death within 24 hours. {14}",
+      "Introducing a rapid response team did not by itself change the primary outcome in the MERIT trial, so the response must be reliable. {15}"
+     ]
+    },
+    {
+     "calc": {
+      "title": "NEWS2 (National Early Warning Score 2, SpO2 scale 1)",
+      "items": [
+       {
+        "group": "Vital signs"
+       },
+       {
+        "t": "Respiratory rate (per min)",
+        "opts": [
+         [
+          "12–20",
+          0
+         ],
+         [
+          "9–11",
+          1
+         ],
+         [
+          "21–24",
+          2
+         ],
+         [
+          "≤ 8",
+          3
+         ],
+         [
+          "≥ 25",
+          3
+         ]
+        ]
+       },
+       {
+        "t": "SpO2 (scale 1, %)",
+        "opts": [
+         [
+          "≥ 96",
+          0
+         ],
+         [
+          "94–95",
+          1
+         ],
+         [
+          "92–93",
+          2
+         ],
+         [
+          "≤ 91",
+          3
+         ]
+        ]
+       },
+       {
+        "t": "Air or oxygen",
+        "opts": [
+         [
+          "Room air",
+          0
+         ],
+         [
+          "Supplemental oxygen",
+          2
+         ]
+        ]
+       },
+       {
+        "t": "Systolic BP (mmHg)",
+        "opts": [
+         [
+          "111–219",
+          0
+         ],
+         [
+          "101–110",
+          1
+         ],
+         [
+          "91–100",
+          2
+         ],
+         [
+          "≤ 90",
+          3
+         ],
+         [
+          "≥ 220",
+          3
+         ]
+        ]
+       },
+       {
+        "t": "Pulse (per min)",
+        "opts": [
+         [
+          "51–90",
+          0
+         ],
+         [
+          "41–50",
+          1
+         ],
+         [
+          "91–110",
+          1
+         ],
+         [
+          "111–130",
+          2
+         ],
+         [
+          "≤ 40",
+          3
+         ],
+         [
+          "≥ 131",
+          3
+         ]
+        ]
+       },
+       {
+        "t": "Consciousness",
+        "opts": [
+         [
+          "Alert",
+          0
+         ],
+         [
+          "New confusion, voice, pain or unresponsive",
+          3
+         ]
+        ]
+       },
+       {
+        "t": "Temperature (°C)",
+        "opts": [
+         [
+          "36.1–38.0",
+          0
+         ],
+         [
+          "35.1–36.0",
+          1
+         ],
+         [
+          "38.1–39.0",
+          1
+         ],
+         [
+          "≥ 39.1",
+          2
+         ],
+         [
+          "≤ 35.0",
+          3
+         ]
+        ]
+       }
+      ],
+      "bands": [
+       {
+        "max": 4,
+        "t": "Low clinical risk (0–4)",
+        "d": "Ward care with monitoring. A score of 3 in any single parameter needs urgent review by a clinician."
+       },
+       {
+        "min": 5,
+        "max": 6,
+        "t": "Medium risk (5–6)",
+        "d": "Urgent response by a clinician skilled in acute illness; consider higher level of monitoring."
+       },
+       {
+        "min": 7,
+        "t": "High risk (≥ 7)",
+        "d": "Emergency response; continuous monitoring; consider critical care transfer."
+       }
+      ],
+      "cite": [
+       14
+      ]
+     }
+    },
+    {
+     "flow": {
+      "title": "When you find a harm event at 3 am",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Error or harm found"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "warn",
+        "t": "Make the patient safe",
+        "items": [
+         "ABC and stop the cause",
+         "Antidote or support"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "test",
+        "t": "Call senior and nurse lead",
+        "items": [
+         "Rapid response if unstable"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Secure evidence",
+        "items": [
+         "Bag, syringe, lot",
+         "Do not alter chart"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Tell the patient",
+        "items": [
+         "Facts and apology",
+         "Plan for care"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Report and document",
+        "items": [
+         "Incident system",
+         "Factual note"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Review after the shift",
+        "items": [
+         "Debrief and support",
+         "Feed into RCA"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       11
+      ]
+     }
+    },
+    {
+     "h": "Common pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Fixing the system problem before treating the patient",
+      "Throwing away the bag or syringe",
+      "Writing blame or speculation in the chart",
+      "Not telling the senior because it might be embarrassing",
+      "Rushing a handoff at shift change",
+      "Taking verbal orders without read-back"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Treat the patient first, then secure the evidence, then tell the senior, the patient and the reporting system, in that order."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A ward patient has respiratory rate 24, SpO2 93% on room air, systolic BP 98, pulse 112, alert, temperature 38.4 °C. What does the NEWS2 total suggest?",
+      "options": [
+       "Low risk; routine observations",
+       "Medium risk; urgent clinician response",
+       "High risk (≥ 7); emergency response",
+       "Score cannot be calculated",
+       "Discharge planning"
+      ],
+      "a": 2,
+      "why": "Respiratory rate 24 scores 2, SpO2 93% scores 2, systolic 98 scores 2, pulse 112 scores 2, temperature 38.4 scores 1, alert 0, room air 0: total 9, which is a high clinical risk and needs an emergency response.",
+      "cite": [
+       14
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "controversies",
+   "title": "Controversies",
+   "blocks": [
+    {
+     "h": "Debates",
+     "cite": [
+      2,
+      15,
+      16
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**How many die from error?** An estimate of more than 250,000 US deaths a year was extrapolated from limited studies and is disputed. {2}",
+      "**Checklists:** large benefit in the original multi-country study, but no mortality change in Ontario, so context and implementation decide effect. {6, 16}",
+      "**Rapid response teams:** cluster trial neutral on its primary outcome; many systems still use them. {15}",
+      "**Blame versus accountability:** just culture aims for fairness but boundaries are hard to draw.",
+      "**Reporting:** more reports can mean a better culture, not worse care.",
+      "**Duty hours:** shorter shifts reduced errors in one ICU trial, but more handoffs add their own risk. {9}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "A neutral cluster-randomized trial of rapid response teams (MERIT) showed that a team without reliable triggers and activation may not change outcomes. {15}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Harm that reaches the patient because of care",
+        "Adverse event"
+       ],
+       [
+        "Error caught before reaching the patient",
+        "Near miss"
+       ],
+       [
+        "Holes in several defensive layers line up",
+        "Swiss cheese model"
+       ],
+       [
+        "Wrong-site surgery, retained object",
+        "Never event; do a root cause analysis"
+       ],
+       [
+        "Structured handoff cut preventable adverse events by about 30%",
+        "I-PASS"
+       ],
+       [
+        "Surgical checklist: complications 11.0% to 7.0%",
+        "WHO checklist (original study)"
+       ],
+       [
+        "ICU catheter bundle brought infection rate from 2.7 to 0",
+        "Keystone CLABSI program"
+       ],
+       [
+        "Strongest type of fix",
+        "Forcing function or removing the hazard"
+       ],
+       [
+        "Weakest type of fix",
+        "Training, policy or warnings"
+       ],
+       [
+        "Ranks failure modes by severity, occurrence and detection",
+        "FMEA"
+       ],
+       [
+        "Early warning score ≥ 7",
+        "Emergency response"
+       ],
+       [
+        "Error occurred, no harm",
+        "Disclose, apologize, report"
+       ],
+       [
+        "Clinician distress after a harm event",
+        "Second victim: offer support"
+       ]
+      ],
+      "cite": [
+       4,
+       6,
+       7,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Most harm is a system problem: use the ==system approach==, not blame. {4}",
+      "Slip = execution failure; lapse = memory failure; mistake = wrong plan; violation = deliberate. {4}",
+      "RCA is reactive; FMEA is proactive.",
+      "Strong fixes: forcing functions and simplification; weak fixes: training and policy.",
+      "Time-out: whole team, before incision, aloud.",
+      "Every adverse event: disclose to the patient and report. {11}",
+      "Voluntary reports capture only a fraction of events. {12}",
+      "Extended resident shifts were linked to more serious errors. {9}",
+      "NEWS: triggers escalation; a score of 7 or more is high risk. {14}",
+      "Wrong blood: stop, keep access, recheck labels, call blood bank."
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Brennan TA, Leape LL, Laird NM, et al. Incidence of adverse events and negligence in hospitalized patients: results of the Harvard Medical Practice Study I. *N Engl J Med*. 1991;324(6):370–376.",
+   "doi": "10.1056/NEJM199102073240604",
+   "title": "Harvard Medical Practice Study",
+   "source": "NEJM · 1991"
+  },
+  {
+   "text": "Makary MA, Daniel M. Medical error: the third leading cause of death in the US. *BMJ*. 2016;353:i2139.",
+   "doi": "10.1136/bmj.i2139",
+   "title": "Medical error and US deaths",
+   "source": "BMJ · 2016"
+  },
+  {
+   "text": "Panagioti M, Khan K, Keers RN, et al. Prevalence, severity, and nature of preventable patient harm across medical care settings: systematic review and meta-analysis. *BMJ*. 2019;366:l4185.",
+   "doi": "10.1136/bmj.l4185",
+   "title": "Preventable patient harm",
+   "source": "BMJ · 2019"
+  },
+  {
+   "text": "Reason J. Human error: models and management. *BMJ*. 2000;320(7237):768–770.",
+   "doi": "10.1136/bmj.320.7237.768",
+   "title": "Human error: models and management",
+   "source": "BMJ · 2000"
+  },
+  {
+   "text": "Leape LL. Error in medicine. *JAMA*. 1994;272(23):1851–1857.",
+   "doi": "10.1001/jama.1994.03520230061039",
+   "title": "Error in medicine",
+   "source": "JAMA · 1994"
+  },
+  {
+   "text": "Haynes AB, Weiser TG, Berry WR, et al. A surgical safety checklist to reduce morbidity and mortality in a global population. *N Engl J Med*. 2009;360(5):491–499.",
+   "doi": "10.1056/NEJMsa0810119",
+   "title": "WHO surgical safety checklist",
+   "source": "NEJM · 2009"
+  },
+  {
+   "text": "Pronovost P, Needham D, Berenholtz S, et al. An intervention to decrease catheter-related bloodstream infections in the ICU. *N Engl J Med*. 2006;355(26):2725–2732.",
+   "doi": "10.1056/NEJMoa061115",
+   "title": "Keystone ICU CLABSI program",
+   "source": "NEJM · 2006"
+  },
+  {
+   "text": "Starmer AJ, Spector ND, Srivastava R, et al. Changes in medical errors after implementation of a handoff program. *N Engl J Med*. 2014;371(19):1803–1812.",
+   "doi": "10.1056/NEJMsa1405556",
+   "title": "I-PASS handoff program",
+   "source": "NEJM · 2014"
+  },
+  {
+   "text": "Landrigan CP, Rothschild JM, Cronin JW, et al. Effect of reducing interns' work hours on serious medical errors in intensive care units. *N Engl J Med*. 2004;351(18):1838–1848.",
+   "doi": "10.1056/NEJMoa041406",
+   "title": "Intern work hours and errors",
+   "source": "NEJM · 2004"
+  },
+  {
+   "text": "Bates DW, Cullen DJ, Laird N, et al. Incidence of adverse drug events and potential adverse drug events: implications for prevention. *JAMA*. 1995;274(1):29–34.",
+   "doi": "10.1001/jama.1995.03530010043033",
+   "title": "Adverse drug events",
+   "source": "JAMA · 1995"
+  },
+  {
+   "text": "Wu AW. Medical error: the second victim. *BMJ*. 2000;320(7237):726–727.",
+   "doi": "10.1136/bmj.320.7237.726",
+   "title": "The second victim",
+   "source": "BMJ · 2000"
+  },
+  {
+   "text": "Classen DC, Resar R, Griffin F, et al. 'Global Trigger Tool' shows that adverse events in hospitals may be ten times greater than previously measured. *Health Aff (Millwood)*. 2011;30(4):581–589.",
+   "doi": "10.1377/hlthaff.2011.0190",
+   "title": "Global Trigger Tool",
+   "source": "Health Aff · 2011"
+  },
+  {
+   "text": "Arriaga AF, Bader AM, Wong JM, et al. Simulation-based trial of surgical-crisis checklists. *N Engl J Med*. 2013;368(3):246–253.",
+   "doi": "10.1056/NEJMsa1204720",
+   "title": "Surgical crisis checklists",
+   "source": "NEJM · 2013"
+  },
+  {
+   "text": "Smith GB, Prytherch DR, Meredith P, et al. The ability of the National Early Warning Score (NEWS) to discriminate patients at risk of early cardiac arrest, unanticipated intensive care unit admission, and death. *Resuscitation*. 2013;84(4):465–470.",
+   "doi": "10.1016/j.resuscitation.2012.12.016",
+   "title": "National Early Warning Score",
+   "source": "Resuscitation · 2013"
+  },
+  {
+   "text": "Hillman K, Chen J, Cretikos M, et al. Introduction of the medical emergency team (MET) system: a cluster-randomised controlled trial. *Lancet*. 2005;365(9477):2091–2097.",
+   "doi": "10.1016/S0140-6736(05)66733-5",
+   "title": "MERIT trial",
+   "source": "Lancet · 2005"
+  },
+  {
+   "text": "Urbach DR, Govindarajan A, Saskin R, et al. Introduction of surgical safety checklists in Ontario, Canada. *N Engl J Med*. 2014;370(11):1029–1038.",
+   "doi": "10.1056/NEJMsa1308261",
+   "title": "Surgical checklists in Ontario",
+   "source": "NEJM · 2014"
+  }
+ ],
+ "glossary": {
+  "adverse event": [
+   "Adverse event",
+   "Harm to a patient caused by medical care rather than the underlying disease; may or may not be preventable.",
+   "Social sciences › Patient safety"
+  ],
+  "near miss": [
+   "Near miss",
+   "An error or hazard that was caught or did not reach the patient; a free lesson for system learning.",
+   "Social sciences › Patient safety"
+  ],
+  "never event": [
+   "Never event",
+   "Serious, largely preventable incident that should never occur, such as wrong-site surgery or a retained object.",
+   "Social sciences › Patient safety"
+  ],
+  "sentinel event": [
+   "Sentinel event",
+   "Patient safety event causing death, permanent harm or severe temporary harm; triggers a formal analysis.",
+   "Social sciences › Patient safety"
+  ],
+  "swiss cheese model": [
+   "Swiss cheese model",
+   "Reason's model: harm occurs when holes in several defensive layers line up, so safety rests on layered barriers.",
+   "Social sciences › Patient safety"
+  ],
+  "latent failure": [
+   "Latent failure",
+   "Hidden weakness in design, staffing, policy or equipment that waits to combine with an active error.",
+   "Social sciences › Patient safety"
+  ],
+  "active failure": [
+   "Active failure",
+   "Unsafe act by a person at the front line (slip, lapse, mistake or violation).",
+   "Social sciences › Patient safety"
+  ],
+  "just culture": [
+   "Just culture",
+   "Balances learning with accountability: human error is consoled, at-risk behavior is coached, reckless behavior is sanctioned.",
+   "Social sciences › Patient safety"
+  ],
+  "high reliability organization": [
+   "High-reliability organization",
+   "Organization that operates in high-risk conditions with very few failures through preoccupation with failure and deference to expertise.",
+   "Social sciences › Patient safety"
+  ],
+  "root cause analysis": [
+   "Root cause analysis",
+   "Structured, system-focused review of an event to find causes and design strong fixes; not a hunt for a person to blame.",
+   "Social sciences › Patient safety"
+  ],
+  "fmea": [
+   "Failure mode and effects analysis",
+   "Proactive method that lists how a process could fail, scores severity, occurrence and detectability, and ranks fixes.",
+   "Social sciences › Patient safety"
+  ],
+  "sbar": [
+   "SBAR",
+   "Situation, Background, Assessment, Recommendation: a short structure for urgent communication.",
+   "Social sciences › Patient safety"
+  ],
+  "i-pass": [
+   "I-PASS",
+   "Structured handoff: Illness severity, Patient summary, Action list, Situation awareness and contingency, Synthesis by receiver.",
+   "Social sciences › Patient safety"
+  ],
+  "closed-loop communication": [
+   "Closed-loop communication",
+   "Sender gives the order, receiver repeats it back, sender confirms; prevents misheard instructions.",
+   "Social sciences › Patient safety"
+  ],
+  "universal protocol": [
+   "Universal Protocol",
+   "Pre-procedure verification, site marking and a team time-out to prevent wrong-site, wrong-procedure or wrong-person surgery.",
+   "Social sciences › Patient safety"
+  ],
+  "high-alert medication": [
+   "High-alert medication",
+   "Drug that carries a high risk of serious harm if misused, for example insulin, anticoagulants, opioids and concentrated potassium.",
+   "Pharmacology › Medication safety"
+  ],
+  "medication reconciliation": [
+   "Medication reconciliation",
+   "Comparing the drugs a patient takes with those ordered at each transition of care to find and fix discrepancies.",
+   "Pharmacology › Medication safety"
+  ],
+  "diagnostic error": [
+   "Diagnostic error",
+   "Missed, wrong or delayed diagnosis, or failure to communicate it; often due to cognitive bias and system factors.",
+   "Social sciences › Patient safety"
+  ],
+  "anchoring bias": [
+   "Anchoring bias",
+   "Sticking to the first impression and underweighting new data that contradicts it.",
+   "Social sciences › Patient safety"
+  ],
+  "second victim": [
+   "Second victim",
+   "Clinician who is traumatized after being involved in a patient harm event.",
+   "Social sciences › Patient safety"
+  ],
+  "early warning score": [
+   "Early warning score",
+   "Aggregate of routine vital signs that flags patients at risk of deterioration so that escalation is timely.",
+   "Critical care › Monitoring"
+  ],
+  "clabsi": [
+   "Central line-associated bloodstream infection",
+   "Bloodstream infection linked to a central venous catheter; reduced by a bundle of simple insertion and care steps.",
+   "Infectious diseases › Hospital-acquired infection"
+  ],
+  "clostridioides difficile infection": [
+   "Clostridioides difficile infection",
+   "Antibiotic-associated toxin-mediated colitis and a common hospital-acquired infection.",
+   "Infectious diseases › Hospital-acquired infection"
+  ],
+  "global trigger tool": [
+   "Global Trigger Tool",
+   "Chart review method that searches records for clues (triggers) such as naloxone or a very high INR to find adverse events.",
+   "Social sciences › Patient safety"
+  ],
+  "forcing function": [
+   "Forcing function",
+   "Design feature that makes the error impossible or the wrong step blocked, such as non-interchangeable connectors.",
+   "Social sciences › Patient safety"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

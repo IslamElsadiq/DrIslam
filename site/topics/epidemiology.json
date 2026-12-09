@@ -1,0 +1,1219 @@
+{
+ "title": "Epidemiology",
+ "category": [
+  "Biostatistics and epidemiology",
+  "Epidemiology"
+ ],
+ "aliases": [
+  "epi",
+  "incidence",
+  "prevalence",
+  "outbreak",
+  "epidemic curve",
+  "R0",
+  "DALY"
+ ],
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Epidemiology is the study of how often diseases occur, who gets them, where and when, and why. Its aim is to find causes and to guide prevention and control. {1, 2}"
+    },
+    {
+     "p": "The core tools are ==measures of frequency (incidence, prevalence, rates), measures of association (risk ratio, odds ratio, risk difference) and study designs==. Descriptive work asks who, where and when; analytic work asks why. {4, 8}"
+    },
+    {
+     "p": "Outbreak investigation, surveillance and screening apply these tools in practice. Each step has a typical trap: confounding, selection bias, lead-time bias or overdiagnosis. {3, 5, 6, 9, 10}"
+    },
+    {
+     "p": "Clinicians use epidemiology every day: to read risk, to pick a screening test, to report notifiable disease and to act early in an outbreak. Study design, bias and critical appraisal are covered in [[Interpreting medical evidence]]. {7}"
+    },
+    {
+     "mindmap": {
+      "root": "Epidemiology",
+      "nodes": [
+       {
+        "t": "Frequency",
+        "s": "frequency",
+        "c": [
+         "Incidence and prevalence",
+         "Rates and standardization"
+        ]
+       },
+       {
+        "t": "Association",
+        "s": "association",
+        "c": [
+         "Risk and odds ratio",
+         "Attributable risk, NNT"
+        ]
+       },
+       {
+        "t": "Descriptive",
+        "s": "descriptive",
+        "c": [
+         "Person, place, time",
+         "Endemic to pandemic"
+        ]
+       },
+       {
+        "t": "Outbreaks",
+        "s": "outbreaks",
+        "c": [
+         "Epidemic curve",
+         "Investigation steps"
+        ]
+       },
+       {
+        "t": "Surveillance",
+        "s": "surveillance",
+        "c": [
+         "Passive and active",
+         "Sentinel and syndromic"
+        ]
+       },
+       {
+        "t": "Screening",
+        "s": "screening",
+        "c": [
+         "Wilson-Jungner principles",
+         "Lead-time bias"
+        ]
+       },
+       {
+        "t": "Burden and prevention",
+        "s": "burden",
+        "c": [
+         "DALY, YLL, YLD",
+         "Levels of prevention"
+        ]
+       },
+       {
+        "t": "On call",
+        "s": "acute",
+        "c": [
+         "Cluster on the ward",
+         "Notify and isolate"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Epidemiology:** study of the distribution and determinants of health-related states in populations, and its use to control disease {1}",
+      [
+       "**Descriptive:** person, place and time",
+       "**Analytic:** tests hypotheses about causes"
+      ],
+      "**Endemic:** usual, expected level of disease in an area",
+      [
+       "Hyperendemic: persistently high",
+       "Sporadic: occasional cases"
+      ],
+      "**Epidemic or outbreak:** cases above the expected level",
+      [
+       "Outbreak: usually localized or a defined group",
+       "Cluster: cases close in time and space, not yet confirmed as excess"
+      ],
+      "**Pandemic:** epidemic spreading across countries or continents",
+      "**Population at risk:** people who could develop the disease",
+      "**Person-time:** sum of the time each person is observed and at risk",
+      "**Incubation period:** time from infection to symptoms",
+      [
+       "Latent period: time to becoming infectious",
+       "Generation time: from infection of one case to infection of the next"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frequency",
+   "title": "Measures of disease frequency",
+   "blocks": [
+    {
+     "table": {
+      "title": "Frequency measures",
+      "cols": [
+       "Formula",
+       "Use and traps"
+      ],
+      "rows": [
+       {
+        "group": "Occurrence"
+       },
+       {
+        "label": "Prevalence",
+        "cells": [
+         "Existing cases ÷ population at one time (point) or in a period",
+         "Burden and planning; rises when treatments prolong disease {4}"
+        ]
+       },
+       {
+        "label": "Incidence proportion (risk, cumulative incidence)",
+        "cells": [
+         "New cases ÷ population at risk at the start",
+         "Probability of disease over a fixed time"
+        ]
+       },
+       {
+        "label": "Incidence rate",
+        "cells": [
+         "New cases ÷ person-time at risk",
+         "Handles varied follow-up; used in cohorts"
+        ]
+       },
+       {
+        "group": "Mortality"
+       },
+       {
+        "label": "Mortality rate",
+        "cells": [
+         "Deaths ÷ population (per time)",
+         "Population burden"
+        ]
+       },
+       {
+        "label": "Case fatality",
+        "cells": [
+         "Deaths among cases ÷ cases",
+         "Severity of the disease, not risk of dying in general"
+        ]
+       },
+       {
+        "label": "Proportionate mortality",
+        "cells": [
+         "Deaths from a cause ÷ all deaths",
+         "Shifts when other causes fall"
+        ]
+       },
+       {
+        "group": "Outbreak"
+       },
+       {
+        "label": "Attack rate",
+        "cells": [
+         "Ill ÷ exposed in an outbreak",
+         "Finds the implicated food or event"
+        ]
+       },
+       {
+        "label": "Secondary attack rate",
+        "cells": [
+         "New cases in contacts ÷ susceptible contacts",
+         "Measures transmissibility"
+        ]
+       }
+      ],
+      "cite": [
+       4
+      ],
+      "label": "Measure"
+     }
+    },
+    {
+     "ul": [
+      "**Prevalence ≈ incidence × mean duration** in a stable population with low prevalence {4}",
+      [
+       "Drugs that prolong life without curing raise prevalence, not incidence",
+       "A faster cure lowers prevalence without changing incidence"
+      ],
+      "**Crude rate:** overall; may mislead when age structures differ",
+      "**Standardization** removes differences in age",
+      [
+       "Direct: apply each group's age-specific rates to a standard population",
+       "Indirect: standardized mortality ratio (SMR) = observed ÷ expected deaths"
+      ],
+      "**Years of life:** DALY = years of life lost (YLL) + years lived with disability (YLD) {11}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "association",
+   "title": "Measures of association and impact",
+   "blocks": [
+    {
+     "table": {
+      "title": "Effect measures",
+      "cols": [
+       "Formula",
+       "Interpretation"
+      ],
+      "rows": [
+       {
+        "label": "Risk ratio (relative risk)",
+        "cells": [
+         "Risk in exposed ÷ risk in unexposed",
+         "Above 1: more disease with exposure"
+        ]
+       },
+       {
+        "label": "Odds ratio",
+        "cells": [
+         "Odds of exposure in cases ÷ in controls",
+         "Approximates risk ratio when disease is rare"
+        ]
+       },
+       {
+        "label": "Risk difference (attributable risk)",
+        "cells": [
+         "Risk in exposed − risk in unexposed",
+         "Extra cases per population exposed"
+        ]
+       },
+       {
+        "label": "Attributable fraction in the exposed",
+        "cells": [
+         "(RR − 1) ÷ RR",
+         "Share of cases among the exposed due to exposure"
+        ]
+       },
+       {
+        "label": "Population attributable fraction",
+        "cells": [
+         "Pe(RR − 1) ÷ [1 + Pe(RR − 1)]",
+         "Share of all cases preventable by removing exposure"
+        ]
+       },
+       {
+        "label": "Number needed to treat",
+        "cells": [
+         "1 ÷ absolute risk reduction",
+         "Patients treated to prevent one event"
+        ]
+       },
+       {
+        "label": "Hazard ratio",
+        "cells": [
+         "Ratio of event rates over time",
+         "Time-to-event comparison"
+        ]
+       }
+      ],
+      "cite": [
+       8
+      ],
+      "label": "Measure"
+     }
+    },
+    {
+     "ul": [
+      "**Relative measures** are not impact: a large relative risk of a rare event has a small absolute effect",
+      "**Study design decides which measure is valid**",
+      [
+       "Cohort → risk and rate ratios",
+       "Case-control → odds ratio",
+       "Cross-sectional → prevalence ratio"
+      ],
+      "**Confounding** distorts association; control it by design or analysis {3}",
+      "See [[Interpreting medical evidence]] for bias, confounding and appraisal"
+     ],
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "When counseling a patient, quote ==absolute risk and NNT==, not only the relative risk. A halved risk of a rare event is still a rare event. {8}"
+     }
+    },
+    {
+     "mcq": {
+      "q": "A new drug keeps patients with a chronic disease alive longer but does not cure it. What happens to the incidence and prevalence of the disease?",
+      "options": [
+       "Incidence is unchanged and prevalence rises",
+       "Incidence rises and prevalence is unchanged",
+       "Both fall",
+       "Both rise",
+       "Incidence falls and prevalence rises"
+      ],
+      "a": 0,
+      "why": "Prevalence is approximately incidence multiplied by mean duration. Longer survival increases duration and prevalence. New cases, and therefore incidence, are unaffected.",
+      "cite": [
+       4
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "In a trial the event rate is 10% in controls and 5% in treated patients. What is the number needed to treat?",
+      "options": [
+       "20",
+       "10",
+       "5",
+       "50",
+       "2"
+      ],
+      "a": 0,
+      "why": "Absolute risk reduction is 10% − 5% = 5%, and NNT = 1 ÷ 0.05 = 20.",
+      "cite": [
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "descriptive",
+   "title": "Descriptive epidemiology: person, place, time",
+   "blocks": [
+    {
+     "ul": [
+      "**Person**",
+      [
+       "Age, sex, ethnicity, occupation",
+       "Socioeconomic status",
+       "Behaviors and genetics"
+      ],
+      "**Place**",
+      [
+       "Country, region, urban or rural",
+       "Clusters near a source",
+       "Migration studies separate genes from environment"
+      ],
+      "**Time**",
+      [
+       "Secular trends over years",
+       "Cyclic or seasonal patterns",
+       "Epidemic curves over hours to weeks"
+      ],
+      "**Use**",
+      [
+       "Generate hypotheses",
+       "Plan services",
+       "Spot new threats"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Reading an epidemic curve {5}"
+    },
+    {
+     "table": {
+      "title": "Epidemic curve shapes",
+      "cols": [
+       "Shape",
+       "Likely source"
+      ],
+      "rows": [
+       {
+        "label": "Single sharp peak within one incubation period",
+        "cells": [
+         "Point source",
+         "Single exposure, such as one meal"
+        ]
+       },
+       {
+        "label": "Plateau",
+        "cells": [
+         "Continuous common source",
+         "Ongoing contaminated water or food"
+        ]
+       },
+       {
+        "label": "Successive peaks one incubation period apart",
+        "cells": [
+         "Propagated",
+         "Person-to-person spread"
+        ]
+       },
+       {
+        "label": "Irregular peaks",
+        "cells": [
+         "Intermittent source",
+         "Repeated, unequal exposures"
+        ]
+       }
+      ],
+      "cite": [
+       5
+      ],
+      "label": "Pattern"
+     }
+    }
+   ]
+  },
+  {
+   "id": "designs",
+   "title": "Study designs at a glance",
+   "blocks": [
+    {
+     "table": {
+      "title": "Observational and experimental designs",
+      "cols": [
+       "Question and measure",
+       "Main weakness"
+      ],
+      "rows": [
+       {
+        "label": "Ecological",
+        "cells": [
+         "Group-level exposure and disease",
+         "Ecological fallacy"
+        ]
+       },
+       {
+        "label": "Cross-sectional",
+        "cells": [
+         "Prevalence at one time",
+         "Cannot show temporal order"
+        ]
+       },
+       {
+        "label": "Case-control",
+        "cells": [
+         "Odds ratio; good for rare disease",
+         "Recall and selection bias"
+        ]
+       },
+       {
+        "label": "Cohort",
+        "cells": [
+         "Incidence and risk ratio; good for rare exposure",
+         "Loss to follow-up; time-consuming"
+        ]
+       },
+       {
+        "label": "Randomized trial",
+        "cells": [
+         "Causal effect of an intervention",
+         "Cost, generalizability"
+        ]
+       }
+      ],
+      "cite": [
+       7
+      ],
+      "label": "Design"
+     }
+    },
+    {
+     "ul": [
+      "**Reporting:** observational studies follow STROBE {7}",
+      "**Cause:** use causal diagrams and Bradford Hill considerations {2, 3}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "**Exposure first, outcome second:** cohorts and trials follow people forward. **Outcome first:** case-control studies look back."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outbreaks",
+   "title": "Outbreak investigation",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Investigating an outbreak",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Possible outbreak"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Verify diagnosis and confirm excess",
+        "items": [
+         "Lab confirmation",
+         "Compare with baseline"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "test",
+        "t": "Define a case",
+        "items": [
+         "Person, place, time, clinical"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "test",
+        "t": "Find cases",
+        "items": [
+         "Line list",
+         "Interview"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Describe by time, place, person",
+        "items": [
+         "Epidemic curve",
+         "Map"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 1,
+        "k": "test",
+        "t": "Test hypothesis",
+        "items": [
+         "Cohort or case-control",
+         "Attack rates"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "Immediate control",
+        "items": [
+         "Isolate, remove source",
+         "Do not wait for proof"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Communicate and prevent",
+        "items": [
+         "Report, review, close"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "b",
+        "d"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "e",
+        "g"
+       ],
+       [
+        "f",
+        "h"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ],
+      "cite": [
+       5
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Steps in order** {5}",
+      [
+       "Verify the diagnosis",
+       "Confirm that there is an outbreak",
+       "Define a case and find cases",
+       "Describe by time, place and person",
+       "Form hypotheses",
+       "Test them with an analytic study",
+       "Begin control as early as possible",
+       "Communicate findings"
+      ],
+      "**Attack rate table:** compare illness among those who ate each food; the food with the largest difference is the suspect",
+      "**Control** follows the likely source: remove, treat, vaccinate, isolate"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "An epidemic curve of 40 cases of gastroenteritis shows a single sharp peak within a few hours, with all cases among people who attended one banquet. What does this suggest?",
+      "options": [
+       "A point-source outbreak",
+       "A propagated outbreak",
+       "An endemic pattern",
+       "A continuous common source",
+       "A seasonal trend"
+      ],
+      "a": 0,
+      "why": "A single sharp peak within one incubation period suggests one common exposure. Propagated outbreaks show successive waves.",
+      "cite": [
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "surveillance",
+   "title": "Surveillance",
+   "blocks": [
+    {
+     "ul": [
+      "**Definition:** continuous collection, analysis and use of health data for action {6}",
+      "**Passive:** clinicians and labs report; cheap but incomplete",
+      "**Active:** health workers seek cases; more complete and costly",
+      "**Sentinel:** selected sites report, to monitor trends",
+      "**Syndromic:** early signals from symptoms, sales or emergency visits",
+      "**Evaluate a system:** sensitivity, timeliness, representativeness, simplicity {6}",
+      "**Notifiable diseases:** clinicians must report specified diseases to the health authority, per local law"
+     ]
+    },
+    {
+     "h": "Transmission numbers {12, 13, 14}",
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**R0:** average secondary cases in a fully susceptible population {12}",
+      "**Rt:** the same number at time t, with immunity and control {13}",
+      "**Herd-immunity threshold:** 1 − 1/R0 {14}",
+      [
+       "R0 = 4 → 75% immune"
+      ],
+      "**R0 is not a constant;** it depends on the population and setting {12}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A disease has a basic reproduction number (R0) of 4. What proportion of the population must be immune to stop sustained spread, assuming homogeneous mixing?",
+      "options": [
+       "75%",
+       "25%",
+       "50%",
+       "90%",
+       "4%"
+      ],
+      "a": 0,
+      "why": "The herd-immunity threshold is 1 − 1/R0 = 1 − 0.25 = 75%.",
+      "cite": [
+       12,
+       14
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "screening",
+   "title": "Screening and overdiagnosis",
+   "blocks": [
+    {
+     "ul": [
+      "**Aim:** detect disease early in people without symptoms, to improve outcomes",
+      "**Wilson-Jungner principles** guide screening {9}",
+      [
+       "Important health problem",
+       "Recognizable early stage and accepted treatment",
+       "Suitable test, acceptable to patients",
+       "Cost balanced against benefit"
+      ],
+      "**Bias in screening evaluation** {10}",
+      [
+       "**Lead-time bias:** earlier diagnosis lengthens measured survival without delaying death",
+       "**Length-time bias:** slow tumors are over-represented among screen-detected cases",
+       "**Overdiagnosis:** detecting disease that would never cause harm"
+      ],
+      "**Right outcome:** disease-specific and all-cause mortality in a randomized trial",
+      "**Predictive values** depend on prevalence: positive predictive value falls when prevalence is low"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Survival after screen detection can improve **even if screening saves nobody**. Only a mortality reduction in randomized trials proves benefit. {10}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "burden",
+   "title": "Burden of disease and levels of prevention",
+   "blocks": [
+    {
+     "ul": [
+      "**DALY** = YLL + YLD; one DALY is one lost year of healthy life {11}",
+      "**QALY:** quality-adjusted life years, used in cost-effectiveness",
+      "**Global Burden of Disease** reports DALYs by cause, age and region {11}",
+      "**Levels of prevention**",
+      [
+       "**Primordial:** stop risk factors arising (e.g. policy, environment)",
+       "**Primary:** prevent disease in healthy people (vaccines, counseling)",
+       "**Secondary:** detect and treat early (screening)",
+       "**Tertiary:** limit complications and disability (rehabilitation)",
+       "**Quaternary:** protect patients from overmedicalization"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Two or more linked cases of a serious infection on a ward",
+      "Cluster of the same illness after one event",
+      "Unusual disease or high mortality among cases",
+      "Case of a notifiable disease"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "First hour"
+    },
+    {
+     "ul": [
+      "**Isolate** suspected cases per local policy",
+      "**Protect staff:** use PPE appropriate to the transmission route",
+      "**Take samples** before antibiotics where feasible",
+      "**Call infection prevention** and the senior on call",
+      "**List contacts** and exposure times",
+      "**Notify** the health authority for notifiable diseases and outbreaks"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Cluster on the ward",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Two linked cases"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Isolate and test",
+        "items": [
+         "PPE, samples, line list"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "ok",
+        "t": "Not linked",
+        "items": [
+         "Treat as individual cases"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Linked or notifiable",
+        "items": [
+         "Infection control team",
+         "Notify authority"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "test",
+        "t": "Outbreak team",
+        "items": [
+         "Case definition, curve",
+         "Control measures"
+        ],
+        "s": "outbreaks"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e"
+       ]
+      ],
+      "cite": [
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Waiting for lab proof before isolation",
+      "Forgetting to record dates and contacts",
+      "Missing the report duty for notifiable disease"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "When two patients on a ward have the same unusual illness, **isolate first, investigate second**. {5}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "New cases per population at risk",
+        "Incidence proportion (risk)"
+       ],
+       [
+        "Existing cases at one time",
+        "Prevalence"
+       ],
+       [
+        "Prevalence relation",
+        "About incidence × duration"
+       ],
+       [
+        "Deaths among diagnosed cases",
+        "Case fatality"
+       ],
+       [
+        "Attack rate",
+        "Ill ÷ exposed in an outbreak"
+       ],
+       [
+        "Single sharp epidemic peak",
+        "Point-source outbreak"
+       ],
+       [
+        "Waves one incubation period apart",
+        "Propagated outbreak"
+       ],
+       [
+        "Case-control study measure",
+        "Odds ratio"
+       ],
+       [
+        "NNT",
+        "1 ÷ absolute risk reduction"
+       ],
+       [
+        "Herd-immunity threshold",
+        "1 − 1/R0"
+       ],
+       [
+        "Earlier detection with no mortality benefit",
+        "Lead-time bias"
+       ]
+      ],
+      "cite": [
+       3,
+       4,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "==Prevalence ≈ incidence × duration==; better survival raises prevalence {4}",
+      "Case fatality describes severity among cases; mortality rate is for the population",
+      "Cohort studies give risk ratios; case-control studies give odds ratios {8}",
+      "Single peak epidemic curve means point source; successive waves mean propagated spread {5}",
+      "Herd-immunity threshold is 1 − 1/R0 {14}",
+      "Screening trials need mortality endpoints because of lead-time and length-time bias and overdiagnosis {10}",
+      "Direct standardization uses a standard population; indirect gives the SMR",
+      "DALY = YLL + YLD {11}",
+      "Isolate and notify early in a suspected outbreak {5, 6}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Rothman KJ, Greenland S. Causation and causal inference in epidemiology. *Am J Public Health*. 2005;95(Suppl 1):S144–S150.",
+   "doi": "10.2105/AJPH.2004.059204",
+   "title": "Causation and causal inference",
+   "source": "Am J Public Health · 2005"
+  },
+  {
+   "text": "Hill AB. The environment and disease: association or causation? *Proc R Soc Med*. 1965;58(5):295–300.",
+   "doi": "10.1177/003591576505800503",
+   "title": "Environment and disease",
+   "source": "Proc R Soc Med · 1965"
+  },
+  {
+   "text": "Greenland S, Pearl J, Robins JM. Causal diagrams for epidemiologic research. *Epidemiology*. 1999;10(1):37–48.",
+   "doi": "10.1097/00001648-199901000-00008",
+   "title": "Causal diagrams",
+   "source": "Epidemiology · 1999"
+  },
+  {
+   "text": "Noordzij M, Dekker FW, Zoccali C, Jager KJ. Measures of disease frequency: prevalence and incidence. *Nephron Clin Pract*. 2010;115(1):c17–c20.",
+   "doi": "10.1159/000286345",
+   "title": "Prevalence and incidence",
+   "source": "Nephron Clin Pract · 2010"
+  },
+  {
+   "text": "Reingold AL. Outbreak investigations: a perspective. *Emerg Infect Dis*. 1998;4(1):21–27.",
+   "doi": "10.3201/eid0401.980104",
+   "title": "Outbreak investigations",
+   "source": "Emerg Infect Dis · 1998"
+  },
+  {
+   "text": "Groseclose SL, Buckeridge DL. Public health surveillance systems: recent advances in their use and evaluation. *Annu Rev Public Health*. 2017;38:57–79.",
+   "doi": "10.1146/annurev-publhealth-031816-044348",
+   "title": "Public health surveillance systems",
+   "source": "Annu Rev Public Health · 2017"
+  },
+  {
+   "text": "von Elm E, Altman DG, Egger M, Pocock SJ, Gøtzsche PC, Vandenbroucke JP. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies. *Lancet*. 2007;370(9596):1453–1457.",
+   "doi": "10.1016/S0140-6736(07)61602-X",
+   "title": "STROBE statement",
+   "source": "Lancet · 2007"
+  },
+  {
+   "text": "Tripepi G, Jager KJ, Dekker FW, Wanner C, Zoccali C. Measures of effect: relative risks, odds ratios, risk difference, and 'number needed to treat'. *Kidney Int*. 2007;72(7):789–791.",
+   "doi": "10.1038/sj.ki.5002432",
+   "title": "Measures of effect",
+   "source": "Kidney Int · 2007"
+  },
+  {
+   "text": "Andermann A, Blancquaert I, Beauchamp S, Déry V. Revisiting Wilson and Jungner in the genomic age: a review of screening criteria over the past 40 years. *Bull World Health Organ*. 2008;86(4):317–319.",
+   "doi": "10.2471/BLT.07.050112",
+   "title": "Wilson and Jungner revisited",
+   "source": "Bull World Health Organ · 2008"
+  },
+  {
+   "text": "Welch HG, Black WC. Overdiagnosis in cancer. *J Natl Cancer Inst*. 2010;102(9):605–613.",
+   "doi": "10.1093/jnci/djq099",
+   "title": "Overdiagnosis in cancer",
+   "source": "J Natl Cancer Inst · 2010"
+  },
+  {
+   "text": "GBD 2019 Diseases and Injuries Collaborators. Global burden of 369 diseases and injuries in 204 countries and territories, 1990–2019: a systematic analysis for the Global Burden of Disease Study 2019. *Lancet*. 2020;396(10258):1204–1222.",
+   "doi": "10.1016/S0140-6736(20)30925-9",
+   "title": "Global Burden of Disease 2019",
+   "source": "Lancet · 2020"
+  },
+  {
+   "text": "Delamater PL, Street EJ, Leslie TF, Yang YT, Jacobsen KH. Complexity of the basic reproduction number (R0). *Emerg Infect Dis*. 2019;25(1):1–4.",
+   "doi": "10.3201/eid2501.171901",
+   "title": "Complexity of R0",
+   "source": "Emerg Infect Dis · 2019"
+  },
+  {
+   "text": "Cori A, Ferguson NM, Fraser C, Cauchemez S. A new framework and software to estimate time-varying reproduction numbers during epidemics. *Am J Epidemiol*. 2013;178(9):1505–1512.",
+   "doi": "10.1093/aje/kwt133",
+   "title": "Time-varying reproduction number",
+   "source": "Am J Epidemiol · 2013"
+  },
+  {
+   "text": "Fine P, Eames K, Heymann DL. 'Herd immunity': a rough guide. *Clin Infect Dis*. 2011;52(7):911–916.",
+   "doi": "10.1093/cid/cir007",
+   "title": "Herd immunity rough guide",
+   "source": "Clin Infect Dis · 2011"
+  }
+ ],
+ "glossary": {
+  "interpreting medical evidence": [
+   "Interpreting medical evidence",
+   "Study design, bias, confounding, effect measures and critical appraisal.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "incidence": [
+   "Incidence",
+   "Number of new cases in a population at risk over a period of time.",
+   "Biostatistics and epidemiology › Epidemiology"
+  ],
+  "prevalence": [
+   "Prevalence",
+   "Proportion of a population with a disease at one time or over a period.",
+   "Biostatistics and epidemiology › Epidemiology"
+  ],
+  "relative risk": [
+   "Relative risk",
+   "Ratio of the risk of disease in exposed to the risk in unexposed people.",
+   "Biostatistics and epidemiology › Epidemiology"
+  ],
+  "odds ratio": [
+   "Odds ratio",
+   "Ratio of the odds of exposure in cases to that in controls; the measure of association in case-control studies.",
+   "Biostatistics and epidemiology › Epidemiology"
+  ],
+  "number needed to treat": [
+   "Number needed to treat",
+   "1 divided by the absolute risk reduction: patients treated to prevent one event.",
+   "Biostatistics and epidemiology › Epidemiology"
+  ],
+  "attack rate": [
+   "Attack rate",
+   "Proportion of exposed people who become ill during an outbreak.",
+   "Biostatistics and epidemiology › Epidemiology"
+  ],
+  "epidemic curve": [
+   "Epidemic curve",
+   "Histogram of cases by onset time that shows the pattern of an outbreak.",
+   "Biostatistics and epidemiology › Epidemiology"
+  ],
+  "basic reproduction number": [
+   "Basic reproduction number (R0)",
+   "Average number of secondary cases from one infectious case in a fully susceptible population.",
+   "Biostatistics and epidemiology › Epidemiology"
+  ],
+  "herd immunity": [
+   "Herd immunity",
+   "Indirect protection of susceptible people when enough others are immune.",
+   "Infectious diseases › Prevention"
+  ],
+  "lead-time bias": [
+   "Lead-time bias",
+   "Apparent longer survival from earlier diagnosis without a change in time of death.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "overdiagnosis": [
+   "Overdiagnosis",
+   "Detection of disease that would never have caused symptoms or death.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "surveillance": [
+   "Surveillance",
+   "Continuous collection and analysis of health data for public health action.",
+   "Biostatistics and epidemiology › Epidemiology"
+  ],
+  "daly": [
+   "DALY",
+   "Disability-adjusted life year: years of life lost plus years lived with disability.",
+   "Public health and health care systems › Health metrics"
+  ],
+  "standardized mortality ratio": [
+   "Standardized mortality ratio",
+   "Observed deaths divided by expected deaths, using indirect standardization.",
+   "Biostatistics and epidemiology › Epidemiology"
+  ],
+  "confounding": [
+   "Confounding",
+   "Distortion of an exposure-outcome association by a third variable related to both.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "case fatality": [
+   "Case fatality",
+   "Proportion of people with a disease who die from it.",
+   "Biostatistics and epidemiology › Epidemiology"
+  ],
+  "notifiable disease": [
+   "Notifiable disease",
+   "Disease that clinicians or laboratories must report to the health authority by law.",
+   "Public health and health care systems › Public health"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

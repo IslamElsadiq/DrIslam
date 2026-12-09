@@ -1,0 +1,1580 @@
+{
+ "title": "Thermodynamics",
+ "category": [
+  "Physics",
+  "General physics"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Thermodynamics is the physics of energy, heat and the behavior of gases. The body obeys it: every reaction, muscle contraction and breath either uses energy or releases heat, and the core temperature must be kept near 37 °C."
+    },
+    {
+     "p": "Heat moves by conduction, convection, radiation and evaporation. The hypothalamus compares core temperature with a set point and adjusts blood flow, sweating, shivering and brown fat heat production. In fever the set point is raised; in hyperthermia it is not, and heat production or lack of heat loss overwhelms control. {4, 6}"
+    },
+    {
+     "p": "When control fails the result is an emergency. Hypothermia is staged by clinical signs and rewarmed by stage, with ECMO for arrest. Heat stroke is cooled immediately, best by cold-water immersion. Malignant hyperthermia needs stopping the trigger and dantrolene. {1, 2, 4, 13}"
+    },
+    {
+     "p": "Gas laws and osmotic pressure complete the topic: Boyle and Henry laws explain barotrauma and decompression illness, and osmotic pressure explains tonicity and fluid shifts. {14}"
+    },
+    {
+     "mindmap": {
+      "root": "Thermodynamics",
+      "nodes": [
+       {
+        "t": "Laws and energy",
+        "s": "laws",
+        "c": [
+         "First and second laws",
+         "Free energy, ATP"
+        ]
+       },
+       {
+        "t": "Heat transfer",
+        "s": "heat",
+        "c": [
+         "Conduction, convection",
+         "Radiation, evaporation"
+        ]
+       },
+       {
+        "t": "Thermoregulation",
+        "s": "regulation",
+        "c": [
+         "Set point and brown fat",
+         "Fever vs hyperthermia"
+        ]
+       },
+       {
+        "t": "Hypothermia",
+        "s": "hypothermia",
+        "c": [
+         "Swiss stages",
+         "Rewarming, ECMO"
+        ]
+       },
+       {
+        "t": "Hyperthermia",
+        "s": "hyperthermia",
+        "c": [
+         "Heat stroke",
+         "Malignant hyperthermia"
+        ]
+       },
+       {
+        "t": "Gases and solutions",
+        "s": "gases",
+        "c": [
+         "Boyle, Dalton, Henry",
+         "Osmotic pressure"
+        ]
+       },
+       {
+        "t": "Clinical relevance",
+        "s": "clinical",
+        "c": [
+         "Perioperative warming",
+         "Post-arrest temperature"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "Cool or warm fast",
+         "Diving injuries"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**System:** the part of the universe under study (a cell, a patient, a lung)",
+      "**Heat (Q):** energy transferred because of a temperature difference",
+      "**Temperature:** average kinetic energy of molecules; measured in K or °C",
+      "**Internal energy (U):** total energy stored in a system",
+      "**Entropy (S):** a measure of disorder; heat spread over more states",
+      "**Enthalpy (H):** heat content at constant pressure",
+      "**Gibbs free energy (G):** energy available to do work; G = H − T × S",
+      "**Specific heat capacity:** heat needed to warm 1 kg by 1 K",
+      [
+       "Water: 4.18 kJ/kg/K, high, so the body buffers heat well"
+      ],
+      "**Latent heat of vaporization:** energy to turn liquid to vapor",
+      [
+       "Sweat evaporation removes about 2.4 kJ per g (about 0.58 kcal per mL)"
+      ],
+      "**Core temperature:** temperature of the brain, heart and viscera; normal about 36.5 to 37.5 °C",
+      "**Units:** 1 kcal = 4.184 kJ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "laws",
+   "title": "Laws of thermodynamics and energy in the body",
+   "blocks": [
+    {
+     "table": {
+      "title": "The laws",
+      "cols": [
+       "Statement",
+       "Medical example"
+      ],
+      "rows": [
+       {
+        "label": "Zeroth",
+        "cells": [
+         "Two systems each in equilibrium with a third are in equilibrium with each other",
+         "Thermometer reading equals the body temperature"
+        ]
+       },
+       {
+        "label": "First",
+        "cells": [
+         "Energy is conserved: ΔU = Q − W",
+         "Food energy becomes work and heat; metabolic rate sets heat production"
+        ]
+       },
+       {
+        "label": "Second",
+        "cells": [
+         "Entropy of an isolated system never decreases; heat flows from hot to cold",
+         "Muscle is only 20 to 25% efficient; the rest is heat"
+        ]
+       },
+       {
+        "label": "Third",
+        "cells": [
+         "Entropy approaches zero as temperature approaches absolute zero",
+         "Cryopreservation concepts"
+        ]
+       }
+      ],
+      "label": "Law"
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Life does not break the second law: cells keep order by releasing heat. Muscle turns only 20 to 25% of its energy into work; the rest is heat that helps keep the body at 37 °C."
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Metabolic heat"
+    },
+    {
+     "ul": [
+      "**Resting heat production** is roughly 60 to 100 W in adults",
+      "**Exercise** can raise heat production many-fold",
+      "**Shivering** raises production several-fold but costs energy",
+      "**Fever** raises oxygen use by roughly 10% per °C {6}"
+     ]
+    },
+    {
+     "h": "Free energy and chemical reactions"
+    },
+    {
+     "ul": [
+      "**ΔG = ΔH − T × ΔS**",
+      "**Spontaneous reaction:** ΔG below 0",
+      "**Equilibrium:** ΔG = 0",
+      "**ΔG = ΔG°' + R T ln Q**: depends on concentrations",
+      "**ATP hydrolysis:** ΔG°' about −30.5 kJ/mol; coupled to drive unfavorable reactions",
+      "**Enzymes** lower activation energy, not ΔG, and do not change equilibrium",
+      "**Q10:** rate of reactions rises about 2 to 3 times per 10 °C",
+      [
+       "Cooling slows metabolism; fever speeds it",
+       "Protective effect of hypothermia on the brain is partly this"
+      ],
+      "**Chemiosmosis:** electron transport builds a proton gradient; ATP synthase uses its energy {15}",
+      "**Uncoupling:** protons leak back and the gradient is released as heat",
+      [
+       "UCP1 in brown fat produces heat on purpose {16}",
+       "2,4-dinitrophenol and aspirin overdose cause uncoupling and hyperthermia"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heat",
+   "title": "Heat transfer",
+   "blocks": [
+    {
+     "table": {
+      "title": "Four routes of heat exchange",
+      "cols": [
+       "How it works",
+       "Clinical example"
+      ],
+      "rows": [
+       {
+        "label": "Conduction",
+        "cells": [
+         "Direct contact between objects",
+         "Cold water immersion; cold floor; cooling blankets"
+        ]
+       },
+       {
+        "label": "Convection",
+        "cells": [
+         "Moving air or water carries heat away",
+         "Wind chill; fans for cooling; forced-air warming"
+        ]
+       },
+       {
+        "label": "Radiation",
+        "cells": [
+         "Infrared exchange with surroundings",
+         "Main loss at rest; thermal blankets reduce it"
+        ]
+       },
+       {
+        "label": "Evaporation",
+        "cells": [
+         "Heat used to vaporize sweat",
+         "Only route left when the air is hotter than skin; humid air blocks it"
+        ]
+       }
+      ],
+      "label": "Route"
+     }
+    },
+    {
+     "ul": [
+      "**Water conducts heat far faster than air** (about 25-fold), so immersion cools or chills rapidly {3}",
+      "**Wet clothes and wind** speed loss",
+      "**Head, neck and torso** are the main areas to insulate",
+      "**Neonates, elderly, thin people** lose heat fastest (high surface area to volume ratio; see [[mathematics]])",
+      "**Skin blood flow** is the controlled variable: vasodilation moves heat to the surface, vasoconstriction keeps it in"
+     ]
+    },
+    {
+     "h": "Measuring temperature"
+    },
+    {
+     "ul": [
+      "**Core sites:** pulmonary artery, esophagus, bladder, rectum",
+      "**Rectal temperature:** preferred for heat stroke; lags changes",
+      "**Esophageal probe:** accurate core temperature in cardiac arrest or anesthesia",
+      "**Tympanic infrared:** convenient, but variable",
+      "**Oral and axillary:** lower than core; poor in hypothermia and heat illness",
+      "**Use a low-reading thermometer** if hypothermia is suspected"
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regulation",
+   "title": "Thermoregulation, fever and hyperthermia",
+   "blocks": [
+    {
+     "h": "Control system {6}"
+    },
+    {
+     "ul": [
+      "**Sensors:** skin and core thermoreceptors",
+      "**Integrator:** preoptic area of the anterior hypothalamus",
+      "**Set point:** about 37 °C",
+      "**Cold response**",
+      [
+       "Cutaneous vasoconstriction",
+       "Shivering",
+       "Non-shivering heat from brown fat",
+       "Behavior: clothing, shelter"
+      ],
+      "**Heat response**",
+      [
+       "Cutaneous vasodilation",
+       "Sweating (sympathetic cholinergic)",
+       "Behavior: shade, less clothing"
+      ],
+      "**Infants** rely on brown adipose tissue for heat {16}"
+     ]
+    },
+    {
+     "h": "Fever vs hyperthermia"
+    },
+    {
+     "table": {
+      "title": "Fever and hyperthermia compared",
+      "cols": [
+       "Fever",
+       "Hyperthermia"
+      ],
+      "rows": [
+       {
+        "label": "Set point",
+        "cells": [
+         "Raised",
+         "Normal"
+        ]
+       },
+       {
+        "label": "Mediators",
+        "cells": [
+         "Pyrogens → IL-1, IL-6, TNF → COX-2 → PGE2 in the hypothalamus",
+         "None; heat gain exceeds loss"
+        ]
+       },
+       {
+        "label": "Typical temperature",
+        "cells": [
+         "Usually under 41 °C",
+         "Can exceed 41 °C"
+        ]
+       },
+       {
+        "label": "Causes",
+        "cells": [
+         "Infection, inflammation, cancer, drugs",
+         "Heat stroke, malignant hyperthermia, neuroleptic malignant syndrome, serotonin syndrome, thyroid storm, sympathomimetics, anticholinergics, uncouplers"
+        ]
+       },
+       {
+        "label": "Response to antipyretics",
+        "cells": [
+         "Yes (COX inhibition lowers the set point)",
+         "No; needs physical cooling and treating the cause"
+        ]
+       }
+      ],
+      "label": "Feature",
+      "cite": [
+       6
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Fever is a regulated response**; it can enhance immune function {6}",
+      "**Treat fever for comfort or in people with limited reserve**, not to reach a number",
+      "**Hyperpyrexia (over 41 °C)** is an emergency whatever the cause"
+     ]
+    },
+    {
+     "flow": {
+      "title": "High core temperature",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Core temperature above 38 °C",
+        "k": "start"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Clues to hyperthermia?",
+        "k": "q",
+        "items": [
+         "Heat or exertion",
+         "Anesthetic or serotonergic drug",
+         "Rigidity, dry skin"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "t": "Hyperthermia emergency",
+        "k": "warn",
+        "items": [
+         "Cool actively now",
+         "Stop the trigger",
+         "Antipyretics do not work"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "t": "Probably fever",
+        "k": "q",
+        "items": [
+         "Infection, inflammation, drugs"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "t": "Look for source",
+        "k": "test",
+        "items": [
+         "Cultures, imaging, sepsis review"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "t": "Treat cause, antipyretic if needed",
+        "k": "tx",
+        "items": [
+         "Paracetamol for comfort"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "cite": [
+       4,
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "hypothermia",
+   "title": "Hypothermia",
+   "blocks": [
+    {
+     "h": "Definition and staging {1, 2}"
+    },
+    {
+     "ul": [
+      "**Definition:** core temperature below 35 °C",
+      "**Swiss staging** uses clinical signs because temperature is unreliable in the field"
+     ]
+    },
+    {
+     "table": {
+      "title": "Swiss staging of accidental hypothermia",
+      "cols": [
+       "Core temperature",
+       "Clinical picture",
+       "Priority"
+      ],
+      "rows": [
+       {
+        "label": "HT I (mild)",
+        "cells": [
+         "35 to 32 °C",
+         "Conscious, shivering",
+         "Warm drinks, insulation, active movement"
+        ]
+       },
+       {
+        "label": "HT II (moderate)",
+        "cells": [
+         "below 32 to 28 °C",
+         "Impaired consciousness, shivering stops",
+         "Horizontal, handle gently, active rewarming"
+        ]
+       },
+       {
+        "label": "HT III (severe)",
+        "cells": [
+         "below 28 to 24 °C",
+         "Unconscious, vital signs present",
+         "Airway, ECG, ECMO centre if unstable"
+        ]
+       },
+       {
+        "label": "HT IV (profound)",
+        "cells": [
+         "below 24 °C",
+         "No vital signs",
+         "CPR, ECMO or bypass rewarming"
+        ]
+       }
+      ],
+      "label": "Stage",
+      "cite": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "calc": {
+      "title": "Swiss stage of accidental hypothermia",
+      "items": [
+       {
+        "t": "Clinical state",
+        "opts": [
+         [
+          "Conscious and shivering",
+          1
+         ],
+         [
+          "Impaired consciousness, not shivering",
+          2
+         ],
+         [
+          "Unconscious, vital signs present",
+          3
+         ],
+         [
+          "No vital signs",
+          4
+         ]
+        ]
+       }
+      ],
+      "bands": [
+       {
+        "max": 1,
+        "t": "HT I: mild",
+        "d": "About 35 to 32 °C. Insulate, give warm sweet drinks and let the patient move if conscious."
+       },
+       {
+        "min": 2,
+        "max": 2,
+        "t": "HT II: moderate",
+        "d": "About 32 to 28 °C. Handle gently, keep horizontal, start active external rewarming, monitor the ECG."
+       },
+       {
+        "min": 3,
+        "max": 3,
+        "t": "HT III: severe",
+        "d": "About 28 to 24 °C. Secure airway, continuous ECG, transfer to an ECMO-capable centre if unstable."
+       },
+       {
+        "min": 4,
+        "t": "HT IV: profound",
+        "d": "Below about 24 °C. Start CPR and move to a centre that can rewarm with ECMO or bypass."
+       }
+      ],
+      "cite": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "h": "Pathophysiology"
+    },
+    {
+     "ul": [
+      "**Heat loss exceeds production** and compensation fails",
+      "**Enzymes slow** (Q10) and oxygen demand falls",
+      "**Cardiovascular**",
+      [
+       "Bradycardia, atrial fibrillation",
+       "Osborn (J) waves, long PR, QRS and QT",
+       "VF risk rises sharply below about 28 to 30 °C"
+      ],
+      "**Neurological:** confusion, ataxia, then coma; apparent death can be reversible",
+      "**Cold diuresis** and hypovolemia from vasoconstriction",
+      "**Coagulopathy:** lab clotting tests run at 37 °C can look normal",
+      "**Hyperglycemia** and insulin resistance",
+      "**Oxygen dissociation curve shifts left**, so tissue oxygen release falls"
+     ]
+    },
+    {
+     "h": "Treatment {2, 3}"
+    },
+    {
+     "ul": [
+      "**Handle gently** and keep horizontal to limit arrhythmia and rescue collapse",
+      "**Remove wet clothing**, insulate and add a vapor barrier",
+      "**Rewarming**",
+      [
+       "Passive: mild cases, a dry warm room",
+       "Active external: forced-air blankets, heated pads",
+       "Active internal: warmed IV fluids (about 38 to 42 °C), warm humidified oxygen",
+       "ECMO or cardiopulmonary bypass: unstable or arrested patients"
+      ],
+      "**Monitor:** ECG, core temperature, potassium, glucose, lactate",
+      "**Cardiac arrest at core below 30 °C**",
+      [
+       "Continue CPR and use ECMO if available",
+       "Limit shocks (up to three) and withhold adrenaline until warmer per guideline",
+       "Avalanche victims: potassium above 12 mmol/L predicts futility {2}"
+      ],
+      "**Frostbite and afterdrop:** rewarm the core first; frostbite needs a specialist plan"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Accidental hypothermia by stage",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Core temperature below 35 °C",
+        "k": "start"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Vital signs present?",
+        "k": "q"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "t": "HT IV: cardiac arrest",
+        "k": "warn",
+        "items": [
+         "CPR, limited drugs and shocks",
+         "ECMO or bypass rewarming"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "t": "Conscious and shivering?",
+        "k": "q"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "t": "HT I: mild",
+        "k": "tx",
+        "items": [
+         "Insulate, warm drinks",
+         "Passive rewarming"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "t": "HT II or III",
+        "k": "tx",
+        "items": [
+         "Gentle handling, ECG",
+         "Active external and internal rewarming",
+         "ECMO if unstable"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No pulse"
+       ],
+       [
+        "b",
+        "d",
+        "Pulse"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "cite": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A hiker is found in snow, core temperature 26 °C, unresponsive, no breathing and no pulse, asystole on the monitor. What is the best management?",
+      "options": [
+       "Start CPR and transfer to a centre capable of ECMO rewarming",
+       "Declare death at the scene",
+       "Give adrenaline 1 mg every 3 to 5 minutes and defibrillate repeatedly",
+       "Wait and start CPR when the patient reaches 35 °C",
+       "Give calcium and sodium bicarbonate immediately"
+      ],
+      "a": 0,
+      "why": "Profound hypothermic arrest can be reversible; resuscitation continues until the patient is warm, ideally with ECMO. Drugs and repeated shocks are limited when the core is below about 30 °C.",
+      "cite": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "hyperthermia",
+   "title": "Hyperthermia and heat illness",
+   "blocks": [
+    {
+     "h": "Heat stroke {4, 5}"
+    },
+    {
+     "ul": [
+      "**Definition:** core temperature above about 40 °C with central nervous system dysfunction",
+      "**Types**",
+      [
+       "Exertional: young, fit, hot and humid conditions",
+       "Classic: older or ill people during heat waves"
+      ],
+      "**Features**",
+      [
+       "Confusion, seizures, coma",
+       "Hot skin (sweating may persist in exertional stroke)",
+       "Tachycardia, hypotension",
+       "Rhabdomyolysis, acute kidney injury, liver injury, DIC"
+      ],
+      "**Treatment**",
+      [
+       "Cool first, transport second",
+       "Cold-water immersion is the most effective",
+       "Alternative: ice packs at neck, axillae and groin plus fans and water mist",
+       "Chilled IV fluids; stop active cooling near 38 to 39 °C",
+       "Benzodiazepines for shivering or seizures",
+       "Antipyretics and dantrolene are not effective"
+      ]
+     ]
+    },
+    {
+     "h": "Malignant hyperthermia {13}"
+    },
+    {
+     "ul": [
+      "**Cause:** inherited ryanodine receptor (RYR1) defect; uncontrolled calcium release in skeletal muscle",
+      "**Triggers:** volatile anesthetics and succinylcholine",
+      "**Early signs**",
+      [
+       "Rising end-tidal CO2 despite more ventilation",
+       "Tachycardia",
+       "Masseter spasm or generalized rigidity"
+      ],
+      "**Late signs**",
+      [
+       "Hyperthermia",
+       "Acidosis and hyperkalemia",
+       "Rhabdomyolysis, dark urine"
+      ],
+      "**Treatment**",
+      [
+       "Stop triggering agents, call for help and the MH hotline",
+       "Hyperventilate with 100% oxygen at high flow",
+       "Dantrolene IV, typically 2.5 mg/kg, repeated until signs settle (per local protocol)",
+       "Active cooling, treat hyperkalemia and acidosis",
+       "Monitor for recurrence in ICU"
+      ]
+     ]
+    },
+    {
+     "h": "Other causes of drug-related hyperthermia"
+    },
+    {
+     "ul": [
+      "**Neuroleptic malignant syndrome:** antipsychotic, rigidity, slow onset",
+      "**Serotonin syndrome:** clonus, hyperreflexia, agitation",
+      "**Anticholinergic toxicity:** dry skin, mydriasis",
+      "**Sympathomimetics, MDMA, cocaine:** agitation",
+      "**Salicylate toxicity and uncouplers**",
+      "**Thyroid storm**"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "During general anesthesia with sevoflurane and succinylcholine, the end-tidal CO2 climbs steadily, heart rate rises and the jaw is rigid. What is the best next step?",
+      "options": [
+       "Stop the volatile agent and give IV dantrolene",
+       "Give paracetamol rectally",
+       "Deepen anesthesia with more sevoflurane",
+       "Give more succinylcholine to relax the jaw",
+       "Wait for the temperature to rise before acting"
+      ],
+      "a": 0,
+      "why": "This is malignant hyperthermia: early rise in end-tidal CO2 is the key sign. Stop triggers, hyperventilate and give dantrolene; fever is a late sign and antipyretics do not work.",
+      "cite": [
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "gases",
+   "title": "Gas laws, diving and osmotic pressure",
+   "blocks": [
+    {
+     "h": "Gas laws {14}"
+    },
+    {
+     "table": {
+      "title": "Gas laws in medicine",
+      "cols": [
+       "Statement",
+       "Clinical example"
+      ],
+      "rows": [
+       {
+        "label": "Boyle",
+        "cells": [
+         "P × V constant at fixed temperature",
+         "Gas expands as ambient pressure falls: pneumothorax in flight, barotrauma on ascent"
+        ]
+       },
+       {
+        "label": "Charles",
+        "cells": [
+         "V proportional to T at fixed pressure",
+         "Warmed inspired gas expands"
+        ]
+       },
+       {
+        "label": "Gay-Lussac",
+        "cells": [
+         "P proportional to T at fixed volume",
+         "Cylinder pressure rises with heat"
+        ]
+       },
+       {
+        "label": "Dalton",
+        "cells": [
+         "Total pressure is the sum of partial pressures",
+         "Altitude lowers PO2 because total pressure falls"
+        ]
+       },
+       {
+        "label": "Henry",
+        "cells": [
+         "Dissolved gas ∝ partial pressure",
+         "Nitrogen dissolves at depth; bubbles on fast ascent; hyperbaric oxygen"
+        ]
+       }
+      ],
+      "label": "Law"
+     }
+    },
+    {
+     "ul": [
+      "**Ideal gas:** P V = n R T",
+      "**Decompression illness**",
+      [
+       "Bubbles form when ambient pressure falls too quickly",
+       "Arterial gas embolism from lung barotrauma on ascent (breath-holding)",
+       "Decompression sickness: joint pain, skin, neurological and cardiorespiratory symptoms",
+       "Treatment: 100% oxygen and recompression per hyperbaric service {14}"
+      ],
+      "**Nitrous oxide** expands closed gas spaces (pneumothorax, bowel obstruction, middle ear)"
+     ]
+    },
+    {
+     "h": "Osmosis and diffusion"
+    },
+    {
+     "ul": [
+      "**Osmotic pressure:** π = i × M × R × T",
+      [
+       "1 mOsm/L at body temperature gives about 19 mmHg"
+      ],
+      "**Plasma osmolality** is about 275 to 295 mOsm/kg",
+      "**Tonicity** counts only solutes that cannot cross the membrane (sodium, glucose, mannitol), not urea",
+      "**Rapid change in plasma tonicity moves water in or out of brain cells**",
+      [
+       "Rapid correction of chronic hyponatremia risks osmotic demyelination; correct per local protocol"
+      ],
+      "**Fick law of diffusion:** flux rises with area and concentration difference, falls with thickness",
+      [
+       "CO2 diffuses about 20 times faster than O2 because it is more soluble",
+       "Thick or reduced alveolar membrane lowers gas transfer (low DLCO)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical relevance",
+   "blocks": [
+    {
+     "table": {
+      "title": "Where thermodynamics decides care",
+      "cols": [
+       "Principle",
+       "Practice"
+      ],
+      "rows": [
+       {
+        "group": "Temperature management"
+       },
+       {
+        "label": "Perioperative hypothermia",
+        "cells": [
+         "Heat redistributes from core to periphery after induction",
+         "Pre-warm and use forced-air warming; hypothermia raised wound infection and prolonged stay {7, 8}"
+        ]
+       },
+       {
+        "label": "Cardiac arrest, comatose after ROSC",
+        "cells": [
+         "Cooling slows metabolism",
+         "Targeted temperature management between 32 and 36 °C for at least 24 hours {16}"
+        ]
+       },
+       {
+        "label": "Neonate",
+        "cells": [
+         "Large surface to mass, brown fat",
+         "Skin-to-skin contact, hats and warm environments"
+        ]
+       },
+       {
+        "group": "Gas and fluid"
+       },
+       {
+        "label": "Diving, flying, hyperbaric medicine",
+        "cells": [
+         "Boyle and Henry laws",
+         "Barotrauma, decompression illness, oxygen therapy {14}"
+        ]
+       },
+       {
+        "label": "Hyponatremia and hypernatremia",
+        "cells": [
+         "Osmotic pressure",
+         "Fluid shifts; avoid rapid change"
+        ]
+       },
+       {
+        "group": "Energy"
+       },
+       {
+        "label": "Uncouplers and thyroid excess",
+        "cells": [
+         "Heat from ATP synthesis bypass",
+         "Hyperthermia, weight loss"
+        ]
+       },
+       {
+        "label": "Brown adipose tissue",
+        "cells": [
+         "UCP1 heat production",
+         "Cold exposure activates it in adults {15, 16}"
+        ]
+       }
+      ],
+      "label": "Situation"
+     }
+    },
+    {
+     "h": "Key trials of temperature after cardiac arrest"
+    },
+    {
+     "ul": [
+      "**HACA and Bernard 2002:** cooling to 32 to 34 °C improved neurological outcome after out-of-hospital arrest with shockable rhythm {11, 12}",
+      "**TTM 2013:** 33 °C versus 36 °C: no difference in mortality or neurological outcome {9}",
+      "**TTM2 2021:** hypothermia at 33 °C versus normothermia with early fever treatment: no difference in 6-month mortality {10}",
+      "**AHA 2020:** choose a constant temperature between 32 and 36 °C for at least 24 hours in comatose adults, and prevent fever {16}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Cooling is for comatose survivors after arrest. Preventing fever matters; the exact target within 32 to 36 °C is less critical. {9, 10, 16}"
+     },
+     "lv": [
+      "res",
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Core temperature below 32 °C or above 40 °C",
+      "Altered consciousness in a hot or cold setting",
+      "Rigidity during anesthesia or after antipsychotic use",
+      "Rising end-tidal CO2 under anesthesia",
+      "Joint pain, weakness or confusion after a dive"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "**Airway, breathing, circulation** and monitors",
+      "**Measure core temperature** (rectal or esophageal); do not rely on oral or tympanic",
+      "Check glucose, venous gas, potassium, creatinine, CK, lactate, coagulation",
+      "**12-lead ECG:** Osborn waves, arrhythmia",
+      "Start cooling or rewarming at once; call senior and ICU"
+     ]
+    },
+    {
+     "h": "Immediate treatment"
+    },
+    {
+     "ul": [
+      "**Heat stroke:** cold-water immersion or ice packs plus fans; stop near 38 to 39 °C {4, 5}",
+      "**Malignant hyperthermia:** stop trigger, dantrolene, hyperventilate, cool {13}",
+      "**Hypothermia:** gentle handling; stage-based rewarming; ECMO for arrest {2, 3}",
+      "**Decompression illness:** 100% oxygen, lie flat, call the hyperbaric service {14}",
+      "**Cardiac arrest:** follow guidelines; temperature modifies shocks and drugs {2, 16}"
+     ]
+    },
+    {
+     "h": "ICU-level management"
+    },
+    {
+     "ul": [
+      "**Temperature-controlled devices** (surface or intravascular) for targeted temperature management",
+      "**Treat complications:** rhabdomyolysis, acute kidney injury, DIC, hyperkalemia",
+      "**Sedation and paralysis** may be needed to suppress shivering",
+      "**Avoid overshoot:** stop active cooling near target, rewarm slowly"
+     ]
+    },
+    {
+     "h": "Common pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Using antipyretics for hyperthermia",
+      "Using a low-reading thermometer or oral probe in hypothermia",
+      "Stopping CPR in a cold patient before rewarming",
+      "Rough handling of a cold patient (VF)",
+      "Missing infection or sepsis behind a fever",
+      "Delaying dantrolene while waiting for temperature to climb"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Heat stroke",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Hot, confused or collapsed",
+        "k": "start"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Rectal temperature",
+        "k": "test"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "t": "Above 40 °C with CNS signs?",
+        "k": "q"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "t": "Heat stroke",
+        "k": "warn",
+        "items": [
+         "Cool at once",
+         "Cold-water immersion"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "t": "Other cause",
+        "k": "ok",
+        "items": [
+         "Infection, drugs, metabolic"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "t": "Support and monitor",
+        "k": "tx",
+        "items": [
+         "Stop cooling near 38 to 39 °C",
+         "Fluids, treat complications"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f"
+       ]
+      ],
+      "cite": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A marathon runner collapses and is confused with a rectal temperature of 41.5 °C. Which is the most effective immediate treatment?",
+      "options": [
+       "Cold-water immersion",
+       "Oral paracetamol",
+       "IV dantrolene",
+       "Wrapping in blankets",
+       "Intravenous normal saline alone at room temperature"
+      ],
+      "a": 0,
+      "why": "Exertional heat stroke is treated by rapid cooling; immersion is the most effective method. Antipyretics and dantrolene do not lower temperature in heat stroke.",
+      "cite": [
+       4,
+       5
+      ]
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Cool first and transport second for heat stroke; rewarm gently for hypothermia. A cold patient is not dead until warm and dead, with exceptions such as obvious lethal injury or potassium above 12 mmol/L in avalanche burial. {2}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced notes and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "**Cold-water immersion vs other cooling methods** is chosen on availability; time to cooling matters most {4, 5}",
+      "**Swiss staging** is a field tool; measured temperature does not always match the stage {2}",
+      "**Rewarming rate** has no proven optimum; unstable patients need ECMO or bypass {2, 3}",
+      "**Fever treatment in sepsis:** antipyretics lower temperature but have not been shown to improve survival {6}",
+      "**Targeted temperature management:** the benefit of cooling below 36 °C is now uncertain; fever prevention remains standard {9, 10}",
+      "**Perioperative warming:** current practice keeps core temperature at or above 36 °C {7}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Marathon runner confused, rectal 41.5 °C",
+        "Heat stroke: cold-water immersion"
+       ],
+       [
+        "Rising end-tidal CO2 and jaw rigidity under anesthesia",
+        "Malignant hyperthermia: stop agent, dantrolene"
+       ],
+       [
+        "Hiker, 26 °C, no pulse",
+        "CPR and ECMO rewarming"
+       ],
+       [
+        "Osborn waves on ECG",
+        "Hypothermia"
+       ],
+       [
+        "Hot, rigid, on haloperidol for days",
+        "Neuroleptic malignant syndrome"
+       ],
+       [
+        "Clonus and hyperreflexia after SSRI plus linezolid",
+        "Serotonin syndrome"
+       ],
+       [
+        "Fever responds to paracetamol",
+        "Raised set point; hyperthermia does not respond"
+       ],
+       [
+        "Joint pain after diving",
+        "Decompression sickness: oxygen and recompression"
+       ],
+       [
+        "Pneumothorax and flying",
+        "Boyle law: gas expands as pressure falls"
+       ],
+       [
+        "ATP hydrolysis",
+        "ΔG°' about −30.5 kJ/mol; couples to reactions"
+       ],
+       [
+        "Aspirin overdose with high temperature",
+        "Uncoupling of oxidative phosphorylation"
+       ],
+       [
+        "Plasma osmolality",
+        "About 275 to 295 mOsm/kg"
+       ],
+       [
+        "Comatose after cardiac arrest",
+        "Targeted temperature management at 32 to 36 °C and fever prevention"
+       ]
+      ],
+      "cite": [
+       2,
+       4,
+       13,
+       14,
+       16
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^Fever = raised set point (PGE2); hyperthermia = normal set point^^ {6}",
+      "^^Antipyretics work in fever, not in heat stroke or malignant hyperthermia^^",
+      "^^Swiss stages I to IV by clinical signs^^ {2}",
+      "^^Hypothermia: Osborn waves, VF risk, handle gently, ECMO for arrest^^ {1, 2}",
+      "^^Heat stroke: cool first; cold-water immersion best^^ {4}",
+      "^^Malignant hyperthermia: RYR1; volatile agents and succinylcholine; dantrolene^^ {13}",
+      "^^Henry law explains decompression sickness; Boyle law explains barotrauma^^ {14}",
+      "^^Chemiosmosis and uncoupling (UCP1, DNP) link ATP synthesis to heat^^ {15, 16}",
+      "^^Perioperative hypothermia raises infection risk^^ {8}",
+      "^^TTM trials: 33 °C not better than 36 °C or fever control^^ {9, 10}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Brown DJA, Brugger H, Boyd J, Paal P. Accidental hypothermia. *N Engl J Med*. 2012;367:1930-1938.",
+   "doi": "10.1056/NEJMra1114208",
+   "title": "Accidental hypothermia",
+   "source": "NEJM · 2012"
+  },
+  {
+   "text": "Paal P, Pasquier M, Darocha T, et al. Accidental hypothermia: 2021 update. *Int J Environ Res Public Health*. 2022;19:501.",
+   "doi": "10.3390/ijerph19010501",
+   "title": "Accidental hypothermia 2021 update",
+   "source": "IJERPH · 2022"
+  },
+  {
+   "text": "Dow J, Giesbrecht GG, Danzl DF, et al. Wilderness Medical Society clinical practice guidelines for the out-of-hospital evaluation and treatment of accidental hypothermia: 2019 update. *Wilderness Environ Med*. 2019;30(4S):S47-S69.",
+   "doi": "10.1016/j.wem.2019.10.002",
+   "title": "WMS hypothermia guideline 2019",
+   "source": "Wilderness Environ Med · 2019"
+  },
+  {
+   "text": "Epstein Y, Yanovich R. Heatstroke. *N Engl J Med*. 2019;380:2449-2459.",
+   "doi": "10.1056/NEJMra1810762",
+   "title": "Heatstroke",
+   "source": "NEJM · 2019"
+  },
+  {
+   "text": "Bouchama A, Abuyassin B, Lehe C, et al. Classic and exertional heatstroke. *Nat Rev Dis Primers*. 2022;8:8.",
+   "doi": "10.1038/s41572-021-00334-6",
+   "title": "Classic and exertional heatstroke",
+   "source": "Nat Rev Dis Primers · 2022"
+  },
+  {
+   "text": "Walter EJ, Hanna-Jumma S, Carraretto M, Forni L. The pathophysiological basis and consequences of fever. *Crit Care*. 2016;20:200.",
+   "doi": "10.1186/s13054-016-1375-5",
+   "title": "Fever pathophysiology",
+   "source": "Crit Care · 2016"
+  },
+  {
+   "text": "Sessler DI. Perioperative thermoregulation and heat balance. *Lancet*. 2016;387:2655-2664.",
+   "doi": "10.1016/S0140-6736(15)00981-2",
+   "title": "Perioperative thermoregulation",
+   "source": "Lancet · 2016"
+  },
+  {
+   "text": "Kurz A, Sessler DI, Lenhardt R. Perioperative normothermia to reduce the incidence of surgical-wound infection and shorten hospitalization. *N Engl J Med*. 1996;334:1209-1216.",
+   "doi": "10.1056/NEJM199605093341901",
+   "title": "Perioperative normothermia",
+   "source": "NEJM · 1996"
+  },
+  {
+   "text": "Nielsen N, Wetterslev J, Cronberg T, et al. Targeted temperature management at 33 °C versus 36 °C after cardiac arrest. *N Engl J Med*. 2013;369:2197-2206.",
+   "doi": "10.1056/NEJMoa1310519",
+   "title": "TTM 33 vs 36 °C",
+   "source": "NEJM · 2013"
+  },
+  {
+   "text": "Dankiewicz J, Cronberg T, Lilja G, et al. Hypothermia versus normothermia after out-of-hospital cardiac arrest. *N Engl J Med*. 2021;384:2283-2294.",
+   "doi": "10.1056/NEJMoa2100591",
+   "title": "TTM2 trial",
+   "source": "NEJM · 2021"
+  },
+  {
+   "text": "Hypothermia after Cardiac Arrest Study Group. Mild therapeutic hypothermia to improve the neurologic outcome after cardiac arrest. *N Engl J Med*. 2002;346:549-556.",
+   "doi": "10.1056/NEJMoa012689",
+   "title": "HACA trial",
+   "source": "NEJM · 2002"
+  },
+  {
+   "text": "Bernard SA, Gray TW, Buist MD, et al. Treatment of comatose survivors of out-of-hospital cardiac arrest with induced hypothermia. *N Engl J Med*. 2002;346:557-563.",
+   "doi": "10.1056/NEJMoa003289",
+   "title": "Induced hypothermia after arrest",
+   "source": "NEJM · 2002"
+  },
+  {
+   "text": "Rosenberg H, Pollock N, Schiemann A, Bulger T, Stowell K. Malignant hyperthermia: a review. *Orphanet J Rare Dis*. 2015;10:93.",
+   "doi": "10.1186/s13023-015-0310-1",
+   "title": "Malignant hyperthermia review",
+   "source": "Orphanet J Rare Dis · 2015"
+  },
+  {
+   "text": "Vann RD, Butler FK, Mitchell SJ, Moon RE. Decompression illness. *Lancet*. 2011;377:153-164.",
+   "doi": "10.1016/S0140-6736(10)61085-9",
+   "title": "Decompression illness",
+   "source": "Lancet · 2011"
+  },
+  {
+   "text": "Mitchell P. Coupling of phosphorylation to electron and hydrogen transfer by a chemi-osmotic type of mechanism. *Nature*. 1961;191:144-148.",
+   "doi": "10.1038/191144a0",
+   "title": "Chemiosmotic coupling",
+   "source": "Nature · 1961"
+  },
+  {
+   "text": "Cypess AM, Lehman S, Williams G, et al. Identification and importance of brown adipose tissue in adult humans. *N Engl J Med*. 2009;360:1509-1517.",
+   "doi": "10.1056/NEJMoa0810780",
+   "title": "Brown adipose tissue in adults",
+   "source": "NEJM · 2009"
+  },
+  {
+   "text": "Panchal AR, Bartos JA, Cabanas JG, et al. Part 3: adult basic and advanced life support: 2020 American Heart Association guidelines for cardiopulmonary resuscitation and emergency cardiovascular care. *Circulation*. 2020;142(16 Suppl 2):S366-S468.",
+   "doi": "10.1161/CIR.0000000000000916",
+   "title": "2020 AHA adult life support guideline",
+   "source": "Circulation · 2020"
+  }
+ ],
+ "glossary": {
+  "mathematics": [
+   "Mathematics",
+   "Logarithms, exponentials and probability used in medicine.",
+   "Physics › General physics"
+  ],
+  "hypothermia": [
+   "Hypothermia",
+   "Core temperature below 35 °C; staged by clinical signs and rewarmed by stage.",
+   "Emergency medicine › Environmental"
+  ],
+  "heat stroke": [
+   "Heat stroke",
+   "Core temperature above about 40 °C with central nervous system dysfunction; cooled immediately.",
+   "Emergency medicine › Environmental"
+  ],
+  "malignant hyperthermia": [
+   "Malignant hyperthermia",
+   "Inherited reaction to volatile anesthetics or succinylcholine with hypermetabolism; treated with dantrolene.",
+   "Anesthesiology › Complications"
+  ],
+  "fever": [
+   "Fever",
+   "Raised hypothalamic set point driven by pyrogens and prostaglandin E2.",
+   "Internal medicine › Infectious disease"
+  ],
+  "osborn wave": [
+   "Osborn wave",
+   "Positive deflection at the QRS-ST junction (J wave), characteristic of hypothermia.",
+   "Cardiology › ECG"
+  ],
+  "brown adipose tissue": [
+   "Brown adipose tissue",
+   "Fat rich in mitochondria and UCP1 that produces heat; important in infants.",
+   "Biochemistry › Metabolism"
+  ],
+  "uncoupling protein 1": [
+   "Uncoupling protein 1",
+   "Brown-fat protein that lets protons leak across the inner mitochondrial membrane, releasing heat.",
+   "Biochemistry › Metabolism"
+  ],
+  "gibbs free energy": [
+   "Gibbs free energy",
+   "Energy available for work, G = H − T × S; a reaction is spontaneous if ΔG is negative.",
+   "Biochemistry › Bioenergetics"
+  ],
+  "entropy": [
+   "Entropy",
+   "A measure of disorder; total entropy of the universe rises in every real process.",
+   "Physics › General physics"
+  ],
+  "boyle law": [
+   "Boyle law",
+   "At constant temperature, gas pressure times volume is constant.",
+   "Physics › General physics"
+  ],
+  "henry law": [
+   "Henry law",
+   "The amount of gas dissolved in a liquid is proportional to its partial pressure.",
+   "Physics › General physics"
+  ],
+  "dalton law": [
+   "Dalton law",
+   "Total gas pressure is the sum of the partial pressures of each gas.",
+   "Physics › General physics"
+  ],
+  "decompression sickness": [
+   "Decompression sickness",
+   "Bubble formation after rapid fall in ambient pressure; treated with oxygen and recompression.",
+   "Emergency medicine › Environmental"
+  ],
+  "osmolality": [
+   "Osmolality",
+   "Concentration of osmotically active particles per kg of water.",
+   "Nephrology › Fluids and electrolytes"
+  ],
+  "tonicity": [
+   "Tonicity",
+   "Effective osmolality: solutes that cannot freely cross the cell membrane and move water.",
+   "Nephrology › Fluids and electrolytes"
+  ],
+  "rhabdomyolysis": [
+   "Rhabdomyolysis",
+   "Muscle breakdown releasing CK, myoglobin and potassium; can cause kidney injury.",
+   "Nephrology › Acute kidney injury"
+  ],
+  "ecmo": [
+   "ECMO",
+   "Extracorporeal membrane oxygenation; also used to rewarm profound hypothermic arrest.",
+   "Critical care › Devices"
+  ],
+  "neuroleptic malignant syndrome": [
+   "Neuroleptic malignant syndrome",
+   "Rare reaction to dopamine antagonists with rigidity, fever and autonomic instability.",
+   "Psychiatry › Adverse effects"
+  ],
+  "serotonin syndrome": [
+   "Serotonin syndrome",
+   "Excess serotonergic activity with clonus, hyperreflexia, agitation and hyperthermia.",
+   "Psychiatry › Adverse effects"
+  ],
+  "ryanodine receptor": [
+   "Ryanodine receptor",
+   "Sarcoplasmic reticulum calcium release channel; RYR1 defects cause malignant hyperthermia.",
+   "Physiology › Muscle"
+  ],
+  "pneumothorax": [
+   "Pneumothorax",
+   "Air in the pleural space; gas expands with falling ambient pressure.",
+   "Pulmonology › Pleural disease"
+  ],
+  "hyponatremia": [
+   "Hyponatremia",
+   "Low serum sodium; overly rapid correction risks osmotic demyelination.",
+   "Nephrology › Fluids and electrolytes"
+  ],
+  "cardiac arrest": [
+   "Cardiac arrest",
+   "Sudden loss of cardiac output; see [[cardiopulmonary resuscitation]].",
+   "Cardiology › Resuscitation"
+  ],
+  "cardiopulmonary resuscitation": [
+   "Cardiopulmonary resuscitation",
+   "Chest compressions, ventilation and defibrillation to restore circulation.",
+   "Cardiology › Resuscitation"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "heat",
+  "gas laws",
+  "hypothermia physics",
+  "fever physics",
+  "entropy",
+  "free energy"
+ ]
+}

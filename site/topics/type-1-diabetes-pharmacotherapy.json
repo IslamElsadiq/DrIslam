@@ -1,0 +1,1452 @@
+{
+ "title": "Type 1 diabetes pharmacotherapy",
+ "category": [
+  "Pharmacy",
+  "Endocrine pharmacotherapy"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Type 1 diabetes (T1D) is an absolute insulin deficiency, so every patient needs insulin for life. The drug plan copies normal physiology: a steady background (basal) dose plus mealtime (bolus) doses and corrections. {1, 10}"
+    },
+    {
+     "p": "Treatment is built on glucose data. ==Continuous glucose monitoring (CGM)== and, where possible, ==automated insulin delivery (AID)== lift time in range and cut hypoglycemia. {3, 11, 12, 19}"
+    },
+    {
+     "p": "The biggest daily risk is hypoglycemia; the biggest emergency is diabetic ketoacidosis (DKA). Insulin must never be stopped, even when the patient is ill or not eating. {2, 18}"
+    },
+    {
+     "p": "The pharmacist's role: choose and verify insulin products and doses, teach injection, carb counting and sick-day rules, prescribe glucagon, and spot dangerous add-ons such as SGLT2 inhibitors. For the disease see [[diabetes mellitus|diabetes mellitus]] and [[insulin|insulin]]; for T2D see [[type 2 diabetes pharmacotherapy|type 2 diabetes pharmacotherapy]]."
+    },
+    {
+     "mindmap": {
+      "root": "T1D pharmacotherapy",
+      "nodes": [
+       {
+        "t": "Pathophysiology",
+        "s": "pathophysiology",
+        "c": [
+         "Autoimmune beta-cell loss",
+         "Absolute insulin need"
+        ]
+       },
+       {
+        "t": "Goals",
+        "s": "goals",
+        "c": [
+         "A1C and time in range",
+         "Avoid hypoglycemia"
+        ]
+       },
+       {
+        "t": "Algorithm",
+        "s": "algorithm",
+        "c": [
+         "Basal-bolus, pump, AID",
+         "Adjust by CGM data"
+        ]
+       },
+       {
+        "t": "Drug choice",
+        "s": "choice",
+        "c": [
+         "Insulin types",
+         "Adjuncts, teplizumab"
+        ]
+       },
+       {
+        "t": "Dosing",
+        "s": "dosing",
+        "c": [
+         "Start dose, ratios",
+         "Worked calculations"
+        ]
+       },
+       {
+        "t": "Monitoring",
+        "s": "monitoring",
+        "c": [
+         "CGM metrics, A1C",
+         "Ketones, screening"
+        ]
+       },
+       {
+        "t": "Counselling",
+        "s": "counselling",
+        "c": [
+         "Injection, storage",
+         "Sick days, exercise"
+        ]
+       },
+       {
+        "t": "Special groups",
+        "s": "special",
+        "c": [
+         "Children, pregnancy",
+         "Older adults, CKD"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Hypoglycemia",
+         "DKA"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "DCCT, EDIC",
+         "AID and CGM trials"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pathophysiology",
+   "title": "Pathophysiology that drives drug choice",
+   "blocks": [
+    {
+     "ul": [
+      "**Cause:** autoimmune destruction of pancreatic beta cells, so insulin and C-peptide fall to very low levels.",
+      "**Consequence:** without insulin, glucose rises, fat is broken down, ketones form and DKA follows.",
+      "**Stages:** stage 1 has two or more islet autoantibodies with normal glucose; stage 2 adds dysglycemia; stage 3 is clinical diabetes. {7}",
+      "**Honeymoon:** after diagnosis some residual insulin lowers dose needs for months.",
+      "**Counter-regulation:** glucagon and adrenaline responses to low glucose fade over time, causing hypoglycemia unawareness.",
+      "**Insulin is the only essential drug:** others are adjuncts at most."
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Type 1 patients cannot make insulin. No oral drug replaces it, and basal insulin must continue even if they cannot eat."
+     }
+    },
+    {
+     "p": "Disease detail (diagnosis, complications) is on the [[diabetes mellitus|diabetes mellitus]] page."
+    }
+   ]
+  },
+  {
+   "id": "goals",
+   "title": "Goals of therapy",
+   "blocks": [
+    {
+     "ul": [
+      "**A1C:** below 7% (53 mmol/mol) for most non-pregnant adults without frequent or severe hypoglycemia. {2, 10}",
+      "**CGM targets (adults):** {11}",
+      [
+       "Time in range 70 to 180 mg/dL (3.9 to 10.0 mmol/L): above 70%",
+       "Time below 70 mg/dL: below 4%",
+       "Time below 54 mg/dL: below 1%",
+       "Time above 180 mg/dL: below 25%",
+       "Time above 250 mg/dL: below 5%"
+      ],
+      "**Older or high-risk adults:** looser targets (for example A1C below 8%) with less time in hypoglycemia. {2, 11}",
+      "**Children and adolescents:** about the same A1C goal, with safe, individual targets. {4}",
+      "**Pregnancy:** tighter targets, for example A1C below 6% if it can be reached safely. {5}",
+      "**Beyond glucose:** blood pressure, lipids, kidney, eye and foot care, as for any diabetes.",
+      "**Why it matters:** intensive therapy lowered microvascular and later cardiovascular events. {8, 9}"
+     ],
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Every second spent below 54 mg/dL counts more than a second above 180. Fix hypoglycemia first, then tune the highs."
+     }
+    }
+   ]
+  },
+  {
+   "id": "algorithm",
+   "title": "Treatment algorithm",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Starting and adjusting insulin in T1D",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "T1D diagnosed"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Ketosis or vomiting?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Treat as DKA",
+        "items": [
+         "IV insulin, fluids, potassium"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Start basal-bolus insulin",
+        "items": [
+         "Total daily dose about 0.4 to 0.5 units/kg",
+         "About half basal, half mealtime"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Add CGM, education, glucagon",
+        "items": [
+         "Carb counting",
+         "Sick-day plan"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Time in range above 70%, low time below?"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "ok",
+        "t": "Continue; review each visit"
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "tx",
+        "t": "Adjust by data",
+        "items": [
+         "Basal first, then ratios",
+         "Offer pump or AID"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 7,
+        "c": 2,
+        "k": "tx",
+        "t": "Specialist options",
+        "items": [
+         "Pramlintide in selected adults",
+         "Referral for transplant if severe unawareness"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ],
+       [
+        "h",
+        "i",
+        "Still off target"
+       ]
+      ],
+      "cite": [
+       1,
+       3,
+       10
+      ],
+      "caption": "Start doses are a guide. The diabetes team individualizes them."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Preferred regimens in T1D are multiple daily injections or pump therapy with rapid-acting analogs; AID is favored when available. Premixed insulin is not preferred. {1, 10}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "choice",
+   "title": "Drug choice",
+   "blocks": [
+    {
+     "h": "Insulin products {1, 10}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Examples",
+       "Onset, peak, duration (approximate; check label)",
+       "Role"
+      ],
+      "rows": [
+       {
+        "label": "Ultra-rapid",
+        "cells": [
+         "Faster aspart, lispro-aabc",
+         "Slightly faster onset than rapid; duration 3 to 5 h",
+         "Mealtime and pumps"
+        ]
+       },
+       {
+        "label": "Rapid-acting",
+        "cells": [
+         "Lispro, aspart, glulisine",
+         "Onset about 10 to 30 min; peak 1 to 3 h; 3 to 5 h",
+         "Mealtime, corrections, pumps"
+        ]
+       },
+       {
+        "label": "Short-acting",
+        "cells": [
+         "Regular human insulin",
+         "Onset 30 to 60 min; peak 2 to 4 h; 5 to 8 h",
+         "Less preferred; inpatient IV use"
+        ]
+       },
+       {
+        "label": "Intermediate",
+        "cells": [
+         "NPH",
+         "Onset 1 to 2 h; peak 4 to 10 h; 10 to 16 h",
+         "Less preferred in T1D; some cost-limited regimens"
+        ]
+       },
+       {
+        "label": "Long-acting",
+        "cells": [
+         "Glargine U100, detemir",
+         "Little peak; about 12 to 24 h",
+         "Basal"
+        ]
+       },
+       {
+        "label": "Ultra-long",
+        "cells": [
+         "Glargine U300, degludec",
+         "About 24 to 36 h; degludec over 42 h",
+         "Basal, fewer lows {14}"
+        ]
+       }
+      ],
+      "label": "Type",
+      "cite": [
+       1,
+       10,
+       14
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "h": "Non-insulin agents"
+    },
+    {
+     "ul": [
+      "**Pramlintide:** amylin analog for mealtime use in adults with T1D; start 15 mcg before major meals, titrate by 15 mcg steps; cut mealtime insulin about 50% when starting; boxed warning for severe hypoglycemia (per label).",
+      "**SGLT2 inhibitors:** not approved for T1D in the US; they raise the risk of DKA, sometimes with near-normal glucose. {15}",
+      "**Metformin, sulfonylureas, DPP-4 inhibitors:** no role in T1D.",
+      "**GLP-1 receptor agonists:** used selectively for obesity or cardiometabolic reasons under specialist guidance, not as routine therapy. {1}",
+      "**Teplizumab (anti-CD3):** delays stage 3 T1D in people aged 8 or older with stage 2 disease; given as a 14-day IV course per label. In the trial it delayed clinical diagnosis by about two years (median). {7, 13}",
+      "**Rescue drugs:** glucagon (injectable, nasal 3 mg, ready-to-use) for severe hypoglycemia. {2, 17}"
+     ],
+     "lv": [
+      "ck",
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "h": "Hardware"
+    },
+    {
+     "ul": [
+      "**Insulin pens:** easier dosing, memory and smart pens that log doses.",
+      "**Insulin pump:** rapid-acting insulin only; basal rate profile and boluses.",
+      "**AID (closed loop):** algorithm adjusts basal insulin from CGM. A 6-month trial improved time in range. {12}",
+      "**CGM:** real-time alerts for lows and highs; improves A1C in adults on injections. {19}"
+     ],
+     "lv": [
+      "res",
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A pump holds only rapid-acting insulin, so a failure causes DKA in hours. Patients need ketone strips and a backup pen at all times."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 29-year-old with T1D asks about starting dapagliflozin for weight loss and glucose control. What is the best pharmacist recommendation?",
+      "options": [
+       "Advise against it: SGLT2 inhibitors are not approved for T1D and raise the risk of ketoacidosis",
+       "Start 10 mg and reduce basal insulin by half",
+       "Use it only with a pump",
+       "Replace mealtime insulin with it",
+       "Approve it if A1C is above 9%"
+      ],
+      "a": 0,
+      "why": "SGLT2 inhibitors increase DKA risk in T1D, sometimes with only mild hyperglycemia. They are not approved for T1D in the US; if used under specialist care, strict ketone monitoring is needed.",
+      "cite": [
+       15
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dosing",
+   "title": "Dosing and adjustments",
+   "blocks": [
+    {
+     "h": "Starting doses {10}"
+    },
+    {
+     "ul": [
+      "**Total daily dose (TDD):** typically about 0.4 to 0.5 units/kg/day in adults; lower during the honeymoon; higher in puberty and illness.",
+      "**Split:** about half basal, half mealtime and correction.",
+      "**Children:** weight- and age-based per pediatric endocrinology protocol. {4}",
+      "**Pump:** TDD divided into a basal rate profile plus bolus settings."
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Rules of thumb for ratios (starting points only)"
+    },
+    {
+     "table": {
+      "cols": [
+       "Starting rule",
+       "Example with TDD 50 units"
+      ],
+      "rows": [
+       {
+        "label": "Insulin-to-carb ratio (ICR)",
+        "cells": [
+         "500 ÷ TDD = grams of carb per 1 unit",
+         "500 ÷ 50 = 10 g per unit"
+        ]
+       },
+       {
+        "label": "Insulin sensitivity factor (ISF)",
+        "cells": [
+         "1800 ÷ TDD = mg/dL fall per 1 unit (rapid-acting)",
+         "1800 ÷ 50 = 36 mg/dL per unit"
+        ]
+       },
+       {
+        "label": "Mealtime dose",
+        "cells": [
+         "Carbs ÷ ICR + (glucose − target) ÷ ISF − insulin on board",
+         "See next table"
+        ]
+       }
+      ],
+      "label": "Setting",
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Working",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "60 g meal, glucose 220, target 120, ICR 10, ISF 36",
+        "cells": [
+         "60 ÷ 10 = 6; (220 − 120) ÷ 36 = 2.8; total 8.8",
+         "About 9 units (round to the pen step; subtract insulin on board)"
+        ]
+       },
+       {
+        "label": "Glucose 70 and 30 g snack skipped",
+        "cells": [
+         "No bolus for the missed snack; treat the low first",
+         "Reassess after treatment"
+        ]
+       }
+      ],
+      "label": "Worked example",
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Titration"
+    },
+    {
+     "ul": [
+      "**Basal first:** fix fasting or overnight drift with basal changes (small steps, for example 10 to 20% at a time, or per protocol).",
+      "**Then ratios:** adjust ICR by meal using the 2 to 4 hour glucose.",
+      "**Correction dose:** adjust ISF by checking if a correction brings glucose to target.",
+      "**Change one thing at a time** and review CGM for 3 or more days.",
+      "**Recurrent lows without clear cause:** reduce the relevant dose first."
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Adjustments"
+    },
+    {
+     "table": {
+      "cols": [
+       "Change"
+      ],
+      "rows": [
+       {
+        "label": "Kidney impairment",
+        "cells": [
+         "Insulin clearance falls; lower doses and watch for hypoglycemia"
+        ]
+       },
+       {
+        "label": "Liver disease",
+        "cells": [
+         "Lower needs; hypoglycemia risk"
+        ]
+       },
+       {
+        "label": "Weight loss or low intake",
+        "cells": [
+         "Reduce doses; never stop basal"
+        ]
+       },
+       {
+        "label": "Steroids",
+        "cells": [
+         "Often raise mealtime and basal needs for hours to days; adjust by CGM"
+        ]
+       },
+       {
+        "label": "Illness, fever",
+        "cells": [
+         "Needs rise; continue basal and check ketones"
+        ]
+       },
+       {
+        "label": "Exercise",
+        "cells": [
+         "Lower mealtime or basal insulin and add carbs per the diabetes team's plan"
+        ]
+       },
+       {
+        "label": "Alcohol",
+        "cells": [
+         "Delayed hypoglycemia risk; carry carbs and avoid fasting"
+        ]
+       },
+       {
+        "label": "Beta-blockers",
+        "cells": [
+         "May hide warning symptoms except sweating"
+        ]
+       }
+      ],
+      "label": "Situation",
+      "cite": [
+       1,
+       2
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient with T1D uses ICR 1 unit per 10 g and ISF 40 mg/dL per unit. Glucose is 240 mg/dL, target 120, and the meal has 50 g of carbohydrate. What dose should be calculated before accounting for insulin on board?",
+      "options": [
+       "8 units",
+       "5 units",
+       "3 units",
+       "10 units",
+       "12 units"
+      ],
+      "a": 0,
+      "why": "Meal dose 50 ÷ 10 = 5 units; correction (240 − 120) ÷ 40 = 3 units; total 8 units.",
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "Monitoring",
+   "blocks": [
+    {
+     "ul": [
+      "**CGM metrics:** time in range, time below range, time above range, glucose management indicator, variability. {11}",
+      "**A1C:** at least twice a year if at target, quarterly if not; use CGM data too. {2}",
+      "**Ketones:** check when glucose is persistently high or with illness (per plan); blood ketones above about 1.5 mmol/L need action, and above 3.0 need urgent care.",
+      "**Hypoglycemia log:** frequency, severity and awareness.",
+      "**Autoimmune screening:** thyroid disease and celiac disease at diagnosis and as indicated.",
+      "**Complications:** kidney (urine albumin and eGFR), eye, foot, blood pressure and lipids per schedule.",
+      "**Injection sites:** lipohypertrophy check at each visit.",
+      "**Device review:** pump settings, pen technique, CGM sensor use."
+     ],
+     "lv": [
+      "res",
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Ask 'what was your lowest glucose this week and why?' at every visit. A tidy A1C can hide dangerous lows."
+     }
+    }
+   ]
+  },
+  {
+   "id": "counselling",
+   "title": "Counselling",
+   "blocks": [
+    {
+     "ul": [
+      "**Injection technique**",
+      [
+       "Rotate sites and avoid lipohypertrophy",
+       "Use new short pen needles each time",
+       "Prime pens as directed"
+      ],
+      "**Storage**",
+      [
+       "Keep unopened insulin in the refrigerator",
+       "In-use insulin at room temperature for the time on its label (most about 28 days; degludec 56 days)",
+       "Never freeze; keep from heat and direct sun"
+      ],
+      "**Hypoglycemia**",
+      [
+       "Recognize shaking, sweating, hunger, confusion",
+       "Treat 15 to 20 g fast carbohydrate and recheck in 15 minutes",
+       "Carry glucose and glucagon; teach family or friends to use it"
+      ],
+      "**Sick days**",
+      [
+       "Never skip basal insulin",
+       "Check glucose and ketones more often",
+       "Drink fluids; seek care for vomiting, fast breathing or ketones that stay high"
+      ],
+      "**Driving**",
+      [
+       "Check glucose before driving; do not drive if low"
+      ],
+      "**Exercise**",
+      [
+       "Plan carbs and insulin; check glucose before, during and after"
+      ],
+      "**Alcohol**",
+      [
+       "Eat with it; delayed lows can occur"
+      ],
+      "**Pregnancy**",
+      [
+       "Plan ahead; tell the team before stopping contraception"
+      ],
+      "**Travel**",
+      [
+       "Carry insulin and supplies in hand luggage; bring a prescriber letter and spare pen"
+      ]
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special populations",
+   "blocks": [
+    {
+     "h": "Children and adolescents {4}"
+    },
+    {
+     "ul": [
+      "Weight-based, individualized insulin with CGM and AID encouraged",
+      "Parents or caregivers manage until the child can",
+      "School care plan with glucagon access",
+      "Puberty raises insulin needs; adolescence raises DKA and omission risk"
+     ]
+    },
+    {
+     "h": "Older adults {2}"
+    },
+    {
+     "ul": [
+      "Aim to avoid hypoglycemia; looser targets for frailty",
+      "Check cognition and ability to use devices",
+      "Review dose when kidney function falls"
+     ]
+    },
+    {
+     "h": "Pregnancy and lactation {5}"
+    },
+    {
+     "ul": [
+      "Insulin is the drug of choice; plan before conception",
+      "Tighter targets and more frequent CGM review",
+      "Rapid-acting analog and long-acting analog regimens are used; pump or AID helps",
+      "Low-dose aspirin (100 to 150 mg daily, started at 12 to 16 weeks) lowers preeclampsia risk; folic acid before conception",
+      "Stop ACE inhibitors, ARBs and statins in pregnancy",
+      "Insulin needs fall after delivery; lactation also lowers needs"
+     ]
+    },
+    {
+     "h": "Kidney disease"
+    },
+    {
+     "ul": [
+      "Insulin needs fall as eGFR falls; check often",
+      "SGLT2 inhibitors are not used in T1D"
+     ]
+    },
+    {
+     "h": "Hospital {6}"
+    },
+    {
+     "ul": [
+      "Continue basal insulin; use a protocol for IV insulin",
+      "Treat inpatients with a CGM or point-of-care glucose plan per hospital policy",
+      "Do not stop insulin for surgery or fasting without a plan"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Teens with T1D and eating disorders may skip insulin to lose weight. Ask directly; it is a major cause of DKA."
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "ul": [
+      "**Red flags**",
+      [
+       "Glucose below 54 mg/dL or any low with confusion",
+       "Unconscious or seizing patient with known T1D",
+       "Vomiting, abdominal pain, fast breathing, fruity breath",
+       "Positive ketones with high glucose",
+       "Pump alarms or pump failure"
+      ],
+      "**First 10 minutes**",
+      [
+       "Check capillary glucose and ketones",
+       "Airway, breathing, circulation",
+       "Treat hypoglycemia first if glucose is low",
+       "Send venous blood gas, electrolytes, creatinine, ketones if DKA is possible"
+      ],
+      "**Hypoglycemia (per ADA classification: level 1 under 70, level 2 under 54, level 3 severe) {2, 16}**",
+      [
+       "Alert and able to swallow: 15 to 20 g fast carbohydrate, recheck at 15 minutes, repeat if needed",
+       "Unable to swallow: glucagon (1 mg injection in adults; nasal 3 mg; pediatric doses by label), or IV dextrose by a trained team",
+       "After recovery: a snack or meal; look for the cause; adjust insulin"
+      ],
+      "**DKA {18}**",
+      [
+       "IV fluids first",
+       "IV insulin infusion at about 0.1 units/kg/h per protocol, after potassium is at least 3.5 mmol/L",
+       "Replace potassium when levels are below the upper range, per protocol",
+       "Add dextrose when glucose falls to about 250 mg/dL (13.9 mmol/L), and keep insulin running until ketoacidosis resolves",
+       "Overlap subcutaneous basal insulin before stopping the infusion",
+       "Find the trigger: infection, missed insulin, pump failure, SGLT2 inhibitor"
+      ],
+      "**ICU-level management**",
+      [
+       "Severe DKA with shock, low pH or altered mental state",
+       "Frequent glucose, potassium and bicarbonate checks",
+       "Watch for cerebral edema in children"
+      ],
+      "**Who to call**",
+      [
+       "Emergency services for severe hypoglycemia not responding",
+       "Diabetes team or endocrinologist for DKA and pump issues",
+       "Poison center for insulin overdose"
+      ],
+      "**Pitfalls at 3 am**",
+      [
+       "Giving oral glucose to a drowsy patient",
+       "Stopping basal insulin because glucose is low-normal in DKA",
+       "Giving insulin before potassium is known",
+       "Forgetting a rebound or repeat low after long-acting insulin overdose",
+       "Missing SGLT2 inhibitor DKA with normal glucose"
+      ]
+     ],
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Treating hypoglycemia in T1D",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Glucose under 70 mg/dL or symptoms"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Awake and able to swallow?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Oral carbohydrate",
+        "items": [
+         "15 to 20 g fast sugar",
+         "Recheck in 15 min; repeat"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Severe: glucagon or IV dextrose",
+        "items": [
+         "Call emergency services",
+         "Place on side"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "ok",
+        "t": "Snack or meal, then find the cause",
+        "items": [
+         "Adjust insulin"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "d",
+        "e"
+       ]
+      ],
+      "cite": [
+       2,
+       16,
+       17
+      ]
+     }
+    },
+    {
+     "flow": {
+      "title": "DKA in T1D: first steps",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Ketones, high glucose, acidosis"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Check potassium, gas, creatinine"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "IV fluids",
+        "items": [
+         "Per protocol"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Potassium at least 3.5 mmol/L?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Replace potassium first",
+        "items": [
+         "Hold insulin until at least 3.5"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "IV insulin about 0.1 units/kg/h",
+        "items": [
+         "Add dextrose near 250 mg/dL",
+         "Keep potassium in range"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Resolution",
+        "items": [
+         "Overlap basal insulin",
+         "Find the trigger"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       18
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient with T1D is found drowsy with glucose 38 mg/dL and cannot swallow. No IV access is available. What is the best next step?",
+      "options": [
+       "Give glucagon (injection or nasal) and call emergency services",
+       "Place glucose gel in the mouth and wait",
+       "Give subcutaneous rapid-acting insulin",
+       "Give orange juice by mouth",
+       "Wait for 15 minutes and recheck"
+      ],
+      "a": 0,
+      "why": "Unable to swallow safely means severe hypoglycemia: glucagon, then emergency help. Oral carbohydrate risks aspiration.",
+      "cite": [
+       2,
+       17
+      ]
+     },
+     "lv": [
+      "oncall",
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "A person with T1D who looks drunk or odd may be low. Check the glucose before anything else."
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and controversies",
+   "blocks": [
+    {
+     "h": "Key trials and guidelines"
+    },
+    {
+     "ul": [
+      "**DCCT** (1993): intensive insulin therapy lowered retinopathy, nephropathy and neuropathy, at the cost of more severe hypoglycemia. {8}",
+      "**EDIC** (2005): intensive treatment later cut cardiovascular disease, showing a legacy effect. {9}",
+      "**ADA/EASD consensus** for adults with T1D sets insulin, CGM and technology goals. {10}",
+      "**CGM trial (DIAMOND):** improved A1C in adults on injections. {19}",
+      "**Closed-loop trial:** 6 months of AID improved time in range in T1D. {12}",
+      "**SWITCH 1:** degludec had less hypoglycemia than glargine U100 in T1D. {14}",
+      "**Teplizumab:** delayed progression to stage 3 disease in at-risk relatives. {13}",
+      "**Standards of Care 2026:** pharmacologic, technology, pregnancy and pediatric sections. {1, 3, 4, 5}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Which A1C target is safest for each patient; CGM metrics are replacing A1C alone. {11}",
+      "SGLT2 inhibitors in T1D: modest benefit against DKA risk; regulators differ. {15}",
+      "Cost and access to analogs, pumps and CGM.",
+      "Adjunct drugs (GLP-1 receptor agonists) remain off-label with limited T1D outcome data. {1}",
+      "Screening for islet autoantibodies in the general population raises questions of anxiety and monitoring burden. {7}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "DCCT proved that tight control prevents complications, EDIC proved that the effect lasts. Both are common exam answers. {8, 9}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "New T1D, stable",
+        "Basal-bolus insulin, CGM, education, glucagon"
+       ],
+       [
+        "Starting total daily dose",
+        "About 0.4 to 0.5 units/kg/day; about half basal"
+       ],
+       [
+        "Insulin-to-carb ratio rule of thumb",
+        "500 ÷ TDD"
+       ],
+       [
+        "Insulin sensitivity factor rule",
+        "1800 ÷ TDD (rapid-acting)"
+       ],
+       [
+        "Time in range target",
+        "70 to 180 mg/dL, above 70% of the time"
+       ],
+       [
+        "Level 2 hypoglycemia",
+        "Glucose below 54 mg/dL"
+       ],
+       [
+        "Mild hypoglycemia, awake",
+        "15 to 20 g fast carbohydrate; recheck at 15 minutes"
+       ],
+       [
+        "Unconscious with low glucose",
+        "Glucagon or IV dextrose; call emergency services"
+       ],
+       [
+        "Pump failure",
+        "Check ketones; give an injection; replace the set"
+       ],
+       [
+        "SGLT2 inhibitor in T1D",
+        "Avoid: DKA risk"
+       ],
+       [
+        "Illness",
+        "Never stop basal insulin; check ketones"
+       ],
+       [
+        "DKA insulin",
+        "IV about 0.1 units/kg/h after potassium at least 3.5"
+       ],
+       [
+        "Delays stage 3 T1D",
+        "Teplizumab in stage 2 disease"
+       ],
+       [
+        "Mealtime amylin analog",
+        "Pramlintide: cut mealtime insulin about 50% on start"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       10,
+       18
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Insulin is essential in T1D; oral agents have no role. {1}",
+      "Basal-bolus with rapid-acting analogs is standard; AID is preferred if available. {1, 10}",
+      "Hypoglycemia levels: under 70 (level 1), under 54 (level 2), severe event (level 3). {16}",
+      "Glucagon for severe lows; never oral carbohydrate in an unconscious patient. {2}",
+      "Beta-blockers mask hypoglycemia symptoms except sweating.",
+      "DKA: fluids, potassium check, then insulin infusion. {18}",
+      "Pump failure can cause DKA within hours (rapid-acting only). {3}",
+      "SGLT2 inhibitors raise DKA risk in T1D. {15}",
+      "Teplizumab delays stage 3 disease. {13}",
+      "DCCT and EDIC: tight control lowers microvascular and later cardiovascular events. {8, 9}",
+      "Pregnancy: insulin, tight targets, aspirin 100 to 150 mg from 12 to 16 weeks. {5}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 9. Pharmacologic approaches to glycemic treatment: Standards of Care in Diabetes—2026. *Diabetes Care*. 2026;49(Suppl 1):S183-S215.",
+   "doi": "10.2337/dc26-s009",
+   "title": "9. Pharmacologic Approaches to Glycemic Treatment: Standards",
+   "source": "Diabetes Care · 2025"
+  },
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 6. Glycemic goals, hypoglycemia, and hyperglycemic crises: Standards of Care in Diabetes—2026. *Diabetes Care*. 2026;49(Suppl 1):S132-S149.",
+   "doi": "10.2337/dc26-s006",
+   "title": "6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: S",
+   "source": "Diabetes Care · 2025"
+  },
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 7. Diabetes technology: Standards of Care in Diabetes—2026. *Diabetes Care*. 2026;49(Suppl 1):S150-S165.",
+   "doi": "10.2337/dc26-s007",
+   "title": "7. Diabetes Technology: Standards of Care in Diabetes—2026",
+   "source": "Diabetes Care · 2025"
+  },
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 14. Children and adolescents: Standards of Care in Diabetes—2026. *Diabetes Care*. 2026;49(Suppl 1):S297-S320.",
+   "doi": "10.2337/dc26-s014",
+   "title": "14. Children and Adolescents: Standards of Care in Diabetes—",
+   "source": "Diabetes Care · 2025"
+  },
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 15. Management of diabetes in pregnancy: Standards of Care in Diabetes—2026. *Diabetes Care*. 2026;49(Suppl 1):S321-S338.",
+   "doi": "10.2337/dc26-s015",
+   "title": "15. Management of Diabetes in Pregnancy: Standards of Care i",
+   "source": "Diabetes Care · 2025"
+  },
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 16. Diabetes care in the hospital: Standards of Care in Diabetes—2026. *Diabetes Care*. 2026;49(Suppl 1):S339-S355.",
+   "doi": "10.2337/dc26-s016",
+   "title": "16. Diabetes Care in the Hospital: Standards of Care in Diab",
+   "source": "Diabetes Care · 2025"
+  },
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 3. Prevention or delay of diabetes and associated comorbidities: Standards of Care in Diabetes—2026. *Diabetes Care*. 2026;49(Suppl 1):S50-S60.",
+   "doi": "10.2337/dc26-s003",
+   "title": "3. Prevention or Delay of Diabetes and Associated Comorbidit",
+   "source": "Diabetes Care · 2025"
+  },
+  {
+   "text": "Diabetes Control and Complications Trial Research Group. The effect of intensive treatment of diabetes on the development and progression of long-term complications in insulin-dependent diabetes mellitus. *N Engl J Med*. 1993;329(14):977-986.",
+   "doi": "10.1056/NEJM199309303291401",
+   "title": "The Effect of Intensive Treatment of Diabetes on the Develop",
+   "source": "N Engl J Med · 1993"
+  },
+  {
+   "text": "Nathan DM, Cleary PA, Backlund JY, et al. Intensive diabetes treatment and cardiovascular disease in patients with type 1 diabetes. *N Engl J Med*. 2005;353(25):2643-2653.",
+   "doi": "10.1056/NEJMoa052187",
+   "title": "Intensive Diabetes Treatment and Cardiovascular Disease in P",
+   "source": "N Engl J Med · 2005"
+  },
+  {
+   "text": "Holt RI, DeVries JH, Hess-Fischl A, et al. The Management of Type 1 Diabetes in Adults. A Consensus Report by the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD). *Diabetes Care*. 2021;44(11):2589-2625.",
+   "doi": "10.2337/dci21-0043",
+   "title": "The Management of Type 1 Diabetes in Adults. A Consensus Rep",
+   "source": "Diabetes Care · 2021"
+  },
+  {
+   "text": "Battelino T, Danne T, Bergenstal RM, et al. Clinical Targets for Continuous Glucose Monitoring Data Interpretation: Recommendations From the International Consensus on Time in Range. *Diabetes Care*. 2019;42(8):1593-1603.",
+   "doi": "10.2337/dci19-0028",
+   "title": "Clinical Targets for Continuous Glucose Monitoring Data Inte",
+   "source": "Diabetes Care · 2019"
+  },
+  {
+   "text": "Brown SA, Kovatchev BP, Raghinaru D, et al. Six-Month Randomized, Multicenter Trial of Closed-Loop Control in Type 1 Diabetes. *New England Journal of Medicine*. 2019;381(18):1707-1717.",
+   "doi": "10.1056/NEJMoa1907863",
+   "title": "Six-Month Randomized, Multicenter Trial of Closed-Loop Contr",
+   "source": "N Engl J Med · 2019"
+  },
+  {
+   "text": "Herold KC, Bundy BN, Long SA, et al. An Anti-CD3 Antibody, Teplizumab, in Relatives at Risk for Type 1 Diabetes. *New England Journal of Medicine*. 2019;381(7):603-613.",
+   "doi": "10.1056/NEJMoa1902226",
+   "title": "An Anti-CD3 Antibody, Teplizumab, in Relatives at Risk for T",
+   "source": "N Engl J Med · 2019"
+  },
+  {
+   "text": "Lane W, Bailey TS, Gerety G, et al. Effect of Insulin Degludec vs Insulin Glargine U100 on Hypoglycemia in Patients With Type 1 Diabetes. *JAMA*. 2017;318(1):33.",
+   "doi": "10.1001/jama.2017.7115",
+   "title": "Effect of Insulin Degludec vs Insulin Glargine U100 on Hypog",
+   "source": "JAMA · 2017"
+  },
+  {
+   "text": "Danne T, Garg S, Peters AL, et al. International Consensus on Risk Management of Diabetic Ketoacidosis in Patients With Type 1 Diabetes Treated With Sodium–Glucose Cotransporter (SGLT) Inhibitors. *Diabetes Care*. 2019;42(6):1147-1154.",
+   "doi": "10.2337/dc18-2316",
+   "title": "International Consensus on Risk Management of Diabetic Ketoa",
+   "source": "Diabetes Care · 2019"
+  },
+  {
+   "text": "Agiostratidou G, Anhalt H, Ball D, et al. Standardizing Clinically Meaningful Outcome Measures Beyond HbA1c for Type 1 Diabetes: A Consensus Report of the American Association of Clinical Endocrinologists, the American Association of Diabetes Educators, the American Diabetes Association, the Endocrine Society, JDRF International, The Leona M. and Harry B. Helmsley Charitable Trust, the Pediatric Endocrine Society, and the T1D Exchange. *Diabetes Care*. 2017;40(12):1622-1630.",
+   "doi": "10.2337/dc17-1624",
+   "title": "Standardizing Clinically Meaningful Outcome Measures Beyond ",
+   "source": "Diabetes Care · 2017"
+  },
+  {
+   "text": "Rickels MR, Ruedy KJ, Foster NC, et al. Intranasal Glucagon for Treatment of Insulin-Induced Hypoglycemia in Adults With Type 1 Diabetes: A Randomized Crossover Noninferiority Study. *Diabetes Care*. 2015;39(2):264-270.",
+   "doi": "10.2337/dc15-1498",
+   "title": "Intranasal Glucagon for Treatment of Insulin-Induced Hypogly",
+   "source": "Diabetes Care · 2015"
+  },
+  {
+   "text": "Umpierrez GE, Davis GM, ElSayed NA, et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report. *Diabetes Care*. 2024;47(8):1257-1275.",
+   "doi": "10.2337/dci24-0032",
+   "title": "Hyperglycemic Crises in Adults With Diabetes: A Consensus Re",
+   "source": "Diabetes Care · 2024"
+  },
+  {
+   "text": "Beck RW, Riddlesworth T, Ruedy K, et al. Effect of Continuous Glucose Monitoring on Glycemic Control in Adults With Type 1 Diabetes Using Insulin Injections. *JAMA*. 2017;317(4):371.",
+   "doi": "10.1001/jama.2016.19975",
+   "title": "Effect of Continuous Glucose Monitoring on Glycemic Control ",
+   "source": "JAMA · 2017"
+  }
+ ],
+ "glossary": {
+  "diabetes mellitus": [
+   "Diabetes mellitus",
+   "Group of diseases with chronic high glucose; T1D is autoimmune insulin deficiency.",
+   "Internal medicine › Endocrinology"
+  ],
+  "insulin": [
+   "Insulin",
+   "Hormone and drug that lowers glucose; analogs differ in onset and duration.",
+   "Pharmacology › Endocrine drugs"
+  ],
+  "type 2 diabetes pharmacotherapy": [
+   "Type 2 diabetes pharmacotherapy",
+   "Drug therapy for type 2 diabetes, with other drug classes than T1D.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "cgm": [
+   "Continuous glucose monitoring",
+   "Sensor that measures interstitial glucose every few minutes with trends and alarms.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "aid": [
+   "Automated insulin delivery",
+   "Pump system with a CGM and algorithm that adjusts basal insulin (closed loop).",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "time in range": [
+   "Time in range",
+   "Percent of time glucose is 70 to 180 mg/dL on CGM.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "basal-bolus": [
+   "Basal-bolus regimen",
+   "Background long-acting insulin plus mealtime rapid-acting doses and corrections.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "icr": [
+   "Insulin-to-carbohydrate ratio",
+   "Grams of carbohydrate covered by one unit of insulin.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "isf": [
+   "Insulin sensitivity factor",
+   "How many mg/dL one unit of rapid-acting insulin lowers glucose.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "hypoglycemia": [
+   "Hypoglycemia",
+   "Low glucose (below 70 mg/dL); level 2 below 54; severe needs help from others.",
+   "Internal medicine › Endocrinology"
+  ],
+  "diabetic ketoacidosis": [
+   "Diabetic ketoacidosis",
+   "Emergency of insulin deficiency with high glucose, ketones and acidosis.",
+   "Internal medicine › Endocrinology"
+  ],
+  "hyperglycemic crises": [
+   "Hyperglycemic crises",
+   "DKA and hyperosmolar hyperglycemic state; managed with fluids, potassium and insulin.",
+   "Internal medicine › Endocrinology"
+  ],
+  "glucagon": [
+   "Glucagon",
+   "Hormone and rescue drug that raises glucose in severe hypoglycemia.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "pramlintide": [
+   "Pramlintide",
+   "Amylin analog used at mealtimes in some adults with T1D or T2D on insulin.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "sglt2 inhibitor": [
+   "SGLT2 inhibitor",
+   "Drug class that lowers glucose by urine loss; raises DKA risk in T1D.",
+   "Pharmacology › Endocrine drugs"
+  ],
+  "teplizumab": [
+   "Teplizumab",
+   "Anti-CD3 antibody that delays onset of stage 3 T1D.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "honeymoon period": [
+   "Honeymoon period",
+   "Temporary phase after diagnosis with lower insulin needs from residual beta-cell function.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "T1D",
+  "T1DM",
+  "type 1 diabetes",
+  "insulin-dependent diabetes",
+  "IDDM",
+  "basal-bolus insulin"
+ ]
+}

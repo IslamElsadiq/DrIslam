@@ -1,0 +1,1229 @@
+{
+ "title": "Chemotherapy dose calculation and adjustment",
+ "category": [
+  "Pharmacy",
+  "Oncology pharmacy"
+ ],
+ "aliases": [
+  "Chemo dosing",
+  "BSA dosing",
+  "Calvert formula",
+  "Carboplatin dose",
+  "Chemotherapy verification",
+  "Mosteller"
+ ],
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Most cytotoxic drugs have a narrow therapeutic index, so the dose must be exact. Dose is usually scaled to body surface area (BSA, mg/m²), to weight (mg/kg) or, for carboplatin, to kidney function and a target AUC."
+    },
+    {
+     "p": "The pharmacist's task is to recalculate every order from the patient's current height, weight and labs, apply organ-function and genetic adjustments, and confirm the total against the protocol and cumulative limits."
+    },
+    {
+     "p": "Evidence supports ==full weight-based dosing in obese adults== when treatment intent is cure; empiric cuts raise the risk of undertreatment without clear safety gain. {1}"
+    },
+    {
+     "p": "Errors are common in the units: ^^mg versus mg/m² versus mg/kg^^, a daily dose written as a cycle dose, and carboplatin versus cisplatin. Independent double checks are a standard of care. {4}"
+    },
+    {
+     "mindmap": {
+      "root": "Chemotherapy dosing",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "BSA, AUC, dose intensity",
+         "Intent: cure vs palliation"
+        ]
+       },
+       {
+        "t": "Principles",
+        "s": "principles",
+        "c": [
+         "Narrow therapeutic index",
+         "Why BSA is used"
+        ]
+       },
+       {
+        "t": "Calculations",
+        "s": "calculations",
+        "c": [
+         "Mosteller BSA",
+         "Calvert, Cockcroft-Gault"
+        ]
+       },
+       {
+        "t": "Verification",
+        "s": "verification",
+        "c": [
+         "Order check workflow",
+         "Independent double check"
+        ]
+       },
+       {
+        "t": "Adjustments",
+        "s": "adjustments",
+        "c": [
+         "Kidney, liver, obesity",
+         "DPYD and UGT1A1"
+        ]
+       },
+       {
+        "t": "Special groups",
+        "s": "special",
+        "c": [
+         "Older adults",
+         "Children, pregnancy"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Extravasation",
+         "Overdose antidotes"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "ASCO obesity guideline",
+         "Flat dosing, controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Body surface area (BSA):** estimated skin surface in m², from height and weight",
+      [
+       "Mosteller: BSA = square root of (height in cm × weight in kg ÷ 3600) {2}"
+      ],
+      "**Dose basis:** how the dose scales",
+      [
+       "mg/m² (most cytotoxics)",
+       "mg/kg (some antibodies and pediatric doses)",
+       "Flat dose (many checkpoint inhibitors)",
+       "Target AUC (carboplatin) {3}"
+      ],
+      "**AUC:** area under the concentration-time curve, in mg/mL × min for carboplatin",
+      "**[[Cockcroft-Gault|cockcroft-gault]] CrCl:** creatinine clearance estimate used to dose carboplatin and renally cleared drugs {11}",
+      "**Relative dose intensity (RDI):** dose delivered per week as a fraction of the planned dose {8}",
+      "**Dose-limiting toxicity:** the adverse effect that sets the maximum tolerated dose",
+      "**Intent of therapy**",
+      [
+       "Curative or adjuvant: protect dose intensity",
+       "Palliative: balance benefit with toxicity"
+      ],
+      "**Vesicant:** a drug that causes tissue necrosis if it leaks out of the vein"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "BSA correlates only loosely with how the body clears drugs. It is a convenient scaling habit with a long history, not a physiologic truth {5, 6}."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "principles",
+   "title": "Principles",
+   "blocks": [
+    {
+     "h": "Why dose carefully"
+    },
+    {
+     "ul": [
+      "**Narrow therapeutic index:** small errors cause severe toxicity or loss of efficacy",
+      "**Interpatient variability:** clearance differs widely, even at the same BSA {6, 13}",
+      "**Dose intensity matters** in curative regimens",
+      [
+       "Reductions below about 85% of planned RDI are linked to worse outcomes in some settings {8}",
+       "Delays and reductions should be deliberate, not default"
+      ]
+     ]
+    },
+    {
+     "h": "Choosing the dose basis"
+    },
+    {
+     "table": {
+      "title": "Dose basis in practice",
+      "cols": [
+       "Typical drugs",
+       "Pharmacist comment"
+      ],
+      "rows": [
+       {
+        "label": "BSA (mg/m²)",
+        "cells": [
+         "Cisplatin, doxorubicin, paclitaxel, docetaxel, many others",
+         "Recalculate each cycle with current weight; verify units"
+        ]
+       },
+       {
+        "label": "Weight (mg/kg)",
+        "cells": [
+         "Trastuzumab, bevacizumab, rituximab uses vary",
+         "Use actual body weight unless the protocol states otherwise"
+        ]
+       },
+       {
+        "label": "Target AUC",
+        "cells": [
+         "Carboplatin",
+         "Dose depends on kidney function; cap clearance {3}"
+        ]
+       },
+       {
+        "label": "Flat dose",
+        "cells": [
+         "Many PD-1 and PD-L1 inhibitors",
+         "Flat dosing is acceptable where exposure varies little with weight {13}"
+        ]
+       }
+      ],
+      "cite": [
+       3,
+       13
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Calvert formula {3}**",
+      [
+       "Dose (mg) = target AUC × (GFR + 25)",
+       "GFR is cap-limited in practice (see Calculations)"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calculations",
+   "title": "Calculations with worked examples",
+   "blocks": [
+    {
+     "h": "Step by step"
+    },
+    {
+     "table": {
+      "title": "Worked examples",
+      "cols": [
+       "Inputs",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "BSA (Mosteller) {2}",
+        "cells": [
+         "170 cm, 70 kg",
+         "sqrt(170 × 70 ÷ 3600) = sqrt(3.306) = 1.82 m²"
+        ]
+       },
+       {
+        "label": "Dose from BSA",
+        "cells": [
+         "Cisplatin 75 mg/m², BSA 1.82",
+         "75 × 1.82 = 136.5 mg; round per local policy"
+        ]
+       },
+       {
+        "label": "Cockcroft-Gault {11}",
+        "cells": [
+         "Female, 62 y, 68 kg, SCr 0.9 mg/dL",
+         "((140 − 62) × 68) ÷ (72 × 0.9) × 0.85 = about 70 mL/min"
+        ]
+       },
+       {
+        "label": "Carboplatin AUC 5 {3}",
+        "cells": [
+         "CrCl about 70 mL/min",
+         "5 × (70 + 25) = 475 mg"
+        ]
+       },
+       {
+        "label": "Carboplatin cap",
+        "cells": [
+         "Male, 95 kg, SCr 0.7, CrCl 179 mL/min",
+         "Cap clearance at 125 mL/min: 5 × (125 + 25) = 750 mg"
+        ]
+       },
+       {
+        "label": "mg/kg dose",
+        "cells": [
+         "Trastuzumab maintenance 6 mg/kg, 70 kg",
+         "6 × 70 = 420 mg"
+        ]
+       }
+      ],
+      "cite": [
+       2,
+       3,
+       11
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Cockcroft-Gault:** ((140 − age) × weight) ÷ (72 × SCr) × 0.85 if female {11}",
+      "**Carboplatin cap:** limit the clearance used in the Calvert formula to 125 mL/min, so the maximum dose is AUC × 150 (FDA guidance for IDMS-standardised creatinine)",
+      [
+       "Maximum dose at AUC 5 = 750 mg; at AUC 6 = 900 mg",
+       "Use the weight and creatinine floor your institution has adopted; do not improvise"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Rounding and banding:** per local policy",
+      [
+       "Keep rounding within the institution's variance limit",
+       "Document the final dose and the calculation inputs"
+      ]
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Reperform the calculation with today's weight and creatinine. A creatinine that fell after hydration can raise a carboplatin dose past the intended exposure."
+     }
+    }
+   ]
+  },
+  {
+   "id": "verification",
+   "title": "Order verification",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Verifying a chemotherapy order",
+      "cite": [
+       4,
+       1
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Order received",
+        "k": "start",
+        "items": [
+         "Regimen, cycle, day",
+         "Intent of therapy"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Match to protocol",
+        "k": "test",
+        "items": [
+         "Drug, dose basis, route",
+         "Cumulative limits"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "t": "Weight, height, BSA",
+        "k": "test",
+        "items": [
+         "Measured today",
+         "Units checked"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "t": "Labs meet parameters?",
+        "k": "q",
+        "items": [
+         "Counts, kidney, liver"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "t": "Hold or adjust",
+        "k": "warn",
+        "items": [
+         "Call prescriber",
+         "Document decision"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 1,
+        "t": "Adjust for organ function",
+        "k": "tx",
+        "items": [
+         "Renal, hepatic, genotype"
+        ],
+        "s": "adjustments"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "t": "Calculate final dose",
+        "k": "tx",
+        "items": [
+         "Round per policy",
+         "Independent double check"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "t": "Release to compounding",
+        "k": "ok",
+        "items": [
+         "Label route and dose basis"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "b",
+        "d"
+       ],
+       [
+        "c",
+        "f"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ],
+      "caption": "Order check follows the ASCO/ONS standard: independent verification of drug, dose, route and calculation."
+     }
+    },
+    {
+     "h": "Verification checklist"
+    },
+    {
+     "ul": [
+      "**Right patient and regimen**",
+      [
+       "Two identifiers",
+       "Regimen name, cycle number, day"
+      ],
+      "**Right dose**",
+      [
+       "Height and weight measured, with the unit stated",
+       "BSA or AUC recalculated, not copied",
+       "Dose within the protocol range and the usual variance"
+      ],
+      "**Right route and schedule**",
+      [
+       "Intravenous only for vinca alkaloids",
+       "Daily versus cycle dosing for oral agents",
+       "Infusion duration and diluent"
+      ],
+      "**Right labs**",
+      [
+       "Count and organ function match the protocol",
+       "Pre-treatment tests such as DPYD when required"
+      ],
+      "**Right supportive care**",
+      [
+       "Antiemetics, hydration, growth factor, premedication",
+       "Cumulative-dose and prior-therapy review"
+      ],
+      "**Independent double check:** two qualified people check the order, calculation and preparation {4}"
+     ]
+    },
+    {
+     "ul": [
+      "**Best next recommendation: quick rules**",
+      [
+       "Dose looks too high or low: recalculate, then call the prescriber before release",
+       "Creatinine changed since last cycle: recompute clearance",
+       "Weight changed: recompute BSA (local policy sets the trigger)",
+       "Never reduce a curative dose only because the patient is obese {1}"
+      ]
+     ],
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adjustments",
+   "title": "Dose adjustments",
+   "blocks": [
+    {
+     "h": "Kidney and liver"
+    },
+    {
+     "table": {
+      "title": "Examples of organ-function adjustments",
+      "cols": [
+       "Adjustment",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "group": "Renal"
+       },
+       {
+        "label": "Carboplatin",
+        "cells": [
+         "Dose follows estimated clearance",
+         "Capped GFR; no extra reduction beyond the formula"
+        ]
+       },
+       {
+        "label": "Cisplatin",
+        "cells": [
+         "Hold or change agent when clearance is low",
+         "Nephrotoxic, ototoxic; needs hydration; follow protocol"
+        ]
+       },
+       {
+        "label": "Capecitabine",
+        "cells": [
+         "Reduce to 75% of the starting dose if CrCl 30-50; contraindicated below 30",
+         "Label values"
+        ]
+       },
+       {
+        "label": "Methotrexate (high dose)",
+        "cells": [
+         "Avoid or adjust with reduced clearance",
+         "Delayed clearance is a medical emergency"
+        ]
+       },
+       {
+        "group": "Hepatic"
+       },
+       {
+        "label": "Doxorubicin",
+        "cells": [
+         "Bilirubin 1.2-3.0 mg/dL: 50% of dose; 3.1-5.0: 25%",
+         "Label values; avoid if above 5 mg/dL"
+        ]
+       },
+       {
+        "label": "Taxanes, irinotecan, vinca alkaloids",
+        "cells": [
+         "Reduce by bilirubin and AST/ALT bands",
+         "Use the protocol or label table"
+        ]
+       }
+      ],
+      "cite": [
+       9
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Use consistent definitions of organ dysfunction; the evidence for many cut-offs is limited {9}",
+      "Do not give a reduced dose indefinitely: reassess when function recovers"
+     ]
+    },
+    {
+     "h": "Obesity"
+    },
+    {
+     "ul": [
+      "**Use actual weight:** full weight-based dosing is recommended for obese adults, especially when cure is intended {1}",
+      "**Avoid empiric reductions and arbitrary BSA caps:** no evidence of safety benefit",
+      [
+       "Obese patients did not show more myelosuppression with full doses in the reviewed studies {1, 7}",
+       "Reduce only for the same toxicity-based reasons as for any patient"
+      ],
+      "**Carboplatin:** use the clearance cap, not an arbitrary weight cap {3}"
+     ]
+    },
+    {
+     "h": "Pharmacogenomic adjustments"
+    },
+    {
+     "ul": [
+      "**DPYD variants and fluoropyrimidines**",
+      [
+       "Variants cause fluorouracil and capecitabine toxicity",
+       "Pre-treatment genotyping with dose reduction lowered severe toxicity {10}",
+       "Heterozygous carriers: a reduced starting dose per CPIC or local protocol",
+       "Complete deficiency: avoid the drug"
+      ],
+      "**UGT1A1 and irinotecan**",
+      [
+       "Reduced SN-38 glucuronidation raises toxicity",
+       "Consider a lower starting dose per label or local protocol"
+      ]
+     ]
+    },
+    {
+     "h": "Toxicity-based changes"
+    },
+    {
+     "ul": [
+      "Hold or reduce on the protocol's counts and nonhematologic toxicity grades",
+      "Use the grading scale named in the protocol (e.g. CTCAE)",
+      "Growth factor support instead of dose reduction when the regimen is curative {12}",
+      [
+       "Primary prophylaxis: regimens with febrile neutropenia risk of about 20% or more {12}"
+      ],
+      "Never re-escalate after a reduction without a prescriber's decision"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 58-year-old woman, 112 kg and 165 cm, starts adjuvant chemotherapy with curative intent. The prescriber proposes capping the dose at a BSA of 2.0 m² to reduce toxicity. What is the best recommendation?",
+      "options": [
+       "Agree, obese patients always need caps",
+       "Use the actual-weight BSA and the full dose, with usual toxicity-based adjustments",
+       "Use ideal body weight",
+       "Reduce every drug by 20%",
+       "Switch to flat dosing for all agents"
+      ],
+      "a": 1,
+      "why": "The ASCO guideline recommends full weight-based dosing in obese adults, particularly with curative intent; empiric caps and reductions are not supported. {1}",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special populations",
+   "blocks": [
+    {
+     "ul": [
+      "**Older adults**",
+      [
+       "No uniform age-based reduction",
+       "Use geriatric assessment and calculated CrCl",
+       "Plan growth factor support early"
+      ],
+      "**Children**",
+      [
+       "Dose by BSA or by weight per protocol; many infants use mg/kg",
+       "Verify the unit on every protocol",
+       "Specialist pediatric oncology pharmacist review"
+      ],
+      "**Pregnancy and lactation**",
+      [
+       "Many cytotoxics are teratogenic, especially in the first trimester",
+       "Breastfeeding is generally avoided during chemotherapy"
+      ],
+      "**Obesity and sarcopenia**",
+      [
+       "Weight alone can hide low muscle mass",
+       "Creatinine overestimates GFR in low muscle mass patients"
+      ],
+      "**Dialysis**",
+      [
+       "Specialist review: timing, dialyzability and toxic metabolites"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Sarcopenic patients have low creatinine, so Cockcroft-Gault can overestimate clearance and push carboplatin doses too high; consider a floor on creatinine per local policy {3, 11}."
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "A dose that differs from protocol by more than the allowed variance",
+      "A vinca alkaloid prepared in a syringe or ordered intrathecally",
+      "Cisplatin ordered above the usual per-cycle range",
+      "Delayed methotrexate clearance with rising creatinine",
+      "Fever with neutropenia after chemotherapy",
+      "Burning, swelling or pain at the infusion site"
+     ]
+    },
+    {
+     "h": "Immediate actions"
+    },
+    {
+     "ul": [
+      "**Extravasation**",
+      [
+       "Stop the infusion; keep the cannula in place",
+       "Aspirate residual drug",
+       "Apply cold or heat per the agent and local protocol",
+       "Give an antidote per protocol, e.g. dexrazoxane for anthracyclines, hyaluronidase for vinca alkaloids",
+       "Mark the area, document and call the oncologist or plastic surgery"
+      ],
+      "**Intrathecal vinca alkaloid**",
+      [
+       "Neurosurgical and oncology emergency; call at once",
+       "Prevent: dispense in a minibag labelled for intravenous use only {4}"
+      ],
+      "**Fluorouracil or capecitabine overdose or early severe toxicity**",
+      [
+       "Uridine triacetate within the label window",
+       "Supportive care and growth factors per protocol"
+      ],
+      "**Delayed high-dose methotrexate clearance**",
+      [
+       "Hydration, urine alkalinisation and leucovorin per protocol",
+       "Glucarpidase for toxic levels with kidney injury"
+      ],
+      "**Febrile neutropenia:** see [[neutropenic fever|neutropenic fever]]; cultures and broad-spectrum antibiotics urgently per local protocol"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Suspected extravasation",
+      "cite": [
+       4
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Pain, swelling, redness at site",
+        "k": "start"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Stop infusion, keep cannula",
+        "k": "warn",
+        "items": [
+         "Aspirate drug",
+         "Elevate limb"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "t": "Identify the drug",
+        "k": "q",
+        "items": [
+         "Vesicant or irritant?"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "t": "Call oncology",
+        "k": "tx",
+        "items": [
+         "Document, photograph"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "t": "Apply antidote or pack",
+        "k": "tx",
+        "items": [
+         "Cold or heat per drug",
+         "Dexrazoxane for anthracyclines"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "t": "Reassess in 24 h",
+        "k": "ok",
+        "items": [
+         "Surgical review if necrosis"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "b",
+        "d"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "d",
+        "f"
+       ]
+      ],
+      "caption": "Follow the local extravasation protocol and antidote table."
+     }
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Using last cycle's weight",
+      "Confusing carboplatin and cisplatin",
+      "Missing a dose cap for vincristine (protocol cap)",
+      "Ignoring a drug interaction such as capecitabine with warfarin",
+      "Mixing up liposomal and conventional anthracyclines"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "When a number looks surprising, stop and recalculate from raw inputs. Never trust a copied BSA."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A carboplatin AUC 5 order is written for a 70-year-old man with CrCl 160 mL/min by Cockcroft-Gault. What is the maximum dose using the standard clearance cap?",
+      "options": [
+       "500 mg",
+       "625 mg",
+       "750 mg",
+       "1,000 mg"
+      ],
+      "a": 2,
+      "why": "Cap clearance at 125 mL/min: 5 × (125 + 25) = 750 mg. {3}",
+      "cite": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key trials, guidelines and controversies",
+   "blocks": [
+    {
+     "h": "Guidelines"
+    },
+    {
+     "ul": [
+      "**ASCO obesity guideline:** use full weight-based dosing {1}",
+      "**ASCO/ONS safety standards:** independent verification of orders and dosing {4}",
+      "**ASCO growth factors:** primary prophylaxis when febrile neutropenia risk is about 20% or more {12}"
+     ]
+    },
+    {
+     "h": "Evidence and controversies"
+    },
+    {
+     "ul": [
+      "**BSA reliability:** poor correlation with clearance for many drugs {5, 6}",
+      "**Flat dosing:** acceptable when pharmacokinetic variability is low relative to BSA {13}",
+      "**Dose intensity:** protect it in curative regimens {8}",
+      "**Pharmacogenomics:** DPYD testing reduced severe fluoropyrimidine toxicity {10}",
+      "**Organ dysfunction recommendations** often rest on limited data {9}",
+      "**Obesity:** uncertainty persists for novel agents and extremes of body size {1, 7}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Do not apply BSA caps or empiric reductions to obese patients without a protocol reason; ASCO supports full dosing {1, 7}."
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "BSA from height and weight",
+        "Mosteller: sqrt(cm × kg ÷ 3600)"
+       ],
+       [
+        "Carboplatin dose",
+        "Target AUC × (GFR + 25), clearance capped at 125 mL/min"
+       ],
+       [
+        "Obese patient, curative intent",
+        "Full weight-based dose, no empiric cap"
+       ],
+       [
+        "Carboplatin AUC 6 with CrCl 150",
+        "Cap: 6 × 150 = 900 mg"
+       ],
+       [
+        "Capecitabine, CrCl 40",
+        "Reduce to 75% of starting dose"
+       ],
+       [
+        "Capecitabine, CrCl 25",
+        "Contraindicated"
+       ],
+       [
+        "Doxorubicin, bilirubin 2 mg/dL",
+        "50% of the dose"
+       ],
+       [
+        "DPYD heterozygous carrier",
+        "Reduced fluoropyrimidine start dose per protocol"
+       ],
+       [
+        "Vincristine in a syringe",
+        "Wrong container: intravenous minibag only; fatal if intrathecal"
+       ],
+       [
+        "Anthracycline extravasation",
+        "Stop, aspirate, cold, dexrazoxane per protocol"
+       ],
+       [
+        "Fluorouracil overdose",
+        "Uridine triacetate within label window"
+       ],
+       [
+        "Delayed methotrexate clearance",
+        "Leucovorin, hydration; glucarpidase if toxic with AKI"
+       ],
+       [
+        "Regimen with febrile neutropenia risk of about 20% or more",
+        "Primary growth factor prophylaxis"
+       ]
+      ],
+      "cite": [
+       1,
+       3,
+       4,
+       9,
+       10,
+       11,
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**Mosteller BSA** = sqrt(height cm × weight kg ÷ 3600) {2}",
+      "**Calvert:** dose = AUC × (GFR + 25); cap GFR at 125 mL/min {3}",
+      "**ASCO:** obese adults receive full weight-based doses {1}",
+      "**Independent double check** is a required safety standard {4}",
+      "**Vinca alkaloids:** fatal if given intrathecally; label for intravenous use only",
+      "**DPYD** deficiency drives severe fluoropyrimidine toxicity {10}",
+      "**Growth factor prophylaxis** when febrile neutropenia risk is about 20% or more {12}",
+      "**Dose intensity** matters most in curative treatment {8}"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A pharmacist verifies a capecitabine prescription at the full starting dose for a patient with CrCl 42 mL/min. What is the best recommendation?",
+      "options": [
+       "Dispense as written",
+       "Reduce the starting dose to 75% per the label for CrCl 30-50",
+       "Contraindicated, do not dispense",
+       "Switch to carboplatin",
+       "Double the dose for better absorption"
+      ],
+      "a": 1,
+      "why": "For moderate renal impairment (CrCl 30-50) the label advises 75% of the starting dose; contraindicated below 30 mL/min. {9}",
+      "cite": [
+       9
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Which finding should prompt DPYD genotyping before starting a regimen?",
+      "options": [
+       "Starting capecitabine or fluorouracil",
+       "Starting carboplatin",
+       "Starting paclitaxel",
+       "Starting rituximab"
+      ],
+      "a": 0,
+      "why": "DPYD variants cause severe fluoropyrimidine toxicity; genotype-guided dosing reduced severe toxicity. {10}",
+      "cite": [
+       10
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Griggs JJ, Bohlke K, Balaban EP, et al. Appropriate systemic therapy dosing for obese adult patients with cancer: ASCO guideline update. *J Clin Oncol*. 2021;39(18):2037-2048.",
+   "doi": "10.1200/JCO.21.00471",
+   "title": "ASCO obesity dosing guideline",
+   "source": "J Clin Oncol · 2021"
+  },
+  {
+   "text": "Mosteller RD. Simplified calculation of body-surface area. *N Engl J Med*. 1987;317(17):1098.",
+   "doi": "10.1056/NEJM198710223171717",
+   "title": "Mosteller BSA",
+   "source": "N Engl J Med · 1987"
+  },
+  {
+   "text": "Calvert AH, Newell DR, Gumbrell LA, et al. Carboplatin dosage: prospective evaluation of a simple formula based on renal function. *J Clin Oncol*. 1989;7(11):1748-1756.",
+   "doi": "10.1200/JCO.1989.7.11.1748",
+   "title": "Calvert formula",
+   "source": "J Clin Oncol · 1989"
+  },
+  {
+   "text": "Neuss MN, Gilmore TR, Belderson KM, et al. 2016 updated ASCO/ONS chemotherapy administration safety standards, including standards for pediatric oncology. *J Oncol Pract*. 2016;12(12):1262-1271.",
+   "doi": "10.1200/JOP.2016.017905",
+   "title": "ASCO/ONS safety standards",
+   "source": "J Oncol Pract · 2016"
+  },
+  {
+   "text": "Gurney H. How to calculate the dose of chemotherapy. *Br J Cancer*. 2002;86(8):1297-1302.",
+   "doi": "10.1038/sj.bjc.6600139",
+   "title": "How to calculate chemotherapy dose",
+   "source": "Br J Cancer · 2002"
+  },
+  {
+   "text": "Baker SD, Verweij J, Rowinsky EK, et al. Role of body surface area in dosing of investigational anticancer agents in adults, 1991-2001. *J Natl Cancer Inst*. 2002;94(24):1883-1888.",
+   "doi": "10.1093/jnci/94.24.1883",
+   "title": "Role of BSA in dosing",
+   "source": "JNCI · 2002"
+  },
+  {
+   "text": "Hunter RJ, Navo MA, Thaker PH, et al. Dosing chemotherapy in obese patients: actual versus assigned body surface area. *Cancer Treat Rev*. 2009;35(1):69-78.",
+   "doi": "10.1016/j.ctrv.2008.07.005",
+   "title": "Dosing in obese patients",
+   "source": "Cancer Treat Rev · 2009"
+  },
+  {
+   "text": "Lyman GH. Impact of chemotherapy dose intensity on cancer patient outcomes. *J Natl Compr Canc Netw*. 2009;7(1):99-108.",
+   "doi": "10.6004/jnccn.2009.0009",
+   "title": "Chemotherapy dose intensity",
+   "source": "JNCCN · 2009"
+  },
+  {
+   "text": "Krens SD, Lassche G, Jansman FGA, et al. Dose recommendations for anticancer drugs in patients with renal or hepatic impairment. *Lancet Oncol*. 2019;20(4):e200-e207.",
+   "doi": "10.1016/S1470-2045(19)30145-7",
+   "title": "Dose recommendations in organ impairment",
+   "source": "Lancet Oncol · 2019"
+  },
+  {
+   "text": "Henricks LM, Lunenburg CATC, de Man FM, et al. DPYD genotype-guided dose individualisation of fluoropyrimidine therapy in patients with cancer: a prospective safety analysis. *Lancet Oncol*. 2018;19(11):1459-1467.",
+   "doi": "10.1016/S1470-2045(18)30686-7",
+   "title": "DPYD genotype-guided dosing",
+   "source": "Lancet Oncol · 2018"
+  },
+  {
+   "text": "Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. *Nephron*. 1976;16(1):31-41.",
+   "doi": "10.1159/000180580",
+   "title": "Cockcroft-Gault",
+   "source": "Nephron · 1976"
+  },
+  {
+   "text": "Smith TJ, Bohlke K, Lyman GH, et al. Recommendations for the use of WBC growth factors: American Society of Clinical Oncology clinical practice guideline update. *J Clin Oncol*. 2015;33(28):3199-3212.",
+   "doi": "10.1200/JCO.2015.62.3488",
+   "title": "ASCO growth factor guideline",
+   "source": "J Clin Oncol · 2015"
+  },
+  {
+   "text": "Mathijssen RHJ, de Jong FA, Loos WJ, et al. Flat-fixed dosing versus body surface area-based dosing of anticancer drugs in adults: does it make a difference? *Oncologist*. 2007;12(8):913-923.",
+   "doi": "10.1634/theoncologist.12-8-913",
+   "title": "Flat-fixed vs BSA dosing",
+   "source": "Oncologist · 2007"
+  }
+ ],
+ "glossary": {
+  "chemotherapeutic agents": [
+   "Chemotherapeutic agents",
+   "Cytotoxic drugs grouped by mechanism; dosing is narrow and toxicity-limited.",
+   "Pharmacology › Immunosuppressive and chemotherapeutic drugs"
+  ],
+  "principles of cancer care": [
+   "Principles of cancer care",
+   "General approach to cancer treatment, staging and supportive care.",
+   "Surgery › Preoperative and postoperative care"
+  ],
+  "neutropenic fever": [
+   "Neutropenic fever",
+   "Fever with a low neutrophil count after chemotherapy; an emergency.",
+   "Internal medicine › Hematology and oncology"
+  ],
+  "acute kidney injury": [
+   "Acute kidney injury",
+   "Rapid decline in kidney function, a risk with cisplatin and methotrexate.",
+   "Internal medicine › Nephrology"
+  ],
+  "chronic kidney disease": [
+   "Chronic kidney disease",
+   "Long-term loss of kidney function that alters drug dosing.",
+   "Internal medicine › Nephrology"
+  ],
+  "drug-induced liver injury": [
+   "Drug-induced liver injury",
+   "Liver damage caused by a medicine.",
+   "Internal medicine › Gastroenterology"
+  ],
+  "antiemetics": [
+   "Antiemetics",
+   "Drugs for chemotherapy-induced nausea and vomiting.",
+   "Pharmacology › Gastrointestinal drugs"
+  ],
+  "breast cancer": [
+   "Breast cancer",
+   "Common cancer treated with anthracyclines, taxanes and antibody therapy.",
+   "Internal medicine › Hematology and oncology"
+  ],
+  "colorectal cancer": [
+   "Colorectal cancer",
+   "Cancer treated with fluoropyrimidines, oxaliplatin and irinotecan.",
+   "Internal medicine › Gastroenterology"
+  ],
+  "lung cancer": [
+   "Lung cancer",
+   "Common cancer treated with platinum regimens and targeted agents.",
+   "Internal medicine › Pulmonology"
+  ],
+  "ovarian cancer": [
+   "Ovarian cancer",
+   "Gynecologic cancer treated with carboplatin and paclitaxel.",
+   "Obstetrics and gynecology › Gynecologic disorders"
+  ],
+  "pharmacotherapy during pregnancy": [
+   "Pharmacotherapy during pregnancy",
+   "Medication safety in pregnancy and lactation.",
+   "Pharmacology › General pharmacology"
+  ],
+  "introduction to geriatrics": [
+   "Introduction to geriatrics",
+   "Principles of care in older adults.",
+   "Behavioral sciences › Behavioral sciences"
+  ],
+  "fundamentals of pharmacology": [
+   "Fundamentals of pharmacology",
+   "Basic principles of drug action, kinetics and dosing.",
+   "Pharmacology › General pharmacology"
+  ],
+  "cockcroft-gault": [
+   "Cockcroft-Gault equation",
+   "Creatinine clearance estimate from age, weight, sex and serum creatinine.",
+   "Pharmacy › Oncology pharmacy"
+  ],
+  "auc": [
+   "Area under the curve",
+   "Total drug exposure over time; the target for carboplatin dosing.",
+   "Pharmacy › Oncology pharmacy"
+  ],
+  "bsa": [
+   "Body surface area",
+   "Estimated body surface used to scale doses in mg/m².",
+   "Pharmacy › Oncology pharmacy"
+  ],
+  "dpyd": [
+   "DPYD",
+   "Gene for dihydropyrimidine dehydrogenase; variants cause severe fluoropyrimidine toxicity.",
+   "Pharmacy › Oncology pharmacy"
+  ],
+  "vesicant": [
+   "Vesicant",
+   "A drug that damages tissue if it leaks outside the vein.",
+   "Pharmacy › Oncology pharmacy"
+  ],
+  "ctcae": [
+   "CTCAE",
+   "Common Terminology Criteria for Adverse Events; a standard toxicity grading scale.",
+   "Pharmacy › Oncology pharmacy"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

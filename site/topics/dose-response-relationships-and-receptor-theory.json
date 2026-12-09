@@ -1,0 +1,1210 @@
+{
+ "title": "Dose-response relationships and receptor theory",
+ "category": [
+  "Pharmacy",
+  "Pharmacodynamics and pharmacogenomics"
+ ],
+ "aliases": [
+  "Dose-response",
+  "Receptor theory",
+  "EC50",
+  "Emax",
+  "Schild plot",
+  "Partial agonist",
+  "Potency and efficacy",
+  "Pharmacodynamics"
+ ],
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A dose-response relationship links how much drug is given or present to how large the effect is. Plotted against log dose it is an S-shaped curve with two key features: ==potency (EC50) and maximal efficacy (Emax)==. {3}"
+    },
+    {
+     "p": "Receptor theory explains the curve. A drug binds a receptor with a given affinity (Kd) and then produces a response in proportion to its intrinsic activity. Agonists activate, antagonists block, partial agonists activate weakly. {1, 6, 11}"
+    },
+    {
+     "p": "The shape of the curve change tells the mechanism: a ^^parallel rightward shift^^ means competitive antagonism, a ^^fall in the maximum^^ means insurmountable block or a partial agonist. {8}"
+    },
+    {
+     "p": "Pharmacists use these ideas for titration, ceiling effects, overdose reversal and narrow-index drug monitoring. {9, 10}"
+    },
+    {
+     "mindmap": {
+      "root": "Dose-response and receptors",
+      "nodes": [
+       {
+        "t": "Curves",
+        "s": "doseresponse",
+        "c": [
+         "Graded and quantal",
+         "Potency vs efficacy"
+        ]
+       },
+       {
+        "t": "Receptor theory",
+        "s": "receptortheory",
+        "c": [
+         "Affinity and occupancy",
+         "Spare receptors"
+        ]
+       },
+       {
+        "t": "Drug types",
+        "s": "drugtypes",
+        "c": [
+         "Agonists, partial agonists",
+         "Antagonists, allosteric"
+        ]
+       },
+       {
+        "t": "Equations",
+        "s": "quantitative",
+        "c": [
+         "Emax, Hill, Schild",
+         "Cheng-Prusoff"
+        ]
+       },
+       {
+        "t": "Clinical use",
+        "s": "clinical",
+        "c": [
+         "Ceiling effects",
+         "Therapeutic index"
+        ]
+       },
+       {
+        "t": "Variability",
+        "s": "special",
+        "c": [
+         "Tolerance, genetics",
+         "Disease, age"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Antagonists in overdose",
+         "Short-acting reversal"
+        ]
+       },
+       {
+        "t": "Advanced ideas",
+        "s": "evidence",
+        "c": [
+         "Biased agonism",
+         "Allostery"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Dose-response curve:** relationship between dose (or concentration) and effect",
+      [
+       "**Graded** curve: effect size in one individual",
+       "**Quantal** curve: fraction of a population with an all-or-none effect"
+      ],
+      "**Potency:** how much drug is needed for a given effect, read from the EC50 or ED50",
+      [
+       "Left-shifted curve = more potent"
+      ],
+      "**Efficacy:** the maximum effect a drug can produce (Emax)",
+      [
+       "Clinically more important than potency"
+      ],
+      "**Affinity:** how tightly a drug binds a receptor (Kd; lower Kd = higher affinity)",
+      "**Intrinsic activity (efficacy at receptor level):** ability of the bound drug to activate the receptor",
+      "**Receptor reserve (spare receptors):** a maximal response can occur when only a fraction of receptors is occupied",
+      "**Therapeutic index:** TD50 ÷ ED50 (or LD50 ÷ ED50 in animals)",
+      [
+       "**Therapeutic window:** the concentration range between effect and toxicity"
+      ],
+      "**Tolerance, tachyphylaxis, desensitisation:** reduced response with repeated exposure"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Potency is about the dose, efficacy is about the ceiling. A very potent drug may still have a low ceiling; a weaker drug may reach a higher maximum."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doseresponse",
+   "title": "Dose-response curves",
+   "blocks": [
+    {
+     "h": "Shape"
+    },
+    {
+     "ul": [
+      "**Log dose** against effect gives a sigmoid curve",
+      [
+       "Slope is steepest around the EC50",
+       "The plateau is Emax"
+      ],
+      "**Hill slope:** steepness of the curve",
+      [
+       "Steep curve: a small dose change moves effect from none to full",
+       "Shallow curve: forgiving dose adjustment"
+      ],
+      "**Comparing two drugs**",
+      [
+       "Curve to the left: more potent",
+       "Curve with a higher plateau: more efficacious"
+      ]
+     ]
+    },
+    {
+     "table": {
+      "title": "Reading curves",
+      "cols": [
+       "Interpretation",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "Same Emax, different EC50",
+        "cells": [
+         "Different potency, same ceiling",
+         "Fentanyl vs morphine analgesia"
+        ]
+       },
+       {
+        "label": "Different Emax",
+        "cells": [
+         "Different efficacy",
+         "Loop diuretic (high ceiling) vs thiazide (lower ceiling)"
+        ]
+       },
+       {
+        "label": "Right shift, same Emax",
+        "cells": [
+         "Competitive antagonist present",
+         "Naloxone with morphine"
+        ]
+       },
+       {
+        "label": "Lower Emax",
+        "cells": [
+         "Partial agonist or insurmountable antagonist",
+         "Buprenorphine; phenoxybenzamine"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       3
+      ]
+     }
+    },
+    {
+     "h": "Quantal curves and safety"
+    },
+    {
+     "ul": [
+      "**ED50:** dose effective in 50% of subjects",
+      "**TD50:** dose toxic in 50% of subjects",
+      "**Therapeutic index** = TD50 ÷ ED50; a small value means a narrow margin {10}",
+      "**Certain safety factor** compares the dose that is toxic in 1% with the dose effective in 99%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "receptortheory",
+   "title": "Receptor theory",
+   "blocks": [
+    {
+     "h": "Occupancy"
+    },
+    {
+     "ul": [
+      "**Occupancy theory:** fraction of receptors bound = [L] ÷ ([L] + Kd) {6}",
+      [
+       "At [L] = Kd, 50% of receptors are occupied",
+       "At [L] = 9 × Kd, 90% are occupied"
+      ],
+      "**Law of mass action** applies to binding and dissociation",
+      "**Response is not always proportional to occupancy** {4, 6}",
+      [
+       "Receptor reserve: a full response with partial occupancy",
+       "Efficacy and tissue coupling shape the response"
+      ]
+     ]
+    },
+    {
+     "h": "Models"
+    },
+    {
+     "ul": [
+      "**Classical occupancy model:** response proportional to occupancy",
+      "**Operational model:** separates affinity (KA), efficacy (tau) and system effect {4}",
+      "**Two-state model:** receptors toggle between inactive and active states",
+      [
+       "Agonists stabilise the active state",
+       "Inverse agonists stabilise the inactive state",
+       "Neutral antagonists block both"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Receptor families**",
+      [
+       "G protein-coupled receptors",
+       "Ligand-gated ion channels",
+       "Enzyme-linked receptors",
+       "Nuclear receptors"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "With spare receptors, the agonist EC50 is lower than its Kd. Reserve explains why an irreversible antagonist first shifts the curve right and only later lowers the maximum {4, 11}."
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drugtypes",
+   "title": "Agonists and antagonists",
+   "blocks": [
+    {
+     "table": {
+      "title": "Drug types and curve effects",
+      "cols": [
+       "Mechanism",
+       "Curve effect",
+       "Example"
+      ],
+      "rows": [
+       {
+        "group": "Activators"
+       },
+       {
+        "label": "Full agonist",
+        "cells": [
+         "Produces maximal response",
+         "Reference curve",
+         "Morphine, isoproterenol"
+        ]
+       },
+       {
+        "label": "Partial agonist",
+        "cells": [
+         "Submaximal even at full occupancy; can antagonise a full agonist",
+         "Lower Emax",
+         "Buprenorphine, aripiprazole"
+        ]
+       },
+       {
+        "label": "Inverse agonist",
+        "cells": [
+         "Reduces constitutive receptor activity",
+         "Below baseline",
+         "Some H1 antihistamines"
+        ]
+       },
+       {
+        "group": "Blockers"
+       },
+       {
+        "label": "Competitive antagonist",
+        "cells": [
+         "Reversible; shifts curve right, Emax unchanged",
+         "Parallel right shift",
+         "Naloxone, atropine, propranolol"
+        ]
+       },
+       {
+        "label": "Irreversible antagonist",
+        "cells": [
+         "Covalent or very slow dissociation",
+         "Right shift then lower Emax",
+         "Phenoxybenzamine, aspirin on COX"
+        ]
+       },
+       {
+        "label": "Noncompetitive or allosteric antagonist",
+        "cells": [
+         "Binds a different site",
+         "Lower Emax",
+         "Maraviroc at CCR5"
+        ]
+       },
+       {
+        "group": "Others"
+       },
+       {
+        "label": "Allosteric modulator (PAM)",
+        "cells": [
+         "Enhances response to the natural agonist",
+         "Left shift or higher Emax",
+         "Benzodiazepines at GABA-A, cinacalcet"
+        ]
+       },
+       {
+        "label": "Physiologic antagonist",
+        "cells": [
+         "Opposite effect via another receptor",
+         "Functional offset",
+         "Epinephrine vs histamine"
+        ]
+       },
+       {
+        "label": "Chemical antagonist",
+        "cells": [
+         "Binds the drug directly",
+         "No receptor involved",
+         "Protamine vs heparin"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       5,
+       9
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Two classic traps**",
+      [
+       "Partial agonists lower the effect of full agonists, so they can precipitate withdrawal {9}",
+       "Irreversible drugs act for the life of the target, not the half-life of the drug"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Aspirin's effect on platelets lasts about as long as platelet turnover (days), not its short plasma half-life. Duration follows target recovery for irreversible drugs."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quantitative",
+   "title": "Equations and worked examples",
+   "blocks": [
+    {
+     "ul": [
+      "**Emax model:** E = Emax × C ÷ (EC50 + C) {3}",
+      "**Hill equation:** E = Emax × C^n ÷ (EC50^n + C^n)",
+      "**Cheng-Prusoff:** Ki = IC50 ÷ (1 + [L] ÷ Kd) for competitive displacement {7}",
+      "**Dose ratio with a competitive antagonist:** r = 1 + [B] ÷ KB",
+      "**Schild analysis:** log (r − 1) = log [B] − log KB; the x-intercept gives pA2 {8}",
+      [
+       "A slope of 1 supports simple competitive antagonism"
+      ]
+     ]
+    },
+    {
+     "table": {
+      "title": "Worked examples",
+      "cols": [
+       "Inputs",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Occupancy",
+        "cells": [
+         "Kd 10 nM, [L] 10 nM",
+         "50% occupied"
+        ]
+       },
+       {
+        "label": "Occupancy",
+        "cells": [
+         "Kd 10 nM, [L] 90 nM",
+         "90 ÷ 100 = 90% occupied"
+        ]
+       },
+       {
+        "label": "Emax model",
+        "cells": [
+         "Emax 100%, EC50 5 mg/L, C 20 mg/L",
+         "20 ÷ 25 = 80% of Emax"
+        ]
+       },
+       {
+        "label": "Dose ratio",
+        "cells": [
+         "Antagonist 10 nM, KB 1 nM",
+         "r = 1 + 10 = 11; agonist must rise 11-fold"
+        ]
+       },
+       {
+        "label": "Cheng-Prusoff",
+        "cells": [
+         "IC50 20 nM, [L] 5 nM, Kd 5 nM",
+         "Ki = 20 ÷ 2 = 10 nM"
+        ]
+       },
+       {
+        "label": "Therapeutic index",
+        "cells": [
+         "TD50 120 mg, ED50 10 mg",
+         "12; larger than a drug with TI 2"
+        ]
+       }
+      ],
+      "cite": [
+       3,
+       7,
+       8
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "In the presence of 10 nM of a competitive antagonist, an agonist's EC50 rises from 5 nM to 55 nM with no change in Emax. What is the antagonist's KB?",
+      "options": [
+       "0.1 nM",
+       "1 nM",
+       "10 nM",
+       "11 nM"
+      ],
+      "a": 1,
+      "why": "Dose ratio r = 55 ÷ 5 = 11. r = 1 + [B] ÷ KB, so KB = 10 ÷ 10 = 1 nM. {8}",
+      "cite": [
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical relevance",
+   "blocks": [
+    {
+     "flow": {
+      "title": "What did drug B do to the dose-response curve?",
+      "cite": [
+       1,
+       8
+      ],
+      "cols": 4,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Add drug B to agonist A",
+        "k": "start",
+        "items": [
+         "Compare the two curves"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Lower maximal effect?",
+        "k": "q"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "t": "Direction of shift?",
+        "k": "q",
+        "items": [
+         "Same Emax"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "t": "B has its own effect?",
+        "k": "q"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "t": "Competitive antagonist",
+        "k": "dx",
+        "items": [
+         "Parallel right shift",
+         "Surmountable"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "t": "Potentiator or PAM",
+        "k": "dx",
+        "items": [
+         "Left shift"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "t": "Partial agonist",
+        "k": "dx",
+        "items": [
+         "Acts as antagonist to A"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 4,
+        "c": 4,
+        "t": "Insurmountable antagonist",
+        "k": "dx",
+        "items": [
+         "Irreversible or allosteric"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "Right"
+       ],
+       [
+        "c",
+        "f",
+        "Left"
+       ],
+       [
+        "d",
+        "g",
+        "Yes"
+       ],
+       [
+        "d",
+        "h",
+        "No"
+       ]
+      ],
+      "caption": "Use the pattern to infer mechanism before deciding how to overcome or exploit the interaction."
+     }
+    },
+    {
+     "ul": [
+      "**Titration:** dose by response, not by a fixed number",
+      [
+       "Use the steep part of the curve for small steps",
+       "Stop when the plateau is reached; further dose adds toxicity"
+      ],
+      "**Ceiling effects**",
+      [
+       "Buprenorphine: ceiling for respiratory depression at higher doses {9}",
+       "Thiazides plateau, loop diuretics do not"
+      ],
+      "**Narrow therapeutic index drugs:** warfarin, digoxin, lithium, phenytoin, aminoglycosides {10}",
+      [
+       "Monitor concentrations",
+       "Small changes in dose, clearance or interactions matter"
+      ],
+      "**Competitive antagonism can be overcome with more agonist**",
+      [
+       "Naloxone vs opioids",
+       "Atropine vs excess acetylcholine"
+      ],
+      "**Irreversible or slow-off drugs:** recovery needs new target synthesis",
+      [
+       "Platelet COX inhibition by aspirin",
+       "Proton pump inhibition by omeprazole"
+      ],
+      "**Delayed effects:** indirect response drugs act through turnover, not plasma peak {3}",
+      [
+       "Warfarin lowers clotting factor activity after a lag"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "**Connect to disease pages**",
+      [
+       "[[opioid overdose|opioid-overdose]]: competitive reversal",
+       "[[sympathomimetic drugs|sympathomimetic-drugs]] and [[sympatholytic drugs|sympatholytic-drugs]]: receptor agonists and blockers",
+       "[[parasympathomimetic drugs|parasympathomimetic-drugs]]: acetylcholine excess and atropine"
+      ]
+     ],
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Drug A (EC50 1 nM, Emax 100%) and drug B (EC50 100 nM, Emax 100%) act at the same receptor. Which statement is correct?",
+      "options": [
+       "A is more potent and equally efficacious",
+       "B is more potent and equally efficacious",
+       "A is more efficacious",
+       "B is more efficacious"
+      ],
+      "a": 0,
+      "why": "The lower EC50 shows higher potency; equal Emax shows equal efficacy. {3}",
+      "cite": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Sources of variability",
+   "blocks": [
+    {
+     "ul": [
+      "**Receptor density and coupling:** change with disease and age",
+      "**Desensitisation and downregulation** with chronic agonists",
+      [
+       "Reduced response to inhaled beta-agonists with heavy use",
+       "Opioid tolerance"
+      ],
+      "**Upregulation** with chronic blockers",
+      [
+       "Rebound hypertension or tachycardia after abrupt beta-blocker or clonidine withdrawal"
+      ],
+      "**Genetic polymorphisms** in receptors and enzymes",
+      "**Drug-drug interactions at the receptor:** competition, additive or antagonistic effects",
+      "**Age, organ function and disease** change both PK and sensitivity",
+      "**Placebo and nocebo effects** add to apparent response"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A patient who 'needs more and more' of a drug may have tolerance, not progressing disease; check PK, adherence and receptor adaptation before escalating."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Using receptor theory in overdose"
+    },
+    {
+     "ul": [
+      "**Competitive antagonist exists:** titrate it to effect",
+      [
+       "Opioid: naloxone, remembering it is shorter-acting than many opioids",
+       "Benzodiazepine: flumazenil carries a seizure risk in chronic users",
+       "Beta-agonist or antimuscarinic excess: supportive plus specific antagonists per protocol"
+      ],
+      "**Irreversible inhibition:** organophosphates",
+      [
+       "Atropine competes with excess acetylcholine at muscarinic receptors; titrate to dry secretions",
+       "Pralidoxime reactivates the enzyme per local protocol"
+      ],
+      "**Physiologic bypass**",
+      [
+       "Beta-blocker overdose: glucagon, high-dose insulin per toxicology",
+       "Calcium channel blocker overdose: calcium"
+      ],
+      "**Chemical antagonism**",
+      [
+       "Heparin: protamine, about 1 mg per 100 units of recent heparin (label)",
+       "Digoxin: antibody fragments"
+      ]
+     ]
+    },
+    {
+     "flow": {
+      "title": "Reversing a toxic exposure by mechanism",
+      "cite": [
+       1
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Toxic drug exposure",
+        "k": "start",
+        "items": [
+         "ABC first",
+         "Identify agent"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Competitive antagonist available?",
+        "k": "q"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "t": "Give antagonist, titrate",
+        "k": "tx",
+        "items": [
+         "Reassess breathing or effect"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "t": "Other antidote or bypass",
+        "k": "tx",
+        "items": [
+         "Chemical, physiologic, enzyme reactivator",
+         "Call poison center"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "t": "Antagonist shorter than agent?",
+        "k": "q"
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 1,
+        "t": "Repeat dose or infusion",
+        "k": "warn",
+        "items": [
+         "Observe for rebound"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "t": "Escalate",
+        "k": "ok",
+        "items": [
+         "ICU, toxicology advice"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "d",
+        "g"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Naloxone wearing off while the opioid persists",
+      "Giving flumazenil in a mixed or chronic-benzodiazepine ingestion",
+      "Treating a partial-agonist patient with a full agonist antagonist protocol",
+      "Assuming a 'normal' dose works in a tolerant patient"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "When an antagonist works but the patient re-sedates, the antagonist's half-life was shorter than the drug's. Plan an observation period or infusion."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Advanced concepts and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "**Biased agonism (functional selectivity):** ligands stabilise different receptor conformations and pathways {2, 12}",
+      [
+       "G protein versus arrestin signalling",
+       "Examples: oliceridine (mu opioid), carvedilol (beta receptor)",
+       "Clinical advantage remains under study"
+      ],
+      "**Allosteric modulation:** changes affinity or efficacy of the endogenous ligand {5}",
+      [
+       "Higher subtype selectivity possible",
+       "Ceiling effect: modulation saturates"
+      ],
+      "**Historical foundations:** Clark occupancy, Ariens intrinsic activity, Stephenson efficacy, Black and Leff operational model {4, 6, 11}",
+      "**Terminology:** use IUPHAR conventions for symbols and terms {1}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Biased agonists dissociate therapeutic signalling from side-effect signalling in theory; proving this in patients requires outcome data {2, 12}."
+     },
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Curve shifts left, same Emax",
+        "More potent drug or potentiation"
+       ],
+       [
+        "Higher plateau",
+        "More efficacious drug"
+       ],
+       [
+        "Parallel right shift, same Emax",
+        "Competitive antagonist; overcome with more agonist"
+       ],
+       [
+        "Lower Emax with no effect of its own",
+        "Noncompetitive or irreversible antagonist"
+       ],
+       [
+        "Lower Emax, produces some effect",
+        "Partial agonist"
+       ],
+       [
+        "Buprenorphine in a patient on high-dose methadone",
+        "Precipitated withdrawal"
+       ],
+       [
+        "Aspirin and platelets",
+        "Irreversible COX block; recovery by new platelets"
+       ],
+       [
+        "Naloxone re-sedation after 1 hour",
+        "Antagonist shorter than agonist; repeat or infuse"
+       ],
+       [
+        "Kd 10 nM, free ligand 10 nM",
+        "50% receptor occupancy"
+       ],
+       [
+        "Dose ratio 11 with 10 nM antagonist",
+        "KB = 1 nM"
+       ],
+       [
+        "Therapeutic index 12 vs 2",
+        "Wider margin vs narrow margin"
+       ],
+       [
+        "Abrupt clonidine or beta-blocker stop",
+        "Rebound from receptor upregulation"
+       ],
+       [
+        "Organophosphate poisoning",
+        "Atropine titrated to secretions plus pralidoxime"
+       ]
+      ],
+      "cite": [
+       1,
+       3,
+       8,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**Potency** = position of the curve; **efficacy** = height of the plateau {3}",
+      "**Competitive antagonist:** parallel right shift, no change in Emax {8}",
+      "**Noncompetitive or irreversible:** lower Emax",
+      "**Partial agonist:** lower Emax and antagonises a full agonist {9}",
+      "**Spare receptors:** maximal response with partial occupancy; EC50 below Kd {4}",
+      "**Therapeutic index** = TD50 ÷ ED50; narrow in warfarin, digoxin, lithium, phenytoin {10}",
+      "**Cheng-Prusoff:** Ki = IC50 ÷ (1 + [L] ÷ Kd) {7}",
+      "**Schild:** r = 1 + [B] ÷ KB; pA2 = −log KB for a competitive antagonist {8}"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient maintained on high-dose methadone is given buprenorphine and develops abrupt withdrawal. What best explains this?",
+      "options": [
+       "Buprenorphine is a full agonist with low affinity",
+       "Buprenorphine is a partial agonist with high affinity that displaces methadone",
+       "Buprenorphine is an irreversible antagonist",
+       "Buprenorphine induces methadone metabolism"
+      ],
+      "a": 1,
+      "why": "High affinity with low intrinsic activity lets buprenorphine displace a full agonist and lower net receptor activation. {9}",
+      "cite": [
+       9
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Which finding most strongly supports a narrow therapeutic index for a drug?",
+      "options": [
+       "TD50 is 12 times the ED50",
+       "TD50 is only about twice the ED50",
+       "The curve is very shallow",
+       "Emax is low"
+      ],
+      "a": 1,
+      "why": "A TD50 close to the ED50 leaves little margin; such drugs need concentration monitoring. {10}",
+      "cite": [
+       10
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Neubig RR, Spedding M, Kenakin T, Christopoulos A. International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology. *Pharmacol Rev*. 2003;55(4):597-606.",
+   "doi": "10.1124/pr.55.4.4",
+   "title": "IUPHAR terms and symbols",
+   "source": "Pharmacol Rev · 2003"
+  },
+  {
+   "text": "Kenakin T. Functional selectivity and biased receptor signaling. *J Pharmacol Exp Ther*. 2011;336(2):296-302.",
+   "doi": "10.1124/jpet.110.173948",
+   "title": "Functional selectivity and biased signaling",
+   "source": "J Pharmacol Exp Ther · 2011"
+  },
+  {
+   "text": "Holford NHG, Sheiner LB. Understanding the dose-effect relationship: clinical application of pharmacokinetic-pharmacodynamic models. *Clin Pharmacokinet*. 1981;6(6):429-453.",
+   "doi": "10.2165/00003088-198106060-00002",
+   "title": "PK-PD models and dose-effect",
+   "source": "Clin Pharmacokinet · 1981"
+  },
+  {
+   "text": "Black JW, Leff P. Operational models of pharmacological agonism. *Proc R Soc Lond B*. 1983;220(1219):141-162.",
+   "doi": "10.1098/rspb.1983.0093",
+   "title": "Operational model of agonism",
+   "source": "Proc R Soc B · 1983"
+  },
+  {
+   "text": "Wootten D, Christopoulos A, Sexton PM. Emerging paradigms in GPCR allostery: implications for drug discovery. *Nat Rev Drug Discov*. 2013;12(8):630-644.",
+   "doi": "10.1038/nrd4052",
+   "title": "GPCR allostery",
+   "source": "Nat Rev Drug Discov · 2013"
+  },
+  {
+   "text": "Colquhoun D. The quantitative analysis of drug-receptor interactions: a short history. *Trends Pharmacol Sci*. 2006;27(3):149-157.",
+   "doi": "10.1016/j.tips.2006.01.008",
+   "title": "History of drug-receptor analysis",
+   "source": "Trends Pharmacol Sci · 2006"
+  },
+  {
+   "text": "Cheng Y, Prusoff WH. Relationship between the inhibition constant (KI) and the concentration of inhibitor which causes 50 per cent inhibition (I50) of an enzymatic reaction. *Biochem Pharmacol*. 1973;22(23):3099-3108.",
+   "doi": "10.1016/0006-2952(73)90196-2",
+   "title": "Cheng-Prusoff",
+   "source": "Biochem Pharmacol · 1973"
+  },
+  {
+   "text": "Arunlakshana O, Schild HO. Some quantitative uses of drug antagonists. *Br J Pharmacol Chemother*. 1959;14(1):48-58.",
+   "doi": "10.1111/j.1476-5381.1959.tb00928.x",
+   "title": "Schild analysis",
+   "source": "Br J Pharmacol · 1959"
+  },
+  {
+   "text": "Walsh SL, Preston KL, Stitzer ML, Cone EJ, Bigelow GE. Clinical pharmacology of buprenorphine: ceiling effects at high doses. *Clin Pharmacol Ther*. 1994;55(5):569-580.",
+   "doi": "10.1038/clpt.1994.71",
+   "title": "Buprenorphine ceiling effects",
+   "source": "Clin Pharmacol Ther · 1994"
+  },
+  {
+   "text": "Tamargo J, Le Heuzey JY, Mabo P. Narrow therapeutic index drugs: a clinical pharmacological consideration to flecainide. *Eur J Clin Pharmacol*. 2015;71(5):549-567.",
+   "doi": "10.1007/s00228-015-1832-0",
+   "title": "Narrow therapeutic index drugs",
+   "source": "Eur J Clin Pharmacol · 2015"
+  },
+  {
+   "text": "Rang HP. The receptor concept: pharmacology's big idea. *Br J Pharmacol*. 2006;147(Suppl 1):S9-S16.",
+   "doi": "10.1038/sj.bjp.0706457",
+   "title": "The receptor concept",
+   "source": "Br J Pharmacol · 2006"
+  },
+  {
+   "text": "Urban JD, Clarke WP, von Zastrow M, et al. Functional selectivity and classical concepts of quantitative pharmacology. *J Pharmacol Exp Ther*. 2007;320(1):1-13.",
+   "doi": "10.1124/jpet.106.104463",
+   "title": "Functional selectivity and quantitative pharmacology",
+   "source": "J Pharmacol Exp Ther · 2007"
+  }
+ ],
+ "glossary": {
+  "fundamentals of pharmacology": [
+   "Fundamentals of pharmacology",
+   "Core principles of pharmacokinetics and pharmacodynamics.",
+   "Pharmacology › General pharmacology"
+  ],
+  "drug overview": [
+   "Drug overview",
+   "General overview of drug classes and actions.",
+   "Pharmacology › General pharmacology"
+  ],
+  "opioids": [
+   "Opioids",
+   "Mu-receptor agonists and partial agonists, including buprenorphine.",
+   "Pharmacology › Analgesics"
+  ],
+  "sedative-hypnotic drugs": [
+   "Sedative-hypnotic drugs",
+   "Includes benzodiazepines, which are positive allosteric modulators at GABA-A.",
+   "Pharmacology › Anesthesia"
+  ],
+  "opioid-overdose": [
+   "Opioid overdose",
+   "Respiratory depression reversed by competitive antagonism with naloxone.",
+   "Pharmacology › Adverse effects and toxicities"
+  ],
+  "sympathomimetic-drugs": [
+   "Sympathomimetic drugs",
+   "Agonists at adrenergic receptors.",
+   "Pharmacology › Autonomic drugs"
+  ],
+  "sympatholytic-drugs": [
+   "Sympatholytic drugs",
+   "Adrenergic antagonists and related drugs.",
+   "Pharmacology › Autonomic drugs"
+  ],
+  "parasympathomimetic-drugs": [
+   "Parasympathomimetic drugs",
+   "Cholinergic agonists and cholinesterase inhibitors.",
+   "Pharmacology › Autonomic drugs"
+  ],
+  "asthma": [
+   "Asthma",
+   "Disease in which receptor desensitisation to beta-agonists matters.",
+   "Internal medicine › Pulmonology"
+  ],
+  "emax": [
+   "Emax",
+   "The maximum effect a drug can produce.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "ec50": [
+   "EC50",
+   "Concentration giving half of the maximal effect; a measure of potency.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "kd": [
+   "Kd",
+   "Dissociation constant; the ligand concentration giving half-maximal receptor occupancy.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "therapeutic index": [
+   "Therapeutic index",
+   "Ratio of the toxic dose to the effective dose.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "partial agonist": [
+   "Partial agonist",
+   "A ligand that cannot produce the maximal response even at full occupancy.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "receptor reserve": [
+   "Receptor reserve",
+   "Spare receptors that let a full response occur at low occupancy.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "biased agonism": [
+   "Biased agonism",
+   "Selective activation of one signalling pathway of a receptor.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "schild analysis": [
+   "Schild analysis",
+   "Method to estimate an antagonist's affinity from dose ratios.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

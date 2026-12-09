@@ -1,0 +1,1649 @@
+{
+ "title": "Drug clearance",
+ "category": [
+  "Pharmacy",
+  "Pharmacokinetics and TDM"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "**[[Clearance|clearance]] (CL)** is the volume of blood or plasma completely cleared of drug per unit time (L/h or mL/min). It sets the **maintenance dose** needed to reach a target concentration. {7}"
+    },
+    {
+     "p": "Total clearance is the sum of organ clearances: mainly the **kidney** (filtration, secretion, reabsorption) and the **liver** (metabolism, biliary excretion). Disease, age, body size, interactions and genes all change it. {6, 12}"
+    },
+    {
+     "p": "At the bedside, clearance is estimated from creatinine ([[Cockcroft-Gault|cockcroft-gault]], CKD-EPI), liver function ([[Child-Pugh|child-pugh score]]) and the drug's own label. Estimates are only as good as their assumptions: steady-state creatinine, normal muscle mass, a sensible dosing weight. {1, 3, 4}"
+    },
+    {
+     "p": "Pharmacist's job: ==find the main route of elimination, estimate how much it is impaired, then change the dose or interval and confirm with a level when the drug is narrow-therapeutic-index==. {5, 13, 14}"
+    },
+    {
+     "mindmap": {
+      "root": "Drug clearance",
+      "nodes": [
+       {
+        "t": "Principles",
+        "s": "principles",
+        "c": [
+         "CL = rate out / concentration",
+         "t½ = 0.693 × Vd / CL"
+        ]
+       },
+       {
+        "t": "Renal clearance",
+        "s": "renal",
+        "c": [
+         "Filtration, secretion, reabsorption",
+         "fe decides renal weight"
+        ]
+       },
+       {
+        "t": "Hepatic clearance",
+        "s": "hepatic",
+        "c": [
+         "Extraction ratio",
+         "Flow vs capacity limited"
+        ]
+       },
+       {
+        "t": "Estimating renal function",
+        "s": "estimate",
+        "c": [
+         "Cockcroft-Gault",
+         "CKD-EPI, cystatin C"
+        ]
+       },
+       {
+        "t": "Special populations",
+        "s": "special",
+        "c": [
+         "Obesity, critical illness",
+         "Children, older adults, pregnancy"
+        ]
+       },
+       {
+        "t": "Dose adjustment",
+        "s": "adjust",
+        "c": [
+         "Reduce dose or extend interval",
+         "Loading dose unchanged"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Accumulation toxicity",
+         "Dialysis removal"
+        ]
+       },
+       {
+        "t": "Rapid review",
+        "s": "rapid",
+        "c": [
+         "Cases and answers"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Clearance (CL):** rate of drug elimination ÷ plasma concentration {7}",
+      [
+       "Units: L/h or mL/min",
+       "It is a volume, not an amount: it does not say how many milligrams leave per hour",
+       "Amount eliminated per hour = CL × concentration"
+      ],
+      "**Total body clearance:** CL renal + CL hepatic + CL other (lung, gut, skin, dialysis)",
+      "**[[Volume of distribution|volume of distribution]] (Vd):** the apparent volume that holds the drug at the measured concentration",
+      [
+       "Sets the loading dose",
+       "Does not set the maintenance dose"
+      ],
+      "**[[Half-life|half-life]] (t½):** time for the concentration to fall by half",
+      [
+       "==t½ = 0.693 × Vd ÷ CL==",
+       "A change in t½ can come from CL, from Vd or from both"
+      ],
+      "**[[Steady state|steady state]]:** input rate equals elimination rate",
+      [
+       "Reached after about 4–5 half-lives",
+       "Average concentration = (F × dose rate) ÷ CL"
+      ],
+      "**[[Extraction ratio|extraction ratio]] (E):** fraction of drug removed by an organ in one pass",
+      "**[[Fraction excreted unchanged|fraction excreted unchanged]] (fe):** share of a dose that leaves in urine as the parent drug",
+      "**Oral clearance (CL/F):** what you can measure after oral dosing when [[bioavailability|bioavailability]] (F) is unknown",
+      "**[[Intrinsic clearance|intrinsic clearance]] (CLint):** the liver's maximum metabolic capacity for a drug when blood flow and binding are not limiting"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Clearance and half-life are not the same thing. Clearance is organ efficiency. Half-life also depends on how widely the drug spreads (Vd)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "principles",
+   "title": "Pharmacokinetic principles",
+   "blocks": [
+    {
+     "h": "Core equations {7}"
+    },
+    {
+     "ul": [
+      "**Maintenance dose rate** = CL × target concentration ÷ F",
+      [
+       "Clearance drives the maintenance dose",
+       "A patient with half the clearance needs about half the dose rate for the same concentration"
+      ],
+      "**Loading dose** = Vd × target concentration ÷ F",
+      [
+       "Clearance does not enter the loading dose",
+       "In [[AKI|acute kidney injury]], give the usual loading dose and reduce later doses"
+      ],
+      "**Average steady-state concentration** = F × dose rate ÷ CL",
+      "**Elimination rate constant** k = CL ÷ Vd (so t½ = 0.693 ÷ k)",
+      "**Accumulation:** with a fixed regimen, a lower CL raises the steady-state concentration in proportion"
+     ]
+    },
+    {
+     "h": "Worked example"
+    },
+    {
+     "ul": [
+      "Drug: CL 5 L/h, Vd 50 L, F = 1, target Css 10 mg/L",
+      [
+       "t½ = 0.693 × 50 ÷ 5 = about 6.9 h",
+       "Maintenance rate = 5 × 10 = 50 mg/h, about 1,200 mg/day",
+       "Loading dose = 50 × 10 = 500 mg"
+      ],
+      "AKI halves clearance to 2.5 L/h and the dose stays the same",
+      [
+       "t½ doubles to about 14 h",
+       "Css rises toward 20 mg/L",
+       "It takes about 4–5 new half-lives (2–3 days) to get there, so toxicity can appear late"
+      ]
+     ],
+     "lv": [
+      "s1",
+      "intern"
+     ]
+    },
+    {
+     "h": "Linear and saturable clearance"
+    },
+    {
+     "ul": [
+      "**First-order (linear) kinetics:** clearance is constant; concentration rises in proportion to dose",
+      "**Saturable ([[Michaelis-Menten|michaelis-menten kinetics]]) kinetics:** metabolism saturates within the therapeutic range",
+      [
+       "Clearance falls as concentration rises",
+       "Small dose increases cause large, disproportionate rises",
+       "Classic examples: phenytoin; ethanol and high-dose aspirin at high exposure",
+       "Half-life is not constant, so 'wait 5 half-lives' does not apply"
+      ]
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient's drug clearance halves because of AKI. Vd and dose are unchanged. What happens to the drug?",
+      "options": [
+       "Half-life is unchanged and steady-state concentration falls",
+       "Half-life doubles and steady-state concentration roughly doubles",
+       "Half-life halves and steady-state concentration is unchanged",
+       "Vd must have doubled",
+       "Half-life doubles but steady-state concentration is unchanged"
+      ],
+      "a": 1,
+      "why": "t½ = 0.693 × Vd ÷ CL, so halving CL doubles t½. Css = F × dose rate ÷ CL, so Css roughly doubles and takes several new half-lives to appear.",
+      "cite": [
+       7
+      ]
+     }
+    },
+    {
+     "h": "Protein binding and clearance {6}"
+    },
+    {
+     "ul": [
+      "Only unbound drug is filtered, metabolised or active",
+      "**Restrictive clearance (low E):** depends on the unbound fraction (fu) and enzyme capacity",
+      [
+       "Low albumin raises the unbound fraction",
+       "Total concentration may look low or normal while free drug is high",
+       "Matters for highly bound, low-extraction drugs, e.g. phenytoin, valproate"
+      ],
+      "**Non-restrictive clearance (high E):** depends on blood flow, not binding"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "renal",
+   "title": "Renal clearance",
+   "blocks": [
+    {
+     "h": "Three processes {13}"
+    },
+    {
+     "ul": [
+      "**Glomerular filtration:** free (unbound) drug passes freely",
+      [
+       "Renal clearance by filtration alone = fu × GFR",
+       "Inulin clearance equals GFR (reference concept)"
+      ],
+      "**Tubular secretion:** active transporters in the proximal tubule",
+      [
+       "Organic anion transporters (OAT), organic cation transporters (OCT), MATE, [[P-glycoprotein|p-glycoprotein]]",
+       "Can clear highly protein-bound drugs, e.g. penicillins"
+      ],
+      "**Tubular reabsorption:** passive, depends on lipid solubility and urine pH",
+      [
+       "Alkalinising urine speeds loss of weak acids, e.g. salicylate",
+       "Reabsorption of sodium-handled drugs such as lithium follows sodium"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "**Comparing with fu × GFR**",
+      [
+       "Renal CL above fu × GFR → net secretion",
+       "Renal CL below fu × GFR → net reabsorption"
+      ]
+     ]
+    },
+    {
+     "h": "Which drugs need renal dose changes"
+    },
+    {
+     "ul": [
+      "Rule of thumb: adjust when a large share of active drug leaves unchanged in urine",
+      [
+       "Think of fe above about 30–50%, or an active or toxic renally cleared metabolite",
+       "Narrow therapeutic index makes even smaller shares relevant"
+      ],
+      "The dose-reduction fraction can be estimated (Giusti-Hayton method)",
+      [
+       "Q = 1 − fe × (1 − KF)",
+       "KF = patient clearance ÷ normal clearance",
+       "Give Q × the usual dose, or divide the usual interval by Q"
+      ],
+      "Example: fe 0.8, patient at 25% of normal renal function",
+      [
+       "Q = 1 − 0.8 × (1 − 0.25) = 0.4",
+       "Give 40% of the dose, or extend the interval about 2.5-fold"
+      ]
+     ]
+    },
+    {
+     "table": {
+      "title": "Examples of renally cleared drugs needing adjustment",
+      "cols": [
+       "Why it matters"
+      ],
+      "rows": [
+       {
+        "label": "Aminoglycosides",
+        "cells": [
+         "Mostly filtered; nephrotoxic and ototoxic; use levels"
+        ]
+       },
+       {
+        "label": "Vancomycin",
+        "cells": [
+         "Filtered; dose by levels or AUC {11}"
+        ]
+       },
+       {
+        "label": "Beta-lactams",
+        "cells": [
+         "Renally cleared; neurotoxicity (e.g. cefepime) when accumulated"
+        ]
+       },
+       {
+        "label": "Enoxaparin",
+        "cells": [
+         "Accumulates; anti-factor Xa monitoring in renal impairment or extremes of weight"
+        ]
+       },
+       {
+        "label": "Dabigatran",
+        "cells": [
+         "About 80% renal; most dependent DOAC on kidney function"
+        ]
+       },
+       {
+        "label": "Lithium",
+        "cells": [
+         "Filtered and reabsorbed with sodium; narrow therapeutic index"
+        ]
+       },
+       {
+        "label": "Digoxin",
+        "cells": [
+         "Mostly renal; toxicity with low K and renal decline"
+        ]
+       },
+       {
+        "label": "Gabapentin, pregabalin",
+        "cells": [
+         "Entirely renal; sedation and myoclonus on accumulation"
+        ]
+       },
+       {
+        "label": "Metformin",
+        "cells": [
+         "Renal; lactic acidosis risk when [[eGFR|egfr]] falls; follow label cut-offs"
+        ]
+       },
+       {
+        "label": "Colchicine",
+        "cells": [
+         "Renal and hepatic; toxic with [[CYP3A4|cytochrome p450]]/P-gp inhibitors plus renal impairment"
+        ]
+       }
+      ],
+      "label": "Drug",
+      "cite": [
+       5,
+       13
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hepatic",
+   "title": "Hepatic clearance",
+   "blocks": [
+    {
+     "h": "The well-stirred model {6}"
+    },
+    {
+     "ul": [
+      "**CL hepatic** = Q × E, where Q is hepatic blood flow (about 1.5 L/min)",
+      "**E** = fu × CLint ÷ (Q + fu × CLint)",
+      "Two limits",
+      [
+       "**High extraction (E above about 0.7):** CL ≈ Q, flow-limited",
+       "**Low extraction (E below about 0.3):** CL ≈ fu × CLint, capacity-limited"
+      ],
+      "**Oral bioavailability from the liver** = 1 − E ([[first-pass|first-pass effect]])"
+     ],
+     "lv": [
+      "s1",
+      "board"
+     ]
+    },
+    {
+     "table": {
+      "title": "High vs low extraction drugs",
+      "cols": [
+       "High extraction",
+       "Low extraction"
+      ],
+      "rows": [
+       {
+        "label": "Examples",
+        "cells": [
+         "Propranolol, lidocaine, morphine, verapamil",
+         "Warfarin, diazepam, phenytoin, theophylline"
+        ]
+       },
+       {
+        "label": "Main determinant of CL",
+        "cells": [
+         "Hepatic blood flow",
+         "Enzyme activity and unbound fraction"
+        ]
+       },
+       {
+        "label": "Cirrhosis with portosystemic shunt",
+        "cells": [
+         "Oral bioavailability rises sharply → lower oral dose",
+         "CLint falls and albumin falls → effect varies"
+        ]
+       },
+       {
+        "label": "Enzyme inducer or inhibitor",
+        "cells": [
+         "Little change in IV CL; oral F changes",
+         "Large change in CL and exposure"
+        ]
+       },
+       {
+        "label": "Heart failure, shock",
+        "cells": [
+         "Lower flow → lower CL",
+         "Little direct effect"
+        ]
+       }
+      ],
+      "label": "Property",
+      "cite": [
+       6,
+       14
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Liver disease {14}"
+    },
+    {
+     "ul": [
+      "**Reduced:** enzyme content and activity, hepatic blood flow, albumin synthesis",
+      [
+       "Phase I (CYP) oxidation is hit earlier and harder",
+       "Glucuronidation is relatively spared: lorazepam, oxazepam and temazepam are preferred benzodiazepines in [[cirrhosis|cirrhosis]]"
+      ],
+      "**Portosystemic shunting:** bypasses first pass, so oral high-extraction drugs reach the circulation",
+      "**Hypoalbuminemia:** raises unbound fraction of highly bound drugs",
+      "**No single test predicts drug clearance**",
+      [
+       "Child-Pugh class is what most labels use",
+       "Labels give a dose limit per class, or 'avoid' in class C",
+       "Use creatinine cautiously in cirrhosis: low muscle mass overestimates GFR"
+      ]
+     ]
+    },
+    {
+     "calc": {
+      "title": "Child-Pugh score",
+      "items": [
+       {
+        "t": "Bilirubin (mg/dL)",
+        "opts": [
+         [
+          "< 2",
+          1
+         ],
+         [
+          "2–3",
+          2
+         ],
+         [
+          "> 3",
+          3
+         ]
+        ]
+       },
+       {
+        "t": "Albumin (g/dL)",
+        "opts": [
+         [
+          "> 3.5",
+          1
+         ],
+         [
+          "2.8–3.5",
+          2
+         ],
+         [
+          "< 2.8",
+          3
+         ]
+        ]
+       },
+       {
+        "t": "INR",
+        "opts": [
+         [
+          "< 1.7",
+          1
+         ],
+         [
+          "1.7–2.3",
+          2
+         ],
+         [
+          "> 2.3",
+          3
+         ]
+        ]
+       },
+       {
+        "t": "Ascites",
+        "opts": [
+         [
+          "None",
+          1
+         ],
+         [
+          "Mild or controlled with diuretics",
+          2
+         ],
+         [
+          "Moderate-severe or refractory",
+          3
+         ]
+        ]
+       },
+       {
+        "t": "Hepatic encephalopathy",
+        "opts": [
+         [
+          "None",
+          1
+         ],
+         [
+          "Grade 1–2 (or controlled by medication)",
+          2
+         ],
+         [
+          "Grade 3–4 (or refractory)",
+          3
+         ]
+        ]
+       }
+      ],
+      "bands": [
+       {
+        "max": 6,
+        "t": "Class A (5–6)",
+        "d": "Mild impairment. Many labels need no or small changes."
+       },
+       {
+        "min": 7,
+        "max": 9,
+        "t": "Class B (7–9)",
+        "d": "Moderate impairment. Reduce dose or use caution per label."
+       },
+       {
+        "min": 10,
+        "t": "Class C (10–15)",
+        "d": "Severe impairment. Many labels say avoid or use a much lower dose."
+       }
+      ],
+      "cite": [
+       15,
+       14
+      ]
+     }
+    },
+    {
+     "h": "Enzymes, transporters and genes {10}"
+    },
+    {
+     "ul": [
+      "**CYP3A4/5:** largest share of drug metabolism",
+      "**CYP2D6, 2C9, 2C19, 1A2, 2B6:** common; 2D6, 2C9 and 2C19 have clinically important genetic variants",
+      "**Inducers (raise CL):** rifampin, carbamazepine, phenytoin, St John's wort",
+      "**Inhibitors (lower CL):** clarithromycin, azole antifungals, ritonavir, cobicistat",
+      "**Transporters:** P-glycoprotein, OATP1B1 and others change gut absorption, liver uptake and renal secretion",
+      "**Pharmacogenetics:** follow CPIC guidance where a gene-drug pair is established"
+     ],
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient with cirrhosis (portosystemic shunting) is prescribed oral propranolol, a high-extraction drug. Which statement best explains why a low starting dose is advised?",
+      "options": [
+       "Propranolol is renally cleared and the patient has hepatorenal physiology",
+       "Reduced first-pass metabolism raises oral bioavailability",
+       "Albumin is low so the free fraction falls",
+       "Clearance is capacity-limited and enzyme induction is present",
+       "Volume of distribution is greatly reduced"
+      ],
+      "a": 1,
+      "why": "High-extraction drugs have flow-limited clearance. Shunting and reduced liver function lower first-pass extraction, so oral exposure rises disproportionately (F = 1 − E).",
+      "cite": [
+       6,
+       14
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "estimate",
+   "title": "Estimating renal function for dosing",
+   "blocks": [
+    {
+     "h": "Cockcroft-Gault {1}"
+    },
+    {
+     "ul": [
+      "==CrCl (mL/min) = (140 − age) × weight (kg) ÷ (72 × SCr in mg/dL)==",
+      [
+       "Multiply by 0.85 for women",
+       "With SCr in µmol/L: (140 − age) × weight × 1.23 (men) or 1.04 (women) ÷ SCr"
+      ],
+      "Derived in men with stable creatinine; it estimates creatinine clearance, not true GFR",
+      "Many older labels and dosing studies used it, so labels often quote CrCl",
+      "**Choosing the weight** is the main source of error",
+      [
+       "Actual body weight: reasonable when near ideal",
+       "[[Ideal body weight|ideal body weight]] (IBW): male 50 kg + 2.3 kg per inch over 60 inches; female 45.5 kg + 2.3 kg per inch over 60 inches",
+       "Adjusted body weight = IBW + 0.4 × (actual − IBW) when well above ideal",
+       "Exact cut-offs vary: follow local policy"
+      ]
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Worked example 1:** man, 70 years, 80 kg, SCr 1.5 mg/dL",
+      [
+       "(140 − 70) × 80 ÷ (72 × 1.5) = 5,600 ÷ 108 = about 52 mL/min"
+      ],
+      "**Worked example 2:** woman, 80 years, 55 kg, SCr 1.2 mg/dL",
+      [
+       "(60 × 55) ÷ (72 × 1.2) × 0.85 = 38.2 × 0.85 = about 32 mL/min"
+      ]
+     ],
+     "lv": [
+      "intern",
+      "ck"
+     ]
+    },
+    {
+     "h": "CKD-EPI and cystatin C {2, 3, 4}"
+    },
+    {
+     "ul": [
+      "**eGFR (CKD-EPI)** is indexed to a body surface area of 1.73 m², in mL/min/1.73 m²",
+      [
+       "The 2021 equations drop the race term {3}",
+       "[[Cystatin C|cystatin c]] or combined creatinine-cystatin equations are less dependent on muscle mass {3}"
+      ],
+      "For dosing, de-index eGFR to the patient's own BSA when body size is far from average {4}",
+      [
+       "BSA-adjusted eGFR (mL/min) = eGFR × BSA ÷ 1.73",
+       "Matters in very large or very small patients"
+      ],
+      "KDIGO 2024: consider cystatin C or a measured GFR when accuracy matters, e.g. narrow therapeutic index drugs {4}",
+      "Which to use depends on how the label was written",
+      [
+       "Labels and trials mostly used CG CrCl",
+       "Studies show CG and eGFR disagree most at extremes of age and weight",
+       "Do not mix: use the measure the label specifies, or document your choice"
+      ]
+     ],
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "table": {
+      "title": "KDIGO GFR categories",
+      "cols": [
+       "GFR (mL/min/1.73 m²)",
+       "Term"
+      ],
+      "rows": [
+       {
+        "label": "G1",
+        "cells": [
+         "≥ 90",
+         "Normal or high"
+        ]
+       },
+       {
+        "label": "G2",
+        "cells": [
+         "60–89",
+         "Mildly decreased"
+        ]
+       },
+       {
+        "label": "G3a",
+        "cells": [
+         "45–59",
+         "Mild to moderate"
+        ]
+       },
+       {
+        "label": "G3b",
+        "cells": [
+         "30–44",
+         "Moderate to severe"
+        ]
+       },
+       {
+        "label": "G4",
+        "cells": [
+         "15–29",
+         "Severely decreased"
+        ]
+       },
+       {
+        "label": "G5",
+        "cells": [
+         "< 15",
+         "Kidney failure"
+        ]
+       }
+      ],
+      "label": "Category",
+      "cite": [
+       4
+      ]
+     }
+    },
+    {
+     "h": "Pitfalls of creatinine-based estimates"
+    },
+    {
+     "ul": [
+      "**Not at steady state (AKI)**",
+      [
+       "Creatinine still rising → every equation overestimates GFR",
+       "Creatinine falling in recovery → underestimates"
+      ],
+      "**Low muscle mass (elderly, frail, amputees, malnourished, cirrhosis)** → overestimates GFR",
+      "**High muscle mass or creatine supplements** → underestimates GFR",
+      "**Drugs that block tubular creatinine secretion**",
+      [
+       "Trimethoprim, cimetidine, dolutegravir, cobicistat",
+       "Creatinine rises without a true fall in GFR"
+      ],
+      "**Rounding a low SCr up (e.g. to 0.8 or 1.0 mg/dL)**",
+      [
+       "Common local policy to avoid overestimating clearance",
+       "Debated and not validated: follow local protocol"
+      ],
+      "**Cystatin C** is altered by corticosteroids, thyroid disease, obesity and inflammation",
+      "**Dialysis patients and AKI:** estimates are not valid; dose from protocols and levels"
+     ],
+     "lv": [
+      "res",
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Creatinine-based formulas assume steady state. In AKI, treat the number as a ceiling for true GFR, not a measurement."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A woman aged 80 years weighs 55 kg (ideal weight 52 kg). Serum creatinine is 1.2 mg/dL and stable. What is her Cockcroft-Gault creatinine clearance?",
+      "options": [
+       "About 22 mL/min",
+       "About 32 mL/min",
+       "About 38 mL/min",
+       "About 54 mL/min",
+       "About 64 mL/min"
+      ],
+      "a": 1,
+      "why": "(140 − 80) × 55 ÷ (72 × 1.2) = 38.2 mL/min, then × 0.85 for women = about 32 mL/min. 38 mL/min is the answer if the female correction is forgotten.",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special populations",
+   "blocks": [
+    {
+     "h": "Obesity {9}"
+    },
+    {
+     "ul": [
+      "Clearance does not rise in proportion to total body weight; it tracks lean mass and organ size better",
+      "Hydrophilic drugs (aminoglycosides, beta-lactams) distribute in lean and extra-fluid mass: use IBW or adjusted weight for dose scaling where studied",
+      "Lipophilic drugs distribute more into fat: total weight for loading, but few have dosing data",
+      "Cockcroft-Gault with actual weight can strongly overestimate clearance",
+      "Use drug-specific guidance (e.g. [[vancomycin|vancomycin]] loading by actual weight, capped; maintenance by levels) {11}"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "h": "Critical illness {8}"
+    },
+    {
+     "ul": [
+      "**[[Augmented renal clearance|augmented renal clearance]] (ARC)**",
+      [
+       "Often defined as measured CrCl above about 130 mL/min/1.73 m²",
+       "Seen in younger patients with trauma, burns, sepsis, neurosurgery",
+       "Subtherapeutic beta-lactam and vancomycin exposure → measure CrCl or use levels"
+      ],
+      "**AKI:** clearance can fall by 50% or more within a day",
+      "**Larger Vd** for hydrophilic drugs from fluids and capillary leak: give full loading doses",
+      "**Hypoalbuminemia** raises unbound fraction of highly bound drugs",
+      "**ECMO, CRRT, plasma exchange** add extra clearance routes that depend on the drug and the circuit"
+     ],
+     "lv": [
+      "res",
+      "oncall",
+      "cons"
+     ]
+    },
+    {
+     "h": "Children"
+    },
+    {
+     "ul": [
+      "Neonates: immature GFR and enzymes; clearance rises over the first weeks to years",
+      "Clearance scales with weight to about the power 0.75 (allometric scaling), so mg/kg overdoses large children and underdoses neonates in some settings",
+      "Use age-specific pediatric references and pediatric labels, not linear scaling of adult doses"
+     ]
+    },
+    {
+     "h": "Older adults"
+    },
+    {
+     "ul": [
+      "GFR falls with age even when creatinine looks normal (low muscle mass)",
+      "Hepatic blood flow and phase I metabolism decline; glucuronidation preserved better",
+      "Higher sensitivity at the same concentration, so lower starting doses (see AGS Beers criteria)",
+      "Polypharmacy adds competing inhibitors"
+     ]
+    },
+    {
+     "h": "Pregnancy and lactation"
+    },
+    {
+     "ul": [
+      "GFR and renal blood flow rise in pregnancy, so renal clearance rises (lithium, some antibiotics)",
+      "Enzyme activity changes: CYP3A4 and 2D6 activity rise, CYP1A2 falls",
+      "Lamotrigine clearance rises markedly; levels guide dosing; revert after delivery",
+      "Lactation: infant exposure depends on milk transfer and infant clearance; check a lactation reference"
+     ]
+    },
+    {
+     "h": "Dialysis"
+    },
+    {
+     "ul": [
+      "[[Hemodialysis|hemodialysis]] removes small, water-soluble, low-Vd, low-protein-binding drugs",
+      [
+       "Give the dose after dialysis on dialysis days where labelled",
+       "High-flux membranes remove more than low-flux"
+      ],
+      "CRRT dose depends on modality and effluent rate: per local protocol",
+      "Peritoneal dialysis clears little for most drugs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adjust",
+   "title": "Dose adjustment in practice",
+   "blocks": [
+    {
+     "h": "Stepwise approach {5, 13}"
+    },
+    {
+     "ul": [
+      "**1. Identify the elimination route**",
+      [
+       "Check label: fe, metabolites, hepatic or renal sections",
+       "Active or toxic metabolites matter (e.g. morphine-6-glucuronide, normeperidine)"
+      ],
+      "**2. Estimate function**",
+      [
+       "Choose the same measure the label used",
+       "Check steady state and weight choice"
+      ],
+      "**3. Pick the adjustment**",
+      [
+       "Lower the dose, extend the interval, or both",
+       "Extending the interval keeps peaks (concentration-dependent drugs); lowering the dose keeps troughs (time-dependent drugs)"
+      ],
+      "**4. Keep or change the loading dose**",
+      [
+       "Loading dose reflects Vd: usually unchanged in renal or hepatic impairment",
+       "Exceptions: reduced Vd (e.g. digoxin in renal failure) per label"
+      ],
+      "**5. Monitor**",
+      [
+       "Clinical effect and toxicity",
+       "[[Drug levels|therapeutic drug monitoring]] where available",
+       "Renal function trends: re-dose as function changes"
+      ]
+     ]
+    },
+    {
+     "flow": {
+      "title": "Dosing a renally relevant drug",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Drug started or changed",
+        "items": [
+         "Renal or hepatic risk?"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Large renal fraction or toxic metabolite?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 1,
+        "k": "ok",
+        "t": "Hepatic or other route",
+        "items": [
+         "Use hepatic-impairment guidance"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Estimate renal function",
+        "items": [
+         "CrCl or eGFR as the label used"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Creatinine stable?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "AKI or unstable",
+        "items": [
+         "Full first dose",
+         "Reassess daily",
+         "Use levels"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Apply label band",
+        "items": [
+         "Lower dose or longer interval"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "test",
+        "t": "Narrow therapeutic index?",
+        "items": [
+         "Add level and reassess"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ],
+      "cite": [
+       5,
+       13
+      ]
+     }
+    },
+    {
+     "h": "Hepatic adjustment {14}"
+    },
+    {
+     "ul": [
+      "Use Child-Pugh class with the label",
+      [
+       "Class A: usually normal or small reduction",
+       "Class B: reduce or caution",
+       "Class C: avoid or major reduction"
+      ],
+      "Start low and titrate to effect",
+      "For high-extraction oral drugs, a lower starting dose is needed because oral bioavailability rises",
+      "Watch for hepatorenal syndrome: renal function can fall abruptly in cirrhosis"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "Monitoring and TDM",
+   "blocks": [
+    {
+     "ul": [
+      "**Clinical:** response and toxicity first",
+      "**Renal function:** baseline, after changes, and with intercurrent illness or interacting drugs",
+      "**Drug levels** when the drug has a narrow therapeutic index and variable clearance",
+      [
+       "Aminoglycosides, vancomycin, lithium, digoxin, phenytoin, tacrolimus, cyclosporine",
+       "Time the level correctly (trough, peak or random with two points)",
+       "Interpret with dosing history and renal function"
+      ],
+      "**Vancomycin:** AUC-guided dosing is preferred over trough-only dosing for serious MRSA infection",
+      [
+       "Target AUC24 of 400–600 mg·h/L (assuming MIC 1 mg/L) {11}"
+      ],
+      "**Anti-factor Xa** for enoxaparin in renal impairment, pregnancy, obesity",
+      "**Interacting drugs:** re-check levels when adding or removing an inducer or inhibitor"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags for drug accumulation"
+    },
+    {
+     "ul": [
+      "New AKI or creatinine rising in a patient on renally cleared drugs",
+      "Neurotoxicity: confusion, myoclonus, seizures, sedation (cefepime, gabapentinoids, baclofen, carbapenems)",
+      "Lactic acidosis (metformin), bleeding (enoxaparin, dabigatran), bradycardia and nausea (digoxin)",
+      "Tremor, ataxia, polyuria (lithium)"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Suspected accumulation toxicity",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Toxicity suspected",
+        "items": [
+         "Renally cleared drug, falling GFR"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "ABC, glucose, ECG",
+        "items": [
+         "Creatinine, K, bicarbonate",
+         "Drug level if available"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Hold the drug",
+        "items": [
+         "Stop interacting drugs",
+         "Fluids if hypovolemic"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Dialyzable, severe or life-threatening?"
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "Call nephrology and toxicology",
+        "items": [
+         "Hemodialysis"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Supportive care",
+        "items": [
+         "Re-dose by level and function"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "cite": [
+       5
+      ],
+      "caption": "Lithium, metformin-associated lactic acidosis, severe gabapentinoid or cefepime toxicity may need dialysis; follow poison-centre and local protocol."
+     }
+    },
+    {
+     "h": "Practical rules at 3 am"
+    },
+    {
+     "ul": [
+      "In suspected sepsis with AKI, give the first antibiotic dose at the full dose and on time",
+      [
+       "Loading dose depends on Vd, not clearance",
+       "Adjust later doses by function and levels"
+      ],
+      "Hold nephrotoxins and renally cleared high-risk drugs (NSAIDs, aminoglycosides, vancomycin if avoidable) until the picture is clear",
+      "Do not use Cockcroft-Gault as exact in AKI; assume lower than calculated if creatinine is rising",
+      "Re-check doses after every creatinine result in an unstable patient",
+      "Confirm what the level means: time since last dose, sample line contamination"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Rising creatinine plus a renally cleared drug on the chart is a drug-safety problem before it is a lab problem. Hold or reduce first, then clarify."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient with sepsis and new AKI needs a renally cleared antibiotic. Which statement about dosing is best?",
+      "options": [
+       "Halve the first dose because clearance is lower",
+       "Give the usual loading dose, then adjust later doses for renal function",
+       "Withhold the antibiotic until creatinine is back to baseline",
+       "Use Cockcroft-Gault to fully calculate the first dose",
+       "Reduce the loading dose by the ratio of CrCl to 100"
+      ],
+      "a": 1,
+      "why": "Loading dose depends on volume of distribution, which is often larger in sepsis. Clearance affects maintenance dosing and interval. Delaying or under-dosing the first dose risks treatment failure.",
+      "cite": [
+       5,
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "controversies",
+   "title": "Key evidence and controversies",
+   "blocks": [
+    {
+     "h": "Key points {3, 4, 5, 11}"
+    },
+    {
+     "ul": [
+      "Race-free CKD-EPI equations (2021) and combined creatinine-cystatin C equations improve accuracy {3}",
+      "KDIGO 2024 gives practice points for drug dosing: consider de-indexing eGFR and cystatin C for key decisions {4}",
+      "KDIGO drug-dosing conference: use eGFR and CG together with clinical judgement; no single formula is best {5}",
+      "ASHP/IDSA/PIDS/SIDP vancomycin guideline recommends AUC-guided dosing {11}",
+      "Augmented renal clearance is common in ICU populations and can cause beta-lactam underexposure {8}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "CG vs CKD-EPI for labels written before eGFR existed",
+      "Which weight to use in obesity: no universal rule {9}",
+      "Rounding low creatinine",
+      "Using cystatin C routinely for dosing: evidence is growing but not universal {3, 4}"
+     ],
+     "lv": [
+      "cons",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Drug clearance definition",
+        "Volume of plasma cleared of drug per unit time; sets maintenance dose"
+       ],
+       [
+        "Half-life relation",
+        "t½ = 0.693 × Vd ÷ CL"
+       ],
+       [
+        "Loading dose determinant",
+        "Volume of distribution, not clearance"
+       ],
+       [
+        "Maintenance dose determinant",
+        "Clearance (and F)"
+       ],
+       [
+        "Steady-state time",
+        "About 4–5 half-lives"
+       ],
+       [
+        "Cockcroft-Gault, woman",
+        "Multiply by 0.85"
+       ],
+       [
+        "Rising creatinine (AKI)",
+        "Creatinine-based estimates overestimate GFR"
+       ],
+       [
+        "Low muscle mass, cirrhosis",
+        "Creatinine overestimates GFR"
+       ],
+       [
+        "High extraction drug",
+        "Clearance ≈ hepatic blood flow; oral F falls with first pass"
+       ],
+       [
+        "Cirrhosis with shunting and an oral high-E drug",
+        "Oral bioavailability rises → lower dose"
+       ],
+       [
+        "Low extraction, highly bound drug in hypoalbuminemia",
+        "Free fraction rises; interpret total levels with care"
+       ],
+       [
+        "Trimethoprim or dolutegravir with raised creatinine",
+        "Blocked tubular secretion; GFR may be unchanged"
+       ],
+       [
+        "Phenytoin dose increase gives a disproportionate rise",
+        "Saturable (Michaelis-Menten) kinetics"
+       ],
+       [
+        "ICU patient, young, trauma, low beta-lactam levels",
+        "Augmented renal clearance"
+       ],
+       [
+        "Child-Pugh class C",
+        "Many labels: avoid or major dose reduction"
+       ]
+      ],
+      "cite": [
+       1,
+       6,
+       7,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "CL = k × Vd; t½ = 0.693 × Vd ÷ CL {7}",
+      "Maintenance dose = CL × Css ÷ F; loading dose = Vd × Cp ÷ F {7}",
+      "Cockcroft-Gault: (140 − age) × kg ÷ (72 × SCr) × 0.85 if female {1}",
+      "Renal CL above fu × GFR means net secretion; below means net reabsorption {13}",
+      "Extraction ratio above 0.7 high; below 0.3 low; hepatic CL = Q × E {6}",
+      "Child-Pugh A 5–6, B 7–9, C 10–15 {15}",
+      "Vancomycin: AUC/MIC target 400–600 mg·h/L {11}",
+      "KDIGO 2024: eGFR non-indexed and cystatin C considerations for drug dosing {4}",
+      "Augmented renal clearance affects beta-lactam and vancomycin dosing {8}",
+      "Obesity: clearance does not scale linearly with total weight {9}"
+     ],
+     "lv": [
+      "board",
+      "cons",
+      "ck",
+      "intern"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. *Nephron*. 1976;16(1):31–41.",
+   "doi": "10.1159/000180580",
+   "title": "Cockcroft-Gault equation",
+   "source": "Nephron · 1976"
+  },
+  {
+   "text": "Levey AS, Stevens LA, Schmid CH, et al. A new equation to estimate glomerular filtration rate. *Ann Intern Med*. 2009;150(9):604–612.",
+   "doi": "10.7326/0003-4819-150-9-200905050-00006",
+   "title": "CKD-EPI 2009",
+   "source": "Ann Intern Med · 2009"
+  },
+  {
+   "text": "Inker LA, Eneanya ND, Coresh J, et al. New creatinine- and cystatin C-based equations to estimate GFR without race. *N Engl J Med*. 2021;385(19):1737–1749.",
+   "doi": "10.1056/NEJMoa2102953",
+   "title": "CKD-EPI 2021",
+   "source": "N Engl J Med · 2021"
+  },
+  {
+   "text": "KDIGO CKD Work Group. KDIGO 2024 clinical practice guideline for the evaluation and management of chronic kidney disease. *Kidney Int*. 2024;105(4S):S117–S314.",
+   "doi": "10.1016/j.kint.2023.10.018",
+   "title": "KDIGO 2024 CKD guideline",
+   "source": "Kidney Int · 2024"
+  },
+  {
+   "text": "Matzke GR, Aronoff GR, Atkinson AJ Jr, et al. Drug dosing consideration in patients with acute and chronic kidney disease: a clinical update from KDIGO. *Kidney Int*. 2011;80(11):1122–1137.",
+   "doi": "10.1038/ki.2011.322",
+   "title": "KDIGO drug dosing update",
+   "source": "Kidney Int · 2011"
+  },
+  {
+   "text": "Wilkinson GR, Shand DG. A physiological approach to hepatic drug clearance. *Clin Pharmacol Ther*. 1975;18(4):377–390.",
+   "doi": "10.1002/cpt1975184377",
+   "title": "Hepatic clearance model",
+   "source": "Clin Pharmacol Ther · 1975"
+  },
+  {
+   "text": "Rowland M, Benet LZ, Graham GG. Clearance concepts in pharmacokinetics. *J Pharmacokinet Biopharm*. 1973;1(2):123–136.",
+   "doi": "10.1007/BF01059626",
+   "title": "Clearance concepts",
+   "source": "J Pharmacokinet Biopharm · 1973"
+  },
+  {
+   "text": "Udy AA, Roberts JA, Boots RJ, Paterson DL, Lipman J. Augmented renal clearance: implications for antibacterial dosing in the critically ill. *Clin Pharmacokinet*. 2010;49(1):1–16.",
+   "doi": "10.2165/11318140-000000000-00000",
+   "title": "Augmented renal clearance",
+   "source": "Clin Pharmacokinet · 2010"
+  },
+  {
+   "text": "Pai MP. Drug dosing based on weight and body surface area: mathematical assumptions and limitations in obese adults. *Pharmacotherapy*. 2012;32(9):856–868.",
+   "doi": "10.1002/j.1875-9114.2012.01108.x",
+   "title": "Dosing in obesity",
+   "source": "Pharmacotherapy · 2012"
+  },
+  {
+   "text": "Zanger UM, Schwab M. Cytochrome P450 enzymes in drug metabolism: regulation of gene expression, enzyme activities, and impact of genetic variation. *Pharmacol Ther*. 2013;138(1):103–141.",
+   "doi": "10.1016/j.pharmthera.2012.12.007",
+   "title": "CYP enzymes review",
+   "source": "Pharmacol Ther · 2013"
+  },
+  {
+   "text": "Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious MRSA infections: a revised consensus guideline. *Am J Health Syst Pharm*. 2020;77(11):835–864.",
+   "doi": "10.1093/ajhp/zxaa036",
+   "title": "Vancomycin AUC guideline",
+   "source": "Am J Health-Syst Pharm · 2020"
+  },
+  {
+   "text": "Lea-Henry TN, Carland JE, Stocker SL, Sevastos J, Roberts DM. Clinical pharmacokinetics in kidney disease: fundamental principles. *Clin J Am Soc Nephrol*. 2018;13(7):1085–1095.",
+   "doi": "10.2215/cjn.00340118",
+   "title": "PK in kidney disease",
+   "source": "Clin J Am Soc Nephrol · 2018"
+  },
+  {
+   "text": "Verbeeck RK, Musuamba FT. Pharmacokinetics and dosage adjustment in patients with renal dysfunction. *Eur J Clin Pharmacol*. 2009;65(8):757–773.",
+   "doi": "10.1007/s00228-009-0678-8",
+   "title": "Renal dosage adjustment",
+   "source": "Eur J Clin Pharmacol · 2009"
+  },
+  {
+   "text": "Verbeeck RK. Pharmacokinetics and dosage adjustment in patients with hepatic dysfunction. *Eur J Clin Pharmacol*. 2008;64(12):1147–1161.",
+   "doi": "10.1007/s00228-008-0553-z",
+   "title": "Hepatic dosage adjustment",
+   "source": "Eur J Clin Pharmacol · 2008"
+  },
+  {
+   "text": "Pugh RNH, Murray-Lyon IM, Dawson JL, Pietroni MC, Williams R. Transection of the oesophagus for bleeding oesophageal varices. *Br J Surg*. 1973;60(8):646–649.",
+   "doi": "10.1002/bjs.1800600817",
+   "title": "Child-Pugh score",
+   "source": "Br J Surg · 1973"
+  }
+ ],
+ "glossary": {
+  "clearance": [
+   "Clearance",
+   "Volume of plasma cleared of drug per unit time; relates elimination rate to concentration.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "volume of distribution": [
+   "Volume of distribution",
+   "Apparent volume in which a drug is distributed; determines the loading dose.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "half-life": [
+   "Half-life",
+   "Time for plasma concentration to fall by half; 0.693 × Vd ÷ CL.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "steady state": [
+   "Steady state",
+   "Point where drug input equals elimination; reached after about 4–5 half-lives.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "extraction ratio": [
+   "Extraction ratio",
+   "Fraction of drug removed by an organ in one pass.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "first-pass effect": [
+   "First-pass effect",
+   "Loss of an oral drug in gut wall and liver before reaching the systemic circulation.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "bioavailability": [
+   "Bioavailability",
+   "Fraction of a dose that reaches the systemic circulation unchanged.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "fraction excreted unchanged": [
+   "Fraction excreted unchanged",
+   "Share of a dose eliminated in urine as parent drug (fe).",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "intrinsic clearance": [
+   "Intrinsic clearance",
+   "Maximum metabolic capacity of the liver for a drug, ignoring flow and binding limits.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "michaelis-menten kinetics": [
+   "Michaelis-Menten kinetics",
+   "Saturable elimination: clearance falls as concentration rises; phenytoin is the classic drug.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "cockcroft-gault": [
+   "Cockcroft-Gault equation",
+   "Creatinine clearance estimate from age, weight, sex and serum creatinine; used in many drug labels.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "egfr": [
+   "Estimated GFR",
+   "Glomerular filtration rate estimated from creatinine and/or cystatin C (CKD-EPI), indexed to 1.73 m².",
+   "Nephrology › Kidney function"
+  ],
+  "cystatin c": [
+   "Cystatin C",
+   "Small protein filtered by the glomerulus; less affected by muscle mass than creatinine.",
+   "Nephrology › Kidney function"
+  ],
+  "acute kidney injury": [
+   "Acute kidney injury",
+   "Abrupt fall in kidney function; creatinine-based estimates are unreliable while it evolves.",
+   "Nephrology › Acute kidney injury"
+  ],
+  "augmented renal clearance": [
+   "Augmented renal clearance",
+   "Enhanced renal clearance, often defined as CrCl above about 130 mL/min/1.73 m², seen in critical illness.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "child-pugh score": [
+   "Child-Pugh score",
+   "Five-item score of liver function used to grade cirrhosis and label hepatic dose adjustments.",
+   "Gastroenterology › Liver disease"
+  ],
+  "cirrhosis": [
+   "Cirrhosis",
+   "Chronic liver fibrosis with portal hypertension; alters first-pass metabolism and protein binding.",
+   "Gastroenterology › Liver disease"
+  ],
+  "cytochrome p450": [
+   "Cytochrome P450",
+   "Family of liver enzymes responsible for most phase I drug metabolism.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "p-glycoprotein": [
+   "P-glycoprotein",
+   "Efflux transporter in gut, liver, kidney and blood-brain barrier that limits drug absorption and enhances elimination.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "therapeutic drug monitoring": [
+   "Therapeutic drug monitoring",
+   "Measuring drug concentrations to individualise dosing for narrow therapeutic index drugs.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "ideal body weight": [
+   "Ideal body weight",
+   "Reference weight from height and sex used in dosing and creatinine clearance calculations.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "hemodialysis": [
+   "Hemodialysis",
+   "Extracorporeal clearance of small, water-soluble, poorly protein-bound drugs.",
+   "Nephrology › Kidney replacement therapy"
+  ],
+  "protein binding": [
+   "Protein binding",
+   "Reversible binding to albumin or alpha-1-acid glycoprotein; only unbound drug is active and cleared by filtration.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "vancomycin": [
+   "Vancomycin",
+   "Glycopeptide antibiotic cleared renally; AUC-guided dosing is recommended for serious MRSA infection.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "CL",
+  "Clearance",
+  "Renal dosing",
+  "CrCl",
+  "Cockcroft-Gault",
+  "Hepatic clearance"
+ ]
+}

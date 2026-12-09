@@ -1,0 +1,1290 @@
+{
+ "title": "Types of data and measurement scales",
+ "category": [
+  "Pharmacy",
+  "Biostatistics and pharmacoeconomics"
+ ],
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Every number in pharmacy practice and research belongs to a data type. The type decides how to summarize the data, which statistical test is valid and which graph makes sense. {1, 3}"
+    },
+    {
+     "p": "Data are ==categorical== (nominal, ordinal) or ==numerical== (discrete, continuous). Stevens' four scales add detail: nominal (names), ordinal (order), interval (equal steps, arbitrary zero) and ratio (equal steps, true zero). {1}"
+    },
+    {
+     "p": "Two questions sort most variables: ==Are the categories ordered?== and ==Is zero a real absence?== Nominal has no order, ordinal has order only, interval has equal steps, and ratio has a true zero so ratios make sense. {1, 2}"
+    },
+    {
+     "p": "Typical errors: averaging ordinal scores, calling a 0 to 10 pain score a ratio scale, splitting a continuous value into two groups, and using t-tests on skewed pharmacokinetic data. The pharmacist who reads a study or reviews data on call must check the type first. {7, 11}"
+    },
+    {
+     "mindmap": {
+      "root": "Types of data and scales",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Variable, data, scale",
+         "Categorical vs numerical"
+        ]
+       },
+       {
+        "t": "Stevens' scales",
+        "s": "scales",
+        "c": [
+         "Nominal, ordinal",
+         "Interval, ratio"
+        ]
+       },
+       {
+        "t": "Pharmacy examples",
+        "s": "examples",
+        "c": [
+         "NYHA, pain score, creatinine",
+         "Naranjo, PHQ-9"
+        ]
+       },
+       {
+        "t": "Summaries and tests",
+        "s": "analysis",
+        "c": [
+         "Median vs mean",
+         "Chi-square, rank tests, t-test"
+        ]
+       },
+       {
+        "t": "Special data",
+        "s": "special",
+        "c": [
+         "Counts, rates, time-to-event",
+         "Scores and Likert scales"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Averaging ordinal data",
+         "Dichotomizing"
+        ]
+       },
+       {
+        "t": "Practice use",
+        "s": "practice",
+        "c": [
+         "Skewed PK data, log scale",
+         "Unit and scale checks"
+        ]
+       },
+       {
+        "t": "Controversies",
+        "s": "evidence",
+        "c": [
+         "Stevens vs critics",
+         "Likert: parametric or not"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Data:** recorded observations about people, drugs or events",
+      "**Variable:** a characteristic that differs between units (age, drug class, creatinine)",
+      "**Parameter vs statistic:** parameter describes a population; statistic describes a sample {3}",
+      "**Measurement scale:** the rules that link numbers or labels to what is measured {1}",
+      "**Categorical (qualitative) data:** observations that fall into groups",
+      [
+       "**Nominal:** unordered categories",
+       "**Binary (dichotomous):** nominal with two categories",
+       "**Ordinal:** ordered categories with unknown or unequal gaps"
+      ],
+      "**Numerical (quantitative) data:** measured or counted numbers",
+      [
+       "**Discrete:** whole-number counts (ED visits, missed doses)",
+       "**Continuous:** any value in a range (weight, concentration)",
+       "**Interval:** equal steps, arbitrary zero",
+       "**Ratio:** equal steps, true zero"
+      ],
+      "**Independent vs dependent variable:** exposure or predictor vs outcome",
+      "**Derived data:** calculated from other data (BMI, creatinine clearance, percent change)",
+      "**Primary vs secondary data:** collected for the study vs existing records"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scales",
+   "title": "Stevens' four scales",
+   "blocks": [
+    {
+     "h": "Properties and permitted statistics {1, 2, 7}"
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Order",
+       "Equal intervals",
+       "True zero",
+       "Summary measures",
+       "Typical tests"
+      ],
+      "rows": [
+       {
+        "label": "Nominal",
+        "cells": [
+         "No",
+         "No",
+         "No",
+         "Counts, percent, mode",
+         "Chi-square, Fisher exact, McNemar"
+        ]
+       },
+       {
+        "label": "Ordinal",
+        "cells": [
+         "Yes",
+         "No",
+         "No",
+         "Median, percentiles, counts per level",
+         "Mann-Whitney, Kruskal-Wallis, Wilcoxon, Spearman"
+        ]
+       },
+       {
+        "label": "Interval",
+        "cells": [
+         "Yes",
+         "Yes",
+         "No",
+         "Mean, SD (if roughly normal)",
+         "t-test, ANOVA, Pearson"
+        ]
+       },
+       {
+        "label": "Ratio",
+        "cells": [
+         "Yes",
+         "Yes",
+         "Yes",
+         "Mean, SD, geometric mean, coefficient of variation",
+         "t-test, ANOVA, Pearson; log scale if skewed"
+        ]
+       }
+      ],
+      "label": "Scale",
+      "cite": [
+       1,
+       6,
+       7
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "**Transformations that keep the meaning**",
+      [
+       "Nominal: relabel",
+       "Ordinal: any order-preserving change",
+       "Interval: linear (a·x + b), such as °C to °F",
+       "Ratio: multiply (a·x), such as kg to lb or mg/dL to mmol/L"
+      ],
+      "**Hierarchy:** ratio can be treated as interval, ordinal or nominal; the reverse is not possible",
+      "**Information is lost** when a higher scale is reduced to a lower one"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Which scale is this variable?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Look at the variable"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Are there ordered categories or numbers?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "dx",
+        "t": "Nominal",
+        "items": [
+         "Names only",
+         "Blood group, drug class"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Are the gaps equal and meaningful?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "k": "dx",
+        "t": "Ordinal",
+        "items": [
+         "Order only",
+         "NYHA class, pain grade"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Is zero a true absence?"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Interval",
+        "items": [
+         "Arbitrary zero",
+         "Temperature in °C"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 3,
+        "k": "dx",
+        "t": "Ratio",
+        "items": [
+         "True zero; ratios valid",
+         "Dose, creatinine, weight"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No order"
+       ],
+       [
+        "b",
+        "d",
+        "Order or numbers"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Temperature: 40 °C is not twice as hot as 20 °C because 0 °C is arbitrary. In kelvin the ratio is only about 1.07. Weight of 80 kg really is twice 40 kg."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "examples",
+   "title": "Pharmacy examples",
+   "blocks": [
+    {
+     "h": "Where common variables fit"
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Comment"
+      ],
+      "rows": [
+       {
+        "group": "Nominal and binary"
+       },
+       {
+        "label": "Sex, blood group, drug class, route of administration",
+        "cells": [
+         "Nominal; no order"
+        ]
+       },
+       {
+        "label": "Adverse drug reaction yes/no, died yes/no, adherent yes/no",
+        "cells": [
+         "Binary"
+        ]
+       },
+       {
+        "label": "Adverse reaction mechanism (type A or B)",
+        "cells": [
+         "Nominal"
+        ]
+       },
+       {
+        "group": "Ordinal"
+       },
+       {
+        "label": "NYHA class I to IV, Child-Pugh class A to C, cancer stage",
+        "cells": [
+         "Ordered, gaps unequal"
+        ]
+       },
+       {
+        "label": "CTCAE toxicity grade 1 to 5",
+        "cells": [
+         "Ordinal"
+        ]
+       },
+       {
+        "label": "Naranjo causality category (doubtful, possible, probable, definite)",
+        "cells": [
+         "Ordinal categories from a summed score {18}"
+        ]
+       },
+       {
+        "label": "Pain numeric rating scale 0 to 10",
+        "cells": [
+         "Ordinal in principle; often analysed as continuous {17}"
+        ]
+       },
+       {
+        "label": "Likert item (strongly disagree to strongly agree)",
+        "cells": [
+         "Ordinal {8, 10}"
+        ]
+       },
+       {
+        "group": "Interval"
+       },
+       {
+        "label": "Temperature in °C or °F, calendar date",
+        "cells": [
+         "Interval; zero arbitrary"
+        ]
+       },
+       {
+        "label": "Bone density T-score",
+        "cells": [
+         "Standardized score; interval"
+        ]
+       },
+       {
+        "group": "Ratio"
+       },
+       {
+        "label": "Dose, concentration, serum creatinine, body weight, blood pressure",
+        "cells": [
+         "Ratio"
+        ]
+       },
+       {
+        "label": "Heart rate, age, time to onset, drug half-life",
+        "cells": [
+         "Ratio"
+        ]
+       },
+       {
+        "label": "Number of ED visits, missed doses",
+        "cells": [
+         "Discrete ratio (count)"
+        ]
+       }
+      ],
+      "label": "Variable",
+      "cite": [
+       8,
+       10,
+       17,
+       18
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Summed scores** (PHQ-9 0 to 27, Child-Pugh points) behave like ordinal data with many levels {19}",
+      "**INR and percentages** are derived ratios; treat them as numerical but check the distribution",
+      "**Laboratory units** are ratio scales; conversions are multiplications",
+      [
+       "Creatinine µmol/L = mg/dL × 88.4",
+       "Glucose mmol/L = mg/dL ÷ 18",
+       "Calcium mmol/L = mg/dL ÷ 4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "analysis",
+   "title": "Summaries, graphs and tests",
+   "blocks": [
+    {
+     "h": "Choose by variable type {4, 6, 15}"
+    },
+    {
+     "flow": {
+      "title": "Choosing a summary and test by outcome type",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Outcome variable type?"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 1,
+        "k": "test",
+        "t": "Nominal or binary",
+        "items": [
+         "Counts and percent",
+         "Chi-square or Fisher",
+         "Logistic regression"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Ordinal",
+        "items": [
+         "Median and IQR",
+         "Mann-Whitney, Kruskal-Wallis",
+         "Ordinal logistic"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 3,
+        "k": "q",
+        "t": "Interval or ratio: roughly normal?",
+        "items": [
+         "Histogram, no big outliers"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Yes: parametric",
+        "items": [
+         "Mean and SD",
+         "t-test, ANOVA",
+         "Linear regression"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "No: skewed",
+        "items": [
+         "Median, IQR",
+         "Rank test",
+         "Log-transform ratio data"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b",
+        "Unordered"
+       ],
+       [
+        "a",
+        "c",
+        "Ordered"
+       ],
+       [
+        "a",
+        "d",
+        "Numbers"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "cite": [
+       4,
+       6,
+       15
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "Descriptive statistics by type"
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Centre",
+       "Spread",
+       "Graph"
+      ],
+      "rows": [
+       {
+        "label": "Nominal",
+        "cells": [
+         "Mode",
+         "Proportions",
+         "Bar chart"
+        ]
+       },
+       {
+        "label": "Ordinal",
+        "cells": [
+         "Median",
+         "IQR, range",
+         "Bar chart by level; box plot"
+        ]
+       },
+       {
+        "label": "Continuous, symmetric",
+        "cells": [
+         "Mean",
+         "SD",
+         "Histogram"
+        ]
+       },
+       {
+        "label": "Continuous, skewed",
+        "cells": [
+         "Median or geometric mean",
+         "IQR or CV",
+         "Histogram, box plot"
+        ]
+       }
+      ],
+      "label": "Type",
+      "cite": [
+       4,
+       6
+      ]
+     }
+    },
+    {
+     "h": "Tests by data type and design {6, 15}"
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Two independent groups",
+       "Two paired measurements",
+       "Three or more groups"
+      ],
+      "rows": [
+       {
+        "label": "Nominal (binary)",
+        "cells": [
+         "Chi-square, Fisher exact",
+         "McNemar",
+         "Chi-square"
+        ]
+       },
+       {
+        "label": "Ordinal",
+        "cells": [
+         "Mann-Whitney U",
+         "Wilcoxon signed-rank",
+         "Kruskal-Wallis"
+        ]
+       },
+       {
+        "label": "Continuous, normal",
+        "cells": [
+         "Unpaired t-test",
+         "Paired t-test",
+         "ANOVA"
+        ]
+       }
+      ],
+      "label": "Outcome",
+      "cite": [
+       6,
+       15
+      ]
+     }
+    },
+    {
+     "h": "Agreement and association"
+    },
+    {
+     "ul": [
+      "**Nominal agreement:** Cohen's kappa; weighted kappa for ordinal {13}",
+      "**Continuous agreement:** Bland-Altman limits of agreement; intraclass correlation",
+      "**Correlation:** Pearson for continuous, roughly normal data; Spearman for ordinal or skewed data {16}",
+      "**Outcome type picks the regression**",
+      [
+       "Continuous → linear",
+       "Binary → logistic",
+       "Ordinal → ordinal logistic",
+       "Count → Poisson or negative binomial",
+       "Time-to-event → Cox"
+      ]
+     ]
+    },
+    {
+     "mcq": {
+      "q": "In a trial of 40 patients, pain was recorded on a 0 to 10 numeric rating scale before and after two different analgesics (two independent groups). Scores are skewed. Which comparison is most appropriate?",
+      "options": [
+       "Unpaired t-test",
+       "Chi-square test",
+       "Mann-Whitney U test",
+       "Paired t-test"
+      ],
+      "a": 2,
+      "why": "A 0 to 10 pain scale is ordinal in principle, and the scores are skewed in a small sample. Two independent groups of an ordinal outcome are compared with the Mann-Whitney U test. The paired t-test is for paired continuous normal data.",
+      "cite": [
+       6,
+       17
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special data types",
+   "blocks": [
+    {
+     "h": "Counts, proportions and rates {3}"
+    },
+    {
+     "ul": [
+      "**Count:** discrete whole numbers; often skewed → Poisson or negative binomial models",
+      "**Ratio:** one quantity divided by another (a ÷ b)",
+      "**Proportion:** part of a whole (a ÷ (a + b)); between 0 and 1",
+      "**Rate:** events per unit time or person-time (for example per 1,000 patient-days)"
+     ]
+    },
+    {
+     "h": "Time-to-event data {20}"
+    },
+    {
+     "ul": [
+      "**Continuous with censoring:** some patients have not had the event when follow-up ends",
+      "**Do not average** survival times; use Kaplan-Meier curves and Cox regression",
+      "**Censored values** carry information (event-free up to a time)"
+     ]
+    },
+    {
+     "h": "Scores and questionnaires {8, 9, 10, 19}"
+    },
+    {
+     "ul": [
+      "**Single Likert item:** ordinal; report the number at each level and the median",
+      "**Summed scale** with many items (PHQ-9): often analysed as continuous if the distribution is acceptable",
+      "**Debate:** strict ordinal view vs robust parametric view {8, 9, 10}",
+      "**Bands** of a score (PHQ-9 5, 10, 15, 20) turn it into an ordered category {19}"
+     ]
+    },
+    {
+     "h": "Skewed ratio data and the log scale {5, 14}"
+    },
+    {
+     "ul": [
+      "**Concentration, AUC and Cmax** are right-skewed (about log-normal)",
+      "**Log-transform**, analyse, then back-transform",
+      "**Geometric mean:** back-transformed mean of logs; example: 10, 100, 1000 → 100 (arithmetic mean 370)",
+      "**Bioequivalence:** 90% confidence interval of the geometric mean ratio of AUC and Cmax must fall within 80 to 125% {14}"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Eight healthy volunteers have right-skewed AUC values of 10, 20, 40, 80, 160, 320, 640 and 1280 mg·h/L. Which statistic best describes the typical value?",
+      "options": [
+       "Arithmetic mean",
+       "Mode",
+       "Geometric mean",
+       "Range"
+      ],
+      "a": 2,
+      "why": "Skewed, log-normal pharmacokinetic data are summarized by the geometric mean (the mean of the logs, back-transformed). The arithmetic mean is pulled up by the largest values.",
+      "cite": [
+       5,
+       14
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls",
+   "blocks": [
+    {
+     "h": "Common errors {7, 8, 10, 11, 12}"
+    },
+    {
+     "ul": [
+      "**Averaging ordinal data**",
+      [
+       "Likert satisfaction scores 1, 2, 2, 5, 5 → mean 3.0, but nobody answered 3",
+       "Median 2 and the two peaks tell the real story"
+      ],
+      "**Treating ordinal scales as ratio**",
+      [
+       "A pain score of 8 is not twice as bad as 4"
+      ],
+      "**Dichotomizing a continuous variable** {11, 12}",
+      [
+       "Loses information and power",
+       "Cut-offs near 139 vs 141 mmHg treat similar patients as different",
+       "Use the original measurement and report the cut-off as a secondary analysis"
+      ],
+      "**Using parametric tests on skewed data** without checking the distribution {4, 6}",
+      "**Using ratio language on interval data** (twice as hot)",
+      "**Coding labels as numbers** (1 = male, 2 = female) and averaging them",
+      "**Percent change on a changing baseline** misleads; show absolute change too",
+      "**Mixing units** (mg/dL and mmol/L) in one data set",
+      "**Treating percentages as unlimited:** bounded variables (0 to 100%) need care at the ends",
+      "**Multiple comparisons** across many outcome types without adjustment {7}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Before you trust a mean, ask what type of variable it is. A mean of an ordinal or coded variable can look precise and mean nothing."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Applying it in pharmacy",
+   "blocks": [
+    {
+     "h": "Reading studies and reviewing data {7, 15}"
+    },
+    {
+     "ul": [
+      "**Find the outcome variable** and name its scale",
+      "**Check the test fits the scale** (the methods section)",
+      "**Check graphs:** bar charts for categories, histograms for numbers",
+      "**Check the effect measure:** relative risk and odds ratio for binary; mean difference for continuous; hazard ratio for time-to-event",
+      "**Look at the dropout and missing data** for each variable"
+     ]
+    },
+    {
+     "h": "Data checks when reviewing orders or labs on call"
+    },
+    {
+     "ul": [
+      "**Units:** mg vs mcg, mg/dL vs mmol/L, kg vs lb",
+      "**Scale of the score:** a Glasgow coma score or Child-Pugh class is ordinal, not a measured quantity",
+      "**Derived values:** creatinine clearance and eGFR are estimates, not measured data",
+      "**INR** is a calculated ratio from the prothrombin time and the ISI",
+      "**Decimals:** a misplaced decimal on a ratio-scale dose is a ten-fold error"
+     ]
+    },
+    {
+     "h": "Using the right scale in drug safety"
+    },
+    {
+     "ul": [
+      "**Naranjo scale:** sum of answers; category (doubtful to definite) is ordinal {18}",
+      "**Severity grading** of adverse events is ordinal; report counts at each grade",
+      "**Time to adverse event** is time-to-event data; avoid averaging"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "On call, a number without its unit and scale is dangerous. Confirm the unit, the scale (score vs measured value) and whether a decimal point has moved."
+     },
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which variable is measured on an interval scale (not a ratio scale)?",
+      "options": [
+       "Serum potassium in mmol/L",
+       "Body temperature in °C",
+       "Daily dose in mg",
+       "Number of ED visits"
+      ],
+      "a": 1,
+      "why": "Celsius temperature has equal steps but an arbitrary zero, so ratios are not meaningful (20 °C is not half of 40 °C). Potassium, dose and counts have true zeros and are ratio data.",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A researcher classifies NYHA functional class (I to IV) as numbers 1 to 4 and reports a mean of 2.4. What is the main problem?",
+      "options": [
+       "NYHA class is nominal and cannot be ordered",
+       "NYHA class is ordinal, so a mean assumes equal gaps that do not exist",
+       "The sample must be larger than 30",
+       "NYHA class is a ratio scale and needs a geometric mean"
+      ],
+      "a": 1,
+      "why": "NYHA class has an order but unequal gaps, so it is ordinal. Report counts per class and the median. Means are not meaningful for a purely ordinal scale.",
+      "cite": [
+       1,
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Controversies and key papers",
+   "blocks": [
+    {
+     "h": "Controversies",
+     "cite": [
+      2,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "ul": [
+      "**Stevens (1946)** proposed the four scales and linked them to permitted statistics {1}",
+      "**Critics (1993)** argue the typology is too rigid and that the analysis should follow the question and the data {2}",
+      "**Likert scales:** one view says analyse as ordinal; another says parametric tests are robust, especially for summed scales {8, 9, 10}",
+      "**Dichotomizing:** widely criticized yet common in clinical thresholds {11, 12}"
+     ]
+    },
+    {
+     "h": "Teaching and statistics references",
+     "cite": [
+      3,
+      4,
+      6,
+      7,
+      15
+     ]
+    },
+    {
+     "ul": [
+      "Variables, parameters and distributions {3, 4}",
+      "Parametric vs non-parametric methods {6}",
+      "Common errors in statistical analysis {7}",
+      "Basics of biostatistics for clinicians {15}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Order but unequal gaps",
+        "Ordinal (NYHA class, Likert item, cancer stage)"
+       ],
+       [
+        "Names only, no order",
+        "Nominal (blood group, drug class)"
+       ],
+       [
+        "Two categories",
+        "Binary (nominal): proportions, chi-square, logistic regression"
+       ],
+       [
+        "Equal steps, arbitrary zero",
+        "Interval (temperature in °C)"
+       ],
+       [
+        "Equal steps, true zero",
+        "Ratio (dose, creatinine, weight)"
+       ],
+       [
+        "Count of events",
+        "Discrete ratio; Poisson models"
+       ],
+       [
+        "Time to event with censoring",
+        "Kaplan-Meier, Cox regression; do not average"
+       ],
+       [
+        "Skewed concentration or AUC",
+        "Log-transform; geometric mean"
+       ],
+       [
+        "Two independent groups, ordinal outcome",
+        "Mann-Whitney U"
+       ],
+       [
+        "Two groups, normal continuous outcome",
+        "Unpaired t-test"
+       ],
+       [
+        "Paired binary outcome",
+        "McNemar"
+       ],
+       [
+        "Agreement of two raters (nominal)",
+        "Cohen's kappa"
+       ],
+       [
+        "Dichotomizing a continuous variable",
+        "Loses information and power; avoid"
+       ],
+       [
+        "Summing Likert items",
+        "Often analysed as continuous; single items stay ordinal"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       5,
+       6,
+       8,
+       11,
+       13,
+       20
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Stevens' scales: nominal, ordinal, interval, ratio",
+      "Only ratio data have a true zero and meaningful ratios",
+      "Ordinal data: median and rank tests (Mann-Whitney, Kruskal-Wallis, Wilcoxon)",
+      "Nominal data: mode, proportions, chi-square or Fisher exact",
+      "Skewed ratio data: log-transform; geometric mean; bioequivalence 80 to 125%",
+      "Temperature in °C is interval, in kelvin is ratio",
+      "NYHA class, pain scores, Likert items are ordinal",
+      "Counts are discrete; use Poisson-type models",
+      "Time-to-event data are censored; use Kaplan-Meier and Cox models",
+      "Dichotomizing continuous variables wastes information"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Stevens SS. On the theory of scales of measurement. *Science*. 1946;103(2684):677–680.",
+   "doi": "10.1126/science.103.2684.677",
+   "title": "Theory of scales of measurement",
+   "source": "Science · 1946"
+  },
+  {
+   "text": "Velleman PF, Wilkinson L. Nominal, ordinal, interval, and ratio typologies are misleading. *Am Stat*. 1993;47(1):65–72.",
+   "doi": "10.1080/00031305.1993.10475938",
+   "title": "Critique of Stevens' typology",
+   "source": "Am Stat · 1993"
+  },
+  {
+   "text": "Altman DG, Bland JM. Statistics notes: variables and parameters. *BMJ*. 1999;318(7199):1667.",
+   "doi": "10.1136/bmj.318.7199.1667",
+   "title": "Variables and parameters",
+   "source": "BMJ · 1999"
+  },
+  {
+   "text": "Altman DG, Bland JM. Statistics notes: the normal distribution. *BMJ*. 1995;310(6975):298.",
+   "doi": "10.1136/bmj.310.6975.298",
+   "title": "The normal distribution",
+   "source": "BMJ · 1995"
+  },
+  {
+   "text": "Bland JM, Altman DG. Statistics notes: logarithms. *BMJ*. 1996;312(7032):700.",
+   "doi": "10.1136/bmj.312.7032.700",
+   "title": "Logarithms",
+   "source": "BMJ · 1996"
+  },
+  {
+   "text": "Altman DG, Bland JM. Parametric v non-parametric methods for data analysis. *BMJ*. 2009;338:a3167.",
+   "doi": "10.1136/bmj.a3167",
+   "title": "Parametric vs non-parametric methods",
+   "source": "BMJ · 2009"
+  },
+  {
+   "text": "Kuzon WM Jr, Urbanchek MG, McCabe S. The seven deadly sins of statistical analysis. *Ann Plast Surg*. 1996;37(3):265–272.",
+   "doi": "10.1097/00000637-199609000-00006",
+   "title": "Seven deadly sins of statistical analysis",
+   "source": "Ann Plast Surg · 1996"
+  },
+  {
+   "text": "Sullivan GM, Artino AR Jr. Analyzing and interpreting data from Likert-type scales. *J Grad Med Educ*. 2013;5(4):541–542.",
+   "doi": "10.4300/JGME-5-4-18",
+   "title": "Analyzing data from Likert-type scales",
+   "source": "J Grad Med Educ · 2013"
+  },
+  {
+   "text": "Norman G. Likert scales, levels of measurement and the \"laws\" of statistics. *Adv Health Sci Educ Theory Pract*. 2010;15(5):625–632.",
+   "doi": "10.1007/s10459-010-9222-y",
+   "title": "Likert scales and levels of measurement",
+   "source": "Adv Health Sci Educ · 2010"
+  },
+  {
+   "text": "Jamieson S. Likert scales: how to (ab)use them. *Med Educ*. 2004;38(12):1217–1218.",
+   "doi": "10.1111/j.1365-2929.2004.02012.x",
+   "title": "Likert scales: how to (ab)use them",
+   "source": "Med Educ · 2004"
+  },
+  {
+   "text": "Altman DG, Royston P. The cost of dichotomising continuous variables. *BMJ*. 2006;332(7549):1080.",
+   "doi": "10.1136/bmj.332.7549.1080",
+   "title": "Cost of dichotomising continuous variables",
+   "source": "BMJ · 2006"
+  },
+  {
+   "text": "Royston P, Altman DG, Sauerbrei W. Dichotomizing continuous predictors in multiple regression: a bad idea. *Stat Med*. 2006;25(1):127–141.",
+   "doi": "10.1002/sim.2331",
+   "title": "Dichotomizing continuous predictors",
+   "source": "Stat Med · 2006"
+  },
+  {
+   "text": "Ranganathan P, Pramesh CS, Aggarwal R. Common pitfalls in statistical analysis: measures of agreement. *Perspect Clin Res*. 2017;8(4):187–191.",
+   "doi": "10.4103/picr.PICR_123_17",
+   "title": "Measures of agreement",
+   "source": "Perspect Clin Res · 2017"
+  },
+  {
+   "text": "Hauck WW, Parekh A, Lesko LJ, Chen ML, Williams RL. Limits of 80%–125% for AUC and 70%–143% for Cmax: what is the impact on bioequivalence studies? *Int J Clin Pharmacol Ther*. 2001;39(8):350–355.",
+   "doi": "10.5414/cpp39350",
+   "title": "Bioequivalence limits for AUC and Cmax",
+   "source": "Int J Clin Pharmacol Ther · 2001"
+  },
+  {
+   "text": "Hazra A, Gogtay N. Biostatistics series module 1: basics of biostatistics. *Indian J Dermatol*. 2016;61(1):10.",
+   "doi": "10.4103/0019-5154.173988",
+   "title": "Basics of biostatistics",
+   "source": "Indian J Dermatol · 2016"
+  },
+  {
+   "text": "Schober P, Boer C, Schwarte LA. Correlation coefficients: appropriate use and interpretation. *Anesth Analg*. 2018;126(5):1763–1768.",
+   "doi": "10.1213/ANE.0000000000002864",
+   "title": "Correlation coefficients",
+   "source": "Anesth Analg · 2018"
+  },
+  {
+   "text": "Hjermstad MJ, Fayers PM, Haugen DF, et al. Studies comparing numerical rating scales, verbal rating scales, and visual analogue scales for assessment of pain intensity in adults: a systematic literature review. *J Pain Symptom Manage*. 2011;41(6):1073–1093.",
+   "doi": "10.1016/j.jpainsymman.2010.08.016",
+   "title": "Pain intensity scales review",
+   "source": "J Pain Symptom Manage · 2011"
+  },
+  {
+   "text": "Naranjo CA, Busto U, Sellers EM, et al. A method for estimating the probability of adverse drug reactions. *Clin Pharmacol Ther*. 1981;30(2):239–245.",
+   "doi": "10.1038/clpt.1981.154",
+   "title": "Naranjo adverse drug reaction scale",
+   "source": "Clin Pharmacol Ther · 1981"
+  },
+  {
+   "text": "Kroenke K, Spitzer RL, Williams JB. The PHQ-9: validity of a brief depression severity measure. *J Gen Intern Med*. 2001;16(9):606–613.",
+   "doi": "10.1046/j.1525-1497.2001.016009606.x",
+   "title": "PHQ-9 validity",
+   "source": "J Gen Intern Med · 2001"
+  },
+  {
+   "text": "Bland JM, Altman DG. Survival probabilities (the Kaplan-Meier method). *BMJ*. 1998;317(7172):1572.",
+   "doi": "10.1136/bmj.317.7172.1572",
+   "title": "Kaplan-Meier method",
+   "source": "BMJ · 1998"
+  }
+ ],
+ "glossary": {
+  "nominal scale": [
+   "Nominal scale",
+   "Categories with names only and no order, such as blood group or drug class.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "ordinal scale": [
+   "Ordinal scale",
+   "Ordered categories with unequal or unknown gaps, such as NYHA class.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "interval scale": [
+   "Interval scale",
+   "Equal steps but an arbitrary zero, so ratios are not meaningful (temperature in °C).",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "ratio scale": [
+   "Ratio scale",
+   "Equal steps and a true zero, so ratios are meaningful (dose, weight, creatinine).",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "binary variable": [
+   "Binary (dichotomous) variable",
+   "Nominal variable with two categories, such as yes or no.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "discrete data": [
+   "Discrete data",
+   "Numerical data that take whole-number values, such as counts of visits.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "continuous data": [
+   "Continuous data",
+   "Numerical data that can take any value in a range, such as concentration.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "likert scale": [
+   "Likert scale",
+   "Ordered response format (strongly disagree to strongly agree) producing ordinal data.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "censoring": [
+   "Censoring",
+   "Incomplete observation of time to event because follow-up ended before the event.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "geometric mean": [
+   "Geometric mean",
+   "Back-transformed mean of log values; used for skewed ratio data such as AUC.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "normal distribution": [
+   "Normal distribution",
+   "Symmetric bell-shaped distribution described by mean and SD.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "parametric test": [
+   "Parametric test",
+   "Test that assumes a distribution (for example normal), such as the t-test.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "nonparametric test": [
+   "Non-parametric test",
+   "Rank-based test that does not assume a distribution, such as Mann-Whitney U.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "cohen's kappa": [
+   "Cohen's kappa",
+   "Agreement between two raters beyond chance for categorical data.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "statistical analysis of data": [
+   "Statistical analysis of data",
+   "Medical topic covering descriptive and inferential statistics and regression.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "variable": [
+   "Variable",
+   "Characteristic that varies between observed units.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "time-to-event data": [
+   "Time-to-event data",
+   "Duration until an event occurs, often with censoring; analysed with Kaplan-Meier and Cox models.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "bioequivalence": [
+   "Bioequivalence",
+   "Comparison of two formulations by log-transformed AUC and Cmax; 90% CI of the ratio within 80 to 125%.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "naranjo scale": [
+   "Naranjo scale",
+   "Questionnaire scoring the probability that a drug caused an adverse reaction.",
+   "Pharmacy › Pharmacovigilance"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "Nominal ordinal interval ratio",
+  "Levels of measurement",
+  "Stevens scales",
+  "Categorical data",
+  "Continuous data",
+  "Likert scale",
+  "Variables"
+ ]
+}

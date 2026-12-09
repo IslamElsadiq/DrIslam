@@ -1,0 +1,1217 @@
+{
+ "title": "Pediatric dose calculations",
+ "category": [
+  "Pharmacy",
+  "Pediatric pharmacy"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Children are not small adults. Their body water, protein binding, liver enzymes and kidney function change with age, so doses are scaled to ==weight, body surface area (BSA) or age group==, and capped at the adult maximum. {1, 3}"
+    },
+    {
+     "p": "Most doses are written as mg/kg per dose or per day. Chemotherapy and some other drugs use mg/m². Every calculation must start with a measured weight in kilograms. {2, 11}"
+    },
+    {
+     "p": "Pediatric calculation errors are common and often tenfold: decimal point, units, pounds versus kilograms, or mg versus mL. A second independent check and a quick estimate of the answer catch most of them. {4, 5, 6, 7}"
+    },
+    {
+     "p": "The pharmacist checks the weight, the dose per kg and per day, the adult maximum, the concentration and the measurable volume. For related safety rules see [[high-alert medications|high-alert medications]]."
+    },
+    {
+     "mindmap": {
+      "root": "Pediatric dose calculations",
+      "nodes": [
+       {
+        "t": "Principles",
+        "s": "definitions",
+        "c": [
+         "Age groups, development",
+         "Weight and BSA scaling"
+        ]
+       },
+       {
+        "t": "Developmental PK",
+        "s": "pk",
+        "c": [
+         "Absorption, distribution",
+         "Metabolism, kidney"
+        ]
+       },
+       {
+        "t": "Formulas",
+        "s": "formulas",
+        "c": [
+         "mg/kg, mg/m²",
+         "Fluids, GFR"
+        ]
+       },
+       {
+        "t": "Worked examples",
+        "s": "examples",
+        "c": [
+         "Syrup volumes",
+         "BSA dose"
+        ]
+       },
+       {
+        "t": "Special cases",
+        "s": "special",
+        "c": [
+         "Obesity, neonates",
+         "Unknown weight"
+        ]
+       },
+       {
+        "t": "Safety checks",
+        "s": "safety",
+        "c": [
+         "Ten-fold errors",
+         "Verification steps"
+        ]
+       },
+       {
+        "t": "Urgent care",
+        "s": "acute",
+        "c": [
+         "Overdose, wrong dose",
+         "Resuscitation dosing"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Error studies",
+         "Guidelines"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Principles",
+   "blocks": [
+    {
+     "h": "Age groups"
+    },
+    {
+     "table": {
+      "cols": [
+       "Approximate age",
+       "Key point"
+      ],
+      "rows": [
+       {
+        "label": "Neonate",
+        "cells": [
+         "Birth to 28 days",
+         "Preterm or term; immature organs, dose by weight and postmenstrual age"
+        ]
+       },
+       {
+        "label": "Infant",
+        "cells": [
+         "1 month to 1 year",
+         "Rapid change in water, protein binding and clearance"
+        ]
+       },
+       {
+        "label": "Child",
+        "cells": [
+         "1 to 12 years",
+         "Often higher weight-adjusted clearance than adults for some drugs"
+        ]
+       },
+       {
+        "label": "Adolescent",
+        "cells": [
+         "12 to 18 years",
+         "Adult dosing when weight over about 40 to 50 kg, per drug"
+        ]
+       }
+      ],
+      "label": "Group",
+      "cite": [
+       1,
+       13
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "ul": [
+      "**Weight-based:** mg/kg per dose or per day; the most common method. {11}",
+      "**BSA-based:** mg/m²; used for chemotherapy and some other drugs and for fluids and energy needs. {2}",
+      "**Age-based:** fixed doses by age band for some vaccines and over-the-counter drugs.",
+      "**Cap at the adult dose:** a larger child never receives more than the adult maximum.",
+      "**Old shortcuts** (Clark's, Young's, Fried's rules) are obsolete because they assume doses scale in proportion to weight or age. {3}",
+      "**Measured weight** in kilograms, with date, is the base of every calculation."
+     ],
+     "lv": [
+      "s1",
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "A child's clearance does not scale in a straight line with weight. Dose per kg is higher in small children for many drugs and falls toward adult values with age. {3}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pk",
+   "title": "Developmental pharmacokinetics {1, 13}",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Neonate and infant",
+       "Child",
+       "Pharmacist's consequence"
+      ],
+      "rows": [
+       {
+        "label": "Absorption",
+        "cells": [
+         "Higher stomach pH, slower emptying; thin skin",
+         "Near adult",
+         "Topical drugs absorb more in infants; oral timing changes"
+        ]
+       },
+       {
+        "label": "Distribution",
+        "cells": [
+         "High total body water, low fat, low albumin",
+         "Approaching adult",
+         "Larger volume for water-soluble drugs (for example aminoglycosides); more free drug for highly bound drugs"
+        ]
+       },
+       {
+        "label": "Metabolism",
+        "cells": [
+         "Immature CYP and glucuronidation",
+         "Often faster than adults for some CYP substrates",
+         "Long half-lives in neonates; higher mg/kg in some children"
+        ]
+       },
+       {
+        "label": "Excretion",
+        "cells": [
+         "Low glomerular filtration at birth; rises over the first months",
+         "Reaches adult values (per BSA) by about 1 year",
+         "Longer dosing intervals in neonates; check kidney function"
+        ]
+       }
+      ],
+      "label": "Process",
+      "cite": [
+       1,
+       13
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Allometric principle:** clearance scales with weight to the power of about 0.75, plus maturation in the youngest. {3}",
+      "**Example:** adult clearance 5 L/h × (20 kg ÷ 70 kg)^0.75 = about 1.95 L/h for a child over 2 years old (maturation ignored).",
+      "**Gray baby syndrome:** chloramphenicol builds up in neonates (immature glucuronidation).",
+      "**Ceftriaxone** is avoided in neonates (displaces bilirubin; calcium precipitation).",
+      "**Benzyl alcohol** in some injectable diluents is toxic to neonates."
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Preterm neonates and young infants need dose and interval tuned to postmenstrual age and kidney function, not only weight. Use a neonatal reference and drug levels."
+     }
+    }
+   ]
+  },
+  {
+   "id": "formulas",
+   "title": "Formulas and rules {2, 8, 12, 15}",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Formula",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "Weight in kg",
+        "cells": [
+         "pounds ÷ 2.2",
+         "Always convert and write kg"
+        ]
+       },
+       {
+        "label": "Dose per day",
+        "cells": [
+         "mg/kg/day × weight (kg)",
+         "Divide by doses per day"
+        ]
+       },
+       {
+        "label": "Dose per dose",
+        "cells": [
+         "mg/kg/dose × weight (kg)",
+         "Compare with the adult maximum"
+        ]
+       },
+       {
+        "label": "Volume to give",
+        "cells": [
+         "dose (mg) ÷ concentration (mg/mL)",
+         "Round to a measurable volume"
+        ]
+       },
+       {
+        "label": "BSA (Mosteller)",
+        "cells": [
+         "√(height cm × weight kg ÷ 3600) m²",
+         "Used for chemotherapy and some drugs {2}"
+        ]
+       },
+       {
+        "label": "Dose by BSA",
+        "cells": [
+         "mg/m² × BSA",
+         "Use the protocol's weight and height"
+        ]
+       },
+       {
+        "label": "Bedside Schwartz eGFR",
+        "cells": [
+         "0.413 × height (cm) ÷ serum creatinine (mg/dL)",
+         "mL/min per 1.73 m² in children with CKD {8}"
+        ]
+       },
+       {
+        "label": "Maintenance fluids (4-2-1)",
+        "cells": [
+         "4 mL/kg/h for the first 10 kg, 2 mL/kg/h for the next 10 kg, 1 mL/kg/h above 20 kg",
+         "Isotonic fluid is the usual choice {15}"
+        ]
+       },
+       {
+        "label": "Weight estimate (APLS, emergencies only)",
+        "cells": [
+         "0 to 12 months: 0.5 × age in months + 4; 1 to 5 years: 2 × age + 8; 6 to 12 years: 3 × age + 7",
+         "Use only when no measured weight exists; length-based tapes are an alternative {12}"
+        ]
+       }
+      ],
+      "label": "Item",
+      "cite": [
+       2,
+       8,
+       12,
+       15
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Single dose, max dose and daily max** are three separate checks.",
+      "**Rounding:** round to a dose that can be measured accurately, within an acceptable percent of the calculated dose per local policy (often about 10%).",
+      "**Oral liquids:** mL by oral syringe, never household spoons.",
+      "**Common standard:** acetaminophen liquid in the US is 160 mg per 5 mL."
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "examples",
+   "title": "Worked examples (arithmetic only; doses per protocol)",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Working",
+       "Answer"
+      ],
+      "rows": [
+       {
+        "label": "Amoxicillin for acute otitis media, 18 kg, 90 mg/kg/day in 2 doses, 400 mg/5 mL {10}",
+        "cells": [
+         "90 × 18 = 1,620 mg/day; ÷ 2 = 810 mg per dose; 810 ÷ 400 × 5 = 10.1 mL",
+         "About 10 mL (800 mg) twice daily"
+        ]
+       },
+       {
+        "label": "Acetaminophen, 16 kg, 15 mg/kg per dose, 160 mg/5 mL",
+        "cells": [
+         "15 × 16 = 240 mg; 240 ÷ 160 × 5 = 7.5 mL",
+         "7.5 mL; maximum 5 doses and 75 mg/kg/day"
+        ]
+       },
+       {
+        "label": "Ibuprofen, 20 kg, 10 mg/kg per dose, 100 mg/5 mL",
+        "cells": [
+         "10 × 20 = 200 mg; 200 ÷ 100 × 5 = 10 mL",
+         "10 mL; label usually limits to 40 mg/kg/day"
+        ]
+       },
+       {
+        "label": "Pounds to kilograms: 44 lb child",
+        "cells": [
+         "44 ÷ 2.2",
+         "20 kg"
+        ]
+       },
+       {
+        "label": "BSA: height 100 cm, weight 16 kg",
+        "cells": [
+         "√(100 × 16 ÷ 3600) = √0.444",
+         "0.67 m²; at 100 mg/m² the dose is about 67 mg"
+        ]
+       },
+       {
+        "label": "Fluids, 25 kg",
+        "cells": [
+         "10 × 4 = 40; 10 × 2 = 20; 5 × 1 = 5",
+         "65 mL/h"
+        ]
+       },
+       {
+        "label": "Bedside Schwartz: 110 cm, creatinine 0.5 mg/dL",
+        "cells": [
+         "0.413 × 110 ÷ 0.5",
+         "About 91 mL/min per 1.73 m²"
+        ]
+       },
+       {
+        "label": "Allometric clearance: adult 5 L/h, child 20 kg",
+        "cells": [
+         "5 × (20 ÷ 70)^0.75",
+         "About 1.95 L/h"
+        ]
+       }
+      ],
+      "label": "Case",
+      "cite": [
+       2,
+       8,
+       10
+      ]
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "The doses in these examples are only to show the arithmetic. Verify mg/kg limits in the current formulary or label."
+     }
+    },
+    {
+     "mcq": {
+      "q": "An 18 kg child with acute otitis media is prescribed amoxicillin 90 mg/kg/day divided every 12 hours. The suspension is 400 mg per 5 mL. How many mL are given per dose?",
+      "options": [
+       "10 mL",
+       "5 mL",
+       "20 mL",
+       "2.5 mL",
+       "15 mL"
+      ],
+      "a": 0,
+      "why": "90 × 18 = 1,620 mg/day, so 810 mg per dose. 810 mg ÷ 400 mg/mL-per-5 mL gives about 10 mL (800 mg). High-dose amoxicillin (80 to 90 mg/kg/day) is guideline therapy for acute otitis media.",
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A chemotherapy protocol uses 50 mg/m². A child is 90 cm tall and weighs 10 kg. What is the dose (Mosteller BSA)?",
+      "options": [
+       "25 mg",
+       "50 mg",
+       "12.5 mg",
+       "100 mg",
+       "5 mg"
+      ],
+      "a": 0,
+      "why": "BSA = √(90 × 10 ÷ 3600) = √0.25 = 0.5 m²; dose = 50 × 0.5 = 25 mg. A second check by another pharmacist is standard for chemotherapy.",
+      "cite": [
+       2
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special situations",
+   "blocks": [
+    {
+     "h": "Obesity {9}"
+    },
+    {
+     "ul": [
+      "Use actual weight for lipophilic drugs only if data support it; many protocols use ideal or adjusted weight for water-soluble drugs.",
+      "Cap doses at the adult maximum.",
+      "Pharmacokinetic data in obese children are limited and drug-specific.",
+      "Document the weight used and the method."
+     ]
+    },
+    {
+     "h": "Neonates {13}"
+    },
+    {
+     "ul": [
+      "Dose by weight, postmenstrual age and kidney function",
+      "Intervals are longer for renally cleared drugs",
+      "Use neonatal references and level monitoring (for example aminoglycosides)",
+      "Avoid products with benzyl alcohol or propylene glycol where possible",
+      "Use the smallest volume that is measurable; avoid dead-space errors"
+     ]
+    },
+    {
+     "h": "Kidney disease"
+    },
+    {
+     "ul": [
+      "Estimate GFR with the bedside Schwartz equation {8}",
+      "Adjust dose or interval for renally cleared drugs",
+      "Re-check as the child grows"
+     ]
+    },
+    {
+     "h": "Unknown weight in emergencies {12}"
+    },
+    {
+     "ul": [
+      "Use length-based tapes or APLS formulas only when no measured weight exists",
+      "Replace with a measured weight as soon as possible",
+      "Use pre-printed dose charts and a second check"
+     ]
+    },
+    {
+     "h": "Home and oral dosing"
+    },
+    {
+     "ul": [
+      "Provide an oral syringe marked in mL",
+      "Write dose in both mg and mL",
+      "Say what to do with a missed dose",
+      "Do not use adult strengths for children unless approved"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "In a pediatric resuscitation, use a length-based tape or pre-calculated chart and have a second person verify each dose and concentration."
+     }
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "Safety checks and errors",
+   "blocks": [
+    {
+     "h": "Verification steps {5, 11, 14}"
+    },
+    {
+     "ul": [
+      "**1. Weight:** measured, in kg, recent.",
+      "**2. Dose range:** per dose and per day per kg against the reference.",
+      "**3. Adult maximum:** never exceeded.",
+      "**4. Concentration:** the strength of the product chosen.",
+      "**5. Volume:** mL is measurable and sensible.",
+      "**6. Units and zeros:** leading zero, no trailing zero, avoid abbreviations.",
+      "**7. Independent double check:** for high-alert drugs, infusions and chemotherapy.",
+      "**8. Estimate in your head** before comparing with the calculated answer."
+     ]
+    },
+    {
+     "h": "Common causes of errors {4, 5, 6, 7}"
+    },
+    {
+     "ul": [
+      "Tenfold errors with decimal points",
+      "Weight in pounds used as kilograms",
+      "mg confused with mL",
+      "Wrong concentration drawn up",
+      "Adult dose given to a child",
+      "Rounding errors in very small doses",
+      "Illegible or incomplete orders"
+     ]
+    },
+    {
+     "h": "Strategies {4, 11}"
+    },
+    {
+     "ul": [
+      "Electronic order entry with weight-based ranges and hard stops",
+      "Pharmacist review of all pediatric orders",
+      "Standard concentrations and premixed products",
+      "Dose charts and pre-printed orders",
+      "Education plus system fixes; education alone is weaker"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Checking a pediatric dose",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Pediatric order received"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Measured weight in kg, recent?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Obtain weight; estimate only in emergencies"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Dose within mg/kg per dose and per day?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Clarify with prescriber"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Below adult maximum?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Cap or clarify"
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Check concentration and volume",
+        "items": [
+         "Measurable; mg and mL on label"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 6,
+        "c": 2,
+        "k": "dx",
+        "t": "Independent check, then dispense"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ],
+       [
+        "h",
+        "i"
+       ]
+      ],
+      "cite": [
+       5,
+       11,
+       14
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A pharmacist sees an order for acetaminophen 650 mg every 4 hours for a 16 kg, 4-year-old. What is the best action?",
+      "options": [
+       "Contact the prescriber: the dose is an adult dose, far above the per-kg range",
+       "Dispense as written",
+       "Halve the dose and dispense",
+       "Change the interval to every 6 hours only",
+       "Ask the parent to cut the tablet"
+      ],
+      "a": 0,
+      "why": "A pediatric dose is about 10 to 15 mg/kg, here 160 to 240 mg. 650 mg every 4 hours would far exceed the daily limit for the child's weight. The prescriber must be called and the order corrected.",
+      "cite": [
+       5,
+       11
+      ]
+     },
+     "lv": [
+      "intern",
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 44 lb child is to receive a drug at 15 mg/kg per dose. Which dose is correct?",
+      "options": [
+       "300 mg",
+       "660 mg",
+       "150 mg",
+       "1,000 mg",
+       "30 mg"
+      ],
+      "a": 0,
+      "why": "44 lb ÷ 2.2 = 20 kg; 15 × 20 = 300 mg. Using 44 as kilograms would give 660 mg, more than double.",
+      "cite": [
+       5
+      ]
+     },
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "ul": [
+      "**Red flags**",
+      [
+       "Dose far above the usual mg/kg range",
+       "Order lacks a weight",
+       "Order uses pounds",
+       "Concentrated product chosen where a dilute one is expected",
+       "Infusion rate in mL/h that does not match the dose per kg"
+      ],
+      "**First 10 minutes**",
+      [
+       "Stop the infusion or dose",
+       "Airway, breathing, circulation, glucose",
+       "Identify drug, dose per kg, route and time",
+       "Call the poison center and the pediatric team",
+       "Send levels or labs for the drug"
+      ],
+      "**Immediate treatment**",
+      [
+       "Specific antidote per protocol (for example naloxone for opioids, acetylcysteine for acetaminophen)",
+       "Dose antidotes by weight; use a pre-calculated chart",
+       "Activated charcoal only if indicated, with an airway plan"
+      ],
+      "**ICU-level management**",
+      [
+       "Organ support and monitoring",
+       "Extracorporeal removal for some drugs",
+       "Toxicology consultation"
+      ],
+      "**Who to call**",
+      [
+       "Pediatrician or intensivist",
+       "Poison center",
+       "Pharmacy lead"
+      ],
+      "**Resuscitation**",
+      [
+       "Use measured weight if possible, otherwise length-based tape",
+       "Pre-calculated charts; second person verifies",
+       "Prepare concentrations and volumes in advance"
+      ],
+      "**Pitfalls at 3 am**",
+      [
+       "Using the adult concentration",
+       "Forgetting that the dose is per day, not per dose",
+       "Converting pounds wrongly",
+       "Entering weight in the wrong field of the pump"
+      ]
+     ],
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Dosing in a pediatric emergency",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Child needs urgent drug"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Measured weight available?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Length-based tape or APLS estimate"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Use pre-calculated chart",
+        "items": [
+         "Second person verifies",
+         "Concentration and volume noted"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "dx",
+        "t": "Give and document",
+        "items": [
+         "Replace estimate with measured weight"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ]
+      ],
+      "cite": [
+       12
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "When there is no time, weight is the first number to get right. A wrong weight carries through every dose."
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "**Developmental pharmacology** explains why doses differ by age. {1, 13}",
+      "**Allometric scaling** with maturation predicts pediatric clearance. {3}",
+      "**BSA formula (Mosteller)** is the simplest and widely used. {2}",
+      "**Bedside Schwartz** estimates GFR in children with CKD. {8}",
+      "**Pediatric medication errors** are frequent and frequently involve dosing; computerized order entry helps. {4, 5, 6, 7}",
+      "**AAP and ASHP statements** set standards for preventing errors. {11, 14}",
+      "**Weight estimation** formulas are less accurate in modern populations; length-based methods and measured weight are preferred. {12}",
+      "**Obesity:** dosing data are limited and drug-specific. {9}",
+      "**Maintenance fluids:** isotonic solutions are recommended in most hospitalized children. {15}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Which weight to use in obesity (actual, ideal or adjusted)",
+      "Whether BSA or weight gives better dosing in young children",
+      "How to round very small doses",
+      "Limited pediatric trial data mean many doses rest on expert opinion"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Questions often test the pounds-to-kg conversion and the adult maximum cap. Do both before you pick the answer. {11}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Convert 44 lb to kg",
+        "44 ÷ 2.2 = 20 kg"
+       ],
+       [
+        "Weight-based dose calculation",
+        "mg/kg/dose × kg; check per day and adult maximum"
+       ],
+       [
+        "BSA (Mosteller)",
+        "√(height cm × weight kg ÷ 3600)"
+       ],
+       [
+        "High-dose amoxicillin for acute otitis media",
+        "80 to 90 mg/kg/day divided every 12 hours"
+       ],
+       [
+        "Maintenance fluids, 25 kg",
+        "65 mL/h by the 4-2-1 rule"
+       ],
+       [
+        "Bedside Schwartz eGFR",
+        "0.413 × height (cm) ÷ creatinine (mg/dL)"
+       ],
+       [
+        "Unknown weight in resuscitation",
+        "Length-based tape or APLS formula; replace with a measured weight"
+       ],
+       [
+        "Standard US acetaminophen liquid",
+        "160 mg per 5 mL"
+       ],
+       [
+        "Neonate dosing",
+        "Weight, postmenstrual age and kidney function; longer intervals"
+       ],
+       [
+        "Gray baby syndrome",
+        "Chloramphenicol in neonates"
+       ],
+       [
+        "Order for an adult dose in a small child",
+        "Call the prescriber"
+       ],
+       [
+        "Most frequent serious pediatric error",
+        "Tenfold calculation or decimal error"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       8,
+       10,
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Use measured weight in kg for every pediatric dose. {11}",
+      "Check per dose, per day and the adult maximum. {11}",
+      "BSA is used for chemotherapy; Mosteller: √(height × weight ÷ 3600). {2}",
+      "Bedside Schwartz uses 0.413 × height ÷ creatinine. {8}",
+      "Neonates: immature metabolism and low GFR, so longer intervals. {1, 13}",
+      "Ceftriaxone is avoided in neonates; chloramphenicol causes gray baby syndrome. {1}",
+      "Old rules (Clark, Young) are not recommended. {3}",
+      "Use oral syringes marked in mL, not spoons. {11}",
+      "Obese children: cap at adult maximum; weight choice is drug-specific. {9}",
+      "A second independent check reduces pediatric errors. {4, 14}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Kearns GL, Abdel-Rahman SM, Alander SW, et al. Developmental Pharmacology — Drug Disposition, Action, and Therapy in Infants and Children. *New England Journal of Medicine*. 2003;349(12):1157-1167.",
+   "doi": "10.1056/NEJMra035092",
+   "title": "Developmental Pharmacology — Drug Disposition, Action, and T",
+   "source": "N Engl J Med · 2003"
+  },
+  {
+   "text": "Mosteller RD. Simplified calculation of body-surface area. *N Engl J Med*. 1987;317(17):1098.",
+   "doi": "10.1056/NEJM198710223171717",
+   "title": "Simplified Calculation of Body-Surface Area",
+   "source": "N Engl J Med · 1987"
+  },
+  {
+   "text": "Anderson BJ, Holford NH. Mechanistic Basis of Using Body Size and Maturation to Predict Clearance in Humans. *Drug Metabolism and Pharmacokinetics*. 2009;24(1):25-36.",
+   "doi": "10.2133/dmpk.24.25",
+   "title": "Mechanistic Basis of Using Body Size and Maturation to Predi",
+   "source": "Drug Metabolism and Pharmacokinetics · 2009"
+  },
+  {
+   "text": "Rinke ML, Bundy DG, Velasquez CA, et al. Interventions to Reduce Pediatric Medication Errors: A Systematic Review. *Pediatrics*. 2014;134(2):338-360.",
+   "doi": "10.1542/peds.2013-3531",
+   "title": "Interventions to Reduce Pediatric Medication Errors: A Syste",
+   "source": "Pediatrics · 2014"
+  },
+  {
+   "text": "Kaushal R, Bates DW, Landrigan C, et al. Medication errors and adverse drug events in pediatric inpatients. *JAMA*. 2001;285(16):2114-2120.",
+   "doi": "10.1001/jama.285.16.2114",
+   "title": "Medication Errors and Adverse Drug Events in Pediatric Inpat",
+   "source": "JAMA · 2001"
+  },
+  {
+   "text": "Ghaleb MA, Barber N, Franklin BD, et al. Systematic Review of Medication Errors in Pediatric Patients. *Annals of Pharmacotherapy*. 2006;40(10):1766-1776.",
+   "doi": "10.1345/aph.1g717",
+   "title": "Systematic Review of Medication Errors in Pediatric Patients",
+   "source": "Ann Pharmacother · 2006"
+  },
+  {
+   "text": "Miller MR, Robinson KA, Lubomski LH, et al. Medication errors in paediatric care: a systematic review of epidemiology and an evaluation of evidence supporting reduction strategy recommendations. *Quality and Safety in Health Care*. 2007;16(2):116-126.",
+   "doi": "10.1136/qshc.2006.019950",
+   "title": "Medication errors in paediatric care: a systematic review of",
+   "source": "Quality and Safety in Health Care · 2007"
+  },
+  {
+   "text": "Schwartz GJ, Muñoz A, Schneider MF, et al. New equations to estimate GFR in children with CKD. *J Am Soc Nephrol*. 2009;20(3):629-637.",
+   "doi": "10.1681/asn.2008030287",
+   "title": "New Equations to Estimate GFR in Children with CKD",
+   "source": "Journal of the American Society of Nephrology · 2009"
+  },
+  {
+   "text": "Harskamp-van Ginkel MW, Hill KD, Becker KC, et al. Drug Dosing and Pharmacokinetics in Children With Obesity. *JAMA Pediatrics*. 2015;169(7):678.",
+   "doi": "10.1001/jamapediatrics.2015.132",
+   "title": "Drug Dosing and Pharmacokinetics in Children With Obesity",
+   "source": "JAMA Pediatr · 2015"
+  },
+  {
+   "text": "Lieberthal AS, Carroll AE, Chonmaitree T, et al. The diagnosis and management of acute otitis media. *Pediatrics*. 2013;131(3):e964-e999.",
+   "doi": "10.1542/peds.2012-3488",
+   "title": "AAP acute otitis media guideline",
+   "source": "Pediatrics · 2013"
+  },
+  {
+   "text": "Stucky ER, American Academy of Pediatrics Committee on Drugs, Committee on Hospital Care. Prevention of medication errors in the pediatric inpatient setting. *Pediatrics*. 2003;112(2):431-436.",
+   "doi": "10.1542/peds.112.2.431",
+   "title": "Prevention of Medication Errors in the Pediatric Inpatient S",
+   "source": "Pediatrics · 2003"
+  },
+  {
+   "text": "Luscombe MD, Owens BD, Burke D. Weight estimation in paediatrics: a comparison of the APLS formula and the formula 'Weight=3(age)+7'. *Emergency Medicine Journal*. 2010;28(7):590-593.",
+   "doi": "10.1136/emj.2009.087288",
+   "title": "Weight estimation in paediatrics: a comparison of the APLS f",
+   "source": "Emergency Medicine Journal · 2010"
+  },
+  {
+   "text": "Allegaert K, van den Anker J. Neonatal drug therapy: The first frontier of therapeutics for children. *Clinical Pharmacology & Therapeutics*. 2015;98(3):288-297.",
+   "doi": "10.1002/cpt.166",
+   "title": "Neonatal drug therapy: The first frontier of therapeutics fo",
+   "source": "Clin Pharma and Therapeutics · 2015"
+  },
+  {
+   "text": "Billstein-Leber M, Carrillo CJD, Cassano AT, et al. ASHP Guidelines on Preventing Medication Errors in Hospitals. *American Journal of Health-System Pharmacy*. 2018;75(19):1493-1517.",
+   "doi": "10.2146/ajhp170811",
+   "title": "ASHP Guidelines on Preventing Medication Errors in Hospitals",
+   "source": "American Journal of Health-System Pharmacy · 2018"
+  },
+  {
+   "text": "Feld LG, Neuspiel DR, Foster BA, et al. Clinical practice guideline: maintenance intravenous fluids in children. *Pediatrics*. 2018;142(6):e20183083.",
+   "doi": "10.1542/peds.2018-3083",
+   "title": "AAP maintenance IV fluids guideline",
+   "source": "Pediatrics · 2018"
+  }
+ ],
+ "glossary": {
+  "pediatric dose calculations": [
+   "Pediatric dose calculations",
+   "Scaling drug doses by weight, BSA or age with safety caps.",
+   "Pharmacy › Pediatric pharmacy"
+  ],
+  "body surface area": [
+   "Body surface area",
+   "Estimated skin surface in m²; Mosteller formula uses height and weight.",
+   "Pharmacy › Pediatric pharmacy"
+  ],
+  "mosteller formula": [
+   "Mosteller formula",
+   "BSA = square root of height (cm) × weight (kg) ÷ 3600.",
+   "Pharmacy › Pediatric pharmacy"
+  ],
+  "schwartz equation": [
+   "Bedside Schwartz equation",
+   "Estimates GFR in children: 0.413 × height (cm) ÷ serum creatinine (mg/dL).",
+   "Nephrology › Kidney function"
+  ],
+  "allometric scaling": [
+   "Allometric scaling",
+   "Scaling of clearance with body size, about weight to the power 0.75.",
+   "Pharmacy › Pediatric pharmacy"
+  ],
+  "postmenstrual age": [
+   "Postmenstrual age",
+   "Gestational age plus postnatal age; guides neonatal dosing.",
+   "Pediatrics › Neonatology"
+  ],
+  "holliday-segar": [
+   "Holliday-Segar rule",
+   "4-2-1 rule for maintenance fluid rate by weight.",
+   "Pediatrics › Fluids and electrolytes"
+  ],
+  "apls weight": [
+   "APLS weight estimate",
+   "Age-based formulas for weight when no measured weight is available.",
+   "Emergency medicine › Pediatric emergencies"
+  ],
+  "length-based tape": [
+   "Length-based resuscitation tape",
+   "Tape that links a child's length to an estimated weight and pre-calculated doses.",
+   "Emergency medicine › Pediatric emergencies"
+  ],
+  "gray baby syndrome": [
+   "Gray baby syndrome",
+   "Toxicity of chloramphenicol in neonates due to immature metabolism.",
+   "Pediatrics › Neonatology"
+  ],
+  "high-alert medications": [
+   "High-alert medications",
+   "Drugs with a high risk of serious harm when used in error.",
+   "Pharmacy › Medication safety"
+  ],
+  "oral syringe": [
+   "Oral syringe",
+   "Measuring device marked in mL for liquid doses; safer than household spoons.",
+   "Pharmacy › Pediatric pharmacy"
+  ],
+  "adult maximum dose": [
+   "Adult maximum dose",
+   "Upper limit that a pediatric dose should not exceed.",
+   "Pharmacy › Pediatric pharmacy"
+  ],
+  "independent double check": [
+   "Independent double check",
+   "Second clinician verifies a high-risk step without seeing the first result.",
+   "Pharmacy › Medication safety"
+  ],
+  "ideal body weight": [
+   "Ideal body weight",
+   "Reference weight used for dosing in obesity.",
+   "Pharmacy › Pediatric pharmacy"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "pediatric dosing",
+  "paediatric dosing",
+  "mg/kg dosing",
+  "BSA dosing",
+  "children's doses"
+ ]
+}

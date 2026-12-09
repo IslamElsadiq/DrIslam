@@ -1,0 +1,1384 @@
+{
+ "title": "Structure-activity relationships",
+ "aliases": [
+  "SAR",
+  "QSAR",
+  "Pharmacophore",
+  "Medicinal chemistry",
+  "Rule of five",
+  "Lipinski",
+  "Bioisostere",
+  "Prodrug design",
+  "Drug structure"
+ ],
+ "category": [
+  "Pharmacy",
+  "Medicinal chemistry"
+ ],
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A structure-activity relationship (SAR) links a molecule's chemical features to what it does: binding, potency, selectivity, absorption, metabolism and toxicity. Changing one group and watching the effect is the basic method of medicinal chemistry. {3, 5}"
+    },
+    {
+     "p": "A drug works when its ==pharmacophore== (the set of groups that bind the target) fits the binding site. Other parts of the molecule set its ==lipophilicity, charge, shape and metabolic fate==, which decide how much reaches the target. {1, 2}"
+    },
+    {
+     "p": "Pharmacists use SAR every day without naming it: why ciprofloxacin chelates calcium, why a cephalosporin may cross-react with amoxicillin, why lorazepam is safer than diazepam in cirrhosis, why omeprazole and esomeprazole differ, and why codeine is a prodrug. {9, 10, 17}"
+    },
+    {
+     "p": "Tools: the rule of five and Veber rules for oral absorption, bioisosteres and prodrugs for design, and QSAR for prediction. They are rules of thumb with known exceptions. {1, 2, 5, 7}"
+    },
+    {
+     "mindmap": {
+      "root": "Structure-activity relationships",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Pharmacophore",
+         "Affinity vs efficacy"
+        ]
+       },
+       {
+        "t": "Binding forces",
+        "s": "binding",
+        "c": [
+         "Ionic, H-bond, hydrophobic",
+         "Stereochemistry"
+        ]
+       },
+       {
+        "t": "Properties and ADME",
+        "s": "adme",
+        "c": [
+         "Ionisation and logP",
+         "Rule of five"
+        ]
+       },
+       {
+        "t": "Design strategies",
+        "s": "design",
+        "c": [
+         "Bioisosteres",
+         "Prodrugs, metabolic blocks"
+        ]
+       },
+       {
+        "t": "Class examples",
+        "s": "examples",
+        "c": [
+         "Beta-lactams, quinolones",
+         "Statins, ACE inhibitors"
+        ]
+       },
+       {
+        "t": "Clinical relevance",
+        "s": "clinical",
+        "c": [
+         "Allergy cross-reactivity",
+         "Chelation, toxicity"
+        ]
+       },
+       {
+        "t": "Limits and evidence",
+        "s": "evidence",
+        "c": [
+         "Rule-of-five exceptions",
+         "QSAR limits"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**SAR:** how changes in structure change biological activity",
+      "**QSAR:** a mathematical model linking measured properties to activity {3, 19}",
+      [
+       "Example: Hansch equation uses lipophilicity (log P), electronic and steric terms {3}"
+      ],
+      "**Pharmacophore:** the 3D arrangement of features needed for activity",
+      [
+       "Hydrogen-bond donors and acceptors",
+       "Charged groups",
+       "Hydrophobic and aromatic regions"
+      ],
+      "**Affinity:** how tightly a drug binds (Kd, Ki)",
+      "**Efficacy:** ability of the bound drug to produce a response",
+      "**Potency:** the dose needed for an effect (EC50, ED50)",
+      "**Selectivity:** preference for one target over related targets",
+      "**Eutomer and distomer:** the more active and less active enantiomers {8}",
+      "**Prodrug:** an inactive form converted to the drug in the body {7}",
+      "**Bioisostere:** a group swapped for another with similar properties {5, 6}",
+      "**Lipophilicity:** log P (neutral form) and log D (at a stated pH)",
+      "**Ligand efficiency:** binding energy per heavy atom {4}",
+      [
+       "LE ≈ 1.37 × pIC50 ÷ number of heavy atoms (kcal/mol per atom)",
+       "Worked example: IC50 10 nM (pIC50 8), 30 heavy atoms → 1.37 × 8 ÷ 30 = 0.37"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "binding",
+   "title": "How structure sets binding",
+   "blocks": [
+    {
+     "table": {
+      "title": "Binding interactions",
+      "label": "Interaction",
+      "cols": [
+       "Needs",
+       "Drug example"
+      ],
+      "rows": [
+       {
+        "label": "Ionic bond (salt bridge)",
+        "cells": [
+         "Charged groups: carboxylate with Arg or Lys; protonated amine with Asp",
+         "Beta-blocker amine; statin carboxylate"
+        ]
+       },
+       {
+        "label": "Hydrogen bond",
+        "cells": [
+         "Donor (OH, NH) and acceptor (C=O, N, O)",
+         "Catechol hydroxyls on adrenergic agonists"
+        ]
+       },
+       {
+        "label": "Hydrophobic (van der Waals)",
+        "cells": [
+         "Aromatic rings and alkyl groups in a hydrophobic pocket",
+         "Statin ring anchor {11}"
+        ]
+       },
+       {
+        "label": "Metal coordination",
+        "cells": [
+         "Groups that bind Zn2+ or Mg2+",
+         "ACE inhibitor carboxylate or sulfhydryl; quinolone keto-acid"
+        ]
+       },
+       {
+        "label": "Covalent bond",
+        "cells": [
+         "Reactive group that forms a bond",
+         "Beta-lactam acylates PBP serine; PPI binds cysteine"
+        ]
+       },
+       {
+        "label": "Dipole and pi stacking",
+        "cells": [
+         "Polarised bonds; aromatic stacking",
+         "Kinase inhibitors"
+        ]
+       }
+      ],
+      "cite": [
+       3
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Ionisation: the Henderson-Hasselbalch view",
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "ul": [
+      "**Weak acid** (carboxylic acids; pKa about 3 to 5): ionised at intestinal pH, un-ionised at stomach pH",
+      "**Weak base** (amines; pKa about 8 to 10): protonated at body pH",
+      [
+       "Mostly ionised in plasma → good for ionic binding, poorer membrane crossing"
+      ],
+      "**Un-ionised fraction crosses membranes**",
+      [
+       "Acid: fraction un-ionised rises as pH falls below pKa",
+       "Base: fraction un-ionised rises as pH rises above pKa"
+      ],
+      "**Formulas**",
+      [
+       "Acid: pH = pKa + log (ionised ÷ un-ionised)",
+       "Base: pH = pKa + log (un-ionised ÷ ionised)"
+      ],
+      "**Clinical use:** urinary alkalinisation traps weak acids such as salicylate in urine"
+     ],
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "h": "Stereochemistry {8}"
+    },
+    {
+     "ul": [
+      "Receptors and enzymes are chiral, so enantiomers can differ in potency, metabolism or toxicity",
+      "**Examples**",
+      [
+       "S-warfarin is more potent than R-warfarin; CYP2C9 clears S-warfarin",
+       "Levalbuterol is the active R-albuterol",
+       "Escitalopram is the S-enantiomer of citalopram",
+       "Esomeprazole is S-omeprazole; it has higher exposure than omeprazole due to slower first-pass loss",
+       "S-ibuprofen is active; R-ibuprofen is partly converted to S in the body"
+      ],
+      "**Chiral switch:** developing a single enantiomer from a racemic drug; benefit varies {8}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adme",
+   "title": "Structure and drug properties (ADME)",
+   "blocks": [
+    {
+     "h": "Rule of five and Veber rules {1, 2}"
+    },
+    {
+     "p": "Lipinski's rule of five flags compounds likely to have poor absorption or permeation. Veber's rules add flexibility and polarity. Both are screening rules, not laws."
+    },
+    {
+     "calc": {
+      "title": "Lipinski rule of five: count the violations",
+      "cite": [
+       1
+      ],
+      "items": [
+       {
+        "t": "Molecular weight above 500",
+        "p": 1
+       },
+       {
+        "t": "Calculated log P above 5",
+        "p": 1
+       },
+       {
+        "t": "More than 5 hydrogen-bond donors",
+        "p": 1
+       },
+       {
+        "t": "More than 10 hydrogen-bond acceptors",
+        "p": 1
+       }
+      ],
+      "bands": [
+       {
+        "max": 1,
+        "t": "Acceptable for oral absorption by this rule",
+        "d": "One violation is tolerated. Check Veber: no more than 10 rotatable bonds and polar surface area 140 Å² or less (or 12 or fewer donors plus acceptors) {2}."
+       },
+       {
+        "min": 2,
+        "t": "Poor absorption or permeation likely",
+        "d": "Exceptions: transporter substrates, natural products, many antibiotics and peptides."
+       }
+      ]
+     }
+    },
+    {
+     "h": "Structure and pharmacokinetics",
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "table": {
+      "title": "Structural features and PK",
+      "label": "Feature",
+      "cols": [
+       "Effect",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "High lipophilicity",
+        "cells": [
+         "Wider tissue distribution, CNS entry, CYP metabolism, plasma protein binding",
+         "Propranolol (CNS, hepatic) vs atenolol (hydrophilic, renal)"
+        ]
+       },
+       {
+        "label": "Polar or charged groups",
+        "cells": [
+         "Poor membrane crossing; renal elimination",
+         "Quaternary ammonium drugs do not cross the blood-brain barrier"
+        ]
+       },
+       {
+        "label": "Ester linkage",
+        "cells": [
+         "Hydrolysed by esterases",
+         "Procaine (short); ester prodrugs such as enalapril {7}"
+        ]
+       },
+       {
+        "label": "Amide linkage",
+        "cells": [
+         "More stable; hepatic metabolism",
+         "Lidocaine, bupivacaine"
+        ]
+       },
+       {
+        "label": "Phenolic or catechol OH",
+        "cells": [
+         "Glucuronidation, sulfation, COMT; poor oral bioavailability",
+         "Catecholamines are not given orally"
+        ]
+       },
+       {
+        "label": "Fluorine at a metabolised site",
+        "cells": [
+         "Blocks oxidation; raises lipophilicity",
+         "Fluoroquinolone C6; ezetimibe"
+        ]
+       },
+       {
+        "label": "3-hydroxyl on a benzodiazepine",
+        "cells": [
+         "Direct glucuronidation; no active metabolites",
+         "Lorazepam, oxazepam, temazepam"
+        ]
+       },
+       {
+        "label": "Prodrug design",
+        "cells": [
+         "Improves absorption or targets activation",
+         "Codeine → morphine (CYP2D6); clopidogrel; valganciclovir {7, 18}"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2,
+       7
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "A weak acid is mostly ==un-ionised in the stomach== and a weak base is mostly un-ionised in the intestine. But absorption is still highest in the intestine for nearly all drugs because of its huge surface area. {1}"
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A lead compound has molecular weight 620, calculated log P 5.8, 2 hydrogen-bond donors and 8 acceptors. Which statement is best?",
+      "options": [
+       "It meets the rule of five",
+       "It breaks two rules and is likely to be poorly absorbed orally, unless it is a transporter substrate or similar exception",
+       "It is not absorbed because log P is too low",
+       "It must be a prodrug",
+       "The rule of five does not apply to any drug"
+      ],
+      "a": 1,
+      "why": "MW above 500 and log P above 5 are two violations, which predicts poor absorption or permeation. Exceptions exist (antibiotics, natural products, transporter substrates) so the rule screens rather than decides.",
+      "cite": [
+       1,
+       2,
+       15
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "design",
+   "title": "Medicinal chemistry strategies",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Structure-activity optimisation cycle",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Hit or lead compound",
+        "items": [
+         "Defines the pharmacophore"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Make analogues",
+        "items": [
+         "Change one group at a time",
+         "Measure potency and selectivity"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Activity improved?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Keep and extend change",
+        "items": [
+         "Add or tune groups"
+        ]
+       },
+       {
+        "id": "x",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Redesign",
+        "items": [
+         "Make new analogues",
+         "Re-test activity first"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Profile properties",
+        "items": [
+         "logP, solubility, metabolism, toxicity"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Liabilities found?"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "tx",
+        "t": "Fix them",
+        "items": [
+         "Bioisostere, metabolic block",
+         "Prodrug, remove structural alert"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "dx",
+        "t": "Candidate for clinical development"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "x",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "x",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ],
+       [
+        "g",
+        "h",
+        "Re-test"
+       ]
+      ],
+      "cite": [
+       3,
+       5,
+       15
+      ]
+     }
+    },
+    {
+     "h": "Bioisosteres {5, 6}",
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "table": {
+      "title": "Bioisosteric swaps",
+      "label": "Swap",
+      "cols": [
+       "Reason",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "Carboxylic acid → tetrazole",
+        "cells": [
+         "Similar acidity; better lipophilicity and metabolic stability",
+         "Losartan"
+        ]
+       },
+       {
+        "label": "H → F",
+        "cells": [
+         "Block metabolism with little size change",
+         "Fluoroquinolones"
+        ]
+       },
+       {
+        "label": "Phenyl → pyridine",
+        "cells": [
+         "Lower lipophilicity; added acceptor",
+         "Many kinase inhibitors"
+        ]
+       },
+       {
+        "label": "Ester → amide",
+        "cells": [
+         "Slower hydrolysis",
+         "Procaine → lidocaine"
+        ]
+       },
+       {
+        "label": "CH3 ↔ Cl",
+        "cells": [
+         "Similar size; changes electronics",
+         "Common in lead optimisation"
+        ]
+       }
+      ],
+      "cite": [
+       5,
+       6
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Prodrugs, soft drugs and metabolic blocking {7}",
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Prodrug for absorption:** ester prodrugs of carboxylic acids (enalapril → enalaprilat)",
+      "**Prodrug for activation:** clopidogrel (CYP2C19), codeine (CYP2D6) {18}",
+      "**Soft drug:** designed to break down quickly; esmolol and remifentanil have ester groups",
+      "**Metabolic blocking:** fluorine, deuterium or steric bulk at a metabolised position"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Developability trends {13, 14, 15}",
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "More aromatic rings correlate with poorer solubility and developability {13}",
+      "Higher saturation (fraction sp3) correlates with clinical success {14}",
+      "Lipophilicity and molecular weight track with attrition from toxicity {15}",
+      "Ligand efficiency helps compare compounds of different size {4}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "examples",
+   "title": "Key SAR examples by drug class",
+   "blocks": [
+    {
+     "table": {
+      "title": "Drug class SAR",
+      "label": "Class",
+      "cols": [
+       "Essential structure",
+       "Variable parts and clinical consequence"
+      ],
+      "rows": [
+       {
+        "label": "Penicillins and cephalosporins",
+        "cells": [
+         "Beta-lactam ring plus free carboxylate; strained ring acylates PBP {9}",
+         "Side chain (R1) sets spectrum, acid stability, beta-lactamase resistance and allergy cross-reactivity {9, 17}"
+        ]
+       },
+       {
+        "label": "Carbapenems",
+        "cells": [
+         "Beta-lactam fused to a five-membered ring",
+         "1β-methyl (meropenem, ertapenem) protects from renal dehydropeptidase; imipenem needs cilastatin {9}"
+        ]
+       },
+       {
+        "label": "Fluoroquinolones",
+        "cells": [
+         "4-oxo-3-carboxylic acid binds gyrase and Mg2+ {10}",
+         "C6 fluorine ↑ potency; C7 ring ↑ gram-negative activity; keto-acid chelates cations {10}"
+        ]
+       },
+       {
+        "label": "Statins",
+        "cells": [
+         "3,5-dihydroxyheptanoic acid mimics HMG-CoA {11}",
+         "Lactone prodrugs (simvastatin, lovastatin) vs active acids; hydrophilic statins (rosuvastatin, pravastatin) use OATP uptake and avoid CYP3A4 {11}"
+        ]
+       },
+       {
+        "label": "ACE inhibitors",
+        "cells": [
+         "Zinc-binding group (carboxylate or sulfhydryl) and proline-like ring",
+         "Captopril sulfhydryl: rash, taste change; ester prodrugs improve absorption {7}"
+        ]
+       },
+       {
+        "label": "Catecholamines and beta-agonists",
+        "cells": [
+         "Catechol and ethanolamine side chain",
+         "Larger N-substituent ↑ beta selectivity; resorcinol (terbutaline) resists COMT; α-methyl resists MAO"
+        ]
+       },
+       {
+        "label": "Beta-blockers",
+        "cells": [
+         "Aryloxypropanolamine; S-enantiomer more potent",
+         "Para amide (atenolol) ↑ beta-1 selectivity; lipophilicity sets CNS effects"
+        ]
+       },
+       {
+        "label": "Local anaesthetics",
+        "cells": [
+         "Aromatic ring – ester or amide link – tertiary amine",
+         "Ester: plasma esterase, PABA allergy; amide: hepatic; lipophilicity ↑ potency and duration"
+        ]
+       },
+       {
+        "label": "Benzodiazepines",
+        "cells": [
+         "1,4-benzodiazepine with electron-withdrawing group at C7",
+         "3-hydroxy members (lorazepam, oxazepam, temazepam) skip CYP oxidation"
+        ]
+       },
+       {
+        "label": "Opioids",
+        "cells": [
+         "Phenolic OH and basic N",
+         "N-methyl agonist vs N-allyl or N-cyclopropylmethyl antagonist (naloxone, naltrexone); 3-O-methyl codeine is a CYP2D6 prodrug {18}"
+        ]
+       },
+       {
+        "label": "Bisphosphonates",
+        "cells": [
+         "P-C-P backbone binds bone mineral",
+         "Nitrogen in side chain ↑ potency (zoledronate)"
+        ]
+       },
+       {
+        "label": "COX-2 inhibitors",
+        "cells": [
+         "Diaryl heterocycle with sulfonamide or sulfone",
+         "Side group fits the larger COX-2 side pocket"
+        ]
+       }
+      ],
+      "cite": [
+       9,
+       10,
+       11,
+       17,
+       18
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 74-year-old woman with cirrhosis and anxiety needs a benzodiazepine for short-term use. Which is the best choice from a structure-metabolism standpoint?",
+      "options": [
+       "Diazepam",
+       "Chlordiazepoxide",
+       "Lorazepam",
+       "Flurazepam",
+       "Clorazepate"
+      ],
+      "a": 2,
+      "why": "Lorazepam has a 3-hydroxyl group so it is cleared mainly by glucuronidation and has no active metabolites; this pathway is relatively preserved in cirrhosis. Diazepam, chlordiazepoxide, flurazepam and clorazepate are oxidised to long-lived active metabolites that accumulate in liver disease.",
+      "cite": [
+       10,
+       18
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical relevance: what SAR explains",
+   "blocks": [
+    {
+     "h": "Allergy cross-reactivity"
+    },
+    {
+     "ul": [
+      "**Penicillin and cephalosporin**",
+      [
+       "IgE reactions often target the R1 side chain, not the shared ring {17}",
+       "Amoxicillin and ampicillin share an R1 side chain with cephalexin, cefadroxil, cefaclor and cefprozil → higher cross-reactivity",
+       "Cefazolin and ceftriaxone have dissimilar R1 side chains → low cross-reactivity {17}"
+      ],
+      "**Aztreonam** shares a side chain with ceftazidime, not with penicillins",
+      "**Sulfonamides**",
+      [
+       "Reactions to sulfonamide antibiotics are thought to involve the N4 arylamine and N1 heterocycle",
+       "Non-antibiotic sulfonamides (furosemide, celecoxib) lack them; cross-reaction is not supported by evidence {16}"
+      ]
+     ]
+    },
+    {
+     "h": "Chelation and absorption"
+    },
+    {
+     "ul": [
+      "**Quinolones** and **tetracyclines** chelate Ca, Mg, Al, Fe and Zn",
+      "Separate dosing from antacids, dairy, iron and multivitamins per label"
+     ]
+    },
+    {
+     "h": "Metabolism and organ disease"
+    },
+    {
+     "ul": [
+      "**Lorazepam, oxazepam, temazepam** are preferred in cirrhosis and older adults: no oxidative metabolism or active metabolites",
+      "**Codeine and tramadol** need CYP2D6 activation → ultrarapid metabolisers risk toxicity, poor metabolisers get no effect {18}",
+      "**Atenolol** is renally cleared and accumulates in CKD; propranolol is hepatic"
+     ]
+    },
+    {
+     "h": "Toxicity from structure {12}"
+    },
+    {
+     "ul": [
+      "**Structural alerts**",
+      [
+       "Anilines and nitroaromatics",
+       "Furans and thiophenes (ticlopidine)",
+       "Quinone-imine precursors (acetaminophen)",
+       "Acyl glucuronides of carboxylic acids"
+      ],
+      "**Acetaminophen**",
+      [
+       "CYP2E1 and 3A4 form NAPQI",
+       "Glutathione binds NAPQI at normal doses",
+       "Overdose depletes glutathione → hepatocyte necrosis",
+       "N-acetylcysteine replenishes glutathione; give early"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If a patient reports a 'sulfa allergy' and needs furosemide or celecoxib, check ==which sulfonamide caused the reaction==. Antibiotic sulfonamides and non-antibiotic sulfonamides differ structurally, and cross-reactivity data are reassuring. {16}"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "In a suspected acetaminophen overdose, do not wait for symptoms: the structure of the toxic metabolite explains why N-acetylcysteine works best early, before glutathione is exhausted. {12}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient has taken ciprofloxacin 500 mg twice daily and also takes calcium carbonate 1,000 mg with breakfast and dinner. Her UTI is not improving. Which structural feature of ciprofloxacin best explains a likely interaction?",
+      "options": [
+       "Its C6 fluorine",
+       "Its keto-acid group chelates the divalent cation",
+       "Its cyclopropyl group inhibits CYP3A4",
+       "Its lactone ring is hydrolysed in the stomach",
+       "Its tertiary amine is protonated"
+      ],
+      "a": 1,
+      "why": "The 4-oxo-3-carboxylic acid group chelates calcium, magnesium, aluminium and iron, which lowers absorption. Separate ciprofloxacin from cation-containing products per label (at least 2 hours before or 6 hours after).",
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient with a documented urticarial reaction to amoxicillin needs a cephalosporin. Which has the highest cross-reactivity risk because of a similar R1 side chain?",
+      "options": [
+       "Ceftriaxone",
+       "Cefazolin",
+       "Cefadroxil",
+       "Cefepime",
+       "Ceftazidime"
+      ],
+      "a": 2,
+      "why": "Cefadroxil shares an R1 side chain with amoxicillin. Ceftriaxone, cefazolin, cefepime and ceftazidime have dissimilar R1 side chains. IgE reactions often target the side chain rather than the beta-lactam ring.",
+      "cite": [
+       17,
+       9
+      ]
+     },
+     "lv": [
+      "ck",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "decision",
+   "title": "Thinking from structure: a practical approach",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Predicting a drug's behaviour from its structure",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "New or unfamiliar drug",
+        "items": [
+         "Draw or find the structure"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Acidic or basic group?",
+        "items": [
+         "Carboxylate, tetrazole, amine"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Estimate ionisation",
+        "items": [
+         "pKa and tissue pH",
+         "Charged form binds; un-ionised crosses membranes"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Susceptible groups?",
+        "items": [
+         "Ester, amide, phenol, aniline"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Likely metabolism or toxicity",
+        "items": [
+         "Hydrolysis, conjugation, CYP",
+         "Structural alerts"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Check size and polarity",
+        "items": [
+         "Rule of five, Veber"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 6,
+        "c": 2,
+        "k": "dx",
+        "t": "Expect: absorption, distribution, interaction risks",
+        "items": [
+         "Chelation, allergy cross-reactivity",
+         "Enantiomer effects"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Limits, controversies and evidence",
+   "blocks": [
+    {
+     "ul": [
+      "**Rule of five exceptions**",
+      [
+       "Antibiotics, macrolides, cyclosporine and many HIV protease inhibitors break the rules and are oral drugs {1, 15}",
+       "The rules were built on oral compounds without transporter substrates"
+      ],
+      "**QSAR limits**",
+      [
+       "Models are only valid inside the chemical space of the training set {19}",
+       "Activity can change abruptly with tiny changes (activity cliffs)"
+      ],
+      "**Chiral switches**",
+      [
+       "Benefit depends on whether the distomer is inactive and whether the enantiomers interconvert {8}"
+      ],
+      "**Structural alerts**",
+      [
+       "Neither necessary nor sufficient for toxicity; dose and clearance matter {12}"
+      ],
+      "**Attrition**",
+      [
+       "Poor properties and toxicity are leading causes of candidate failure {15}"
+      ]
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Group that binds statins to HMG-CoA reductase",
+        "3,5-dihydroxyheptanoic acid, which mimics HMG-CoA"
+       ],
+       [
+        "Group that binds ACE inhibitors to the enzyme",
+        "Zinc-binding carboxylate or sulfhydryl"
+       ],
+       [
+        "Why ciprofloxacin and antacids interact",
+        "Keto-acid chelates polyvalent cations; separate doses"
+       ],
+       [
+        "Rule of five limits",
+        "MW ≤ 500, log P ≤ 5, HBD ≤ 5, HBA ≤ 10; two violations → poor absorption"
+       ],
+       [
+        "Veber rules",
+        "≤ 10 rotatable bonds and PSA ≤ 140 Å² (or ≤ 12 donors plus acceptors)"
+       ],
+       [
+        "Cephalosporin most likely to cross-react with amoxicillin allergy",
+        "Cefadroxil, cephalexin or cefaclor (similar R1)"
+       ],
+       [
+        "Ester vs amide local anaesthetic",
+        "Ester: plasma esterases, PABA allergy; amide: hepatic"
+       ],
+       [
+        "Benzodiazepines safest in cirrhosis",
+        "Lorazepam, oxazepam, temazepam (glucuronidation only)"
+       ],
+       [
+        "Opioid change to antagonist",
+        "N-allyl or N-cyclopropylmethyl substitution (naloxone, naltrexone)"
+       ],
+       [
+        "Codeine activation",
+        "CYP2D6 → morphine; ultrarapid metabolisers risk toxicity"
+       ],
+       [
+        "Loss of a catechol OH in beta-agonists",
+        "Terbutaline and albuterol resist COMT; longer action"
+       ],
+       [
+        "Bioisostere for a carboxylic acid",
+        "Tetrazole (losartan)"
+       ],
+       [
+        "Why imipenem is given with cilastatin",
+        "Cilastatin inhibits renal dehydropeptidase-I"
+       ],
+       [
+        "Sulfa allergy and furosemide",
+        "Cross-reaction not supported; ask which drug caused the reaction"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       9,
+       10,
+       11,
+       16,
+       17,
+       18
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^Beta-lactam ring^^ essential for activity; side chain controls spectrum and beta-lactamase stability",
+      "^^Bulky side chain^^ (oxacillin, nafcillin) resists staphylococcal beta-lactamase",
+      "^^C6 fluorine^^ and C7 piperazine in quinolones raise potency; chelation with cations lowers absorption",
+      "^^Statin lactones^^ are prodrugs; acids are active",
+      "^^Hydroxylated benzodiazepines^^ bypass CYP oxidation",
+      "^^Enantiomers^^ can differ in action: S-warfarin, levalbuterol, escitalopram",
+      "^^Prodrugs^^: enalapril, clopidogrel, codeine, valganciclovir, oseltamivir",
+      "^^Structural alerts^^: NAPQI from acetaminophen"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Original DrKard pharmacy aid: **FIT-ADME**: **F**unctional groups bind, **I**onisation sets crossing, **T**ransforming enzymes (ester, amide, phenol) set half-life, then **ADME** with the rule of five."
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Lipinski CA, Lombardo F, Dominy BW, et al. Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. *Advanced Drug Delivery Reviews*. 1997;23(1-3):3-25.",
+   "doi": "10.1016/S0169-409X(96)00423-1",
+   "title": "Lipinski: rule of five",
+   "source": "Advanced Drug Delivery Reviews · 1997"
+  },
+  {
+   "text": "Veber DF, Johnson SR, Cheng HY, et al. Molecular Properties That Influence the Oral Bioavailability of Drug Candidates. *Journal of Medicinal Chemistry*. 2002;45(12):2615-2623.",
+   "doi": "10.1021/jm020017n",
+   "title": "Veber: oral bioavailability properties",
+   "source": "Journal of Medicinal Chemistry · 2002"
+  },
+  {
+   "text": "Hansch C, Fujita T. p-σ-π Analysis. A Method for the Correlation of Biological Activity and Chemical Structure. *Journal of the American Chemical Society*. 1964;86(8):1616-1626.",
+   "doi": "10.1021/ja01062a035",
+   "title": "Hansch-Fujita: rho-sigma-pi analysis",
+   "source": "Journal of the American Chemical Society · 1964"
+  },
+  {
+   "text": "Hopkins AL, Groom CR, Alex A. Ligand efficiency: a useful metric for lead selection. *Drug Discovery Today*. 2004;9(10):430-431.",
+   "doi": "10.1016/S1359-6446(04)03069-7",
+   "title": "Ligand efficiency",
+   "source": "Drug Discovery Today · 2004"
+  },
+  {
+   "text": "Meanwell NA. Synopsis of Some Recent Tactical Application of Bioisosteres in Drug Design. *Journal of Medicinal Chemistry*. 2011;54(8):2529-2591.",
+   "doi": "10.1021/jm1013693",
+   "title": "Bioisosteres in drug design",
+   "source": "Journal of Medicinal Chemistry · 2011"
+  },
+  {
+   "text": "Patani GA, LaVoie EJ. Bioisosterism:  A Rational Approach in Drug Design. *Chemical Reviews*. 1996;96(8):3147-3176.",
+   "doi": "10.1021/cr950066q",
+   "title": "Bioisosterism review",
+   "source": "Chemical Reviews · 1996"
+  },
+  {
+   "text": "Rautio J, Kumpulainen H, Heimbach T, et al. Prodrugs: design and clinical applications. *Nature Reviews Drug Discovery*. 2008;7(3):255-270.",
+   "doi": "10.1038/nrd2468",
+   "title": "Prodrugs: design and clinical applications",
+   "source": "Nature Reviews Drug Discovery · 2008"
+  },
+  {
+   "text": "Agranat I, Caner H, Caldwell J. Putting chirality to work: the strategy of chiral switches. *Nature Reviews Drug Discovery*. 2002;1(10):753-768.",
+   "doi": "10.1038/nrd915",
+   "title": "Chiral switches",
+   "source": "Nature Reviews Drug Discovery · 2002"
+  },
+  {
+   "text": "Bush K, Bradford PA. β-Lactams and β-Lactamase Inhibitors: An Overview. *Cold Spring Harbor Perspectives in Medicine*. 2016;6(8):a025247.",
+   "doi": "10.1101/cshperspect.a025247",
+   "title": "Beta-lactams and beta-lactamase inhibitors",
+   "source": "Cold Spring Harbor Perspectives in Medicine · 2016"
+  },
+  {
+   "text": "Andersson MI. Development of the quinolones. *Journal of Antimicrobial Chemotherapy*. 2003;51(90001):1-11.",
+   "doi": "10.1093/jac/dkg212",
+   "title": "Development of the quinolones",
+   "source": "Journal of Antimicrobial Chemotherapy · 2003"
+  },
+  {
+   "text": "Istvan ES, Deisenhofer J. Structural Mechanism for Statin Inhibition of HMG-CoA Reductase. *Science*. 2001;292(5519):1160-1164.",
+   "doi": "10.1126/science.1059344",
+   "title": "Structural basis of statin inhibition",
+   "source": "Science · 2001"
+  },
+  {
+   "text": "Stepan AF, Walker DP, Bauman J, et al. Structural Alert/Reactive Metabolite Concept as Applied in Medicinal Chemistry to Mitigate the Risk of Idiosyncratic Drug Toxicity: A Perspective Based on the Critical Examination of Trends in the Top 200 Drugs Marketed in the United States. *Chemical Research in Toxicology*. 2011;24(9):1345-1410.",
+   "doi": "10.1021/tx200168d",
+   "title": "Structural alerts and reactive metabolites",
+   "source": "Chemical Research in Toxicology · 2011"
+  },
+  {
+   "text": "Ritchie TJ, Macdonald SJF. The impact of aromatic ring count on compound developability – are too many aromatic rings a liability in drug design?. *Drug Discovery Today*. 2009;14(21-22):1011-1020.",
+   "doi": "10.1016/j.drudis.2009.07.014",
+   "title": "Aromatic ring count and developability",
+   "source": "Drug Discovery Today · 2009"
+  },
+  {
+   "text": "Lovering F, Bikker J, Humblet C. Escape from Flatland: Increasing Saturation as an Approach to Improving Clinical Success. *Journal of Medicinal Chemistry*. 2009;52(21):6752-6756.",
+   "doi": "10.1021/jm901241e",
+   "title": "Escape from flatland",
+   "source": "Journal of Medicinal Chemistry · 2009"
+  },
+  {
+   "text": "Waring MJ, Arrowsmith J, Leach AR, et al. An analysis of the attrition of drug candidates from four major pharmaceutical companies. *Nature Reviews Drug Discovery*. 2015;14(7):475-486.",
+   "doi": "10.1038/nrd4609",
+   "title": "Attrition of drug candidates",
+   "source": "Nature Reviews Drug Discovery · 2015"
+  },
+  {
+   "text": "Strom BL, Schinnar R, Apter AJ, et al. Absence of Cross-Reactivity between Sulfonamide Antibiotics and Sulfonamide Nonantibiotics. *New England Journal of Medicine*. 2003;349(17):1628-1635.",
+   "doi": "10.1056/nejmoa022963",
+   "title": "Sulfonamide antibiotic and nonantibiotic cross-reactivity",
+   "source": "New England Journal of Medicine · 2003"
+  },
+  {
+   "text": "Shenoy ES, Macy E, Rowe T, et al. Evaluation and Management of Penicillin Allergy. *JAMA*. 2019;321(2):188.",
+   "doi": "10.1001/jama.2018.19283",
+   "title": "Evaluation and management of penicillin allergy",
+   "source": "JAMA · 2019"
+  },
+  {
+   "text": "Crews KR, Monte AA, Huddart R, et al. Clinical Pharmacogenetics Implementation Consortium Guideline for                     CYP2D6                     ,                     OPRM1                     , and                     COMT                     Genotypes and Select Opioid Therapy. *Clinical Pharmacology & Therapeutics*. 2021;110(4):888-896.",
+   "doi": "10.1002/cpt.2149",
+   "title": "CPIC: CYP2D6 and opioids (codeine)",
+   "source": "Clinical Pharmacology & Therapeutics · 2021"
+  },
+  {
+   "text": "Cherkasov A, Muratov EN, Fourches D, et al. QSAR Modeling: Where Have You Been? Where Are You Going To?. *Journal of Medicinal Chemistry*. 2014;57(12):4977-5010.",
+   "doi": "10.1021/jm4004285",
+   "title": "QSAR modeling review",
+   "source": "Journal of Medicinal Chemistry · 2014"
+  }
+ ],
+ "glossary": {
+  "sar": [
+   "Structure-activity relationship",
+   "How changes in a molecule's structure change its biological activity.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "qsar": [
+   "Quantitative structure-activity relationship",
+   "A mathematical model linking structural or physical properties to activity.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "pharmacophore": [
+   "Pharmacophore",
+   "The 3D arrangement of features necessary for a drug to bind and act.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "bioisostere": [
+   "Bioisostere",
+   "A group swapped for another with similar physical or chemical properties that gives similar biological activity.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "prodrug": [
+   "Prodrug",
+   "Inactive compound converted to the active drug in the body.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "logp": [
+   "Log P",
+   "Logarithm of the octanol-water partition coefficient; a measure of lipophilicity.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "rule of five": [
+   "Lipinski rule of five",
+   "Guideline: MW ≤ 500, log P ≤ 5, HBD ≤ 5, HBA ≤ 10; two or more violations predict poor oral absorption.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "eutomer": [
+   "Eutomer",
+   "The more active enantiomer of a chiral drug.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "chelation": [
+   "Chelation",
+   "Binding of a metal ion by a drug, e.g. quinolones with calcium or iron.",
+   "Pharmacy › Pharmacology"
+  ],
+  "napqi": [
+   "NAPQI",
+   "Toxic quinone-imine metabolite of acetaminophen, detoxified by glutathione.",
+   "Emergency medicine › Toxicology"
+  ],
+  "cyp2d6": [
+   "CYP2D6",
+   "Enzyme that activates codeine and tramadol; genotype changes response.",
+   "Pharmacy › Pharmacogenomics"
+  ],
+  "beta-lactam": [
+   "Beta-lactam antibiotic",
+   "Antibiotic with a strained four-membered lactam ring that acylates penicillin-binding proteins.",
+   "Pharmacy › Antimicrobials"
+  ],
+  "cross-reactivity": [
+   "Cross-reactivity",
+   "Allergic reaction to a different drug because of a shared structural feature.",
+   "Immunology › Hypersensitivity"
+  ],
+  "ligand efficiency": [
+   "Ligand efficiency",
+   "Binding energy per heavy atom; used to compare compounds of different size.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "pka": [
+   "pKa",
+   "pH at which half of a group is ionised; sets ionisation at body pH.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "glucuronidation": [
+   "Glucuronidation",
+   "Phase II conjugation with glucuronic acid, a CYP-independent route.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

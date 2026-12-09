@@ -1,0 +1,1857 @@
+{
+ "title": "Principles of empiric antibiotic selection",
+ "category": [
+  "Pharmacy",
+  "Infectious diseases pharmacotherapy"
+ ],
+ "updated": "2026-12-08",
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "empiric antibiotics",
+  "empirical therapy",
+  "antibiotic choice",
+  "antibiogram"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Empiric therapy is a best guess started before the organism is known. The aim is to cover the likely pathogens quickly, without exposing the patient to drugs they do not need. {1, 4}"
+    },
+    {
+     "p": "The guess has five inputs: the site of infection, how sick the patient is, likely pathogens, local resistance (the antibiogram) and patient factors (allergy, organ function, recent antibiotics, prior cultures). {4, 9}"
+    },
+    {
+     "p": "In septic shock, antibiotics within 1 hour save lives and broad cover is justified. In stable patients, take cultures first, choose the narrowest drug that covers the likely pathogens, and review at 48 to 72 hours. {1, 2, 3}"
+    },
+    {
+     "p": "Pharmacists add dose accuracy (full first dose, extended infusion, renal adjustment), allergy assessment, interaction checks and the de-escalation time-out. See [[antibiotic stewardship]] and [[overview of antibiotic therapy]] for the wider context. {4, 12}"
+    },
+    {
+     "mindmap": {
+      "root": "Empiric antibiotic selection",
+      "nodes": [
+       {
+        "t": "Goals",
+        "s": "goals",
+        "c": [
+         "Cover likely pathogens",
+         "Avoid needless breadth"
+        ]
+       },
+       {
+        "t": "Algorithm",
+        "s": "algorithm",
+        "c": [
+         "Site, severity, risk factors",
+         "Cultures before antibiotics"
+        ]
+       },
+       {
+        "t": "By site",
+        "s": "choice",
+        "c": [
+         "Pneumonia, urine, skin, abdomen",
+         "Febrile neutropenia"
+        ]
+       },
+       {
+        "t": "Resistance risk",
+        "s": "risk",
+        "c": [
+         "MRSA, ESBL, Pseudomonas",
+         "Antibiogram"
+        ]
+       },
+       {
+        "t": "Dosing",
+        "s": "dosing",
+        "c": [
+         "Full first dose",
+         "Extended infusion"
+        ]
+       },
+       {
+        "t": "Allergy",
+        "s": "allergy",
+        "c": [
+         "Take a history",
+         "De-label when safe"
+        ]
+       },
+       {
+        "t": "Time-out",
+        "s": "monitoring",
+        "c": [
+         "48 to 72 hour review",
+         "Narrow, switch, stop"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Septic shock hour 1",
+         "Source control"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goals",
+   "title": "Goals of therapy",
+   "blocks": [
+    {
+     "h": "What good empiric therapy achieves {1, 4}"
+    },
+    {
+     "ul": [
+      "**Effective**",
+      [
+       "Covers the likely pathogens at the likely site",
+       "Reaches the site at adequate concentration",
+       "Started early when the patient is septic"
+      ],
+      "**Safe**",
+      [
+       "Fits allergy history, organ function, pregnancy and interactions",
+       "Avoids toxic drugs when alternatives exist"
+      ],
+      "**Responsible**",
+      [
+       "Cultures sent first when possible",
+       "Narrowest effective spectrum",
+       "A named review time and a planned duration"
+      ],
+      "**Costed**",
+      [
+       "Oral therapy when absorption and severity allow",
+       "Short courses when evidence supports them {14, 15}"
+      ]
+     ],
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Empiric means a plan with a deadline: every first dose should come with the question 'what will I change when the culture returns?'"
+     }
+    },
+    {
+     "h": "Why the first hours matter {2, 3}",
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**Delay in effective therapy**",
+      [
+       "In septic shock, each hour of delay was linked with lower survival in a classic cohort {2}",
+       "In a large emergency-care programme, longer time to antibiotics was linked with higher mortality {3}"
+      ],
+      "**But**",
+      [
+       "Observational data; benefit is clearest in septic shock",
+       "In uncertain, stable patients, rapid assessment is allowed before drug choice {1}"
+      ]
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "algorithm",
+   "title": "Selection algorithm",
+   "blocks": [
+    {
+     "h": "Stepwise approach {1, 4, 9}"
+    },
+    {
+     "flow": {
+      "title": "Choosing an empiric regimen",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Suspected infection",
+        "items": [
+         "Site, onset, host, severity"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Septic shock or very sick?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Hour-1 bundle",
+        "items": [
+         "Cultures, lactate",
+         "Broad IV antibiotics now",
+         "Fluids, source control"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Which site?",
+        "items": [
+         "Lung, urine, skin, abdomen, CNS"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 1,
+        "k": "test",
+        "t": "Check risk factors",
+        "items": [
+         "Prior MRSA, ESBL, Pseudomonas",
+         "IV antibiotics in 90 days",
+         "Healthcare exposure",
+         "Allergy history"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Pick a site-based regimen",
+        "items": [
+         "Use local antibiogram",
+         "Dose by weight and kidney function"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Review at 48 to 72 hours",
+        "items": [
+         "Culture and response?"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 1,
+        "k": "ok",
+        "t": "Narrow or stop",
+        "items": [
+         "Susceptible organism: narrow",
+         "No infection: stop"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 6,
+        "c": 3,
+        "k": "tx",
+        "t": "Switch to oral and fix duration",
+        "items": [
+         "Improving, absorbing, source controlled"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "d",
+        "f"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "g",
+        "h"
+       ],
+       [
+        "g",
+        "i"
+       ]
+      ],
+      "cite": [
+       1,
+       4,
+       9
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Order of questions**",
+      [
+       "Where is the infection?",
+       "How sick is the patient?",
+       "Which organisms are likely at that site?",
+       "What do local resistance and prior cultures say?",
+       "What is the allergy history?",
+       "What do kidneys and liver allow?",
+       "What is the plan at 48 to 72 hours?"
+      ]
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "calc": {
+      "title": "CURB-65 (pneumonia severity)",
+      "cite": [
+       17
+      ],
+      "items": [
+       {
+        "t": "Confusion (new)",
+        "p": 1
+       },
+       {
+        "t": "Urea above 7 mmol/L (BUN above 19 mg/dL)",
+        "p": 1
+       },
+       {
+        "t": "Respiratory rate 30 or more",
+        "p": 1
+       },
+       {
+        "t": "Systolic BP under 90 or diastolic 60 or less",
+        "p": 1
+       },
+       {
+        "t": "Age 65 or older",
+        "p": 1
+       }
+      ],
+      "bands": [
+       {
+        "max": 1,
+        "t": "Low risk",
+        "d": "Outpatient treatment is usually reasonable."
+       },
+       {
+        "min": 2,
+        "max": 2,
+        "t": "Moderate risk",
+        "d": "Consider admission."
+       },
+       {
+        "min": 3,
+        "t": "High risk",
+        "d": "Severe pneumonia: urgent admission; consider ICU."
+       }
+      ]
+     }
+    },
+    {
+     "calc": {
+      "title": "qSOFA (bedside screen for poor outcome)",
+      "cite": [
+       16
+      ],
+      "items": [
+       {
+        "t": "Respiratory rate 22 or more",
+        "p": 1
+       },
+       {
+        "t": "Altered mentation",
+        "p": 1
+       },
+       {
+        "t": "Systolic BP 100 or less",
+        "p": 1
+       }
+      ],
+      "bands": [
+       {
+        "max": 1,
+        "t": "Lower risk on this screen",
+        "d": "Does not exclude sepsis; use clinical judgement and full criteria."
+       },
+       {
+        "min": 2,
+        "t": "Higher risk",
+        "d": "Escalate: lactate, cultures, early antibiotics, senior review."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "choice",
+   "title": "Empiric choices by site",
+   "blocks": [
+    {
+     "h": "Typical first-line choices {5, 6, 7, 8, 18}"
+    },
+    {
+     "table": {
+      "title": "Common regimens (check local guidelines and antibiogram)",
+      "cols": [
+       "Usual pathogens",
+       "Typical empiric options"
+      ],
+      "rows": [
+       {
+        "label": "Community pneumonia, outpatient",
+        "cells": [
+         "S. pneumoniae, H. influenzae, atypicals",
+         "Amoxicillin, or doxycycline; add agents if comorbid {5}"
+        ]
+       },
+       {
+        "label": "Community pneumonia, ward",
+        "cells": [
+         "Same plus resistant S. pneumoniae",
+         "Beta-lactam + macrolide, or respiratory fluoroquinolone {5}"
+        ]
+       },
+       {
+        "label": "Community pneumonia, severe",
+        "cells": [
+         "Same plus S. aureus, Legionella",
+         "Beta-lactam + macrolide or fluoroquinolone; add MRSA or Pseudomonas cover only if risk factors {5}"
+        ]
+       },
+       {
+        "label": "Hospital or ventilator pneumonia",
+        "cells": [
+         "Gram-negative rods incl. Pseudomonas, S. aureus",
+         "Antipseudomonal beta-lactam; add MRSA cover and a second agent if high risk {6}"
+        ]
+       },
+       {
+        "label": "Uncomplicated cystitis",
+        "cells": [
+         "E. coli",
+         "Nitrofurantoin, fosfomycin, or TMP-SMX if resistance is low {8}"
+        ]
+       },
+       {
+        "label": "Pyelonephritis",
+        "cells": [
+         "E. coli, other Enterobacterales",
+         "Ceftriaxone or fluoroquinolone by local resistance {8}"
+        ]
+       },
+       {
+        "label": "Purulent skin infection",
+        "cells": [
+         "S. aureus incl. MRSA",
+         "Drain; add TMP-SMX or doxycycline if systemic signs {7}"
+        ]
+       },
+       {
+        "label": "Non-purulent cellulitis",
+        "cells": [
+         "Streptococci",
+         "Cephalexin or similar beta-lactam {7}"
+        ]
+       },
+       {
+        "label": "Necrotising soft tissue infection",
+        "cells": [
+         "Polymicrobial, GAS, MRSA",
+         "Urgent surgery + vancomycin + piperacillin-tazobactam or carbapenem + clindamycin {7}"
+        ]
+       },
+       {
+        "label": "Intra-abdominal",
+        "cells": [
+         "Enteric gram-negatives and anaerobes",
+         "Ceftriaxone + metronidazole, or piperacillin-tazobactam; carbapenem if severe {18}"
+        ]
+       },
+       {
+        "label": "Febrile neutropenia",
+        "cells": [
+         "Gram-negatives incl. Pseudomonas",
+         "Antipseudomonal beta-lactam (cefepime, piperacillin-tazobactam, meropenem)"
+        ]
+       },
+       {
+        "label": "Bacterial meningitis",
+        "cells": [
+         "Pneumococcus, meningococcus, Listeria",
+         "Vancomycin + ceftriaxone (+ ampicillin if over 50 or immunocompromised) with dexamethasone, per local protocol"
+        ]
+       }
+      ],
+      "label": "Site",
+      "cite": [
+       5,
+       6,
+       7,
+       8,
+       18
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Reading the table**",
+      [
+       "These are starting points, not rules",
+       "Local resistance can change the first choice",
+       "Severe illness widens spectrum; mild illness narrows it",
+       "Source control (drain, remove, debride) matters as much as the drug {1}"
+      ]
+     ],
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "The best empiric antibiotic may be a scalpel: abscesses, infected devices, obstructed ureters and necrotic tissue need source control within hours."
+     }
+    }
+   ]
+  },
+  {
+   "id": "risk",
+   "title": "Resistance risk and breadth",
+   "blocks": [
+    {
+     "h": "When to widen cover {1, 9}"
+    },
+    {
+     "table": {
+      "title": "Risk factors and what they change",
+      "cols": [
+       "Think of",
+       "Consider"
+      ],
+      "rows": [
+       {
+        "label": "Prior MRSA isolate or recent IV antibiotics plus hospitalisation",
+        "cells": [
+         "MRSA",
+         "Add vancomycin or linezolid (or local choice); de-escalate when MRSA PCR or culture is negative"
+        ]
+       },
+       {
+        "label": "Prior ESBL isolate, recent cephalosporin or fluoroquinolone, travel to high-prevalence areas",
+        "cells": [
+         "ESBL-producing Enterobacterales",
+         "Carbapenem for serious infection"
+        ]
+       },
+       {
+        "label": "Structural lung disease, prior Pseudomonas, recent hospital stay",
+        "cells": [
+         "Pseudomonas aeruginosa",
+         "Antipseudomonal beta-lactam"
+        ]
+       },
+       {
+        "label": "Septic shock or organ failure, high local MDR rate",
+        "cells": [
+         "Multidrug resistance",
+         "Broader or two gram-negative agents until cultures {1}"
+        ]
+       },
+       {
+        "label": "Neutropenia",
+        "cells": [
+         "Pseudomonas and viridans streptococci",
+         "Antipseudomonal beta-lactam"
+        ]
+       },
+       {
+        "label": "Prolonged ICU stay, TPN, broad antibiotics, central lines",
+        "cells": [
+         "Candida",
+         "Add empiric antifungal when risk is high {1}"
+        ]
+       }
+      ],
+      "label": "Risk",
+      "cite": [
+       1,
+       9
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "**Principles**",
+      [
+       "Use risk factors from the patient's own history, not generic fear",
+       "A negative screening PCR for MRSA has a high negative predictive value for pneumonia in many centres: check local policy",
+       "Dual gram-negative cover helps only until susceptibilities return"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Resistant organisms {9, 10}",
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**ESBL-producing Enterobacterales**",
+      [
+       "MERINO: ceftriaxone-resistant E. coli or Klebsiella bloodstream infection had higher 30-day mortality with piperacillin-tazobactam than meropenem (12.3% vs 3.7%) {10}",
+       "Carbapenems are preferred for infections outside the urinary tract {9}"
+      ],
+      "**AmpC producers**",
+      [
+       "Cefepime is an option for organisms with low to moderate risk of AmpC induction when MICs are low; carbapenem if high MIC {9}"
+      ],
+      "**Carbapenem-resistant organisms**",
+      [
+       "Choice depends on the carbapenemase type; reserve newer beta-lactam/inhibitor combinations for confirmed resistance {9}"
+      ]
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dosing",
+   "title": "Dosing and adjustments",
+   "blocks": [
+    {
+     "h": "Getting the first dose right {1, 12}"
+    },
+    {
+     "ul": [
+      "**First dose**",
+      [
+       "Give a full dose of a beta-lactam regardless of kidney function",
+       "Renal and hepatic adjustment applies to the second and later doses",
+       "Do not delay the first dose to calculate a perfect regimen"
+      ],
+      "**Timing**",
+      [
+       "Septic shock or high likelihood of sepsis: immediately, ideally within 1 hour {1}",
+       "Possible sepsis without shock: rapid assessment; if still likely, within 3 hours {1}"
+      ],
+      "**Beta-lactam infusion**",
+      [
+       "Time above MIC drives killing",
+       "After an initial bolus, prolonged infusion is suggested for maintenance in sepsis {1}"
+      ],
+      "**Aminoglycosides and vancomycin**",
+      [
+       "Aminoglycosides: peak and AUC to MIC; extended-interval dosing used in many centres",
+       "Vancomycin: AUC-guided dosing is the current approach; loading doses in serious infection per consensus guidance {19}"
+      ]
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Adjustments",
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Kidney**",
+      [
+       "Estimate creatinine clearance (Cockcroft-Gault) and compare with the label's thresholds",
+       "Augmented renal clearance in sepsis or burns: standard doses may under-treat",
+       "Acute kidney injury: re-check daily; do not under-dose in the first 24 to 48 hours"
+      ],
+      "**Liver**",
+      [
+       "Most beta-lactams need no adjustment",
+       "Avoid or adjust agents with extensive hepatic metabolism (e.g. clindamycin, some macrolides, tigecycline) per label"
+      ],
+      "**Obesity**",
+      [
+       "Use actual body weight for weight-based loading doses of vancomycin",
+       "Aminoglycoside dosing weight needs a protocol for obesity"
+      ],
+      "**Critically ill**",
+      [
+       "Volume of distribution rises: loading doses matter more than maintenance",
+       "Continuous renal replacement therapy: dose by modality per local protocol"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am, a pharmacist who halves the first dose for a high creatinine can cause the death the antibiotic was meant to prevent. Reduce the maintenance, not the load."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "allergy",
+   "title": "Beta-lactam allergy",
+   "blocks": [
+    {
+     "h": "Penicillin allergy labels {13}"
+    },
+    {
+     "ul": [
+      "**Facts**",
+      [
+       "Most patients labelled penicillin-allergic are not allergic on testing",
+       "The label leads to broader, costlier antibiotics and worse outcomes",
+       "Cross-reactivity between penicillins and cephalosporins is low and depends on side-chain similarity"
+      ],
+      "**What to ask**",
+      [
+       "What drug, when and what reaction",
+       "Hives, angioedema, breathing difficulty, hypotension: immediate type",
+       "Severe skin reaction (SJS/TEN, DRESS): avoid the drug class",
+       "Mild rash or GI upset: usually not allergy"
+      ],
+      "**Action**",
+      [
+       "Low-risk history: consider a direct oral amoxicillin challenge or a dissimilar cephalosporin",
+       "Immediate reaction: avoid; refer for allergy testing",
+       "Document clearly and update the allergy record"
+      ]
+     ],
+     "lv": [
+      "ck",
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A vague childhood rash is not the same as anaphylaxis. Clarify the allergy before choosing vancomycin or a fluoroquinolone over a safer beta-lactam."
+     }
+    }
+   ]
+  },
+  {
+   "id": "interactions",
+   "title": "Interactions to check on every empiric order",
+   "blocks": [
+    {
+     "h": "High-yield interactions"
+    },
+    {
+     "table": {
+      "title": "Common problems",
+      "cols": [
+       "Interacting drug",
+       "Effect"
+      ],
+      "rows": [
+       {
+        "label": "Fluoroquinolone",
+        "cells": [
+         "QT drugs (ondansetron, amiodarone, antipsychotics), divalent cations",
+         "QT prolongation; poor absorption of oral dose"
+        ]
+       },
+       {
+        "label": "Macrolides (clarithromycin, erythromycin)",
+        "cells": [
+         "Statins, warfarin, QT drugs, calcium channel blockers",
+         "CYP3A4 inhibition: toxicity"
+        ]
+       },
+       {
+        "label": "Carbapenems",
+        "cells": [
+         "Valproate",
+         "Large fall in valproate level: avoid"
+        ]
+       },
+       {
+        "label": "Linezolid",
+        "cells": [
+         "SSRIs, SNRIs, MAOIs, opioids such as methadone",
+         "Serotonin syndrome risk"
+        ]
+       },
+       {
+        "label": "TMP-SMX",
+        "cells": [
+         "ACE inhibitors, ARBs, spironolactone; warfarin",
+         "Hyperkalemia; raised INR"
+        ]
+       },
+       {
+        "label": "Rifampicin",
+        "cells": [
+         "Warfarin, DOACs, many others",
+         "Strong induction: lower levels"
+        ]
+       },
+       {
+        "label": "Vancomycin",
+        "cells": [
+         "Piperacillin-tazobactam, aminoglycosides, loop diuretics",
+         "Added kidney injury risk: monitor creatinine"
+        ]
+       },
+       {
+        "label": "Ceftriaxone",
+        "cells": [
+         "Calcium-containing IV fluids in neonates",
+         "Precipitation: do not co-administer"
+        ]
+       },
+       {
+        "label": "Metronidazole",
+        "cells": [
+         "Warfarin; alcohol",
+         "INR rise; avoid alcohol"
+        ]
+       }
+      ],
+      "label": "Antibiotic",
+      "cite": [
+       12
+      ]
+     },
+     "lv": [
+      "res",
+      "oncall"
+     ]
+    },
+    {
+     "ul": [
+      "**Every empiric order**",
+      [
+       "Check the medication list for the pairs above",
+       "Check QTc if a macrolide or fluoroquinolone is chosen",
+       "Check kidney function and trends",
+       "Check the culture history for the patient's previous isolates"
+      ]
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "Monitoring and the 48 to 72 hour time-out",
+   "blocks": [
+    {
+     "h": "Time-out {4, 11}"
+    },
+    {
+     "flow": {
+      "title": "Antibiotic time-out",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "48 to 72 hours after first dose"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Is infection confirmed?",
+        "items": [
+         "Culture, imaging, clinical course"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 1,
+        "k": "ok",
+        "t": "Stop",
+        "items": [
+         "Infection unlikely",
+         "No bacterial cause found"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Organism identified and susceptible?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Narrow to the best targeted drug"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Improving and absorbing?"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "tx",
+        "t": "IV to oral switch",
+        "items": [
+         "Same drug or equal bioavailability"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "tx",
+        "t": "Set stop date",
+        "items": [
+         "Shortest effective duration"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 5,
+        "c": 1,
+        "k": "warn",
+        "t": "Not improving",
+        "items": [
+         "Source control? Resistance? Wrong diagnosis?",
+         "Call infectious diseases"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No: keep broad"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "i",
+        "No"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ],
+      "cite": [
+       4,
+       11
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**What to monitor**",
+      [
+       "Temperature, white cells, lactate, organ function",
+       "Culture and susceptibility results",
+       "Renal function and drug levels (vancomycin, aminoglycosides)",
+       "Adverse effects: C. difficile, rash, QT, cytopenias",
+       "Duration: fixed at the start"
+      ]
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Duration**",
+      [
+       "Many infections need 5 to 7 days or less",
+       "7 days was non-inferior to 14 days for uncomplicated gram-negative bacteremia {14}",
+       "In a large trial of bloodstream infections, 7 days was non-inferior to 14 {15}"
+      ]
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "counselling",
+   "title": "Counselling and handover",
+   "blocks": [
+    {
+     "h": "What to tell patients and teams"
+    },
+    {
+     "ul": [
+      "**Patient**",
+      [
+       "Take the full course as prescribed; stop only when told",
+       "Report rash, swelling, breathing difficulty and severe diarrhoea",
+       "Take doxycycline and fluoroquinolones apart from calcium, iron and antacids",
+       "Do not keep leftovers for later use"
+      ],
+      "**Team handover**",
+      [
+       "State the suspected site, pathogens covered and why",
+       "State the review time",
+       "State what result will trigger narrowing or stopping",
+       "State allergy details and kidney function"
+      ]
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special populations",
+   "blocks": [
+    {
+     "ul": [
+      "**Pregnancy**",
+      [
+       "Beta-lactams, clindamycin and azithromycin are usual choices",
+       "Avoid tetracyclines and, if possible, fluoroquinolones",
+       "Nitrofurantoin: avoid near term per local advice"
+      ],
+      "**Children**",
+      [
+       "Weight-based doses; check neonatal restrictions (ceftriaxone, sulfonamides)",
+       "See [[pediatric sepsis]] for the pediatric approach"
+      ],
+      "**Older adults**",
+      [
+       "Renal function is lower than creatinine suggests",
+       "Higher risk of C. difficile, QT effects and delirium",
+       "Beers criteria apply to nitrofurantoin and some others"
+      ],
+      "**Immunocompromised**",
+      [
+       "Broader cover, earlier cultures and fungal risk",
+       "Seek infectious diseases advice early"
+      ],
+      "**CKD and dialysis**",
+      [
+       "Dose by renal function; time doses after dialysis",
+       "Avoid nephrotoxins when alternatives exist"
+      ]
+     ],
+     "lv": [
+      "res",
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Septic shock: first hour {1, 3}"
+    },
+    {
+     "flow": {
+      "title": "Empiric antibiotics in sepsis hour 1",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Suspected septic shock"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Draw cultures",
+        "items": [
+         "Blood x2, site-specific",
+         "Do not delay antibiotics more than 45 minutes"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Give antibiotics now",
+        "items": [
+         "Broad IV, full first dose",
+         "Beta-lactam cover first"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "MRSA, Pseudomonas or ESBL risk?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Add MRSA agent",
+        "items": [
+         "Vancomycin or linezolid"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Use broad gram-negative cover",
+        "items": [
+         "Antipseudomonal or carbapenem by risk"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "warn",
+        "t": "Source control",
+        "items": [
+         "Drain, remove, debride within hours"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "tx",
+        "t": "Fluids and vasopressors",
+        "items": [
+         "See septic shock page"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e",
+        "MRSA"
+       ],
+       [
+        "d",
+        "f",
+        "Gram-negative"
+       ],
+       [
+        "e",
+        "g"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ],
+      "cite": [
+       1,
+       3
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Red flags**",
+      [
+       "Hypotension, lactate raised, new confusion",
+       "Rapid respiratory rate, mottled skin",
+       "Immunosuppression, neutropenia, asplenia",
+       "Necrotising skin findings, pain out of proportion"
+      ],
+      "**First 10 minutes**",
+      [
+       "Airway, breathing, circulation, access",
+       "Blood cultures, lactate, creatinine, liver tests, blood count",
+       "Source-directed cultures if quick",
+       "First antibiotic dose: do not wait for imaging in shock"
+      ],
+      "**Dose details**",
+      [
+       "Give full loading doses",
+       "Extended infusions can start after the first bolus {1}",
+       "Check allergy and kidney function while the dose is being prepared"
+      ],
+      "**ICU**",
+      [
+       "See [[septic shock]] and [[sepsis]] for fluids and vasopressors",
+       "Source control: surgery or interventional radiology",
+       "Review antibiotics daily"
+      ],
+      "**Call**",
+      [
+       "Infectious diseases for resistant organisms, neutropenia or poor response",
+       "Surgery for necrotising infection or abdominal source",
+       "ICU for shock or organ failure"
+      ],
+      "**Pitfalls at 3 am**",
+      [
+       "Cutting the first dose for creatinine",
+       "Waiting for cultures before antibiotics",
+       "Missing source control",
+       "Forgetting to review at 48 hours"
+      ]
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Shock plus unknown source: cover Gram-positives, Gram-negatives and anaerobes as needed, then narrow on day 2. Delay costs more than breadth."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Guidelines, key trials and controversies",
+   "blocks": [
+    {
+     "h": "Guideline recommendations {1, 4, 9}"
+    },
+    {
+     "table": {
+      "title": "Selected recommendations",
+      "cols": [
+       "Strength"
+      ],
+      "rows": [
+       {
+        "label": "Immediate antimicrobials (ideally within 1 hour) for septic shock or high likelihood of sepsis",
+        "cells": [
+         "Strong (SSC 2021)"
+        ]
+       },
+       {
+        "label": "Rapid assessment, antibiotics within 3 hours if sepsis remains likely without shock",
+        "cells": [
+         "Weak (SSC 2021)"
+        ]
+       },
+       {
+        "label": "Prolonged infusion of beta-lactams for maintenance",
+        "cells": [
+         "Weak (SSC 2021)"
+        ]
+       },
+       {
+        "label": "Daily assessment for de-escalation",
+        "cells": [
+         "Best practice (SSC 2021)"
+        ]
+       },
+       {
+        "label": "Prospective audit and feedback or preauthorisation within stewardship programmes",
+        "cells": [
+         "Strong (IDSA/SHEA 2016)"
+        ]
+       },
+       {
+        "label": "Carbapenem for ESBL infections outside the urinary tract",
+        "cells": [
+         "Preferred (IDSA 2024)"
+        ]
+       }
+      ],
+      "label": "Recommendation",
+      "cite": [
+       1,
+       4,
+       9
+      ]
+     },
+     "lv": [
+      "cons",
+      "board"
+     ]
+    },
+    {
+     "h": "Key trials",
+     "lv": [
+      "cons",
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "**MERINO**",
+      [
+       "Piperacillin-tazobactam was not non-inferior to meropenem for ceftriaxone-resistant E. coli or Klebsiella bacteremia {10}"
+      ],
+      "**Gram-negative bacteremia duration**",
+      [
+       "Seven days non-inferior to 14 days {14, 15}"
+      ],
+      "**Adverse events**",
+      [
+       "Antibiotic-associated adverse events are common in hospitalised patients and rise with longer courses and broader agents {12}"
+      ]
+     ],
+     "lv": [
+      "cons",
+      "board"
+     ]
+    },
+    {
+     "h": "Controversies",
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**Dual gram-negative therapy**",
+      [
+       "Helps reach one active agent in high-risk shock; no clear benefit once susceptibilities are known"
+      ],
+      "**Vancomycin with piperacillin-tazobactam**",
+      [
+       "Linked with higher acute kidney injury rates in observational studies; consider cefepime or a different combination"
+      ],
+      "**Antibiotics within 1 hour for all**",
+      [
+       "Evidence is strongest for septic shock; 3-hour windows for stable patients try to avoid over-treatment {1, 3}"
+      ]
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 68-year-old man arrives with fever, hypotension (BP 78/40 mmHg) and a lactate of 5 mmol/L. Creatinine is 2.5 mg/dL. Which pharmacy recommendation is best for the first antibiotic dose?",
+      "options": [
+       "Give a full-dose beta-lactam now and adjust later doses for kidney function",
+       "Halve the first dose because of renal impairment",
+       "Wait for blood culture results",
+       "Give the first dose in 3 hours after the CT",
+       "Give oral antibiotic only"
+      ],
+      "a": 0,
+      "why": "In septic shock, antibiotics should start within 1 hour with a full first dose. Renal adjustment applies to later doses.",
+      "cite": [
+       1,
+       12
+      ]
+     },
+     "lv": [
+      "intern",
+      "oncall",
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Blood cultures at 48 hours grow ceftriaxone-susceptible E. coli in a patient receiving meropenem, now afebrile and eating. What is the best next step?",
+      "options": [
+       "Continue meropenem for 14 days",
+       "De-escalate to ceftriaxone or an oral agent according to susceptibilities",
+       "Add vancomycin",
+       "Stop all antibiotics",
+       "Switch to colistin"
+      ],
+      "a": 1,
+      "why": "The time-out step is to narrow to the most targeted active drug and consider oral switch.",
+      "cite": [
+       4,
+       11
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient has ceftriaxone-resistant Klebsiella pneumoniae bacteremia from a urinary source. Which empiric choice is supported by the MERINO trial?",
+      "options": [
+       "Meropenem",
+       "Piperacillin-tazobactam",
+       "Ceftriaxone",
+       "Cefazolin",
+       "Doxycycline"
+      ],
+      "a": 0,
+      "why": "MERINO found higher 30-day mortality with piperacillin-tazobactam than meropenem for ceftriaxone-resistant E. coli or Klebsiella bloodstream infection.",
+      "cite": [
+       10,
+       9
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 30-year-old woman reports a childhood rash after amoxicillin and has pyelonephritis. What is the pharmacist's best contribution?",
+      "options": [
+       "Accept the label and choose a fluoroquinolone without discussion",
+       "Clarify the reaction and, if low risk, support a beta-lactam such as ceftriaxone",
+       "Refuse all antibiotics",
+       "Use aztreonam for every patient",
+       "Use dual therapy"
+      ],
+      "a": 1,
+      "why": "Most penicillin allergy labels are not true allergy; a careful history allows safer, narrower beta-lactam choices.",
+      "cite": [
+       13
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Septic shock",
+        "Antibiotics within 1 hour; cultures first if no delay"
+       ],
+       [
+        "Sepsis without shock, uncertain",
+        "Rapid assessment; antibiotics within 3 hours if still likely"
+       ],
+       [
+        "Reduced creatinine clearance, first dose",
+        "Full dose; adjust later doses"
+       ],
+       [
+        "Beta-lactam in sepsis",
+        "Extended infusion after initial bolus"
+       ],
+       [
+        "MRSA risk",
+        "Add vancomycin or linezolid; de-escalate if negative"
+       ],
+       [
+        "Ceftriaxone-resistant E. coli bacteremia",
+        "Carbapenem (MERINO)"
+       ],
+       [
+        "Necrotising soft tissue infection",
+        "Surgery + vancomycin + pip-tazo or carbapenem + clindamycin"
+       ],
+       [
+        "Uncomplicated cystitis",
+        "Nitrofurantoin, fosfomycin, or TMP-SMX if resistance low"
+       ],
+       [
+        "Mild childhood rash with penicillin",
+        "Clarify; likely not allergic"
+       ],
+       [
+        "Carbapenem plus valproate",
+        "Avoid: valproate levels fall"
+       ],
+       [
+        "48 to 72 hour time-out",
+        "Narrow, IV to oral, or stop"
+       ],
+       [
+        "Gram-negative bacteremia, uncomplicated",
+        "7 days can be enough"
+       ]
+      ],
+      "cite": [
+       1,
+       4,
+       10,
+       14
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Cultures before antibiotics, but never delay shock treatment {1}",
+      "Full loading dose regardless of renal function {1, 12}",
+      "Septic shock: antibiotics within 1 hour {1}",
+      "Use the antibiogram and patient risk factors to choose breadth {4, 9}",
+      "Time-out at 48 to 72 hours: narrow, switch, stop {4}",
+      "ESBL bacteremia: meropenem rather than piperacillin-tazobactam {10}",
+      "Beta-lactams are time-dependent; aminoglycosides are concentration-dependent {1}",
+      "Penicillin allergy is over-reported; clarify and de-label {13}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Evans L, Rhodes A, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021. *Crit Care Med*. 2021;49(11):e1063-e1143.",
+   "doi": "10.1097/CCM.0000000000005337",
+   "title": "Surviving Sepsis Campaign 2021",
+   "source": "Crit Care Med · 2021"
+  },
+  {
+   "text": "Kumar A, Roberts D, Wood KE, et al. Duration of hypotension before initiation of effective antimicrobial therapy is the critical determinant of survival in human septic shock. *Crit Care Med*. 2006;34(6):1589-1596.",
+   "doi": "10.1097/01.CCM.0000217961.75225.E9",
+   "title": "Delay in antibiotics in septic shock",
+   "source": "Crit Care Med · 2006"
+  },
+  {
+   "text": "Seymour CW, Gesten F, Prescott HC, et al. Time to treatment and mortality during mandated emergency care for sepsis. *N Engl J Med*. 2017;376(23):2235-2244.",
+   "doi": "10.1056/NEJMoa1703058",
+   "title": "Time to treatment in sepsis",
+   "source": "N Engl J Med · 2017"
+  },
+  {
+   "text": "Barlam TF, Cosgrove SE, Abbo LM, et al. Implementing an antibiotic stewardship program: guidelines by the IDSA and SHEA. *Clin Infect Dis*. 2016;62(10):e51-e77.",
+   "doi": "10.1093/cid/ciw118",
+   "title": "IDSA/SHEA stewardship guideline",
+   "source": "Clin Infect Dis · 2016"
+  },
+  {
+   "text": "Metlay JP, Waterer GW, Long AC, et al. Diagnosis and treatment of adults with community-acquired pneumonia: an official clinical practice guideline of the ATS and IDSA. *Am J Respir Crit Care Med*. 2019;200(7):e45-e67.",
+   "doi": "10.1164/rccm.201908-1581ST",
+   "title": "ATS/IDSA CAP guideline",
+   "source": "Am J Respir Crit Care Med · 2019"
+  },
+  {
+   "text": "Kalil AC, Metersky ML, Klompas M, et al. Management of adults with hospital-acquired and ventilator-associated pneumonia: 2016 clinical practice guidelines by the IDSA and ATS. *Clin Infect Dis*. 2016;63(5):e61-e111.",
+   "doi": "10.1093/cid/ciw353",
+   "title": "IDSA/ATS HAP and VAP guideline",
+   "source": "Clin Infect Dis · 2016"
+  },
+  {
+   "text": "Stevens DL, Bisno AL, Chambers HF, et al. Practice guidelines for the diagnosis and management of skin and soft tissue infections: 2014 update by the IDSA. *Clin Infect Dis*. 2014;59(2):e10-e52.",
+   "doi": "10.1093/cid/ciu296",
+   "title": "IDSA SSTI guideline",
+   "source": "Clin Infect Dis · 2014"
+  },
+  {
+   "text": "Gupta K, Hooton TM, Naber KG, et al. International clinical practice guidelines for the treatment of acute uncomplicated cystitis and pyelonephritis in women. *Clin Infect Dis*. 2011;52(5):e103-e120.",
+   "doi": "10.1093/cid/ciq257",
+   "title": "IDSA/ESCMID UTI guideline",
+   "source": "Clin Infect Dis · 2011"
+  },
+  {
+   "text": "Tamma PD, Heil EL, Justo JA, et al. Infectious Diseases Society of America 2024 guidance on the treatment of antimicrobial-resistant gram-negative infections. *Clin Infect Dis*. 2024.",
+   "doi": "10.1093/cid/ciae403",
+   "title": "IDSA 2024 resistant gram-negative guidance",
+   "source": "Clin Infect Dis · 2024"
+  },
+  {
+   "text": "Harris PNA, Tambyah PA, Lye DC, et al. Effect of piperacillin-tazobactam vs meropenem on 30-day mortality for patients with E coli or Klebsiella pneumoniae bloodstream infection and ceftriaxone resistance (MERINO). *JAMA*. 2018;320(10):984-994.",
+   "doi": "10.1001/jama.2018.12163",
+   "title": "MERINO trial",
+   "source": "JAMA · 2018"
+  },
+  {
+   "text": "Schuts EC, Hulscher MEJL, Mouton JW, et al. Current evidence on hospital antimicrobial stewardship objectives: a systematic review and meta-analysis. *Lancet Infect Dis*. 2016;16(7):847-856.",
+   "doi": "10.1016/S1473-3099(16)00065-7",
+   "title": "Hospital stewardship meta-analysis",
+   "source": "Lancet Infect Dis · 2016"
+  },
+  {
+   "text": "Tamma PD, Avdic E, Li DX, Dzintars K, Cosgrove SE. Association of adverse events with antibiotic use in hospitalized patients. *JAMA Intern Med*. 2017;177(9):1308-1315.",
+   "doi": "10.1001/jamainternmed.2017.1938",
+   "title": "Antibiotic adverse events",
+   "source": "JAMA Intern Med · 2017"
+  },
+  {
+   "text": "Shenoy ES, Macy E, Rowe T, Blumenthal KG. Evaluation and management of penicillin allergy: a review. *JAMA*. 2019;321(2):188-199.",
+   "doi": "10.1001/jama.2018.19283",
+   "title": "Penicillin allergy review",
+   "source": "JAMA · 2019"
+  },
+  {
+   "text": "Yahav D, Franceschini E, Koppel F, et al. Seven versus 14 days of antibiotic therapy for uncomplicated gram-negative bacteremia: a noninferiority randomized controlled trial. *Clin Infect Dis*. 2019;69(7):1091-1098.",
+   "doi": "10.1093/cid/ciy1054",
+   "title": "7 vs 14 days gram-negative bacteremia",
+   "source": "Clin Infect Dis · 2019"
+  },
+  {
+   "text": "BALANCE Investigators. Antibiotic treatment for 7 versus 14 days in patients with bloodstream infections. *N Engl J Med*. 2025.",
+   "doi": "10.1056/NEJMoa2404991",
+   "title": "BALANCE trial",
+   "source": "N Engl J Med · 2025"
+  },
+  {
+   "text": "Singer M, Deutschman CS, Seymour CW, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). *JAMA*. 2016;315(8):801-810.",
+   "doi": "10.1001/jama.2016.0287",
+   "title": "Sepsis-3 definitions",
+   "source": "JAMA · 2016"
+  },
+  {
+   "text": "Lim WS, van der Eerden MM, Laing R, et al. Defining community acquired pneumonia severity on presentation to hospital: an international derivation and validation study. *Thorax*. 2003;58(5):377-382.",
+   "doi": "10.1136/thorax.58.5.377",
+   "title": "CURB-65 derivation",
+   "source": "Thorax · 2003"
+  },
+  {
+   "text": "Solomkin JS, Mazuski JE, Bradley JS, et al. Diagnosis and management of complicated intra-abdominal infection in adults and children: guidelines by the SIS and IDSA. *Clin Infect Dis*. 2010;50(2):133-164.",
+   "doi": "10.1086/649554",
+   "title": "cIAI guideline",
+   "source": "Clin Infect Dis · 2010"
+  },
+  {
+   "text": "Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious MRSA infections: revised consensus guideline. *Am J Health Syst Pharm*. 2020;77(11):835-864.",
+   "doi": "10.1093/ajhp/zxaa036",
+   "title": "Vancomycin consensus guideline 2020",
+   "source": "Am J Health-Syst Pharm · 2020"
+  }
+ ],
+ "glossary": {
+  "antibiotic stewardship": [
+   "Antibiotic stewardship",
+   "Programmes that optimise antibiotic choice, dose, route and duration.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "overview of antibiotic therapy": [
+   "Overview of antibiotic therapy",
+   "Classes, spectrum, resistance and general principles of antibiotic use.",
+   "Infectious diseases › Antimicrobial therapy"
+  ],
+  "antibiogram": [
+   "Antibiogram",
+   "Local summary of organism susceptibility to antibiotics, used to guide empiric choice.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "empiric therapy": [
+   "Empiric therapy",
+   "Treatment started before the pathogen is known.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "sepsis": [
+   "Sepsis",
+   "Life-threatening organ dysfunction caused by a dysregulated host response to infection.",
+   "Emergency medicine › Sepsis and shock"
+  ],
+  "septic shock": [
+   "Septic shock",
+   "Sepsis with persistent hypotension needing vasopressors and raised lactate.",
+   "Emergency medicine › Sepsis and shock"
+  ],
+  "pediatric sepsis": [
+   "Pediatric sepsis",
+   "Sepsis in children with age-based criteria and fluid strategies.",
+   "Pediatrics › Infectious diseases"
+  ],
+  "mrsa": [
+   "MRSA",
+   "Methicillin-resistant Staphylococcus aureus; needs vancomycin, linezolid or similar.",
+   "Microbiology › Bacteria"
+  ],
+  "esbl": [
+   "ESBL",
+   "Extended-spectrum beta-lactamase: enzyme that destroys cephalosporins; treat serious infection with a carbapenem.",
+   "Microbiology › Resistance"
+  ],
+  "ampc": [
+   "AmpC beta-lactamase",
+   "Chromosomal or plasmid enzyme that hydrolyses cephalosporins; inducible in some species.",
+   "Microbiology › Resistance"
+  ],
+  "pk/pd": [
+   "PK/PD",
+   "Pharmacokinetic and pharmacodynamic targets, e.g. time above MIC for beta-lactams.",
+   "Pharmacy › Pharmacokinetics"
+  ],
+  "mic": [
+   "MIC",
+   "Minimum inhibitory concentration: lowest concentration that stops visible growth.",
+   "Microbiology › Antimicrobial testing"
+  ],
+  "source control": [
+   "Source control",
+   "Drainage, debridement or removal of the focus of infection.",
+   "Surgery › Infection"
+  ],
+  "penicillin allergy": [
+   "Penicillin allergy",
+   "Reported hypersensitivity to penicillin; most labels are not confirmed on testing.",
+   "Immunology › Drug allergy"
+  ],
+  "de-escalation": [
+   "De-escalation",
+   "Narrowing or stopping antibiotics when cultures and course allow.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "febrile neutropenia": [
+   "Febrile neutropenia",
+   "Fever with a low neutrophil count; needs empiric antipseudomonal therapy within an hour.",
+   "Oncology › Supportive care"
+  ],
+  "c. difficile": [
+   "Clostridioides difficile infection",
+   "Antibiotic-associated colitis; a key harm of unnecessary antibiotics.",
+   "Infectious diseases › Gastrointestinal infections"
+  ],
+  "cockcroft-gault": [
+   "Cockcroft-Gault equation",
+   "Estimate of creatinine clearance used for drug dosing.",
+   "Pharmacy › Pharmacokinetics"
+  ],
+  "curb-65": [
+   "CURB-65",
+   "Five-point pneumonia severity score.",
+   "Pulmonology › Pneumonia"
+  ],
+  "qsofa": [
+   "qSOFA",
+   "Three-item bedside screen for poor outcome in suspected infection.",
+   "Emergency medicine › Sepsis and shock"
+  ]
+ }
+}

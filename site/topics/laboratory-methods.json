@@ -1,0 +1,1259 @@
+{
+ "title": "Laboratory methods",
+ "category": [
+  "Pathology",
+  "Laboratory methods"
+ ],
+ "aliases": [
+  "lab tests",
+  "PCR",
+  "ELISA",
+  "flow cytometry",
+  "blots",
+  "sensitivity and specificity"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Laboratory methods are the techniques that measure analytes, find organisms and read genes and cells in blood, body fluids and tissue. Each method has a principle, a typical use and typical ways to fail."
+    },
+    {
+     "p": "Most methods rest on a few ideas: ==antibody binding (immunoassays), nucleic acid amplification and sequencing, separation by size or charge (electrophoresis, chromatography), light and mass measurement, and growth in culture.== {1, 2, 6}"
+    },
+    {
+     "p": "A result is only as good as the specimen and the pretest probability. ==Sensitivity and specificity describe the test; predictive values also depend on how common the disease is.== {10}"
+    },
+    {
+     "p": "Know the common interferences: hemolysis, tube contamination, biotin, heterophile antibodies and the hook effect. They explain most implausible results. {9}"
+    },
+    {
+     "mindmap": {
+      "root": "Laboratory methods",
+      "nodes": [
+       {
+        "t": "Performance",
+        "s": "definitions",
+        "c": [
+         "Sensitivity, specificity",
+         "Predictive values"
+        ]
+       },
+       {
+        "t": "Specimen",
+        "s": "preanalytic",
+        "c": [
+         "Order of draw",
+         "Hemolysis"
+        ]
+       },
+       {
+        "t": "Immunoassays",
+        "s": "immuno",
+        "c": [
+         "ELISA, chemiluminescence",
+         "Hook effect, biotin"
+        ]
+       },
+       {
+        "t": "Nucleic acid tests",
+        "s": "nucleic",
+        "c": [
+         "PCR and qPCR",
+         "Sequencing and NGS"
+        ]
+       },
+       {
+        "t": "Blots and electrophoresis",
+        "s": "separation",
+        "c": [
+         "Southern, Northern, Western",
+         "SPEP, HPLC, mass spec"
+        ]
+       },
+       {
+        "t": "Cells and microbes",
+        "s": "cells",
+        "c": [
+         "Flow cytometry",
+         "Culture and AST"
+        ]
+       },
+       {
+        "t": "Guidelines",
+        "s": "guidelines",
+        "c": [
+         "MIQE, ACMG, STARD",
+         "Microbiology guide"
+        ]
+       },
+       {
+        "t": "Interpretation",
+        "s": "interpretation",
+        "c": [
+         "Likelihood ratios",
+         "Reference intervals"
+        ]
+       },
+       {
+        "t": "On-call",
+        "s": "acute",
+        "c": [
+         "Critical values",
+         "Implausible results"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and test performance",
+   "blocks": [
+    {
+     "ul": [
+      "**Analyte:** the substance being measured",
+      "**Accuracy:** closeness to the true value",
+      "**Precision:** agreement between repeated measurements",
+      "**Limit of detection:** lowest amount reliably detected",
+      "**Reference interval:** range covering 95% of a healthy reference group",
+      [
+       "By definition 1 in 20 healthy people falls outside it",
+       "Differs by age, sex, method and population"
+      ],
+      "**Point-of-care testing:** test done at the bedside"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Test characteristics {10}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Meaning",
+       "Formula"
+      ],
+      "rows": [
+       {
+        "label": "Sensitivity",
+        "cells": [
+         "Positive among those with disease",
+         "TP / (TP + FN)"
+        ]
+       },
+       {
+        "label": "Specificity",
+        "cells": [
+         "Negative among those without disease",
+         "TN / (TN + FP)"
+        ]
+       },
+       {
+        "label": "Positive predictive value",
+        "cells": [
+         "Disease among those with a positive test",
+         "TP / (TP + FP)"
+        ]
+       },
+       {
+        "label": "Negative predictive value",
+        "cells": [
+         "No disease among those with a negative test",
+         "TN / (TN + FN)"
+        ]
+       },
+       {
+        "label": "Positive likelihood ratio",
+        "cells": [
+         "How much a positive result raises the odds",
+         "Sensitivity / (1 - specificity)"
+        ]
+       },
+       {
+        "label": "Negative likelihood ratio",
+        "cells": [
+         "How much a negative result lowers the odds",
+         "(1 - sensitivity) / specificity"
+        ]
+       }
+      ],
+      "label": "Measure"
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "ul": [
+      "**Prevalence changes predictive values**, not sensitivity or specificity",
+      [
+       "Higher prevalence: higher positive predictive value",
+       "Lower prevalence: higher negative predictive value"
+      ],
+      "**A sensitive test** has few false negatives and is good for ruling out",
+      "**A specific test** has few false positives and is good for ruling in",
+      "**Screening** uses sensitive tests, confirmation uses specific ones"
+     ],
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A test has 90% sensitivity and 90% specificity. Disease prevalence falls from 20% to 1%. What happens?",
+      "options": [
+       "Sensitivity falls",
+       "Specificity falls",
+       "Positive predictive value falls",
+       "Negative predictive value falls",
+       "Both likelihood ratios fall"
+      ],
+      "a": 2,
+      "why": "Sensitivity and specificity are properties of the test and do not change. A lower prevalence means more of the positive results are false, so positive predictive value falls. {10}",
+      "cite": [
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "preanalytic",
+   "title": "Specimen collection and pre-analytic errors",
+   "blocks": [
+    {
+     "h": "Order of draw {9}"
+    },
+    {
+     "ul": [
+      "**1. Blood culture bottles** (sterile first)",
+      "**2. Light blue:** citrate (coagulation tests)",
+      "**3. Red or gold:** serum, with or without gel",
+      "**4. Green:** heparin",
+      "**5. Lavender:** EDTA (hematology, HbA1c)",
+      "**6. Gray:** fluoride or oxalate (glucose, lactate)",
+      "**Why it matters:** additive carry-over contaminates later tubes"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "Common pre-analytic problems"
+    },
+    {
+     "table": {
+      "cols": [
+       "Effect",
+       "What to do"
+      ],
+      "rows": [
+       {
+        "label": "Hemolysis",
+        "cells": [
+         "Falsely high potassium, LDH, AST, magnesium",
+         "Redraw; avoid fist clenching and small needles"
+        ]
+       },
+       {
+        "label": "EDTA carry-over",
+        "cells": [
+         "High potassium, low calcium, magnesium and ALP",
+         "Redraw in the correct order"
+        ]
+       },
+       {
+        "label": "Delayed processing",
+        "cells": [
+         "Falling glucose, rising potassium and phosphate in the tube",
+         "Spin and separate promptly, or use fluoride"
+        ]
+       },
+       {
+        "label": "Drawing above an infusion",
+        "cells": [
+         "Dilution and contamination (for example by glucose or saline)",
+         "Draw from the opposite arm"
+        ]
+       },
+       {
+        "label": "Lipemia or paraprotein",
+        "cells": [
+         "Pseudohyponatremia with indirect electrode methods",
+         "Ask for direct electrode or blood gas sodium"
+        ]
+       },
+       {
+        "label": "Platelet clumping in EDTA",
+        "cells": [
+         "Falsely low platelet count",
+         "Repeat in citrate and check the smear"
+        ]
+       },
+       {
+        "label": "Cold agglutinins",
+        "cells": [
+         "Falsely abnormal red cell indices",
+         "Warm the sample"
+        ]
+       },
+       {
+        "label": "Missing or wrong label",
+        "cells": [
+         "Wrong patient result",
+         "Reject and redraw"
+        ]
+       }
+      ],
+      "label": "Problem"
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "An unexpected result with a normal patient: suspect the specimen first, repeat before treating."
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Most laboratory errors occur outside the analyzer, before or after analysis. {9}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "immuno",
+   "title": "Immunoassays",
+   "blocks": [
+    {
+     "ul": [
+      "**Principle:** an antibody binds the analyte and a label gives the signal",
+      "**ELISA** {6}",
+      [
+       "Plate-bound antibody captures the analyte",
+       "Enzyme-labeled antibody gives a color change",
+       "Sandwich format for large analytes, competitive format for small ones"
+      ],
+      "**Chemiluminescent immunoassay:** light-emitting label, used on most automated analyzers",
+      "**Lateral flow assays:** rapid tests (pregnancy, antigen tests)",
+      "**Nephelometry and turbidimetry:** measure light scatter from immune complexes (CRP, immunoglobulins)",
+      "**Western blot:** separates proteins by size, then probes with antibody {4}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Interferences"
+    },
+    {
+     "ul": [
+      "**Hook effect:** very high analyte saturates both antibodies in a sandwich assay",
+      [
+       "Falsely low result",
+       "Seen with hCG, prolactin and some tumor markers",
+       "Dilute the sample and repeat"
+      ],
+      "**Biotin interference:** high-dose biotin supplements disturb streptavidin-biotin assays",
+      [
+       "Falsely low in sandwich assays, falsely high in competitive assays",
+       "Affects troponin, TSH, thyroid hormones and hCG",
+       "Stop biotin for a time before sampling"
+      ],
+      "**Heterophile antibodies:** human antibodies bridging assay antibodies",
+      [
+       "Falsely high results in sandwich assays",
+       "Suspect when the result fits neither patient nor trend"
+      ],
+      "**Macro-complexes:** macroprolactin, macro-amylase give misleading results"
+     ],
+     "lv": [
+      "res",
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If a hormone result does not match the clinical picture, ask the laboratory about dilution, biotin and heterophile blocking."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nucleic",
+   "title": "Nucleic acid methods",
+   "blocks": [
+    {
+     "h": "PCR {1, 2}"
+    },
+    {
+     "ul": [
+      "**Steps repeated in cycles**",
+      [
+       "Denaturation: heat separates DNA strands",
+       "Annealing: primers bind the target",
+       "Extension: heat-stable polymerase copies the strand"
+      ],
+      "**RT-PCR:** reverse transcriptase first makes DNA from RNA (RNA viruses, gene expression)",
+      "**Quantitative PCR (qPCR):** fluorescence is measured each cycle",
+      [
+       "Lower cycle threshold (Ct) means more starting target",
+       "Viral load is reported against standards",
+       "Reporting standards: MIQE {2}"
+      ],
+      "**Multiplex PCR:** many targets in one run (respiratory and GI panels)",
+      "**Failure modes**",
+      [
+       "Carry-over contamination causes false positives",
+       "Inhibitors (heparin, hemoglobin) cause false negatives",
+       "Primer mismatch after a mutation causes dropout"
+      ]
+     ],
+     "lv": [
+      "s1",
+      "res"
+     ]
+    },
+    {
+     "h": "Sequencing and blotting {3, 5}"
+    },
+    {
+     "ul": [
+      "**Sanger sequencing:** chain-terminating nucleotides, reads one fragment, gold standard for small targets {5}",
+      "**Next-generation sequencing (NGS):** millions of fragments in parallel",
+      [
+       "Panels, exomes and genomes",
+       "Reports depth of coverage and variant allele fraction",
+       "Variants graded in five tiers: pathogenic, likely pathogenic, uncertain, likely benign, benign {7}"
+      ],
+      "**Southern blot:** DNA {3}",
+      "**Northern blot:** RNA",
+      "**Western blot:** protein {4}",
+      "**Microarray and karyotype:** copy number and chromosome-level changes"
+     ],
+     "lv": [
+      "s1",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A technician wants to detect an RNA virus by PCR. Which step must come first?",
+      "options": [
+       "Southern blotting",
+       "Reverse transcription of RNA to DNA",
+       "Sanger sequencing",
+       "Flow cytometry",
+       "Gram stain"
+      ],
+      "a": 1,
+      "why": "PCR amplifies DNA. RNA must first be copied to complementary DNA by reverse transcriptase (RT-PCR). {1}",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Southern is DNA; the rest of the compass follows: Northern RNA, Western protein."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "separation",
+   "title": "Electrophoresis, chromatography and mass spectrometry",
+   "blocks": [
+    {
+     "ul": [
+      "**Serum protein electrophoresis (SPEP)**",
+      [
+       "Fractions: albumin, alpha-1, alpha-2, beta, gamma",
+       "A sharp gamma-region spike suggests a monoclonal protein",
+       "Confirm and type it by immunofixation"
+      ],
+      "**Hemoglobin electrophoresis or HPLC:** hemoglobin variants, thalassemia, HbA1c",
+      "**Capillary electrophoresis:** modern form of protein and hemoglobin separation",
+      "**Gas or liquid chromatography:** separates compounds by interaction with a column",
+      "**Mass spectrometry (LC-MS/MS)**",
+      [
+       "Drug and toxicology levels",
+       "Steroid hormones, vitamin D",
+       "Newborn metabolic screening"
+      ],
+      "**MALDI-TOF mass spectrometry:** identifies bacteria and yeast from a colony in minutes"
+     ],
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cells",
+   "title": "Cells, culture and microbiology",
+   "blocks": [
+    {
+     "h": "Flow cytometry {8}"
+    },
+    {
+     "ul": [
+      "Cells in suspension pass a laser one at a time",
+      "Fluorescent antibodies mark surface and intracellular markers",
+      "**Forward scatter:** cell size",
+      "**Side scatter:** granularity and complexity",
+      "**Uses**",
+      [
+       "Leukemia and lymphoma immunophenotyping",
+       "CD4 count",
+       "Paroxysmal nocturnal hemoglobinuria (CD55, CD59 loss)",
+       "Minimal residual disease",
+       "Stem cell enumeration (CD34)"
+      ],
+      "**Needs:** fresh, living cells; fixed tissue is unsuitable"
+     ],
+     "lv": [
+      "s1",
+      "res"
+     ]
+    },
+    {
+     "h": "Culture and susceptibility {11}"
+    },
+    {
+     "ul": [
+      "**Gram stain:** fast first look; guides empirical therapy",
+      "**Culture:** growth on media allows identification and testing",
+      "**Blood cultures:**",
+      [
+       "Two or more sets from separate sites",
+       "Before antibiotics when possible",
+       "Fill bottles to the stated volume, volume drives yield",
+       "Skin antisepsis reduces contamination"
+      ],
+      "**Susceptibility testing:** minimum inhibitory concentration (MIC), disk diffusion, gradient strips",
+      [
+       "Reported as susceptible, intermediate or resistant"
+      ],
+      "**Molecular and antigen tests:** faster, but may not show susceptibility",
+      "**Acid-fast bacilli:** smear, culture (weeks) and nucleic acid tests"
+     ],
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Choosing a test for suspected infection",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Suspected infection"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Sample collected before antibiotics?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Collect now",
+        "items": [
+         "Do not delay treatment in sepsis"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Gram stain and culture",
+        "items": [
+         "Blood, urine, wound, CSF"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "k": "test",
+        "t": "Rapid nucleic acid or antigen test",
+        "items": [
+         "Virus, TB, toxin, panel"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "test",
+        "t": "Susceptibility testing",
+        "items": [
+         "MIC or disk diffusion"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Result matched to the patient",
+        "items": [
+         "Clinical picture first",
+         "Contaminant or pathogen?"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "d",
+        "f"
+       ],
+       [
+        "e",
+        "g"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       11
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient on biotin 10 mg daily has a low TSH and a high free T4 on a streptavidin-biotin assay but is clinically euthyroid. What is the best next step?",
+      "options": [
+       "Start methimazole",
+       "Order thyroid radioiodine uptake",
+       "Stop biotin and repeat tests, or use a different assay",
+       "Start levothyroxine",
+       "Order thyroid ultrasound"
+      ],
+      "a": 2,
+      "why": "High-dose biotin can falsely lower TSH and falsely raise free hormone readings in some assays. Repeat after stopping biotin or use a biotin-independent method before treating. {9}",
+      "cite": [
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "interpretation",
+   "title": "Interpreting laboratory results",
+   "blocks": [
+    {
+     "ul": [
+      "**Start with the question:** what decision will this result change?",
+      "**Pretest probability:** from history and exam",
+      "**Likelihood ratio:** turns pretest odds into post-test odds {10}",
+      "**Trend beats a single value:** compare with prior results",
+      "**Check plausibility:** does the result fit the patient?",
+      "**Consider interference:** specimen, drugs, supplements, antibodies",
+      "**Repeat before acting** when the result is surprising and not an emergency"
+     ],
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "A normal range covers 95% of healthy people. One in twenty normal tests of a healthy person lies outside it."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guidelines",
+   "title": "Guidelines and key sources",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Source and point"
+      ],
+      "rows": [
+       {
+        "label": "Reporting diagnostic accuracy studies",
+        "cells": [
+         "STARD 2015 lists 30 essential items for transparent reporting {12}"
+        ]
+       },
+       {
+        "label": "Quantitative PCR experiments",
+        "cells": [
+         "MIQE guidelines set minimum information for publication {2}"
+        ]
+       },
+       {
+        "label": "Interpreting sequence variants",
+        "cells": [
+         "ACMG/AMP five-tier classification {7}"
+        ]
+       },
+       {
+        "label": "Flow cytometry",
+        "cells": [
+         "Consensus guidelines for standardized immunological studies {8}"
+        ]
+       },
+       {
+        "label": "Microbiology use",
+        "cells": [
+         "IDSA/ASM guide on specimen selection and test use {11}"
+        ]
+       },
+       {
+        "label": "Laboratory error",
+        "cells": [
+         "Pre-analytic phase is the largest source of errors {9}"
+        ]
+       }
+      ],
+      "label": "Topic"
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**Controversy:** laboratory-developed tests and rapid multiplex panels",
+      [
+       "Fast results, but a positive may reflect carriage not disease {11}",
+       "Needs correlation with clinical findings"
+      ],
+      "**Controversy:** reference intervals applied to different populations {10}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Result that does not fit the patient",
+      "Critical value (for example potassium, glucose, hemoglobin) needing action now",
+      "Result from the wrong patient or an unlabeled specimen",
+      "Suspected line contamination (drawing above an infusion)"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Implausible or critical result",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Surprising or critical result"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Is the patient unstable?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Treat the patient",
+        "items": [
+         "Do not wait for the repeat"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Check the specimen",
+        "items": [
+         "Hemolysis, label, tube order",
+         "Draw site and infusion"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Does it fit the trend?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "ok",
+        "t": "Accept",
+        "items": [
+         "Act per protocol"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Repeat sample",
+        "items": [
+         "Different arm, correct tube",
+         "Ask for interference check"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ]
+      ],
+      "cite": [
+       9
+      ]
+     }
+    },
+    {
+     "h": "Immediate steps"
+    },
+    {
+     "ul": [
+      "Treat the patient first if signs fit the result (for example ECG changes with high potassium)",
+      "Send a repeat sample from the opposite arm, correct tube",
+      "Call the laboratory: ask about hemolysis index, delta check, interference",
+      "Use a whole-blood blood gas analyzer for fast potassium, glucose, lactate, sodium",
+      "Document the original and the repeat result"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Treating a hemolyzed potassium without an ECG",
+      "Drawing blood above a running infusion",
+      "Believing a single platelet count of a clumped sample",
+      "Forgetting that heparin and EDTA tubes interfere with some assays",
+      "Missing a very high analyte read as normal (hook effect)"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "High potassium with a normal ECG and a hemolyzed sample: repeat first. High potassium with ECG changes: treat first, then repeat."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A hemolyzed sample from a well patient shows potassium 6.8 mmol/L and the ECG is normal. What is the best next step?",
+      "options": [
+       "Give calcium and insulin with glucose",
+       "Start dialysis",
+       "Repeat the sample, unhemolyzed, and keep monitoring",
+       "Give a potassium binder only",
+       "Discharge on the result"
+      ],
+      "a": 2,
+      "why": "Hemolysis releases potassium in the tube. With a normal ECG and a well patient, repeat promptly. Treat at once if the ECG shows changes or the patient is at risk. {9}",
+      "cite": [
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Rule-out test",
+        "High sensitivity, few false negatives"
+       ],
+       [
+        "Rule-in test",
+        "High specificity, few false positives"
+       ],
+       [
+        "Prevalence falls",
+        "Positive predictive value falls"
+       ],
+       [
+        "Order of draw",
+        "Cultures, citrate, serum, heparin, EDTA, fluoride"
+       ],
+       [
+        "EDTA contamination",
+        "High potassium, low calcium, magnesium, ALP"
+       ],
+       [
+        "Hemolysis",
+        "False high potassium, LDH, AST"
+       ],
+       [
+        "Hook effect",
+        "Very high analyte reads falsely low; dilute"
+       ],
+       [
+        "Biotin",
+        "Distorts streptavidin-biotin immunoassays; stop and repeat"
+       ],
+       [
+        "PCR false positive",
+        "Contamination by amplicon carry-over"
+       ],
+       [
+        "PCR false negative",
+        "Inhibitors such as heparin"
+       ],
+       [
+        "Southern, Northern, Western",
+        "DNA, RNA, protein"
+       ],
+       [
+        "Flow cytometry",
+        "Needs fresh viable cells; scatter plus markers"
+       ],
+       [
+        "Monoclonal spike on SPEP",
+        "Confirm by immunofixation"
+       ],
+       [
+        "Blood cultures",
+        "Two sets, separate sites, adequate volume"
+       ]
+      ],
+      "cite": [
+       9,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^Sensitivity and specificity do not change with prevalence; predictive values do.^^ {10}",
+      "^^Heterophile antibodies and biotin cause false results in immunoassays.^^ {9}",
+      "^^PCR contamination causes false positives; inhibitors cause false negatives.^^",
+      "^^Southern blot detects DNA, Northern RNA, Western protein.^^ {3, 4}",
+      "^^Forward scatter is size; side scatter is granularity.^^ {8}",
+      "^^Variants are classified in five ACMG tiers.^^ {7}",
+      "^^Pre-analytic errors are the largest source of laboratory errors.^^ {9}",
+      "^^A spike on SPEP is typed by immunofixation.^^"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Saiki RK, Gelfand DH, Stoffel S, et al. Primer-directed enzymatic amplification of DNA with a thermostable DNA polymerase. *Science*. 1988;239:487-491.",
+   "doi": "10.1126/science.2448875",
+   "title": "Primer-directed enzymatic amplification",
+   "source": "Science · 1988"
+  },
+  {
+   "text": "Bustin SA, Benes V, Garson JA, et al. The MIQE guidelines: minimum information for publication of quantitative real-time PCR experiments. *Clin Chem*. 2009;55:611-622.",
+   "doi": "10.1373/clinchem.2008.112797",
+   "title": "MIQE guidelines",
+   "source": "Clin Chem · 2009"
+  },
+  {
+   "text": "Southern EM. Detection of specific sequences among DNA fragments separated by gel electrophoresis. *J Mol Biol*. 1975;98:503-517.",
+   "doi": "10.1016/S0022-2836(75)80083-0",
+   "title": "Southern blot",
+   "source": "J Mol Biol · 1975"
+  },
+  {
+   "text": "Towbin H, Staehelin T, Gordon J. Electrophoretic transfer of proteins from polyacrylamide gels to nitrocellulose sheets. *Proc Natl Acad Sci USA*. 1979;76:4350-4354.",
+   "doi": "10.1073/pnas.76.9.4350",
+   "title": "Western blot",
+   "source": "PNAS · 1979"
+  },
+  {
+   "text": "Sanger F, Nicklen S, Coulson AR. DNA sequencing with chain-terminating inhibitors. *Proc Natl Acad Sci USA*. 1977;74:5463-5467.",
+   "doi": "10.1073/pnas.74.12.5463",
+   "title": "Sanger sequencing",
+   "source": "PNAS · 1977"
+  },
+  {
+   "text": "Engvall E, Perlmann P. Enzyme-linked immunosorbent assay (ELISA): quantitative assay of immunoglobulin G. *Immunochemistry*. 1971;8:871-874.",
+   "doi": "10.1016/0019-2791(71)90454-X",
+   "title": "ELISA",
+   "source": "Immunochemistry · 1971"
+  },
+  {
+   "text": "Richards S, Aziz N, Bale S, et al. Standards and guidelines for the interpretation of sequence variants. *Genet Med*. 2015;17:405-424.",
+   "doi": "10.1038/gim.2015.30",
+   "title": "ACMG/AMP variant standards",
+   "source": "Genet Med · 2015"
+  },
+  {
+   "text": "Cossarizza A, Chang HD, Radbruch A, et al. Guidelines for the use of flow cytometry and cell sorting in immunological studies (second edition). *Eur J Immunol*. 2019;49:1457-1973.",
+   "doi": "10.1002/eji.201970107",
+   "title": "Flow cytometry guidelines",
+   "source": "Eur J Immunol · 2019"
+  },
+  {
+   "text": "Plebani M. Errors in clinical laboratories or errors in laboratory medicine? *Clin Chem Lab Med*. 2006;44:750-759.",
+   "doi": "10.1515/CCLM.2006.123",
+   "title": "Laboratory errors",
+   "source": "Clin Chem Lab Med · 2006"
+  },
+  {
+   "text": "Altman DG, Bland JM. Diagnostic tests 1: sensitivity and specificity. *BMJ*. 1994;308:1552.",
+   "doi": "10.1136/bmj.308.6943.1552",
+   "title": "Sensitivity and specificity",
+   "source": "BMJ · 1994"
+  },
+  {
+   "text": "Miller JM, Binnicker MJ, Campbell S, et al. A guide to utilization of the microbiology laboratory for diagnosis of infectious diseases: 2018 update by the IDSA and ASM. *Clin Infect Dis*. 2018;67:e1-e94.",
+   "doi": "10.1093/cid/ciy381",
+   "title": "IDSA/ASM microbiology guide",
+   "source": "Clin Infect Dis · 2018"
+  },
+  {
+   "text": "Bossuyt PM, Reitsma JB, Bruns DE, et al. STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies. *BMJ*. 2015;351:h5527.",
+   "doi": "10.1136/bmj.h5527",
+   "title": "STARD 2015",
+   "source": "BMJ · 2015"
+  }
+ ],
+ "glossary": {
+  "sensitivity": [
+   "Sensitivity",
+   "Proportion of people with disease who test positive.",
+   "Pathology › Laboratory methods"
+  ],
+  "specificity": [
+   "Specificity",
+   "Proportion of people without disease who test negative.",
+   "Pathology › Laboratory methods"
+  ],
+  "positive predictive value": [
+   "Positive predictive value",
+   "Probability of disease given a positive test; rises with prevalence.",
+   "Pathology › Laboratory methods"
+  ],
+  "likelihood ratio": [
+   "Likelihood ratio",
+   "How much a test result changes the odds of disease.",
+   "Pathology › Laboratory methods"
+  ],
+  "elisa": [
+   "ELISA",
+   "Enzyme-linked immunosorbent assay using a plate-bound antibody and enzyme label.",
+   "Pathology › Laboratory methods"
+  ],
+  "hook effect": [
+   "Hook effect",
+   "Falsely low result in a sandwich assay when analyte concentration is extremely high.",
+   "Pathology › Laboratory methods"
+  ],
+  "heterophile antibody": [
+   "Heterophile antibody",
+   "Human antibody that bridges assay antibodies and gives false results.",
+   "Pathology › Laboratory methods"
+  ],
+  "pcr": [
+   "PCR",
+   "Polymerase chain reaction: cycles of heating and cooling that amplify a DNA target.",
+   "Pathology › Laboratory methods"
+  ],
+  "cycle threshold": [
+   "Cycle threshold",
+   "Cycle at which qPCR fluorescence crosses a threshold; lower means more target.",
+   "Pathology › Laboratory methods"
+  ],
+  "next-generation sequencing": [
+   "Next-generation sequencing",
+   "Parallel sequencing of millions of DNA fragments.",
+   "Pathology › Laboratory methods"
+  ],
+  "flow cytometry": [
+   "Flow cytometry",
+   "Laser analysis of single cells labeled with fluorescent antibodies.",
+   "Pathology › Laboratory methods"
+  ],
+  "minimum inhibitory concentration": [
+   "Minimum inhibitory concentration",
+   "Lowest antibiotic concentration that stops visible bacterial growth.",
+   "Pathology › Laboratory methods"
+  ],
+  "maldi-tof": [
+   "MALDI-TOF",
+   "Mass spectrometry that identifies microbes from a colony by protein profile.",
+   "Pathology › Laboratory methods"
+  ],
+  "immunofixation": [
+   "Immunofixation",
+   "Electrophoresis with antisera that types a monoclonal protein.",
+   "Pathology › Laboratory methods"
+  ],
+  "serum protein electrophoresis": [
+   "Serum protein electrophoresis",
+   "Separation of serum proteins into fractions; shows monoclonal spikes.",
+   "Pathology › Laboratory methods"
+  ],
+  "reference interval": [
+   "Reference interval",
+   "Range of values that covers 95% of a healthy reference group.",
+   "Pathology › Laboratory methods"
+  ],
+  "pseudohyperkalemia": [
+   "Pseudohyperkalemia",
+   "Falsely high potassium from hemolysis or specimen handling.",
+   "Pathology › Laboratory methods"
+  ],
+  "hyperkalemia": [
+   "Hyperkalemia",
+   "Serum potassium above the reference range; ECG changes mean urgent treatment.",
+   "Nephrology › Electrolytes"
+  ],
+  "multiple myeloma": [
+   "Multiple myeloma",
+   "Plasma cell malignancy with a monoclonal protein on SPEP.",
+   "Hematology › Plasma cell disorders"
+  ],
+  "sepsis": [
+   "Sepsis",
+   "Life-threatening organ dysfunction from a dysregulated response to infection.",
+   "Infectious diseases › Sepsis"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

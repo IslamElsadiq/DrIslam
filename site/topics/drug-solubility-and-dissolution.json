@@ -1,0 +1,1264 @@
+{
+ "title": "Drug solubility and dissolution",
+ "category": [
+  "Pharmacy",
+  "Pharmaceutics"
+ ],
+ "updated": "2026-12-09",
+ "aliases": [
+  "solubility",
+  "dissolution",
+  "Noyes-Whitney",
+  "dissolution testing",
+  "f2",
+  "pH-dependent solubility"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Solubility is how much drug can dissolve at equilibrium. Dissolution is how fast it gets there. An oral solid must dissolve in gut fluid before it can be absorbed."
+    },
+    {
+     "p": "Dissolution rate follows the Noyes-Whitney equation: it rises with surface area, diffusivity and solubility. Smaller particles, salts, amorphous forms and solubilizers all speed it up."
+    },
+    {
+     "p": "Ionizable drugs change solubility with pH: weak acids dissolve better as pH rises and weak bases as pH falls. That is why acid suppressants alter absorption of some weak-base drugs."
+    },
+    {
+     "p": "Pharmacists use these ideas to read dissolution specifications, judge product changes, explain food and antacid effects, and avoid precipitation in lines and kidneys."
+    },
+    {
+     "mindmap": {
+      "root": "Solubility and dissolution",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Solubility vs dissolution",
+         "Descriptive terms"
+        ]
+       },
+       {
+        "t": "Noyes-Whitney",
+        "s": "principles",
+        "c": [
+         "Area, Cs, diffusion",
+         "Hixson-Crowell"
+        ]
+       },
+       {
+        "t": "Effect of pH",
+        "s": "ph",
+        "c": [
+         "Weak acids and bases",
+         "Worked examples"
+        ]
+       },
+       {
+        "t": "Solid state and salts",
+        "s": "solidstate",
+        "c": [
+         "Polymorphs, amorphous",
+         "Salt selection"
+        ]
+       },
+       {
+        "t": "Enhancement",
+        "s": "enhancement",
+        "c": [
+         "Cosolvents, cyclodextrins",
+         "Nanosizing, dispersions"
+        ]
+       },
+       {
+        "t": "Testing",
+        "s": "testing",
+        "c": [
+         "USP apparatus",
+         "f2, IVIVC"
+        ]
+       },
+       {
+        "t": "Clinical relevance",
+        "s": "clinical",
+        "c": [
+         "Antacids and PPIs",
+         "Food, crushing"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Precipitation in lines",
+         "Crystal nephropathy"
+        ]
+       },
+       {
+        "t": "Rapid review",
+        "s": "rapid",
+        "c": [
+         "Key pairs",
+         "Exam points"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Solubility:** equilibrium concentration of dissolved drug at a stated temperature and pH {6}",
+      "**Intrinsic solubility (S0):** solubility of the un-ionized form",
+      "**Kinetic versus equilibrium solubility:** kinetic values from fast screening may overshoot true equilibrium values",
+      "**Dissolution:** rate process of drug going into solution",
+      "**Saturation concentration (Cs):** the equilibrium solubility used in the rate equation",
+      "**Sink condition:** medium volume at least three times that needed for a saturated solution",
+      "**Supersaturation:** temporary concentration above solubility; can be maintained by polymers",
+      "**Dose number (Do):** dose ÷ 250 mL ÷ solubility; above 1 suggests solubility-limited absorption {1}"
+     ]
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Solvent needed for 1 g of drug"
+      ],
+      "rows": [
+       {
+        "label": "Very soluble",
+        "cells": [
+         "Less than 1 mL"
+        ]
+       },
+       {
+        "label": "Freely soluble",
+        "cells": [
+         "1 to 10 mL"
+        ]
+       },
+       {
+        "label": "Soluble",
+        "cells": [
+         "10 to 30 mL"
+        ]
+       },
+       {
+        "label": "Sparingly soluble",
+        "cells": [
+         "30 to 100 mL"
+        ]
+       },
+       {
+        "label": "Slightly soluble",
+        "cells": [
+         "100 to 1000 mL"
+        ]
+       },
+       {
+        "label": "Very slightly soluble",
+        "cells": [
+         "1000 to 10,000 mL"
+        ]
+       },
+       {
+        "label": "Practically insoluble",
+        "cells": [
+         "10,000 mL or more"
+        ]
+       }
+      ],
+      "label": "Descriptive term"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Solubility is a ceiling. Dissolution is the speed toward the ceiling. A drug can have a high ceiling yet dissolve slowly, or the reverse."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "principles",
+   "title": "Dissolution rate: Noyes-Whitney",
+   "blocks": [
+    {
+     "ul": [
+      "**Equation:** dC/dt = D × A × (Cs − C) ÷ h",
+      [
+       "D = diffusion coefficient of the drug",
+       "A = surface area of exposed solid",
+       "Cs = solubility; C = concentration in bulk",
+       "h = thickness of the diffusion layer"
+      ],
+      "**Driving force:** Cs − C; kept large under sink conditions",
+      "**Ways to speed dissolution**",
+      [
+       "Increase A: micronize, nanosize, disperse",
+       "Increase Cs: salt, amorphous form, cosolvent, complexation",
+       "Decrease h: agitation, stirring, fasted gastric motility",
+       "Increase D: lower viscosity"
+      ],
+      "**Hixson-Crowell cube-root law:** W0^(1/3) − W^(1/3) = κt; used when particle surface shrinks as it dissolves",
+      "**Rate-limiting step:** for poorly soluble drugs, dissolution limits absorption; for poorly permeable drugs, membrane crossing {1, 2}"
+     ]
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Effect on dissolution rate"
+      ],
+      "rows": [
+       {
+        "label": "Surface area doubled",
+        "cells": [
+         "Rate about doubles"
+        ]
+       },
+       {
+        "label": "Particle size halved",
+        "cells": [
+         "Area per gram about doubles, rate rises"
+        ]
+       },
+       {
+        "label": "Solubility doubled",
+        "cells": [
+         "Rate about doubles"
+        ]
+       },
+       {
+        "label": "Medium saturated (no sink)",
+        "cells": [
+         "Rate falls toward zero"
+        ]
+       },
+       {
+        "label": "Stirring increased",
+        "cells": [
+         "Thinner diffusion layer; faster rate"
+        ]
+       }
+      ],
+      "label": "Change"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "The BCS uses dose-to-solubility and dissolution time to decide whether dissolution or permeability limits absorption; see [[biopharmaceutics classification system]] {1, 2}."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ph",
+   "title": "Effect of pH on solubility {3}",
+   "blocks": [
+    {
+     "ul": [
+      "**Weak acid:** S = S0 × (1 + 10^(pH − pKa))",
+      "**Weak base:** S = S0 × (1 + 10^(pKa − pH))",
+      "**Limits:** the equation breaks down when the salt form's own solubility product is reached, and in the presence of buffer or common ions",
+      "**Common-ion effect:** hydrochloride salts can dissolve less in gastric HCl",
+      "**Link:** see [[henderson-hasselbalch equation]] for ionization"
+     ]
+    },
+    {
+     "h": "Worked examples"
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "pH",
+       "Calculation",
+       "Total solubility"
+      ],
+      "rows": [
+       {
+        "label": "Weak acid, pKa 4.0, S0 0.05 mg/mL",
+        "cells": [
+         "2",
+         "0.05 × (1 + 10^−2)",
+         "about 0.05 mg/mL"
+        ]
+       },
+       {
+        "label": "Weak acid, pKa 4.0, S0 0.05 mg/mL",
+        "cells": [
+         "6",
+         "0.05 × (1 + 10^2)",
+         "about 5 mg/mL"
+        ]
+       },
+       {
+        "label": "Weak base, pKa 8.0, S0 0.1 mg/mL",
+        "cells": [
+         "6",
+         "0.1 × (1 + 10^2)",
+         "about 10 mg/mL"
+        ]
+       },
+       {
+        "label": "Weak base, pKa 8.0, S0 0.1 mg/mL",
+        "cells": [
+         "7.4",
+         "0.1 × (1 + 10^0.6)",
+         "about 0.5 mg/mL"
+        ]
+       }
+      ],
+      "label": "Drug"
+     }
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Calculation",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Dose 200 mg, Cs 0.1 mg/mL",
+        "cells": [
+         "(200 ÷ 250) ÷ 0.1",
+         "Do = 8: solubility-limited"
+        ]
+       },
+       {
+        "label": "Dose 50 mg, Cs 2 mg/mL",
+        "cells": [
+         "(50 ÷ 250) ÷ 2",
+         "Do = 0.1: not solubility-limited"
+        ]
+       }
+      ],
+      "label": "Dose number example"
+     }
+    },
+    {
+     "ul": [
+      "**Stomach pH about 1–2 (fasted); small intestine about 6–7.5**",
+      "**Weak bases** dissolve in the stomach but may precipitate when they empty into the intestine",
+      "**Weak acids** dissolve in the intestine more than in the stomach"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A weak acid has pKa 4 and intrinsic solubility 0.05 mg/mL. What is its approximate solubility at pH 6 (ignoring salt solubility limits)?",
+      "options": [
+       "0.05 mg/mL",
+       "0.5 mg/mL",
+       "5 mg/mL",
+       "50 mg/mL"
+      ],
+      "a": 2,
+      "why": "S = S0 × (1 + 10^(pH − pKa)) = 0.05 × (1 + 100) ≈ 5 mg/mL. Weak acids dissolve more as pH rises.",
+      "cite": [
+       3,
+       6
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "solidstate",
+   "title": "Solid state, polymorphs and salts",
+   "blocks": [
+    {
+     "ul": [
+      "**Crystalline form:** stable, lower solubility",
+      "**Polymorph:** a metastable form dissolves faster but can convert to the stable form {13}",
+      "**Hydrates and solvates:** hydrates usually dissolve more slowly than anhydrous forms",
+      "**Amorphous:** higher apparent solubility; physically unstable unless stabilized in a polymer {9}",
+      "**Salts**",
+      [
+       "Acids: sodium, potassium, calcium salts",
+       "Bases: hydrochloride, mesylate, sulfate, tartrate",
+       "Salt selection balances solubility, stability, hygroscopicity and manufacturability {7, 8}",
+       "The dissolution rate of a salt can be higher even if its equilibrium solubility is similar"
+      ],
+      "**Ritonavir case:** a new, less soluble polymorph (Form II) appeared after launch, reducing dissolution of the original capsule and forcing reformulation {13}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If a formulation changed (new excipient, new salt, new crystal form), a 'same mg' product can behave differently. Check bioequivalence data before substitution."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Polymorphic conversion can change dissolution and bioavailability without any change in labeled strength {13}."
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enhancement",
+   "title": "Enhancing solubility and dissolution {5, 6}",
+   "blocks": [
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "How it works",
+       "Examples and cautions"
+      ],
+      "rows": [
+       {
+        "label": "Particle size reduction",
+        "cells": [
+         "More area (micronization, nanocrystals) {11}",
+         "Fenofibrate and aprepitant nanocrystal products; do not substitute mg-for-mg between fenofibrate products"
+        ]
+       },
+       {
+        "label": "Salt formation",
+        "cells": [
+         "Ionized form dissolves faster {7}",
+         "Common-ion and conversion risks"
+        ]
+       },
+       {
+        "label": "Amorphous solid dispersion",
+        "cells": [
+         "Drug molecularly dispersed in polymer {9}",
+         "Spray-dried or hot-melt products; physical instability"
+        ]
+       },
+       {
+        "label": "Cosolvents",
+        "cells": [
+         "Lower polarity of the medium",
+         "Precipitation on dilution (propylene glycol, PEG, ethanol)"
+        ]
+       },
+       {
+        "label": "Surfactants and micelles",
+        "cells": [
+         "Solubilize lipophilic drugs",
+         "Polysorbate 80, sodium lauryl sulfate; irritation or hypersensitivity"
+        ]
+       },
+       {
+        "label": "Complexation (cyclodextrins)",
+        "cells": [
+         "Inclusion complexes {10}",
+         "Sulfobutylether beta-cyclodextrin in IV voriconazole accumulates in renal impairment"
+        ]
+       },
+       {
+        "label": "Lipid-based systems",
+        "cells": [
+         "Dissolve in oils and surfactants; use lipid digestion",
+         "Food-effect and variability"
+        ]
+       },
+       {
+        "label": "pH adjustment",
+        "cells": [
+         "Ionize the drug in the vehicle",
+         "Phenytoin injection pH about 12; local irritation and precipitation on dilution"
+        ]
+       },
+       {
+        "label": "Prodrugs",
+        "cells": [
+         "More soluble phosphate or ester",
+         "Fosphenytoin vs phenytoin"
+        ]
+       }
+      ],
+      "label": "Approach",
+      "cite": [
+       5,
+       6,
+       7,
+       9,
+       10,
+       11
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Cyclodextrin solubilizers are not inert: IV voriconazole carries an SBECD accumulation caution in patients with CrCl under 50 mL/min, so oral therapy is preferred unless benefit justifies IV (per label)."
+     },
+     "lv": [
+      "res",
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A formulator halves the particle size of a poorly soluble crystalline drug without changing the polymorph. What is the most likely effect?",
+      "options": [
+       "Lower dissolution rate",
+       "Higher dissolution rate because surface area per gram increases",
+       "No change",
+       "Lower equilibrium solubility only"
+      ],
+      "a": 1,
+      "why": "By Noyes-Whitney, dissolution rate scales with surface area. Equilibrium solubility is unchanged for micron-sized particles.",
+      "cite": [
+       2,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "testing",
+   "title": "Dissolution testing and product comparison",
+   "blocks": [
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Name",
+       "Typical use"
+      ],
+      "rows": [
+       {
+        "label": "USP 1",
+        "cells": [
+         "Basket",
+         "Capsules, floating products, many tablets"
+        ]
+       },
+       {
+        "label": "USP 2",
+        "cells": [
+         "Paddle",
+         "Most immediate-release tablets and suspensions"
+        ]
+       },
+       {
+        "label": "USP 3",
+        "cells": [
+         "Reciprocating cylinder",
+         "Extended-release products with changing media"
+        ]
+       },
+       {
+        "label": "USP 4",
+        "cells": [
+         "Flow-through cell",
+         "Poorly soluble drugs, implants, suspensions"
+        ]
+       }
+      ],
+      "label": "Apparatus"
+     }
+    },
+    {
+     "ul": [
+      "**Conditions:** 37 °C, usually 500 or 900 mL of medium, stated rpm, defined sampling times",
+      "**Q value:** percent of labeled amount that must dissolve by a stated time",
+      "**USP immediate-release acceptance (stages)**",
+      [
+       "S1: 6 units; each at least Q + 5%",
+       "S2: 12 units total; average at least Q and no unit below Q − 15%",
+       "S3: 24 units total; average at least Q, not more than 2 units below Q − 15%, none below Q − 25%"
+      ],
+      "**Uses of dissolution testing:** batch release, stability, detecting manufacturing change, predicting performance, supporting biowaivers {2}",
+      "**Biowaiver (BCS):** high-solubility, rapidly dissolving products can avoid human studies if criteria are met {1}",
+      "**IVIVC levels**",
+      [
+       "Level A: point-to-point relation of dissolution and absorption",
+       "Level B: mean dissolution time versus mean residence time",
+       "Level C: one dissolution point versus one PK parameter (AUC or Cmax)"
+      ]
+     ]
+    },
+    {
+     "h": "Similarity factor f2 {12}"
+    },
+    {
+     "ul": [
+      "**Formula:** f2 = 50 × log10 { [1 + (1/n) Σ (Rt − Tt)²]^−0.5 × 100 }",
+      "**Interpretation:** f2 50 to 100 means profiles are similar; below 50 suggests a difference",
+      "**Conditions:** at least 12 units per profile, at least 3 time points; profiles with 85% or more in 15 minutes need no comparison (FDA guidance)",
+      "**Worked check:** an average gap of about 10 percentage points at each time gives f2 just under 50"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Poor dissolution: what to check",
+      "cols": "3",
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Slow or failed dissolution result"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Test set-up correct?",
+        "items": [
+         "Apparatus, rpm, medium, degassing"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "warn",
+        "t": "Fix test and repeat",
+        "items": [
+         "Sinker, deaeration, volume"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "Sink condition met?",
+        "items": [
+         "Volume at least 3 times saturation"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Adjust medium",
+        "items": [
+         "Add surfactant, change pH",
+         "Validate method"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Product cause",
+        "items": [
+         "Polymorph or particle size",
+         "Excipient or process change"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Compare with reference",
+        "items": [
+         "Calculate f2",
+         "Escalate to QA or BE data"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "c",
+        "f"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       2,
+       12
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Two dissolution profiles for a generic and reference tablet have an f2 value of 44. What is the best interpretation?",
+      "options": [
+       "The profiles are similar",
+       "The profiles are not shown to be similar and more data are needed",
+       "The generic is bioinequivalent",
+       "Dissolution testing is invalid"
+      ],
+      "a": 1,
+      "why": "f2 between 50 and 100 supports similarity. A value of 44 does not show similarity; it does not prove bioinequivalence but requires further evidence.",
+      "cite": [
+       12
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "IVIVC level A is the most useful: it can support dissolution specifications and biowaivers for changes {2}."
+     },
+     "lv": [
+      "cons",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical relevance and counselling",
+   "blocks": [
+    {
+     "ul": [
+      "**Acid suppression (PPIs, H2 blockers, antacids)** {14}",
+      [
+       "Reduces dissolution of weak bases: atazanavir, rilpivirine, dasatinib, erlotinib, pazopanib, ketoconazole, itraconazole capsules",
+       "Labels may contraindicate PPIs or require spacing; check each product",
+       "Itraconazole capsules: take with food and acidic drink; solution: fasting; SUBA form is less pH-dependent"
+      ],
+      "**Food and lipophilic drugs**",
+      [
+       "Griseofulvin, atovaquone, lurasidone and ziprasidone absorb better with a meal",
+       "Counsel to take with food of the size the label specifies",
+       "Fasting can lower exposure and efficacy"
+      ],
+      "**Crushing and tube feeding**",
+      [
+       "Extended-release and enteric-coated tablets must not be crushed",
+       "Switch to liquid or alternative formulation",
+       "Flush the tube; avoid mixing with formula unless labeled"
+      ],
+      "**Product substitution**",
+      [
+       "Brand to generic changes dissolution profile in rare cases",
+       "Narrow-therapeutic-index drugs need monitoring after change",
+       "Fenofibrate and other products differ in dose per formulation"
+      ],
+      "**Chelation and adsorption:** antacid cations bind quinolones and tetracyclines; see [[bioavailability and bioequivalence]]",
+      "**Counselling**",
+      [
+       "Take with a full glass of water if the label says so",
+       "Shake suspensions before each dose",
+       "Do not split or crush unless labeled scored or safe",
+       "Keep tablets dry"
+      ]
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient starting dasatinib also takes omeprazole daily. What is the best recommendation?",
+      "options": [
+       "Continue both unchanged",
+       "Avoid the PPI; if acid suppression is needed, use an antacid separated per label or a short-acting alternative",
+       "Double the dasatinib dose",
+       "Take dasatinib with a PPI one hour before"
+      ],
+      "a": 1,
+      "why": "Dasatinib is a weak base whose solubility falls above pH 4; PPIs reduce exposure. Labeling advises avoiding PPIs and, if needed, separating antacids or using H2 blockers per labeling.",
+      "cite": [
+       14,
+       3
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Urgent and on-call: precipitation events",
+   "blocks": [
+    {
+     "ul": [
+      "**Precipitate or haze in an IV line**",
+      [
+       "Stop the infusion; do not flush the precipitate into the patient",
+       "Replace the whole line and filter",
+       "Check compatibility data and the pH of each drug",
+       "Assess the patient for embolic or local effects",
+       "Document and report per local policy"
+      ],
+      "**Ceftriaxone with calcium**",
+      [
+       "Ceftriaxone-calcium precipitates; do not mix or give together; neonates have had fatal events",
+       "Follow the label: separate lines or flush between infusions, and avoid calcium-containing IV products in neonates"
+      ],
+      "**Phenytoin injection:** alkaline vehicle precipitates in dextrose and incompatible mixtures; use saline and a compatible line",
+      "**Crystal nephropathy**",
+      [
+       "Acyclovir, high-dose methotrexate, sulfonamides, indinavir",
+       "Hydrate well; for methotrexate keep urine alkaline per protocol",
+       "Check creatinine and urine output"
+      ],
+      "**Oral overdose of poorly soluble drug:** absorption can continue for hours; extended monitoring per poison center",
+      "**3 am pitfalls**",
+      [
+       "Giving a drug 'down the same line' without compatibility data",
+       "Diluting a solubilized product with the wrong diluent",
+       "Crushing a modified-release tablet for a tube"
+      ]
+     ]
+    },
+    {
+     "flow": {
+      "title": "Precipitate seen in IV line",
+      "cols": "3",
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Precipitate or cloudiness in line"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "warn",
+        "t": "Stop infusion",
+        "items": [
+         "Do not flush into the patient",
+         "Clamp and disconnect"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Identify the pair",
+        "items": [
+         "Which drugs, which diluent",
+         "Check pH and compatibility"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Replace line and drug",
+        "items": [
+         "New set and filter",
+         "Separate lines"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "q",
+        "t": "Patient affected?",
+        "items": [
+         "Chest pain, dyspnea, swelling"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "Call physician or rapid response"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 1,
+        "k": "dx",
+        "t": "Document and report",
+        "items": [
+         "Safety event system"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "d",
+        "g"
+       ]
+      ],
+      "cite": [
+       3
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Never 'run through' a haze. A precipitate is a stop sign: stop, replace the line, check compatibility, then restart."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Dissolution rate equation",
+        "Noyes-Whitney: D·A·(Cs − C)/h"
+       ],
+       [
+        "Halve particle size",
+        "Surface area up, dissolution rate up"
+       ],
+       [
+        "Weak acid at higher pH",
+        "More soluble (ionized)"
+       ],
+       [
+        "Weak base at higher pH",
+        "Less soluble"
+       ],
+       [
+        "PPI with dasatinib, rilpivirine, atazanavir",
+        "Lower absorption; avoid or separate per label"
+       ],
+       [
+        "USP apparatus 1 and 2",
+        "Basket and paddle"
+       ],
+       [
+        "USP apparatus 3 and 4",
+        "Reciprocating cylinder and flow-through cell"
+       ],
+       [
+        "f2 between 50 and 100",
+        "Similar dissolution profiles"
+       ],
+       [
+        "Dose number above 1",
+        "Solubility-limited absorption"
+       ],
+       [
+        "Metastable polymorph",
+        "Higher solubility, may convert (ritonavir)"
+       ],
+       [
+        "IV voriconazole SBECD",
+        "Caution with CrCl under 50 mL/min"
+       ],
+       [
+        "Ceftriaxone with calcium",
+        "Precipitates; avoid mixing, especially in neonates"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       12,
+       13,
+       14
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Solubility is equilibrium; dissolution is rate {6}",
+      "Noyes-Whitney: more surface area, higher Cs, thinner diffusion layer → faster dissolution",
+      "Sink condition: volume at least three times saturation",
+      "Weak acid S = S0 (1 + 10^(pH − pKa)); weak base S = S0 (1 + 10^(pKa − pH)) {3}",
+      "Metastable and amorphous forms dissolve faster but are less stable {9, 13}",
+      "USP apparatus: 1 basket, 2 paddle, 3 reciprocating cylinder, 4 flow-through cell",
+      "IVIVC: level A is point-to-point",
+      "f2 50–100 means similarity {12}",
+      "Acid suppressants reduce absorption of weak-base drugs {14}",
+      "Lipophilic BCS II drugs often need food",
+      "Do not crush extended-release products"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Amidon GL, Lennernäs H, Shah VP, Crison JR. A theoretical basis for a biopharmaceutic drug classification: the correlation of in vitro drug product dissolution and in vivo bioavailability. *Pharm Res*. 1995;12:413–420.",
+   "doi": "10.1023/A:1016212804288",
+   "title": "Basis of the BCS",
+   "source": "Pharm Res · 1995"
+  },
+  {
+   "text": "Dressman JB, Amidon GL, Reppas C, Shah VP. Dissolution testing as a prognostic tool for oral drug absorption: immediate release dosage forms. *Pharm Res*. 1998;15:11–22.",
+   "doi": "10.1023/A:1011984216775",
+   "title": "Dissolution as prognostic tool",
+   "source": "Pharm Res · 1998"
+  },
+  {
+   "text": "Hörter D, Dressman JB. Influence of physicochemical properties on dissolution of drugs in the gastrointestinal tract. *Adv Drug Deliv Rev*. 2001;46:75–87.",
+   "doi": "10.1016/S0169-409X(00)00130-7",
+   "title": "Physicochemical properties and dissolution",
+   "source": "Adv Drug Deliv Rev · 2001"
+  },
+  {
+   "text": "Lipinski CA, Lombardo F, Dominy BW, Feeney PJ. Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. *Adv Drug Deliv Rev*. 2001;46:3–26.",
+   "doi": "10.1016/S0169-409X(00)00129-0",
+   "title": "Solubility and permeability estimates",
+   "source": "Adv Drug Deliv Rev · 2001"
+  },
+  {
+   "text": "Williams HD, Trevaskis NL, Charman SA, et al. Strategies to address low drug solubility in discovery and development. *Pharmacol Rev*. 2013;65:315–499.",
+   "doi": "10.1124/pr.112.005660",
+   "title": "Strategies for low solubility",
+   "source": "Pharmacol Rev · 2013"
+  },
+  {
+   "text": "Savjani KT, Gajjar AK, Savjani JK. Drug solubility: importance and enhancement techniques. *ISRN Pharm*. 2012;2012:195727.",
+   "doi": "10.5402/2012/195727",
+   "title": "Solubility enhancement techniques",
+   "source": "ISRN Pharm · 2012"
+  },
+  {
+   "text": "Serajuddin ATM. Salt formation to improve drug solubility. *Adv Drug Deliv Rev*. 2007;59:603–616.",
+   "doi": "10.1016/j.addr.2007.05.010",
+   "title": "Salt formation",
+   "source": "Adv Drug Deliv Rev · 2007"
+  },
+  {
+   "text": "Bastin RJ, Bowker MJ, Slater BJ. Salt selection and optimisation procedures for pharmaceutical new chemical entities. *Org Process Res Dev*. 2000;4:427–435.",
+   "doi": "10.1021/op000018u",
+   "title": "Salt selection",
+   "source": "Org Process Res Dev · 2000"
+  },
+  {
+   "text": "Serajuddin ATM. Solid dispersion of poorly water-soluble drugs: early promises, subsequent problems, and recent breakthroughs. *J Pharm Sci*. 1999;88:1058–1066.",
+   "doi": "10.1021/js980403l",
+   "title": "Solid dispersions",
+   "source": "J Pharm Sci · 1999"
+  },
+  {
+   "text": "Loftsson T, Brewster ME. Pharmaceutical applications of cyclodextrins. 1. Drug solubilization and stabilization. *J Pharm Sci*. 1996;85:1017–1025.",
+   "doi": "10.1021/js950534b",
+   "title": "Cyclodextrins",
+   "source": "J Pharm Sci · 1996"
+  },
+  {
+   "text": "Kesisoglou F, Panmai S, Wu Y. Nanosizing: oral formulation development and biopharmaceutical evaluation. *Adv Drug Deliv Rev*. 2007;59:631–644.",
+   "doi": "10.1016/j.addr.2007.05.003",
+   "title": "Nanosizing",
+   "source": "Adv Drug Deliv Rev · 2007"
+  },
+  {
+   "text": "Shah VP, Tsong Y, Sathe P, Liu JP. In vitro dissolution profile comparison: statistics and analysis of the similarity factor, f2. *Pharm Res*. 1998;15:889–896.",
+   "doi": "10.1023/A:1011976615750",
+   "title": "Similarity factor f2",
+   "source": "Pharm Res · 1998"
+  },
+  {
+   "text": "Chemburkar SR, Bauer J, Deming K, et al. Dealing with the impact of ritonavir polymorphs on the late stages of bulk drug process development. *Org Process Res Dev*. 2000;4:413–417.",
+   "doi": "10.1021/op000023y",
+   "title": "Ritonavir polymorphs",
+   "source": "Org Process Res Dev · 2000"
+  },
+  {
+   "text": "Mitra A, Kesisoglou F. Impaired drug absorption due to high stomach pH: a review of strategies for mitigation of such effect to enable pharmaceutical product development. *Mol Pharm*. 2013;10:3970–3979.",
+   "doi": "10.1021/mp400256h",
+   "title": "High stomach pH and absorption",
+   "source": "Mol Pharm · 2013"
+  }
+ ],
+ "glossary": {
+  "solubility": [
+   "Solubility",
+   "Maximum amount of drug that dissolves in a stated volume of solvent at a stated temperature and pH.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "dissolution": [
+   "Dissolution",
+   "Process by which a solid drug goes into solution in a medium; rate depends on surface area, solubility and diffusion.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "noyes-whitney equation": [
+   "Noyes-Whitney equation",
+   "dC/dt = D·A·(Cs − C)/h: dissolution rate rises with diffusivity, area and solubility.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "sink condition": [
+   "Sink condition",
+   "Test medium volume at least three times that needed to saturate the drug, so concentration stays well below solubility.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "intrinsic solubility": [
+   "Intrinsic solubility (S0)",
+   "Solubility of the un-ionized form; ionizable drugs dissolve more as they ionize.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "polymorph": [
+   "Polymorph",
+   "Different crystal arrangement of the same molecule; changes solubility, stability and dissolution.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "amorphous": [
+   "Amorphous form",
+   "Non-crystalline solid with higher apparent solubility but lower physical stability.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "salt form": [
+   "Salt form",
+   "Ionized drug paired with a counter-ion to raise solubility and dissolution rate.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "cosolvent": [
+   "Cosolvent",
+   "Water-miscible solvent such as propylene glycol or PEG that raises solubility of a lipophilic drug.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "cyclodextrin": [
+   "Cyclodextrin",
+   "Ring-shaped sugar that forms inclusion complexes with lipophilic drugs; sulfobutylether beta-cyclodextrin is used in some injections.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "biopharmaceutics classification system": [
+   "Biopharmaceutics Classification System",
+   "Groups drugs by solubility and permeability; see its own page.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "bioavailability and bioequivalence": [
+   "Bioavailability and bioequivalence",
+   "Rate and extent of drug reaching the circulation and how products are compared; see its own page.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "usp apparatus": [
+   "USP dissolution apparatus",
+   "Standard devices: 1 basket, 2 paddle, 3 reciprocating cylinder, 4 flow-through cell.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "similarity factor": [
+   "Similarity factor (f2)",
+   "Statistic comparing two dissolution profiles; 50 to 100 indicates similarity.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "ivivc": [
+   "In vitro-in vivo correlation (IVIVC)",
+   "Model relating dissolution to absorption; level A is point-to-point.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "dose number": [
+   "Dose number",
+   "Dose divided by 250 mL and by solubility; above 1 means solubility-limited absorption.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "supersaturation": [
+   "Supersaturation",
+   "Concentration above equilibrium solubility, maintained briefly to boost absorption.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "crystal nephropathy": [
+   "Crystal nephropathy",
+   "Kidney injury from drug crystals precipitating in tubules, e.g. acyclovir, methotrexate, sulfonamides.",
+   "Internal medicine › Nephrology"
+  ],
+  "proton pump inhibitor": [
+   "Proton pump inhibitor",
+   "Acid suppressant that raises gastric pH and can cut dissolution of weak-base drugs.",
+   "Pharmacy › Gastrointestinal pharmacotherapy"
+  ],
+  "extended-release": [
+   "Extended-release dosage form",
+   "Product designed to release drug over hours; crushing causes dose dumping.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "henderson-hasselbalch equation": [
+   "Henderson-Hasselbalch equation",
+   "pH = pKa + log(base/acid); predicts ionized fraction and pH-dependent solubility.",
+   "Pharmacy › Medicinal chemistry"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

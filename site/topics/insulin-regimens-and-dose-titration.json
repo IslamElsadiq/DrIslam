@@ -1,0 +1,1510 @@
+{
+ "title": "Insulin regimens and dose titration",
+ "category": [
+  "Pharmacy",
+  "Endocrine pharmacotherapy"
+ ],
+ "aliases": [
+  "basal-bolus",
+  "insulin titration",
+  "MDI",
+  "basal insulin",
+  "insulin sliding scale",
+  "correction factor"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "An insulin regimen splits daily needs into ==basal insulin== (between meals and overnight) and ==prandial insulin== (for meals and corrections). Choosing the regimen and moving the dose up or down is mostly a pharmacist task. {1, 5, 6}"
+    },
+    {
+     "p": "The doses are not fixed. They follow glucose data: fasting values steer basal insulin, post-meal and pre-meal values steer prandial insulin. The same data show when the dose is too high."
+    },
+    {
+     "p": "Hypoglycemia is the limiting toxicity. Titrate in small, rule-based steps, cut the dose when lows appear, and stop pushing basal insulin when ==overbasalization== signals show. {1, 2}"
+    },
+    {
+     "p": "Teach every patient the injection technique, storage, glucose checks, sick-day rules and how to treat a low. Link the plan to the medical page on [[type 2 diabetes|type 2 diabetes]] and [[type 1 diabetes|type 1 diabetes]]."
+    },
+    {
+     "mindmap": {
+      "root": "Insulin regimens",
+      "nodes": [
+       {
+        "t": "Goals",
+        "s": "goals",
+        "c": [
+         "Individual A1c and TIR targets",
+         "No level 2 or 3 lows"
+        ]
+       },
+       {
+        "t": "Algorithm",
+        "s": "algorithm",
+        "c": [
+         "Basal first in type 2",
+         "Basal-bolus in type 1"
+        ]
+       },
+       {
+        "t": "Choice",
+        "s": "choice",
+        "c": [
+         "Action profiles",
+         "Premixed and combination"
+        ]
+       },
+       {
+        "t": "Dosing",
+        "s": "dosing",
+        "c": [
+         "Start and titrate",
+         "Convert products"
+        ]
+       },
+       {
+        "t": "Monitoring",
+        "s": "monitoring",
+        "c": [
+         "SMBG and CGM",
+         "A1c, TIR, lows"
+        ]
+       },
+       {
+        "t": "Counselling",
+        "s": "counselling",
+        "c": [
+         "Technique and storage",
+         "Treat lows"
+        ]
+       },
+       {
+        "t": "Special groups",
+        "s": "special",
+        "c": [
+         "Pregnancy, older, CKD",
+         "Hospital, steroids"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Hypoglycemia",
+         "Overdose, U-500 errors"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "DCCT, ORIGIN, DEVOTE",
+         "SWITCH, RABBIT 2"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pathophysiology",
+   "title": "Pathophysiology that drives drug choice",
+   "blocks": [
+    {
+     "ul": [
+      "**Type 1 diabetes:** absolute deficiency, so both basal and prandial insulin are always needed {6}",
+      "**Type 2 diabetes:** resistance plus declining beta-cell reserve; basal insulin often enough at first {1, 5}",
+      "**Basal need:** the liver releases glucose all day, so fasting glucose reflects basal dose",
+      "**Prandial need:** food raises glucose within minutes, so meal insulin must act fast",
+      "**Why timing matters:** regular insulin peaks late, so it is taken 30 minutes before eating; rapid-acting analogs are taken 0 to 15 minutes before or right after the meal",
+      "**Insulin clearance:** kidney failure slows insulin breakdown, so needs fall as eGFR falls",
+      "**Counter-regulation:** repeated lows blunt warning symptoms (hypoglycemia unawareness)"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Basal insulin controls fasting glucose; prandial insulin controls the glucose after meals. Look at the right time of day before changing the right insulin."
+     }
+    }
+   ]
+  },
+  {
+   "id": "goals",
+   "title": "Goals of therapy",
+   "blocks": [
+    {
+     "ul": [
+      "**Individualize the A1c target**",
+      [
+       "Many adults: below 7% without significant hypoglycemia {2}",
+       "Older adults with complex health: less strict, such as below 8% {18}",
+       "Pregnancy: stricter targets, see Special populations {17}"
+      ],
+      "**CGM targets (time in range consensus)** {7}",
+      [
+       "Time 70–180 mg/dL: more than 70% of the day",
+       "Time below 70 mg/dL: under 4%",
+       "Time below 54 mg/dL: under 1%",
+       "Time above 180 mg/dL: under 25%",
+       "Time above 250 mg/dL: under 5%"
+      ],
+      "**Hypoglycemia levels** {2, 16}",
+      [
+       "Level 1: below 70 and at or above 54 mg/dL",
+       "Level 2: below 54 mg/dL",
+       "Level 3: any glucose, with altered mental or physical state needing help"
+      ],
+      "**Practical aims**",
+      [
+       "Fasting glucose in the agreed range",
+       "No level 2 or level 3 events",
+       "No weight gain beyond what is needed",
+       "A regimen the patient can really follow"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "algorithm",
+   "title": "Treatment algorithm",
+   "blocks": [
+    {
+     "h": "Type 2 diabetes: starting and intensifying {1, 5}"
+    },
+    {
+     "flow": {
+      "title": "Insulin in type 2 diabetes",
+      "cite": [
+       1,
+       5
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Type 2 diabetes, injectable needed"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Catabolism or very high glucose?",
+        "items": [
+         "Weight loss, polyuria",
+         "A1c above 10% or glucose 300+"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Start insulin early",
+        "items": [
+         "Basal insulin, add GLP-1 RA if possible",
+         "Prandial later if needed"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Basal insulin",
+        "items": [
+         "10 units or 0.1–0.2 units/kg",
+         "Raise 2 units every 3 days to fasting goal"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "A1c above goal on basal?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "ok",
+        "t": "At goal",
+        "items": [
+         "Keep dose; review at each visit"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Overbasalization signals?",
+        "items": [
+         "Basal above 0.5 units/kg",
+         "Bedtime to morning drop 50+ mg/dL",
+         "Lows or wide swings"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 1,
+        "k": "tx",
+        "t": "Add another agent",
+        "items": [
+         "GLP-1 RA, or fixed-ratio combination",
+         "Or prandial insulin: 4 units or 10% of basal at largest meal"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 6,
+        "c": 3,
+        "k": "tx",
+        "t": "Keep titrating basal",
+        "items": [
+         "2 units every 3 days",
+         "Stop at the first low"
+        ]
+       },
+       {
+        "id": "j",
+        "r": 7,
+        "c": 1,
+        "k": "test",
+        "t": "Titrate prandial dose",
+        "items": [
+         "1–2 units or 10–15% twice weekly",
+         "Cut 10–20% after any unexplained low"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g",
+        "Yes"
+       ],
+       [
+        "g",
+        "h",
+        "Yes"
+       ],
+       [
+        "g",
+        "i",
+        "No"
+       ],
+       [
+        "h",
+        "j"
+       ]
+      ],
+      "caption": "Basal insulin is often added after metformin and a GLP-1 RA or SGLT2 inhibitor; local formularies and comorbidities change the order."
+     }
+    },
+    {
+     "h": "Type 1 diabetes {6}"
+    },
+    {
+     "ul": [
+      "**Standard:** multiple daily injections with a basal insulin and rapid-acting insulin at meals",
+      "**Alternative:** insulin pump, ideally with CGM (automated insulin delivery is preferred where available) {4, 6}",
+      "**Start:** commonly a total daily dose around 0.4 to 0.5 units/kg/day, about half basal and half prandial, then adjust to glucose data",
+      "**Never stop basal insulin** during illness or fasting; reduce only on advice"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Add the next drug to a patient on insulin by looking at what the glucose log shows: fasting high means basal, post-meal high means prandial or a non-insulin agent."
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choice",
+   "title": "Drug choice: insulin products",
+   "blocks": [
+    {
+     "table": {
+      "title": "Insulin products and action profiles (typical, check each label)",
+      "cols": [
+       "Examples",
+       "Onset",
+       "Peak",
+       "Duration"
+      ],
+      "rows": [
+       {
+        "group": "Prandial"
+       },
+       {
+        "label": "Rapid-acting",
+        "cells": [
+         "Lispro, aspart, glulisine",
+         "About 15 min",
+         "1–2 h",
+         "About 3–5 h"
+        ]
+       },
+       {
+        "label": "Ultra-rapid",
+        "cells": [
+         "Faster aspart, lispro-aabc",
+         "Slightly faster than rapid",
+         "1–2 h",
+         "About 3–5 h"
+        ]
+       },
+       {
+        "label": "Short-acting",
+        "cells": [
+         "Regular human",
+         "30–60 min",
+         "2–4 h",
+         "About 5–8 h"
+        ]
+       },
+       {
+        "group": "Basal"
+       },
+       {
+        "label": "Intermediate",
+        "cells": [
+         "NPH",
+         "1–2 h",
+         "4–10 h",
+         "About 12–18 h"
+        ]
+       },
+       {
+        "label": "Long-acting",
+        "cells": [
+         "Glargine U100, detemir",
+         "1–2 h",
+         "Little or none",
+         "About 12–24 h"
+        ]
+       },
+       {
+        "label": "Ultra-long",
+        "cells": [
+         "Glargine U300, degludec",
+         "1–6 h",
+         "None",
+         "Up to 36 h or more; degludec over 42 h"
+        ]
+       },
+       {
+        "group": "Mixed"
+       },
+       {
+        "label": "Premixed",
+        "cells": [
+         "NPH/regular 70/30; lispro or aspart mixes",
+         "Per components",
+         "Dual",
+         "Up to about 24 h"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ],
+      "label": "Class"
+     }
+    },
+    {
+     "ul": [
+      "**Weekly basal insulins** (for example icodec) are approved in some regions only; check local status and label",
+      "**Fixed-ratio combinations** pair basal insulin with a GLP-1 RA in one pen",
+      [
+       "Insulin degludec with liraglutide",
+       "Insulin glargine with lixisenatide"
+      ],
+      "**Concentrated insulins:** U-200, U-300 and U-500 exist; each needs its own pen or syringe"
+     ]
+    },
+    {
+     "h": "Which product when {1, 12, 13}"
+    },
+    {
+     "ul": [
+      "**First basal choice in type 2:** NPH or a long-acting analog; analogs lower nocturnal hypoglycemia, NPH costs less {1, 8}",
+      "**High hypoglycemia risk, older age or variable meals:** consider degludec or glargine U300 {1, 11, 12, 13}",
+      "**Type 1 diabetes:** analog basal plus rapid-acting analog is preferred over NPH plus regular {6}",
+      "**Cost:** biosimilar and unbranded analogs may be formulary choices",
+      "**Premixed:** fewer injections but fixed ratio; best for stable meal patterns and limited ability to self-adjust",
+      "**Pump:** rapid-acting analog only (lispro, aspart; label states which)"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "When you swap one basal for another, keep the same units unless the label gives a conversion; then match fasting data in 3 to 7 days."
+     }
+    }
+   ]
+  },
+  {
+   "id": "dosing",
+   "title": "Dosing and adjustments",
+   "blocks": [
+    {
+     "h": "Starting and titrating basal insulin (type 2) {1}"
+    },
+    {
+     "ul": [
+      "**Start:** 10 units once daily, or 0.1–0.2 units/kg/day",
+      "**Titrate:** raise by 2 units every 3 days until fasting glucose reaches goal without lows",
+      "**After a low:** find the cause; if none, cut the dose by 10–20%",
+      "**Timing:** any consistent time of day; give at the same hour",
+      "**Review at 0.5 units/kg/day:** adding drugs works better than more basal"
+     ]
+    },
+    {
+     "h": "Prandial insulin {1}"
+    },
+    {
+     "ul": [
+      "**Start:** 4 units, or 10% of the basal dose, at the largest meal",
+      "**If A1c is below 8% at start:** consider cutting basal by the same amount",
+      "**Titrate:** 1–2 units, or 10–15%, twice weekly",
+      "**After a low:** cut 10–20%",
+      "**Extend:** stepwise to more meals as needed (basal plus one, then two, then basal-bolus)"
+     ]
+    },
+    {
+     "h": "Type 1: carbohydrate and correction math"
+    },
+    {
+     "p": "These rules of thumb come from the total daily dose (TDD). They are starting estimates; adjust from glucose data."
+    },
+    {
+     "table": {
+      "title": "Estimates from the total daily dose (TDD)",
+      "cols": [
+       "Formula",
+       "Worked example (TDD 40 units)"
+      ],
+      "rows": [
+       {
+        "label": "Insulin to carb ratio",
+        "cells": [
+         "500 ÷ TDD = grams per 1 unit",
+         "500 ÷ 40 = 12.5 → about 1 unit per 12 g"
+        ]
+       },
+       {
+        "label": "Insulin sensitivity factor",
+        "cells": [
+         "1800 ÷ TDD = mg/dL fall per 1 unit (rapid analog)",
+         "1800 ÷ 40 = 45 mg/dL per unit"
+        ]
+       },
+       {
+        "label": "Correction dose",
+        "cells": [
+         "(current glucose − target) ÷ sensitivity factor",
+         "(250 − 120) ÷ 45 = 2.9 → 3 units"
+        ]
+       },
+       {
+        "label": "Meal dose",
+        "cells": [
+         "Carbs ÷ ratio + correction",
+         "60 g ÷ 12 = 5 + 3 = 8 units"
+        ]
+       },
+       {
+        "label": "Subtract active insulin",
+        "cells": [
+         "Remove insulin on board from corrections",
+         "Check pump or tables per local protocol"
+        ]
+       }
+      ],
+      "label": "Item"
+     }
+    },
+    {
+     "h": "Converting products"
+    },
+    {
+     "ul": [
+      "**NPH once daily to glargine:** same units (label)",
+      "**NPH twice daily to glargine once daily:** a common label step is about 80% of the total NPH dose",
+      "**Glargine U100 to U300:** start unit for unit; more units may be needed",
+      "**Detemir or glargine to degludec:** unit for unit for once-daily basal",
+      "**Premixed to basal-bolus:** use the sum of the doses, split about half basal and half prandial, then titrate",
+      "**Always verify against the current label and local protocol**"
+     ]
+    },
+    {
+     "h": "Adjustments by organ function and size"
+    },
+    {
+     "ul": [
+      "**Kidney disease:** insulin needs fall as eGFR falls; reduce and titrate by glucose data",
+      "**Liver disease:** less glycogen reserve, higher risk of low glucose; start low",
+      "**Obesity:** needs often higher; use total body weight carefully, avoid overbasalization",
+      "**Weight loss, new GLP-1 RA or SGLT2 inhibitor:** expect lower doses; reduce proactively",
+      "**Corticosteroids:** glucose peaks in the afternoon; NPH with the morning dose fits, then taper with the steroid {3}"
+     ]
+    },
+    {
+     "calc": {
+      "title": "Overbasalization checklist (signals from the ADA Standards)",
+      "cite": [
+       1
+      ],
+      "items": [
+       {
+        "t": "Basal dose above 0.5 units/kg/day",
+        "p": 1
+       },
+       {
+        "t": "Bedtime to morning glucose difference of 50 mg/dL or more",
+        "p": 1
+       },
+       {
+        "t": "Hypoglycemia (aware or unaware)",
+        "p": 1
+       },
+       {
+        "t": "High glucose variability",
+        "p": 1
+       }
+      ],
+      "bands": [
+       {
+        "max": 0,
+        "t": "No signals",
+        "d": "Basal titration can continue to the fasting target."
+       },
+       {
+        "min": 1,
+        "t": "Overbasalization signal(s) present",
+        "d": "Stop raising basal. Add a GLP-1 RA, SGLT2 inhibitor, or prandial insulin, and review technique, timing and sites."
+       }
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "A sudden fall in insulin needs (new lows, vomiting, kidney injury, stopped steroids) is a warning, not a trend. Cut the dose and call the prescriber."
+     }
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "Monitoring",
+   "blocks": [
+    {
+     "ul": [
+      "**Glucose data**",
+      [
+       "Fasting and pre-meal checks while titrating",
+       "CGM where available: time in range, below range, variability {4, 7}",
+       "CGM improves A1c in adults on multiple injections {15}"
+      ],
+      "**A1c** every 3 months until stable, then every 6 months",
+      "**Hypoglycemia log:** time, symptoms, cause",
+      "**Technique and sites:** inspect for lipohypertrophy; rotate sites; use new needles",
+      "**Weight and blood pressure:** insulin raises weight",
+      "**Kidney function** each year, sooner if eGFR changes",
+      "**Ketones in type 1** when ill or glucose is above about 250 mg/dL with symptoms (per local protocol)",
+      "**Drug review** for interactions at every dose change",
+      "**Adherence and cost:** missed doses, rationing, device supplies"
+     ]
+    },
+    {
+     "table": {
+      "title": "Interactions that change insulin needs",
+      "cols": [
+       "Examples",
+       "Action"
+      ],
+      "rows": [
+       {
+        "label": "More hypoglycemia",
+        "cells": [
+         "Sulfonylureas, alcohol, pramlintide, fluoroquinolones (dysglycemia)",
+         "Cut insulin or sulfonylurea; counsel"
+        ]
+       },
+       {
+        "label": "Masked warning signs",
+        "cells": [
+         "Beta-blockers",
+         "Rely on glucose checks; prefer selective agents"
+        ]
+       },
+       {
+        "label": "Higher glucose",
+        "cells": [
+         "Corticosteroids, thiazides, atypical antipsychotics, niacin, protease inhibitors",
+         "Raise doses early; plan taper"
+        ]
+       },
+       {
+        "label": "Fluid retention",
+        "cells": [
+         "Pioglitazone",
+         "Watch for edema and heart failure"
+        ]
+       },
+       {
+        "label": "DKA risk with low insulin",
+        "cells": [
+         "SGLT2 inhibitors in type 1 or insulin-deficient patients",
+         "Avoid or follow strict ketone plan"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       5
+      ],
+      "label": "Effect"
+     }
+    }
+   ]
+  },
+  {
+   "id": "counselling",
+   "title": "Patient counselling",
+   "blocks": [
+    {
+     "ul": [
+      "**Technique**",
+      [
+       "Wash hands; check the label and cloudiness",
+       "Resuspend NPH and mixes by rolling gently",
+       "Prime the pen (2 units) before each dose",
+       "Hold the needle in place after injecting (about 10 seconds; check the device label)",
+       "Use a new pen needle each time",
+       "Never share pens, even with a new needle"
+      ],
+      "**Sites**",
+      [
+       "Abdomen, thighs, buttocks, upper arms",
+       "Rotate within a region; avoid lumps",
+       "Inject rapid-acting insulin in the abdomen if absorption speed matters"
+      ],
+      "**Storage**",
+      [
+       "Unopened: refrigerator, never frozen",
+       "In use: room temperature; most products last 28 days, check label for exceptions",
+       "Do not leave in a hot car"
+      ],
+      "**Hypoglycemia**",
+      [
+       "Know symptoms: sweat, shaking, hunger, confusion",
+       "Treat with 15–20 g fast carbohydrate, recheck in 15 minutes",
+       "Keep glucose tablets and glucagon at home, work and in the car",
+       "Check glucose before driving"
+      ],
+      "**Sick days**",
+      [
+       "Never skip basal insulin",
+       "Check glucose every few hours",
+       "Check ketones in type 1",
+       "Call if vomiting, high ketones or glucose will not fall"
+      ],
+      "**Lifestyle**",
+      [
+       "Match meals to doses",
+       "Exercise lowers glucose; plan snacks or dose cuts",
+       "Alcohol can cause late lows"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Counselling script: tell the patient the three numbers they must know: their lowest safe glucose (70), how much carbohydrate to take (15–20 g), and when to call (no recovery after 2 tries)."
+     },
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special populations",
+   "blocks": [
+    {
+     "ul": [
+      "**Pregnancy** {17}",
+      [
+       "Insulin is the first-line drug when drugs are needed",
+       "Typical analogs: NPH, detemir, glargine, lispro, aspart",
+       "Targets: fasting under 95, 1-hour under 140, 2-hour under 120 mg/dL",
+       "Needs rise in later pregnancy and fall sharply after delivery"
+      ],
+      "**Older adults** {18}",
+      [
+       "Relax targets in complex or frail patients",
+       "Simplify the regimen; basal-only if possible",
+       "Avoid sliding scale alone",
+       "Weigh hypoglycemia and fall risk"
+      ],
+      "**Chronic kidney disease**",
+      [
+       "Lower doses; monitor often",
+       "Longer-acting insulins last longer when eGFR is low"
+      ],
+      "**Children and adolescents**",
+      [
+       "Weight- and pubertal-stage based; per specialist protocol",
+       "Puberty raises needs; the honeymoon phase lowers them"
+      ],
+      "**Hospital** {3, 14}",
+      [
+       "Treat persistent glucose of 180 mg/dL or higher",
+       "Target 140–180 mg/dL for most patients",
+       "Basal plus prandial plus correction beats sliding scale alone",
+       "Typical total starting dose around 0.3–0.5 units/kg/day, lower in older age, CKD or poor intake; per local protocol",
+       "IV insulin infusion in critical illness per protocol",
+       "Plan the discharge regimen early"
+      ],
+      "**Steroid-induced hyperglycemia**",
+      [
+       "Morning NPH matched to the steroid dose",
+       "Reduce as the steroid is tapered"
+      ],
+      "**Insulin pump users**",
+      [
+       "Keep pump supplies and a backup pen plan",
+       "Know the site-failure and ketone steps"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "On admission, do not stop the home basal insulin automatically. Verify the dose, confirm the last injection, then reduce only if the patient is not eating."
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Glucose below 54 mg/dL or any confusion",
+      "Long-acting insulin overdose (lows for days)",
+      "U-500 or wrong-insulin errors",
+      "Vomiting with high glucose and ketones in type 1 (DKA)",
+      "Admission with an unclear home insulin dose"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "Check glucose at the bedside",
+      "If unable to swallow safely: glucagon or IV dextrose per protocol",
+      "Check vital signs and cause (missed meal, wrong dose, kidney injury, alcohol)",
+      "Send potassium, creatinine, and ketones if unwell"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Treating hypoglycemia in an adult on insulin",
+      "cite": [
+       2,
+       16
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Glucose below 70 mg/dL"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Awake and able to swallow?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Severe low",
+        "items": [
+         "Glucagon 1 mg IM/SC or 3 mg nasal",
+         "Or IV dextrose per protocol",
+         "Call for help"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "15–20 g fast carbohydrate",
+        "items": [
+         "Tablets, juice, glucose gel"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Recheck in 15 minutes",
+        "items": [
+         "Still below 70: repeat"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Above 70",
+        "items": [
+         "Meal or snack",
+         "Find the cause"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 3,
+        "k": "test",
+        "t": "After recovery",
+        "items": [
+         "Observe for relapse",
+         "Long-acting insulin: infusion and checks"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "Recovered"
+       ],
+       [
+        "c",
+        "g"
+       ]
+      ],
+      "caption": "Doses of glucagon and dextrose follow the label and local protocol; pediatric doses differ."
+     }
+    },
+    {
+     "h": "Immediate treatment"
+    },
+    {
+     "ul": [
+      "**Conscious patient:** 15–20 g fast carbohydrate, recheck in 15 minutes {2}",
+      "**Severe low, no IV:** glucagon per label (injection 1 mg for adults; nasal 3 mg)",
+      "**Severe low, IV access:** dextrose per protocol (commonly 25 g of 50% dextrose), then recheck",
+      "**Persistent lows:** dextrose infusion with frequent glucose checks; watch potassium",
+      "**After the event:** reduce the dose 10–20% if no clear cause"
+     ]
+    },
+    {
+     "h": "ICU and overdose"
+    },
+    {
+     "ul": [
+      "**Sulfonylurea or long-acting insulin overdose:** prolonged lows; infusion of dextrose, hourly glucose, admit",
+      "**Large overdose:** call the poison center and endocrinology early",
+      "**DKA:** check potassium first, then IV insulin infusion per protocol; see [[diabetic ketoacidosis|diabetic ketoacidosis]]",
+      "**IV insulin dose checks:** concentration, units/mL, and the mL/h rate; second pharmacist check"
+     ]
+    },
+    {
+     "h": "Who to call"
+    },
+    {
+     "ul": [
+      "Endocrinology for recurrent or severe lows",
+      "Poison center for overdose",
+      "Diabetes educator for technique, pump or CGM problems"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "**U-500 insulin:** use the dedicated U-500 pen or syringe; never dilute or convert units on the order; confirm the order states the concentration",
+      "**Basal held** in type 1 → DKA within hours",
+      "**Sliding scale alone** with NPO patient → rebound hyperglycemia then DKA",
+      "**Hypoglycemia in kidney injury** after a dose that was safe last week",
+      "**Mixing up rapid and long-acting pens** (similar looks): double-check names"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "On insulin infusions, check glucose hourly and watch potassium. If you cannot confirm the units/mL on the bag, stop and ask before running it."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key trials and guideline recommendations",
+   "blocks": [
+    {
+     "h": "Key trials",
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**DCCT:** intensive insulin lowered microvascular complications in type 1 diabetes, with more severe hypoglycemia {9}",
+      "**Treat-to-Target:** glargine and NPH reached similar A1c with weekly titration; glargine caused less nocturnal hypoglycemia {8}",
+      "**ORIGIN:** basal glargine titrated to a low fasting target had no excess or benefit for cardiovascular events; more hypoglycemia and weight gain {10}",
+      "**DEVOTE:** degludec was non-inferior for major cardiovascular events and had less severe hypoglycemia than glargine U100 in high-risk type 2 diabetes {11}",
+      "**SWITCH 1 and 2:** degludec caused less nocturnal hypoglycemia than glargine U100 in type 1 and less overall and nocturnal hypoglycemia in type 2 {12, 13}",
+      "**RABBIT 2:** basal-bolus insulin gave better inpatient control than sliding scale alone in type 2 diabetes {14}",
+      "**DIAMOND:** CGM improved A1c in adults on multiple daily injections {15}"
+     ],
+     "lv": [
+      "cons",
+      "board"
+     ]
+    },
+    {
+     "h": "Guideline recommendations",
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "table": {
+      "title": "Selected recommendations",
+      "cols": [
+       "Recommendation",
+       "Source"
+      ],
+      "rows": [
+       {
+        "label": "Starting basal",
+        "cells": [
+         "10 units/day or 0.1–0.2 units/kg/day",
+         "ADA 2025 {1}"
+        ]
+       },
+       {
+        "label": "Basal titration",
+        "cells": [
+         "2 units every 3 days to fasting target",
+         "ADA 2025 {1}"
+        ]
+       },
+       {
+        "label": "Prandial start",
+        "cells": [
+         "4 units or 10% of basal at the largest meal",
+         "ADA 2025 {1}"
+        ]
+       },
+       {
+        "label": "After a low",
+        "cells": [
+         "Cut dose 10–20% if no clear reason",
+         "ADA 2025 {1}"
+        ]
+       },
+       {
+        "label": "Hospital target",
+        "cells": [
+         "140–180 mg/dL; basal plus prandial plus correction",
+         "ADA 2025 {3}"
+        ]
+       },
+       {
+        "label": "CGM",
+        "cells": [
+         "Offer to adults on multiple daily injections or pumps",
+         "ADA 2025 {4}"
+        ]
+       }
+      ],
+      "label": "Topic"
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Basal analog vs NPH:** small benefit in lows, higher cost; guideline stance is individualized {1, 8}",
+      "**Insulin vs GLP-1 RA first:** guidelines favor GLP-1 RA before insulin where possible {1, 5}",
+      "**Correction formulas:** the 500 and 1800 rules are estimates, not trial-proven rules {6}",
+      "**Weekly insulins:** safety and hypoglycemia data are still maturing; follow local approvals"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Start basal insulin in type 2",
+        "10 units/day or 0.1–0.2 units/kg/day; raise 2 units every 3 days"
+       ],
+       [
+        "Low glucose without clear cause",
+        "Cut the dose 10–20%"
+       ],
+       [
+        "Basal above 0.5 units/kg/day",
+        "Overbasalization: add another agent, do not push basal"
+       ],
+       [
+        "Add prandial insulin",
+        "4 units or 10% of basal at the largest meal"
+       ],
+       [
+        "Type 1, never",
+        "Stop basal insulin; DKA follows"
+       ],
+       [
+        "Insulin to carb ratio",
+        "500 ÷ TDD"
+       ],
+       [
+        "Sensitivity factor (rapid analog)",
+        "1800 ÷ TDD"
+       ],
+       [
+        "Hypoglycemia level 2",
+        "Below 54 mg/dL"
+       ],
+       [
+        "Conscious low",
+        "15–20 g fast carb, recheck in 15 minutes"
+       ],
+       [
+        "Unconscious low",
+        "Glucagon or IV dextrose per protocol"
+       ],
+       [
+        "Concentrated insulin U-500",
+        "Dedicated pen or syringe; never convert units"
+       ],
+       [
+        "Inpatient glucose goal",
+        "140–180 mg/dL; avoid sliding scale alone"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**NAPLEX/SPLE:** basal for fasting, prandial for post-meal; titrate basal by fasting data {1}",
+      "**Time in range** goal is more than 70% at 70–180 mg/dL {7}",
+      "**Hypoglycemia level 3** is defined by the need for help, not by a glucose number {16}",
+      "**DEVOTE and SWITCH:** degludec has fewer severe and nocturnal lows than glargine U100 {11, 12, 13}",
+      "**RABBIT 2:** basal-bolus beats sliding scale in hospital {14}",
+      "**Pregnancy:** insulin is the first-line drug {17}",
+      "**Beta-blockers** mask adrenergic warning signs of lows",
+      "**Never share insulin pens**; one patient per pen"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 58-year-old with type 2 diabetes takes metformin and glargine 36 units at bedtime. A1c is 8.9%, fasting glucose 110 mg/dL, bedtime glucose 260 mg/dL, and the basal dose is 0.52 units/kg/day. What is the best recommendation?",
+      "options": [
+       "Increase glargine by 2 units every 3 days",
+       "Add a GLP-1 receptor agonist or prandial insulin and stop raising basal",
+       "Switch glargine to NPH twice daily",
+       "Stop insulin and restart glimepiride",
+       "Add regular insulin sliding scale only"
+      ],
+      "a": 1,
+      "why": "A large bedtime-to-morning drop and a basal dose above 0.5 units/kg/day are overbasalization signals. Fasting glucose is already at goal, so the high A1c comes from daytime glucose. Add a GLP-1 RA or prandial insulin instead of more basal.",
+      "cite": [
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 34-year-old with type 1 diabetes has a total daily dose of 50 units. Using the 1800 rule, what is the correction factor for rapid-acting insulin?",
+      "options": [
+       "18 mg/dL per unit",
+       "36 mg/dL per unit",
+       "50 mg/dL per unit",
+       "100 mg/dL per unit",
+       "9 mg/dL per unit"
+      ],
+      "a": 1,
+      "why": "1800 divided by 50 equals 36 mg/dL per unit. Rules of thumb give a starting estimate; adjust from glucose data.",
+      "cite": [
+       6
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A nurse asks about a patient on NPH insulin who was just found with glucose 42 mg/dL, now awake and able to swallow. What is the best next step?",
+      "options": [
+       "Give 15–20 g fast-acting carbohydrate and recheck in 15 minutes",
+       "Give glucagon 1 mg intramuscularly",
+       "Give a protein snack only",
+       "Give half the next rapid-acting dose",
+       "Wait and recheck in 1 hour"
+      ],
+      "a": 0,
+      "why": "A conscious patient who can swallow is treated with fast-acting carbohydrate, then glucose is rechecked in 15 minutes. Glucagon is for those who cannot take food safely.",
+      "cite": [
+       2
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "An order reads 'U-500 insulin 50 units before meals.' The hospital stocks only U-100 syringes. What should the pharmacist do?",
+      "options": [
+       "Dispense with a U-100 syringe and tell the nurse to give 10 units",
+       "Clarify the order and supply the dedicated U-500 pen or syringe with a clear unit statement",
+       "Dilute U-500 to U-100 on the ward",
+       "Convert to 250 units of U-100",
+       "Use an insulin pump for the patient"
+      ],
+      "a": 1,
+      "why": "U-500 errors come from confusion between volume and units. Use the manufacturer pen or U-500 syringe and a clear concentration on the order. Never convert or dilute at the bedside.",
+      "cite": [
+       1,
+       3
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient on basal-bolus insulin starts prednisone 40 mg each morning. Afternoon glucose is 300 mg/dL, fasting 100 mg/dL. Which change fits best?",
+      "options": [
+       "Increase the bedtime basal insulin only",
+       "Add NPH with the morning steroid dose and taper with the steroid",
+       "Stop all rapid-acting insulin",
+       "Switch to glargine U300",
+       "Add a sulfonylurea"
+      ],
+      "a": 1,
+      "why": "Steroids raise glucose in the afternoon. Morning NPH matches the steroid's glucose peak, and the dose should fall with the taper. More bedtime basal risks fasting lows.",
+      "cite": [
+       3
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 9. Pharmacologic approaches to glycemic treatment: Standards of Care in Diabetes—2025. *Diabetes Care*. 2025;48(Suppl 1).",
+   "doi": "10.2337/dc25-S009",
+   "title": "ADA Standards 2025: pharmacologic treatment",
+   "source": "Diabetes Care · 2025"
+  },
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 6. Glycemic goals and hypoglycemia: Standards of Care in Diabetes—2025. *Diabetes Care*. 2025;48(Suppl 1).",
+   "doi": "10.2337/dc25-S006",
+   "title": "ADA Standards 2025: glycemic goals and hypoglycemia",
+   "source": "Diabetes Care · 2025"
+  },
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 16. Diabetes care in the hospital: Standards of Care in Diabetes—2025. *Diabetes Care*. 2025;48(Suppl 1).",
+   "doi": "10.2337/dc25-S016",
+   "title": "ADA Standards 2025: hospital care",
+   "source": "Diabetes Care · 2025"
+  },
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 7. Diabetes technology: Standards of Care in Diabetes—2025. *Diabetes Care*. 2025;48(Suppl 1).",
+   "doi": "10.2337/dc25-S007",
+   "title": "ADA Standards 2025: diabetes technology",
+   "source": "Diabetes Care · 2025"
+  },
+  {
+   "text": "Davies MJ, Aroda VR, Collins BS, et al. Management of hyperglycemia in type 2 diabetes, 2022: a consensus report by the ADA and the EASD. *Diabetes Care*. 2022;45(11):2753–2786.",
+   "doi": "10.2337/dci22-0034",
+   "title": "ADA/EASD type 2 consensus 2022",
+   "source": "Diabetes Care · 2022"
+  },
+  {
+   "text": "Holt RIG, DeVries JH, Hess-Fischl A, et al. The management of type 1 diabetes in adults: a consensus report by the ADA and the EASD. *Diabetes Care*. 2021;44(11):2589–2625.",
+   "doi": "10.2337/dci21-0043",
+   "title": "ADA/EASD type 1 consensus 2021",
+   "source": "Diabetes Care · 2021"
+  },
+  {
+   "text": "Battelino T, Danne T, Bergenstal RM, et al. Clinical targets for continuous glucose monitoring data interpretation: recommendations from the International Consensus on Time in Range. *Diabetes Care*. 2019;42(8):1593–1603.",
+   "doi": "10.2337/dci19-0028",
+   "title": "International consensus on time in range",
+   "source": "Diabetes Care · 2019"
+  },
+  {
+   "text": "Riddle MC, Rosenstock J, Gerich J. The Treat-to-Target Trial: randomized addition of glargine or human NPH insulin to oral therapy of type 2 diabetic patients. *Diabetes Care*. 2003;26(11):3080–3086.",
+   "doi": "10.2337/diacare.26.11.3080",
+   "title": "Treat-to-Target trial",
+   "source": "Diabetes Care · 2003"
+  },
+  {
+   "text": "Diabetes Control and Complications Trial Research Group. The effect of intensive treatment of diabetes on the development and progression of long-term complications in insulin-dependent diabetes mellitus. *N Engl J Med*. 1993;329:977–986.",
+   "doi": "10.1056/NEJM199309303291401",
+   "title": "DCCT",
+   "source": "N Engl J Med · 1993"
+  },
+  {
+   "text": "ORIGIN Trial Investigators. Basal insulin and cardiovascular and other outcomes in dysglycemia. *N Engl J Med*. 2012;367:319–328.",
+   "doi": "10.1056/NEJMoa1203858",
+   "title": "ORIGIN",
+   "source": "N Engl J Med · 2012"
+  },
+  {
+   "text": "Marso SP, McGuire DK, Zinman B, et al. Efficacy and safety of degludec versus glargine in type 2 diabetes (DEVOTE). *N Engl J Med*. 2017;377:723–732.",
+   "doi": "10.1056/NEJMoa1615692",
+   "title": "DEVOTE",
+   "source": "N Engl J Med · 2017"
+  },
+  {
+   "text": "Lane W, Bailey TS, Gerety G, et al. Effect of insulin degludec vs insulin glargine U100 on hypoglycemia in patients with type 1 diabetes: the SWITCH 1 randomized clinical trial. *JAMA*. 2017;318(1):33–44.",
+   "doi": "10.1001/jama.2017.7115",
+   "title": "SWITCH 1",
+   "source": "JAMA · 2017"
+  },
+  {
+   "text": "Wysham C, Bhargava A, Chaykin L, et al. Effect of insulin degludec vs insulin glargine U100 on hypoglycemia in patients with type 2 diabetes: the SWITCH 2 randomized clinical trial. *JAMA*. 2017;318(1):45–56.",
+   "doi": "10.1001/jama.2017.7117",
+   "title": "SWITCH 2",
+   "source": "JAMA · 2017"
+  },
+  {
+   "text": "Umpierrez GE, Smiley D, Zisman A, et al. Randomized study of basal-bolus insulin therapy in the inpatient management of patients with type 2 diabetes (RABBIT 2 trial). *Diabetes Care*. 2007;30(9):2181–2186.",
+   "doi": "10.2337/dc07-0295",
+   "title": "RABBIT 2",
+   "source": "Diabetes Care · 2007"
+  },
+  {
+   "text": "Beck RW, Riddlesworth T, Ruedy K, et al. Effect of continuous glucose monitoring on glycemic control in adults with type 1 diabetes using insulin injections: the DIAMOND randomized clinical trial. *JAMA*. 2017;317(4):371–378.",
+   "doi": "10.1001/jama.2016.19975",
+   "title": "DIAMOND CGM trial",
+   "source": "JAMA · 2017"
+  },
+  {
+   "text": "International Hypoglycaemia Study Group. Glucose concentrations of less than 3.0 mmol/L (54 mg/dL) should be reported in clinical trials: a joint position statement of the ADA and the EASD. *Diabetes Care*. 2017;40(1):155–157.",
+   "doi": "10.2337/dc16-2215",
+   "title": "Hypoglycemia levels position statement",
+   "source": "Diabetes Care · 2017"
+  },
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 15. Management of diabetes in pregnancy: Standards of Care in Diabetes—2025. *Diabetes Care*. 2025;48(Suppl 1).",
+   "doi": "10.2337/dc25-S015",
+   "title": "ADA Standards 2025: pregnancy",
+   "source": "Diabetes Care · 2025"
+  },
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 13. Older adults: Standards of Care in Diabetes—2025. *Diabetes Care*. 2025;48(Suppl 1).",
+   "doi": "10.2337/dc25-S013",
+   "title": "ADA Standards 2025: older adults",
+   "source": "Diabetes Care · 2025"
+  }
+ ],
+ "glossary": {
+  "basal insulin": [
+   "Basal insulin",
+   "Long- or intermediate-acting insulin that covers glucose between meals and overnight.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "prandial insulin": [
+   "Prandial insulin",
+   "Rapid-acting insulin taken with meals to cover the glucose rise from food.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "correction dose": [
+   "Correction dose",
+   "Extra rapid-acting insulin given to bring a high glucose back toward target.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "insulin to carbohydrate ratio": [
+   "Insulin to carbohydrate ratio",
+   "Grams of carbohydrate covered by 1 unit of rapid-acting insulin.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "insulin sensitivity factor": [
+   "Insulin sensitivity factor",
+   "Fall in glucose (mg/dL) expected from 1 unit of rapid-acting insulin; also called correction factor.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "overbasalization": [
+   "Overbasalization",
+   "Pushing basal insulin past about 0.5 units/kg/day with poor payoff and rising hypoglycemia risk.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "hypoglycemia": [
+   "Hypoglycemia",
+   "Low blood glucose; level 1 is below 70 mg/dL, level 2 below 54 mg/dL, level 3 is a severe event needing help.",
+   "Internal medicine › Endocrinology"
+  ],
+  "time in range": [
+   "Time in range",
+   "Share of CGM readings between 70 and 180 mg/dL; the main CGM target.",
+   "Internal medicine › Endocrinology"
+  ],
+  "continuous glucose monitoring": [
+   "Continuous glucose monitoring",
+   "Sensor worn on the body that reads interstitial glucose every few minutes.",
+   "Internal medicine › Endocrinology"
+  ],
+  "type 2 diabetes": [
+   "Type 2 diabetes",
+   "Diabetes from insulin resistance and relative insulin deficiency.",
+   "Internal medicine › Endocrinology"
+  ],
+  "type 1 diabetes": [
+   "Type 1 diabetes",
+   "Autoimmune destruction of beta cells with absolute insulin deficiency.",
+   "Internal medicine › Endocrinology"
+  ],
+  "diabetic ketoacidosis": [
+   "Diabetic ketoacidosis",
+   "Insulin deficiency with ketosis and acidosis; treated with IV insulin infusion per protocol.",
+   "Internal medicine › Endocrinology"
+  ],
+  "glucagon": [
+   "Glucagon",
+   "Hormone and rescue drug that raises glucose by liver glycogen breakdown.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "nph insulin": [
+   "NPH insulin",
+   "Intermediate-acting suspension insulin with a peak; cloudy, must be resuspended.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "glp-1 receptor agonist": [
+   "GLP-1 receptor agonist",
+   "Incretin drug that lowers glucose and weight; often preferred before or with insulin in type 2 diabetes.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "lipohypertrophy": [
+   "Lipohypertrophy",
+   "Fatty lumps from repeated injections at one site; absorption becomes erratic.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "insulin pump": [
+   "Insulin pump",
+   "Device giving continuous rapid-acting insulin plus boluses through a subcutaneous cannula.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

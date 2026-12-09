@@ -1,0 +1,1233 @@
+{
+ "title": "Statistical analysis of data",
+ "category": [
+  "Biostatistics and epidemiology",
+  "Interpreting medical evidence"
+ ],
+ "updated": "2026-12-08",
+ "aliases": [
+  "biostatistics",
+  "statistics",
+  "p-value",
+  "confidence interval",
+  "t-test",
+  "chi-square",
+  "regression",
+  "survival analysis"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Statistical analysis turns data into evidence. ==Describe== the data (type, center, spread), ==estimate== an effect with a confidence interval, and ==test== a hypothesis, while checking that the method fits the data. {3, 4}"
+    },
+    {
+     "p": "The choice of method depends on the outcome type (continuous, binary, time-to-event), the number of groups, whether groups are paired, and whether the data are roughly normal. {3}"
+    },
+    {
+     "p": "A p-value says how surprising the data would be if there were no effect. It is not the probability that the hypothesis is true, and it says nothing about the size or importance of the effect. Always report the effect size with its confidence interval. {1, 2, 13}"
+    },
+    {
+     "p": "Common traps: multiple testing, small samples with low power, overfitting, missing data and mistaking correlation for causation. Good analysis is planned before the data are seen. {5, 7, 12, 18}"
+    },
+    {
+     "mindmap": {
+      "root": "Statistical analysis",
+      "nodes": [
+       {
+        "t": "Data types",
+        "s": "definitions",
+        "c": [
+         "Categorical, continuous",
+         "Time-to-event"
+        ]
+       },
+       {
+        "t": "Describing data",
+        "s": "describing",
+        "c": [
+         "Mean, median, SD, IQR",
+         "Normal and skewed"
+        ]
+       },
+       {
+        "t": "Inference",
+        "s": "inference",
+        "c": [
+         "CI, p-value, errors",
+         "Power, sample size"
+        ]
+       },
+       {
+        "t": "Choosing a test",
+        "s": "tests",
+        "c": [
+         "t-test, chi-square",
+         "Non-parametric tests"
+        ]
+       },
+       {
+        "t": "Regression",
+        "s": "regression",
+        "c": [
+         "Linear, logistic, Cox",
+         "Confounding"
+        ]
+       },
+       {
+        "t": "Survival analysis",
+        "s": "survival",
+        "c": [
+         "Kaplan-Meier, log-rank",
+         "Hazard ratio"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Multiplicity, missing data",
+         "Overfitting, p-hacking"
+        ]
+       },
+       {
+        "t": "Clinical use",
+        "s": "clinical",
+        "c": [
+         "Read results critically",
+         "Effect size matters"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Data types and basic concepts",
+   "blocks": [
+    {
+     "ul": [
+      "**Data types**",
+      [
+       "**Nominal:** categories without order (blood group)",
+       "**Ordinal:** ordered categories (cancer stage, pain scale)",
+       "**Interval or ratio (continuous):** numbers with meaningful differences (blood pressure, age)",
+       "**Binary:** two categories (dead or alive)",
+       "**Time-to-event:** time until an event, with censoring"
+      ],
+      "**Population and sample**",
+      [
+       "Parameter describes the population; statistic describes the sample",
+       "Random sampling allows inference to the population"
+      ],
+      "**Paired vs independent data**",
+      [
+       "Paired: the same person twice, or matched pairs",
+       "Independent: different people in each group"
+      ],
+      "**Hypotheses**",
+      [
+       "Null hypothesis (H0): no difference or no effect",
+       "Alternative hypothesis (H1): a difference exists"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Pick the test from three questions: what is the outcome type, how many groups, and are they paired?"
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "describing",
+   "title": "Describing data",
+   "blocks": [
+    {
+     "h": "Center and spread {3, 4}"
+    },
+    {
+     "table": {
+      "label": "Measure",
+      "cols": [
+       "Use",
+       "Remarks"
+      ],
+      "rows": [
+       {
+        "label": "Mean",
+        "cells": [
+         "Symmetric continuous data",
+         "Sensitive to outliers"
+        ]
+       },
+       {
+        "label": "Median",
+        "cells": [
+         "Skewed data",
+         "Robust to outliers; 50th percentile"
+        ]
+       },
+       {
+        "label": "Mode",
+        "cells": [
+         "Most frequent value",
+         "Categorical data"
+        ]
+       },
+       {
+        "label": "Standard deviation (SD)",
+        "cells": [
+         "Spread of individual values around the mean",
+         "Describes the data"
+        ]
+       },
+       {
+        "label": "[[Standard error|standard error]] (SE)",
+        "cells": [
+         "Precision of the estimate of the mean: SD / square root of n",
+         "Describes the estimate"
+        ]
+       },
+       {
+        "label": "Interquartile range (IQR)",
+        "cells": [
+         "Skewed data; 25th to 75th percentile",
+         "Pair with the median"
+        ]
+       },
+       {
+        "label": "Range",
+        "cells": [
+         "Minimum to maximum",
+         "Sensitive to outliers"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "h": "Distributions"
+    },
+    {
+     "ul": [
+      "**Normal (Gaussian):** symmetric bell shape; mean = median = mode",
+      "About 68% of values lie within 1 SD, 95% within 2 SD and 99.7% within 3 SD of the mean",
+      "**Positive (right) skew:** long tail to the right; mean > median (for example length of stay, income)",
+      "**Negative (left) skew:** mean < median",
+      "**Z-score:** (value - mean) / SD; the number of SDs from the mean",
+      "The central limit theorem: sample means are approximately normal for large n, even if the data are not"
+     ]
+    },
+    {
+     "ul": [
+      "**Worked example**",
+      [
+       "Mean systolic pressure 120 mm Hg, SD 15, n = 100",
+       "SE = 15 / 10 = 1.5",
+       "95% CI = 120 ± 1.96 × 1.5 = 117.1 to 122.9",
+       "About 95% of individuals lie within 120 ± 2 × 15 (90 to 150)",
+       "A patient with 150 mm Hg has a z-score of 2"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "SD describes how much people vary; SE describes how precisely the mean is known. Papers that show SE in the table of baseline characteristics make the groups look more alike than they are. {4}"
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inference",
+   "title": "Inference: CI, p-value and power",
+   "blocks": [
+    {
+     "h": "Confidence intervals and p-values {1, 2, 13}"
+    },
+    {
+     "ul": [
+      "**95% [[confidence interval|confidence interval]]:** range of values compatible with the data; if the study were repeated many times, 95% of such intervals would contain the true value",
+      "A ratio (RR, OR, HR) whose CI includes 1 is not statistically significant at 5%; a difference whose CI includes 0 is not significant",
+      "**[[p-value|p-value]]:** probability of results at least this extreme if H0 were true",
+      "p < 0.05 is a convention, not a law",
+      "A p-value does not measure effect size, importance or the probability that H0 is true {1}",
+      "A large sample can make a trivial effect significant; a small sample can miss a real one {13}"
+     ]
+    },
+    {
+     "h": "Errors and power"
+    },
+    {
+     "table": {
+      "label": "Truth",
+      "cols": [
+       "Test says significant",
+       "Test says not significant"
+      ],
+      "rows": [
+       {
+        "label": "H0 true (no effect)",
+        "cells": [
+         "[[Type I error|type i error]] (alpha, false positive), usually 0.05",
+         "Correct"
+        ]
+       },
+       {
+        "label": "H1 true (real effect)",
+        "cells": [
+         "Correct",
+         "[[Type II error|type ii error]] (beta, false negative)"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**[[Power|power]] = 1 - beta:** chance of detecting a real effect; usually 80 to 90% {14}",
+      "**Sample size rises with:**",
+      [
+       "Smaller expected effect",
+       "More variable data (larger SD)",
+       "Lower alpha",
+       "Higher power"
+      ],
+      "Underpowered studies have a low chance of finding a true effect and overestimate the effects they do find {18}",
+      "**Non-significant does not mean no effect:** look at the CI for effects that cannot be excluded {1, 2}"
+     ]
+    },
+    {
+     "ul": [
+      "**One-sided vs two-sided tests:** two-sided is the default",
+      "**Statistical vs clinical significance:** the minimal clinically important difference decides importance {13}"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A trial reports a mean reduction in blood pressure of 1.5 mm Hg (95% CI 0.4 to 2.6; p = 0.008) with 20,000 patients. How should it be interpreted?",
+      "options": [
+       "Statistically significant, but the effect is small and may not be clinically important",
+       "Not statistically significant",
+       "The probability that the drug works is 99.2%",
+       "The result is clinically important because p is small",
+       "Power is too low to interpret"
+      ],
+      "a": 0,
+      "why": "A small p-value with a large sample can reflect a tiny effect. Judge the effect size and its clinical relevance, not the p-value alone. A p-value is not the probability that the hypothesis is true.",
+      "cite": [
+       1,
+       2,
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "title": "Choosing a test",
+   "blocks": [
+    {
+     "h": "Choosing a test {3}"
+    },
+    {
+     "table": {
+      "label": "Comparison",
+      "cols": [
+       "Parametric (roughly normal data)",
+       "Non-parametric"
+      ],
+      "rows": [
+       {
+        "group": "Continuous outcome"
+       },
+       {
+        "label": "Two independent groups",
+        "cells": [
+         "Unpaired (Student) [[t-test|t-test]]",
+         "[[Mann-Whitney|mann-whitney u test]] U (Wilcoxon rank-sum)"
+        ]
+       },
+       {
+        "label": "Two paired measurements",
+        "cells": [
+         "Paired t-test",
+         "Wilcoxon signed-rank"
+        ]
+       },
+       {
+        "label": "Three or more groups",
+        "cells": [
+         "One-way [[ANOVA|anova]]",
+         "Kruskal-Wallis"
+        ]
+       },
+       {
+        "label": "Repeated measures",
+        "cells": [
+         "Repeated-measures ANOVA or mixed model",
+         "Friedman test"
+        ]
+       },
+       {
+        "label": "Two continuous variables",
+        "cells": [
+         "Pearson correlation",
+         "Spearman correlation"
+        ]
+       },
+       {
+        "group": "Categorical outcome"
+       },
+       {
+        "label": "Two or more independent proportions",
+        "cells": [
+         "[[Chi-square test|chi-square test]]",
+         "Fisher exact test if counts are small"
+        ]
+       },
+       {
+        "label": "Paired binary data",
+        "cells": [
+         "McNemar test",
+         "Exact McNemar"
+        ]
+       },
+       {
+        "label": "Trend across ordered groups",
+        "cells": [
+         "Cochran-Armitage trend test",
+         "Chi-square test for trend"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Chi-square:** expected counts should be at least 5 in most cells; use Fisher exact if not",
+      "**ANOVA** tests whether any group mean differs; follow with adjusted post hoc comparisons {5}",
+      "**Non-parametric tests** need fewer assumptions and are safer with small, skewed or ordinal data, at some loss of power {3}",
+      "**Correlation:** measures association, not agreement or causation {17}",
+      "**Agreement between methods:** Bland-Altman plot, not correlation {15}",
+      "**Test-retest and inter-rater reliability:** intraclass correlation (continuous) or kappa (categorical)"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Choosing a statistical test",
+      "cite": [
+       3
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "What is the outcome?"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 1,
+        "t": "Continuous",
+        "items": [
+         "Roughly normal?"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 2,
+        "t": "Categorical",
+        "items": [
+         "Counts or proportions"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 3,
+        "t": "Time to event",
+        "items": [
+         "Censoring present"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 1,
+        "k": "test",
+        "t": "Two groups: t-test",
+        "items": [
+         "Paired or unpaired",
+         "Non-normal: Mann-Whitney"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Chi-square or Fisher",
+        "items": [
+         "Paired: McNemar"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 3,
+        "k": "test",
+        "t": "Kaplan-Meier, log-rank",
+        "items": [
+         "Cox model for adjustment"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "More than two groups",
+        "items": [
+         "ANOVA or Kruskal-Wallis",
+         "Adjusted post hoc tests"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Adjust for covariates",
+        "items": [
+         "Logistic regression",
+         "Odds ratio"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "a",
+        "c"
+       ],
+       [
+        "a",
+        "d"
+       ],
+       [
+        "b",
+        "e"
+       ],
+       [
+        "c",
+        "f"
+       ],
+       [
+        "d",
+        "g"
+       ],
+       [
+        "e",
+        "h"
+       ],
+       [
+        "f",
+        "i"
+       ]
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which test compares the mean blood pressure before and after treatment in the same 30 patients, assuming approximately normal differences?",
+      "options": [
+       "Paired t-test",
+       "Unpaired t-test",
+       "Chi-square test",
+       "Mann-Whitney U",
+       "One-way ANOVA"
+      ],
+      "a": 0,
+      "why": "The same patients measured twice are paired data, so the paired t-test is used. An unpaired test ignores the pairing and loses power.",
+      "cite": [
+       3
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Which test is most appropriate to compare the proportion with a complication (5 of 20 vs 1 of 20) between two groups?",
+      "options": [
+       "Fisher exact test",
+       "Paired t-test",
+       "Pearson correlation",
+       "Log-rank test",
+       "Wilcoxon signed-rank test"
+      ],
+      "a": 0,
+      "why": "With small expected counts (fewer than 5 per cell), the chi-square approximation is unreliable; Fisher exact test is preferred.",
+      "cite": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "regression",
+   "title": "Regression and adjustment",
+   "blocks": [
+    {
+     "h": "Regression models {12, 17}"
+    },
+    {
+     "table": {
+      "label": "Outcome",
+      "cols": [
+       "Model",
+       "Effect measure"
+      ],
+      "rows": [
+       {
+        "label": "Continuous",
+        "cells": [
+         "Linear regression",
+         "Mean difference per unit of predictor"
+        ]
+       },
+       {
+        "label": "Binary",
+        "cells": [
+         "Logistic regression",
+         "Odds ratio"
+        ]
+       },
+       {
+        "label": "Time to event",
+        "cells": [
+         "Cox proportional hazards",
+         "Hazard ratio {11}"
+        ]
+       },
+       {
+        "label": "Count or rate",
+        "cells": [
+         "Poisson or negative binomial",
+         "Rate ratio"
+        ]
+       },
+       {
+        "label": "Repeated or clustered",
+        "cells": [
+         "Mixed-effects or GEE",
+         "Depends on the model"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Purposes:** adjust for confounders, estimate independent effects, and predict outcomes",
+      "**Assumptions to check:** linearity, independence, constant variance, proportional hazards, no severe collinearity",
+      "**[[Overfitting|overfitting]]:** too many predictors for the number of events; a rule of thumb is about 10 events per variable, which is a minimum and not a guarantee {12, 16}",
+      "**Confounding:** a third factor associated with both exposure and outcome; handle by design (randomization, matching) or analysis (adjustment)",
+      "**Interaction:** the effect of one factor differs by another; test it, do not just split subgroups",
+      "**Prediction models:** report discrimination (AUC), calibration and external validation, following TRIPOD {16}"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Choosing a regression model",
+      "cite": [
+       11,
+       12
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Adjusting for covariates"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 1,
+        "t": "Outcome continuous",
+        "k": "q"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 2,
+        "t": "Outcome binary",
+        "k": "q"
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 3,
+        "t": "Time to event",
+        "k": "q"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 1,
+        "k": "test",
+        "t": "Linear regression",
+        "items": [
+         "Mean difference"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Logistic regression",
+        "items": [
+         "Odds ratio"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 3,
+        "k": "test",
+        "t": "Cox regression",
+        "items": [
+         "Hazard ratio",
+         "Check proportional hazards"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "a",
+        "c"
+       ],
+       [
+        "a",
+        "d"
+       ],
+       [
+        "b",
+        "e"
+       ],
+       [
+        "c",
+        "f"
+       ],
+       [
+        "d",
+        "g"
+       ]
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "survival",
+   "title": "Survival analysis and missing data",
+   "blocks": [
+    {
+     "h": "Survival analysis {9, 10, 11}"
+    },
+    {
+     "ul": [
+      "**Time-to-event data** have censoring: some patients have not had the event by the end of follow-up or are lost",
+      "**[[Kaplan-Meier curve|kaplan-meier]]:** estimates the survival probability over time, accounting for censoring {9}",
+      "**Median survival:** time at which the curve crosses 50%",
+      "**Log-rank test:** compares survival curves between groups; assumes proportional hazards {10}",
+      "**[[Hazard ratio (HR)|hazard ratio]]:** ratio of event rates at any moment; assumes proportional hazards. It is not a ratio of survival times {11}",
+      "**Restricted mean survival time:** useful when hazards are not proportional",
+      "**Competing risks:** death from another cause prevents the event; use cumulative incidence"
+     ]
+    },
+    {
+     "ul": [
+      "**[[Intention-to-treat (ITT)|intention-to-treat]]:** analyze as randomized; preserves the benefit of randomization",
+      "**Per-protocol:** only those who adhered; at risk of selection bias",
+      "**Missing data** {7, 8}",
+      [
+       "MCAR: missing completely at random",
+       "MAR: missing depends on observed data",
+       "MNAR: missing depends on the unobserved value",
+       "Complete-case analysis can be biased and loses power",
+       "Multiple imputation is preferred when data are MAR; sensitivity analyses address MNAR"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "The hazard ratio is an average over follow-up and is not a causal ratio of risks when the hazards change; curves that cross call for other measures such as restricted mean survival time. {11}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls and reporting",
+   "blocks": [
+    {
+     "h": "Multiple testing {5, 6}"
+    },
+    {
+     "ul": [
+      "With 20 independent tests at alpha 0.05, one false positive is expected",
+      "**[[Bonferroni|bonferroni correction]]:** use alpha divided by the number of tests; conservative {5}",
+      "**Holm:** stepwise, more powerful than Bonferroni",
+      "**False discovery rate (Benjamini-Hochberg):** controls the proportion of false positives among discoveries; used for genomics {6}",
+      "Pre-specify primary outcomes; label exploratory analyses",
+      "**Subgroup analyses:** test the interaction; treat as hypothesis-generating"
+     ]
+    },
+    {
+     "h": "Other pitfalls"
+    },
+    {
+     "ul": [
+      "**P-hacking:** trying analyses until p < 0.05",
+      "**Data dredging and HARKing:** hypothesizing after the results are known",
+      "**Dichotomizing continuous variables:** loses information",
+      "**Regression to the mean:** extreme values drift towards the average on repeat",
+      "**Ecological fallacy:** group-level association misapplied to individuals",
+      "**Post hoc power:** not informative; use the CI",
+      "**Publication bias and false discoveries:** many published findings are false when power is low and bias is present {18}",
+      "**Correlation is not causation** {17}"
+     ]
+    },
+    {
+     "h": "Reporting and appraising {1, 2, 13}"
+    },
+    {
+     "ul": [
+      "Report effect size, CI and p-value, and the analysis plan",
+      "State the primary outcome and the handling of missing data",
+      "Report absolute effects and the NNT with the relative effect",
+      "Look for confidence intervals that exclude clinically important effects",
+      "Check model assumptions and validation"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "In a study with 20 outcomes tested at alpha 0.05 without adjustment, one result has p = 0.03. What is the best interpretation?",
+      "options": [
+       "Probably a false positive among multiple tests; treat as hypothesis-generating",
+       "Definitive evidence of benefit",
+       "Evidence that the null hypothesis has a 3% chance of being true",
+       "Proof that power was adequate",
+       "The result must be replicated before any analysis"
+      ],
+      "a": 0,
+      "why": "With many unadjusted tests, one nominally significant result is expected by chance. Apply a multiplicity correction and view the finding as exploratory.",
+      "cite": [
+       5,
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical relevance",
+   "blocks": [
+    {
+     "ul": [
+      "**At the bedside and in journal club**",
+      [
+       "Ask: what was the outcome, the effect size and the CI?",
+       "Is the effect clinically important?",
+       "Was the study powered for this outcome?",
+       "Were multiplicity and missing data handled?",
+       "Are the patients like mine?"
+      ],
+      "**Diagnostic and screening tests**",
+      [
+       "Sensitivity, specificity, predictive values and likelihood ratios depend on prevalence (see [[interpreting medical evidence|interpreting medical evidence]])",
+       "ROC curve and AUC summarize discrimination, not clinical utility"
+      ],
+      "**Laboratory and quality work**",
+      [
+       "Reference ranges often use the central 95% of a healthy population: 5% of healthy people are outside by definition",
+       "Bland-Altman for method comparison {15}"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Whenever a result seems too good, look at the sample size and the confidence interval before the p-value."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "When a headline result might change care at 3 am, check the absolute effect, the CI and the population before acting; a relative risk alone is not enough."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "ul": [
+      "**Intern checklist for a new result**",
+      [
+       "Is the unit right (mean, median, percent)?",
+       "Is the CI wide?",
+       "Is the sample size small?"
+      ]
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Mean = median = mode",
+        "Normal distribution"
+       ],
+       [
+        "Mean greater than median",
+        "Positive (right) skew"
+       ],
+       [
+        "Within 2 SD of the mean",
+        "About 95% of values"
+       ],
+       [
+        "Precision of the sample mean",
+        "Standard error: SD / square root of n"
+       ],
+       [
+        "Two independent groups, normal data",
+        "Unpaired t-test"
+       ],
+       [
+        "Before and after in the same patients",
+        "Paired t-test"
+       ],
+       [
+        "Three or more means",
+        "ANOVA"
+       ],
+       [
+        "Categorical data, small counts",
+        "Fisher exact test"
+       ],
+       [
+        "Skewed data, two groups",
+        "Mann-Whitney U"
+       ],
+       [
+        "Time to event with censoring",
+        "Kaplan-Meier, log-rank, Cox model"
+       ],
+       [
+        "Many outcomes tested",
+        "Bonferroni, Holm or false discovery rate"
+       ],
+       [
+        "Power = 1 - beta",
+        "Chance of finding a true effect; sample size depends on effect, variance, alpha"
+       ]
+      ],
+      "cite": [
+       1,
+       3,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^p-value: probability of data this extreme if H0 is true; not the probability that H0 is true.^^ {1, 2}",
+      "==Type I error = alpha (false positive); Type II error = beta (false negative); power = 1 - beta.== {14}",
+      "95% CI: a ratio interval that includes 1 is not significant {2}",
+      "SD describes the data; SE describes the estimate {4}",
+      "Choose tests by outcome type, number of groups and pairing {3}",
+      "Log-rank compares Kaplan-Meier curves; Cox gives hazard ratios {9, 10, 11}",
+      "Multiple testing inflates false positives: Bonferroni, FDR {5, 6}",
+      "Intention-to-treat preserves randomization; multiple imputation handles MAR data {7, 8}"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Increasing the sample size, with all else equal, will do which of the following?",
+      "options": [
+       "Increase the power and narrow the confidence interval",
+       "Reduce the type I error rate",
+       "Reduce the effect size",
+       "Make the null hypothesis false",
+       "Increase the standard deviation"
+      ],
+      "a": 0,
+      "why": "A larger sample gives more precise estimates (narrower CI, smaller SE) and higher power. Alpha is set by the investigator; the true effect and SD do not change.",
+      "cite": [
+       14
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Wasserstein RL, Lazar NA. The ASA statement on p-values: context, process, and purpose. *Am Stat*. 2016;70(2):129–133.",
+   "doi": "10.1080/00031305.2016.1154108",
+   "title": "ASA statement on p-values",
+   "source": "Am Stat · 2016"
+  },
+  {
+   "text": "Greenland S, Senn SJ, Rothman KJ, et al. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. *Eur J Epidemiol*. 2016;31(4):337–350.",
+   "doi": "10.1007/s10654-016-0149-3",
+   "title": "Guide to misinterpretations",
+   "source": "Eur J Epidemiol · 2016"
+  },
+  {
+   "text": "Altman DG, Bland JM. Parametric v non-parametric methods for data analysis. *BMJ*. 2009;338:a3167.",
+   "doi": "10.1136/bmj.a3167",
+   "title": "Parametric vs non-parametric methods",
+   "source": "BMJ · 2009"
+  },
+  {
+   "text": "Altman DG, Bland JM. Standard deviations and standard errors. *BMJ*. 2005;331(7521):903.",
+   "doi": "10.1136/bmj.331.7521.903",
+   "title": "Standard deviations and standard errors",
+   "source": "BMJ · 2005"
+  },
+  {
+   "text": "Bland JM, Altman DG. Multiple significance tests: the Bonferroni method. *BMJ*. 1995;310(6973):170.",
+   "doi": "10.1136/bmj.310.6973.170",
+   "title": "Bonferroni method",
+   "source": "BMJ · 1995"
+  },
+  {
+   "text": "Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. *J R Stat Soc Series B*. 1995;57(1):289–300.",
+   "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+   "title": "False discovery rate",
+   "source": "J R Stat Soc B · 1995"
+  },
+  {
+   "text": "Sterne JAC, White IR, Carlin JB, et al. Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls. *BMJ*. 2009;338:b2393.",
+   "doi": "10.1136/bmj.b2393",
+   "title": "Multiple imputation",
+   "source": "BMJ · 2009"
+  },
+  {
+   "text": "Altman DG, Bland JM. Missing data. *BMJ*. 2007;334(7590):424.",
+   "doi": "10.1136/bmj.38977.682025.2C",
+   "title": "Missing data",
+   "source": "BMJ · 2007"
+  },
+  {
+   "text": "Bland JM, Altman DG. Survival probabilities (the Kaplan-Meier method). *BMJ*. 1998;317(7172):1572.",
+   "doi": "10.1136/bmj.317.7172.1572",
+   "title": "Kaplan-Meier method",
+   "source": "BMJ · 1998"
+  },
+  {
+   "text": "Bland JM, Altman DG. The logrank test. *BMJ*. 2004;328(7447):1073.",
+   "doi": "10.1136/bmj.328.7447.1073",
+   "title": "The logrank test",
+   "source": "BMJ · 2004"
+  },
+  {
+   "text": "Hernán MA. The hazards of hazard ratios. *Epidemiology*. 2010;21(1):13–15.",
+   "doi": "10.1097/EDE.0b013e3181c1ea43",
+   "title": "Hazards of hazard ratios",
+   "source": "Epidemiology · 2010"
+  },
+  {
+   "text": "Peduzzi P, Concato J, Kemper E, Holford TR, Feinstein AR. A simulation study of the number of events per variable in logistic regression analysis. *J Clin Epidemiol*. 1996;49(12):1373–1379.",
+   "doi": "10.1016/S0895-4356(96)00236-3",
+   "title": "Events per variable",
+   "source": "J Clin Epidemiol · 1996"
+  },
+  {
+   "text": "Sullivan GM, Feinn R. Using effect size: or why the P value is not enough. *J Grad Med Educ*. 2012;4(3):279–282.",
+   "doi": "10.4300/JGME-D-12-00156.1",
+   "title": "Effect size and the P value",
+   "source": "J Grad Med Educ · 2012"
+  },
+  {
+   "text": "Lakens D. Sample size justification. *Collabra Psychol*. 2022;8(1):33267.",
+   "doi": "10.1525/collabra.33267",
+   "title": "Sample size justification",
+   "source": "Collabra Psychol · 2022"
+  },
+  {
+   "text": "Bland JM, Altman DG. Statistical methods for assessing agreement between two methods of clinical measurement. *Lancet*. 1986;327(8476):307–310.",
+   "doi": "10.1016/S0140-6736(86)90837-8",
+   "title": "Bland-Altman agreement",
+   "source": "Lancet · 1986"
+  },
+  {
+   "text": "Collins GS, Reitsma JB, Altman DG, Moons KGM. Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): the TRIPOD statement. *Ann Intern Med*. 2015;162(1):55–63.",
+   "doi": "10.7326/M14-0697",
+   "title": "TRIPOD statement",
+   "source": "Ann Intern Med · 2015"
+  },
+  {
+   "text": "Schober P, Boer C, Schwarte LA. Correlation coefficients: appropriate use and interpretation. *Anesth Analg*. 2018;126(5):1763–1768.",
+   "doi": "10.1213/ANE.0000000000002864",
+   "title": "Correlation coefficients",
+   "source": "Anesth Analg · 2018"
+  },
+  {
+   "text": "Ioannidis JPA. Why most published research findings are false. *PLoS Med*. 2005;2(8):e124.",
+   "doi": "10.1371/journal.pmed.0020124",
+   "title": "Why most findings are false",
+   "source": "PLoS Med · 2005"
+  }
+ ],
+ "glossary": {
+  "p-value": [
+   "p-value",
+   "Probability of results at least as extreme as observed if the null hypothesis were true.",
+   "Biostatistics › Inference"
+  ],
+  "confidence interval": [
+   "Confidence interval",
+   "Range of values compatible with the data; 95% of such intervals would contain the true value on repeated sampling.",
+   "Biostatistics › Inference"
+  ],
+  "standard error": [
+   "Standard error",
+   "SD divided by the square root of n; the precision of the sample mean.",
+   "Biostatistics › Descriptive statistics"
+  ],
+  "type i error": [
+   "Type I error",
+   "Rejecting a true null hypothesis (false positive); probability alpha.",
+   "Biostatistics › Inference"
+  ],
+  "type ii error": [
+   "Type II error",
+   "Failing to reject a false null hypothesis (false negative); probability beta.",
+   "Biostatistics › Inference"
+  ],
+  "power": [
+   "Statistical power",
+   "1 minus beta: the probability of detecting a true effect.",
+   "Biostatistics › Inference"
+  ],
+  "t-test": [
+   "t-test",
+   "Compares two means assuming approximately normal data.",
+   "Biostatistics › Tests"
+  ],
+  "anova": [
+   "ANOVA",
+   "Analysis of variance: tests whether three or more means differ.",
+   "Biostatistics › Tests"
+  ],
+  "chi-square test": [
+   "Chi-square test",
+   "Tests association between categorical variables using expected counts.",
+   "Biostatistics › Tests"
+  ],
+  "mann-whitney u test": [
+   "Mann-Whitney U test",
+   "Non-parametric test comparing two independent groups.",
+   "Biostatistics › Tests"
+  ],
+  "kaplan-meier": [
+   "Kaplan-Meier estimator",
+   "Non-parametric estimate of survival probability over time accounting for censoring.",
+   "Biostatistics › Survival analysis"
+  ],
+  "hazard ratio": [
+   "Hazard ratio",
+   "Ratio of instantaneous event rates between groups; estimated by Cox regression.",
+   "Biostatistics › Survival analysis"
+  ],
+  "intention-to-treat": [
+   "Intention-to-treat analysis",
+   "Analysis of participants in the groups to which they were randomized.",
+   "Biostatistics › Trials"
+  ],
+  "bonferroni correction": [
+   "Bonferroni correction",
+   "Dividing alpha by the number of tests to control the family-wise error rate.",
+   "Biostatistics › Multiplicity"
+  ],
+  "interpreting medical evidence": [
+   "Interpreting medical evidence",
+   "Appraising studies, bias and the strength of evidence; see the dedicated topic.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "overfitting": [
+   "Overfitting",
+   "A model that fits noise in the development data and predicts poorly in new data.",
+   "Biostatistics › Modeling"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

@@ -1,0 +1,1733 @@
+{
+ "title": "Fundamentals of pharmacology",
+ "category": [
+  "Pharmacology",
+  "General pharmacology"
+ ],
+ "aliases": [
+  "PK/PD",
+  "Pharmacokinetics",
+  "Pharmacodynamics",
+  "ADME",
+  "Pharmacology basics"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Pharmacology explains how drugs and the body act on each other. ==[[Pharmacokinetics]]== is what the body does to the drug: absorption, distribution, metabolism and excretion. ==[[Pharmacodynamics]]== is what the drug does to the body: receptors, dose-response and effect. {1}"
+    },
+    {
+     "p": "Most drugs bind a protein target: a receptor, enzyme, ion channel or transporter. Binding is graded by ==affinity, potency and efficacy==. Antagonists block, agonists activate, and the shape of the dose-response curve shows which is which. {1, 3, 4}"
+    },
+    {
+     "p": "Response differs between patients because of age, organ function, [[drug interaction]] and genes. Narrow-[[therapeutic index]] drugs need monitoring. Adverse reactions are common, and many are dose-related and predictable. {2, 5, 6, 8}"
+    },
+    {
+     "p": "In practice: pick the route, loading and maintenance doses from clearance and volume of distribution, adjust for kidney and liver function, and check interactions. In poisoning, think antidote, decontamination and elimination."
+    },
+    {
+     "mindmap": {
+      "root": "Fundamentals of pharmacology",
+      "nodes": [
+       {
+        "t": "Pharmacokinetics",
+        "s": "pk",
+        "c": [
+         "Absorption and bioavailability",
+         "Distribution, Vd",
+         "Metabolism, CYP450",
+         "Excretion, half-life"
+        ]
+       },
+       {
+        "t": "Pharmacodynamics",
+        "s": "pd",
+        "c": [
+         "Receptors and targets",
+         "Agonists, antagonists",
+         "Potency vs efficacy"
+        ]
+       },
+       {
+        "t": "Dose-response",
+        "s": "doseresponse",
+        "c": [
+         "EC50, Emax",
+         "Therapeutic index",
+         "Tolerance"
+        ]
+       },
+       {
+        "t": "Variability",
+        "s": "variability",
+        "c": [
+         "Age, organs",
+         "Pharmacogenetics",
+         "Interactions"
+        ]
+       },
+       {
+        "t": "Adverse effects",
+        "s": "adverse",
+        "c": [
+         "Type A and B",
+         "Hypersensitivity"
+        ]
+       },
+       {
+        "t": "Dosing in practice",
+        "s": "dosing",
+        "c": [
+         "Loading and maintenance",
+         "Renal adjustment",
+         "Monitoring levels"
+        ]
+       },
+       {
+        "t": "Poisoning",
+        "s": "acute",
+        "c": [
+         "Antidotes",
+         "Charcoal, elimination"
+        ]
+       },
+       {
+        "t": "Rapid review",
+        "s": "rapid",
+        "c": [
+         "Formulas and fast facts"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Drug:** a substance that changes a body function, used to prevent, diagnose or treat disease.",
+      "**Pharmacokinetics (PK):** the time course of drug concentrations in the body.",
+      [
+       "Absorption, distribution, metabolism, excretion (ADME)"
+      ],
+      "**Pharmacodynamics (PD):** the relation between drug concentration and effect.",
+      "**Affinity:** how tightly a drug binds its target.",
+      "**Potency:** the dose needed for a given effect (EC50). A lower EC50 means more potent.",
+      "**Efficacy:** the maximum effect a drug can produce (Emax).",
+      "**Therapeutic index:** toxic dose divided by effective dose (TD50/ED50). Narrow index means a small margin of safety.",
+      "**Bioavailability (F):** the fraction of a dose that reaches the systemic circulation unchanged.",
+      "**Clearance (CL):** the volume of plasma cleared of drug per unit time.",
+      "**Volume of distribution (Vd):** the apparent volume needed to explain the plasma concentration; it is not a real space.",
+      "**Half-life (t½):** time for the plasma concentration to fall by half."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Potency and efficacy are different things. A weak, high-dose drug can still have the same maximal effect as a potent one."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pk",
+   "title": "Pharmacokinetics",
+   "blocks": [
+    {
+     "h": "Absorption {1}"
+    },
+    {
+     "ul": [
+      "**Routes**",
+      [
+       "Oral: convenient, but first-pass metabolism in the gut wall and liver",
+       "Intravenous: 100% bioavailable, fastest onset",
+       "Sublingual and rectal: partly bypass the liver",
+       "Intramuscular and subcutaneous: depend on local blood flow",
+       "Inhaled, transdermal, topical: local or slow systemic delivery"
+      ],
+      "**Factors that change absorption**",
+      [
+       "Gastric pH and emptying",
+       "Food (chelation by calcium, iron, antacids)",
+       "Gut transporters such as P-glycoprotein (efflux back into the lumen)",
+       "Drug formulation (immediate vs extended release)"
+      ],
+      "**Bioavailability:** F = AUC(oral) / AUC(IV) for the same dose.",
+      [
+       "Low F with high first-pass: [[nitrates]], lidocaine, propranolol",
+       "These drugs are given sublingually, IV or at higher oral doses"
+      ]
+     ]
+    },
+    {
+     "h": "Distribution"
+    },
+    {
+     "ul": [
+      "**Vd** = amount of drug in the body / plasma concentration.",
+      [
+       "Small Vd (about plasma volume): heparin, large protein-bound drugs",
+       "Large Vd (tissues): digoxin, amiodarone, chloroquine",
+       "Large Vd means a long half-life and poor removal by dialysis"
+      ],
+      "**Protein binding:** only free drug is active and cleared.",
+      [
+       "Acidic drugs bind albumin (warfarin, phenytoin)",
+       "Basic drugs bind alpha-1 acid glycoprotein",
+       "Low albumin raises the free fraction of phenytoin; monitor free levels"
+      ],
+      "**Barriers**",
+      [
+       "Blood-brain barrier: lipophilic, small drugs cross; efflux pumps remove many others",
+       "Placenta: lipophilic, unionized drugs cross"
+      ]
+     ]
+    },
+    {
+     "h": "Metabolism {2}"
+    },
+    {
+     "ul": [
+      "**Phase I:** oxidation, reduction, hydrolysis; mostly cytochrome P450 (CYP) enzymes in the liver.",
+      [
+       "CYP3A4 handles about half of all drugs",
+       "Others: CYP2D6, 2C9, 2C19, 1A2, 2E1"
+      ],
+      "**Phase II:** conjugation (glucuronidation, sulfation, acetylation) makes drugs polar for excretion.",
+      [
+       "Phase II is relatively preserved in the elderly and in liver disease",
+       "Lorazepam, oxazepam and temazepam skip phase I; safer in cirrhosis"
+      ],
+      "**CYP inducers** (lower levels of other drugs)",
+      [
+       "Rifampin",
+       "Carbamazepine, phenytoin, phenobarbital",
+       "St John's wort",
+       "Chronic alcohol use"
+      ],
+      "**CYP inhibitors** (raise levels, risk of toxicity)",
+      [
+       "Azole antifungals",
+       "Clarithromycin and erythromycin",
+       "Ritonavir and cobicistat",
+       "Grapefruit juice (gut CYP3A4)",
+       "Amiodarone, cimetidine, fluoxetine, paroxetine"
+      ],
+      "**Prodrugs** need metabolism to act: codeine (CYP2D6 to morphine), clopidogrel (CYP2C19), enalapril (esterases)."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Starting an inducer lowers levels over 1-2 weeks, but stopping one raises levels of the other drug just as slowly. Warfarin and oral contraceptives are the classic traps."
+     }
+    },
+    {
+     "h": "Excretion"
+    },
+    {
+     "ul": [
+      "**Kidney:** glomerular filtration, tubular secretion and reabsorption.",
+      [
+       "Renal drugs need dose reduction in CKD: digoxin, aminoglycosides, lithium, vancomycin, enoxaparin, metformin"
+      ],
+      "**Bile and feces:** some drugs undergo enterohepatic recirculation (OCP, digoxin, mycophenolate).",
+      "**Ion trapping:** a drug is trapped in the compartment where it is most ionized.",
+      [
+       "Weak acids (aspirin, phenobarbital) are excreted faster in alkaline urine",
+       "Weak bases (amphetamine) are excreted faster in acidic urine",
+       "Sodium bicarbonate alkalinizes urine in salicylate poisoning"
+      ]
+     ]
+    },
+    {
+     "h": "Kinetic orders"
+    },
+    {
+     "ul": [
+      "**First-order:** a constant fraction is cleared per hour. Most drugs at usual doses.",
+      "**Zero-order (saturable):** a constant amount is cleared per hour.",
+      [
+       "Ethanol",
+       "Phenytoin (saturates in the therapeutic range, so small dose rises give large level rises)",
+       "Aspirin at high doses"
+      ]
+     ]
+    },
+    {
+     "h": "Key formulas"
+    },
+    {
+     "table": {
+      "cols": [
+       "Formula",
+       "Use"
+      ],
+      "rows": [
+       {
+        "label": "Clearance",
+        "cells": [
+         "CL = k × Vd",
+         "Links elimination rate to concentration"
+        ]
+       },
+       {
+        "label": "Half-life",
+        "cells": [
+         "t½ = 0.693 × Vd / CL",
+         "Large Vd or low CL means long t½"
+        ]
+       },
+       {
+        "label": "Loading dose",
+        "cells": [
+         "(Target Cp × Vd) / F",
+         "Reaches the target quickly"
+        ]
+       },
+       {
+        "label": "Maintenance dose rate",
+        "cells": [
+         "(CL × target Css) / F",
+         "Sustains the target; changes with CL"
+        ]
+       },
+       {
+        "label": "Steady state",
+        "cells": [
+         "About 4 to 5 half-lives",
+         "Time to full effect and to full washout"
+        ]
+       },
+       {
+        "label": "Cockcroft-Gault",
+        "cells": [
+         "CrCl = (140 − age) × weight / (72 × SCr) ×0.85 if female",
+         "Common basis for renal dosing {16}"
+        ]
+       }
+      ],
+      "label": "Quantity",
+      "cite": [
+       16
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Loading dose depends on Vd. Maintenance dose depends on clearance. Renal or hepatic failure changes the maintenance dose, not the loading dose."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pd",
+   "title": "Pharmacodynamics",
+   "blocks": [
+    {
+     "h": "Drug targets {3, 4}"
+    },
+    {
+     "ul": [
+      "**Receptors**",
+      [
+       "G-protein-coupled receptors (GPCRs): the largest class of drug targets",
+       "Ligand-gated ion channels (nicotinic, GABA-A)",
+       "Receptor tyrosine kinases (insulin, growth factors)",
+       "Nuclear receptors (steroids, thyroid hormone, PPAR)"
+      ],
+      "**Enzymes:** statins (HMG-CoA reductase), ACE inhibitors, NSAIDs (COX), xanthine oxidase inhibitors.",
+      "**Ion channels:** calcium channel blockers, local anesthetics, sulfonylureas (K-ATP).",
+      "**Transporters:** SGLT2 inhibitors, loop diuretics, proton pump inhibitors, SSRIs.",
+      "**Others:** structural proteins (colchicine on tubulin), DNA, ribosomes (antibiotics)."
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Types of drug action {1}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Action at the receptor",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "Full agonist",
+        "cells": [
+         "Maximal response",
+         "Isoproterenol at beta receptors"
+        ]
+       },
+       {
+        "label": "Partial agonist",
+        "cells": [
+         "Submaximal response even at full occupancy; can antagonise a full agonist",
+         "Buprenorphine, pindolol"
+        ]
+       },
+       {
+        "label": "Inverse agonist",
+        "cells": [
+         "Reduces constitutive activity",
+         "Some antihistamines, beta-blockers at some receptors"
+        ]
+       },
+       {
+        "label": "Competitive antagonist",
+        "cells": [
+         "Reversible; parallel right shift; Emax unchanged; surmountable with more agonist",
+         "Naloxone, atropine, propranolol"
+        ]
+       },
+       {
+        "label": "Noncompetitive or irreversible antagonist",
+        "cells": [
+         "Lowers Emax; cannot be overcome",
+         "Phenoxybenzamine, aspirin on COX"
+        ]
+       },
+       {
+        "label": "Physiological antagonist",
+        "cells": [
+         "Opposite effect through another receptor",
+         "Epinephrine vs histamine in anaphylaxis"
+        ]
+       }
+      ],
+      "label": "Type",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "h": "Receptor regulation"
+    },
+    {
+     "ul": [
+      "**Spare receptors:** maximal response occurs before all receptors are occupied, so EC50 is lower than the Kd.",
+      "**Desensitization (tachyphylaxis):** fast loss of response on repeat dosing (receptor phosphorylation, [[beta-arrestin]] binding).",
+      "**Down-regulation:** fewer receptors with long agonist exposure.",
+      "**Up-regulation:** more receptors after long blockade, so abrupt withdrawal can cause rebound.",
+      [
+       "Beta-blocker withdrawal: tachycardia, angina",
+       "Clonidine withdrawal: rebound hypertension"
+      ],
+      "**Tolerance:** a larger dose is needed for the same effect (opioids, nitrates, benzodiazepines)."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Competitive antagonist: the curve shifts right and keeps its height. Noncompetitive antagonist: the height falls. Partial agonist: the curve tops out below the full agonist."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doseresponse",
+   "title": "Dose-response and safety",
+   "blocks": [
+    {
+     "ul": [
+      "**Graded curve:** effect size in one patient versus dose; gives EC50 and Emax.",
+      "**Quantal curve:** percentage of a population showing an effect; gives ED50 and TD50.",
+      "**Therapeutic index** = TD50 / ED50 (animal studies use LD50 / ED50).",
+      "**Therapeutic window:** the concentration range between minimum effective and first toxic levels.",
+      "**Narrow therapeutic index drugs**",
+      [
+       "Digoxin",
+       "Lithium",
+       "Warfarin",
+       "Phenytoin",
+       "Theophylline",
+       "Aminoglycosides",
+       "Vancomycin",
+       "Tacrolimus and cyclosporine"
+      ],
+      "**Therapeutic drug monitoring** is useful when levels predict effect, the window is narrow and the effect is hard to measure clinically.",
+      "**Trough vs peak:** trough is taken just before the next dose; aminoglycoside peaks guide efficacy, troughs guide toxicity."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Draw drug levels after steady state (4 to 5 half-lives) and just before the next dose. A level drawn early or just after a dose misleads."
+     }
+    }
+   ]
+  },
+  {
+   "id": "variability",
+   "title": "Sources of variability",
+   "blocks": [
+    {
+     "h": "Age and organ function"
+    },
+    {
+     "ul": [
+      "**Neonates and infants**",
+      [
+       "Immature hepatic and renal clearance",
+       "Higher body water, so larger Vd for water-soluble drugs",
+       "Chloramphenicol: grey baby syndrome"
+      ],
+      "**Elderly**",
+      [
+       "Lower renal clearance, less lean mass, more fat",
+       "Longer half-life of lipophilic drugs (diazepam)",
+       "More sensitive to CNS drugs; see the AGS Beers criteria {11}"
+      ],
+      "**Renal impairment**",
+      [
+       "Reduce dose or lengthen interval for renally cleared drugs",
+       "Estimate clearance with Cockcroft-Gault or eGFR as per the label {16}"
+      ],
+      "**Liver disease**",
+      [
+       "Lower first-pass metabolism raises oral bioavailability",
+       "Low albumin raises free drug",
+       "Avoid hepatotoxic and sedative drugs; use per local protocol"
+      ],
+      "**Pregnancy and breastfeeding**",
+      [
+       "Larger Vd and higher clearance for many drugs",
+       "Check teratogenicity and lactation data before prescribing"
+      ]
+     ]
+    },
+    {
+     "h": "Pharmacogenetics {8}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Drug",
+       "Consequence"
+      ],
+      "rows": [
+       {
+        "label": "CYP2D6 ultra-rapid",
+        "cells": [
+         "Codeine, tramadol",
+         "Excess morphine; avoid in children and breastfeeding mothers"
+        ]
+       },
+       {
+        "label": "CYP2C19 loss of function",
+        "cells": [
+         "Clopidogrel",
+         "Poor activation, more events; consider prasugrel or ticagrelor {9}"
+        ]
+       },
+       {
+        "label": "CYP2C9 and VKORC1",
+        "cells": [
+         "Warfarin",
+         "Lower dose requirement; genotype-guided dosing trials gave mixed results {12, 17}"
+        ]
+       },
+       {
+        "label": "TPMT or NUDT15 deficiency",
+        "cells": [
+         "Azathioprine, mercaptopurine",
+         "Severe myelosuppression"
+        ]
+       },
+       {
+        "label": "DPYD deficiency",
+        "cells": [
+         "5-fluorouracil, capecitabine",
+         "Severe toxicity"
+        ]
+       },
+       {
+        "label": "HLA-B*57:01",
+        "cells": [
+         "Abacavir",
+         "Hypersensitivity; screen before use"
+        ]
+       },
+       {
+        "label": "HLA-B*58:01",
+        "cells": [
+         "Allopurinol",
+         "Severe cutaneous reactions {13}"
+        ]
+       },
+       {
+        "label": "HLA-B*15:02",
+        "cells": [
+         "Carbamazepine",
+         "Stevens-Johnson syndrome in people of Southeast Asian ancestry"
+        ]
+       },
+       {
+        "label": "G6PD deficiency",
+        "cells": [
+         "Rasburicase, primaquine, dapsone",
+         "Hemolysis"
+        ]
+       },
+       {
+        "label": "SLCO1B1 variant",
+        "cells": [
+         "Simvastatin",
+         "Higher myopathy risk {10}"
+        ]
+       },
+       {
+        "label": "Plasma cholinesterase variant",
+        "cells": [
+         "Succinylcholine",
+         "Prolonged paralysis"
+        ]
+       },
+       {
+        "label": "RYR1 variant",
+        "cells": [
+         "Volatile anesthetics, succinylcholine",
+         "Malignant hyperthermia"
+        ]
+       },
+       {
+        "label": "NAT2 slow acetylator",
+        "cells": [
+         "Isoniazid, hydralazine, procainamide",
+         "Neuropathy, drug-induced lupus"
+        ]
+       }
+      ],
+      "label": "Gene or marker",
+      "cite": [
+       8
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Drug interactions"
+    },
+    {
+     "ul": [
+      "**Pharmacokinetic**",
+      [
+       "Absorption: chelation of quinolones and tetracyclines by cations",
+       "Metabolism: CYP induction or inhibition",
+       "Excretion: probenecid slows penicillin secretion; NSAIDs raise lithium"
+      ],
+      "**Pharmacodynamic**",
+      [
+       "Additive: opioids with benzodiazepines (respiratory depression)",
+       "Synergistic: trimethoprim-sulfamethoxazole",
+       "Antagonistic: beta-agonist with beta-blocker",
+       "Same toxicity: serotonin syndrome with SSRI plus linezolid or tramadol",
+       "QT prolongation from stacking QT drugs"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Before adding any drug, ask what else has just been started or stopped. New interacting drugs are a common hidden reason for a sudden change in INR, digoxin level or lithium level."
+     }
+    }
+   ]
+  },
+  {
+   "id": "adverse",
+   "title": "Adverse drug reactions",
+   "blocks": [
+    {
+     "ul": [
+      "**Type A (augmented):** dose-related, predictable, common.",
+      [
+       "Extension of the main effect: bleeding with anticoagulants, hypoglycemia with insulin",
+       "Often fixed by dose reduction"
+      ],
+      "**Type B (bizarre):** unpredictable, not dose-related, rarer, often severe.",
+      [
+       "Immune: penicillin anaphylaxis, drug rash with eosinophilia (DRESS)",
+       "Idiosyncratic: halothane hepatitis"
+      ],
+      "**Chronic and delayed**",
+      [
+       "Cumulative: amiodarone lung and thyroid toxicity",
+       "Delayed: teratogenesis, second cancers"
+      ],
+      "**End-of-use**",
+      [
+       "Withdrawal: beta-blockers, clonidine, benzodiazepines, antiepileptics, steroids"
+      ],
+      "**Burden** {5, 7}",
+      [
+       "ADRs cause a meaningful share of hospital admissions (6.5% in one UK study) {5}",
+       "Serious ADRs occur in hospitalized patients too {7}"
+      ]
+     ]
+    },
+    {
+     "h": "Hypersensitivity patterns"
+    },
+    {
+     "table": {
+      "cols": [
+       "Mechanism",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "I",
+        "cells": [
+         "IgE-mediated, immediate",
+         "Penicillin anaphylaxis"
+        ]
+       },
+       {
+        "label": "II",
+        "cells": [
+         "Antibody against cell-bound drug",
+         "Heparin-induced thrombocytopenia, hemolysis"
+        ]
+       },
+       {
+        "label": "III",
+        "cells": [
+         "Immune complexes",
+         "Serum sickness"
+        ]
+       },
+       {
+        "label": "IV",
+        "cells": [
+         "T-cell mediated, delayed",
+         "Contact dermatitis, SJS/TEN, DRESS"
+        ]
+       }
+      ],
+      "label": "Type"
+     }
+    },
+    {
+     "h": "Approach to a suspected reaction"
+    },
+    {
+     "ul": [
+      "Stop the likely drug if it is safe to do so",
+      "Judge timing: onset after start, improvement after stopping",
+      "Look for alternative causes",
+      "Grade severity and treat (for anaphylaxis, IM epinephrine)",
+      "Record the reaction in the chart and report it per local protocol",
+      "Say clearly in the notes: allergy, intolerance or side effect"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dosing",
+   "title": "Dosing in practice",
+   "blocks": [
+    {
+     "ul": [
+      "**Choose the route** by speed needed, patient state and drug properties.",
+      [
+       "IV for emergencies and for poorly absorbed drugs",
+       "Oral when the gut works and the patient can swallow"
+      ],
+      "**Loading dose** when a fast effect is needed and half-life is long (digoxin, amiodarone, vancomycin, phenytoin).",
+      "**Maintenance** adjusts to clearance; recheck after any change of kidney or liver function.",
+      "**Infusions** reach steady state in 4 to 5 half-lives; a bolus is needed first for drugs with a long half-life.",
+      "**Monitor** drug level, effect and toxicity signs according to the label or local protocol.",
+      "**Deprescribe:** review the list regularly; drugs without a clear indication are a risk {11}."
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "Choosing a dosing strategy"
+    },
+    {
+     "flow": {
+      "title": "Setting a starting dose",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Starting a drug",
+        "items": [
+         "Indication confirmed"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Narrow therapeutic index?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Titrate slowly",
+        "items": [
+         "Check levels at steady state",
+         "Watch toxicity signs"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Cleared by the kidney?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Dose by CrCl or eGFR",
+        "items": [
+         "Longer interval or lower dose",
+         "Use the label table"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Liver disease or high first-pass?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Lower dose, avoid sedatives",
+        "items": [
+         "Prefer glucuronidated drugs",
+         "Per local protocol"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Standard dose",
+        "items": [
+         "Reassess after a week"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       16
+      ],
+      "caption": "CrCl: creatinine clearance. Narrow index examples: digoxin, lithium, warfarin, phenytoin."
+     }
+    },
+    {
+     "flow": {
+      "title": "When a drug fails or overshoots",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Unexpected drug response",
+        "items": [
+         "Too little or too much"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Taken as prescribed?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Fix adherence or route",
+        "items": [
+         "Pill count",
+         "Formulation, timing"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "New interacting drug?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Stop or swap it",
+        "items": [
+         "Check the level"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Liver or kidney change?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Re-dose for function",
+        "items": [
+         "Recalculate CrCl"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Genetic or age factor?"
+       },
+       {
+        "id": "i",
+        "r": 5,
+        "c": 3,
+        "k": "tx",
+        "t": "Genotype or free level",
+        "items": [
+         "Consider pharmacogenetics"
+        ]
+       },
+       {
+        "id": "j",
+        "r": 6,
+        "c": 2,
+        "k": "dx",
+        "t": "Reassess the diagnosis",
+        "items": [
+         "Is the drug the right drug?"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ],
+       [
+        "h",
+        "i",
+        "Yes"
+       ],
+       [
+        "h",
+        "j",
+        "No"
+       ]
+      ],
+      "cite": [
+       2,
+       8
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 70-year-old man on a stable dose of warfarin starts clarithromycin for pneumonia. Five days later his INR is 7.8 with no bleeding. What is the most likely mechanism?",
+      "options": [
+       "Induction of CYP2C9",
+       "Inhibition of CYP-mediated warfarin metabolism",
+       "Displacement of warfarin from albumin only",
+       "Reduced vitamin K absorption",
+       "Enhanced renal clearance of warfarin"
+      ],
+      "a": 1,
+      "why": "Clarithromycin inhibits the CYP enzymes (including CYP3A4) that clear warfarin, so warfarin levels and INR rise. Induction (rifampin) would lower the INR. Protein-binding displacement is transient and rarely the main cause.",
+      "cite": [
+       2
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Drug A and drug B have the same maximal effect, but drug A reaches half of it at a tenth of the dose. Which statement is correct?",
+      "options": [
+       "Drug A is more potent",
+       "Drug A is more efficacious",
+       "Drug A has a wider therapeutic index",
+       "Drug B is a partial agonist",
+       "Drug B has a higher affinity"
+      ],
+      "a": 0,
+      "why": "Potency compares the dose for the same effect (EC50). Efficacy is the maximum effect, which is equal here. The therapeutic index cannot be judged from these data.",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call: poisoning principles",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Coma, seizures or respiratory depression",
+      "Wide QRS or long QT on ECG",
+      "Metabolic acidosis with a raised anion gap",
+      "Unknown ingestion, multiple drugs or deliberate self-harm",
+      "Delayed-toxicity drugs: acetaminophen, iron, sustained-release products, salicylates"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "**Airway, breathing, circulation;** give oxygen and secure access.",
+      "Check glucose at the bedside",
+      "12-lead ECG and continuous monitoring",
+      "**Send:** acetaminophen and salicylate levels, blood gas, electrolytes, creatinine, liver tests, ethanol, pregnancy test",
+      "Take a history from family, pharmacy and packets: what, how much, when",
+      "Call the poison center early"
+     ]
+    },
+    {
+     "h": "Antidotes and specific treatment"
+    },
+    {
+     "table": {
+      "cols": [
+       "Antidote or treatment"
+      ],
+      "rows": [
+       {
+        "label": "Acetaminophen",
+        "cells": [
+         "N-acetylcysteine; label IV regimen 150 mg/kg over 1 hour, 50 mg/kg over 4 hours, then 100 mg/kg over 16 hours"
+        ]
+       },
+       {
+        "label": "Opioids",
+        "cells": [
+         "Naloxone, titrated to breathing; dose per local protocol"
+        ]
+       },
+       {
+        "label": "Benzodiazepines",
+        "cells": [
+         "Supportive care; flumazenil only in selected cases (seizure risk)"
+        ]
+       },
+       {
+        "label": "Organophosphates",
+        "cells": [
+         "Atropine, then pralidoxime"
+        ]
+       },
+       {
+        "label": "Methanol, ethylene glycol",
+        "cells": [
+         "Fomepizole, dialysis in severe cases {15}"
+        ]
+       },
+       {
+        "label": "Digoxin",
+        "cells": [
+         "Digoxin-specific Fab fragments"
+        ]
+       },
+       {
+        "label": "Beta-blockers",
+        "cells": [
+         "Glucagon; high-dose insulin and vasopressors per local protocol"
+        ]
+       },
+       {
+        "label": "Calcium channel blockers",
+        "cells": [
+         "Calcium, high-dose insulin euglycemia therapy"
+        ]
+       },
+       {
+        "label": "Cyanide",
+        "cells": [
+         "Hydroxocobalamin"
+        ]
+       },
+       {
+        "label": "Carbon monoxide",
+        "cells": [
+         "100% oxygen; hyperbaric oxygen in selected cases"
+        ]
+       },
+       {
+        "label": "Tricyclic antidepressants",
+        "cells": [
+         "Sodium bicarbonate for wide QRS"
+        ]
+       },
+       {
+        "label": "Isoniazid",
+        "cells": [
+         "Pyridoxine"
+        ]
+       },
+       {
+        "label": "Heparin",
+        "cells": [
+         "Protamine"
+        ]
+       },
+       {
+        "label": "Warfarin",
+        "cells": [
+         "Vitamin K and prothrombin complex concentrate"
+        ]
+       },
+       {
+        "label": "Salicylates",
+        "cells": [
+         "Sodium bicarbonate, dialysis in severe cases"
+        ]
+       }
+      ],
+      "label": "Poison"
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "Decontamination and elimination"
+    },
+    {
+     "ul": [
+      "**Activated charcoal:** single dose may help within about 1 hour of a toxic ingestion of an adsorbed drug, with a protected airway.",
+      [
+       "Not for caustics, hydrocarbons, alcohols, lithium, iron",
+       "Contraindicated with an unprotected airway or ileus"
+      ],
+      "**Alkalinization of urine** speeds excretion of salicylates (target urine pH 7.5 to 8).",
+      "**Hemodialysis** for salicylates, lithium, methanol, ethylene glycol, valproate and metformin-associated lactic acidosis in severe cases.",
+      "**ICU:** intubation, vasopressors, ECMO in refractory toxic shock; per local protocol."
+     ]
+    },
+    {
+     "h": "Who to call and pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Poison center, toxicology, ICU for any unstable patient",
+      "Do not induce vomiting",
+      "Do not rely on one normal level early; repeat acetaminophen at 4 hours and later",
+      "Beware sustained-release products and 'time zero' uncertainty",
+      "Pearls: assume co-ingestion; always check ECG and glucose"
+     ]
+    },
+    {
+     "flow": {
+      "title": "The poisoned patient",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "warn",
+        "t": "Suspected poisoning",
+        "items": [
+         "Unknown or intentional"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "ABC, glucose, ECG",
+        "items": [
+         "Levels, blood gas",
+         "Poison center"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Specific antidote?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Give antidote",
+        "items": [
+         "Dose per protocol"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Within 1 h and airway safe?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Activated charcoal",
+        "items": [
+         "Only adsorbable drugs"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Dialysable and severe?"
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 3,
+        "k": "tx",
+        "t": "Hemodialysis",
+        "items": [
+         "Lithium, salicylate, toxic alcohols"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Observe and support",
+        "items": [
+         "Psychiatry review if intentional"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ],
+       [
+        "g",
+        "h",
+        "Yes"
+       ],
+       [
+        "g",
+        "i",
+        "No"
+       ]
+      ],
+      "caption": "Charcoal is not for caustics, alcohols, lithium or iron."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "In an unknown overdose, treat the patient, not the level: secure the airway, check glucose and ECG, then think about acetaminophen and salicylates in every case."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 19-year-old is found drowsy with pinpoint pupils and a respiratory rate of 6 per minute after an unknown ingestion. After airway support, what is the best next step?",
+      "options": [
+       "Activated charcoal",
+       "Naloxone titrated to breathing",
+       "Flumazenil",
+       "Induce vomiting",
+       "Urine alkalinization"
+      ],
+      "a": 1,
+      "why": "The opioid toxidrome (coma, miosis, slow breathing) responds to naloxone, titrated to restore breathing. Flumazenil carries a seizure risk and does not reverse opioids. Charcoal is unsafe with a depressed airway; vomiting should never be induced.",
+      "cite": [
+       15
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key trials and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "**Pharmacogenetic dosing of warfarin**",
+      [
+       "The COAG trial found no better time in range with genotype-guided dosing than with clinical dosing {12}",
+       "EU-PACT found a higher time in range with genotype-guided dosing {17}"
+      ],
+      "**SLCO1B1 and statin myopathy**",
+      [
+       "A genomewide study linked the SLCO1B1 variant to simvastatin myopathy {10}"
+      ],
+      "**Pharmacogenetic guidelines**",
+      [
+       "CPIC provides gene-drug dosing guidance; CYP2C19 clopidogrel is one example {9}",
+       "HLA-B*58:01 screening before allopurinol is recommended in higher-risk groups {13}"
+      ],
+      "**Beers and deprescribing**",
+      [
+       "Beers criteria list potentially inappropriate drugs in older adults {11}"
+      ],
+      "**Controversies**",
+      [
+       "Routine genotyping before prescribing: cost, access and evidence vary",
+       "Use of therapeutic drug monitoring for drugs with weak level-effect links",
+       "Drug discovery: target-based and phenotypic screening both produced first-in-class drugs {14}"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Genotype-guided warfarin dosing: no gain in time in range in COAG {12}, but a gain in EU-PACT {17}."
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Drug reaches the circulation after IV but only 30% after oral dosing",
+        "Low bioavailability from first-pass metabolism"
+       ],
+       [
+        "Large volume of distribution, long half-life",
+        "Loading dose depends on Vd; dialysis removes little"
+       ],
+       [
+        "Constant amount cleared per hour; small dose rise, big level rise",
+        "Zero-order kinetics (phenytoin, ethanol)"
+       ],
+       [
+        "Rightward shift of dose-response curve, same Emax",
+        "Competitive antagonist"
+       ],
+       [
+        "Lower Emax that more agonist cannot overcome",
+        "Noncompetitive or irreversible antagonist"
+       ],
+       [
+        "Drug needs hepatic activation and the patient is a CYP2D6 ultrarapid metabolizer on codeine",
+        "Morphine toxicity; avoid codeine"
+       ],
+       [
+        "Aspirin overdose",
+        "Alkalinize urine, dialysis if severe"
+       ],
+       [
+        "INR rising after starting an antibiotic",
+        "CYP inhibition, or reduced gut vitamin K; check the interaction"
+       ],
+       [
+        "Slow acetylator on isoniazid",
+        "Neuropathy; give pyridoxine"
+       ],
+       [
+        "Abrupt stop of a beta-blocker",
+        "Rebound tachycardia and ischemia from receptor up-regulation"
+       ],
+       [
+        "Severe rash after allopurinol in a patient of Han Chinese ancestry",
+        "HLA-B*58:01; stop the drug"
+       ],
+       [
+        "Steady state after how long?",
+        "About 4 to 5 half-lives"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Loading dose = Cp × Vd / F; maintenance dose rate = CL × Css / F.",
+      "Half-life = 0.693 × Vd / CL.",
+      "Potency is about the EC50; efficacy is about the Emax.",
+      "Competitive antagonist: right shift, same Emax; noncompetitive: lower Emax.",
+      "Partial agonists compete with full agonists and lower the response.",
+      "Weak acids are trapped in alkaline urine; weak bases in acidic urine.",
+      "CYP3A4 inducers: rifampin, carbamazepine, phenytoin, St John's wort. Inhibitors: azoles, macrolides, ritonavir, grapefruit.",
+      "Type A reactions are dose-related and predictable; type B are not.",
+      "HLA-B*57:01 and abacavir; HLA-B*58:01 and allopurinol; HLA-B*15:02 and carbamazepine.",
+      "Naloxone for opioids, atropine plus pralidoxime for organophosphates, fomepizole for toxic alcohols, hydroxocobalamin for cyanide."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Remember it as a journey: the body does ADME to the drug; the drug does receptor, enzyme, channel or transporter to the body."
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Kenakin T. Principles: receptor theory in pharmacology. *Trends Pharmacol Sci*. 2004;25(4):186–192.",
+   "doi": "10.1016/j.tips.2004.02.012",
+   "title": "Receptor theory in pharmacology",
+   "source": "Trends Pharmacol Sci · 2004"
+  },
+  {
+   "text": "Zanger UM, Schwab M. Cytochrome P450 enzymes in drug metabolism: regulation of gene expression, enzyme activities, and impact of genetic variation. *Pharmacol Ther*. 2013;138(1):103–141.",
+   "doi": "10.1016/j.pharmthera.2012.12.007",
+   "title": "CYP450 in drug metabolism",
+   "source": "Pharmacol Ther · 2013"
+  },
+  {
+   "text": "Santos R, Ursu O, Gaulton A, et al. A comprehensive map of molecular drug targets. *Nat Rev Drug Discov*. 2017;16(1):19–34.",
+   "doi": "10.1038/nrd.2016.230",
+   "title": "Map of molecular drug targets",
+   "source": "Nat Rev Drug Discov · 2017"
+  },
+  {
+   "text": "Hauser AS, Attwood MM, Rask-Andersen M, Schiöth HB, Gloriam DE. Trends in GPCR drug discovery: new agents, targets and indications. *Nat Rev Drug Discov*. 2017;16(12):829–842.",
+   "doi": "10.1038/nrd.2017.178",
+   "title": "GPCR drug discovery trends",
+   "source": "Nat Rev Drug Discov · 2017"
+  },
+  {
+   "text": "Pirmohamed M, James S, Meakin S, et al. Adverse drug reactions as cause of admission to hospital: prospective analysis of 18 820 patients. *BMJ*. 2004;329(7456):15–19.",
+   "doi": "10.1136/bmj.329.7456.15",
+   "title": "ADRs as cause of admission",
+   "source": "BMJ · 2004"
+  },
+  {
+   "text": "Edwards IR, Aronson JK. Adverse drug reactions: definitions, diagnosis, and management. *Lancet*. 2000;356(9237):1255–1259.",
+   "doi": "10.1016/S0140-6736(00)02799-9",
+   "title": "ADR definitions and management",
+   "source": "Lancet · 2000"
+  },
+  {
+   "text": "Lazarou J, Pomeranz BH, Corey PN. Incidence of adverse drug reactions in hospitalized patients: a meta-analysis of prospective studies. *JAMA*. 1998;279(15):1200–1205.",
+   "doi": "10.1001/jama.279.15.1200",
+   "title": "Incidence of ADRs in hospital",
+   "source": "JAMA · 1998"
+  },
+  {
+   "text": "Roden DM, McLeod HL, Relling MV, et al. Pharmacogenomics. *Lancet*. 2019;394(10197):521–532.",
+   "doi": "10.1016/S0140-6736(19)31276-0",
+   "title": "Pharmacogenomics review",
+   "source": "Lancet · 2019"
+  },
+  {
+   "text": "Lee CR, Thomas CD, Beitelshees AL, et al. Clinical Pharmacogenetics Implementation Consortium guideline for CYP2C19 genotype and clopidogrel therapy: 2022 update. *Clin Pharmacol Ther*. 2022;112(5):959–967.",
+   "doi": "10.1002/cpt.2526",
+   "title": "CPIC CYP2C19 and clopidogrel",
+   "source": "Clin Pharmacol Ther · 2022"
+  },
+  {
+   "text": "SEARCH Collaborative Group. SLCO1B1 variants and statin-induced myopathy: a genomewide study. *N Engl J Med*. 2008;359(8):789–799.",
+   "doi": "10.1056/NEJMoa0801936",
+   "title": "SLCO1B1 and statin myopathy",
+   "source": "N Engl J Med · 2008"
+  },
+  {
+   "text": "2023 American Geriatrics Society Beers Criteria Update Expert Panel. American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults. *J Am Geriatr Soc*. 2023;71(7):2052–2081.",
+   "doi": "10.1111/jgs.18372",
+   "title": "AGS Beers Criteria 2023",
+   "source": "J Am Geriatr Soc · 2023"
+  },
+  {
+   "text": "Kimmel SE, French B, Kasner SE, et al. A pharmacogenetic versus a clinical algorithm for warfarin dosing. *N Engl J Med*. 2013;369(24):2283–2293.",
+   "doi": "10.1056/NEJMoa1310669",
+   "title": "COAG warfarin trial",
+   "source": "N Engl J Med · 2013"
+  },
+  {
+   "text": "Hershfield MS, Callaghan JT, Tassaneeyakul W, et al. Clinical Pharmacogenetics Implementation Consortium guidelines for human leukocyte antigen-B genotype and allopurinol dosing. *Clin Pharmacol Ther*. 2013;93(2):153–158.",
+   "doi": "10.1038/clpt.2012.209",
+   "title": "CPIC HLA-B and allopurinol",
+   "source": "Clin Pharmacol Ther · 2013"
+  },
+  {
+   "text": "Swinney DC, Anthony J. How were new medicines discovered? *Nat Rev Drug Discov*. 2011;10(7):507–519.",
+   "doi": "10.1038/nrd3480",
+   "title": "How new medicines were discovered",
+   "source": "Nat Rev Drug Discov · 2011"
+  },
+  {
+   "text": "Brent J, McMartin K, Phillips S, et al. Fomepizole for the treatment of ethylene glycol poisoning. *N Engl J Med*. 1999;340(11):832–838.",
+   "doi": "10.1056/NEJM199903183401102",
+   "title": "Fomepizole for ethylene glycol",
+   "source": "N Engl J Med · 1999"
+  },
+  {
+   "text": "Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. *Nephron*. 1976;16(1):31–41.",
+   "doi": "10.1159/000180580",
+   "title": "Cockcroft-Gault equation",
+   "source": "Nephron · 1976"
+  },
+  {
+   "text": "Pirmohamed M, Burnside G, Eriksson N, et al. A randomized trial of genotype-guided dosing of warfarin. *N Engl J Med*. 2013;369(24):2294–2303.",
+   "doi": "10.1056/NEJMoa1311386",
+   "title": "EU-PACT warfarin trial",
+   "source": "N Engl J Med · 2013"
+  }
+ ],
+ "glossary": {
+  "pharmacokinetics": [
+   "Pharmacokinetics",
+   "What the body does to a drug: absorption, distribution, metabolism and excretion.",
+   "Pharmacology › General pharmacology"
+  ],
+  "pharmacodynamics": [
+   "Pharmacodynamics",
+   "What a drug does to the body; the link between concentration and effect.",
+   "Pharmacology › General pharmacology"
+  ],
+  "drug interaction": [
+   "Drug interaction",
+   "Change in the effect of one drug caused by another drug, food or herb.",
+   "Pharmacology › General pharmacology"
+  ],
+  "therapeutic index": [
+   "Therapeutic index",
+   "Ratio of toxic dose to effective dose; small values mean a narrow safety margin.",
+   "Pharmacology › General pharmacology"
+  ],
+  "beta-arrestin": [
+   "Beta-arrestin",
+   "Protein that binds phosphorylated GPCRs, blocks G-protein coupling and drives internalization.",
+   "Pharmacology › General pharmacology"
+  ],
+  "nitrates": [
+   "Nitrates",
+   "Vasodilators such as glyceryl trinitrate; high first-pass metabolism.",
+   "Pharmacology › Cardiovascular drugs"
+  ],
+  "bioavailability": [
+   "Bioavailability",
+   "Fraction of an administered dose that reaches the systemic circulation unchanged.",
+   "Pharmacology › General pharmacology"
+  ],
+  "volume of distribution": [
+   "Volume of distribution",
+   "Apparent volume linking the amount of drug in the body to its plasma concentration.",
+   "Pharmacology › General pharmacology"
+  ],
+  "clearance": [
+   "Clearance",
+   "Volume of plasma cleared of drug per unit time.",
+   "Pharmacology › General pharmacology"
+  ],
+  "half-life": [
+   "Half-life",
+   "Time for the plasma concentration of a drug to fall by half.",
+   "Pharmacology › General pharmacology"
+  ],
+  "cyp450": [
+   "Cytochrome P450",
+   "Family of hepatic enzymes responsible for most phase I drug metabolism.",
+   "Pharmacology › General pharmacology"
+  ],
+  "potency": [
+   "Potency",
+   "Dose or concentration needed for a defined effect (EC50).",
+   "Pharmacology › General pharmacology"
+  ],
+  "efficacy": [
+   "Efficacy",
+   "Maximum effect a drug can produce (Emax).",
+   "Pharmacology › General pharmacology"
+  ],
+  "agonist": [
+   "Agonist",
+   "Drug that binds a receptor and activates it.",
+   "Pharmacology › General pharmacology"
+  ],
+  "antagonist": [
+   "Antagonist",
+   "Drug that binds a receptor without activating it and blocks agonists.",
+   "Pharmacology › General pharmacology"
+  ],
+  "pharmacogenetics": [
+   "Pharmacogenetics",
+   "Study of how inherited variants change drug response.",
+   "Pharmacology › General pharmacology"
+  ],
+  "first-pass metabolism": [
+   "First-pass metabolism",
+   "Loss of an oral drug in the gut wall and liver before it reaches the systemic circulation.",
+   "Pharmacology › General pharmacology"
+  ],
+  "activated charcoal": [
+   "Activated charcoal",
+   "Adsorbent given early after some ingestions to reduce absorption.",
+   "Emergency medicine › Toxicology"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

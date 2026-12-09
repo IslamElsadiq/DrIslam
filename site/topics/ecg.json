@@ -1,0 +1,2241 @@
+{
+ "title": "ECG",
+ "category": [
+  "Internal medicine",
+  "Cardiology and angiology"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "The 12-lead electrocardiogram (ECG) records the heart's electrical activity from 12 viewpoints. It is the ==first test for chest pain, palpitations, syncope and suspected electrolyte problems==. {1, 7}"
+    },
+    {
+     "p": "Read every tracing in the same order: ==rate, rhythm, axis, intervals, chamber enlargement, then ST segments and T waves==. Always compare with an old ECG."
+    },
+    {
+     "p": "Two findings cannot wait. ^^A [[STEMI]] or STEMI equivalent needs reperfusion within minutes.^^ Peaked T waves with a wide QRS in [[hyperkalemia]] need IV calcium before the potassium result. {8, 9}"
+    },
+    {
+     "mindmap": {
+      "root": "ECG",
+      "nodes": [
+       {
+        "t": "Basics",
+        "s": "definitions",
+        "c": [
+         "12 leads, 25 mm/s, 10 mm/mV",
+         "Waves, segments, intervals"
+        ]
+       },
+       {
+        "t": "Electrical basis",
+        "s": "pathophysiology",
+        "c": [
+         "Toward the lead = upward",
+         "Action potential → waves"
+        ]
+       },
+       {
+        "t": "Systematic reading",
+        "s": "approach",
+        "c": [
+         "Rate → rhythm → axis",
+         "Intervals → size → ST/T"
+        ]
+       },
+       {
+        "t": "Axis",
+        "s": "axis",
+        "c": [
+         "Leads I and aVF",
+         "LAD: LAFB · RAD: RVH, PE"
+        ]
+       },
+       {
+        "t": "Intervals and blocks",
+        "s": "intervals",
+        "c": [
+         "PR, QRS, QTc limits",
+         "AV block, BBB, long QT"
+        ]
+       },
+       {
+        "t": "Hypertrophy",
+        "s": "hypertrophy",
+        "c": [
+         "LVH voltage + strain",
+         "RVH, atrial enlargement"
+        ]
+       },
+       {
+        "t": "Ischemia and MI",
+        "s": "ischemia",
+        "c": [
+         "STEMI criteria, territories",
+         "Posterior MI, Sgarbossa"
+        ]
+       },
+       {
+        "t": "Electrolytes, drugs",
+        "s": "electrolytes",
+        "c": [
+         "HyperK: peaked T → sine wave",
+         "Low K: U waves · Ca: QT"
+        ]
+       },
+       {
+        "t": "ST elevation DDx",
+        "s": "differential",
+        "c": [
+         "Pericarditis, early repol",
+         "LVH, LBBB, Brugada"
+        ]
+       },
+       {
+        "t": "Emergency and on-call",
+        "s": "acute",
+        "c": [
+         "Occlusion MI, hyperkalemia",
+         "Block, long QT, artefact"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Basics: leads, paper and waves",
+   "blocks": [
+    {
+     "h": "Recording {1}"
+    },
+    {
+     "ul": [
+      "**Paper speed:** 25 mm/s",
+      [
+       "==1 small box (1 mm) = 0.04 s==",
+       "==1 big box (5 mm) = 0.20 s=="
+      ],
+      "**Calibration:** 10 mm = 1 mV",
+      [
+       "Check the calibration pulse before calling voltage high or low"
+      ],
+      "**Limb leads (frontal plane)**",
+      [
+       "Bipolar: I, II, III",
+       "Augmented: aVR, aVL, aVF"
+      ],
+      "**Chest leads (horizontal plane):** V1–V6, right sternal edge → left mid-axillary line",
+      "**Extra leads**",
+      [
+       "==V3R–V4R==: right ventricle",
+       "==V7–V9==: posterior wall"
+      ]
+     ]
+    },
+    {
+     "h": "Waves, segments and intervals {1, 3}"
+    },
+    {
+     "table": {
+      "title": "Waves, segments and intervals",
+      "cols": [
+       "Represents",
+       "Normal value (adult)"
+      ],
+      "rows": [
+       {
+        "label": "P wave",
+        "cells": [
+         "Atrial depolarization",
+         "< 0.12 s; < 2.5 mm tall"
+        ]
+       },
+       {
+        "label": "PR interval",
+        "cells": [
+         "Atrial depolarization + AV node + His-Purkinje delay",
+         "==0.12–0.20 s=="
+        ]
+       },
+       {
+        "label": "QRS complex",
+        "cells": [
+         "Ventricular depolarization",
+         "==< 0.12 s== (usually ≤ 0.10 s)"
+        ]
+       },
+       {
+        "label": "J point",
+        "cells": [
+         "End of QRS, start of ST segment",
+         "Reference point for ST deviation"
+        ]
+       },
+       {
+        "label": "ST segment",
+        "cells": [
+         "Ventricular plateau (all cells depolarized)",
+         "Isoelectric"
+        ]
+       },
+       {
+        "label": "T wave",
+        "cells": [
+         "Ventricular repolarization",
+         "Concordant with QRS in most leads"
+        ]
+       },
+       {
+        "label": "QT interval",
+        "cells": [
+         "Depolarization + repolarization",
+         "QTc ^^≤ 450 ms (men), ≤ 460 ms (women)^^"
+        ]
+       },
+       {
+        "label": "U wave",
+        "cells": [
+         "Late repolarization (Purkinje/M cells)",
+         "Small; prominent in hypokalemia"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       3
+      ],
+      "label": "Component"
+     }
+    },
+    {
+     "figure": {
+      "svg": "<svg viewBox=\"0 0 600 316\" width=\"600\" role=\"img\" aria-label=\"Schematic ECG complex with waves and intervals\"><defs><pattern id=\"ecgS\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\"><path d=\"M10 0H0V10\" fill=\"none\" stroke=\"#dc2626\" stroke-opacity=\".12\" stroke-width=\".6\"/></pattern><pattern id=\"ecgB\" width=\"50\" height=\"50\" patternUnits=\"userSpaceOnUse\"><rect width=\"50\" height=\"50\" fill=\"url(#ecgS)\"/><path d=\"M50 0H0V50\" fill=\"none\" stroke=\"#dc2626\" stroke-opacity=\".28\" stroke-width=\"1\"/></pattern></defs><rect x=\"0\" y=\"30\" width=\"600\" height=\"220\" fill=\"url(#ecgB)\"/><rect x=\"60\" y=\"175\" width=\"50\" height=\"30\" fill=\"#2563eb\" fill-opacity=\".12\" data-tip=\"**P wave:** atrial depolarization. Normal < 0.12 s and < 2.5 mm tall in II; upright in I and II, inverted in aVR.\"/><rect x=\"110\" y=\"190\" width=\"30\" height=\"16\" fill=\"#16a34a\" fill-opacity=\".14\" data-tip=\"**PR segment:** conduction delay in the AV node and His-Purkinje system. Depressed in pericarditis; elevated in aVR.\"/><rect x=\"140\" y=\"72\" width=\"40\" height=\"164\" fill=\"#ea580c\" fill-opacity=\".10\" data-tip=\"**QRS complex:** ventricular depolarization. Normal < 0.12 s (< 3 small boxes). Q = first negative deflection, R = first positive, S = negative after R.\"/><rect x=\"180\" y=\"190\" width=\"50\" height=\"16\" fill=\"#7c3aed\" fill-opacity=\".14\" data-tip=\"**ST segment:** plateau (phase 2) of the ventricular action potential; normally isoelectric. Measure deviation at the J point against the PR segment.\"/><rect x=\"230\" y=\"160\" width=\"100\" height=\"44\" fill=\"#0891b2\" fill-opacity=\".12\" data-tip=\"**T wave:** ventricular repolarization. Normally concordant with the QRS (same direction) in most leads; peaked in hyperkalemia, inverted in ischemia or strain.\"/><rect x=\"342\" y=\"184\" width=\"36\" height=\"20\" fill=\"#16a34a\" fill-opacity=\".14\" data-tip=\"**U wave:** small wave after T, best seen in V2–V3; prominent in hypokalemia and bradycardia.\"/><circle cx=\"180\" cy=\"200\" r=\"4\" fill=\"#dc2626\" data-tip=\"**J point:** junction between the end of the QRS and the start of the ST segment; the reference point for ST elevation.\"/><path d=\"M10 200H60C70 200 75 185 85 185S100 200 110 200H140L146 210L160 80L172 230L180 200H230C255 198 270 168 285 168S318 200 330 200H345C352 200 356 190 360 190S368 200 375 200H460C470 200 475 185 485 185S500 200 510 200H540L546 210L560 80L572 230L580 200H630C655 198 670 168 685 168S718 200 730 200H600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><g fill=\"currentColor\" font-size=\"12\" font-weight=\"600\" text-anchor=\"middle\"><text x=\"85\" y=\"170\">P</text><text x=\"146\" y=\"222\">Q</text><text x=\"160\" y=\"68\">R</text><text x=\"186\" y=\"242\">S</text><text x=\"285\" y=\"158\">T</text><text x=\"360\" y=\"182\">U</text><text x=\"188\" y=\"193\" font-size=\"10\" font-weight=\"400\">J</text></g><g data-tip=\"**PR interval:** start of P to start of QRS. Normal 0.12–0.20 s. Long = first-degree AV block; short = pre-excitation (WPW) or junctional rhythm.\"><path d=\"M60 268H140M60 263V273M140 263V273\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"146\" y=\"272\" font-size=\"11\" fill=\"currentColor\">PR 0.12–0.20 s</text></g><g data-tip=\"**QRS duration:** ≥ 0.12 s = bundle branch block, ventricular rhythm, pacing, hyperkalemia or sodium-channel blocker toxicity.\"><path d=\"M140 286H180M140 281V291M180 281V291\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"186\" y=\"290\" font-size=\"11\" fill=\"currentColor\">QRS &lt; 0.12 s</text></g><g data-tip=\"**QT interval:** start of QRS to end of T. Correct for heart rate (QTc). Prolonged QTc (men > 450 ms, women > 460 ms) → torsades risk.\"><path d=\"M140 304H330M140 299V309M330 299V309\" stroke=\"#0891b2\" stroke-width=\"2\"/><text x=\"336\" y=\"308\" font-size=\"11\" fill=\"currentColor\">QT (correct for rate: QTc)</text></g><g data-tip=\"**RR interval:** time between two R waves. Rate = 300 ÷ number of big boxes, or 1500 ÷ number of small boxes (at 25 mm/s).\"><path d=\"M160 18H560M160 13V23M560 13V23\" stroke=\"#7c3aed\" stroke-width=\"2\"/><text x=\"566\" y=\"22\" font-size=\"11\" fill=\"currentColor\">RR</text></g></svg>",
+      "caption": "Schematic lead II complex on standard paper (small box 0.04 s, 0.1 mV).",
+      "credit": "Original DrKard diagram",
+      "hint": "Hover or tap a wave, segment or interval bar."
+     }
+    },
+    {
+     "h": "Leads and the wall they face {5}"
+    },
+    {
+     "table": {
+      "title": "Leads and the wall they face",
+      "cols": [
+       "Leads",
+       "Usual artery"
+      ],
+      "rows": [
+       {
+        "label": "Inferior",
+        "cells": [
+         "II, III, aVF",
+         "RCA (≈ 80–90%) or LCx"
+        ]
+       },
+       {
+        "label": "Septal",
+        "cells": [
+         "V1–V2",
+         "LAD (septal branches)"
+        ]
+       },
+       {
+        "label": "Anterior",
+        "cells": [
+         "V3–V4",
+         "LAD"
+        ]
+       },
+       {
+        "label": "Lateral",
+        "cells": [
+         "I, aVL, V5–V6",
+         "LCx or diagonal branches of the LAD"
+        ]
+       },
+       {
+        "label": "Posterior",
+        "cells": [
+         "V7–V9 (mirror in V1–V3)",
+         "LCx or RCA (posterior descending)"
+        ]
+       },
+       {
+        "label": "Right ventricle",
+        "cells": [
+         "V4R",
+         "Proximal RCA"
+        ]
+       }
+      ],
+      "cite": [
+       5
+      ],
+      "label": "Wall"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pathophysiology",
+   "title": "Electrical basis",
+   "blocks": [
+    {
+     "ul": [
+      "**Vector rule**",
+      [
+       "==Depolarization toward the positive electrode → upward==",
+       "Away → downward",
+       "Perpendicular → biphasic or flat"
+      ],
+      "**Repolarization** runs the opposite way (epicardium first)",
+      [
+       "→ normal T is upright where the QRS is upright",
+       "Each wave maps onto the [[cardiac action potential|action potential]]"
+      ],
+      "**Mean QRS axis:** sum of ventricular vectors in the frontal plane (normal −30° to +90°)",
+      "**R-wave progression**",
+      [
+       "V1: small r, deep S (septum depolarizes left → right)",
+       "R grows to V5",
+       "==Transition (R = S) in V3–V4=="
+      ]
+     ]
+    },
+    {
+     "h": "Ionic basis"
+    },
+    {
+     "table": {
+      "title": "Ventricular action potential and the surface ECG",
+      "cols": [
+       "Main current",
+       "ECG correlate"
+      ],
+      "rows": [
+       {
+        "label": "Phase 0",
+        "cells": [
+         "Fast Na⁺ influx (I_Na)",
+         "==QRS complex==; Na⁺ blockers (class I, TCAs) widen it"
+        ]
+       },
+       {
+        "label": "Phase 1",
+        "cells": [
+         "Transient K⁺ outflow (I_to)",
+         "J point; prominent I_to in RV epicardium → Brugada pattern"
+        ]
+       },
+       {
+        "label": "Phase 2",
+        "cells": [
+         "L-type Ca²⁺ in, K⁺ out (plateau)",
+         "==ST segment==; injury current shifts it"
+        ]
+       },
+       {
+        "label": "Phase 3",
+        "cells": [
+         "K⁺ outflow (I_Kr, I_Ks)",
+         "==T wave==; I_Kr block → long QT"
+        ]
+       },
+       {
+        "label": "Phase 4",
+        "cells": [
+         "Resting potential (I_K1)",
+         "TP segment (baseline)"
+        ]
+       }
+      ],
+      "label": "Phase"
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "**Pacemaker cells** (SA and AV node)",
+      [
+       "Phase 0 by ==Ca²⁺, not Na⁺==",
+       "Funny current (I_f) in phase 4 → automaticity"
+      ],
+      "**AV node** conducts slowly (Ca²⁺-dependent) → PR segment; lets the ventricles fill",
+      "**Injury current:** ischemic cells rest at a lower potential",
+      [
+       "^^Transmural injury → ST elevation^^",
+       "^^Subendocardial injury → ST depression^^"
+      ],
+      "**Hyperkalemia:** less negative resting potential",
+      [
+       "Na⁺ channels inactivate → slow conduction (wide QRS, flat P)",
+       "Faster phase 3 → peaked T"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "To predict any lead, picture the wavefront: ==toward the electrode = up, away = down==. The septum depolarizes left to right first, so V1 shows a small r and V6 a small septal q."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "approach",
+   "title": "Systematic interpretation",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Reading any 12-lead ECG",
+      "cite": [
+       1
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 1,
+        "k": "start",
+        "t": "Check name, date, calibration",
+        "items": [
+         "25 mm/s, 10 mm/mV",
+         "Lead reversal?"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 1,
+        "c": 2,
+        "k": "test",
+        "t": "Rate",
+        "items": [
+         "300 ÷ big boxes",
+         "Irregular: 10-s count × 6"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 1,
+        "c": 3,
+        "k": "test",
+        "t": "Rhythm",
+        "items": [
+         "P before every QRS?",
+         "Regular? Narrow or wide?"
+        ],
+        "s": "approach"
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 3,
+        "k": "test",
+        "t": "Axis",
+        "items": [
+         "Leads I and aVF"
+        ],
+        "s": "axis"
+       },
+       {
+        "id": "e",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Intervals",
+        "items": [
+         "PR, QRS, QTc"
+        ],
+        "s": "intervals"
+       },
+       {
+        "id": "f",
+        "r": 2,
+        "c": 1,
+        "k": "test",
+        "t": "Chamber size",
+        "items": [
+         "P shape, QRS voltage"
+        ],
+        "s": "hypertrophy"
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 1,
+        "k": "test",
+        "t": "Q waves, R progression"
+       },
+       {
+        "id": "h",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "ST segments and T waves",
+        "items": [
+         "Reciprocal change?"
+        ],
+        "s": "ischemia"
+       },
+       {
+        "id": "i",
+        "r": 3,
+        "c": 3,
+        "k": "dx",
+        "t": "Compare and conclude",
+        "items": [
+         "Old ECG",
+         "Clinical question"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "g",
+        "h"
+       ],
+       [
+        "h",
+        "i"
+       ]
+      ],
+      "caption": "Use the same order every time, even when one finding jumps out."
+     }
+    },
+    {
+     "h": "The eight steps {1}"
+    },
+    {
+     "ul": [
+      "**1. Label and calibration**",
+      [
+       "Name, date, 25 mm/s, 10 mm/mV",
+       "^^Limb lead reversal^^: negative P and QRS in I, positive aVR (mimics dextrocardia)"
+      ],
+      "**2. Rate**",
+      [
+       "Regular: ==300 ÷ big boxes between R waves==",
+       "Irregular: QRS count on the 10-s strip × 6"
+      ],
+      "**3. Rhythm**",
+      [
+       "P before every QRS? QRS after every P?",
+       "P upright in II?",
+       "Regular or irregular? Narrow or wide?"
+      ],
+      "**4. Axis:** leads I and aVF (then II)",
+      "**5. Intervals:** PR, QRS width, QTc",
+      "**6. Chamber enlargement:** P shape, QRS voltage, R in V1",
+      "**7. Q waves and R-wave progression**",
+      "**8. ST segments and T waves**",
+      [
+       "Elevation, depression, inversion",
+       "Look for ==reciprocal change==",
+       "Compare with old ECGs"
+      ]
+     ]
+    },
+    {
+     "figure": {
+      "src": "/img/topics/ecg/normal-12-lead.webp",
+      "alt": "12-lead ECG printout at 25 mm/s in the standard 3 by 4 layout (I, II, III, aVR, aVL, aVF, V1 to V6) showing regular narrow complexes at about 62 beats per minute, each preceded by a P wave, with upright T waves in most leads and a negative complex in aVR.",
+      "caption": "Normal sinus rhythm: practise the eight-step read on this tracing, checking rate, regular P–QRS relationship, axis, intervals and the progressive R-wave growth from V1 to V6.",
+      "credit": "MoodyGroove · Wikimedia Commons",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:12_lead_ECG_of_a_26_year_old_male.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+     }
+    },
+    {
+     "h": "Heart rate at 25 mm/s"
+    },
+    {
+     "table": {
+      "title": "Heart rate at 25 mm/s",
+      "cols": [
+       "Big boxes between R waves",
+       "Rate (/min)"
+      ],
+      "rows": [
+       {
+        "label": "Box count",
+        "cells": [
+         "1 · 2 · 3 · 4 · 5 · 6",
+         "300 · 150 · 100 · 75 · 60 · 50"
+        ]
+       },
+       {
+        "label": "Small-box method",
+        "cells": [
+         "1500 ÷ small boxes",
+         "Most exact for regular rhythms"
+        ]
+       },
+       {
+        "label": "Irregular rhythm",
+        "cells": [
+         "QRS complexes in 10 s × 6",
+         "Use for AF or ectopy"
+        ]
+       }
+      ],
+      "label": "Method"
+     },
+     "lv": [
+      "s1",
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "h": "Rhythm recognition {1}"
+    },
+    {
+     "table": {
+      "title": "Rhythm recognition",
+      "cols": [
+       "Key ECG clue",
+       "Think"
+      ],
+      "rows": [
+       {
+        "group": "Narrow QRS"
+       },
+       {
+        "label": "Regular, P before each QRS",
+        "cells": [
+         "Upright P in II, rate 60–100",
+         "==Sinus rhythm=="
+        ]
+       },
+       {
+        "label": "Irregularly irregular, no P",
+        "cells": [
+         "Fibrillatory baseline",
+         "==[[Atrial fibrillation]]=="
+        ]
+       },
+       {
+        "label": "Regular ~150/min",
+        "cells": [
+         "Sawtooth waves in II, III, aVF",
+         "^^Atrial flutter with 2:1 block^^"
+        ]
+       },
+       {
+        "label": "Regular 150–250/min",
+        "cells": [
+         "P hidden or retrograde",
+         "AVNRT or AVRT"
+        ]
+       },
+       {
+        "label": "Irregular, ≥ 3 P morphologies",
+        "cells": [
+         "Rate > 100",
+         "^^Multifocal atrial tachycardia^^ (COPD)"
+        ]
+       },
+       {
+        "group": "Wide QRS (≥ 0.12 s)"
+       },
+       {
+        "label": "Regular wide-complex tachycardia",
+        "cells": [
+         "AV dissociation, fusion/capture beats, concordance",
+         "==[[Ventricular tachycardia]] until proven otherwise=="
+        ]
+       },
+       {
+        "label": "Twisting polymorphic VT",
+        "cells": [
+         "Long QT before onset",
+         "^^Torsades de pointes^^"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ],
+      "label": "Pattern"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "==Compare with the previous ECG first.== A new LBBB, new Q waves or new T inversion changes management; an unchanged one usually does not."
+     }
+    }
+   ]
+  },
+  {
+   "id": "axis",
+   "title": "Axis",
+   "blocks": [
+    {
+     "h": "Quick axis by two leads {2}"
+    },
+    {
+     "table": {
+      "title": "Quick axis by two leads",
+      "cols": [
+       "Lead I",
+       "Lead aVF",
+       "Axis"
+      ],
+      "rows": [
+       {
+        "label": "Normal",
+        "cells": [
+         "+",
+         "+",
+         "0° to +90°"
+        ]
+       },
+       {
+        "label": "Normal or mild LAD",
+        "cells": [
+         "+",
+         "−",
+         "Check II: II + → normal (0 to −30°); II − → ==LAD== (< −30°)"
+        ]
+       },
+       {
+        "label": "Right axis deviation",
+        "cells": [
+         "−",
+         "+",
+         "+90° to +180°"
+        ]
+       },
+       {
+        "label": "Extreme axis",
+        "cells": [
+         "−",
+         "−",
+         "−90° to ±180°: ^^VT, lead reversal^^"
+        ]
+       }
+      ],
+      "cite": [
+       2
+      ],
+      "label": "Result"
+     }
+    },
+    {
+     "figure": {
+      "svg": "<svg viewBox=\"0 0 360 300\" width=\"360\" role=\"img\" aria-label=\"Hexaxial reference system with axis zones\"><path d=\"M160 150L250.9 97.5A105 105 0 0 1 160.0 255.0Z\" fill=\"#16a34a\" fill-opacity=\".16\" data-tip=\"**Normal axis (−30° to +90°):** QRS positive in I and in II (aVF may be slightly negative if the axis is between −30° and 0°).\"/><path d=\"M160 150L160.0 45.0A105 105 0 0 1 250.9 97.5Z\" fill=\"#2563eb\" fill-opacity=\".16\" data-tip=\"**Left axis deviation (−30° to −90°):** I positive, II negative. Causes: left anterior fascicular block, inferior MI, LVH, LBBB, WPW, paced rhythm.\"/><path d=\"M160 150L160.0 255.0A105 105 0 0 1 55.0 150.0Z\" fill=\"#ea580c\" fill-opacity=\".16\" data-tip=\"**Right axis deviation (+90° to +180°):** I negative, aVF positive. Causes: RVH, PE or acute cor pulmonale, left posterior fascicular block, lateral MI, normal in children and tall thin adults.\"/><path d=\"M160 150L55.0 150.0A105 105 0 0 1 160.0 45.0Z\" fill=\"#dc2626\" fill-opacity=\".16\" data-tip=\"**Extreme axis (−90° to ±180°):** I and aVF both negative. Think ventricular tachycardia, lead misplacement or severe RVH.\"/><g stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\".75\"><path d=\"M55.0 150.0L265.0 150.0\"/><path d=\"M107.5 59.1L212.5 240.9\"/><path d=\"M212.5 59.1L107.5 240.9\"/><path d=\"M160.0 45.0L160.0 255.0\"/><path d=\"M69.1 202.5L250.9 97.5\"/><path d=\"M250.9 202.5L69.1 97.5\"/></g><circle cx=\"160\" cy=\"150\" r=\"3\" fill=\"currentColor\"/><g fill=\"currentColor\" font-size=\"11\" text-anchor=\"middle\"><text x=\"285\" y=\"154\" font-weight=\"600\">I 0°</text><text x=\"222\" y=\"262\" font-weight=\"600\">II +60°</text><text x=\"98\" y=\"262\" font-weight=\"600\">III +120°</text><text x=\"160\" y=\"279\" font-weight=\"600\">aVF +90°</text><text x=\"268\" y=\"92\" font-weight=\"600\">aVL −30°</text><text x=\"52\" y=\"92\" font-weight=\"600\">aVR −150°</text><text x=\"35\" y=\"154\" opacity=\".7\">±180°</text><text x=\"160\" y=\"29\" opacity=\".7\">−90°</text></g><g font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\"><text x=\"209\" y=\"203\" fill=\"#16a34a\">Normal</text><text x=\"211\" y=\"103\" fill=\"#2563eb\">Left</text><text x=\"109\" y=\"205\" fill=\"#ea580c\">Right</text><text x=\"140\" y=\"79\" fill=\"#dc2626\">Extreme</text></g></svg>",
+      "caption": "Hexaxial reference system: the six limb leads and the axis zones.",
+      "credit": "Original DrKard diagram",
+      "hint": "Hover or tap a shaded zone."
+     },
+     "lv": [
+      "s1",
+      "ck",
+      "res",
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "**Left axis deviation**",
+      [
+       "==Left anterior fascicular block== (most common)",
+       "Inferior MI, LBBB, LVH",
+       "WPW, RV pacing, hyperkalemia"
+      ],
+      "**Right axis deviation**",
+      [
+       "==RVH, acute PE, COPD==",
+       "Left posterior fascicular block (by exclusion)",
+       "Lateral MI, dextrocardia, lead reversal",
+       "Normal in children"
+      ],
+      "**Isoelectric lead method:** the axis is perpendicular to the lead with an equiphasic QRS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intervals",
+   "title": "Intervals and conduction",
+   "blocks": [
+    {
+     "h": "PR interval {10}"
+    },
+    {
+     "ul": [
+      "**Long PR (> 0.20 s)** → ==first-degree AV block==",
+      [
+       "AV-nodal drugs, vagal tone",
+       "Inferior MI, Lyme carditis"
+      ],
+      "**Short PR (< 0.12 s)**",
+      [
+       "+ ^^delta wave^^ + wide QRS → pre-excitation ([[WPW]])",
+       "Without delta wave → junctional or low atrial rhythm"
+      ],
+      "**PR depression** (PR elevation in aVR) → acute pericarditis"
+     ]
+    },
+    {
+     "h": "AV block {10}"
+    },
+    {
+     "table": {
+      "title": "AV block",
+      "cols": [
+       "ECG",
+       "Level of block",
+       "Action"
+      ],
+      "rows": [
+       {
+        "label": "First degree",
+        "cells": [
+         "PR > 0.20 s, every P conducted",
+         "Usually AV node",
+         "Observe"
+        ]
+       },
+       {
+        "label": "Second degree, Mobitz I (Wenckebach)",
+        "cells": [
+         "==PR lengthens until a P is dropped==",
+         "AV node",
+         "Usually benign; stop AV nodal drugs"
+        ]
+       },
+       {
+        "label": "Second degree, Mobitz II",
+        "cells": [
+         "^^Constant PR, sudden dropped P^^; often wide QRS",
+         "His-Purkinje",
+         "==Pacing== (risk of complete block)"
+        ]
+       },
+       {
+        "label": "2:1 block",
+        "cells": [
+         "Every other P dropped",
+         "Either level",
+         "Wide QRS or no PR change with exercise → infranodal"
+        ]
+       },
+       {
+        "label": "Third degree (complete)",
+        "cells": [
+         "==P and QRS independent==; regular escape",
+         "Node (narrow escape) or below (wide escape)",
+         "Atropine/pacing; ^^permanent pacemaker^^ unless reversible"
+        ]
+       }
+      ],
+      "cite": [
+       10
+      ],
+      "label": "Type"
+     }
+    },
+    {
+     "h": "Bundle branch blocks (QRS ≥ 120 ms) {2}"
+    },
+    {
+     "table": {
+      "title": "Bundle branch blocks (QRS ≥ 120 ms)",
+      "cols": [
+       "Key leads",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "RBBB",
+        "cells": [
+         "==rSR′ in V1–V2==; wide slurred S in I and V6",
+         "Normal variant possible; PE, RV strain, ASD"
+        ]
+       },
+       {
+        "label": "[[LBBB]]",
+        "cells": [
+         "==Broad notched R in I, aVL, V5–V6; no septal q; deep QS/rS in V1==",
+         "^^Almost always structural heart disease^^; ST/T discordant to QRS is expected"
+        ]
+       },
+       {
+        "label": "Left anterior fascicular block",
+        "cells": [
+         "Axis −45° or more; qR in aVL, rS in II, III, aVF",
+         "QRS < 120 ms"
+        ]
+       },
+       {
+        "label": "Bifascicular block",
+        "cells": [
+         "RBBB + LAFB (or LPFB)",
+         "Syncope → look for intermittent complete block"
+        ]
+       },
+       {
+        "label": "Nonspecific IVCD",
+        "cells": [
+         "QRS ≥ 110 ms without BBB pattern",
+         "Cardiomyopathy, drugs, hyperkalemia"
+        ]
+       }
+      ],
+      "cite": [
+       2
+      ],
+      "label": "Block"
+     }
+    },
+    {
+     "h": "QT interval {3, 11}"
+    },
+    {
+     "ul": [
+      "**Measure** QRS onset → end of T (tangent method) in II or V5",
+      [
+       "Exclude U waves",
+       "Report the [[QTc]]"
+      ],
+      "**Correct for rate**",
+      [
+       "Bazett: QT ÷ √RR (s)",
+       "^^Bazett over-corrects at fast rates^^ → Fridericia (QT ÷ ∛RR) above ~90/min"
+      ],
+      "**Prolonged:** QTc > 450 ms (men), > 460 ms (women)",
+      [
+       "==QTc > 500 ms or a rise > 60 ms → high torsades risk=="
+      ],
+      "**Causes of long QT** → [[torsades]] risk",
+      [
+       "^^Low K⁺, Mg²⁺, Ca²⁺^^",
+       "Drugs: class IA/III, macrolides, fluoroquinolones, haloperidol, ondansetron, methadone",
+       "Congenital LQTS",
+       "Bradycardia, hypothermia, ischemia"
+      ],
+      "**Short QT:** hypercalcemia, digoxin, congenital short QT"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Quick screen: ==if the T wave ends past halfway between two R waves, the QT is probably long== (valid at normal rates only)."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 70-year-old man on no medicines has dizziness. The ECG shows a constant PR of 0.18 s, some P waves suddenly not followed by a QRS, and QRS 140 ms with RBBB pattern. What is the next step?",
+      "options": [
+       "Reassure; this is a benign vagal rhythm",
+       "Admit with telemetry and plan pacing",
+       "Start metoprolol",
+       "Repeat ECG in 3 months"
+      ],
+      "a": 1,
+      "why": "Constant PR with sudden dropped beats and a wide QRS is Mobitz II, a block below the AV node with a high risk of complete heart block. It needs monitoring and a pacemaker. Mobitz I (PR lengthening) is the usually benign nodal form.",
+      "cite": [
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "hypertrophy",
+   "title": "Chamber enlargement",
+   "blocks": [
+    {
+     "h": "Atrial and ventricular enlargement {4}"
+    },
+    {
+     "table": {
+      "title": "Atrial and ventricular enlargement",
+      "cols": [
+       "ECG criteria",
+       "Typical causes"
+      ],
+      "rows": [
+       {
+        "label": "Left atrial enlargement",
+        "cells": [
+         "P ≥ 0.12 s, notched in II (P mitrale); ==deep terminal negative P in V1== (≥ 1 mm × 1 mm)",
+         "Mitral stenosis, LVH, HFpEF"
+        ]
+       },
+       {
+        "label": "Right atrial enlargement",
+        "cells": [
+         "==P > 2.5 mm in II== (P pulmonale) or > 1.5 mm in V1",
+         "Pulmonary hypertension, COPD, tricuspid disease"
+        ]
+       },
+       {
+        "label": "Left ventricular hypertrophy",
+        "cells": [
+         "==Sokolow-Lyon: S in V1 + R in V5 or V6 ≥ 35 mm==; ^^Cornell: R in aVL + S in V3 > 28 mm (men), > 20 mm (women)^^; R in aVL ≥ 11 mm",
+         "Hypertension, aortic stenosis, HCM"
+        ]
+       },
+       {
+        "label": "LV strain pattern",
+        "cells": [
+         "Downsloping ST depression with asymmetric T inversion in V5–V6, I, aVL",
+         "Long-standing pressure overload; worse prognosis"
+        ]
+       },
+       {
+        "label": "Right ventricular hypertrophy",
+        "cells": [
+         "==R > S in V1== (R ≥ 7 mm), right axis deviation, RV strain in V1–V3, deep S in V5–V6",
+         "Pulmonary hypertension, pulmonary stenosis, chronic lung disease"
+        ]
+       }
+      ],
+      "cite": [
+       4
+      ],
+      "label": "Finding"
+     }
+    },
+    {
+     "ul": [
+      "**Accuracy:** voltage criteria are ^^specific but insensitive (often < 50%)^^ → ==echo is the test for LVH==",
+      "**High voltage without disease:** young, thin adults and athletes",
+      "**Low voltage:** QRS < 5 mm in all limb leads",
+      [
+       "==Pericardial effusion==",
+       "Obesity, COPD, hypothyroidism",
+       "^^Amyloidosis: low voltage despite thick walls on echo^^"
+      ],
+      "**Electrical alternans** + low voltage + tachycardia → ==cardiac tamponade=="
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ischemia",
+   "title": "Ischemia and infarction",
+   "blocks": [
+    {
+     "h": "Evolution of a STEMI {5}"
+    },
+    {
+     "ul": [
+      "**Minutes**",
+      [
+       "^^Hyperacute T waves^^ (broad, tall, symmetric)",
+       "→ ==ST elevation== (convex or straight)"
+      ],
+      "**Hours:** Q waves form, R waves shrink",
+      "**Days:** ST returns to baseline, T waves invert",
+      "**Weeks to months:** Q waves persist",
+      [
+       "^^ST elevation weeks after anterior MI → LV aneurysm^^"
+      ]
+     ]
+    },
+    {
+     "h": "STEMI thresholds: new ST elevation at the J point in ≥ 2 contiguous leads {7}"
+    },
+    {
+     "table": {
+      "title": "STEMI ST-elevation thresholds (new, at the J point, in ≥ 2 contiguous leads)",
+      "cols": [
+       "Threshold"
+      ],
+      "rows": [
+       {
+        "label": "V2–V3, men ≥ 40 y",
+        "cells": [
+         "==≥ 2 mm=="
+        ]
+       },
+       {
+        "label": "V2–V3, men < 40 y",
+        "cells": [
+         "≥ 2.5 mm"
+        ]
+       },
+       {
+        "label": "V2–V3, women",
+        "cells": [
+         "≥ 1.5 mm"
+        ]
+       },
+       {
+        "label": "All other leads",
+        "cells": [
+         "==≥ 1 mm=="
+        ]
+       },
+       {
+        "label": "V7–V9 (posterior)",
+        "cells": [
+         "≥ 0.5 mm"
+        ]
+       },
+       {
+        "label": "V3R–V4R (right ventricle)",
+        "cells": [
+         "≥ 0.5 mm (≥ 1 mm in men < 30 y)"
+        ]
+       }
+      ],
+      "cite": [
+       7
+      ],
+      "label": "Leads"
+     }
+    },
+    {
+     "h": "Patterns that need the cath lab without classic STEMI {8, 9}"
+    },
+    {
+     "ul": [
+      "**Posterior MI**",
+      [
+       "==ST depression V1–V3 with tall R and upright T==",
+       "→ record V7–V9"
+      ],
+      "**Right ventricular MI** (with inferior STEMI)",
+      [
+       "ST elevation in V4R",
+       "^^III > II elevation^^",
+       "Preload dependent"
+      ],
+      "**New LBBB or paced rhythm + ischemic symptoms** → ==[[Sgarbossa criteria|sgarbossa]]== (calculator below) {6}",
+      "**Widespread ST depression + ST elevation in aVR**",
+      [
+       "Left main or multivessel ischemia",
+       "Or diffuse subendocardial ischemia from another cause"
+      ],
+      "**de Winter pattern:** upsloping ST depression + tall symmetric T in V1–V6 → proximal LAD occlusion",
+      "**Wellens pattern:** deep or biphasic T inversion in V2–V3 after pain settles",
+      [
+       "==Critical proximal LAD stenosis; no stress test=="
+      ]
+     ]
+    },
+    {
+     "h": "Sgarbossa criteria for MI in LBBB {6}"
+    },
+    {
+     "calc": {
+      "title": "Sgarbossa criteria (MI with LBBB or ventricular pacing)",
+      "cite": [
+       6
+      ],
+      "items": [
+       {
+        "t": "Concordant ST elevation ≥ 1 mm in any lead with a positive QRS",
+        "p": 5
+       },
+       {
+        "t": "Concordant ST depression ≥ 1 mm in V1, V2 or V3",
+        "p": 3
+       },
+       {
+        "t": "Discordant ST elevation ≥ 5 mm in any lead with a negative QRS",
+        "p": 2
+       }
+      ],
+      "bands": [
+       {
+        "max": 2,
+        "t": "Below 3: not diagnostic",
+        "d": "Does not exclude MI. Serial ECGs and troponin; consider the Smith-modified rule (ST/S ratio ≤ −0.25)."
+       },
+       {
+        "min": 3,
+        "t": "3 or more: acute MI likely",
+        "d": "Highly specific for acute coronary occlusion → treat as STEMI and activate the cath lab."
+       }
+      ]
+     }
+    },
+    {
+     "h": "Localizing the culprit artery {5}"
+    },
+    {
+     "table": {
+      "title": "Localizing the culprit artery",
+      "cols": [
+       "Leads with ST elevation",
+       "Reciprocal change"
+      ],
+      "rows": [
+       {
+        "label": "Inferior (RCA)",
+        "cells": [
+         "II, III, aVF; ==III > II==; ST elevation in V1 or V4R → proximal RCA/RV",
+         "I, aVL"
+        ]
+       },
+       {
+        "label": "Inferior (LCx)",
+        "cells": [
+         "II, III, aVF with II ≥ III; lateral leads may join",
+         "V1–V3 depression (posterior)"
+        ]
+       },
+       {
+        "label": "Anterior (LAD)",
+        "cells": [
+         "V1–V4 (± V5–V6, I, aVL)",
+         "II, III, aVF"
+        ]
+       },
+       {
+        "label": "Proximal LAD",
+        "cells": [
+         "V1–V4 + aVL ± new RBBB",
+         "Inferior leads"
+        ]
+       },
+       {
+        "label": "High lateral (diagonal / LCx)",
+        "cells": [
+         "I, aVL (± V5–V6)",
+         "III, aVF"
+        ]
+       }
+      ],
+      "cite": [
+       5
+      ],
+      "label": "Territory"
+     }
+    },
+    {
+     "h": "NSTE-ACS and nonspecific changes"
+    },
+    {
+     "ul": [
+      "**ST depression** ≥ 0.5 mm, horizontal or downsloping, in ≥ 2 contiguous leads → subendocardial ischemia",
+      "**T inversion** ≥ 1 mm in leads with a prominent R → possible ischemia; nonspecific alone",
+      "**Pathological Q wave**",
+      [
+       "≥ 0.04 s or ≥ 25% of the R height",
+       "≥ 0.02 s in V2–V3",
+       "→ prior transmural MI"
+      ],
+      "**==A normal ECG does not exclude ACS==**",
+      [
+       "LCx occlusions are often ECG-silent",
+       "→ serial ECGs, troponin, posterior leads"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "^^The occlusion-MI view:^^ about a quarter of acute coronary occlusions miss STEMI millimetre criteria. Posterior MI, de Winter T waves and Sgarbossa-positive LBBB are treated as STEMI equivalents in current guidelines. {8, 9}"
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 64-year-old woman has 40 minutes of crushing chest pain. ECG: 2 mm horizontal ST depression in V1–V3 with tall R waves and upright T waves; no ST elevation. What is the next step?",
+      "options": [
+       "Treat as NSTEMI and plan angiography within 72 hours",
+       "Record posterior leads V7–V9",
+       "Exercise stress test",
+       "Repeat ECG tomorrow"
+      ],
+      "a": 1,
+      "why": "ST depression with tall R waves in V1–V3 is the mirror image of a posterior MI. Posterior leads showing ST elevation ≥ 0.5 mm confirm a STEMI equivalent needing immediate reperfusion.",
+      "cite": [
+       7,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "electrolytes",
+   "title": "Electrolytes, drugs and other patterns",
+   "blocks": [
+    {
+     "h": "Electrolyte disturbances {3}"
+    },
+    {
+     "table": {
+      "title": "Electrolyte disturbances",
+      "cols": [
+       "ECG changes, in order of severity",
+       "Note"
+      ],
+      "rows": [
+       {
+        "label": "Hyperkalemia",
+        "cells": [
+         "==Peaked narrow T== → PR prolongs, P flattens/disappears → ==QRS widens== → sine wave → VF or asystole",
+         "^^ECG correlates poorly with the level^^; any QRS widening is an emergency"
+        ]
+       },
+       {
+        "label": "Hypokalemia",
+        "cells": [
+         "T flattening, ==U waves==, ST depression, apparent long QT (QU)",
+         "↑ risk of torsades and digoxin toxicity"
+        ]
+       },
+       {
+        "label": "Hypercalcemia",
+        "cells": [
+         "==Short QT== (short ST segment); Osborn-like J waves when severe",
+         ""
+        ]
+       },
+       {
+        "label": "Hypocalcemia",
+        "cells": [
+         "==Long QT from a long ST segment==, T normal",
+         "Post-thyroidectomy, hypoparathyroidism"
+        ]
+       },
+       {
+        "label": "Hypomagnesemia",
+        "cells": [
+         "Long QT, torsades",
+         "Replace together with K⁺"
+        ]
+       }
+      ],
+      "cite": [
+       3
+      ],
+      "label": "Disturbance"
+     }
+    },
+    {
+     "h": "Drugs and other conditions {3, 11}"
+    },
+    {
+     "table": {
+      "title": "Drugs and other conditions",
+      "cols": [
+       "ECG"
+      ],
+      "rows": [
+       {
+        "label": "Digoxin effect",
+        "cells": [
+         "==Scooped (\"reverse tick\") ST depression==, short QT; toxicity → ^^atrial tachycardia with block, bidirectional VT^^, any brady- or tachyarrhythmia"
+        ]
+       },
+       {
+        "label": "Sodium channel blockade (TCA, class IC)",
+        "cells": [
+         "^^QRS > 100 ms, terminal R in aVR > 3 mm^^, right axis of the terminal QRS → IV sodium bicarbonate"
+        ]
+       },
+       {
+        "label": "Hypothermia",
+        "cells": [
+         "Bradycardia, ^^Osborn (J) waves^^, long intervals, shivering artefact"
+        ]
+       },
+       {
+        "label": "Acute PE",
+        "cells": [
+         "Sinus tachycardia (most common), RBBB, RAD, T inversion V1–V4, S1Q3T3 (specific, insensitive)"
+        ]
+       },
+       {
+        "label": "Acute pericarditis",
+        "cells": [
+         "==Diffuse concave ST elevation + PR depression==, PR elevation and ST depression in aVR"
+        ]
+       },
+       {
+        "label": "[[Brugada syndrome]] pattern (type 1)",
+        "cells": [
+         "^^Coved ST elevation ≥ 2 mm with T inversion in V1–V2^^"
+        ]
+       },
+       {
+        "label": "WPW",
+        "cells": [
+         "Short PR, delta wave, wide QRS; ^^AF with pre-excitation → avoid AV nodal blockers^^"
+        ]
+       },
+       {
+        "label": "Raised intracranial pressure",
+        "cells": [
+         "Deep, wide T inversions (\"cerebral T waves\"), long QT"
+        ]
+       }
+      ],
+      "cite": [
+       3,
+       11
+      ],
+      "label": "Condition"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "==Peaked T waves or a widening QRS in a renal patient: IV calcium now==, then insulin–glucose and recheck. Do not wait for the lab potassium when the ECG shows conduction changes."
+     },
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 58-year-old man on hemodialysis missed two sessions. He is weak. ECG: peaked T waves, absent P waves and QRS 160 ms. The potassium result is pending. What first?",
+      "options": [
+       "Wait for the potassium level",
+       "IV calcium gluconate",
+       "Oral sodium polystyrene sulfonate",
+       "IV furosemide"
+      ],
+      "a": 1,
+      "why": "A widened QRS with peaked T waves is a hyperkalemic emergency. IV calcium stabilizes the myocardium within minutes; insulin–glucose and dialysis follow. Resins and diuretics act too slowly.",
+      "cite": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "differential",
+   "title": "Differential diagnosis of ST elevation",
+   "blocks": [
+    {
+     "h": "STEMI vs mimics {5, 7}"
+    },
+    {
+     "table": {
+      "title": "STEMI vs mimics",
+      "cols": [
+       "Distribution",
+       "Clues"
+      ],
+      "rows": [
+       {
+        "label": "STEMI",
+        "cells": [
+         "Coronary territory",
+         "==Reciprocal depression==, convex ST, Q waves, dynamic change"
+        ]
+       },
+       {
+        "label": "Acute [[pericarditis]]",
+        "cells": [
+         "Diffuse (except aVR, V1)",
+         "Concave ST, PR depression, no reciprocal change (except aVR), pleuritic positional pain, rub"
+        ]
+       },
+       {
+        "label": "Benign early repolarization",
+        "cells": [
+         "V2–V5 mainly",
+         "Notched J point, concave ST, stable over time, young patient"
+        ]
+       },
+       {
+        "label": "LV hypertrophy",
+        "cells": [
+         "V1–V3 (discordant to deep S)",
+         "High voltage, strain in lateral leads"
+        ]
+       },
+       {
+        "label": "LBBB / ventricular pacing",
+        "cells": [
+         "V1–V3 discordant",
+         "Use Sgarbossa criteria"
+        ]
+       },
+       {
+        "label": "LV aneurysm",
+        "cells": [
+         "Anterior leads",
+         "Q waves with persistent ST elevation, old MI"
+        ]
+       },
+       {
+        "label": "Brugada",
+        "cells": [
+         "V1–V2",
+         "Coved ST, T inversion; syncope, family history of sudden death"
+        ]
+       },
+       {
+        "label": "Takotsubo",
+        "cells": [
+         "Anterior, often diffuse",
+         "Postmenopausal woman, emotional or physical stress; apical ballooning"
+        ]
+       },
+       {
+        "label": "Hyperkalemia",
+        "cells": [
+         "V1–V2",
+         "Peaked T, wide QRS"
+        ]
+       }
+      ],
+      "cite": [
+       5,
+       7
+      ],
+      "label": "Cause"
+     }
+    }
+   ]
+  },
+  {
+   "id": "management",
+   "title": "Using the ECG in practice",
+   "blocks": [
+    {
+     "h": "Pitfalls and refinements {2, 6}"
+    },
+    {
+     "ul": [
+      "**Smith-modified Sgarbossa:** replaces the 5-mm discordant rule with ==ST/S ratio ≤ −0.25== → more sensitive",
+      "**Strict LBBB criteria**",
+      [
+       "QRS ≥ 120 ms",
+       "Broad notched R in I, aVL, V5–V6",
+       "No q in I, V5–V6",
+       "R-peak time > 60 ms in V5–V6"
+      ],
+      "**Wide-complex tachycardia: favours VT**",
+      [
+       "Structural heart disease",
+       "AV dissociation",
+       "QRS > 160 ms, precordial concordance, northwest axis",
+       "^^Never give verapamil to an undiagnosed wide-complex tachycardia^^"
+      ],
+      "**Athletes** {13}",
+      [
+       "Normal: sinus bradycardia, first-degree block, early repolarization, isolated voltage LVH",
+       "Needs workup: T inversion beyond V2 (non-Black athletes), pathological Q waves, LBBB"
+      ],
+      "**QTc with a wide QRS:** QRS inflates the QT → use JT interval or a correction per local protocol"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Guideline recommendations {7, 8, 12}",
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "table": {
+      "title": "Selected recommendations",
+      "cols": [
+       "Guideline",
+       "Class / LOE"
+      ],
+      "rows": [
+       {
+        "label": "12-lead ECG within 10 min of arrival with acute chest pain",
+        "cells": [
+         "2021 AHA/ACC chest pain {7}; 2023 ESC ACS {8}",
+         "Class 1, B-NR; Class I, B"
+        ]
+       },
+       {
+        "label": "Posterior leads V7–V9 if initial ECG nondiagnostic",
+        "cells": [
+         "2021 AHA/ACC chest pain {7}",
+         "Class 2a, B-NR"
+        ]
+       },
+       {
+        "label": "Diagnose LQTS with QTc ≥ 480 ms on repeated ECGs (or risk score > 3)",
+        "cells": [
+         "2022 ESC ventricular arrhythmias {12}",
+         "Class I, C"
+        ]
+       },
+       {
+        "label": "Diagnose Brugada syndrome with spontaneous type 1 pattern",
+        "cells": [
+         "2022 ESC ventricular arrhythmias {12}",
+         "Class I, C"
+        ]
+       }
+      ],
+      "label": "Recommendation"
+     },
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies",
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**Controversy: STEMI vs occlusion MI** {8, 9}",
+      [
+       "Millimetre criteria miss some occlusions and over-call mimics",
+       "Guidelines now list STEMI-equivalent patterns",
+       "AI-assisted ECG reading for occlusion MI is under study"
+      ],
+      "**Controversy: LBBB** {6, 9}",
+      [
+       "New LBBB alone is no longer a STEMI equivalent",
+       "==Treat as one only with ischemic symptoms plus Sgarbossa criteria or instability=="
+      ],
+      "**QT correction** depends on the formula; Fridericia or Framingham preferred over Bazett for drug monitoring {3, 11}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "flow": {
+      "title": "The ECG you are handed at 3 am",
+      "cite": [
+       8,
+       9,
+       10,
+       11
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "ECG handed to you"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Patient unstable?",
+        "items": [
+         "Low BP, shock, altered mind"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Treat the rhythm now",
+        "items": [
+         "Tachy: synchronized shock",
+         "Brady: atropine, pacing"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Occlusion MI?",
+        "items": [
+         "STEMI, posterior, de Winter",
+         "Sgarbossa-positive LBBB"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Activate cath lab"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Hyperkalemia pattern?",
+        "items": [
+         "Peaked T, wide QRS"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "IV calcium first",
+        "items": [
+         "Then insulin–glucose"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "High-grade block or long QT?"
+       },
+       {
+        "id": "i",
+        "r": 5,
+        "c": 3,
+        "k": "tx",
+        "t": "Pads on; magnesium",
+        "items": [
+         "Stop QT drugs",
+         "Pacing ready"
+        ]
+       },
+       {
+        "id": "j",
+        "r": 5,
+        "c": 1,
+        "k": "ok",
+        "t": "Routine review",
+        "items": [
+         "Compare with old ECG"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ],
+       [
+        "h",
+        "i",
+        "Yes"
+       ],
+       [
+        "h",
+        "j",
+        "No"
+       ]
+      ],
+      "caption": "Before acting on a scary tracing, check for artefact: normal QRS complexes marching through a \"VT\" mean tremor or loose leads."
+     }
+    },
+    {
+     "h": "Red flags on the tracing"
+    },
+    {
+     "ul": [
+      "**ST elevation** meeting STEMI criteria",
+      "**STEMI equivalents**",
+      [
+       "Posterior MI (ST depression V1–V3, tall R)",
+       "de Winter T waves",
+       "Sgarbossa-positive LBBB or paced rhythm",
+       "ST elevation in aVR with widespread ST depression"
+      ],
+      "**Hyperkalemia pattern**",
+      [
+       "Peaked T waves",
+       "Wide QRS",
+       "Sine wave"
+      ],
+      "**Mobitz II or complete heart block**",
+      "**Wide-complex tachycardia**",
+      "**QTc > 500 ms** with ectopy, or torsades",
+      "**Pre-excited AF:** irregular, very fast, wide and varying QRS"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "**Look at the patient first:** BP, perfusion, mental state",
+      "**Monitor and pads** on if unstable or high-grade block",
+      "**Repeat the ECG** if the first one is nondiagnostic and pain continues (every 15–30 min)",
+      "**Extra leads**",
+      [
+       "V7–V9 for suspected posterior MI",
+       "V4R in inferior STEMI"
+      ],
+      "**Bloods**",
+      [
+       "Point-of-care potassium",
+       "Troponin",
+       "Magnesium and calcium"
+      ],
+      "**Compare** with the old ECG"
+     ]
+    },
+    {
+     "h": "Immediate treatment"
+    },
+    {
+     "ul": [
+      "**Occlusion MI** → ==activate the cath lab==; primary PCI within 90 min, fibrinolysis if PCI not possible within 120 min",
+      "**Inferior STEMI with RV infarct** → ==no nitrates==; fluid for hypotension",
+      "**Hyperkalemic ECG** → ==IV calcium gluconate== now, then insulin + glucose (doses per local protocol)",
+      "**Unstable tachycardia** → synchronized cardioversion",
+      "**Unstable bradycardia** → atropine 1 mg IV, then pacing",
+      "**Torsades** → magnesium sulfate 2 g IV; stop QT drugs; overdrive pacing or isoproterenol if recurrent",
+      "**Na⁺-channel blocker overdose** (QRS > 100 ms, tall R in aVR) → IV sodium bicarbonate"
+     ]
+    },
+    {
+     "h": "ICU-level care"
+    },
+    {
+     "ul": [
+      "**Continuous ST monitoring** after ACS",
+      "**Temporary pacing** for persistent high-grade block",
+      "**Daily QTc and electrolytes** on QT-prolonging infusions",
+      "**Target K⁺ ≥ 4.0 mmol/L and Mg²⁺ ≥ 2.0 mg/dL** in arrhythmia (replace per local protocol)"
+     ]
+    },
+    {
+     "h": "Who to call and when"
+    },
+    {
+     "ul": [
+      "**Cath lab / cardiology now:** STEMI or STEMI equivalent",
+      "**Senior now**",
+      [
+       "New LBBB with chest pain",
+       "Mobitz II or complete block",
+       "QTc > 500 ms with ectopy",
+       "Wide-complex tachycardia",
+       "Hyperkalemic changes"
+      ],
+      "**Nephrology:** hyperkalemia in dialysis patients"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "**Artefact** from tremor or loose leads mimics VT",
+      [
+       "^^Look for normal QRS complexes marching through the VT^^"
+      ],
+      "**Verapamil** for an undiagnosed wide-complex tachycardia → collapse",
+      "**AV-nodal blockers** in pre-excited AF → VF",
+      "**A normal ECG** taken as proof that there is no ACS",
+      "**Limb lead reversal** mistaken for a new axis or lateral MI"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "^^Inferior STEMI + low BP after nitroglycerin^^ = right ventricular infarction until proven otherwise. Lay flat, give fluid, get V4R, call cardiology."
+     },
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    },
+    {
+     "h": "Orders and safety on the ward {11}"
+    },
+    {
+     "ul": [
+      "**Baseline ECG** before QT-prolonging drugs and after dose changes",
+      [
+       "IV haloperidol, methadone",
+       "Sotalol, dofetilide",
+       "High-dose ondansetron"
+      ],
+      "**Electrolytes:** aim ==K⁺ ≥ 4.0 mmol/L and Mg²⁺ ≥ 2.0 mg/dL== with long QT or arrhythmia (replace per local protocol)",
+      "**Telemetry**",
+      [
+       "Suspected ACS",
+       "Syncope with possible arrhythmia",
+       "New conduction block",
+       "QTc > 500 ms",
+       "Drug loading (e.g., dofetilide)"
+      ],
+      "**Document** rate, rhythm, axis, intervals, ST changes and the old-ECG comparison",
+      "**==Call your senior now==**",
+      [
+       "ST elevation",
+       "New LBBB with chest pain",
+       "Mobitz II or complete heart block",
+       "QTc > 500 ms with ectopy",
+       "Wide-complex tachycardia",
+       "Hyperkalemic changes"
+      ]
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 66-year-old man has chest pain. ECG: ST elevation in II, III and aVF (III > II) with ST depression in I and aVL. After sublingual nitroglycerin his BP falls to 78/50. What next?",
+      "options": [
+       "More nitroglycerin",
+       "IV furosemide",
+       "Fluid bolus, right-sided leads and activate the cath lab",
+       "IV metoprolol"
+      ],
+      "a": 2,
+      "why": "Inferior STEMI with III > II and hypotension after nitrates suggests right ventricular infarction. The RV depends on preload: give fluid, record V4R and reperfuse urgently. Nitrates, diuretics and beta blockers worsen hypotension.",
+      "cite": [
+       5,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "ST elevation II, III, aVF with ST depression I, aVL; BP falls after nitroglycerin",
+        "Inferior STEMI with RV infarct → V4R, fluids, primary PCI"
+       ],
+       [
+        "Chest pain, ST depression V1–V3 with tall R waves",
+        "Posterior MI → V7–V9, treat as STEMI"
+       ],
+       [
+        "Diffuse concave ST elevation, PR depression, pain better leaning forward",
+        "Acute pericarditis"
+       ],
+       [
+        "Dialysis patient, peaked T waves, QRS 150 ms",
+        "Hyperkalemia → IV calcium immediately"
+       ],
+       [
+        "Constant PR with sudden dropped beats, wide QRS",
+        "Mobitz II → pacing"
+       ],
+       [
+        "PR lengthens progressively, then a dropped beat",
+        "Mobitz I (Wenckebach) → usually observe"
+       ],
+       [
+        "rSR′ in V1, wide S in V6",
+        "Right bundle branch block"
+       ],
+       [
+        "Short PR, delta wave; later irregular wide-complex tachycardia",
+        "WPW with pre-excited AF → procainamide or cardioversion, no AV nodal blockers"
+       ],
+       [
+        "Deep biphasic T in V2–V3 after chest pain settled",
+        "Wellens pattern → angiography, no stress test"
+       ],
+       [
+        "Low voltage, electrical alternans, tachycardia, hypotension",
+        "Cardiac tamponade → echo, pericardiocentesis"
+       ],
+       [
+        "Long QT after IV haloperidol and azithromycin, K⁺ 3.0",
+        "Stop drugs, replace K⁺ and Mg²⁺; telemetry"
+       ],
+       [
+        "TCA overdose: QRS 130 ms, tall terminal R in aVR",
+        "IV sodium bicarbonate"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "==1 small box = 0.04 s, 1 big box = 0.20 s; rate = 300 ÷ big boxes==",
+      "Normal: ^^PR 0.12–0.20 s, QRS < 0.12 s, QTc ≤ 450 ms (men) / 460 ms (women)^^",
+      "Axis: ==I and aVF both positive = normal==; I + / aVF − with negative II = LAD (LAFB); I − / aVF + = RAD (RVH, PE)",
+      "Inferior = II, III, aVF (RCA); anterior = V1–V4 (LAD); lateral = I, aVL, V5–V6 (LCx)",
+      "^^Posterior MI shows up as ST depression and tall R in V1–V3^^",
+      "Hyperkalemia: ==peaked T → long PR, flat P → wide QRS → sine wave==; hypokalemia: U waves",
+      "^^Calcium changes the ST segment: high → short QT, low → long QT^^",
+      "Digoxin: scooped ST; toxicity → bidirectional VT, atrial tachycardia with block",
+      "LVH: S V1 + R V5/V6 ≥ 35 mm; RVH: R > S in V1 with RAD",
+      "Mobitz I = AV node, benign; ==Mobitz II and complete block = infranodal → pacemaker==",
+      "Pericarditis: diffuse ST elevation + PR depression; Brugada: coved ST in V1–V2",
+      "^^Wellens: deep T inversion V2–V3 = critical LAD stenosis; do not stress test^^",
+      "Torsades: IV magnesium; WPW + AF: avoid adenosine, beta blockers, CCB, digoxin"
+     ],
+     "lv": [
+      "s1",
+      "ck",
+      "intern",
+      "res",
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Kligfield P, Gettes LS, Bailey JJ, et al. Recommendations for the standardization and interpretation of the electrocardiogram: Part I. *Circulation*. 2007;115:1306–1324.",
+   "doi": "10.1161/CIRCULATIONAHA.106.180200",
+   "title": "AHA/ACCF/HRS ECG standardization, part I",
+   "source": "Circulation · 2007"
+  },
+  {
+   "text": "Surawicz B, Childers R, Deal BJ, Gettes LS. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: Part III: intraventricular conduction disturbances. *Circulation*. 2009;119:e235–e240.",
+   "doi": "10.1161/CIRCULATIONAHA.108.191095",
+   "title": "ECG standardization, part III: conduction",
+   "source": "Circulation · 2009"
+  },
+  {
+   "text": "Rautaharju PM, Surawicz B, Gettes LS. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: Part IV: the ST segment, T and U waves, and the QT interval. *Circulation*. 2009;119:e241–e250.",
+   "doi": "10.1161/CIRCULATIONAHA.108.191096",
+   "title": "ECG standardization, part IV: ST, T, U, QT",
+   "source": "Circulation · 2009"
+  },
+  {
+   "text": "Hancock EW, Deal BJ, Mirvis DM, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: Part V: electrocardiogram changes associated with cardiac chamber hypertrophy. *Circulation*. 2009;119:e251–e261.",
+   "doi": "10.1161/CIRCULATIONAHA.108.191097",
+   "title": "ECG standardization, part V: hypertrophy",
+   "source": "Circulation · 2009"
+  },
+  {
+   "text": "Wagner GS, Macfarlane P, Wellens H, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: Part VI: acute ischemia/infarction. *Circulation*. 2009;119:e262–e270.",
+   "doi": "10.1161/CIRCULATIONAHA.108.191098",
+   "title": "ECG standardization, part VI: ischemia/infarction",
+   "source": "Circulation · 2009"
+  },
+  {
+   "text": "Sgarbossa EB, Pinski SL, Barbagelata A, et al. Electrocardiographic diagnosis of evolving acute myocardial infarction in the presence of left bundle-branch block. *N Engl J Med*. 1996;334:481–487.",
+   "doi": "10.1056/NEJM199602223340801",
+   "title": "Sgarbossa criteria for MI in LBBB",
+   "source": "N Engl J Med · 1996"
+  },
+  {
+   "text": "Gulati M, Levy PD, Mukherjee D, et al. 2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain. *Circulation*. 2021;144:e368–e454.",
+   "doi": "10.1161/CIR.0000000000001029",
+   "title": "2021 AHA/ACC chest pain guideline",
+   "source": "Circulation · 2021"
+  },
+  {
+   "text": "Byrne RA, Rossello X, Coughlan JJ, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. *Eur Heart J*. 2023;44:3720–3826.",
+   "doi": "10.1093/eurheartj/ehad191",
+   "title": "2023 ESC acute coronary syndromes guidelines",
+   "source": "Eur Heart J · 2023"
+  },
+  {
+   "text": "Rao SV, O'Donoghue ML, Ruel M, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes. *Circulation*. 2025;151:e771–e862.",
+   "doi": "10.1161/CIR.0000000000001309",
+   "title": "2025 ACC/AHA acute coronary syndromes guideline",
+   "source": "Circulation · 2025"
+  },
+  {
+   "text": "Kusumoto FM, Schoenfeld MH, Barrett C, et al. 2018 ACC/AHA/HRS Guideline on the Evaluation and Management of Patients With Bradycardia and Cardiac Conduction Delay. *Circulation*. 2019;140:e382–e482.",
+   "doi": "10.1161/CIR.0000000000000628",
+   "title": "2018 ACC/AHA/HRS bradycardia guideline",
+   "source": "Circulation · 2019"
+  },
+  {
+   "text": "Drew BJ, Ackerman MJ, Funk M, et al. Prevention of torsade de pointes in hospital settings: a scientific statement from the AHA and ACCF. *Circulation*. 2010;121:1047–1060.",
+   "doi": "10.1161/CIRCULATIONAHA.109.192704",
+   "title": "AHA/ACCF statement on preventing torsades in hospital",
+   "source": "Circulation · 2010"
+  },
+  {
+   "text": "Zeppenfeld K, Tfelt-Hansen J, de Riva M, et al. 2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death. *Eur Heart J*. 2022;43:3997–4126.",
+   "doi": "10.1093/eurheartj/ehac262",
+   "title": "2022 ESC ventricular arrhythmias guidelines",
+   "source": "Eur Heart J · 2022"
+  },
+  {
+   "text": "Drezner JA, Sharma S, Baggish A, et al. International recommendations for electrocardiographic interpretation in athletes. *J Am Coll Cardiol*. 2017;69:1057–1075.",
+   "doi": "10.1016/j.jacc.2017.01.015",
+   "title": "International criteria for athlete ECGs",
+   "source": "J Am Coll Cardiol · 2017"
+  }
+ ],
+ "glossary": {
+  "atrial fibrillation": [
+   "Atrial fibrillation",
+   "Chaotic atrial activity with an irregularly irregular ventricular response and no P waves.",
+   "Cardiology › Arrhythmias"
+  ],
+  "ventricular tachycardia": [
+   "Ventricular tachycardia",
+   "Three or more consecutive wide QRS beats of ventricular origin at > 100/min; sustained if > 30 s or unstable.",
+   "Cardiology › Arrhythmias"
+  ],
+  "stemi": [
+   "ST-elevation myocardial infarction",
+   "MI with new ST elevation meeting voltage criteria, usually from complete coronary occlusion; needs emergency reperfusion.",
+   "Cardiology › Acute coronary syndromes"
+  ],
+  "qtc": [
+   "Corrected QT interval",
+   "QT interval adjusted for heart rate (Bazett, Fridericia, Framingham) so values can be compared across rates.",
+   "Cardiology › ECG"
+  ],
+  "lbbb": [
+   "Left bundle branch block",
+   "Delayed LV activation through the right bundle and septum; QRS ≥ 120 ms with broad R in lateral leads.",
+   "Cardiology › ECG"
+  ],
+  "wpw": [
+   "Wolff-Parkinson-White syndrome",
+   "Accessory AV pathway causing pre-excitation (short PR, delta wave) plus tachyarrhythmias.",
+   "Cardiology › Arrhythmias"
+  ],
+  "brugada syndrome": [
+   "Brugada syndrome",
+   "Inherited sodium-channel disorder with coved ST elevation in V1–V2 and risk of ventricular fibrillation.",
+   "Cardiology › Channelopathies"
+  ],
+  "hyperkalemia": [
+   "Hyperkalemia",
+   "Serum potassium above the normal range; causes peaked T waves, conduction slowing and arrest.",
+   "Nephrology › Electrolytes"
+  ],
+  "pericarditis": [
+   "Acute pericarditis",
+   "Inflammation of the pericardium with pleuritic chest pain, rub and diffuse ST elevation.",
+   "Cardiology › Pericardial diseases"
+  ],
+  "sgarbossa": [
+   "Sgarbossa criteria",
+   "ECG rules that identify acute MI in LBBB or paced rhythm by inappropriate ST concordance or excessive discordance.",
+   "Cardiology › ECG"
+  ],
+  "torsades": [
+   "Torsades de pointes",
+   "Polymorphic VT with twisting QRS axis, triggered by a long QT; treated with IV magnesium.",
+   "Cardiology › Arrhythmias"
+  ],
+  "action potential": [
+   "Cardiac action potential",
+   "Sequence of ion currents (phases 0–4) that depolarize and repolarize a myocyte; mapped onto the ECG waves.",
+   "Cardiology › Cardiac physiology"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "Rewritten for readability: one fact per line, flowcharts, calculators and practice questions"
+  },
+  {
+   "date": "2026-12-07",
+   "text": "Rewritten for readability: one fact per line, flowcharts, calculators and practice questions"
+  },
+  {
+   "date": "2026-12-07",
+   "text": "Rewritten for readability: one fact per line, flowcharts, calculators and practice questions"
+  },
+  {
+   "date": "2026-12-07",
+   "text": "First version in the new format"
+  },
+  {
+   "date": "2026-12-08",
+   "text": "Added an openly licensed clinical image"
+  }
+ ],
+ "aliases": [
+  "ECG",
+  "EKG",
+  "electrocardiogram",
+  "12-lead"
+ ]
+}

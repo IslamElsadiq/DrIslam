@@ -1,0 +1,1520 @@
+{
+ "title": "Substance transport",
+ "category": [
+  "Pharmacology",
+  "General pharmacology"
+ ],
+ "aliases": [
+  "Membrane transport",
+  "Active transport",
+  "Passive transport",
+  "Transporters",
+  "Ion channels"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Cells move substances across membranes by passive and active routes. ==Passive transport== (simple diffusion, channels, facilitated diffusion) runs downhill and needs no energy. ==Active transport== runs uphill and uses ATP directly (primary) or an ion gradient (secondary). {2}"
+    },
+    {
+     "p": "The [[sodium-potassium ATPase|na+/k+ atpase]] builds the sodium gradient that powers secondary transporters such as SGLT, NKCC2 and the sodium-calcium exchanger. Water follows solute through aquaporins. Large molecules cross by vesicles (endocytosis, exocytosis). {1, 2}"
+    },
+    {
+     "p": "Transport explains the kidney and gut: each nephron segment has its own transporters, which are the targets of diuretics and SGLT2 inhibitors. Defects cause cystic fibrosis, Bartter, Gitelman and Liddle syndromes, cystinuria and malabsorption. {5, 6, 9, 11}"
+    },
+    {
+     "p": "Transporters also decide drug absorption, distribution and excretion. P-glycoprotein, OATP and organic anion and cation transporters cause real drug interactions and variability. {1, 3, 4, 12}"
+    },
+    {
+     "mindmap": {
+      "root": "Substance transport",
+      "nodes": [
+       {
+        "t": "Passive transport",
+        "s": "passive",
+        "c": [
+         "Diffusion, osmosis",
+         "Channels, GLUT"
+        ]
+       },
+       {
+        "t": "Active transport",
+        "s": "active",
+        "c": [
+         "Na+/K+ ATPase",
+         "Symport, antiport"
+        ]
+       },
+       {
+        "t": "Vesicular transport",
+        "s": "vesicular",
+        "c": [
+         "Endocytosis",
+         "Exocytosis"
+        ]
+       },
+       {
+        "t": "Epithelial transport",
+        "s": "epithelial",
+        "c": [
+         "Nephron segments",
+         "Gut: SGLT1 and ORS"
+        ]
+       },
+       {
+        "t": "Transport and drugs",
+        "s": "drugs",
+        "c": [
+         "Diuretics, SGLT2i",
+         "P-gp, OATP interactions"
+        ]
+       },
+       {
+        "t": "Transport diseases",
+        "s": "disease",
+        "c": [
+         "Cystic fibrosis",
+         "Bartter, Gitelman, Liddle"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Hyperkalemia",
+         "Digoxin toxicity"
+        ]
+       },
+       {
+        "t": "Rapid review",
+        "s": "rapid",
+        "c": [
+         "Key facts"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and principles",
+   "blocks": [
+    {
+     "ul": [
+      "**Simple diffusion:** movement down a concentration gradient through the lipid bilayer. No carrier, no energy.",
+      "**[[Facilitated diffusion]]:** movement down a gradient through a carrier or channel. Saturable and specific; no energy.",
+      "**Primary active transport:** an ATPase pump moves a solute against its gradient using ATP.",
+      "**[[Secondary active transport]]:** a gradient of one solute (usually sodium) drives uphill movement of another.",
+      [
+       "Symport (cotransport): both move in the same direction (SGLT, NKCC2)",
+       "Antiport (exchange): they move in opposite directions (Na+/Ca2+ exchanger, Na+/H+ exchanger)"
+      ],
+      "**Channel:** a pore that opens and closes (gated); fast; down the gradient only.",
+      "**Carrier (transporter):** binds the solute and changes shape; slower, can be saturated.",
+      "**Osmosis:** water movement across a membrane toward the higher solute concentration.",
+      "**Tonicity:** effect of effective solutes on cell volume.",
+      "**Electrochemical gradient:** combined chemical and electrical driving force.",
+      "**Uniport:** carries a single solute (GLUT)."
+     ]
+    },
+    {
+     "h": "Formulas"
+    },
+    {
+     "table": {
+      "cols": [
+       "Formula",
+       "Meaning"
+      ],
+      "rows": [
+       {
+        "label": "Fick's first law",
+        "cells": [
+         "J = −D × A × (dC/dx)",
+         "Diffusion flux rises with gradient, area and diffusion coefficient"
+        ]
+       },
+       {
+        "label": "Permeability",
+        "cells": [
+         "P = D × K / thickness",
+         "Lipid solubility (K) and thin membranes raise permeability"
+        ]
+       },
+       {
+        "label": "Nernst potential",
+        "cells": [
+         "E = (61 / z) × log10([out]/[in]) mV at 37 °C",
+         "Equilibrium potential of an ion"
+        ]
+       },
+       {
+        "label": "Osmotic pressure",
+        "cells": [
+         "π = i × C × R × T",
+         "More particles, more osmotic pull"
+        ]
+       },
+       {
+        "label": "Michaelis-Menten (carriers)",
+        "cells": [
+         "v = Vmax [S] / (Km + [S])",
+         "Carrier-mediated transport saturates"
+        ]
+       }
+      ],
+      "label": "Quantity"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "The two questions that sort any transport: does it need energy, and does it need a protein? Simple diffusion needs neither; facilitated diffusion needs a protein only; active transport needs both."
+     }
+    },
+    {
+     "flow": {
+      "title": "Which transport mechanism?",
+      "cols": 4,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "A solute crosses a membrane"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Against its gradient (needs energy)?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "q",
+        "t": "Carrier or channel needed?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "ATP used directly?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "k": "dx",
+        "t": "Simple diffusion",
+        "items": [
+         "Gases, small lipophilic drugs"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "dx",
+        "t": "Facilitated diffusion",
+        "items": [
+         "GLUT, ion channels"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "dx",
+        "t": "Primary active",
+        "items": [
+         "Na+/K+ ATPase, H+/K+ ATPase"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 4,
+        "c": 4,
+        "k": "dx",
+        "t": "Secondary active",
+        "items": [
+         "SGLT, NKCC2, NCC"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ],
+       [
+        "c",
+        "f",
+        "Yes"
+       ],
+       [
+        "d",
+        "g",
+        "Yes"
+       ],
+       [
+        "d",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "passive",
+   "title": "Passive transport",
+   "blocks": [
+    {
+     "ul": [
+      "**Simple diffusion**",
+      [
+       "Oxygen, carbon dioxide, ethanol, steroid hormones",
+       "Lipid-soluble drugs cross membranes this way",
+       "Weak acids and bases cross in their unionized form, which is why pH matters (ion trapping)"
+      ],
+      "**Ion channels**",
+      [
+       "Voltage-gated (Na+, K+, Ca2+) shape the action potential",
+       "Ligand-gated (nicotinic, GABA-A, NMDA)",
+       "Mechanosensitive and leak channels",
+       "Channelopathies: long QT syndromes, cystic fibrosis, periodic paralysis"
+      ],
+      "**Facilitated diffusion by carriers**",
+      [
+       "GLUT1: basal glucose uptake, red cells, blood-brain barrier",
+       "GLUT2: liver, pancreatic beta cell, kidney, intestinal basolateral",
+       "GLUT3: neurons",
+       "[[GLUT4]]: muscle and fat; insulin-dependent translocation",
+       "GLUT5: fructose"
+      ],
+      "**[[Aquaporins|aquaporin]]**",
+      [
+       "AQP2 in the collecting duct is inserted by vasopressin (V2 receptor)",
+       "Defect or resistance causes nephrogenic diabetes insipidus"
+      ],
+      "**Osmosis:** water follows effective solute; sets cell volume and fluid distribution."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Hypertonic fluids pull water out of cells. Rapid correction of chronic hyponatremia shrinks brain cells and can cause osmotic demyelination, so correct slowly."
+     }
+    }
+   ]
+  },
+  {
+   "id": "active",
+   "title": "Active transport",
+   "blocks": [
+    {
+     "h": "Primary active transport {2}"
+    },
+    {
+     "ul": [
+      "**Na+/K+ ATPase:** 3 Na+ out, 2 K+ in per ATP.",
+      [
+       "Sets the resting membrane potential and the sodium gradient",
+       "Inhibited by digoxin and ouabain",
+       "Insulin and beta-2 agonists stimulate it (potassium shifts into cells)"
+      ],
+      "**H+/K+ ATPase** (gastric parietal cell): acid secretion; blocked by proton pump inhibitors.",
+      "**Ca2+ ATPases:** SERCA (into the sarcoplasmic reticulum) and PMCA.",
+      "**ABC transporters:** P-glycoprotein (MDR1), MRP2, BCRP, CFTR.",
+      "**Copper ATPases:** ATP7B (Wilson disease) and ATP7A (Menkes disease)."
+     ]
+    },
+    {
+     "h": "Secondary active transport"
+    },
+    {
+     "table": {
+      "cols": [
+       "Type",
+       "Site",
+       "Drug or disease"
+      ],
+      "rows": [
+       {
+        "label": "[[SGLT2]]",
+        "cells": [
+         "Na+/glucose symport",
+         "Proximal tubule (most glucose reabsorption)",
+         "[[SGLT2 inhibitors]] {6, 7}"
+        ]
+       },
+       {
+        "label": "[[SGLT1]]",
+        "cells": [
+         "Na+/glucose symport",
+         "Small intestine, late proximal tubule",
+         "Glucose-galactose malabsorption; ORS action {15}"
+        ]
+       },
+       {
+        "label": "[[NKCC2]]",
+        "cells": [
+         "Na+/K+/2Cl- symport",
+         "Thick ascending limb",
+         "Loop diuretics; Bartter syndrome"
+        ]
+       },
+       {
+        "label": "[[NCC]]",
+        "cells": [
+         "Na+/Cl- symport",
+         "Distal convoluted tubule",
+         "Thiazides; Gitelman syndrome"
+        ]
+       },
+       {
+        "label": "[[ENaC]]",
+        "cells": [
+         "Na+ channel",
+         "Collecting duct principal cells",
+         "Amiloride; Liddle syndrome"
+        ]
+       },
+       {
+        "label": "NHE3",
+        "cells": [
+         "Na+/H+ antiport",
+         "Proximal tubule",
+         "Bicarbonate reabsorption"
+        ]
+       },
+       {
+        "label": "Na+/Ca2+ exchanger",
+        "cells": [
+         "Antiport",
+         "Cardiac myocyte",
+         "Digoxin raises intracellular calcium {8}"
+        ]
+       },
+       {
+        "label": "SERT, NET, DAT",
+        "cells": [
+         "Na+-coupled neurotransmitter reuptake",
+         "Presynaptic neuron",
+         "SSRIs, SNRIs, cocaine, amphetamines"
+        ]
+       },
+       {
+        "label": "VMAT2",
+        "cells": [
+         "H+-coupled vesicle loading",
+         "Presynaptic vesicle",
+         "Reserpine, tetrabenazine"
+        ]
+       },
+       {
+        "label": "NPC1L1",
+        "cells": [
+         "Sterol transporter",
+         "Enterocyte",
+         "Ezetimibe"
+        ]
+       },
+       {
+        "label": "URAT1",
+        "cells": [
+         "Urate reabsorption",
+         "Proximal tubule",
+         "Probenecid; uricosuric drugs"
+        ]
+       }
+      ],
+      "label": "Transporter",
+      "cite": [
+       1,
+       5
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Digoxin inhibits the Na+/K+ ATPase, raising intracellular sodium; the Na+/Ca2+ exchanger then retains calcium and contractility increases. In DIG, digoxin cut hospitalizations but did not lower overall mortality {8}."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vesicular",
+   "title": "Vesicular transport",
+   "blocks": [
+    {
+     "ul": [
+      "**Endocytosis:** the membrane engulfs material.",
+      [
+       "Phagocytosis: large particles (macrophages)",
+       "Pinocytosis: fluid",
+       "Receptor-mediated: clathrin-coated pits (LDL receptor, transferrin)"
+      ],
+      "**Exocytosis:** vesicles fuse with the membrane (neurotransmitters through SNARE proteins, hormones).",
+      "**Transcytosis:** across a cell (IgA, maternal IgG across the placenta).",
+      "**Clinical links**",
+      [
+       "Familial hypercholesterolemia: LDL receptor defect",
+       "Botulinum toxin cleaves SNARE proteins, blocking acetylcholine release",
+       "Tetanus toxin blocks inhibitory transmitter release",
+       "I-cell disease: failure to tag enzymes for lysosomes"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Botulinum toxin cuts SNARE proteins, so vesicles cannot fuse. That is why botulism causes descending flaccid paralysis."
+     }
+    }
+   ]
+  },
+  {
+   "id": "epithelial",
+   "title": "Epithelial transport: kidney and gut",
+   "blocks": [
+    {
+     "h": "Nephron transport"
+    },
+    {
+     "table": {
+      "cols": [
+       "Main transporter",
+       "What is reabsorbed",
+       "Drug and disease"
+      ],
+      "rows": [
+       {
+        "label": "Proximal tubule",
+        "cells": [
+         "SGLT2, NHE3, carbonic anhydrase",
+         "About two thirds of sodium and water; nearly all glucose and bicarbonate; amino acids",
+         "Acetazolamide; SGLT2 inhibitors; Fanconi syndrome"
+        ]
+       },
+       {
+        "label": "Thin descending limb",
+        "cells": [
+         "Aquaporin-1",
+         "Water only",
+         "Concentrating gradient"
+        ]
+       },
+       {
+        "label": "Thick ascending limb",
+        "cells": [
+         "NKCC2, ROMK",
+         "Sodium, potassium, chloride; calcium and magnesium (paracellular)",
+         "Loop diuretics; Bartter syndrome {5}"
+        ]
+       },
+       {
+        "label": "Distal convoluted tubule",
+        "cells": [
+         "NCC, TRPV5",
+         "Sodium, chloride; calcium",
+         "Thiazides; Gitelman syndrome"
+        ]
+       },
+       {
+        "label": "Collecting duct, principal cell",
+        "cells": [
+         "ENaC, aquaporin-2",
+         "Sodium, water; potassium secretion",
+         "Amiloride; spironolactone; Liddle syndrome; ADH"
+        ]
+       },
+       {
+        "label": "Collecting duct, intercalated cell",
+        "cells": [
+         "H+ ATPase",
+         "Acid secretion",
+         "Distal renal tubular acidosis"
+        ]
+       }
+      ],
+      "label": "Segment",
+      "cite": [
+       5
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Hypokalemic metabolic alkalosis: which tubular transport defect?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Low K+, high bicarbonate, high urine K+",
+        "items": [
+         "Exclude vomiting and diuretics first"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Hypertensive?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "dx",
+        "t": "Liddle syndrome",
+        "items": [
+         "ENaC gain of function",
+         "Low renin, low aldosterone"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "High urine calcium?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "dx",
+        "t": "Bartter syndrome",
+        "items": [
+         "NKCC2, ROMK or ClC-Kb defect"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "dx",
+        "t": "Gitelman syndrome",
+        "items": [
+         "NCC defect; low Mg, low urine Ca"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "caption": "Treatment: Liddle, amiloride or triamterene with a low-sodium diet. Bartter and Gitelman, potassium, magnesium and per local protocol."
+     }
+    },
+    {
+     "h": "Gut transport and oral rehydration"
+    },
+    {
+     "ul": [
+      "**SGLT1** couples sodium and glucose uptake in the small intestine; water follows.",
+      "**[[Oral rehydration solution]]** uses this route and works even during secretory diarrhea {15}.",
+      "**Reduced-osmolarity WHO ORS** has about 245 mOsm/L, with sodium and glucose in equal concentration.",
+      "**Cholera toxin** raises cAMP, so CFTR secretes chloride; SGLT1 absorption is unaffected, which is why ORS works.",
+      "**Lactase deficiency, SGLT1 or GLUT5 defects** cause osmotic diarrhea."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "In severe secretory diarrhea, give ORS early. Glucose carries sodium and water across the gut even when the gut is actively secreting {15}."
+     }
+    }
+   ]
+  },
+  {
+   "id": "drugs",
+   "title": "Transporters and drugs",
+   "blocks": [
+    {
+     "h": "Transporters that shape drug disposition {1, 4}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Location",
+       "Substrates",
+       "Interaction or variability"
+      ],
+      "rows": [
+       {
+        "label": "[[P-glycoprotein]] (MDR1, ABCB1)",
+        "cells": [
+         "Gut, liver, kidney, blood-brain barrier, placenta",
+         "Digoxin, dabigatran, many cancer drugs",
+         "Inhibitors (verapamil, amiodarone, clarithromycin, quinidine) raise digoxin levels; inducers (rifampin, St John's wort) lower them"
+        ]
+       },
+       {
+        "label": "[[OATP1B1]] (SLCO1B1)",
+        "cells": [
+         "Liver sinusoidal membrane",
+         "Statins, repaglinide",
+         "Cyclosporine and gemfibrozil raise statin levels; variants raise myopathy risk {12}"
+        ]
+       },
+       {
+        "label": "OAT1, OAT3",
+        "cells": [
+         "Kidney proximal tubule",
+         "Penicillins, methotrexate, NSAIDs",
+         "Probenecid blocks secretion and raises penicillin levels"
+        ]
+       },
+       {
+        "label": "OCT2, MATE1",
+        "cells": [
+         "Kidney proximal tubule",
+         "Metformin, creatinine, cisplatin",
+         "Cimetidine, trimethoprim and dolutegravir raise serum creatinine without lowering GFR"
+        ]
+       },
+       {
+        "label": "BCRP (ABCG2)",
+        "cells": [
+         "Gut, placenta",
+         "Rosuvastatin, urate",
+         "Variants relate to gout risk"
+        ]
+       },
+       {
+        "label": "MRP2 (ABCC2)",
+        "cells": [
+         "Bile canaliculus",
+         "Conjugated bilirubin",
+         "Dubin-Johnson syndrome"
+        ]
+       }
+      ],
+      "label": "Transporter",
+      "cite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Multidrug resistance:** cancer cells over-express P-glycoprotein and pump out chemotherapy {3}.",
+      "**Blood-brain barrier:** efflux pumps keep many drugs out of the brain; loperamide is a P-gp substrate and is kept out of the CNS.",
+      "**Transporter inhibition as therapy:** diuretics, SGLT2 inhibitors, proton pump inhibitors, SSRIs, ezetimibe, uricosurics."
+     ]
+    },
+    {
+     "h": "Diuretics by transport target {5}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Target",
+       "Main effect",
+       "Key adverse effects"
+      ],
+      "rows": [
+       {
+        "label": "Acetazolamide",
+        "cells": [
+         "Carbonic anhydrase",
+         "Bicarbonate diuresis",
+         "Metabolic acidosis"
+        ]
+       },
+       {
+        "label": "Furosemide, bumetanide",
+        "cells": [
+         "NKCC2",
+         "Strong natriuresis",
+         "Hypokalemia, hypocalcemia, ototoxicity"
+        ]
+       },
+       {
+        "label": "Hydrochlorothiazide, chlorthalidone",
+        "cells": [
+         "NCC",
+         "Moderate natriuresis; calcium retention",
+         "Hyponatremia, hypokalemia, hypercalcemia"
+        ]
+       },
+       {
+        "label": "Amiloride, triamterene",
+        "cells": [
+         "ENaC",
+         "K+-sparing",
+         "Hyperkalemia"
+        ]
+       },
+       {
+        "label": "Spironolactone, eplerenone",
+        "cells": [
+         "Mineralocorticoid receptor",
+         "K+-sparing",
+         "Hyperkalemia; gynecomastia (spironolactone)"
+        ]
+       },
+       {
+        "label": "Empagliflozin, dapagliflozin",
+        "cells": [
+         "SGLT2",
+         "Glucosuria, natriuresis",
+         "Genital infection, euglycemic ketoacidosis"
+        ]
+       }
+      ],
+      "label": "Drug",
+      "cite": [
+       5,
+       6,
+       7
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 72-year-old on stable digoxin starts verapamil for rate control. Two weeks later he has nausea, visual disturbance and a digoxin level above the range. What is the best explanation?",
+      "options": [
+       "Verapamil induces CYP3A4",
+       "Verapamil inhibits P-glycoprotein and reduces digoxin clearance",
+       "Verapamil displaces digoxin from albumin",
+       "Verapamil causes hypokalemia",
+       "Verapamil blocks the Na+/K+ ATPase"
+      ],
+      "a": 1,
+      "why": "Digoxin is a P-glycoprotein substrate. Verapamil inhibits P-gp in the gut and kidney, so absorption rises and renal clearance falls. Plan: reduce the digoxin dose, check levels and monitor {1, 4}.",
+      "cite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "In a child with cholera, why does oral rehydration therapy work even though the gut is secreting chloride?",
+      "options": [
+       "Cholera toxin blocks all sodium absorption",
+       "Sodium-glucose cotransport through SGLT1 is intact and drives water absorption",
+       "Glucose stimulates chloride channels",
+       "ORS inhibits CFTR",
+       "ORS acts only through paracellular diffusion"
+      ],
+      "a": 1,
+      "why": "Cholera toxin raises cAMP and CFTR-mediated chloride secretion, but the SGLT1 pathway remains intact. Glucose and sodium absorption pull water, so ORS reduces mortality {15}.",
+      "cite": [
+       15
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "disease",
+   "title": "Transport diseases",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Defect",
+       "Key features"
+      ],
+      "rows": [
+       {
+        "label": "Cystic fibrosis",
+        "cells": [
+         "[[CFTR]] chloride channel (F508del misfolding is the most common variant)",
+         "Thick secretions, sinopulmonary infection, pancreatic insufficiency, high sweat chloride {11}"
+        ]
+       },
+       {
+        "label": "[[Bartter syndrome]]",
+        "cells": [
+         "NKCC2, ROMK or ClC-Kb",
+         "Hypokalemic alkalosis, normal or low BP, hypercalciuria"
+        ]
+       },
+       {
+        "label": "[[Gitelman syndrome]]",
+        "cells": [
+         "NCC",
+         "Hypokalemia, hypomagnesemia, hypocalciuria"
+        ]
+       },
+       {
+        "label": "[[Liddle syndrome]]",
+        "cells": [
+         "ENaC gain of function",
+         "Hypertension, hypokalemia, low renin and aldosterone"
+        ]
+       },
+       {
+        "label": "Pseudohypoaldosteronism type 1",
+        "cells": [
+         "ENaC loss of function",
+         "Salt wasting, hyperkalemia"
+        ]
+       },
+       {
+        "label": "Cystinuria",
+        "cells": [
+         "Dibasic amino acid transporter (cystine, ornithine, lysine, arginine)",
+         "Recurrent cystine stones; hexagonal crystals"
+        ]
+       },
+       {
+        "label": "Hartnup disease",
+        "cells": [
+         "Neutral amino acid transporter",
+         "Pellagra-like rash, ataxia"
+        ]
+       },
+       {
+        "label": "Glucose-galactose malabsorption",
+        "cells": [
+         "SGLT1",
+         "Severe watery diarrhea with glucose or galactose"
+        ]
+       },
+       {
+        "label": "Renal glycosuria",
+        "cells": [
+         "SGLT2",
+         "Glucosuria with normal blood glucose"
+        ]
+       },
+       {
+        "label": "Fanconi syndrome",
+        "cells": [
+         "Generalized proximal tubule dysfunction",
+         "Glucosuria, phosphaturia, aminoaciduria, bicarbonate loss"
+        ]
+       },
+       {
+        "label": "Wilson disease",
+        "cells": [
+         "ATP7B copper ATPase",
+         "Liver disease, neuropsychiatric signs, Kayser-Fleischer rings"
+        ]
+       },
+       {
+        "label": "Nephrogenic diabetes insipidus",
+        "cells": [
+         "V2 receptor or AQP2 defect",
+         "Polyuria not corrected by desmopressin"
+        ]
+       },
+       {
+        "label": "Familial hypercholesterolemia",
+        "cells": [
+         "LDL receptor-mediated endocytosis defect",
+         "High LDL, tendon xanthomas"
+        ]
+       }
+      ],
+      "label": "Disease",
+      "cite": [
+       11,
+       5
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Cystic fibrosis therapy: correcting transport {9, 10}"
+    },
+    {
+     "ul": [
+      "**Ivacaftor:** potentiator that opens CFTR channels; it improved lung function in G551D carriers {9}.",
+      "**Elexacaftor-tezacaftor-ivacaftor:** correctors fix folding, potentiator opens the channel; it improved lung function in people with one F508del allele {10}.",
+      "**Cystic fibrosis care** also needs airway clearance, nutrition, enzymes and infection control per local protocol."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Hypokalemic metabolic alkalosis with high urine chloride and normal blood pressure: think diuretic abuse, Bartter or Gitelman syndrome. Low urine chloride suggests vomiting."
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call: transport emergencies",
+   "blocks": [
+    {
+     "h": "[[Hyperkalemia]]: the Na+/K+ ATPase at work {13, 14}"
+    },
+    {
+     "ul": [
+      "**Red flags:** peaked T waves, wide QRS, loss of P waves, sine-wave pattern, bradycardia, weakness, K+ above 6.5 mmol/L or rapid rise.",
+      "**First 10 minutes:** monitor, 12-lead ECG, IV access, repeat potassium and blood gas, check glucose, stop potassium-raising drugs.",
+      "**Calcium** stabilizes the myocardial membrane: calcium gluconate 10%, 10 to 30 mL IV over 5 to 10 minutes; repeat if ECG changes persist; per local protocol.",
+      "**Insulin plus glucose** pushes potassium into cells through the Na+/K+ ATPase: regular insulin 10 units IV with 25 g glucose; check glucose hourly for several hours because of the risk of hypoglycemia.",
+      "**Beta-2 agonist:** salbutamol 10 to 20 mg nebulized stimulates the pump {13}.",
+      "**Remove potassium:** loop diuretic if the patient makes urine; potassium binders per local protocol; dialysis for refractory or severe cases.",
+      "**Bicarbonate:** only with metabolic acidosis.",
+      "**Rebound:** insulin and salbutamol effects last hours; potassium can climb again."
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Hyperkalemia with ECG changes",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "warn",
+        "t": "K+ high with ECG changes",
+        "items": [
+         "Peaked T, wide QRS"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Calcium gluconate IV",
+        "items": [
+         "Protects the heart",
+         "Repeat if ECG persists"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Insulin with glucose",
+        "items": [
+         "Shifts K+ into cells",
+         "Monitor glucose"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Nebulized salbutamol",
+        "items": [
+         "Adds to the shift"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Remove potassium",
+        "items": [
+         "Diuretic, binder",
+         "Dialysis if refractory"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Recheck K+ and ECG",
+        "items": [
+         "Treat the cause"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Add"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "cite": [
+       13,
+       14
+      ],
+      "caption": "Doses per local protocol; hold potassium-raising drugs."
+     }
+    },
+    {
+     "h": "[[Digoxin]] toxicity"
+    },
+    {
+     "ul": [
+      "**Red flags:** nausea, visual changes, confusion, bradyarrhythmia or ventricular arrhythmia, hyperkalemia in acute overdose.",
+      "**Mechanism:** Na+/K+ ATPase inhibition raises intracellular sodium and calcium {8}.",
+      "**Treat:** stop digoxin, monitor, correct potassium and magnesium (chronic toxicity), atropine for bradycardia, digoxin-specific Fab fragments for life-threatening toxicity per local protocol.",
+      "**Caution:** calcium use is debated in digoxin toxicity; ask toxicology."
+     ]
+    },
+    {
+     "h": "Other transport emergencies"
+    },
+    {
+     "ul": [
+      "**Severe dehydration from diarrhea:** IV fluids per local protocol; ORS when the patient can drink {15}.",
+      "**Salicylate poisoning:** urinary alkalinization traps the ionized drug in the urine.",
+      "**Loop diuretic overdose:** replace fluid, potassium and magnesium; watch hearing.",
+      "**Euglycemic ketoacidosis on an SGLT2 inhibitor:** stop the drug, give insulin with glucose and fluids."
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Do not treat only the ECG: find why potassium is high (kidney failure, drug, hemolyzed sample)",
+      "Do not give insulin without glucose or monitoring",
+      "Check for pseudohyperkalemia before treating in a well patient",
+      "Digoxin toxicity may occur with normal levels in hypokalemia"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "In hyperkalemia with ECG changes, calcium first, insulin with glucose second, then remove potassium. Calcium does not lower potassium; it buys time."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 58-year-old with kidney failure has K+ 7.1 mmol/L, peaked T waves and a wide QRS. What is the first medication?",
+      "options": [
+       "Insulin with glucose",
+       "Nebulized salbutamol",
+       "Calcium gluconate IV",
+       "Sodium polystyrene sulfonate orally",
+       "Furosemide"
+      ],
+      "a": 2,
+      "why": "With ECG changes the first step is membrane stabilization with IV calcium. Insulin plus glucose and salbutamol shift potassium into cells next. Binders and diuretics remove potassium more slowly {13, 14}.",
+      "cite": [
+       13,
+       14
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key trials and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "**EMPA-REG OUTCOME:** empagliflozin reduced cardiovascular death and all-cause mortality in type 2 diabetes with cardiovascular disease {6}.",
+      "**DAPA-HF:** dapagliflozin reduced worsening heart failure or cardiovascular death in HFrEF, with or without diabetes {7}.",
+      "**DIG:** digoxin did not reduce mortality but reduced hospitalization in heart failure {8}.",
+      "**Cystic fibrosis modulators:** ivacaftor and elexacaftor-tezacaftor-ivacaftor improved FEV1 {9, 10}.",
+      "**Diuretic resistance:** sequential nephron blockade and braking after loop diuretics are covered in a heart failure review {5}.",
+      "**Controversies**",
+      [
+       "Best potassium shifting regimen: insulin dose (5 versus 10 units) and salbutamol dose vary between guidelines {14}",
+       "Role of newer potassium binders in the acute setting is limited",
+       "Calcium in digoxin toxicity"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "SGLT2 inhibitors act at the proximal tubule SGLT2 transporter, yet their heart failure benefit is seen in people without diabetes, so it is not explained by glucosuria alone {7}."
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Needs no energy and no protein",
+        "Simple diffusion"
+       ],
+       [
+        "Needs a carrier but no energy",
+        "Facilitated diffusion (GLUT)"
+       ],
+       [
+        "3 Na+ out, 2 K+ in",
+        "Na+/K+ ATPase; inhibited by digoxin"
+       ],
+       [
+        "Uphill transport using the sodium gradient",
+        "Secondary active transport (SGLT, NKCC2)"
+       ],
+       [
+        "Furosemide target",
+        "NKCC2 in the thick ascending limb"
+       ],
+       [
+        "Hydrochlorothiazide target",
+        "NCC in the distal convoluted tubule"
+       ],
+       [
+        "Hypertension, hypokalemia, low renin and aldosterone, ENaC",
+        "Liddle syndrome: amiloride"
+       ],
+       [
+        "Hypokalemia, hypomagnesemia, low urine calcium",
+        "Gitelman syndrome"
+       ],
+       [
+        "Rice-water diarrhea",
+        "Cholera: ORS works through SGLT1"
+       ],
+       [
+        "Sweat chloride high, F508del",
+        "Cystic fibrosis: CFTR modulators"
+       ],
+       [
+        "Digoxin level rises after verapamil",
+        "P-glycoprotein inhibition"
+       ],
+       [
+        "Hyperkalemia with wide QRS",
+        "IV calcium first, then insulin with glucose"
+       ]
+      ],
+      "cite": [
+       5,
+       8,
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Primary active transport uses ATP directly; secondary uses an ion gradient.",
+      "The Na+/K+ ATPase moves 3 Na+ out and 2 K+ in.",
+      "GLUT4 is insulin-dependent (muscle, fat). GLUT2 is bidirectional in liver and beta cells.",
+      "SGLT2 reabsorbs most filtered glucose; SGLT1 absorbs glucose and galactose in the gut.",
+      "Loop diuretics block NKCC2; thiazides block NCC; amiloride blocks ENaC.",
+      "Bartter resembles loop diuretic use; Gitelman resembles thiazide use.",
+      "Cystic fibrosis: CFTR chloride channel defect; F508del misfolding.",
+      "P-glycoprotein inhibition raises digoxin and dabigatran levels.",
+      "OATP1B1 variants raise statin myopathy risk.",
+      "Hyperkalemia with ECG changes: calcium first."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "'Loop = Bartter-like, Thiazide = Gitelman-like': the syndrome looks like the drug that blocks the same transporter."
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Giacomini KM, Huang SM, Tweedie DJ, et al. Membrane transporters in drug development. *Nat Rev Drug Discov*. 2010;9(3):215–236.",
+   "doi": "10.1038/nrd3028",
+   "title": "Membrane transporters in drug development",
+   "source": "Nat Rev Drug Discov · 2010"
+  },
+  {
+   "text": "Gadsby DC. Ion channels versus ion pumps: the principal difference, in principle. *Nat Rev Mol Cell Biol*. 2009;10(5):344–352.",
+   "doi": "10.1038/nrm2668",
+   "title": "Ion channels versus ion pumps",
+   "source": "Nat Rev Mol Cell Biol · 2009"
+  },
+  {
+   "text": "Szakács G, Paterson JK, Ludwig JA, Booth-Genthe C, Gottesman MM. Targeting multidrug resistance in cancer. *Nat Rev Drug Discov*. 2006;5(3):219–234.",
+   "doi": "10.1038/nrd1984",
+   "title": "Targeting multidrug resistance",
+   "source": "Nat Rev Drug Discov · 2006"
+  },
+  {
+   "text": "König J, Müller F, Fromm MF. Transporters and drug-drug interactions: important determinants of drug disposition and effects. *Pharmacol Rev*. 2013;65(3):944–966.",
+   "doi": "10.1124/pr.113.007518",
+   "title": "Transporters and drug-drug interactions",
+   "source": "Pharmacol Rev · 2013"
+  },
+  {
+   "text": "Ellison DH, Felker GM. Diuretic treatment in heart failure. *N Engl J Med*. 2017;377(20):1964–1975.",
+   "doi": "10.1056/NEJMra1703100",
+   "title": "Diuretic treatment in heart failure",
+   "source": "N Engl J Med · 2017"
+  },
+  {
+   "text": "Zinman B, Wanner C, Lachin JM, et al. Empagliflozin, cardiovascular outcomes, and mortality in type 2 diabetes. *N Engl J Med*. 2015;373(22):2117–2128.",
+   "doi": "10.1056/NEJMoa1504720",
+   "title": "EMPA-REG OUTCOME",
+   "source": "N Engl J Med · 2015"
+  },
+  {
+   "text": "McMurray JJV, Solomon SD, Inzucchi SE, et al. Dapagliflozin in patients with heart failure and reduced ejection fraction. *N Engl J Med*. 2019;381(21):1995–2008.",
+   "doi": "10.1056/NEJMoa1911303",
+   "title": "DAPA-HF",
+   "source": "N Engl J Med · 2019"
+  },
+  {
+   "text": "Digitalis Investigation Group. The effect of digoxin on mortality and morbidity in patients with heart failure. *N Engl J Med*. 1997;336(8):525–533.",
+   "doi": "10.1056/NEJM199702203360801",
+   "title": "DIG trial",
+   "source": "N Engl J Med · 1997"
+  },
+  {
+   "text": "Ramsey BW, Davies J, McElvaney NG, et al. A CFTR potentiator in patients with cystic fibrosis and the G551D mutation. *N Engl J Med*. 2011;365(18):1663–1672.",
+   "doi": "10.1056/NEJMoa1105185",
+   "title": "Ivacaftor in G551D cystic fibrosis",
+   "source": "N Engl J Med · 2011"
+  },
+  {
+   "text": "Middleton PG, Mall MA, Dřevínek P, et al. Elexacaftor-tezacaftor-ivacaftor for cystic fibrosis with a single Phe508del allele. *N Engl J Med*. 2019;381(19):1809–1819.",
+   "doi": "10.1056/NEJMoa1908639",
+   "title": "Elexacaftor-tezacaftor-ivacaftor",
+   "source": "N Engl J Med · 2019"
+  },
+  {
+   "text": "Cutting GR. Cystic fibrosis genetics: from molecular understanding to clinical application. *Nat Rev Genet*. 2015;16(1):45–56.",
+   "doi": "10.1038/nrg3849",
+   "title": "Cystic fibrosis genetics",
+   "source": "Nat Rev Genet · 2015"
+  },
+  {
+   "text": "SEARCH Collaborative Group. SLCO1B1 variants and statin-induced myopathy: a genomewide study. *N Engl J Med*. 2008;359(8):789–799.",
+   "doi": "10.1056/NEJMoa0801936",
+   "title": "SLCO1B1 and statin myopathy",
+   "source": "N Engl J Med · 2008"
+  },
+  {
+   "text": "Mahoney BA, Smith WA, Lo DS, et al. Emergency interventions for hyperkalaemia. *Cochrane Database Syst Rev*. 2005;(2):CD003235.",
+   "doi": "10.1002/14651858.CD003235.pub2",
+   "title": "Emergency interventions for hyperkalaemia",
+   "source": "Cochrane Database Syst Rev · 2005"
+  },
+  {
+   "text": "Clase CM, Carrero JJ, Ellison DH, et al. Potassium homeostasis and management of dyskalemia in kidney diseases: conclusions from a KDIGO Controversies Conference. *Kidney Int*. 2020;97(1):42–61.",
+   "doi": "10.1016/j.kint.2019.09.018",
+   "title": "KDIGO dyskalemia conference",
+   "source": "Kidney Int · 2020"
+  },
+  {
+   "text": "Munos MK, Fischer Walker CL, Black RE. The effect of oral rehydration solution and recommended home fluids on diarrhea mortality. *Int J Epidemiol*. 2010;39(Suppl 1):i75–i87.",
+   "doi": "10.1093/ije/dyq025",
+   "title": "ORS and diarrhea mortality",
+   "source": "Int J Epidemiol · 2010"
+  }
+ ],
+ "glossary": {
+  "na+/k+ atpase": [
+   "Na+/K+ ATPase",
+   "Pump that moves 3 Na+ out and 2 K+ into the cell using ATP; target of digoxin.",
+   "Physiology › Membrane transport"
+  ],
+  "sglt2": [
+   "SGLT2",
+   "Sodium-glucose cotransporter in the proximal tubule; target of SGLT2 inhibitors.",
+   "Renal physiology › Tubular transport"
+  ],
+  "sglt1": [
+   "SGLT1",
+   "Sodium-glucose cotransporter in the gut; basis of oral rehydration therapy.",
+   "Gastroenterology › Absorption"
+  ],
+  "nkcc2": [
+   "NKCC2",
+   "Na+/K+/2Cl- cotransporter of the thick ascending limb; blocked by loop diuretics.",
+   "Renal physiology › Tubular transport"
+  ],
+  "ncc": [
+   "NCC",
+   "Na+/Cl- cotransporter of the distal tubule; blocked by thiazides.",
+   "Renal physiology › Tubular transport"
+  ],
+  "enac": [
+   "ENaC",
+   "Epithelial sodium channel of the collecting duct; blocked by amiloride.",
+   "Renal physiology › Tubular transport"
+  ],
+  "cftr": [
+   "CFTR",
+   "Chloride channel mutated in cystic fibrosis.",
+   "Pulmonology › Cystic fibrosis"
+  ],
+  "p-glycoprotein": [
+   "P-glycoprotein",
+   "ABC efflux pump (MDR1) that limits drug absorption and entry into tissues.",
+   "Pharmacology › Drug transporters"
+  ],
+  "oatp1b1": [
+   "OATP1B1",
+   "Hepatic uptake transporter (SLCO1B1) for statins.",
+   "Pharmacology › Drug transporters"
+  ],
+  "aquaporin": [
+   "Aquaporin",
+   "Water channel; AQP2 in the collecting duct is controlled by vasopressin.",
+   "Renal physiology › Water balance"
+  ],
+  "glut4": [
+   "GLUT4",
+   "Insulin-dependent glucose transporter of muscle and fat.",
+   "Physiology › Membrane transport"
+  ],
+  "facilitated diffusion": [
+   "Facilitated diffusion",
+   "Passive carrier- or channel-mediated transport down a gradient.",
+   "Physiology › Membrane transport"
+  ],
+  "secondary active transport": [
+   "Secondary active transport",
+   "Uphill transport powered by an ion gradient rather than ATP.",
+   "Physiology › Membrane transport"
+  ],
+  "oral rehydration solution": [
+   "Oral rehydration solution",
+   "Glucose-sodium solution that uses SGLT1 to drive water absorption in diarrhea.",
+   "Gastroenterology › Diarrhea"
+  ],
+  "digoxin": [
+   "Digoxin",
+   "Cardiac glycoside that inhibits the Na+/K+ ATPase.",
+   "Pharmacology › Cardiovascular drugs"
+  ],
+  "hyperkalemia": [
+   "Hyperkalemia",
+   "Raised serum potassium; ECG changes mean emergency treatment.",
+   "Nephrology › Electrolytes"
+  ],
+  "sglt2 inhibitors": [
+   "SGLT2 inhibitors",
+   "Drugs such as empagliflozin and dapagliflozin; cause glucosuria and have heart and kidney benefits.",
+   "Pharmacology › Endocrine drugs"
+  ],
+  "bartter syndrome": [
+   "Bartter syndrome",
+   "Inherited defect of NKCC2 pathway: hypokalemic alkalosis, hypercalciuria.",
+   "Nephrology › Tubular disorders"
+  ],
+  "gitelman syndrome": [
+   "Gitelman syndrome",
+   "Inherited NCC defect: hypokalemia, hypomagnesemia, hypocalciuria.",
+   "Nephrology › Tubular disorders"
+  ],
+  "liddle syndrome": [
+   "Liddle syndrome",
+   "ENaC gain of function: hypertension, hypokalemia, low renin and aldosterone.",
+   "Nephrology › Tubular disorders"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

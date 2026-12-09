@@ -1,0 +1,1447 @@
+{
+ "title": "Electricity",
+ "category": [
+  "Physics",
+  "General physics"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Electricity in medicine means charge, current, voltage and resistance, and how nerves, muscle and the heart use electrical signals. The same laws explain the ECG, defibrillators and pacemakers, and what happens when current passes through a person."
+    },
+    {
+     "p": "Cells are batteries. Ion gradients and selective channels create a resting membrane potential, and the Nernst and Goldman equations predict it. A change in extracellular potassium shifts the potential and changes conduction, which is why hyperkalemia and hypokalemia show up on the ECG. {1, 2, 11, 12}"
+    },
+    {
+     "p": "Injury depends on the current that flows, not on the voltage alone: current is voltage divided by tissue resistance, and the effect depends on duration, path and frequency. Low-voltage AC can cause ventricular fibrillation, high voltage causes deep burns, and lightning is a brief massive pulse. {5, 6, 7}"
+    },
+    {
+     "p": "Treatment uses the same physics. Defibrillation and synchronised cardioversion depolarise the heart, pacing makes it beat, and ECT triggers a controlled seizure. In an electrical injury, make the scene safe first, then treat as trauma and cardiac arrest. {4, 5, 8, 9, 10}"
+    },
+    {
+     "mindmap": {
+      "root": "Electricity",
+      "nodes": [
+       {
+        "t": "Circuits",
+        "s": "circuits",
+        "c": [
+         "Ohm law, power",
+         "Capacitors and RC time"
+        ]
+       },
+       {
+        "t": "Tissue and current",
+        "s": "tissue",
+        "c": [
+         "Resistance of tissues",
+         "Thresholds of effect"
+        ]
+       },
+       {
+        "t": "Cell membranes",
+        "s": "membrane",
+        "c": [
+         "Nernst, Goldman",
+         "Action potential",
+         "Conduction"
+        ]
+       },
+       {
+        "t": "ECG",
+        "s": "ecg",
+        "c": [
+         "Heart as a dipole",
+         "Standardisation"
+        ]
+       },
+       {
+        "t": "Therapeutic devices",
+        "s": "devices",
+        "c": [
+         "Defibrillation",
+         "Cardioversion",
+         "Pacing, ECT"
+        ]
+       },
+       {
+        "t": "Electrical injury",
+        "s": "injury",
+        "c": [
+         "Low and high voltage",
+         "Lightning"
+        ]
+       },
+       {
+        "t": "Clinical links",
+        "s": "clinical",
+        "c": [
+         "Hyperkalemia",
+         "Demyelination"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "Electrical injury",
+         "Shock decisions"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Charge (Q):** coulomb (C)",
+      "**Current (I):** flow of charge; ampere (A) = C/s",
+      "**Voltage (V):** energy per charge; volt (V) = J/C",
+      "**Resistance (R):** opposition to current; ohm (Ω)",
+      "**Conductance:** 1/R; siemens",
+      "**Capacitance (C):** stored charge per volt; farad (F)",
+      "**Impedance (Z):** opposition to AC, including resistance and capacitance",
+      "**Power (P):** watt (W) = V × I",
+      "**Energy:** joule (J) = W × s",
+      "**Direct current (DC):** one direction; **alternating current (AC):** reverses; mains is 50 or 60 Hz",
+      "**Resistivity:** property of a material; high in fat and bone, low in blood and nerve"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "circuits",
+   "title": "Circuits and capacitors",
+   "blocks": [
+    {
+     "h": "Laws"
+    },
+    {
+     "ul": [
+      "**Ohm law:** V = I × R",
+      "**Power:** P = V × I = I² × R",
+      [
+       "Heating in tissue (Joule heating) is I² × R × time"
+      ],
+      "**Series:** R total = R1 + R2 + …",
+      "**Parallel:** 1/R total = 1/R1 + 1/R2 + …",
+      [
+       "Current takes the low-resistance path"
+      ],
+      "**Kirchhoff current law:** current into a node equals current out",
+      "**Kirchhoff voltage law:** voltages around a loop sum to zero"
+     ]
+    },
+    {
+     "h": "Capacitors and time constants"
+    },
+    {
+     "ul": [
+      "**Q = C × V**",
+      "**Energy stored:** ½ × C × V²",
+      [
+       "Defibrillator: capacitor charged, then discharged through the chest"
+      ],
+      "**RC circuits:** time constant τ = R × C",
+      [
+       "After one τ, a charging capacitor reaches 63% of its final value",
+       "After 5 τ, charging is essentially complete",
+       "Same form as exponential decay (see [[mathematics]])"
+      ],
+      "**Cell membrane** acts as a resistor and capacitor in parallel (about 1 microfarad per cm²)",
+      [
+       "Slow charging of the membrane limits how fast signals spread"
+      ],
+      "**High-frequency current (above about 100 kHz)** passes through the membrane capacitor without stimulating nerve or muscle; used in electrosurgery"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tissue",
+   "title": "Current in the body {5, 6}",
+   "blocks": [
+    {
+     "h": "Resistance of body tissues"
+    },
+    {
+     "ul": [
+      "**Low resistance:** blood, nerve, muscle",
+      "**High resistance:** fat, tendon, bone",
+      "**Skin:** dry skin is the main resistor",
+      [
+       "Dry skin: about 100 000 ohms or more",
+       "Wet skin: about 1000 ohms",
+       "Wet or broken skin lets far more current in"
+      ],
+      "**Current prefers fluid-rich low-resistance tissue** (nerves, vessels, muscle) and heats high-resistance tissue (bone) most"
+     ]
+    },
+    {
+     "h": "Effects of current (50 to 60 Hz, approximate)"
+    },
+    {
+     "table": {
+      "title": "Effects of current through the body",
+      "cols": [
+       "Effect"
+      ],
+      "rows": [
+       {
+        "label": "About 1 mA",
+        "cells": [
+         "Tingling, threshold of perception"
+        ]
+       },
+       {
+        "label": "About 10 mA",
+        "cells": [
+         "Let-go threshold: cannot release a conductor"
+        ]
+       },
+       {
+        "label": "About 20 to 50 mA",
+        "cells": [
+         "Tetany, respiratory muscle paralysis, pain"
+        ]
+       },
+       {
+        "label": "About 50 to 100 mA or more",
+        "cells": [
+         "Ventricular fibrillation if the path crosses the chest"
+        ]
+       },
+       {
+        "label": "About 100 µA directly on the heart",
+        "cells": [
+         "Microshock: can cause ventricular fibrillation (intracardiac catheters, pacing wires)"
+        ]
+       },
+       {
+        "label": "Very high currents or long duration",
+        "cells": [
+         "Burns, asystole, deep tissue damage"
+        ]
+       }
+      ],
+      "label": "Current"
+     }
+    },
+    {
+     "ul": [
+      "**Severity depends on**",
+      [
+       "Current actually flowing (voltage divided by resistance)",
+       "Duration of contact",
+       "Path: hand to hand or arm to leg crosses the chest",
+       "Frequency: 50 to 60 Hz is the most dangerous for the heart",
+       "Tissue resistance and skin condition"
+      ],
+      "**AC vs DC:** AC causes sustained tetanic flexion and can lock the hand on the conductor; DC causes a single violent contraction that often throws the victim",
+      "**Hospital safety**",
+      [
+       "Earthing and insulated equipment",
+       "Leakage currents limited to about 10 µA for parts touching the heart",
+       "Residual current devices trip at about 30 mA in many countries"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Voltage pushes, current harms. The same 240 V is dangerous across wet skin and far less so across a dry callus, because I = V ÷ R."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "membrane",
+   "title": "Electricity in cells {1, 2}",
+   "blocks": [
+    {
+     "h": "Equilibrium and resting potential"
+    },
+    {
+     "ul": [
+      "**Nernst equation:** E = (R T / z F) × ln([ion]out / [ion]in)",
+      [
+       "At 37 °C: E ≈ (61 / z) × log10([out] / [in]) mV"
+      ],
+      "**Typical equilibrium potentials:** K⁺ about −90 mV, Na⁺ about +60 mV, Ca²⁺ about +120 mV",
+      "**Goldman-Hodgkin-Katz equation:** resting potential is set by all ions, weighted by permeability",
+      "**At rest K⁺ permeability dominates**, so the resting potential sits near E(K)",
+      [
+       "Neuron about −70 mV",
+       "Skeletal and ventricular muscle about −90 mV"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Action potential"
+    },
+    {
+     "ul": [
+      "**Nerve and skeletal muscle**",
+      [
+       "Depolarisation: voltage-gated Na⁺ channels open",
+       "Repolarisation: Na⁺ channels inactivate, K⁺ channels open",
+       "Refractory period: inactivated Na⁺ channels prevent immediate re-firing"
+      ],
+      "**Ventricular myocyte {12}**",
+      [
+       "Phase 0: Na⁺ influx",
+       "Phase 1: brief K⁺ efflux",
+       "Phase 2: plateau from Ca²⁺ influx",
+       "Phase 3: K⁺ efflux repolarises",
+       "Phase 4: resting potential held by K⁺ (IK1)"
+      ],
+      "**Pacemaker cells:** slow spontaneous phase 4 depolarisation (funny current); Ca²⁺ drives the upstroke",
+      "**Drugs:** local anesthetics and class I antiarrhythmics block Na⁺ channels; calcium channel blockers act on Ca²⁺ channels"
+     ]
+    },
+    {
+     "h": "Potassium and the ECG {11}"
+    },
+    {
+     "ul": [
+      "**Hyperkalemia**",
+      [
+       "Extracellular K⁺ rises, so E(K) becomes less negative",
+       "Resting potential depolarises, Na⁺ channels inactivate",
+       "Conduction slows: peaked T waves, then flat P waves, wide QRS, sine wave, asystole or VF",
+       "Calcium gluconate stabilises the membrane; it does not lower potassium"
+      ],
+      "**Hypokalemia**",
+      [
+       "Resting potential hyperpolarises, but repolarisation is delayed",
+       "U waves, long QT, risk of torsades de pointes and other arrhythmias"
+      ]
+     ]
+    },
+    {
+     "h": "Conduction along nerves"
+    },
+    {
+     "ul": [
+      "**Length constant (λ):** how far a voltage spreads; rises with axon diameter and with membrane resistance",
+      "**Myelin** raises membrane resistance and lowers capacitance, so signals jump between nodes (saltatory conduction)",
+      "**Demyelination** slows or blocks conduction",
+      [
+       "Multiple sclerosis (central)",
+       "Guillain-Barré syndrome (peripheral)"
+      ],
+      "**Cooling slows conduction**; warming speeds it"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Raised potassium and the heart",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Extracellular K⁺ rises",
+        "k": "start"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Resting potential less negative",
+        "k": "q",
+        "items": [
+         "Na⁺ channels inactivate"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "t": "Slower conduction",
+        "k": "test",
+        "items": [
+         "Peaked T, wide QRS"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 1,
+        "t": "Stabilise the membrane",
+        "k": "tx",
+        "items": [
+         "IV calcium gluconate"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "t": "Shift or remove potassium",
+        "k": "tx",
+        "items": [
+         "Insulin and glucose",
+         "Salbutamol, dialysis"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "c",
+        "e"
+       ]
+      ],
+      "cite": [
+       11
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient's serum potassium rises from 4 to 7 mmol/L. How does this change the resting membrane potential of the myocyte?",
+      "options": [
+       "It becomes less negative, depolarised",
+       "It becomes more negative, hyperpolarised",
+       "It does not change",
+       "It reverses to positive",
+       "It falls to the Na⁺ equilibrium potential"
+      ],
+      "a": 0,
+      "why": "Resting potential is near the K⁺ equilibrium potential. Raising extracellular K⁺ makes E(K) less negative, so the cell depolarises, Na⁺ channels inactivate and conduction slows.",
+      "cite": [
+       2,
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ecg",
+   "title": "ECG basics {3}",
+   "blocks": [
+    {
+     "ul": [
+      "**Heart as a dipole:** the wave of depolarisation is a moving vector",
+      "**Deflection:** wave toward a positive electrode gives an upward deflection",
+      "**Limb leads:** frontal plane; **chest leads:** horizontal plane",
+      "**Standard calibration:** 25 mm/s and 10 mm/mV",
+      "**Mains interference** shows as 50 or 60 Hz artefact; poor contact and movement cause baseline wander",
+      "**Differential amplifier** rejects noise common to both electrodes",
+      "See [[ecg]] for interpretation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "devices",
+   "title": "Therapeutic electrical devices",
+   "blocks": [
+    {
+     "h": "Defibrillation and cardioversion {4, 8}"
+    },
+    {
+     "table": {
+      "title": "Defibrillation versus cardioversion",
+      "cols": [
+       "Defibrillation",
+       "Synchronised cardioversion"
+      ],
+      "rows": [
+       {
+        "label": "Rhythm",
+        "cells": [
+         "Ventricular fibrillation, pulseless ventricular tachycardia",
+         "Tachyarrhythmia with a pulse: AF, flutter, SVT, VT"
+        ]
+       },
+       {
+        "label": "Timing",
+        "cells": [
+         "Unsynchronised",
+         "Synchronised to the R wave (avoids the vulnerable T wave)"
+        ]
+       },
+       {
+        "label": "Sedation",
+        "cells": [
+         "None; patient unconscious",
+         "Sedation or anesthesia if the patient is awake"
+        ]
+       },
+       {
+        "label": "Energy (biphasic)",
+        "cells": [
+         "Per device, commonly 120 to 200 J; maximum if unknown",
+         "AF 120 to 200 J; narrow regular tachycardia and flutter 50 to 100 J; per device and local protocol"
+        ]
+       }
+      ],
+      "label": "Feature",
+      "cite": [
+       4
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Biphasic waveforms** terminate VF with lower energy than monophasic {8}",
+      "**Chest impedance** averages about 70 to 80 ohms",
+      [
+       "Gel pads, firm contact and chest hair removal reduce it"
+      ],
+      "**Pad position:** anterolateral or anteroposterior",
+      "**Keep pads at least 8 cm from an implanted device**",
+      "**Safety:** clear the patient, keep oxygen away from the discharge, remove patches",
+      "**Unstable tachyarrhythmias with a pulse** need synchronised cardioversion {13, 14}",
+      "**ICD firing** can be felt by rescuers but is not harmful",
+      "**AF cardioversion** needs an anticoagulation plan (per [[atrial fibrillation]] guideline) {15}"
+     ]
+    },
+    {
+     "h": "Pacing {9}"
+    },
+    {
+     "ul": [
+      "**Transcutaneous pacing:** large pads, set rate, raise the current until capture",
+      [
+       "Confirm mechanical capture by a pulse, not just the monitor",
+       "Sedation and analgesia for awake patients"
+      ],
+      "**Pacemaker parameters:** capture threshold, sensing, lead impedance (see [[cardiac pacemakers]])",
+      "**Electromagnetic interference:** electrocautery, MRI (unless conditional), some radiofrequency sources",
+      "**Magnet over a pacemaker** usually causes asynchronous pacing; **over an ICD** suspends shock therapy but not pacing"
+     ]
+    },
+    {
+     "h": "Electroconvulsive therapy {10}"
+    },
+    {
+     "ul": [
+      "**Principle:** brief current through the brain triggers a generalised seizure under anesthesia and muscle relaxation",
+      "**Indications:** severe or treatment-resistant depression, catatonia, psychotic depression, high suicide risk",
+      "**Efficacy:** superior to simulated ECT and to antidepressant drugs in a meta-analysis {10}",
+      "**Adverse effects:** transient confusion, retrograde amnesia, headache"
+     ]
+    },
+    {
+     "h": "Other uses"
+    },
+    {
+     "ul": [
+      "**Electrosurgery (diathermy):** cuts or coagulates by heating; monopolar needs a return pad",
+      [
+       "Bipolar mode confines current to the tissue between forceps",
+       "Risks: pad-site burns, fire with oxygen and alcohol, device interference"
+      ],
+      "**TENS and neuromodulation:** surface or implanted electrodes block or alter pain signals",
+      "**EEG, EMG and nerve conduction studies:** record electrical activity or conduction speed"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 66-year-old man with atrial fibrillation and rapid rate has hypotension (80/50 mmHg), chest pain and confusion. Which is the best next step?",
+      "options": [
+       "Synchronised cardioversion with biphasic energy 120 to 200 J (sedation if possible)",
+       "Unsynchronised shock at maximum energy",
+       "IV adenosine 6 mg",
+       "Oral beta-blocker and observation",
+       "Transcutaneous pacing"
+      ],
+      "a": 0,
+      "why": "Unstable tachyarrhythmia with a pulse needs synchronised cardioversion. Unsynchronised shocks risk R-on-T and VF; adenosine does not convert AF.",
+      "cite": [
+       4,
+       15
+      ]
+     },
+     "lv": [
+      "ck",
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "injury",
+   "title": "Electrical injury",
+   "blocks": [
+    {
+     "h": "Mechanisms {5, 6}"
+    },
+    {
+     "ul": [
+      "**Joule heating** along the current path: burns at entry and exit and deep damage between",
+      "**Electroporation:** current disrupts cell membranes",
+      "**Nerve and muscle stimulation:** tetany, fractures, shoulder dislocations",
+      "**Arc and flash:** temperatures of thousands of degrees; flame and flash burns",
+      "**Blunt trauma:** falls, being thrown"
+     ]
+    },
+    {
+     "h": "Low versus high voltage"
+    },
+    {
+     "table": {
+      "title": "Low and high voltage injury",
+      "cols": [
+       "Low voltage (under 1000 V)",
+       "High voltage (1000 V or more)"
+      ],
+      "rows": [
+       {
+        "label": "Typical source",
+        "cells": [
+         "Household and workplace",
+         "Power lines, industrial, lightning"
+        ]
+       },
+       {
+        "label": "Cardiac effect",
+        "cells": [
+         "VF with AC; usually shortly after contact",
+         "Asystole or VF; arrest more common"
+        ]
+       },
+       {
+        "label": "Skin injury",
+        "cells": [
+         "Small, may be limited to entry and exit",
+         "Deep muscle necrosis under minor skin burns"
+        ]
+       },
+       {
+        "label": "Complications",
+        "cells": [
+         "Oral burns in children",
+         "Rhabdomyolysis, compartment syndrome, acute kidney injury, neuropathy"
+        ]
+       }
+      ],
+      "label": "Feature"
+     }
+    },
+    {
+     "h": "Systemic effects"
+    },
+    {
+     "ul": [
+      "**Cardiac:** arrhythmia, ECG changes, myocardial injury",
+      "**Respiratory:** arrest from muscle tetany or central depression",
+      "**Neurological:** loss of consciousness, seizures, delayed neuropathy and demyelination",
+      "**Muscle:** rhabdomyolysis with myoglobinuria",
+      "**Eye:** cataract, sometimes delayed",
+      "**Ear:** tympanic membrane rupture",
+      "**Pregnancy:** risk of fetal loss; assess fetus"
+     ]
+    },
+    {
+     "h": "Lightning {7}"
+    },
+    {
+     "ul": [
+      "**Mechanisms:** direct strike, side flash, contact, ground current (step voltage), blunt injury",
+      "**Very high current for milliseconds:** often flashes over the skin, so internal burns are limited",
+      "**Features**",
+      [
+       "Cardiac or respiratory arrest",
+       "Keraunoparalysis: transient mottled, cold, pulseless limbs",
+       "Lichtenberg (feathering) skin marks",
+       "Tympanic membrane rupture",
+       "Confusion, amnesia, neurological deficits"
+      ],
+      "**Mass casualty:** reverse triage, treat apparently dead victims first; arrest is often reversible"
+     ]
+    },
+    {
+     "h": "Who needs evaluation {5}"
+    },
+    {
+     "ul": [
+      "**Can go home:** low-voltage domestic shock, no loss of consciousness, no symptoms, normal ECG",
+      "**Admit with monitoring:** high-voltage exposure, lightning, loss of consciousness, arrhythmia, abnormal ECG, chest pain, significant burns, dark urine, pregnancy, pre-existing heart disease"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Assessing a patient after an electric shock",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Electric shock, scene safe",
+        "k": "start"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "High voltage, lightning or symptoms?",
+        "k": "q",
+        "items": [
+         "Loss of consciousness, chest pain",
+         "Burns, dark urine"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "t": "Admit and monitor",
+        "k": "warn",
+        "items": [
+         "Continuous ECG",
+         "CK, troponin, urine myoglobin",
+         "Burn and trauma review"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "t": "ECG normal and well?",
+        "k": "q"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "t": "Low risk",
+        "k": "ok",
+        "items": [
+         "Discharge with advice"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "t": "Observe on monitor",
+        "k": "tx",
+        "items": [
+         "Repeat ECG",
+         "Per local protocol"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "cite": [
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 25-year-old electrician received a brief 230 V shock from a tool at work, with no loss of consciousness, no symptoms, a small finger burn and a normal ECG. What is the best next step?",
+      "options": [
+       "Wound care, advice and discharge",
+       "Admission to ICU for 24 hours",
+       "CT head and cervical spine",
+       "Start high-dose steroids",
+       "Transcutaneous pacing pads"
+      ],
+      "a": 0,
+      "why": "Asymptomatic low-voltage injury with normal ECG and no loss of consciousness is low risk. High voltage, loss of consciousness, abnormal ECG or symptoms need monitoring.",
+      "cite": [
+       5
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical relevance",
+   "blocks": [
+    {
+     "table": {
+      "title": "Where electricity explains disease",
+      "cols": [
+       "Mechanism",
+       "Clinical result"
+      ],
+      "rows": [
+       {
+        "group": "Channel and membrane disorders"
+       },
+       {
+        "label": "Hyperkalemia",
+        "cells": [
+         "Depolarised resting potential",
+         "Peaked T waves, wide QRS, arrest; calcium, insulin and glucose, removal"
+        ]
+       },
+       {
+        "label": "Hypokalemia",
+        "cells": [
+         "Delayed repolarisation",
+         "U waves, long QT, torsades (see [[long qt syndrome]])"
+        ]
+       },
+       {
+        "label": "Demyelination",
+        "cells": [
+         "Lower membrane resistance and slowed conduction",
+         "Multiple sclerosis, Guillain-Barré syndrome"
+        ]
+       },
+       {
+        "label": "Sodium channel block",
+        "cells": [
+         "Slowed upstroke",
+         "Local anesthetic toxicity, class I drugs, tricyclic overdose"
+        ]
+       },
+       {
+        "group": "Devices"
+       },
+       {
+        "label": "Cardiac arrest",
+        "cells": [
+         "Defibrillation",
+         "VF or pulseless VT: shock early (see [[cardiopulmonary resuscitation]])"
+        ]
+       },
+       {
+        "label": "Unstable tachycardia",
+        "cells": [
+         "Synchronised cardioversion",
+         "See [[management of tachycardia]]"
+        ]
+       },
+       {
+        "label": "Bradycardia, heart block",
+        "cells": [
+         "Pacing",
+         "Transcutaneous or transvenous pacing (see [[atrioventricular block]])"
+        ]
+       },
+       {
+        "group": "Injury"
+       },
+       {
+        "label": "Electrical injury",
+        "cells": [
+         "Current through tissue",
+         "Burns, arrhythmia, rhabdomyolysis"
+        ]
+       },
+       {
+        "label": "Lightning",
+        "cells": [
+         "Brief massive current",
+         "Arrest, keraunoparalysis, tympanic rupture"
+        ]
+       }
+      ],
+      "label": "Topic"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "In hyperkalemia with ECG changes, give IV calcium first: it protects the heart within minutes, but it does not lower the potassium. Follow with insulin and glucose and a plan to remove potassium. {11}"
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Contact with high-voltage lines, lightning or electric arc",
+      "Loss of consciousness, seizure or amnesia",
+      "Palpitations, chest pain, abnormal ECG",
+      "Entry and exit burns, tense limbs or dark urine",
+      "Pregnancy, children chewing cords",
+      "Hyperkalemia with a wide QRS on the ECG"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "**Scene safety:** turn the power off; do not touch the patient until current is off; keep away from downed lines",
+      "**Airway, breathing, circulation**; cervical spine control after falls or tetany",
+      "**Cardiac arrest:** start CPR and defibrillate as per guideline; prolonged resuscitation is justified, especially after lightning {4, 7}",
+      "**12-lead ECG** and continuous monitoring",
+      "**Send:** CK, troponin, potassium, creatinine, urinalysis for myoglobin, venous gas",
+      "Examine all skin for entry and exit wounds, limbs for compartment syndrome and ears for rupture",
+      "Give tetanus prophylaxis and analgesia"
+     ]
+    },
+    {
+     "h": "Immediate treatment"
+    },
+    {
+     "ul": [
+      "**Arrhythmia:** treat by rhythm (defibrillation or synchronised cardioversion per [[management of tachycardia]])",
+      "**Rhabdomyolysis:** isotonic fluids to maintain brisk urine output (per local burn protocol); monitor potassium and creatinine",
+      "**Compartment syndrome:** early fasciotomy",
+      "**Burns:** wound care and burn unit referral",
+      "**Lightning mass casualty:** reverse triage {7}"
+     ]
+    },
+    {
+     "h": "ICU-level management"
+    },
+    {
+     "ul": [
+      "**Post-arrest care and temperature management** (see [[thermodynamics]])",
+      "**Arrhythmia and myocardial injury monitoring**",
+      "**Renal replacement** for acute kidney injury",
+      "**Burn and surgical team** for debridement"
+     ]
+    },
+    {
+     "h": "Common pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Under-estimating deep damage from small skin burns",
+      "Discharging a high-voltage patient without monitoring",
+      "Missing cervical spine injury or shoulder dislocation",
+      "Treating a fixed pupil after lightning as death",
+      "Using the Parkland formula alone for fluids: electrical injuries often need more",
+      "Placing defibrillator pads over a pacemaker or ICD generator"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Choosing the electrical shock",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Arrhythmia or arrest",
+        "k": "start"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Pulse present?",
+        "k": "q"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "t": "VF or pulseless VT",
+        "k": "warn",
+        "items": [
+         "Unsynchronised shock",
+         "CPR for 2 minutes"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "t": "Unstable?",
+        "k": "q",
+        "items": [
+         "Shock, ischemia, failure",
+         "Reduced consciousness"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "t": "Synchronised cardioversion",
+        "k": "tx",
+        "items": [
+         "Sedate if awake",
+         "Biphasic per device"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "t": "Stable: rhythm-guided drugs",
+        "k": "ok",
+        "items": [
+         "See management of tachycardia"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "cite": [
+       4,
+       15
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "At a thunderstorm, three people are struck by lightning. One is in cardiac arrest, one is confused with burns, one is awake with limb pain. Which should be treated first?",
+      "options": [
+       "The person in cardiac arrest",
+       "The person with limb pain",
+       "The confused patient with burns",
+       "Whoever is nearest",
+       "The patient with the largest burn"
+      ],
+      "a": 0,
+      "why": "Lightning victims in arrest often respond to immediate CPR, so reverse triage treats the apparently dead first. This is opposite to usual triage.",
+      "cite": [
+       7
+      ]
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "After a power-line injury, look for what you cannot see: ECG, CK, urine colour and limb compartments. Small skin burns can hide large muscle injury. {5, 6}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced notes and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "**Optimal duration of cardiac monitoring** after low-voltage injury is not firmly established; practice follows expert guidance {5, 6}",
+      "**Fluid targets in electrical injury** are extrapolated from burn and rhabdomyolysis practice {6}",
+      "**Biphasic shock energy:** escalating versus fixed energy is debated; follow the device manual and guidelines {4, 8}",
+      "**Cardioversion and anticoagulation:** timing is set by atrial fibrillation guidelines {15}",
+      "**ECT:** mechanism uncertain; benefit is clear for severe depression but cognitive adverse effects need discussion {10}",
+      "**Goldman-Hodgkin-Katz** assumes constant fields and independent ions; real membranes are more complex {2}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Peaked T waves, wide QRS, K⁺ 7.5",
+        "IV calcium gluconate, then insulin with glucose and potassium removal"
+       ],
+       [
+        "Hand locked on a live wire",
+        "AC tetany above the let-go threshold (about 10 mA)"
+       ],
+       [
+        "Brief 230 V shock, well, normal ECG",
+        "Discharge with advice"
+       ],
+       [
+        "Power-line injury, minor skin burn, dark urine",
+        "Rhabdomyolysis: fluids, CK, check compartments"
+       ],
+       [
+        "Lightning arrest",
+        "Start CPR; reverse triage in mass casualties"
+       ],
+       [
+        "Hypotensive AF with RVR",
+        "Synchronised cardioversion, 120 to 200 J biphasic"
+       ],
+       [
+        "Pulseless VF",
+        "Unsynchronised defibrillation and CPR"
+       ],
+       [
+        "Transcutaneous pacing",
+        "Confirm mechanical capture by a pulse"
+       ],
+       [
+        "Microshock",
+        "About 100 µA directly on the heart can cause VF"
+       ],
+       [
+        "Nernst potential for K⁺",
+        "About −90 mV"
+       ],
+       [
+        "Myelin",
+        "Raises membrane resistance and lowers capacitance: saltatory conduction"
+       ],
+       [
+        "Capacitor charging",
+        "63% after one time constant (RC)"
+       ],
+       [
+        "ECT",
+        "Controlled seizure under anesthesia; superior to simulated ECT"
+       ]
+      ],
+      "cite": [
+       4,
+       5,
+       7,
+       10,
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^Ohm law V = IR; heating ∝ I²R^^",
+      "^^Current, not voltage, causes injury; dry skin protects^^ {5}",
+      "^^AC at 50 to 60 Hz: tetany and VF; DC: single contraction^^ {5, 6}",
+      "^^Resting potential near E(K); hyperkalemia depolarises^^ {2, 11}",
+      "^^Hyperkalemia ECG: peaked T, wide QRS, sine wave^^ {11}",
+      "^^Defibrillation is unsynchronised; cardioversion is synchronised^^ {4}",
+      "^^Biphasic defibrillation works at lower energy^^ {8}",
+      "^^Lightning: reverse triage^^ {7}",
+      "^^High-voltage injury: deep muscle damage under small skin burns^^ {5, 6}",
+      "^^Myelin speeds conduction; demyelination slows it^^ {1}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Hodgkin AL, Huxley AF. A quantitative description of membrane current and its application to conduction and excitation in nerve. *J Physiol*. 1952;117:500-544.",
+   "doi": "10.1113/jphysiol.1952.sp004764",
+   "title": "Hodgkin and Huxley 1952",
+   "source": "J Physiol · 1952"
+  },
+  {
+   "text": "Goldman DE. Potential, impedance, and rectification in membranes. *J Gen Physiol*. 1943;27:37-60.",
+   "doi": "10.1085/jgp.27.1.37",
+   "title": "Goldman 1943",
+   "source": "J Gen Physiol · 1943"
+  },
+  {
+   "text": "Kligfield P, Gettes LS, Bailey JJ, et al. Recommendations for the standardization and interpretation of the electrocardiogram: part I. *Circulation*. 2007;115:1306-1324.",
+   "doi": "10.1161/CIRCULATIONAHA.106.180200",
+   "title": "ECG standardization",
+   "source": "Circulation · 2007"
+  },
+  {
+   "text": "Panchal AR, Bartos JA, Cabanas JG, et al. Part 3: adult basic and advanced life support: 2020 American Heart Association guidelines for cardiopulmonary resuscitation and emergency cardiovascular care. *Circulation*. 2020;142(16 Suppl 2):S366-S468.",
+   "doi": "10.1161/CIR.0000000000000916",
+   "title": "2020 AHA adult life support guideline",
+   "source": "Circulation · 2020"
+  },
+  {
+   "text": "Waldmann V, Narayanan K, Combes N, et al. Electrical injury. *BMJ*. 2017;357:j1418.",
+   "doi": "10.1136/bmj.j1418",
+   "title": "Electrical injury",
+   "source": "BMJ · 2017"
+  },
+  {
+   "text": "Koumbourlis AC. Electrical injuries. *Crit Care Med*. 2002;30(11 Suppl):S424-S430.",
+   "doi": "10.1097/00003246-200211001-00007",
+   "title": "Electrical injuries",
+   "source": "Crit Care Med · 2002"
+  },
+  {
+   "text": "Davis C, Engeln A, Johnson EL, et al. Wilderness Medical Society practice guidelines for the prevention and treatment of lightning injuries: 2014 update. *Wilderness Environ Med*. 2014;25(4 Suppl):S86-S95.",
+   "doi": "10.1016/j.wem.2014.08.011",
+   "title": "WMS lightning guideline 2014",
+   "source": "Wilderness Environ Med · 2014"
+  },
+  {
+   "text": "Schneider T, Martens PR, Paschen H, et al. Multicenter, randomized, controlled trial of 150-J biphasic shocks compared with 200- to 360-J monophasic shocks in the resuscitation of out-of-hospital cardiac arrest victims. *Circulation*. 2000;102:1780-1787.",
+   "doi": "10.1161/01.cir.102.15.1780",
+   "title": "Biphasic vs monophasic shocks",
+   "source": "Circulation · 2000"
+  },
+  {
+   "text": "Glikson M, Nielsen JC, Kronborg MB, et al. 2021 ESC guidelines on cardiac pacing and cardiac resynchronization therapy. *Eur Heart J*. 2021;42:3427-3520.",
+   "doi": "10.1093/eurheartj/ehab364",
+   "title": "2021 ESC pacing guideline",
+   "source": "Eur Heart J · 2021"
+  },
+  {
+   "text": "UK ECT Review Group. Efficacy and safety of electroconvulsive therapy in depressive disorders: a systematic review and meta-analysis. *Lancet*. 2003;361:799-808.",
+   "doi": "10.1016/S0140-6736(03)12705-5",
+   "title": "ECT meta-analysis",
+   "source": "Lancet · 2003"
+  },
+  {
+   "text": "Weiss JN, Qu Z, Shivkumar K. Electrophysiology of hypokalemia and hyperkalemia. *Circ Arrhythm Electrophysiol*. 2017;10:e004667.",
+   "doi": "10.1161/CIRCEP.116.004667",
+   "title": "Electrophysiology of potassium disorders",
+   "source": "Circ Arrhythm Electrophysiol · 2017"
+  },
+  {
+   "text": "Nerbonne JM, Kass RS. Molecular physiology of cardiac repolarization. *Physiol Rev*. 2005;85:1205-1253.",
+   "doi": "10.1152/physrev.00002.2005",
+   "title": "Cardiac repolarization",
+   "source": "Physiol Rev · 2005"
+  },
+  {
+   "text": "Page RL, Joglar JA, Caldwell MA, et al. 2015 ACC/AHA/HRS guideline for the management of adult patients with supraventricular tachycardia. *Circulation*. 2016;133:e506-e574.",
+   "doi": "10.1161/CIR.0000000000000311",
+   "title": "2015 SVT guideline",
+   "source": "Circulation · 2016"
+  },
+  {
+   "text": "Al-Khatib SM, Stevenson WG, Ackerman MJ, et al. 2017 AHA/ACC/HRS guideline for management of patients with ventricular arrhythmias and the prevention of sudden cardiac death. *Circulation*. 2018;138:e272-e391.",
+   "doi": "10.1161/CIR.0000000000000549",
+   "title": "2017 ventricular arrhythmia guideline",
+   "source": "Circulation · 2018"
+  },
+  {
+   "text": "Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS guideline for the diagnosis and management of atrial fibrillation. *Circulation*. 2024;149:e1-e156.",
+   "doi": "10.1161/CIR.0000000000001193",
+   "title": "2023 atrial fibrillation guideline",
+   "source": "Circulation · 2024"
+  }
+ ],
+ "glossary": {
+  "mathematics": [
+   "Mathematics",
+   "Logarithms, exponentials and probability used in medicine.",
+   "Physics › General physics"
+  ],
+  "thermodynamics": [
+   "Thermodynamics",
+   "Heat, energy and gas laws in the body.",
+   "Physics › General physics"
+  ],
+  "ecg": [
+   "ECG",
+   "Recording of the heart's electrical activity from the body surface.",
+   "Cardiology › Diagnostics"
+  ],
+  "atrial fibrillation": [
+   "Atrial fibrillation",
+   "Irregular atrial activity with an irregular ventricular response; cardioversion needs an anticoagulation plan.",
+   "Cardiology › Arrhythmias"
+  ],
+  "cardiac pacemakers": [
+   "Cardiac pacemakers",
+   "Implanted devices that pace the heart; check capture, sensing and lead impedance.",
+   "Cardiology › Devices"
+  ],
+  "management of tachycardia": [
+   "Management of tachycardia",
+   "Stable versus unstable approach: drugs for stable rhythms, synchronised cardioversion if unstable.",
+   "Cardiology › Arrhythmias"
+  ],
+  "atrioventricular block": [
+   "Atrioventricular block",
+   "Delayed or blocked conduction from atria to ventricles; may need pacing.",
+   "Cardiology › Arrhythmias"
+  ],
+  "long qt syndrome": [
+   "Long QT syndrome",
+   "Prolonged repolarisation with risk of torsades de pointes; hypokalemia is a trigger.",
+   "Cardiology › Arrhythmias"
+  ],
+  "cardiopulmonary resuscitation": [
+   "Cardiopulmonary resuscitation",
+   "Chest compressions, ventilation and defibrillation to restore circulation.",
+   "Cardiology › Resuscitation"
+  ],
+  "ohm law": [
+   "Ohm law",
+   "Voltage equals current times resistance (V = I × R).",
+   "Physics › General physics"
+  ],
+  "capacitance": [
+   "Capacitance",
+   "Ability to store charge per volt; the cell membrane and the defibrillator both rely on it.",
+   "Physics › General physics"
+  ],
+  "impedance": [
+   "Impedance",
+   "Opposition to alternating current, combining resistance and reactance.",
+   "Physics › General physics"
+  ],
+  "nernst equation": [
+   "Nernst equation",
+   "Equilibrium potential of one ion from its concentrations on the two sides of a membrane.",
+   "Physiology › Membrane potentials"
+  ],
+  "goldman equation": [
+   "Goldman equation",
+   "Membrane potential from the concentrations and permeabilities of all ions.",
+   "Physiology › Membrane potentials"
+  ],
+  "action potential": [
+   "Action potential",
+   "Brief, regenerative change in membrane potential that carries signals along nerves and muscle.",
+   "Physiology › Membrane potentials"
+  ],
+  "refractory period": [
+   "Refractory period",
+   "Time after an action potential when a cell cannot or can only hardly fire again.",
+   "Physiology › Membrane potentials"
+  ],
+  "length constant": [
+   "Length constant",
+   "Distance over which a voltage signal decays to 37% along a fiber; larger in thick or myelinated axons.",
+   "Physiology › Neurophysiology"
+  ],
+  "saltatory conduction": [
+   "Saltatory conduction",
+   "Jumping of the action potential between nodes of Ranvier along myelinated axons.",
+   "Physiology › Neurophysiology"
+  ],
+  "hyperkalemia": [
+   "Hyperkalemia",
+   "Serum potassium above normal; depolarises cells and causes peaked T waves and arrhythmias.",
+   "Nephrology › Fluids and electrolytes"
+  ],
+  "rhabdomyolysis": [
+   "Rhabdomyolysis",
+   "Muscle breakdown releasing CK, myoglobin and potassium; can cause kidney injury.",
+   "Nephrology › Acute kidney injury"
+  ],
+  "compartment syndrome": [
+   "Compartment syndrome",
+   "Raised pressure in a closed fascial space that compromises perfusion; treated by fasciotomy.",
+   "Orthopedics › Trauma"
+  ],
+  "electroconvulsive therapy": [
+   "Electroconvulsive therapy",
+   "Brief electrical stimulus inducing a generalised seizure under anesthesia to treat severe psychiatric illness.",
+   "Psychiatry › Treatment"
+  ],
+  "defibrillation": [
+   "Defibrillation",
+   "Unsynchronised electrical shock to terminate ventricular fibrillation or pulseless ventricular tachycardia.",
+   "Cardiology › Resuscitation"
+  ],
+  "keraunoparalysis": [
+   "Keraunoparalysis",
+   "Transient paralysis with cold, mottled limbs after a lightning strike.",
+   "Emergency medicine › Environmental"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "electrophysiology",
+  "electrical injury",
+  "defibrillation",
+  "Nernst",
+  "Ohm law",
+  "ECT",
+  "lightning"
+ ]
+}

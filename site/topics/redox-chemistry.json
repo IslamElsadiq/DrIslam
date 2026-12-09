@@ -1,0 +1,1394 @@
+{
+ "title": "Redox chemistry",
+ "category": [
+  "Chemistry",
+  "General chemistry"
+ ],
+ "aliases": [
+  "Oxidation",
+  "Reduction",
+  "Redox",
+  "Oxidative stress",
+  "Free radicals",
+  "ROS",
+  "Antioxidants"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Redox chemistry is the transfer of electrons. The species that loses electrons is oxidized; the one that gains them is reduced. Every metabolic energy step is a redox reaction."
+    },
+    {
+     "p": "Cells pass electrons from food to oxygen through NADH, FADH₂ and the mitochondrial electron transport chain. This makes ATP but also leaks reactive oxygen species (ROS). Enzymes and antioxidants (SOD, catalase, glutathione) keep ROS in check. {1, 2, 6}"
+    },
+    {
+     "p": "Too many oxidants gives oxidative stress and damage to lipids, proteins and DNA. Too much antioxidant can also block normal ROS signalling. {1, 3, 4}"
+    },
+    {
+     "p": "Clinical examples: methemoglobinemia, G6PD deficiency, chronic granulomatous disease, acetaminophen toxicity, cyanide and carbon monoxide poisoning, hyperoxia, and the failure of antioxidant supplements in trials. {8, 9, 10, 11, 14, 17}"
+    },
+    {
+     "mindmap": {
+      "root": "Redox chemistry",
+      "nodes": [
+       {
+        "t": "Basics",
+        "s": "basics",
+        "c": [
+         "Oxidation numbers",
+         "OIL RIG, agents"
+        ]
+       },
+       {
+        "t": "Energetics",
+        "s": "energetics",
+        "c": [
+         "E°, Nernst, ΔG = −nFE",
+         "NAD⁺/NADH"
+        ]
+       },
+       {
+        "t": "Electron transport",
+        "s": "etc",
+        "c": [
+         "Complexes I–IV",
+         "Inhibitors, uncouplers"
+        ]
+       },
+       {
+        "t": "Reactive oxygen species",
+        "s": "ros",
+        "c": [
+         "Superoxide, H₂O₂, •OH",
+         "Fenton chemistry"
+        ]
+       },
+       {
+        "t": "Antioxidant defence",
+        "s": "antioxidants",
+        "c": [
+         "SOD, catalase, GSH",
+         "Vitamins C and E"
+        ]
+       },
+       {
+        "t": "Diseases",
+        "s": "clinical",
+        "c": [
+         "G6PD, CGD, MetHb",
+         "Reperfusion injury"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "Methylene blue, NAC",
+         "Cyanide, CO"
+        ]
+       },
+       {
+        "t": "Trials",
+        "s": "controversies",
+        "c": [
+         "Antioxidant supplements",
+         "Vitamin C in sepsis"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "basics",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "h": "Core ideas"
+    },
+    {
+     "ul": [
+      "**Oxidation:** loss of electrons; oxidation number rises",
+      "**Reduction:** gain of electrons; oxidation number falls",
+      "**Oxidizing agent:** takes electrons and is itself reduced",
+      "**Reducing agent:** gives electrons and is itself oxidized",
+      "**Half-reaction:** one half of a redox pair, written with electrons",
+      "**Redox couple:** an oxidized and reduced form (Fe³⁺/Fe²⁺, NAD⁺/NADH)",
+      "**Free radical:** species with an unpaired electron; very reactive",
+      "**Oxidative stress:** imbalance of oxidants and antioxidants that disrupts signalling or damages molecules {1}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "OIL RIG: Oxidation Is Loss, Reduction Is Gain (of electrons)."
+     }
+    },
+    {
+     "h": "Common biological redox couples"
+    },
+    {
+     "table": {
+      "cols": [
+       "Role",
+       "Note"
+      ],
+      "rows": [
+       {
+        "label": "NAD⁺ / NADH",
+        "cells": [
+         "Catabolic electron carrier",
+         "Made in glycolysis, TCA cycle, β-oxidation; feeds complex I"
+        ]
+       },
+       {
+        "label": "FAD / FADH₂",
+        "cells": [
+         "Electron carrier",
+         "Succinate dehydrogenase, acyl-CoA dehydrogenase"
+        ]
+       },
+       {
+        "label": "NADP⁺ / NADPH",
+        "cells": [
+         "Anabolic and antioxidant reducing power",
+         "Made by the pentose phosphate pathway (G6PD) and malic enzyme"
+        ]
+       },
+       {
+        "label": "Glutathione GSH / GSSG",
+        "cells": [
+         "Main cellular redox buffer",
+         "Recycled by glutathione reductase using NADPH"
+        ]
+       },
+       {
+        "label": "Fe²⁺ / Fe³⁺",
+        "cells": [
+         "Heme and non-heme iron",
+         "Hemoglobin carries O₂ only as Fe²⁺"
+        ]
+       },
+       {
+        "label": "Cu⁺ / Cu²⁺",
+        "cells": [
+         "Cytochrome c oxidase, SOD1",
+         "Copper disorders: Wilson, Menkes"
+        ]
+       },
+       {
+        "label": "Ascorbate / dehydroascorbate",
+        "cells": [
+         "Aqueous antioxidant; cofactor for hydroxylases",
+         "Regenerates vitamin E"
+        ]
+       }
+      ],
+      "label": "Couple"
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "energetics",
+   "title": "Energetics of redox reactions",
+   "blocks": [
+    {
+     "h": "Potentials and free energy"
+    },
+    {
+     "ul": [
+      "**Standard reduction potential (E°):** tendency to gain electrons, in volts; more positive = stronger oxidant",
+      "**Electrons flow** from low (negative) potential to high (positive) potential",
+      "**Free energy:** ΔG°' = −n × F × ΔE°' (F about 96.5 kJ per V per mol)",
+      "**Nernst equation:** E = E° − (RT ÷ nF) × ln Q; at 37 °C about E° − (61.5 mV ÷ n) × log Q",
+      "**NADH to O₂ example:** ΔE about 1.14 V, n = 2, so ΔG°' is about −220 kJ/mol",
+      "**NAD⁺/NADH ratio** sets the direction of many reactions (lactate ↔ pyruvate)"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Approximate E°' (V)"
+      ],
+      "rows": [
+       {
+        "label": "NAD⁺ / NADH",
+        "cells": [
+         "−0.32"
+        ]
+       },
+       {
+        "label": "FAD / FADH₂ (free)",
+        "cells": [
+         "about −0.22"
+        ]
+       },
+       {
+        "label": "Coenzyme Q (ubiquinone)",
+        "cells": [
+         "about +0.04"
+        ]
+       },
+       {
+        "label": "Cytochrome c (Fe³⁺/Fe²⁺)",
+        "cells": [
+         "about +0.25"
+        ]
+       },
+       {
+        "label": "½ O₂ / H₂O",
+        "cells": [
+         "+0.82"
+        ]
+       }
+      ],
+      "label": "Couple"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Electrons run downhill: NADH (very negative) gives them up; O₂ (very positive) takes them. The gap powers ATP synthesis."
+     }
+    }
+   ]
+  },
+  {
+   "id": "etc",
+   "title": "Mitochondrial electron transport",
+   "blocks": [
+    {
+     "h": "Complexes and inhibitors {6}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Does",
+       "Inhibited by"
+      ],
+      "rows": [
+       {
+        "label": "Complex I (NADH dehydrogenase)",
+        "cells": [
+         "NADH to ubiquinone; pumps H⁺",
+         "Rotenone, amobarbital, metformin (weak)"
+        ]
+       },
+       {
+        "label": "Complex II (succinate dehydrogenase)",
+        "cells": [
+         "FADH₂ to ubiquinone; no pumping",
+         "Malonate, carboxin"
+        ]
+       },
+       {
+        "label": "Complex III (cytochrome bc₁)",
+        "cells": [
+         "Ubiquinol to cytochrome c; pumps H⁺",
+         "Antimycin A"
+        ]
+       },
+       {
+        "label": "Complex IV (cytochrome c oxidase)",
+        "cells": [
+         "Cytochrome c to O₂; pumps H⁺",
+         "Cyanide, carbon monoxide, azide, hydrogen sulfide"
+        ]
+       },
+       {
+        "label": "ATP synthase (complex V)",
+        "cells": [
+         "H⁺ flows back; ATP made",
+         "Oligomycin"
+        ]
+       }
+      ],
+      "label": "Step",
+      "cite": [
+       6
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "**Chemiosmotic coupling:** proton gradient drives ATP synthase",
+      "**Uncouplers** dissipate the gradient: 2,4-dinitrophenol, aspirin overdose, UCP1 in brown fat",
+      [
+       "Result: heat, hyperthermia, high oxygen consumption, no ATP"
+      ],
+      "**Leak:** 0.1–2% of electrons leave early and make superoxide at complexes I and III {6}",
+      "**Tissue hypoxia:** electron flow stops, NADH builds up, lactate rises"
+     ]
+    },
+    {
+     "h": "Ethanol and the NADH/NAD⁺ ratio"
+    },
+    {
+     "ul": [
+      "**Ethanol → acetaldehyde → acetate:** each step makes NADH",
+      "**High NADH/NAD⁺ shifts** pyruvate to lactate (lactic acidosis)",
+      "**It blocks gluconeogenesis:** fasting hypoglycemia",
+      "**It shifts oxaloacetate to malate:** ketoacid build-up and alcoholic ketoacidosis"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ros",
+   "title": "Reactive oxygen species",
+   "blocks": [
+    {
+     "h": "Species and sources {2, 5}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Formula",
+       "Source",
+       "Fate"
+      ],
+      "rows": [
+       {
+        "label": "Superoxide",
+        "cells": [
+         "O₂•⁻",
+         "ETC leak, NADPH oxidase, xanthine oxidase",
+         "SOD converts to H₂O₂"
+        ]
+       },
+       {
+        "label": "Hydrogen peroxide",
+        "cells": [
+         "H₂O₂",
+         "SOD, oxidases",
+         "Catalase or glutathione peroxidase makes water"
+        ]
+       },
+       {
+        "label": "Hydroxyl radical",
+        "cells": [
+         "•OH",
+         "Fenton reaction: Fe²⁺ + H₂O₂ → Fe³⁺ + •OH + OH⁻",
+         "No enzyme removes it; attacks any molecule"
+        ]
+       },
+       {
+        "label": "Hypochlorous acid",
+        "cells": [
+         "HOCl",
+         "Myeloperoxidase in neutrophils",
+         "Kills microbes"
+        ]
+       },
+       {
+        "label": "Peroxynitrite",
+        "cells": [
+         "ONOO⁻",
+         "Superoxide + nitric oxide",
+         "Nitrates tyrosine, damages proteins"
+        ]
+       },
+       {
+        "label": "Lipid peroxyl radicals",
+        "cells": [
+         "LOO•",
+         "Chain reaction in membranes",
+         "Vitamin E stops the chain"
+        ]
+       }
+      ],
+      "label": "Species",
+      "cite": [
+       2,
+       5
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "**Physiological role:** ROS signal in low amounts (growth factors, hypoxia, immunity) {2}",
+      "**Pathological effects at high level**",
+      [
+       "DNA base oxidation and strand breaks",
+       "Protein carbonylation and enzyme inactivation",
+       "Lipid peroxidation of membranes"
+      ],
+      "**Ferroptosis:** iron-dependent cell death from unchecked lipid peroxidation; GPX4 is the brake {7}",
+      "**Ionizing radiation** makes •OH by radiolysis of water; see [[ionizing radiation]]",
+      "**Ischemia-reperfusion:** restoring flow gives a burst of ROS (stroke, MI, transplant)",
+      "**Hyperoxia:** more ROS; avoid unnecessary high oxygen in acute illness {18}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Iron is the catalyst that turns weak H₂O₂ into the damaging hydroxyl radical, which is why free iron and iron overload are toxic."
+     }
+    }
+   ]
+  },
+  {
+   "id": "antioxidants",
+   "title": "Antioxidant defences",
+   "blocks": [
+    {
+     "h": "Enzymes"
+    },
+    {
+     "ul": [
+      "**Superoxide dismutase (SOD):** 2 O₂•⁻ + 2 H⁺ → H₂O₂ + O₂; copper-zinc and manganese forms",
+      "**Catalase:** 2 H₂O₂ → 2 H₂O + O₂; in peroxisomes and red cells",
+      "**Glutathione peroxidase:** uses GSH to reduce H₂O₂ and lipid hydroperoxides; selenium-dependent",
+      "**Glutathione reductase:** regenerates GSH from GSSG using NADPH",
+      "**Thioredoxin and peroxiredoxins:** additional thiol systems"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Small molecules"
+    },
+    {
+     "ul": [
+      "**Vitamin E (α-tocopherol):** lipid-soluble; breaks lipid peroxidation chains in membranes",
+      "**Vitamin C:** water-soluble; regenerates vitamin E",
+      "**β-carotene and other carotenoids**",
+      "**Uric acid:** a major plasma antioxidant",
+      "**Albumin, ceruloplasmin, transferrin:** bind metals so they cannot do Fenton chemistry",
+      "**NADPH from the pentose phosphate pathway** is the ultimate source of reducing power {9}"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Fate of an electron leaking from the chain",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Electron leaks to O₂"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "dx",
+        "t": "Superoxide",
+        "items": [
+         "O₂•⁻"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "SOD",
+        "items": [
+         "Makes H₂O₂"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Catalase or GPx",
+        "items": [
+         "Water: safe"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Free Fe²⁺ present",
+        "items": [
+         "Fenton reaction",
+         "Hydroxyl radical: damage"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Iron bound"
+       ],
+       [
+        "c",
+        "e",
+        "Free iron"
+       ]
+      ],
+      "cite": [
+       2,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical relevance",
+   "blocks": [
+    {
+     "h": "Disorders of oxidant handling"
+    },
+    {
+     "table": {
+      "cols": [
+       "Redox defect",
+       "Key features"
+      ],
+      "rows": [
+       {
+        "label": "G6PD deficiency",
+        "cells": [
+         "Low NADPH, so low glutathione; red cells oxidized",
+         "X-linked; hemolysis after fava beans, infection, drugs; Heinz bodies, bite cells; avoid rasburicase and primaquine {9}"
+        ]
+       },
+       {
+        "label": "Methemoglobinemia",
+        "cells": [
+         "Heme Fe²⁺ oxidized to Fe³⁺",
+         "Cyanosis, chocolate-brown blood, SpO₂ about 85%; benzocaine, dapsone, nitrites {8}"
+        ]
+       },
+       {
+        "label": "Chronic granulomatous disease",
+        "cells": [
+         "NADPH oxidase deficiency; no respiratory burst",
+         "Recurrent infection by catalase-positive organisms; abnormal dihydrorhodamine test {19}"
+        ]
+       },
+       {
+        "label": "Myeloperoxidase deficiency",
+        "cells": [
+         "No HOCl from H₂O₂",
+         "Usually mild; candidal infection in diabetes"
+        ]
+       },
+       {
+        "label": "Acetaminophen overdose",
+        "cells": [
+         "NAPQI depletes glutathione",
+         "Hepatic necrosis; N-acetylcysteine {10}"
+        ]
+       },
+       {
+        "label": "Cyanide, CO, H₂S poisoning",
+        "cells": [
+         "Complex IV blocked",
+         "Lactic acidosis; histotoxic hypoxia {20}"
+        ]
+       },
+       {
+        "label": "Ethanol",
+        "cells": [
+         "NADH excess",
+         "Lactic acidosis, hypoglycemia, ketoacidosis"
+        ]
+       },
+       {
+        "label": "Paraquat",
+        "cells": [
+         "Redox cycling makes superoxide",
+         "Lung fibrosis; avoid giving oxygen unless needed"
+        ]
+       },
+       {
+        "label": "Ischemia-reperfusion",
+        "cells": [
+         "ROS burst",
+         "Stroke, MI, organ transplant"
+        ]
+       },
+       {
+        "label": "Hemochromatosis, thalassemia",
+        "cells": [
+         "Iron overload, Fenton chemistry",
+         "Organ damage; chelation or phlebotomy"
+        ]
+       }
+      ],
+      "label": "Condition",
+      "cite": [
+       8,
+       9,
+       10,
+       19,
+       20
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Why methemoglobinemia matters {8}"
+    },
+    {
+     "ul": [
+      "**Fe³⁺ cannot bind oxygen**",
+      "**It shifts the curve left:** remaining heme holds O₂ tightly",
+      "**Causes**",
+      [
+       "Local anesthetics (benzocaine, lidocaine)",
+       "Dapsone",
+       "Nitrites and nitrates (contaminated well water in infants)",
+       "Primaquine",
+       "Congenital NADH cytochrome b5 reductase deficiency"
+      ],
+      "**Pulse oximetry** is falsely near 85%; see [[optics]]"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 24-year-old man develops dark urine, jaundice and anemia 2 days after starting dapsone. The blood film shows bite cells and Heinz bodies. Which enzyme defect explains this?",
+      "options": [
+       "Pyruvate kinase deficiency",
+       "Glucose-6-phosphate dehydrogenase deficiency",
+       "Spectrin deficiency",
+       "Ferrochelatase deficiency",
+       "Catalase deficiency"
+      ],
+      "a": 1,
+      "why": "Without G6PD the red cell cannot make NADPH and therefore cannot regenerate glutathione, so oxidant drugs denature hemoglobin (Heinz bodies) and cause hemolysis. Pyruvate kinase deficiency does not give an oxidant trigger.",
+      "cite": [
+       9
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 3-year-old has recurrent abscesses from Staphylococcus aureus, Serratia and Aspergillus. Which test is most useful for the underlying diagnosis?",
+      "options": [
+       "Dihydrorhodamine flow cytometry",
+       "Complement CH50",
+       "Immunoglobulin levels",
+       "Sweat chloride",
+       "HIV PCR"
+      ],
+      "a": 0,
+      "why": "Defective NADPH oxidase (chronic granulomatous disease) cannot make superoxide; dihydrorhodamine oxidation is reduced. Catalase-positive organisms destroy their own H₂O₂ and escape killing.",
+      "cite": [
+       19
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "management",
+   "title": "Treatment principles",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Chocolate-brown blood with low SpO₂",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Cyanosis, SpO₂ about 85%"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Co-oximetry blood gas",
+        "items": [
+         "MetHb level",
+         "COHb level"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "q",
+        "t": "MetHb raised?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Stop the oxidant",
+        "items": [
+         "High-flow oxygen",
+         "Supportive care"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "q",
+        "t": "Symptomatic or high level?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Methylene blue",
+        "items": [
+         "1–2 mg/kg IV over 5 min",
+         "Repeat per protocol"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "G6PD deficiency?",
+        "items": [
+         "Hemolysis risk",
+         "Consider exchange, ascorbate"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 4,
+        "c": 1,
+        "k": "ok",
+        "t": "Look for other cause",
+        "items": [
+         "Lung disease, shunt"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "h",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       8
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Methylene blue:** label dose 1–2 mg/kg IV over 5 minutes; acts through NADPH-dependent reduction; avoid in G6PD deficiency and with serotonergic drugs {8}",
+      "**Acetaminophen:** N-acetylcysteine replaces glutathione; give early {10}",
+      "**G6PD deficiency:** avoid triggers; transfuse for severe hemolysis {9}",
+      "**CGD:** prophylaxis with TMP-SMX and itraconazole; interferon-γ; transplant {19}",
+      "**Oxygen:** titrate to target; liberal use may increase mortality in acute illness {18}",
+      "**Antioxidant supplements:** not recommended for disease prevention {11, 12, 13, 14}"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "**Cyanosis not improved by oxygen**",
+      "**Brown blood or SpO₂ stuck near 85%**",
+      "**Smoke inhalation with a very high lactate**",
+      "**Acetaminophen intake over the safe limit or unknown time**",
+      "**Hemolysis after a new drug (dark urine, jaundice)**"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "**ABC, oxygen, IV access, ECG**",
+      "**Co-oximetry blood gas:** MetHb, COHb, lactate, pH",
+      "**Send:** CBC, film, LDH, bilirubin, haptoglobin, reticulocytes, G6PD later, liver tests, paracetamol level, creatinine",
+      "**Stop the offending drug** (dapsone, nitrites, local anesthetic, primaquine, rasburicase)"
+     ]
+    },
+    {
+     "h": "Immediate treatment"
+    },
+    {
+     "table": {
+      "cols": [
+       "Treatment",
+       "Dose (label or guideline)"
+      ],
+      "rows": [
+       {
+        "label": "Methemoglobinemia",
+        "cells": [
+         "Methylene blue",
+         "1–2 mg/kg IV over 5 minutes; may repeat per label"
+        ]
+       },
+       {
+        "label": "Acetaminophen overdose",
+        "cells": [
+         "N-acetylcysteine IV",
+         "150 mg/kg over 1 h, then 50 mg/kg over 4 h, then 100 mg/kg over 16 h; use the Rumack-Matthew nomogram from 4 h {10}"
+        ]
+       },
+       {
+        "label": "Cyanide poisoning",
+        "cells": [
+         "Hydroxocobalamin",
+         "5 g IV over 15 minutes in adults; sodium thiosulfate as adjunct per protocol {20}"
+        ]
+       },
+       {
+        "label": "Carbon monoxide poisoning",
+        "cells": [
+         "100% oxygen",
+         "Hyperbaric oxygen per local criteria"
+        ]
+       },
+       {
+        "label": "G6PD hemolysis",
+        "cells": [
+         "Stop trigger, fluids, transfuse if severe",
+         "Monitor hemoglobin and renal function"
+        ]
+       }
+      ],
+      "label": "Problem",
+      "cite": [
+       8,
+       10,
+       20
+      ]
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "ul": [
+      "**Call:** toxicology or poison control, hematology, ICU for refractory shock or lactate",
+      "**Pitfall:** sodium nitrite for cyanide produces methemoglobin; avoid it in smoke inhalation where CO is also present",
+      "**Pitfall:** a normal SpO₂ does not exclude CO poisoning",
+      "**Pitfall:** methylene blue in G6PD deficiency can worsen hemolysis"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Chocolate-brown blood on a blood gas plus SpO₂ of about 85% that does not rise on oxygen is methemoglobinemia until proven otherwise."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "In an unknown or staggered acetaminophen overdose, start N-acetylcysteine rather than wait for levels."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "controversies",
+   "title": "Key evidence and controversies",
+   "blocks": [
+    {
+     "h": "Antioxidant supplements {11, 12, 13, 14}"
+    },
+    {
+     "ul": [
+      "**ATBC:** β-carotene raised lung cancer in smokers; vitamin E did not prevent it {11}",
+      "**CARET:** β-carotene plus retinol raised lung cancer and mortality in smokers and asbestos workers {12}",
+      "**SELECT:** selenium and vitamin E did not prevent prostate cancer {13}",
+      "**Meta-analysis:** β-carotene, vitamin A and vitamin E may increase mortality {14}",
+      "**Why:** ROS are also signals; blocking them can be harmful {2, 4}"
+     ]
+    },
+    {
+     "h": "Vitamin C in sepsis {15, 16, 17}"
+    },
+    {
+     "ul": [
+      "**CITRIS-ALI:** no change in organ failure score {15}",
+      "**VITAMINS:** vitamin C, hydrocortisone and thiamine did not improve time alive and free of vasopressors versus hydrocortisone alone {16}",
+      "**LOVIT:** high-dose vitamin C did not help and may have raised death or persistent organ dysfunction {17}",
+      "**Conclusion:** not recommended routinely"
+     ]
+    },
+    {
+     "h": "Oxygen targets {18}"
+    },
+    {
+     "ul": [
+      "**IOTA meta-analysis:** liberal oxygen therapy raised mortality compared with conservative therapy in acutely ill adults",
+      "**Practice:** titrate oxygen to avoid both hypoxia and hyperoxia, per local protocol"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Oxidation",
+        "Loss of electrons (OIL RIG)"
+       ],
+       [
+        "Strongest oxidizing agent in the ETC",
+        "O₂ (E°' +0.82 V)"
+       ],
+       [
+        "Complex IV inhibitors",
+        "Cyanide, CO, azide"
+       ],
+       [
+        "Complex III inhibitor",
+        "Antimycin A"
+       ],
+       [
+        "Uncoupler causing hyperthermia",
+        "2,4-dinitrophenol, aspirin overdose"
+       ],
+       [
+        "Superoxide is converted by",
+        "SOD to H₂O₂"
+       ],
+       [
+        "H₂O₂ is removed by",
+        "Catalase or glutathione peroxidase"
+       ],
+       [
+        "Iron plus H₂O₂ makes",
+        "Hydroxyl radical (Fenton)"
+       ],
+       [
+        "NADPH for glutathione recycling comes from",
+        "Pentose phosphate pathway (G6PD)"
+       ],
+       [
+        "Hemolysis, Heinz bodies, bite cells after dapsone",
+        "G6PD deficiency"
+       ],
+       [
+        "Chocolate-brown blood, SpO₂ 85%",
+        "Methemoglobinemia: methylene blue"
+       ],
+       [
+        "Recurrent catalase-positive infections",
+        "CGD: NADPH oxidase; DHR test"
+       ],
+       [
+        "Acetaminophen overdose antidote",
+        "N-acetylcysteine"
+       ],
+       [
+        "Smoke inhalation, severe lactic acidosis",
+        "Cyanide: hydroxocobalamin"
+       ]
+      ],
+      "cite": [
+       8,
+       9,
+       10,
+       19,
+       20
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "==NADPH from the pentose phosphate pathway keeps glutathione reduced==",
+      "==Respiratory burst: NADPH oxidase → superoxide → H₂O₂ → HOCl (myeloperoxidase)==",
+      "^^Vitamin E^^ stops lipid peroxidation; ^^vitamin C^^ regenerates it",
+      "^^Rotenone^^ blocks complex I; ^^antimycin A^^ complex III; ^^cyanide^^ complex IV; ^^oligomycin^^ ATP synthase",
+      "^^ΔG = −nFΔE^^",
+      "^^Methylene blue^^ is contraindicated in G6PD deficiency",
+      "^^Antioxidant trials^^ (ATBC, CARET, SELECT) were negative or harmful {11, 12, 13}",
+      "^^LOVIT:^^ high-dose vitamin C in sepsis did not help {17}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 55-year-old smoker asks whether β-carotene supplements will reduce his lung cancer risk. What is the best answer?",
+      "options": [
+       "Yes, β-carotene prevents lung cancer",
+       "No; trials in smokers showed more lung cancer with β-carotene",
+       "Only if combined with vitamin C",
+       "Yes, but only at low doses",
+       "It is proven to cut cardiovascular death"
+      ],
+      "a": 1,
+      "why": "ATBC and CARET found a higher lung cancer incidence with β-carotene in smokers. Antioxidant supplements are not recommended for prevention.",
+      "cite": [
+       11,
+       12
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A man with smoke inhalation is comatose, hypotensive and has lactate 14 mmol/L. SpO₂ is 100%. Besides 100% oxygen, which treatment is most appropriate?",
+      "options": [
+       "Methylene blue",
+       "Hydroxocobalamin",
+       "Sodium nitrite",
+       "N-acetylcysteine",
+       "Dimercaprol"
+      ],
+      "a": 1,
+      "why": "Combined cyanide and CO poisoning is likely: cytochrome oxidase is blocked. Hydroxocobalamin binds cyanide without producing methemoglobin. Nitrite would lower oxygen-carrying capacity further.",
+      "cite": [
+       20
+      ]
+     },
+     "lv": [
+      "ck",
+      "oncall"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Sies H. Oxidative stress: a concept in redox biology and medicine. *Redox Biol*. 2015;4:180–183.",
+   "doi": "10.1016/j.redox.2015.01.002",
+   "title": "Oxidative stress concept",
+   "source": "Redox Biol · 2015"
+  },
+  {
+   "text": "Sies H, Jones DP. Reactive oxygen species (ROS) as pleiotropic physiological signalling agents. *Nat Rev Mol Cell Biol*. 2020;21:363–383.",
+   "doi": "10.1038/s41580-020-0230-3",
+   "title": "ROS as signalling agents",
+   "source": "Nat Rev Mol Cell Biol · 2020"
+  },
+  {
+   "text": "Halliwell B. Free radicals and antioxidants: quo vadis? *Trends Pharmacol Sci*. 2011;32:125–130.",
+   "doi": "10.1016/j.tips.2010.12.002",
+   "title": "Free radicals and antioxidants",
+   "source": "Trends Pharmacol Sci · 2011"
+  },
+  {
+   "text": "Forman HJ, Zhang H. Targeting oxidative stress in disease: promise and limitations of antioxidant therapy. *Nat Rev Drug Discov*. 2021;20:689–709.",
+   "doi": "10.1038/s41573-021-00233-1",
+   "title": "Antioxidant therapy",
+   "source": "Nat Rev Drug Discov · 2021"
+  },
+  {
+   "text": "Jomova K, Raptova R, Alomar SY, et al. Reactive oxygen species, toxicity, oxidative stress, and antioxidants: chronic diseases and aging. *Arch Toxicol*. 2023;97:2499–2574.",
+   "doi": "10.1007/s00204-023-03562-9",
+   "title": "ROS, oxidative stress and disease",
+   "source": "Arch Toxicol · 2023"
+  },
+  {
+   "text": "Nolfi-Donegan D, Braganza A, Shiva S. Mitochondrial electron transport chain: oxidative phosphorylation, oxidant production, and methods of measurement. *Redox Biol*. 2020;37:101674.",
+   "doi": "10.1016/j.redox.2020.101674",
+   "title": "Mitochondrial electron transport chain",
+   "source": "Redox Biol · 2020"
+  },
+  {
+   "text": "Dixon SJ, Lemberg KM, Lamprecht MR, et al. Ferroptosis: an iron-dependent form of nonapoptotic cell death. *Cell*. 2012;149:1060–1072.",
+   "doi": "10.1016/j.cell.2012.03.042",
+   "title": "Ferroptosis",
+   "source": "Cell · 2012"
+  },
+  {
+   "text": "Wright RO, Lewander WJ, Woolf AD. Methemoglobinemia: etiology, pharmacology, and clinical management. *Ann Emerg Med*. 1999;34:646–656.",
+   "doi": "10.1016/S0196-0644(99)70167-8",
+   "title": "Methemoglobinemia",
+   "source": "Ann Emerg Med · 1999"
+  },
+  {
+   "text": "Luzzatto L, Ally M, Notaro R. Glucose-6-phosphate dehydrogenase deficiency. *Blood*. 2020;136:1225–1240.",
+   "doi": "10.1182/blood.2019000944",
+   "title": "G6PD deficiency",
+   "source": "Blood · 2020"
+  },
+  {
+   "text": "Heard KJ. Acetylcysteine for acetaminophen poisoning. *N Engl J Med*. 2008;359:285–292.",
+   "doi": "10.1056/NEJMct0708278",
+   "title": "Acetylcysteine for acetaminophen poisoning",
+   "source": "N Engl J Med · 2008"
+  },
+  {
+   "text": "Alpha-Tocopherol, Beta Carotene Cancer Prevention Study Group. The effect of vitamin E and beta carotene on the incidence of lung cancer and other cancers in male smokers. *N Engl J Med*. 1994;330:1029–1035.",
+   "doi": "10.1056/NEJM199404143301501",
+   "title": "ATBC trial",
+   "source": "N Engl J Med · 1994"
+  },
+  {
+   "text": "Omenn GS, Goodman GE, Thornquist MD, et al. Effects of a combination of beta carotene and vitamin A on lung cancer and cardiovascular disease. *N Engl J Med*. 1996;334:1150–1155.",
+   "doi": "10.1056/NEJM199605023341802",
+   "title": "CARET trial",
+   "source": "N Engl J Med · 1996"
+  },
+  {
+   "text": "Lippman SM, Klein EA, Goodman PJ, et al. Effect of selenium and vitamin E on risk of prostate cancer and other cancers: the SELECT trial. *JAMA*. 2009;301:39–51.",
+   "doi": "10.1001/jama.2008.864",
+   "title": "SELECT trial",
+   "source": "JAMA · 2009"
+  },
+  {
+   "text": "Bjelakovic G, Nikolova D, Gluud LL, Simonetti RG, Gluud C. Mortality in randomized trials of antioxidant supplements for primary and secondary prevention. *JAMA*. 2007;297:842–857.",
+   "doi": "10.1001/jama.297.8.842",
+   "title": "Antioxidant supplements and mortality",
+   "source": "JAMA · 2007"
+  },
+  {
+   "text": "Fowler AA, Truwit JD, Hite RD, et al. Effect of vitamin C infusion on organ failure and biomarkers of inflammation and vascular injury in patients with sepsis and severe acute respiratory failure: the CITRIS-ALI trial. *JAMA*. 2019;322:1261–1270.",
+   "doi": "10.1001/jama.2019.11825",
+   "title": "CITRIS-ALI",
+   "source": "JAMA · 2019"
+  },
+  {
+   "text": "Fujii T, Luethi N, Young PJ, et al. Effect of vitamin C, hydrocortisone, and thiamine vs hydrocortisone alone on time alive and free of vasopressor support among patients with septic shock: the VITAMINS randomized clinical trial. *JAMA*. 2020;323:423–431.",
+   "doi": "10.1001/jama.2019.22176",
+   "title": "VITAMINS trial",
+   "source": "JAMA · 2020"
+  },
+  {
+   "text": "Lamontagne F, Masse MH, Menard J, et al. Intravenous vitamin C in adults with sepsis in the intensive care unit (LOVIT). *N Engl J Med*. 2022;386:2387–2398.",
+   "doi": "10.1056/NEJMoa2200644",
+   "title": "LOVIT trial",
+   "source": "N Engl J Med · 2022"
+  },
+  {
+   "text": "Chu DK, Kim LH, Young PJ, et al. Mortality and morbidity in acutely ill adults treated with liberal versus conservative oxygen therapy (IOTA). *Lancet*. 2018;391:1693–1705.",
+   "doi": "10.1016/S0140-6736(18)30479-3",
+   "title": "IOTA oxygen meta-analysis",
+   "source": "Lancet · 2018"
+  },
+  {
+   "text": "Roos D. Chronic granulomatous disease. *Br Med Bull*. 2016;118:50–63.",
+   "doi": "10.1093/bmb/ldw009",
+   "title": "Chronic granulomatous disease",
+   "source": "Br Med Bull · 2016"
+  },
+  {
+   "text": "Hamel J. A review of acute cyanide poisoning with a treatment update. *Crit Care Nurse*. 2011;31:72–82.",
+   "doi": "10.4037/ccn2011799",
+   "title": "Acute cyanide poisoning review",
+   "source": "Crit Care Nurse · 2011"
+  }
+ ],
+ "glossary": {
+  "oxidation": [
+   "Oxidation",
+   "Loss of electrons by a species; its oxidation number rises.",
+   "Chemistry › General chemistry"
+  ],
+  "reduction": [
+   "Reduction",
+   "Gain of electrons by a species; its oxidation number falls.",
+   "Chemistry › General chemistry"
+  ],
+  "nadh": [
+   "NADH",
+   "Reduced electron carrier that feeds complex I of the electron transport chain.",
+   "Biochemistry › Metabolism"
+  ],
+  "nadph": [
+   "NADPH",
+   "Reducing power for biosynthesis and glutathione recycling; made by the pentose phosphate pathway.",
+   "Biochemistry › Metabolism"
+  ],
+  "reactive oxygen species": [
+   "Reactive oxygen species",
+   "Oxygen-derived molecules such as superoxide, hydrogen peroxide and the hydroxyl radical.",
+   "Biochemistry › Redox biology"
+  ],
+  "oxidative stress": [
+   "Oxidative stress",
+   "Imbalance between oxidants and antioxidants that disrupts signalling or damages molecules.",
+   "Biochemistry › Redox biology"
+  ],
+  "fenton reaction": [
+   "Fenton reaction",
+   "Fe²⁺ plus H₂O₂ yields the hydroxyl radical.",
+   "Biochemistry › Redox biology"
+  ],
+  "superoxide dismutase": [
+   "Superoxide dismutase",
+   "Enzyme that converts superoxide to hydrogen peroxide.",
+   "Biochemistry › Redox biology"
+  ],
+  "glutathione": [
+   "Glutathione",
+   "Tripeptide thiol that buffers oxidants; recycled by glutathione reductase with NADPH.",
+   "Biochemistry › Redox biology"
+  ],
+  "electron transport chain": [
+   "Electron transport chain",
+   "Mitochondrial complexes that pass electrons from NADH and FADH₂ to oxygen and pump protons.",
+   "Biochemistry › Metabolism"
+  ],
+  "uncoupler": [
+   "Uncoupler",
+   "Agent that dissipates the proton gradient so oxygen is used without making ATP.",
+   "Biochemistry › Metabolism"
+  ],
+  "g6pd deficiency": [
+   "G6PD deficiency",
+   "X-linked enzyme defect that causes oxidant-triggered hemolysis.",
+   "Hematology › Hemolytic anemias"
+  ],
+  "methemoglobinemia": [
+   "Methemoglobinemia",
+   "Hemoglobin iron oxidized to Fe³⁺ that cannot carry oxygen; treated with methylene blue when symptomatic.",
+   "Hematology › Hemoglobin disorders"
+  ],
+  "chronic granulomatous disease": [
+   "Chronic granulomatous disease",
+   "Inherited NADPH oxidase defect with recurrent catalase-positive infections.",
+   "Immunology › Immunodeficiency"
+  ],
+  "ferroptosis": [
+   "Ferroptosis",
+   "Iron-dependent cell death driven by lipid peroxidation.",
+   "Biochemistry › Redox biology"
+  ],
+  "n-acetylcysteine": [
+   "N-acetylcysteine",
+   "Glutathione precursor used as the antidote for acetaminophen toxicity.",
+   "Pharmacology › Antidotes"
+  ],
+  "hydroxocobalamin": [
+   "Hydroxocobalamin",
+   "Binds cyanide to form cyanocobalamin; first-line antidote.",
+   "Pharmacology › Antidotes"
+  ],
+  "methylene blue": [
+   "Methylene blue",
+   "Reduces methemoglobin through NADPH-dependent pathways; contraindicated in G6PD deficiency.",
+   "Pharmacology › Antidotes"
+  ],
+  "ionizing radiation": [
+   "Ionizing radiation",
+   "Radiation that makes hydroxyl radicals from water and damages DNA.",
+   "Physics › General physics"
+  ],
+  "optics": [
+   "Optics",
+   "Physics of light; explains why pulse oximetry misreads methemoglobin.",
+   "Physics › General physics"
+  ],
+  "ischemia-reperfusion injury": [
+   "Ischemia-reperfusion injury",
+   "Tissue damage after blood flow returns, driven by a burst of ROS.",
+   "Pathology › Cell injury"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

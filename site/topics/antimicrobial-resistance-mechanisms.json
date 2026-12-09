@@ -1,0 +1,1647 @@
+{
+ "title": "Antimicrobial resistance mechanisms",
+ "category": [
+  "Pharmacy",
+  "Infectious diseases pharmacotherapy"
+ ],
+ "aliases": [
+  "AMR",
+  "antibiotic resistance",
+  "ESBL",
+  "AmpC",
+  "CRE",
+  "MRSA",
+  "VRE",
+  "carbapenemase",
+  "beta-lactamase",
+  "efflux pump"
+ ],
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Antimicrobial resistance means a microbe keeps growing at a drug level that once stopped it. Bacteria use only a few tricks: ==destroy the drug, change the target, pump the drug out, or keep it from getting in==. {7, 8}"
+    },
+    {
+     "p": "Resistance genes arise by mutation and spread between cells on plasmids, transposons and other mobile elements. Every antibiotic course selects survivors, so use drives resistance. {7, 2}"
+    },
+    {
+     "p": "The lab reports an MIC and S, I or R. Extra tests find hidden mechanisms: ESBL, carbapenemase class, inducible clindamycin resistance and PBP2a. {1, 10}"
+    },
+    {
+     "p": "The pharmacist links mechanism to drug choice: ==carbapenem for ESBL, cefepime for AmpC, a matched new β-lactam for each carbapenemase class==. Then check dose, infusion time, renal function and duration. {1, 3}"
+    },
+    {
+     "mindmap": {
+      "root": "Antimicrobial resistance mechanisms",
+      "nodes": [
+       {
+        "t": "Four mechanisms",
+        "s": "mechanisms",
+        "c": [
+         "Enzymes destroy or modify drug",
+         "Target change, efflux, porin loss"
+        ]
+       },
+       {
+        "t": "How genes spread",
+        "s": "spread",
+        "c": [
+         "Mutation, plasmids, transposons",
+         "Selection by antibiotic use"
+        ]
+       },
+       {
+        "t": "Key phenotypes",
+        "s": "phenotypes",
+        "c": [
+         "ESBL, AmpC, carbapenemases",
+         "MRSA, VRE, DTR Pseudomonas"
+        ]
+       },
+       {
+        "t": "Lab detection",
+        "s": "lab",
+        "c": [
+         "MIC, breakpoints, S/I/R",
+         "D-test, mCIM, PCR"
+        ]
+       },
+       {
+        "t": "Drug choice",
+        "s": "choice",
+        "c": [
+         "Match agent to mechanism",
+         "Doses and infusion"
+        ]
+       },
+       {
+        "t": "Pharmacist actions",
+        "s": "practice",
+        "c": [
+         "Verify against the culture",
+         "De-escalate, shorten, isolate"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "Septic with resistant risk",
+         "Rapid gene result pathway"
+        ]
+       },
+       {
+        "t": "Review",
+        "s": "rapid",
+        "c": [
+         "Rapid review",
+         "High-yield exam points"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "h": "Core terms {2, 8, 18}"
+    },
+    {
+     "ul": [
+      "**Resistance:** the organism grows despite drug levels that normally inhibit it",
+      "**Intrinsic resistance:** every isolate of the species is resistant",
+      [
+       "Gram-negative rods and vancomycin (outer membrane blocks entry)",
+       "Enterococci and cephalosporins",
+       "Anaerobes and aminoglycosides (uptake needs oxygen-driven transport)",
+       "*Klebsiella pneumoniae* and ampicillin (chromosomal SHV enzyme)",
+       "*Stenotrophomonas maltophilia* and carbapenems"
+      ],
+      "**Acquired resistance:** a normally susceptible strain gains a gene or mutation",
+      "**MIC:** lowest drug concentration that stops visible growth in a standard test",
+      "**Breakpoint:** MIC cut-off that separates S, I and R for a drug and species",
+      [
+       "Set from MIC distributions, PK/PD targets and clinical outcomes",
+       "CLSI, EUCAST and the FDA publish them; they differ and change over time"
+      ],
+      "**Susceptible-dose dependent (SDD):** works only with a higher dose or more frequent dosing (CLSI category)",
+      "**Cross-resistance:** one mechanism affects several drugs (efflux, porin loss)",
+      "**Co-resistance:** several genes sit together on one plasmid",
+      "**Heteroresistance:** a resistant subpopulation hides inside a susceptible-looking culture",
+      "**Tolerance and persistence:** survival without a higher MIC {14}",
+      [
+       "Tolerance: slow killing of the whole population",
+       "Persisters: a small dormant subpopulation survives",
+       "Biofilms favor both; relapse follows when the drug stops"
+      ]
+     ]
+    },
+    {
+     "h": "MDR, XDR and PDR {18}"
+    },
+    {
+     "ul": [
+      "**MDR:** non-susceptible to at least 1 agent in 3 or more antimicrobial categories",
+      "**XDR:** non-susceptible to at least 1 agent in all but 2 or fewer categories",
+      "**PDR:** non-susceptible to all agents in all categories",
+      "**Difficult-to-treat resistance (DTR) in *P. aeruginosa* {1}**",
+      [
+       "Non-susceptible to piperacillin-tazobactam, ceftazidime, cefepime, aztreonam",
+       "Also meropenem, imipenem-cilastatin, ciprofloxacin and levofloxacin"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Four moves, original mnemonic: ==Break it, Bend the target, Bail it out, Block the door== (enzymes, altered target, efflux, porin loss)."
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mechanisms",
+   "title": "Mechanisms of resistance",
+   "blocks": [
+    {
+     "h": "1. Enzymes that destroy or modify the drug {7, 8, 9}"
+    },
+    {
+     "table": {
+      "title": "β-lactamase classes (Ambler)",
+      "cols": [
+       "Examples",
+       "Hydrolyzes",
+       "Inhibited by"
+      ],
+      "label": "Class",
+      "rows": [
+       {
+        "label": "A (serine)",
+        "cells": [
+         "TEM, SHV, CTX-M (ESBLs); KPC (carbapenemase)",
+         "ESBL: penicillins, cephalosporins 1 to 4, aztreonam. KPC also carbapenems",
+         "Clavulanate, tazobactam (ESBL). Avibactam, vaborbactam, relebactam (KPC)"
+        ]
+       },
+       {
+        "label": "B (metallo, zinc)",
+        "cells": [
+         "NDM, VIM, IMP",
+         "All β-lactams except aztreonam",
+         "EDTA in the lab. Not avibactam, vaborbactam or relebactam"
+        ]
+       },
+       {
+        "label": "C (serine)",
+        "cells": [
+         "Chromosomal AmpC; plasmid AmpC (CMY, DHA)",
+         "Cephalosporins 1 to 3, cephamycins, aztreonam; cefepime is stable",
+         "Avibactam, vaborbactam, relebactam; clavulanate poorly"
+        ]
+       },
+       {
+        "label": "D (serine)",
+        "cells": [
+         "OXA-48-like; OXA-23, -24, -58 (*Acinetobacter*)",
+         "Variable; carbapenems weakly or strongly",
+         "Avibactam inhibits OXA-48; not the *Acinetobacter* OXA types"
+        ]
+       }
+      ],
+      "cite": [
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**ESBL:** spares cephamycins (cefoxitin) and carbapenems; clavulanate blocks it",
+      "**AmpC:** often inducible",
+      [
+       "Strong inducers: imipenem, cefoxitin, amoxicillin-clavulanate",
+       "Ceftriaxone is a weak inducer but is hydrolyzed once the gene is derepressed",
+       "Derepressed mutants are selected on therapy (*Enterobacter cloacae* complex, *Klebsiella aerogenes*, *Citrobacter freundii*) {11, 13}"
+      ],
+      "**Aminoglycoside-modifying enzymes:** acetyl-, phospho- and nucleotidyl-transferases",
+      [
+       "Each enzyme spares some aminoglycosides, so amikacin may stay active against gentamicin-resistant strains"
+      ],
+      "**16S rRNA methylases (armA, rmtB):** high-level resistance to all aminoglycosides",
+      "**Chloramphenicol acetyltransferase** and **macrolide esterases** also exist"
+     ]
+    },
+    {
+     "h": "2. Altered target {7, 8}"
+    },
+    {
+     "ul": [
+      "**PBP2a (mecA, mecC):** MRSA gets a low-affinity penicillin-binding protein",
+      [
+       "Resists nearly all β-lactams",
+       "Ceftaroline and ceftobiprole bind PBP2a",
+       "Carried on the SCC*mec* cassette {5}"
+      ],
+      "**Mosaic PBPs:** *S. pneumoniae* and *N. gonorrhoeae* take up DNA and rebuild their PBPs",
+      "**vanA, vanB:** enterococci change D-Ala-D-Ala to D-Ala-D-Lac {11}",
+      [
+       "Vancomycin binding drops about 1000-fold",
+       "vanA: high-level resistance to vancomycin and teicoplanin, inducible",
+       "vanB: vancomycin resistance varies; teicoplanin may stay active"
+      ],
+      "**erm genes:** methylate 23S rRNA → cross-resistance to macrolides, lincosamides and streptogramin B (MLSB)",
+      "**Ribosome changes:** 23S rRNA mutations and *cfr* methylase (linezolid); tet(M) ribosomal protection (tetracyclines)",
+      "**Gyrase and topoisomerase IV mutations (gyrA, parC):** fluoroquinolones",
+      [
+       "Plasmid *qnr* genes add low-level protection and help mutants emerge"
+      ],
+      "**rpoB mutations:** rifampin; one-step mutations, so never use rifampin alone",
+      "**Bypass enzymes (dfr, sul):** trimethoprim and sulfonamide resistance",
+      "**Lipid A changes (PmrAB, PhoPQ, plasmid mcr-1):** colistin resistance {15}",
+      "**mprF and cell-wall changes:** daptomycin and reduced vancomycin susceptibility (VISA)"
+     ]
+    },
+    {
+     "h": "3. Efflux pumps {7, 8}"
+    },
+    {
+     "ul": [
+      "**Resistance-nodulation-division (RND) pumps** in Gram-negatives",
+      [
+       "AcrAB-TolC in Enterobacterales",
+       "MexAB-OprM in *P. aeruginosa*"
+      ],
+      "**Narrow pumps:** tet(A) tetracycline, mef(A) macrolides (M phenotype), NorA fluoroquinolones in *S. aureus*",
+      "**Clinical effect:** raises MICs for several classes at once; combined with a weak enzyme it can tip a strain into resistance"
+     ]
+    },
+    {
+     "h": "4. Reduced entry (porin loss) {7, 10}"
+    },
+    {
+     "ul": [
+      "**OprD loss in *P. aeruginosa*:** imipenem resistance; meropenem is hit less",
+      "**OmpK35 and OmpK36 loss in *Klebsiella*:** with ESBL or AmpC, produces carbapenem resistance without a carbapenemase",
+      "**Gram-negative outer membrane:** the reason vancomycin, daptomycin and linezolid do not work"
+     ]
+    },
+    {
+     "h": "5. Growth state: biofilm, tolerance and persisters {14}"
+    },
+    {
+     "ul": [
+      "**Biofilm:** matrix and slow-growing cells block penetration and killing",
+      [
+       "Device infections often need device removal, not only antibiotics"
+      ],
+      "**Persisters:** dormant cells survive a course and regrow",
+      "**Rifampin** is used as an adjunct on retained prosthetic material because it penetrates biofilm; always with a second active drug"
+     ]
+    },
+    {
+     "table": {
+      "title": "Main mechanisms by drug class",
+      "cols": [
+       "Common mechanisms"
+      ],
+      "label": "Drug class",
+      "rows": [
+       {
+        "label": "β-lactams",
+        "cells": [
+         "β-lactamases, PBP changes (PBP2a, mosaic PBPs), porin loss, efflux"
+        ]
+       },
+       {
+        "label": "Glycopeptides",
+        "cells": [
+         "van operons (enterococci), thick cell wall (VISA)"
+        ]
+       },
+       {
+        "label": "Aminoglycosides",
+        "cells": [
+         "Modifying enzymes, 16S methylases, efflux, poor uptake"
+        ]
+       },
+       {
+        "label": "Fluoroquinolones",
+        "cells": [
+         "gyrA and parC mutations, efflux, qnr, aac(6')-Ib-cr"
+        ]
+       },
+       {
+        "label": "Macrolides, clindamycin",
+        "cells": [
+         "erm methylation (MLSB), mef efflux, 23S mutations"
+        ]
+       },
+       {
+        "label": "Tetracyclines",
+        "cells": [
+         "Efflux (tet A), ribosomal protection (tet M); tigecycline and eravacycline evade both"
+        ]
+       },
+       {
+        "label": "Trimethoprim-sulfamethoxazole",
+        "cells": [
+         "Alternative dihydrofolate reductase (dfr) and dihydropteroate synthase (sul)"
+        ]
+       },
+       {
+        "label": "Colistin",
+        "cells": [
+         "Lipid A modification, mcr genes"
+        ]
+       },
+       {
+        "label": "Linezolid",
+        "cells": [
+         "23S mutations, cfr, optrA"
+        ]
+       },
+       {
+        "label": "Rifampin",
+        "cells": [
+         "rpoB mutation"
+        ]
+       }
+      ],
+      "cite": [
+       7,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "spread",
+   "title": "How resistance arises and spreads",
+   "blocks": [
+    {
+     "h": "Genetic routes {7, 8}"
+    },
+    {
+     "ul": [
+      "**Spontaneous mutation:** rifampin (rpoB), fluoroquinolones (gyrA), some on-treatment AmpC derepression",
+      "**Conjugation:** plasmids pass between bacteria; the main route in Gram-negatives",
+      [
+       "CTX-M, KPC, NDM, OXA-48 and mcr-1 are plasmid-borne {10, 15}"
+      ],
+      "**Transformation:** naked DNA uptake (*S. pneumoniae*, *Neisseria*)",
+      "**Transduction:** phage carries genes between cells (*S. aureus*)",
+      "**Transposons and integrons:** move gene cassettes between plasmids and chromosomes",
+      "**Co-selection:** one plasmid carries ESBL plus aminoglycoside, fluoroquinolone and trimethoprim-sulfamethoxazole genes; any of these drugs can select the whole package"
+     ]
+    },
+    {
+     "h": "Selection and transmission {2, 7}"
+    },
+    {
+     "ul": [
+      "**Drug exposure:** each dose kills susceptible cells and spares resistant ones",
+      "**Collateral damage:** broad-spectrum drugs clear gut flora and let resistant organisms grow",
+      "**Sub-optimal exposure:** low doses or long courses give more selection time",
+      "**Transmission:** hands, devices and the environment in hospitals and long-term care",
+      "**Other sources:** animal agriculture, travel and poor sanitation",
+      "**Burden:** about 1.27 million deaths were attributable to bacterial AMR in 2019 {2}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Plasmid linkage is why a patient with an ==ESBL E. coli== often fails ciprofloxacin, gentamicin and trimethoprim-sulfamethoxazole too. Read the whole panel before an oral step-down."
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phenotypes",
+   "title": "Key resistant organisms",
+   "blocks": [
+    {
+     "h": "Phenotypes, mechanisms and what they cost {1, 4, 5, 11}"
+    },
+    {
+     "table": {
+      "title": "Key resistant organisms",
+      "cols": [
+       "Mechanism",
+       "Drugs lost",
+       "Usual active options (confirm susceptibility)"
+      ],
+      "label": "Organism",
+      "rows": [
+       {
+        "group": "Gram-positive"
+       },
+       {
+        "label": "MRSA",
+        "cells": [
+         "mecA or mecC → PBP2a",
+         "All β-lactams except ceftaroline and ceftobiprole",
+         "Vancomycin, daptomycin (not pneumonia), linezolid, ceftaroline {5}"
+        ]
+       },
+       {
+        "label": "VISA, hVISA, VRSA",
+        "cells": [
+         "Thick wall; vanA (VRSA)",
+         "Vancomycin",
+         "Daptomycin, linezolid; specialist advice"
+        ]
+       },
+       {
+        "label": "VRE (mostly *E. faecium*)",
+        "cells": [
+         "vanA, vanB",
+         "Vancomycin; teicoplanin in vanA",
+         "Linezolid, daptomycin at higher doses {11}"
+        ]
+       },
+       {
+        "label": "Macrolide-resistant *S. pneumoniae*",
+        "cells": [
+         "erm(B) or mef(A)",
+         "Macrolides; clindamycin if erm",
+         "β-lactam or doxycycline per site and PBP profile"
+        ]
+       },
+       {
+        "group": "Gram-negative"
+       },
+       {
+        "label": "ESBL Enterobacterales",
+        "cells": [
+         "CTX-M, SHV, TEM variants",
+         "Penicillins, cephalosporins 1 to 4, aztreonam; piperacillin-tazobactam unreliable",
+         "Carbapenem; TMP-SMX or fluoroquinolone for cystitis or pyelonephritis if susceptible {1, 3}"
+        ]
+       },
+       {
+        "label": "AmpC Enterobacterales",
+        "cells": [
+         "Chromosomal or plasmid AmpC",
+         "Ceftriaxone, ceftazidime, cefoxitin, piperacillin-tazobactam",
+         "Cefepime if MIC ≤ 2; carbapenem if cefepime MIC ≥ 4 {1, 12}"
+        ]
+       },
+       {
+        "label": "CRE, KPC",
+        "cells": [
+         "Class A carbapenemase",
+         "All carbapenems and most β-lactams",
+         "Meropenem-vaborbactam, ceftazidime-avibactam, imipenem-relebactam {1}"
+        ]
+       },
+       {
+        "label": "CRE, NDM, VIM, IMP",
+        "cells": [
+         "Class B metallo-β-lactamase",
+         "All β-lactams except aztreonam",
+         "Ceftazidime-avibactam plus aztreonam; cefiderocol {1}"
+        ]
+       },
+       {
+        "label": "CRE, OXA-48-like",
+        "cells": [
+         "Class D carbapenemase",
+         "Many β-lactams; carbapenem MIC may look low",
+         "Ceftazidime-avibactam {1}"
+        ]
+       },
+       {
+        "label": "*P. aeruginosa* (DTR)",
+        "cells": [
+         "OprD loss, MexAB-OprM efflux, AmpC, metallo-enzymes",
+         "All traditional antipseudomonal agents",
+         "Ceftolozane-tazobactam, ceftazidime-avibactam, imipenem-relebactam, cefiderocol {1}"
+        ]
+       },
+       {
+        "label": "CRAB",
+        "cells": [
+         "OXA-23, -24, -58; efflux; porin loss",
+         "Carbapenems and many others",
+         "Sulbactam-durlobactam with a carbapenem; high-dose ampicillin-sulbactam combinations {1, 16}"
+        ]
+       },
+       {
+        "label": "*S. maltophilia*",
+        "cells": [
+         "L1 metallo-β-lactamase, L2, efflux",
+         "Carbapenems (intrinsic)",
+         "TMP-SMX, minocycline, levofloxacin, cefiderocol; combinations for severe disease {1}"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**For the full clinical page** see [[multidrug-resistant organism infections|multidrug-resistant organism infections]]",
+      "**Colistin and polymyxins** are now last resort; mcr-1 shows that even this has plasmid spread {15}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab",
+   "title": "Detecting resistance in the lab",
+   "blocks": [
+    {
+     "flow": {
+      "title": "From susceptibility pattern to likely mechanism (Enterobacterales)",
+      "cite": [
+       1,
+       12
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Ceftriaxone-resistant isolate"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Carbapenem non-susceptible?"
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 3,
+        "k": "test",
+        "t": "Carbapenemase test",
+        "items": [
+         "mCIM and eCIM",
+         "Lateral flow or PCR"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Chromosomal AmpC species?",
+        "items": [
+         "Enterobacter, K. aerogenes",
+         "C. freundii"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 3,
+        "c": 3,
+        "k": "dx",
+        "t": "Carbapenemase",
+        "items": [
+         "Name the class: KPC, NDM, OXA-48"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 1,
+        "k": "dx",
+        "t": "AmpC derepression likely",
+        "items": [
+         "Check cefepime MIC"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "dx",
+        "t": "ESBL likely",
+        "items": [
+         "Confirm if needed"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Match drug to class",
+        "s": "choice"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Carbapenem",
+        "items": [
+         "Outside the urinary tract"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "d",
+        "h"
+       ],
+       [
+        "c",
+        "e",
+        "Yes"
+       ],
+       [
+        "c",
+        "f",
+        "No"
+       ],
+       [
+        "h",
+        "i"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "caption": "Pattern guides the first guess only. Species, cefepime MIC and the lab's molecular result decide."
+     }
+    },
+    {
+     "h": "Susceptibility testing {1, 10}"
+    },
+    {
+     "ul": [
+      "**Broth microdilution:** reference MIC method",
+      "**Gradient strip (Etest):** MIC on an agar plate",
+      "**Disk diffusion:** zone diameter read against breakpoints",
+      "**Automated panels:** give MIC and S/I/R in about a day",
+      "**Breakpoints** differ between CLSI and EUCAST and between years; check which one your lab uses",
+      "**Antibiogram:** cumulative % susceptible by drug and species",
+      [
+       "Needs at least 30 isolates",
+       "First isolate per patient per year",
+       "Guides empiric choices; not a result for the current patient"
+      ]
+     ]
+    },
+    {
+     "h": "Special tests for hidden mechanisms {1, 5, 10}"
+    },
+    {
+     "table": {
+      "title": "Special tests",
+      "cols": [
+       "What it finds",
+       "Action"
+      ],
+      "label": "Test",
+      "rows": [
+       {
+        "label": "Cefoxitin disk or PBP2a assay, mecA PCR",
+        "cells": [
+         "MRSA",
+         "Treat as MRSA"
+        ]
+       },
+       {
+        "label": "D-test (erythromycin and clindamycin disks side by side)",
+        "cells": [
+         "Inducible erm: flattened clindamycin zone",
+         "Do not use clindamycin for serious infection"
+        ]
+       },
+       {
+        "label": "ESBL phenotypic confirmation",
+        "cells": [
+         "Clavulanate synergy",
+         "Avoid piperacillin-tazobactam and cephalosporins; carbapenem for serious infection"
+        ]
+       },
+       {
+        "label": "mCIM and eCIM",
+        "cells": [
+         "Carbapenemase; eCIM separates metallo-enzymes",
+         "Choose a drug by class"
+        ]
+       },
+       {
+        "label": "Lateral flow or multiplex PCR",
+        "cells": [
+         "KPC, NDM, OXA-48-like, VIM, IMP in hours",
+         "Match therapy at once"
+        ]
+       },
+       {
+        "label": "Rapid blood-culture panels",
+        "cells": [
+         "Species plus mecA, vanA/B, CTX-M, carbapenemase genes",
+         "Early targeted change from empiric therapy"
+        ]
+       },
+       {
+        "label": "MRSA nasal PCR",
+        "cells": [
+         "Colonization; high negative predictive value for MRSA pneumonia",
+         "Negative result supports stopping anti-MRSA drugs {17}"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       5,
+       17
+      ]
+     }
+    },
+    {
+     "h": "Limits of in-vitro results {3, 10}"
+    },
+    {
+     "ul": [
+      "**Susceptible does not always mean it works**",
+      [
+       "ESBL organisms testing susceptible to piperacillin-tazobactam did worse than with meropenem in bacteremia (MERINO) {3}",
+       "*Enterobacter* testing ceftriaxone-susceptible can derepress on therapy {12}"
+      ],
+      "**Inoculum effect:** high bacterial load raises the effective MIC of some β-lactams",
+      "**Site matters:** daptomycin is inactivated by lung surfactant; breakpoints differ for meningitis",
+      "**Check the report footnotes:** SDD results change the dose you must order"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "A ==flattened clindamycin zone next to an erythromycin disk (D shape)== = inducible erm resistance. Report the isolate as clindamycin-resistant. {5, 10}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choice",
+   "title": "Drug choice by mechanism",
+   "blocks": [
+    {
+     "h": "Gram-negative choices (IDSA 2024 guidance) {1}"
+    },
+    {
+     "table": {
+      "title": "Gram-negative choices by mechanism",
+      "cols": [
+       "Preferred",
+       "Notes"
+      ],
+      "label": "Problem",
+      "rows": [
+       {
+        "label": "ESBL-E, outside urinary tract",
+        "cells": [
+         "==Meropenem, imipenem-cilastatin or ertapenem==",
+         "Prefer meropenem or imipenem if critically ill or hypoalbuminemic"
+        ]
+       },
+       {
+        "label": "ESBL-E, cystitis or pyelonephritis",
+        "cells": [
+         "TMP-SMX, ciprofloxacin or levofloxacin if susceptible",
+         "Carbapenem if these cannot be used; oral step-down once improved"
+        ]
+       },
+       {
+        "label": "ESBL-E, any site",
+        "cells": [
+         "Piperacillin-tazobactam not suggested even if susceptible",
+         "MERINO signal {3}"
+        ]
+       },
+       {
+        "label": "AmpC-E (moderate to high risk species)",
+        "cells": [
+         "==Cefepime== if MIC ≤ 2",
+         "Carbapenem if cefepime MIC ≥ 4; ceftriaxone not suggested for invasive infection"
+        ]
+       },
+       {
+        "label": "CRE, KPC",
+        "cells": [
+         "Meropenem-vaborbactam, ceftazidime-avibactam or imipenem-relebactam",
+         "Cefiderocol alternative"
+        ]
+       },
+       {
+        "label": "CRE, metallo-β-lactamase (NDM, VIM, IMP)",
+        "cells": [
+         "==Ceftazidime-avibactam plus aztreonam==",
+         "Cefiderocol alternative"
+        ]
+       },
+       {
+        "label": "CRE, OXA-48-like",
+        "cells": [
+         "Ceftazidime-avibactam",
+         "Carbapenem MIC can mislead"
+        ]
+       },
+       {
+        "label": "DTR *P. aeruginosa*",
+        "cells": [
+         "Ceftolozane-tazobactam, ceftazidime-avibactam or imipenem-relebactam if susceptible",
+         "Cefiderocol for resistance to these"
+        ]
+       },
+       {
+        "label": "CRAB",
+        "cells": [
+         "Sulbactam-durlobactam plus a carbapenem",
+         "Alternative: high-dose ampicillin-sulbactam as part of combination; colistin not preferred"
+        ]
+       },
+       {
+        "label": "*S. maltophilia*",
+        "cells": [
+         "Combination of two active agents for moderate to severe disease",
+         "TMP-SMX, minocycline, levofloxacin, cefiderocol"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       3,
+       16
+      ]
+     }
+    },
+    {
+     "h": "Gram-positive choices {5, 6, 11}"
+    },
+    {
+     "ul": [
+      "**MRSA bacteremia:** vancomycin (AUC-guided, see [[vancomycin therapeutic drug monitoring|vancomycin therapeutic drug monitoring]]) or daptomycin {5, 6}",
+      "**MRSA pneumonia:** vancomycin or linezolid; daptomycin is not used",
+      "**VRE bloodstream infection:** linezolid or higher-dose daptomycin {11}",
+      "**Rifampin:** adjunct only, with a second active drug {5}"
+     ]
+    },
+    {
+     "h": "Label doses for new β-lactam agents (adults, normal renal function)"
+    },
+    {
+     "table": {
+      "title": "Label doses for new β-lactam agents",
+      "cols": [
+       "Dose and infusion",
+       "Note"
+      ],
+      "label": "Drug",
+      "rows": [
+       {
+        "label": "Ceftazidime-avibactam",
+        "cells": [
+         "2.5 g (2 g/0.5 g) IV every 8 h over 2 h",
+         "Reduce for CrCl 50 mL/min or lower (label)"
+        ]
+       },
+       {
+        "label": "Meropenem-vaborbactam",
+        "cells": [
+         "4 g (2 g/2 g) IV every 8 h over 3 h",
+         "Reduce below eGFR 50 mL/min/1.73 m² (label)"
+        ]
+       },
+       {
+        "label": "Imipenem-cilastatin-relebactam",
+        "cells": [
+         "1.25 g (500 mg/500 mg/250 mg) IV every 6 h over 30 min",
+         "Renal adjustment by label"
+        ]
+       },
+       {
+        "label": "Cefiderocol",
+        "cells": [
+         "2 g IV every 8 h over 3 h",
+         "Renal adjustment by label; augmented clearance needs every 6 h per label"
+        ]
+       },
+       {
+        "label": "Ceftolozane-tazobactam",
+        "cells": [
+         "1.5 g IV every 8 h (cUTI, cIAI); 3 g every 8 h (HABP and VABP)",
+         "Renal adjustment by label"
+        ]
+       },
+       {
+        "label": "Sulbactam-durlobactam",
+        "cells": [
+         "1 g/1 g IV every 6 h over 3 h",
+         "Given with imipenem-cilastatin; renal adjustment by label"
+        ]
+       },
+       {
+        "label": "Aztreonam (with ceftazidime-avibactam)",
+        "cells": [
+         "2 g IV every 8 h, given at the same time",
+         "Both drugs renally cleared; adjust together"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       16
+      ]
+     }
+    },
+    {
+     "ul": [
+      "These are normal-renal-function label doses; always verify against the current label and local protocol for renal function, obesity and augmented clearance"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 70-year-old woman has *E. coli* bacteremia from a urinary source. The isolate is ESBL-positive and reports susceptible to piperacillin-tazobactam. She is hypotensive in the ICU. Which is the best treatment?",
+      "options": [
+       "Piperacillin-tazobactam extended infusion",
+       "Ceftriaxone",
+       "Meropenem",
+       "Cefepime",
+       "Ciprofloxacin"
+      ],
+      "a": 2,
+      "why": "In ESBL bloodstream infection, meropenem led to lower 30-day mortality than piperacillin-tazobactam in MERINO, and IDSA suggests a carbapenem outside the urinary tract (and meropenem or imipenem when critically ill). Ceftriaxone and cefepime are hydrolyzed or unreliable against ESBLs.",
+      "cite": [
+       1,
+       3
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "*Klebsiella pneumoniae* from blood is carbapenem-resistant. A lateral flow assay detects NDM. Which regimen is preferred?",
+      "options": [
+       "Meropenem-vaborbactam alone",
+       "Imipenem-cilastatin-relebactam alone",
+       "Ceftazidime-avibactam alone",
+       "Ceftazidime-avibactam plus aztreonam",
+       "Polymyxin B alone"
+      ],
+      "a": 3,
+      "why": "Metallo-β-lactamases hydrolyze all β-lactams except aztreonam and are not inhibited by avibactam, vaborbactam or relebactam. Aztreonam survives NDM, and avibactam protects it from co-produced serine β-lactamases. Cefiderocol is an alternative.",
+      "cite": [
+       1,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Pharmacist actions",
+   "blocks": [
+    {
+     "h": "Verifying and following an order {1, 6}"
+    },
+    {
+     "ul": [
+      "**Match the drug to the culture**",
+      [
+       "Read species, MIC, flags such as ESBL, AmpC, carbapenemase",
+       "Ask what the organism is, not only what the report says"
+      ],
+      "**Check the dose, not only the drug**",
+      [
+       "Severity, site, renal function, weight, augmented clearance",
+       "Extended or continuous β-lactam infusion where local protocol allows",
+       "SDD result needs the higher dose"
+      ],
+      "**Avoid weak or unproven choices**",
+      [
+       "Piperacillin-tazobactam for ESBL bacteremia",
+       "Ceftriaxone for invasive *Enterobacter*, *Klebsiella aerogenes* or *Citrobacter freundii* infection",
+       "Clindamycin with a positive D-test",
+       "Rifampin alone"
+      ],
+      "**De-escalate** when susceptibilities return and the patient improves",
+      "**Use oral step-down** with a susceptible drug of good bioavailability when appropriate",
+      "**Set a stop date** and avoid treating colonization",
+      "**Tell infection prevention** about MDRO, carbapenemase and *Candida auris* results"
+     ]
+    },
+    {
+     "h": "Preventing more resistance {2, 7}"
+    },
+    {
+     "ul": [
+      "**Stewardship:** right drug, dose, route and duration (see [[antimicrobial stewardship|antimicrobial stewardship]])",
+      "**PK/PD:** see [[antimicrobial PK/PD|antimicrobial pharmacokinetics and pharmacodynamics]]",
+      "**Infection control:** hand hygiene, contact precautions, device removal, screening in outbreaks",
+      "**Avoid prolonged courses and unnecessary broad agents**"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "When a culture grows an *Enterobacter cloacae* complex organism, ==cefepime (MIC ≤ 2) beats ceftriaxone==. A ceftriaxone-susceptible result can turn resistant within days of treatment. {1, 12}"
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A blood culture grows *Enterobacter cloacae* complex, ceftriaxone-susceptible, cefepime MIC 1 mg/L. The team ordered ceftriaxone. What is the best recommendation?",
+      "options": [
+       "Continue ceftriaxone",
+       "Change to cefepime",
+       "Change to ampicillin-sulbactam",
+       "Change to cefazolin",
+       "Add gentamicin to ceftriaxone"
+      ],
+      "a": 1,
+      "why": "*Enterobacter cloacae* complex carries inducible chromosomal AmpC and can derepress on ceftriaxone. IDSA suggests cefepime when the MIC is 2 or below, and not ceftriaxone for invasive infection.",
+      "cite": [
+       1,
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Septic shock with prior resistant organism (ESBL, CRE, MRSA) in the chart",
+      "Gram-negative bacteremia not improving on a cephalosporin or piperacillin-tazobactam",
+      "Rapid blood-culture panel reports a carbapenemase gene",
+      "Hospital transfer, long-term care, recent broad-spectrum antibiotics"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "Blood cultures before the first dose, but do not delay antibiotics in shock {1}",
+      "Read the last 6 to 12 months of cultures and local antibiogram",
+      "Choose empiric coverage for the likely resistant organism, not the most common one",
+      [
+       "Prior ESBL, severe sepsis → meropenem",
+       "Prior MRSA → add vancomycin or linezolid",
+       "Prior CRE → discuss with infectious diseases or the stewardship pharmacist at once"
+      ],
+      "Give the first dose at full dose without waiting for renal results"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Positive blood culture, Gram-negative rods: rapid gene result",
+      "cite": [
+       1
+      ],
+      "cols": 4,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Gram-negative bacteremia",
+        "items": [
+         "Rapid panel resulted"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Carbapenemase gene?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Which type?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "KPC or OXA-48",
+        "items": [
+         "Ceftazidime-avibactam",
+         "KPC also: mero-vaborbactam"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 4,
+        "k": "tx",
+        "t": "NDM, VIM or IMP",
+        "items": [
+         "Ceftazidime-avibactam + aztreonam",
+         "Or cefiderocol"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "CTX-M or severe sepsis?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Meropenem",
+        "items": [
+         "Full dose",
+         "Extended infusion per protocol"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 3,
+        "c": 1,
+        "k": "ok",
+        "t": "No gene found",
+        "items": [
+         "Use local antibiogram",
+         "Await susceptibilities"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "c",
+        "d",
+        "KPC, OXA-48"
+       ],
+       [
+        "c",
+        "e",
+        "MBL"
+       ],
+       [
+        "b",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "caption": "Always add the infectious diseases team for any carbapenemase result. Confirm doses against label and renal function."
+     }
+    },
+    {
+     "h": "Common 3 am errors"
+    },
+    {
+     "ul": [
+      "Piperacillin-tazobactam continued for ESBL bacteremia because the report says susceptible",
+      "Ceftriaxone continued for *Enterobacter* bacteremia",
+      "Daptomycin ordered for MRSA pneumonia",
+      "Aztreonam omitted when treating an NDM producer with ceftazidime-avibactam",
+      "Aztreonam and ceftazidime-avibactam started but not both renally adjusted",
+      "Unrecognized SDD result with a standard-dose order",
+      "Colonization treated as infection; surveillance swabs triggering escalation"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "A septic patient previously ==CRE-positive== who gets only standard empiric therapy is under-treated. Call the stewardship or infectious diseases pharmacist at once and have ceftazidime-avibactam or meropenem-vaborbactam ready per local formulary."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key trials, guidelines and controversies",
+   "blocks": [
+    {
+     "h": "Key trials and guidance {1, 3, 4, 16}"
+    },
+    {
+     "ul": [
+      "**MERINO:** piperacillin-tazobactam did not meet non-inferiority to meropenem for 30-day mortality in ceftriaxone-resistant *E. coli* or *Klebsiella* bacteremia {3}",
+      "**ATTACK:** sulbactam-durlobactam was non-inferior to colistin for 28-day mortality in serious *Acinetobacter baumannii-calcoaceticus* infection and caused less nephrotoxicity {16}",
+      "**IDSA 2024 guidance:** matches drug to mechanism for ESBL, AmpC, CRE, DTR *P. aeruginosa*, CRAB and *S. maltophilia* {1}",
+      "**ESCMID 2022:** carbapenem for ESBL; ceftazidime-avibactam preferred over polymyxin-based regimens for susceptible CRE {4}"
+     ]
+    },
+    {
+     "h": "Controversies {1, 4}"
+    },
+    {
+     "ul": [
+      "**Piperacillin-tazobactam for ESBL:** some centers use it for low-inoculum urinary infection; evidence is limited {3, 4}",
+      "**Combination therapy for CRE:** benefit not proven when a modern β-lactam/inhibitor is active",
+      "**AmpC with cefepime:** MIC thresholds and ESBL co-production complicate use; the 2024 guidance uses MIC 2 and 4 as cut-offs {1}",
+      "**Cefiderocol and pipeline drugs:** limited randomized outcome data in the sickest patients",
+      "**Susceptibility categories:** CLSI SDD and EUCAST \"I\" (susceptible, increased exposure) vary; a dose order must match the lab's category"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "For BCIDP and NAPLEX: link each resistance gene to its drug consequence. ==mecA → no β-lactams (except ceftaroline); vanA → no vancomycin or teicoplanin; CTX-M → no cephalosporins; KPC → no carbapenems but vaborbactam, avibactam or relebactam work; NDM → aztreonam survives.== {1, 5, 9}"
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Enzyme destroys β-lactam ring",
+        "β-lactamase: ESBL, AmpC, KPC, metallo, OXA"
+       ],
+       [
+        "Low-affinity penicillin-binding protein in *S. aureus*",
+        "mecA → MRSA; ceftaroline still binds"
+       ],
+       [
+        "Enterococcus with D-Ala-D-Lac",
+        "vanA or vanB VRE: use linezolid or daptomycin"
+       ],
+       [
+        "Flattened clindamycin zone next to erythromycin disk",
+        "D-test positive: inducible erm; avoid clindamycin"
+       ],
+       [
+        "Ceftriaxone-resistant *E. coli*, carbapenem susceptible",
+        "ESBL likely: meropenem for serious non-urinary infection"
+       ],
+       [
+        "*Enterobacter cloacae* complex bacteremia",
+        "Cefepime if MIC ≤ 2; avoid ceftriaxone"
+       ],
+       [
+        "NDM, VIM or IMP carbapenemase",
+        "Ceftazidime-avibactam plus aztreonam, or cefiderocol"
+       ],
+       [
+        "KPC carbapenemase",
+        "Meropenem-vaborbactam, ceftazidime-avibactam or imipenem-relebactam"
+       ],
+       [
+        "OXA-48-like carbapenemase",
+        "Ceftazidime-avibactam"
+       ],
+       [
+        "Carbapenem-resistant *A. baumannii*",
+        "Sulbactam-durlobactam plus a carbapenem"
+       ],
+       [
+        "Plasmid-mediated colistin resistance",
+        "mcr-1; transferable between species"
+       ],
+       [
+        "Rifampin resistance develops fast",
+        "rpoB mutation; never monotherapy"
+       ],
+       [
+        "MIC categories S, I, R, SDD",
+        "SDD requires the higher dose"
+       ]
+      ],
+      "cite": [
+       1,
+       5,
+       10,
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**Four mechanisms:** enzyme, altered target, efflux, reduced uptake {7}",
+      "**Spread:** plasmids carry most Gram-negative resistance genes {7, 10}",
+      "**ESBL:** hydrolyzes penicillins, cephalosporins and aztreonam; spares cephamycins and carbapenems; clavulanate inhibits {9}",
+      "**AmpC:** chromosomal in *Enterobacter*, *K. aerogenes*, *Citrobacter freundii*; not inhibited by clavulanate; cefepime stable {12, 13}",
+      "**Carbapenemases:** class A (KPC), B (NDM, VIM, IMP), D (OXA-48) {10}",
+      "**Metallo-β-lactamases:** zinc dependent; spare aztreonam; not inhibited by avibactam, vaborbactam or relebactam {1, 10}",
+      "**MRSA:** mecA → PBP2a on SCC*mec* {5}",
+      "**vanA:** vancomycin and teicoplanin resistance; vanB: vancomycin only {11}",
+      "**erm:** MLSB; D-test shows inducible resistance",
+      "**P. aeruginosa:** OprD loss gives imipenem resistance; MexAB-OprM pumps several classes",
+      "**Tolerance and persistence:** survival without higher MIC {14}",
+      "**Definitions:** MDR (3 or more categories), XDR, PDR, DTR {18, 1}",
+      "**Stewardship:** the link between use and resistance is why de-escalation and short courses matter {2}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Tamma PD, Heil EL, Justo JA, et al. Infectious Diseases Society of America 2024 guidance on the treatment of antimicrobial-resistant gram-negative infections. *Clin Infect Dis*. 2024.",
+   "doi": "10.1093/cid/ciae403",
+   "title": "IDSA 2024 AMR gram-negative guidance",
+   "source": "Clin Infect Dis · 2024"
+  },
+  {
+   "text": "Antimicrobial Resistance Collaborators; Murray CJL, Ikuta KS, Sharara F, et al. Global burden of bacterial antimicrobial resistance in 2019: a systematic analysis. *Lancet*. 2022;399:629–55.",
+   "doi": "10.1016/S0140-6736(21)02724-0",
+   "title": "Global burden of AMR 2019",
+   "source": "Lancet · 2022"
+  },
+  {
+   "text": "Harris PNA, Tambyah PA, Lye DC, et al. Effect of piperacillin-tazobactam vs meropenem on 30-day mortality for patients with *E coli* or *Klebsiella pneumoniae* bloodstream infection and ceftriaxone resistance (MERINO). *JAMA*. 2018;320:984–94.",
+   "doi": "10.1001/jama.2018.12163",
+   "title": "MERINO",
+   "source": "JAMA · 2018"
+  },
+  {
+   "text": "Paul M, Carrara E, Retamar P, et al. ESCMID guidelines for the treatment of infections caused by multidrug-resistant Gram-negative bacilli. *Clin Microbiol Infect*. 2022;28:521–47.",
+   "doi": "10.1016/j.cmi.2021.11.025",
+   "title": "ESCMID MDR gram-negative guideline",
+   "source": "Clin Microbiol Infect · 2022"
+  },
+  {
+   "text": "Liu C, Bayer A, Cosgrove SE, et al. Clinical practice guidelines by the IDSA for the treatment of methicillin-resistant *Staphylococcus aureus* infections in adults and children. *Clin Infect Dis*. 2011;52:e18–55.",
+   "doi": "10.1093/cid/ciq146",
+   "title": "IDSA MRSA guideline",
+   "source": "Clin Infect Dis · 2011"
+  },
+  {
+   "text": "Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious MRSA infections: revised consensus guideline. *Am J Health Syst Pharm*. 2020;77:835–64.",
+   "doi": "10.1093/ajhp/zxaa036",
+   "title": "Vancomycin TDM consensus",
+   "source": "Am J Health Syst Pharm · 2020"
+  },
+  {
+   "text": "Blair JMA, Webber MA, Baylay AJ, Ogbolu DO, Piddock LJV. Molecular mechanisms of antibiotic resistance. *Nat Rev Microbiol*. 2015;13:42–51.",
+   "doi": "10.1038/nrmicro3380",
+   "title": "Molecular mechanisms of resistance",
+   "source": "Nat Rev Microbiol · 2015"
+  },
+  {
+   "text": "Munita JM, Arias CA. Mechanisms of antibiotic resistance. *Microbiol Spectr*. 2016;4(2).",
+   "doi": "10.1128/microbiolspec.VMBF-0016-2015",
+   "title": "Mechanisms of antibiotic resistance",
+   "source": "Microbiol Spectr · 2016"
+  },
+  {
+   "text": "Bush K, Bradford PA. β-Lactams and β-lactamase inhibitors: an overview. *Cold Spring Harb Perspect Med*. 2016;6:a025247.",
+   "doi": "10.1101/cshperspect.a025247",
+   "title": "β-lactams and inhibitors overview",
+   "source": "CSH Perspect Med · 2016"
+  },
+  {
+   "text": "Bush K, Bradford PA. Epidemiology of β-lactamase-producing pathogens. *Clin Microbiol Rev*. 2020;33:e00047-19.",
+   "doi": "10.1128/CMR.00047-19",
+   "title": "Epidemiology of β-lactamase producers",
+   "source": "Clin Microbiol Rev · 2020"
+  },
+  {
+   "text": "Arias CA, Murray BE. The rise of the *Enterococcus*: beyond vancomycin resistance. *Nat Rev Microbiol*. 2012;10:266–78.",
+   "doi": "10.1038/nrmicro2761",
+   "title": "Rise of the Enterococcus",
+   "source": "Nat Rev Microbiol · 2012"
+  },
+  {
+   "text": "Tamma PD, Doi Y, Bonomo RA, et al. A primer on AmpC β-lactamases: necessary knowledge for an increasingly multidrug-resistant world. *Clin Infect Dis*. 2019;69:1446–55.",
+   "doi": "10.1093/cid/ciz173",
+   "title": "AmpC primer",
+   "source": "Clin Infect Dis · 2019"
+  },
+  {
+   "text": "Jacoby GA. AmpC β-lactamases. *Clin Microbiol Rev*. 2009;22:161–82.",
+   "doi": "10.1128/CMR.00036-08",
+   "title": "AmpC β-lactamases",
+   "source": "Clin Microbiol Rev · 2009"
+  },
+  {
+   "text": "Balaban NQ, Helaine S, Lewis K, et al. Definitions and guidelines for research on antibiotic persistence. *Nat Rev Microbiol*. 2019;17:441–8.",
+   "doi": "10.1038/s41579-019-0196-3",
+   "title": "Antibiotic persistence definitions",
+   "source": "Nat Rev Microbiol · 2019"
+  },
+  {
+   "text": "Liu YY, Wang Y, Walsh TR, et al. Emergence of plasmid-mediated colistin resistance mechanism MCR-1 in animals and human beings in China. *Lancet Infect Dis*. 2016;16:161–8.",
+   "doi": "10.1016/S1473-3099(15)00424-7",
+   "title": "Plasmid-mediated colistin resistance MCR-1",
+   "source": "Lancet Infect Dis · 2016"
+  },
+  {
+   "text": "Kaye KS, Shorr AF, Wunderink RG, et al. Efficacy and safety of sulbactam-durlobactam versus colistin for the treatment of patients with serious infections caused by *Acinetobacter baumannii-calcoaceticus* complex (ATTACK). *Lancet Infect Dis*. 2023;23:1072–84.",
+   "doi": "10.1016/S1473-3099(23)00184-6",
+   "title": "ATTACK trial",
+   "source": "Lancet Infect Dis · 2023"
+  },
+  {
+   "text": "Smith M, Erdman M, Ferreira J, Aldridge P, Jankowski C. Clinical utility of methicillin-resistant *Staphylococcus aureus* nasal polymerase chain reaction assay in critically ill patients with nosocomial pneumonia. *J Crit Care*. 2017;38:168–71.",
+   "doi": "10.1016/j.jcrc.2016.11.008",
+   "title": "MRSA nasal PCR in pneumonia",
+   "source": "J Crit Care · 2017"
+  },
+  {
+   "text": "Magiorakos AP, Srinivasan A, Carey RB, et al. Multidrug-resistant, extensively drug-resistant and pandrug-resistant bacteria: an international expert proposal for interim standard definitions for acquired resistance. *Clin Microbiol Infect*. 2012;18:268–81.",
+   "doi": "10.1111/j.1469-0691.2011.03570.x",
+   "title": "MDR, XDR, PDR definitions",
+   "source": "Clin Microbiol Infect · 2012"
+  }
+ ],
+ "glossary": {
+  "mic": [
+   "Minimum inhibitory concentration",
+   "Lowest drug concentration that stops visible growth in a standard test.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "breakpoint": [
+   "Breakpoint",
+   "MIC or zone cut-off that separates susceptible, intermediate and resistant results.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "esbl": [
+   "Extended-spectrum β-lactamase",
+   "Enzyme that hydrolyzes penicillins, cephalosporins and aztreonam but not carbapenems.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "ampc": [
+   "AmpC β-lactamase",
+   "Class C enzyme, chromosomal or plasmid, that hydrolyzes cephalosporins and cephamycins; cefepime is stable.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "carbapenemase": [
+   "Carbapenemase",
+   "β-lactamase that destroys carbapenems: KPC (A), NDM, VIM, IMP (B), OXA-48 (D).",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "cre": [
+   "Carbapenem-resistant Enterobacterales",
+   "Enterobacterales resistant to carbapenems, by enzyme or by porin loss plus ESBL or AmpC.",
+   "Internal medicine › Infectious diseases"
+  ],
+  "mrsa": [
+   "Methicillin-resistant Staphylococcus aureus",
+   "S. aureus carrying mecA or mecC, giving PBP2a.",
+   "Internal medicine › Infectious diseases"
+  ],
+  "vre": [
+   "Vancomycin-resistant enterococci",
+   "Enterococci with van operons; most are Enterococcus faecium.",
+   "Internal medicine › Infectious diseases"
+  ],
+  "efflux pump": [
+   "Efflux pump",
+   "Membrane transporter that exports drugs out of the bacterial cell.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "porin": [
+   "Porin",
+   "Outer-membrane channel through which hydrophilic drugs enter Gram-negative cells; loss reduces entry.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "plasmid": [
+   "Plasmid",
+   "Circular DNA that moves between bacteria by conjugation and often carries resistance genes.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "pbp2a": [
+   "PBP2a",
+   "Low-affinity penicillin-binding protein encoded by mecA that makes MRSA β-lactam resistant.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "d-test": [
+   "D-test",
+   "Disk test that shows inducible erm-mediated clindamycin resistance.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "antibiogram": [
+   "Antibiogram",
+   "Cumulative percent of isolates susceptible, by drug and species, for one setting and year.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "persister": [
+   "Persister cell",
+   "Dormant cell in a population that survives antibiotic exposure without a higher MIC.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "biofilm": [
+   "Biofilm",
+   "Surface-attached community in a matrix that protects against drugs and immune cells.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "multidrug-resistant organism infections": [
+   "Multidrug-resistant organism infections",
+   "Medical page on MRSA, VRE, ESBL, CRE and related infections.",
+   "Internal medicine › Infectious diseases"
+  ],
+  "vancomycin therapeutic drug monitoring": [
+   "Vancomycin therapeutic drug monitoring",
+   "AUC-guided dosing of vancomycin for serious MRSA infections.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "antimicrobial stewardship": [
+   "Antimicrobial stewardship",
+   "Coordinated actions to give patients the right antimicrobial, dose, route and duration.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "antimicrobial pharmacokinetics and pharmacodynamics": [
+   "Antimicrobial PK/PD",
+   "Exposure targets (time above MIC, AUC/MIC, peak/MIC) that link dose to effect.",
+   "Pharmacy › Infectious diseases pharmacotherapy"
+  ],
+  "difficult-to-treat resistance": [
+   "Difficult-to-treat resistance",
+   "P. aeruginosa non-susceptible to all traditional antipseudomonal β-lactams and fluoroquinolones.",
+   "Internal medicine › Infectious diseases"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

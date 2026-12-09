@@ -1,0 +1,1101 @@
+{
+ "title": "Magnetic resonance imaging",
+ "category": [
+  "Radiology",
+  "Magnetic resonance imaging"
+ ],
+ "aliases": [
+  "MRI",
+  "MR",
+  "NMR imaging",
+  "gadolinium"
+ ],
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Magnetic resonance imaging (MRI) makes images from ==hydrogen nuclei in a strong magnetic field== that are excited by radio waves. It uses no ionizing radiation and shows soft tissue far better than CT. {1, 10}"
+    },
+    {
+     "p": "Image contrast comes from how fast tissues relax after the radio pulse. ==T1-weighted images show anatomy (fat bright, water dark); T2-weighted images show disease (water bright)==. Special sequences show restricted diffusion (stroke), blood products and fat-suppressed edema. {10}"
+    },
+    {
+     "p": "Order MRI for the brain, spinal cord, joints, soft tissue, pelvis, prostate, breast and heart. Always screen first for ==implants, metal and pregnancy==. Use gadolinium only when it changes management. {1, 2, 6}"
+    },
+    {
+     "p": "MRI is slower than CT and less suited to an unstable patient, but it is the first-line test for suspected cord compression, acute ischemic stroke when available, and many other emergencies. {7}"
+    },
+    {
+     "mindmap": {
+      "root": "MRI",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Proton spin, T1, T2",
+         "Field strength 1.5 T, 3 T"
+        ]
+       },
+       {
+        "t": "Physics",
+        "s": "physics",
+        "c": [
+         "Magnet, gradients, RF",
+         "Relaxation"
+        ]
+       },
+       {
+        "t": "Sequences",
+        "s": "sequences",
+        "c": [
+         "T1, T2, FLAIR",
+         "DWI, SWI, STIR"
+        ]
+       },
+       {
+        "t": "Indications",
+        "s": "indications",
+        "c": [
+         "Brain, spine, joints",
+         "Pelvis, prostate, breast"
+        ]
+       },
+       {
+        "t": "Contrast",
+        "s": "contrast",
+        "c": [
+         "Gadolinium",
+         "NSF and retention"
+        ]
+       },
+       {
+        "t": "Safety",
+        "s": "safety",
+        "c": [
+         "Implants, zones",
+         "Pregnancy, heating, noise"
+        ]
+       },
+       {
+        "t": "Choosing MRI",
+        "s": "diagnostics",
+        "c": [
+         "MRI vs CT",
+         "Screening workflow"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "Stroke, cord compression",
+         "Device patients"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**MRI:** imaging that maps the signal of hydrogen protons (mostly in water and fat) in a magnetic field {10}",
+      "**B0:** main static magnetic field",
+      [
+       "Clinical scanners 1.5 tesla or 3 tesla",
+       "Always on, even when no one is scanning"
+      ],
+      "**Larmor frequency:** the rate at which protons precess; proportional to field strength",
+      "**RF pulse:** radiofrequency pulse that tips the protons",
+      "**Gradient coils:** add small field changes that locate the signal in space; they cause the loud knocking noise",
+      "**T1 (longitudinal relaxation):** recovery of magnetization along B0",
+      "**T2 (transverse relaxation):** loss of signal in the transverse plane",
+      "**TR / TE:** repetition time and echo time; they set the weighting",
+      "**Signal intensity:** bright (hyperintense), dark (hypointense) or similar to a reference tissue (isointense)",
+      "**Gadolinium-based contrast agent (GBCA):** paramagnetic agent that shortens T1",
+      "**Specific absorption rate (SAR):** RF energy absorbed by the body; limits heating"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "title": "Physics and principles",
+   "blocks": [
+    {
+     "ul": [
+      "**Steps of image formation** {10}",
+      [
+       "Patient lies in a strong field: hydrogen protons line up with B0",
+       "An RF pulse tips the protons and makes them spin in phase",
+       "Pulse stops: protons lose energy (T1) and lose phase (T2)",
+       "Coils receive the signal",
+       "Gradients encode where it came from; a computer builds the image"
+      ],
+      "**Why hydrogen:** abundant (water, fat) and a strong signal",
+      "**T1 weighting:** short TR and TE; tissues with short T1 are bright (fat, gadolinium, subacute blood, protein-rich fluid)",
+      "**T2 weighting:** long TR and TE; tissues with long T2 are bright (water, CSF, edema, most tumors)",
+      "**Always dark on all sequences:** air, cortical bone, calcification, rapidly flowing blood (flow void)",
+      "**Higher field (3 T):** better signal and detail; more artifacts and heating"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "T1",
+       "T2"
+      ],
+      "rows": [
+       {
+        "label": "Fat",
+        "cells": [
+         "Bright",
+         "Bright on fast spin echo; dark on fat-suppressed"
+        ]
+       },
+       {
+        "label": "Water, CSF",
+        "cells": [
+         "Dark",
+         "Bright"
+        ]
+       },
+       {
+        "label": "Edema, most tumors",
+        "cells": [
+         "Dark",
+         "Bright"
+        ]
+       },
+       {
+        "label": "Gray matter",
+        "cells": [
+         "Darker than white matter",
+         "Brighter than white matter"
+        ]
+       },
+       {
+        "label": "Cortical bone, air",
+        "cells": [
+         "Dark",
+         "Dark"
+        ]
+       },
+       {
+        "label": "Hyperacute and acute blood",
+        "cells": [
+         "Isointense to gray",
+         "Dark (deoxyhemoglobin)"
+        ]
+       },
+       {
+        "label": "Subacute blood",
+        "cells": [
+         "Bright (methemoglobin)",
+         "Bright late"
+        ]
+       },
+       {
+        "label": "Chronic blood (hemosiderin)",
+        "cells": [
+         "Dark",
+         "Very dark"
+        ]
+       }
+      ],
+      "label": "Tissue",
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "On T1, fat is bright and water is dark; on T2, water is bright. Most disease adds water, so it shows up bright on T2."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sequences",
+   "title": "Common sequences",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "What it shows",
+       "Typical use"
+      ],
+      "rows": [
+       {
+        "label": "T1",
+        "cells": [
+         "Anatomy; fat bright",
+         "Anatomy, fat-containing lesions, gadolinium enhancement"
+        ]
+       },
+       {
+        "label": "T2",
+        "cells": [
+         "Fluid and edema bright",
+         "Most pathology, spine, pelvis"
+        ]
+       },
+       {
+        "label": "FLAIR",
+        "cells": [
+         "T2 with CSF signal suppressed",
+         "Periventricular and cortical lesions: multiple sclerosis, small vessel disease, infarct, encephalitis"
+        ]
+       },
+       {
+        "label": "DWI and ADC map",
+        "cells": [
+         "Restricted water diffusion: bright on DWI and dark on ADC",
+         "Acute infarct, abscess, some tumors, Creutzfeldt-Jakob disease"
+        ]
+       },
+       {
+        "label": "SWI or gradient echo (T2*)",
+        "cells": [
+         "Blood products and calcium are dark",
+         "Microbleeds, hemorrhage, cavernoma"
+        ]
+       },
+       {
+        "label": "STIR or fat-suppressed T2",
+        "cells": [
+         "Fat is dark so edema stands out",
+         "Bone marrow edema, occult fracture, osteomyelitis, soft tissue"
+        ]
+       },
+       {
+        "label": "MR angiography",
+        "cells": [
+         "Vessels (with or without contrast)",
+         "Intracranial and neck vessels, aorta"
+        ]
+       },
+       {
+        "label": "T1 after gadolinium",
+        "cells": [
+         "Enhancing tissue is bright",
+         "Tumor, infection, inflammation, active demyelination"
+        ]
+       },
+       {
+        "label": "MR cholangiopancreatography",
+        "cells": [
+         "Fluid in the biliary tree and pancreatic duct",
+         "Biliary obstruction, stones, strictures"
+        ]
+       },
+       {
+        "label": "Cine and late gadolinium enhancement",
+        "cells": [
+         "Heart function and scar",
+         "Cardiomyopathy, myocarditis, viability"
+        ]
+       }
+      ],
+      "label": "Sequence",
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "DWI bright with ADC dark means true restricted diffusion. A DWI-bright lesion with a normal ADC is T2 shine-through, not an acute infarct."
+     }
+    }
+   ]
+  },
+  {
+   "id": "indications",
+   "title": "Indications by body region",
+   "blocks": [
+    {
+     "ul": [
+      "**Brain and head** {7, 8}",
+      [
+       "Acute ischemic stroke and TIA (DWI)",
+       "Unknown onset stroke: DWI-FLAIR mismatch guides thrombolysis {8}",
+       "Multiple sclerosis and demyelination",
+       "Tumor, abscess, encephalitis",
+       "Seizure work-up, dementia, pituitary lesions",
+       "Cranial nerve and posterior fossa lesions"
+      ],
+      "**Spine**",
+      [
+       "Suspected cord compression, cauda equina",
+       "Myelopathy, discitis and osteomyelitis, epidural abscess",
+       "Radiculopathy with red flags or failure of conservative care",
+       "Degenerative findings are common without symptoms: match to the clinical picture {11}"
+      ],
+      "**Musculoskeletal**",
+      [
+       "Knee: meniscus, ligament, cartilage",
+       "Shoulder: rotator cuff, labrum",
+       "Occult fracture (scaphoid, hip), stress injury, osteonecrosis",
+       "Bone and soft tissue tumors, marrow disease"
+      ],
+      "**Chest and abdomen**",
+      [
+       "Cardiac MRI for cardiomyopathy and myocarditis",
+       "Liver lesions, MRCP for biliary disease",
+       "Rectal cancer staging, perianal fistula",
+       "Enterography for Crohn disease"
+      ],
+      "**Pelvis**",
+      [
+       "Prostate: multiparametric MRI before targeted biopsy",
+       "Gynecology: endometriosis, adenomyosis, cervical cancer staging, adnexal masses",
+       "Pregnancy: fetal anomalies and placental disorders when ultrasound is inconclusive {6}"
+      ],
+      "**Breast**",
+      [
+       "High-risk screening, such as BRCA carriers",
+       "Staging and problem solving",
+       "Supplemental screening in extremely dense breasts after a normal mammogram reduced interval cancers {9}"
+      ],
+      "**Vascular:** MR angiography when CT angiography is not suitable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contrast",
+   "title": "Gadolinium contrast",
+   "blocks": [
+    {
+     "ul": [
+      "**How it works:** shortens T1, so enhancing tissue looks bright on T1",
+      "**Why tissue enhances**",
+      [
+       "Blood-brain barrier breakdown",
+       "Increased vascularity (tumor, inflammation)",
+       "Leaky capillaries (abscess rim, active plaque)"
+      ],
+      "**Agents are grouped by structure (group I, II, III)** {2}",
+      [
+       "Group II agents carry the lowest risk of nephrogenic systemic fibrosis (NSF)",
+       "Group I agents are linked to most NSF cases and are avoided in severe kidney disease"
+      ],
+      "**Nephrogenic systemic fibrosis**",
+      [
+       "Skin thickening and joint contractures in people with severe kidney disease",
+       "ACR and NKF consensus: risk with group II agents is so low that screening kidney function before a group II agent is optional {2}",
+       "Dialysis patients: group II agents can be given; routine extra dialysis is not needed after contrast {2}"
+      ],
+      "**Gadolinium retention**",
+      [
+       "Traces deposit in the brain (dentate nucleus, globus pallidus), more with linear agents",
+       "No proven clinical harm to date {3}",
+       "Use the lowest effective dose and avoid repeated contrast when not needed {3}"
+      ],
+      "**Pregnancy:** avoid unless essential; exposure was associated with more rheumatological, inflammatory or infiltrative skin disease and with stillbirth or neonatal death in one large cohort {6}",
+      "**Allergic-like reactions:** uncommon; treat per local contrast-reaction protocol",
+      "**Breastfeeding:** guidelines generally permit continuing after contrast; follow local policy"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 66-year-old man with an eGFR of 25 mL/min/1.73 m² needs a contrast-enhanced MRI to stage a brain metastasis. Which approach is appropriate?",
+      "options": [
+       "Contrast MRI is contraindicated in all patients with eGFR < 30",
+       "Use a group II gadolinium agent at the lowest effective dose",
+       "Use a group I agent",
+       "Give iodinated contrast instead",
+       "Dialyze the patient immediately before the scan"
+      ],
+      "a": 1,
+      "why": "Group II agents carry a very low NSF risk, and ACR/NKF consensus allows their use in severe kidney disease when needed. Group I agents should be avoided.",
+      "cite": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "Safety",
+   "blocks": [
+    {
+     "ul": [
+      "**Hazards** {1}",
+      [
+       "Projectile (missile) effect: ferromagnetic objects are pulled into the magnet",
+       "Heating from radiofrequency energy (SAR), burns from wires and loops",
+       "Device malfunction or heating of implants",
+       "Acoustic noise → hearing protection",
+       "Peripheral nerve stimulation by gradients",
+       "Quench: sudden helium release can displace oxygen"
+      ],
+      "**ACR safety zones** {1}",
+      [
+       "Zone I: public access",
+       "Zone II: reception and screening",
+       "Zone III: restricted; control room",
+       "Zone IV: the scanner room"
+      ],
+      "**Screening before every scan**",
+      [
+       "Pacemaker, ICD, neurostimulator, insulin pump, cochlear implant",
+       "Aneurysm clips, heart valves, stents, joint implants",
+       "Metal fragments (especially the eye), shrapnel, tattoos with metallic ink",
+       "Pregnancy, kidney function if group I contrast is considered",
+       "Claustrophobia, inability to lie still"
+      ],
+      "**MR-conditional vs MR-unsafe**",
+      [
+       "MR-conditional: safe under stated conditions (field strength, SAR)",
+       "Check the manufacturer's label for each implant",
+       "MR-unsafe: do not enter Zone IV"
+      ],
+      "**Cardiac devices**",
+      [
+       "Many modern devices are MR-conditional",
+       "Selected non-conditional pacemakers and ICDs were scanned safely under a protocol with device programming and monitoring {4, 5}"
+      ],
+      "**Pregnancy:** MRI without gadolinium in the first trimester was not associated with increased fetal or childhood harm in a large cohort {6}",
+      "**Children and anxious patients:** sedation or anesthesia per local protocol"
+     ]
+    },
+    {
+     "flow": {
+      "title": "MRI safety screening",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "MRI requested"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Implant, device or metal?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "test",
+        "t": "Document the implant",
+        "items": [
+         "Manufacturer and model",
+         "MR-conditional status"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "Pregnant?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "k": "q",
+        "t": "Device not MR-conditional?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "ok",
+        "t": "Scan with standard checklist"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Pregnant: scan if needed",
+        "items": [
+         "No gadolinium unless essential",
+         "Discuss with radiologist"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 1,
+        "k": "warn",
+        "t": "Device protocol",
+        "items": [
+         "Unknown model: no scan until reviewed",
+         "Program device, monitor continuously"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "d",
+        "f",
+        "Not pregnant"
+       ],
+       [
+        "d",
+        "g",
+        "Pregnant"
+       ],
+       [
+        "e",
+        "h",
+        "Yes"
+       ],
+       [
+        "e",
+        "f",
+        "No"
+       ]
+      ],
+      "cite": [
+       1,
+       4,
+       5
+      ]
+     },
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diagnostics",
+   "title": "Choosing MRI",
+   "blocks": [
+    {
+     "h": "MRI or CT?"
+    },
+    {
+     "table": {
+      "cols": [
+       "Better choice",
+       "Reason"
+      ],
+      "rows": [
+       {
+        "label": "Acute trauma, unstable patient",
+        "cells": [
+         "CT",
+         "Fast, monitoring easy"
+        ]
+       },
+       {
+        "label": "Acute intracranial hemorrhage",
+        "cells": [
+         "CT (first), MRI later",
+         "Fast; MRI is also sensitive"
+        ]
+       },
+       {
+        "label": "Acute ischemic stroke",
+        "cells": [
+         "MRI (DWI) when available; CT/CTA if MRI delays treatment",
+         "DWI far more sensitive than CT early {7}"
+        ]
+       },
+       {
+        "label": "Suspected cord compression",
+        "cells": [
+         "MRI",
+         "Shows cord and soft tissue"
+        ]
+       },
+       {
+        "label": "Fracture, bone detail, lung",
+        "cells": [
+         "CT",
+         "Better bone and lung detail"
+        ]
+       },
+       {
+        "label": "Occult fracture, marrow edema",
+        "cells": [
+         "MRI",
+         "Detects edema before radiographs change"
+        ]
+       },
+       {
+        "label": "Pregnancy, children, repeat imaging",
+        "cells": [
+         "MRI or ultrasound",
+         "No ionizing radiation"
+        ]
+       },
+       {
+        "label": "Kidney stones, appendicitis in adults",
+        "cells": [
+         "CT (MRI if pregnant)",
+         "Speed and availability"
+        ]
+       }
+      ],
+      "label": "Question",
+      "cite": [
+       6,
+       7
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "Practical workflow"
+    },
+    {
+     "ul": [
+      "**Order** with a clear question, body region, contrast need, and pertinent history",
+      "**Screen** for implants and pregnancy before arrival",
+      "**Prepare:** remove metal, fasting for some abdominal studies, sedation if needed",
+      "**Report:** compare with older studies; correlate with the clinical picture"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient has acute left-sided weakness 6 hours after waking. DWI shows a bright lesion in the right MCA territory; FLAIR is normal over the lesion. What does this DWI-FLAIR mismatch suggest?",
+      "options": [
+       "Stroke older than 24 hours",
+       "Stroke likely within the thrombolysis window",
+       "Intracerebral hemorrhage",
+       "Multiple sclerosis",
+       "Chronic small vessel disease"
+      ],
+      "a": 1,
+      "why": "DWI-positive and FLAIR-negative lesions are likely under about 4.5 hours old. In the WAKE-UP trial this pattern selected unknown-onset stroke patients who benefited from thrombolysis.",
+      "cite": [
+       8
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Which MRI sequence best shows acute ischemic stroke within minutes of onset?",
+      "options": [
+       "T1 without contrast",
+       "FLAIR",
+       "DWI with ADC",
+       "T2* gradient echo",
+       "STIR"
+      ],
+      "a": 2,
+      "why": "Restricted diffusion appears early on DWI (bright) with low ADC. FLAIR changes appear later; T2* shows hemorrhage.",
+      "cite": [
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags: MRI is urgent"
+    },
+    {
+     "ul": [
+      "Back pain with saddle anesthesia, retention or bilateral leg weakness → cauda equina syndrome",
+      "Cancer with new back pain or weakness → metastatic cord compression",
+      "Fever, back pain, neurological signs → epidural abscess",
+      "Acute focal deficit within the stroke window",
+      "Suspected cerebral venous thrombosis, herpes encephalitis or posterior fossa lesion with a non-diagnostic CT"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "Stabilize the patient first; MRI is for stable patients or with a monitored team",
+      "Check implants, device status and pregnancy before moving",
+      "Remove all metal; use MR-conditional monitors and pumps",
+      "Ensure airway equipment and resuscitation are ready outside Zone IV",
+      "If the patient arrests in the scanner: begin CPR and move them out to Zone III before the team enters Zone IV {1}"
+     ]
+    },
+    {
+     "h": "Immediate actions"
+    },
+    {
+     "ul": [
+      "Spinal cord compression: urgent MRI of the whole spine; start steroids only per local protocol and spine or oncology advice",
+      "Stroke: do not delay treatment for MRI; imaging per local stroke pathway {7}",
+      "Patient with a pacemaker and a real emergency: contact cardiology or the device team for a protocol {4, 5}",
+      "Quench or fire: use the emergency stop only for life-threatening situations (injury, pinned person)"
+     ]
+    },
+    {
+     "h": "Who to call"
+    },
+    {
+     "ul": [
+      "MRI radiographer or radiology safety officer for any implant question",
+      "Neurosurgery or spine surgeon for cord compression",
+      "Cardiology or device clinic for pacemaker patients",
+      "Anesthesia for sedation or ventilated patients"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am do not accept 'it is probably safe': an unknown implant means no scan until safety staff clears it. Never bring oxygen cylinders, stethoscopes, or intubation blades into Zone IV unless MR-conditional."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "complications",
+   "title": "Artifacts and adverse effects",
+   "blocks": [
+    {
+     "ul": [
+      "**Image artifacts**",
+      [
+       "Motion: breathing, swallowing, peristalsis, tremor",
+       "Metal (susceptibility): signal loss and distortion near implants",
+       "Chemical shift at fat-water interfaces",
+       "Wrap-around (aliasing)",
+       "Flow: pulsation artifacts and flow voids mimic lesions"
+      ],
+      "**Adverse effects**",
+      [
+       "Claustrophobia and anxiety",
+       "Heating burns",
+       "Hearing damage without ear protection",
+       "Nephrogenic systemic fibrosis (group I agents, severe kidney disease) {2}",
+       "Contrast reactions, rare",
+       "Gadolinium retention {3}"
+      ],
+      "**Diagnostic pitfalls**",
+      [
+       "Over-reading incidental disc bulges {11}",
+       "Missing a small lesion when contrast is omitted",
+       "Mistaking T2 shine-through for infarct"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "controversies",
+   "title": "Controversies and key evidence",
+   "blocks": [
+    {
+     "ul": [
+      "**Stroke imaging:** DWI-FLAIR mismatch extends thrombolysis to unknown-onset stroke {8}; MRI is more sensitive than CT early {7}, but access and time-to-treatment limit routine MRI-first pathways",
+      "**Gadolinium retention:** deposition is proven, harm is not; policies favour lowest dose and macrocyclic (group II) agents {2, 3}",
+      "**Devices:** MRI of non-conditional pacemakers and ICDs is supported by registry data and consensus under protocol {4, 5}",
+      "**Supplemental breast MRI:** reduces interval cancers in extremely dense breasts, but adds false positives and cost {9}",
+      "**Spine MRI for non-specific back pain:** frequent incidental findings drive overtreatment {11}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Bright on DWI, dark on ADC",
+        "Restricted diffusion: acute infarct, abscess"
+       ],
+       [
+        "Periventricular ovoid lesions on FLAIR in a young woman",
+        "Multiple sclerosis"
+       ],
+       [
+        "Dark foci on SWI in deep brain",
+        "Microbleeds or hemorrhage"
+       ],
+       [
+        "Back pain, saddle anesthesia, urinary retention",
+        "Urgent MRI lumbar spine: cauda equina"
+       ],
+       [
+        "Patient with an old pacemaker needs a scan",
+        "Check MR-conditional status; device protocol; not an absolute contraindication {4, 5}"
+       ],
+       [
+        "Severe kidney disease needing contrast MRI",
+        "Group II GBCA at lowest dose; risk very low {2}"
+       ],
+       [
+        "First trimester, abdominal pain, ultrasound inconclusive",
+        "MRI without gadolinium {6}"
+       ],
+       [
+        "Knee locking and joint line pain",
+        "MRI for meniscal tear if radiographs normal"
+       ],
+       [
+        "Knee pain and normal radiograph, hip fracture suspicion",
+        "MRI detects occult fracture"
+       ],
+       [
+        "Extremely dense breasts, normal mammogram",
+        "Supplemental MRI reduces interval cancers {9}"
+       ],
+       [
+        "Elevated PSA",
+        "Multiparametric prostate MRI before targeted biopsy"
+       ],
+       [
+        "Metal fragment in the eye from grinding",
+        "Radiograph or CT before MRI"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       4,
+       6,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^T1:^^ fat bright, water dark. ^^T2:^^ water bright {10}",
+      "^^FLAIR^^ suppresses CSF so periventricular lesions are seen",
+      "^^DWI + ADC^^: restricted diffusion = acute infarct (minutes) {7}",
+      "^^Gadolinium^^ → NSF in severe kidney disease with group I agents; group II very low risk {2}",
+      "^^Gadolinium retention^^ in brain: no proven harm {3}",
+      "^^MRI is not contraindicated^^ by every pacemaker: many are MR-conditional {4, 5}",
+      "^^Avoid gadolinium in pregnancy^^ unless essential {6}",
+      "^^Zone IV^^ is the magnet room; zone III restricted",
+      "^^Disc bulges^^ are common in asymptomatic people {11}",
+      "^^DWI-FLAIR mismatch^^ → likely < 4.5 h, thrombolysis candidate (WAKE-UP) {8}"
+     ],
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Expert Panel on MR Safety (Greenberg TD, Hoff MN, Gilk TB, et al.). ACR guidance document on MR safe practices: updates and critical information 2019. *J Magn Reson Imaging*. 2020;51(2):331–338.",
+   "doi": "10.1002/jmri.26880",
+   "title": "ACR MR safe practices",
+   "source": "J Magn Reson Imaging · 2020"
+  },
+  {
+   "text": "Weinreb JC, Rodby RA, Yee J, et al. Use of intravenous gadolinium-based contrast media in patients with kidney disease: consensus statements from the American College of Radiology and the National Kidney Foundation. *Radiology*. 2021;298(1):28–35.",
+   "doi": "10.1148/radiol.2020202903",
+   "title": "ACR/NKF gadolinium consensus",
+   "source": "Radiology · 2021"
+  },
+  {
+   "text": "Gulani V, Calamante F, Shellock FG, Kanal E, Reeder SB. Gadolinium deposition in the brain: summary of evidence and recommendations. *Lancet Neurol*. 2017;16(7):564–570.",
+   "doi": "10.1016/s1474-4422(17)30158-8",
+   "title": "Gadolinium deposition",
+   "source": "Lancet Neurol · 2017"
+  },
+  {
+   "text": "Russo RJ, Costa HS, Silva PD, et al. Assessing the risks associated with MRI in patients with a pacemaker or defibrillator. *N Engl J Med*. 2017;376(8):755–764.",
+   "doi": "10.1056/nejmoa1603265",
+   "title": "MRI in pacemaker or ICD",
+   "source": "N Engl J Med · 2017"
+  },
+  {
+   "text": "Indik JH, Gimbel JR, Abe H, et al. 2017 HRS expert consensus statement on magnetic resonance imaging and radiation exposure in patients with cardiovascular implantable electronic devices. *Heart Rhythm*. 2017;14(7):e97–e153.",
+   "doi": "10.1016/j.hrthm.2017.04.025",
+   "title": "HRS consensus on MRI and CIEDs",
+   "source": "Heart Rhythm · 2017"
+  },
+  {
+   "text": "Ray JG, Vermeulen MJ, Bharatha A, Montanera WJ, Park AL. Association between MRI exposure during pregnancy and fetal and childhood outcomes. *JAMA*. 2016;316(9):952–961.",
+   "doi": "10.1001/jama.2016.12126",
+   "title": "MRI in pregnancy",
+   "source": "JAMA · 2016"
+  },
+  {
+   "text": "Chalela JA, Kidwell CS, Nentwich LM, et al. Magnetic resonance imaging and computed tomography in emergency assessment of patients with suspected acute stroke: a prospective comparison. *Lancet*. 2007;369(9558):293–298.",
+   "doi": "10.1016/s0140-6736(07)60151-2",
+   "title": "MRI vs CT in acute stroke",
+   "source": "Lancet · 2007"
+  },
+  {
+   "text": "Thomalla G, Simonsen CZ, Boutitie F, et al. MRI-guided thrombolysis for stroke with unknown time of onset. *N Engl J Med*. 2018;379(7):611–622.",
+   "doi": "10.1056/nejmoa1804355",
+   "title": "WAKE-UP",
+   "source": "N Engl J Med · 2018"
+  },
+  {
+   "text": "Bakker MF, de Lange SV, Pijnappel RM, et al. Supplemental MRI screening for women with extremely dense breast tissue. *N Engl J Med*. 2019;381(22):2091–2102.",
+   "doi": "10.1056/nejmoa1903986",
+   "title": "DENSE trial",
+   "source": "N Engl J Med · 2019"
+  },
+  {
+   "text": "Plewes DB, Kucharczyk W. Physics of MRI: a primer. *J Magn Reson Imaging*. 2012;35(5):1038–1054.",
+   "doi": "10.1002/jmri.23642",
+   "title": "Physics of MRI primer",
+   "source": "J Magn Reson Imaging · 2012"
+  },
+  {
+   "text": "Brinjikji W, Luetmer PH, Comstock B, et al. Systematic literature review of imaging features of spinal degeneration in asymptomatic populations. *AJNR Am J Neuroradiol*. 2015;36(4):811–816.",
+   "doi": "10.3174/ajnr.a4173",
+   "title": "Spinal degeneration in asymptomatic people",
+   "source": "AJNR · 2015"
+  }
+ ],
+ "glossary": {
+  "t1-weighted image": [
+   "T1-weighted image",
+   "MRI weighting that shows anatomy; fat is bright, water is dark.",
+   "Radiology › MRI"
+  ],
+  "t2-weighted image": [
+   "T2-weighted image",
+   "MRI weighting that shows fluid and pathology as bright.",
+   "Radiology › MRI"
+  ],
+  "flair": [
+   "FLAIR",
+   "T2 sequence with CSF suppressed, sensitive for periventricular and cortical lesions.",
+   "Radiology › MRI"
+  ],
+  "diffusion-weighted imaging": [
+   "Diffusion-weighted imaging",
+   "Sequence sensitive to water movement; restricted diffusion is bright and shows acute infarct early.",
+   "Radiology › MRI"
+  ],
+  "adc map": [
+   "ADC map",
+   "Calculated map of diffusion; low values confirm restricted diffusion.",
+   "Radiology › MRI"
+  ],
+  "gadolinium": [
+   "Gadolinium",
+   "Paramagnetic metal in MRI contrast agents, bound to a chelate.",
+   "Radiology › MRI"
+  ],
+  "nephrogenic systemic fibrosis": [
+   "Nephrogenic systemic fibrosis",
+   "Skin and joint fibrosis in severe kidney disease after gadolinium, mainly with group I agents.",
+   "Nephrology › Kidney disease complications"
+  ],
+  "mr-conditional": [
+   "MR-conditional",
+   "Device that is safe in MRI only under specified conditions of field, SAR and programming.",
+   "Radiology › MRI"
+  ],
+  "specific absorption rate": [
+   "Specific absorption rate",
+   "Radiofrequency energy deposited in tissue; limited to avoid heating.",
+   "Radiology › MRI"
+  ],
+  "flow void": [
+   "Flow void",
+   "Dark signal of rapidly flowing blood in a vessel on spin-echo MRI.",
+   "Radiology › MRI"
+  ],
+  "mrcp": [
+   "MRCP",
+   "MR cholangiopancreatography; non-invasive imaging of bile and pancreatic ducts.",
+   "Radiology › MRI"
+  ],
+  "swi": [
+   "Susceptibility-weighted imaging",
+   "Sequence very sensitive to blood products, calcium and iron.",
+   "Radiology › MRI"
+  ],
+  "quench": [
+   "Quench",
+   "Rapid loss of a superconducting magnet's field with helium release.",
+   "Radiology › MRI"
+  ],
+  "cauda equina syndrome": [
+   "Cauda equina syndrome",
+   "Compression of lumbosacral nerve roots with saddle anesthesia, retention and weakness; an MRI emergency.",
+   "Neurology › Spinal disorders"
+  ],
+  "multiple sclerosis": [
+   "Multiple sclerosis",
+   "Demyelinating disease shown as periventricular FLAIR lesions on MRI.",
+   "Neurology › Demyelinating disease"
+  ],
+  "acute ischemic stroke": [
+   "Acute ischemic stroke",
+   "Sudden focal deficit from arterial occlusion, shown early on DWI.",
+   "Neurology › Cerebrovascular disease"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

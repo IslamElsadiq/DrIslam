@@ -1,0 +1,2137 @@
+{
+ "title": "Septic shock pharmacotherapy",
+ "category": [
+  "Pharmacy",
+  "Critical care and emergency pharmacy"
+ ],
+ "aliases": [
+  "Sepsis drugs",
+  "Septic shock drugs",
+  "Sepsis bundle",
+  "Hour-1 bundle",
+  "Surviving Sepsis Campaign",
+  "SSC 2021",
+  "Vasopressor choice in sepsis",
+  "Empiric antibiotics in sepsis",
+  "Hydrocortisone in septic shock",
+  "ICU pharmacist sepsis"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Septic shock is sepsis with circulatory failure: vasopressors are needed to keep the mean arterial pressure (MAP) at 65 mmHg or more and lactate stays above 2 mmol/L after adequate fluid. {2} The drug plan is built on four pillars: ==fast effective antimicrobials, fluids, norepinephrine-led vasopressors, and selected adjuncts such as hydrocortisone==. {1}"
+    },
+    {
+     "p": "Each hour of delay before effective antimicrobial therapy cost survival in early studies, so the pharmacist's first duty is speed and a full first dose, chosen by source, local resistance and allergy history. {3, 4}"
+    },
+    {
+     "p": "Norepinephrine is first-line. Vasopressin is added early rather than pushing norepinephrine higher; hydrocortisone is added when the pressor need persists. Dopamine, high-dose vitamin C and starches are not recommended. {1, 8, 9, 14, 15, 16, 18}"
+    },
+    {
+     "p": "Pharmacist focus: dose size, extended infusions, kidney function that changes by the hour, interactions, line compatibility, extravasation, and stopping drugs that harm. For the vasopressors themselves see [[vasopressors in shock]]; for the disease see [[septic shock]]."
+    },
+    {
+     "mindmap": {
+      "root": "Septic shock drugs",
+      "nodes": [
+       {
+        "t": "Pathophysiology",
+        "s": "pathophysiology",
+        "c": [
+         "Vasodilation, leak, low volume",
+         "Why dose and kinetics shift"
+        ]
+       },
+       {
+        "t": "Goals",
+        "s": "goals",
+        "c": [
+         "MAP 65, lactate down",
+         "Source control"
+        ]
+       },
+       {
+        "t": "Algorithm",
+        "s": "algorithm",
+        "c": [
+         "Hour-1 drug plan",
+         "Stacking add-ons"
+        ]
+       },
+       {
+        "t": "Drug choice",
+        "s": "choice",
+        "c": [
+         "Antimicrobials, fluids",
+         "Pressors, steroids, adjuncts"
+        ]
+       },
+       {
+        "t": "Dosing",
+        "s": "dosing",
+        "c": [
+         "Loading and extended infusion",
+         "AKI, CRRT, obesity"
+        ]
+       },
+       {
+        "t": "Monitoring",
+        "s": "monitoring",
+        "c": [
+         "MAP, lactate, SOFA",
+         "Levels, kidney, glucose"
+        ]
+       },
+       {
+        "t": "Special populations",
+        "s": "special",
+        "c": [
+         "Pregnancy, older, children",
+         "CKD and dialysis"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Refractory shock",
+         "Extravasation, pitfalls"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "SOAP II, VASST, ADRENAL",
+         "SMART, LOVIT, BLING III"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pathophysiology",
+   "title": "Pathophysiology that drives drug choice",
+   "blocks": [
+    {
+     "ul": [
+      "**Vasodilation:** nitric oxide and low vasopressin and angiotensin II levels → low vascular tone → pressors needed",
+      "**Capillary leak:** fluid shifts to tissues → large volumes needed, but excess fluid harms",
+      "**Myocardial depression:** some patients have low output → inotrope may be needed",
+      "**Relative adrenal insufficiency:** may add to catecholamine resistance → hydrocortisone",
+      "**Organ injury:** AKI, liver dysfunction and acidosis change drug clearance",
+      "**Altered kinetics**",
+      [
+       "Larger volume of distribution lowers early levels of hydrophilic drugs (β-lactams, aminoglycosides, vancomycin)",
+       "Clearance can be reduced (AKI) or increased (augmented renal clearance in younger patients)",
+       "Hypoalbuminemia raises free fractions of highly bound drugs"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Hydrophilic antibiotics distribute into the expanded extracellular fluid in sepsis. That is why the first dose is never reduced for kidney function: a normal dose in a patient with a big volume of distribution gives only a modest level."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goals",
+   "title": "Goals of therapy",
+   "blocks": [
+    {
+     "ul": [
+      "**Antimicrobials** within 1 hour of recognition of septic shock {1}",
+      "**Perfusion:** MAP 65 mmHg or more as the first target {1, 12, 13}",
+      "**Lactate and perfusion signs** improve (capillary refill, mentation, urine output) {1}",
+      "**Source control** as early as practical",
+      "**Minimize harm:** nephrotoxins, excess fluid, unneeded drugs, drug errors",
+      "**De-escalate** antimicrobials by culture result and daily review",
+      "**Prevent complications:** VTE, stress ulcer in at-risk patients, hyperglycemia, pressure injury"
+     ]
+    },
+    {
+     "h": "Definitions {2}"
+    },
+    {
+     "table": {
+      "title": "Sepsis and septic shock definitions (Sepsis-3)",
+      "label": "Term",
+      "cols": [
+       "Definition"
+      ],
+      "rows": [
+       {
+        "label": "Sepsis",
+        "cells": [
+         "Life-threatening organ dysfunction from a dysregulated host response to infection; SOFA rise of 2 or more points"
+        ]
+       },
+       {
+        "label": "Septic shock",
+        "cells": [
+         "Sepsis needing vasopressors for MAP 65 mmHg or more, and lactate above 2 mmol/L despite adequate fluid resuscitation"
+        ]
+       },
+       {
+        "label": "qSOFA",
+        "cells": [
+         "Bedside prompt: respiratory rate 22 or more, altered mentation, systolic BP 100 mmHg or less; 2 or more is a high-risk signal, not a diagnosis"
+        ]
+       }
+      ],
+      "cite": [
+       2
+      ]
+     }
+    },
+    {
+     "calc": {
+      "title": "qSOFA bedside screen",
+      "cite": [
+       2
+      ],
+      "items": [
+       {
+        "t": "Respiratory rate 22 per minute or more",
+        "p": 1
+       },
+       {
+        "t": "Altered mentation (GCS below 15)",
+        "p": 1
+       },
+       {
+        "t": "Systolic blood pressure 100 mmHg or less",
+        "p": 1
+       }
+      ],
+      "bands": [
+       {
+        "max": 1,
+        "t": "Lower risk on this screen",
+        "d": "Does not exclude sepsis; use clinical judgment."
+       },
+       {
+        "min": 2,
+        "t": "Higher risk",
+        "d": "Assess for organ dysfunction (SOFA), lactate and cultures; escalate."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "algorithm",
+   "title": "Treatment algorithm",
+   "blocks": [
+    {
+     "flow": {
+      "title": "First hours: drug plan for septic shock",
+      "cite": [
+       1,
+       8,
+       9,
+       11,
+       14,
+       15
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Suspected septic shock",
+        "items": [
+         "Hypotension, lactate, infection source"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Cultures and lactate",
+        "items": [
+         "Blood cultures before drugs",
+         "Only if no real delay"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Antimicrobials within 1 h",
+        "items": [
+         "Broad empiric, full first dose",
+         "Cover source and resistance risk"
+        ],
+        "s": "choice"
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Balanced crystalloid",
+        "items": [
+         "At least 30 mL/kg in 3 h",
+         "Reassess after each bolus"
+        ],
+        "s": "choice"
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "MAP below 65 mmHg?"
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 1,
+        "k": "ok",
+        "t": "MAP at target",
+        "items": [
+         "Reassess volume, lactate",
+         "Review antimicrobials daily"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 6,
+        "c": 3,
+        "k": "tx",
+        "t": "Norepinephrine",
+        "items": [
+         "Start peripherally if needed",
+         "Arterial line when practical"
+        ],
+        "s": "dosing"
+       },
+       {
+        "id": "h",
+        "r": 7,
+        "c": 3,
+        "k": "tx",
+        "t": "Add vasopressin",
+        "items": [
+         "0.03 units/min fixed",
+         "At norepinephrine 0.25 to 0.5 mcg/kg/min"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 8,
+        "c": 3,
+        "k": "tx",
+        "t": "Add hydrocortisone",
+        "items": [
+         "50 mg IV every 6 h",
+         "If norepinephrine 0.25 or more for 4 h"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g",
+        "Yes"
+       ],
+       [
+        "g",
+        "h",
+        "Still low"
+       ],
+       [
+        "h",
+        "i",
+        "Still needed"
+       ]
+      ],
+      "caption": "Add epinephrine if MAP stays low; add dobutamine or epinephrine for proven low cardiac output. Dopamine is not first-line."
+     }
+    },
+    {
+     "h": "Choosing antimicrobials: add-ons stack {1}"
+    },
+    {
+     "flow": {
+      "title": "Empiric antimicrobial add-ons",
+      "cite": [
+       1,
+       20
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Broad β-lactam backbone",
+        "items": [
+         "Choose by source and local antibiogram"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "MRSA risk?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Add MRSA cover",
+        "items": [
+         "Vancomycin load 25 to 30 mg/kg",
+         "Or linezolid"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "High MDR gram-negative risk?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Broaden",
+        "items": [
+         "Carbapenem or second agent",
+         "Per local resistance"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Candida risk?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Add echinocandin",
+        "items": [
+         "TPN, gut perforation",
+         "Prior broad antibiotics, azole"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Reassess at 48 to 72 h",
+        "items": [
+         "De-escalate by cultures",
+         "Stop if not infection"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "d",
+        "Then"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "f",
+        "Then"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ],
+       [
+        "g",
+        "h",
+        "Then"
+       ]
+      ],
+      "caption": "Answer each question independently; add-ons are cumulative. Allergy labels need clarifying, not automatic avoidance."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Best next recommendation when the first antibiotic dose is the pharmacist's decision: give the full standard dose now. Renal adjustment applies from the second dose, guided by the trend in kidney function."
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choice",
+   "title": "Drug choice",
+   "blocks": [
+    {
+     "h": "Antimicrobials {1, 3, 4}"
+    },
+    {
+     "table": {
+      "title": "Antimicrobial decisions in septic shock",
+      "label": "Decision",
+      "cols": [
+       "Recommendation",
+       "Pharmacist action"
+      ],
+      "rows": [
+       {
+        "label": "Timing",
+        "cells": [
+         "Within 1 hour for septic shock or high likelihood of sepsis; within 3 hours if sepsis is possible but shock is absent {1}",
+         "Prepare drugs while cultures are drawn; do not wait for the full work-up"
+        ]
+       },
+       {
+        "label": "Cultures",
+        "cells": [
+         "Take before antimicrobials if there is no substantial delay {1}",
+         "Check that cultures are drawn"
+        ]
+       },
+       {
+        "label": "MRSA cover",
+        "cells": [
+         "Use empirically when MRSA risk is high {1}",
+         "Vancomycin with a loading dose; AUC-guided follow-up {20}"
+        ]
+       },
+       {
+        "label": "Resistant gram-negatives",
+        "cells": [
+         "Two gram-negative agents are suggested when risk of resistance is high {1}",
+         "Use the local antibiogram and prior cultures"
+        ]
+       },
+       {
+        "label": "Antifungal",
+        "cells": [
+         "Add when risk factors for invasive candidiasis are present {1}",
+         "Echinocandin first line in unstable patients"
+        ]
+       },
+       {
+        "label": "Maintenance infusion",
+        "cells": [
+         "After the initial bolus, prolonged infusion of β-lactams is suggested {1}; continuous infusion of piperacillin-tazobactam or meropenem lowered 90-day mortality in BLING III {19}",
+         "Check stability and line access"
+        ]
+       },
+       {
+        "label": "Duration and stopping",
+        "cells": [
+         "Shorter courses suit most patients; daily review of the need; procalcitonin can support stopping {1}",
+         "Prompt de-escalation by culture result"
+        ]
+       },
+       {
+        "label": "Beta-lactam allergy label",
+        "cells": [
+         "Most labels are not true allergy; many patients tolerate cephalosporins and carbapenems",
+         "Take a history; consult allergy per local protocol"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       3,
+       4,
+       19,
+       20
+      ]
+     }
+    },
+    {
+     "h": "Fluids {1, 5, 6, 7}"
+    },
+    {
+     "table": {
+      "title": "Fluid choices",
+      "label": "Fluid",
+      "cols": [
+       "Evidence and advice"
+      ],
+      "rows": [
+       {
+        "label": "Crystalloid volume",
+        "cells": [
+         "At least 30 mL/kg in the first 3 hours is suggested for hypoperfusion; assess response after each bolus {1}"
+        ]
+       },
+       {
+        "label": "Balanced crystalloid versus saline",
+        "cells": [
+         "Balanced crystalloid suggested; SMART found fewer major adverse kidney events across ICU patients {1, 5}"
+        ]
+       },
+       {
+        "label": "Albumin",
+        "cells": [
+         "Suggested after large crystalloid volumes {1}; ALBIOS showed no overall mortality benefit {7}"
+        ]
+       },
+       {
+        "label": "Hydroxyethyl starch",
+        "cells": [
+         "Not recommended: more renal replacement without mortality benefit {1, 6}"
+        ]
+       },
+       {
+        "label": "Gelatin",
+        "cells": [
+         "Not recommended {1}"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "h": "Vasoactive drugs {1, 8, 9, 10, 11}"
+    },
+    {
+     "table": {
+      "title": "Vasoactive agents in septic shock",
+      "label": "Drug",
+      "cols": [
+       "Role",
+       "Evidence and note"
+      ],
+      "rows": [
+       {
+        "label": "Norepinephrine",
+        "cells": [
+         "First-line",
+         "Strong recommendation; less arrhythmia than dopamine {1, 8}"
+        ]
+       },
+       {
+        "label": "Vasopressin",
+        "cells": [
+         "Second agent, added early",
+         "VASST and VANISH: no overall mortality difference; catecholamine-sparing {9, 10}"
+        ]
+       },
+       {
+        "label": "Epinephrine",
+        "cells": [
+         "Third agent for persistent hypotension; or for low cardiac output",
+         "Watch lactate and arrhythmia"
+        ]
+       },
+       {
+        "label": "Dobutamine",
+        "cells": [
+         "Low cardiac output with persistent hypoperfusion",
+         "Can lower blood pressure; arrhythmia"
+        ]
+       },
+       {
+        "label": "Angiotensin II",
+        "cells": [
+         "Refractory vasodilatory shock",
+         "ATHOS-3: raised MAP; thromboembolic events; give VTE prophylaxis {11}"
+        ]
+       },
+       {
+        "label": "Dopamine",
+        "cells": [
+         "Not first-line",
+         "More arrhythmias than norepinephrine in SOAP II {8}"
+        ]
+       },
+       {
+        "label": "Phenylephrine",
+        "cells": [
+         "Special cases (tachyarrhythmia)",
+         "Not routine"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       8,
+       9,
+       10,
+       11
+      ]
+     }
+    },
+    {
+     "h": "Corticosteroids and adjuncts {1, 14, 15, 16, 17, 18}"
+    },
+    {
+     "table": {
+      "title": "Adjunctive drugs",
+      "label": "Drug or measure",
+      "cols": [
+       "Recommendation",
+       "Note"
+      ],
+      "rows": [
+       {
+        "label": "Hydrocortisone",
+        "cells": [
+         "Suggested if norepinephrine 0.25 mcg/kg/min or more is needed for at least 4 hours; 200 mg/day {1}",
+         "CORTICUS and ADRENAL: faster shock resolution, no clear mortality gain; APROCCHSS (with fludrocortisone): lower 90-day mortality {14, 15, 16}"
+        ]
+       },
+       {
+        "label": "Fludrocortisone",
+        "cells": [
+         "Not routine",
+         "APROCCHSS used 50 mcg daily orally with hydrocortisone {15}"
+        ]
+       },
+       {
+        "label": "Vitamin C, thiamine",
+        "cells": [
+         "Not recommended",
+         "VITAMINS: no gain; LOVIT: more death or persistent organ dysfunction with IV vitamin C {17, 18}"
+        ]
+       },
+       {
+        "label": "Sodium bicarbonate",
+        "cells": [
+         "Not for lactic acidemia with pH 7.2 or above; consider if pH 7.2 or below with AKI {1}",
+         "Incompatible with norepinephrine in the same line"
+        ]
+       },
+       {
+        "label": "Insulin",
+        "cells": [
+         "Start at glucose 180 mg/dL or above {1}",
+         "Avoid hypoglycemia; use a protocol"
+        ]
+       },
+       {
+        "label": "VTE prophylaxis",
+        "cells": [
+         "LMWH preferred over unfractionated heparin {1}",
+         "Adjust in renal failure; heparin if CrCl very low per protocol"
+        ]
+       },
+       {
+        "label": "Stress ulcer prophylaxis",
+        "cells": [
+         "For patients with risk factors for GI bleeding {1}",
+         "Stop when risk resolves"
+        ]
+       },
+       {
+        "label": "Methylene blue",
+        "cells": [
+         "Limited evidence for refractory shock",
+         "MAO inhibitor: serotonin syndrome with SSRIs; see [[selective serotonin reuptake inhibitors]]"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       14,
+       15,
+       16,
+       17,
+       18
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Start norepinephrine early through a good peripheral vein rather than waiting for a central line: delay in restoring MAP harms the patient more than the small risk of short peripheral use. Watch the site and follow the local protocol {1}."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 68-year-old in septic shock has received 30 mL/kg of balanced crystalloid. MAP is 58 mmHg on norepinephrine 0.3 mcg/kg/min. What is the best next vasopressor recommendation?",
+      "options": [
+       "Add dopamine 10 mcg/kg/min",
+       "Add vasopressin 0.03 units/min",
+       "Double norepinephrine to 0.6 mcg/kg/min",
+       "Switch to phenylephrine",
+       "Add vasopressin titrated up to 0.1 units/min"
+      ],
+      "a": 1,
+      "why": "SSC 2021 suggests adding vasopressin (fixed low dose, usually 0.03 units/min) when norepinephrine is at 0.25 to 0.5 mcg/kg/min. Dopamine causes more arrhythmia, and vasopressin is not titrated up. {1, 8, 9}",
+      "cite": [
+       1,
+       8,
+       9
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dosing",
+   "title": "Dosing and adjustments",
+   "blocks": [
+    {
+     "h": "Antimicrobial dosing principles {1, 19, 20}"
+    },
+    {
+     "ul": [
+      "**First dose:** full standard dose, no renal reduction",
+      "**Loading:** vancomycin 25 to 30 mg/kg of actual body weight in critically ill patients (consensus range 20 to 35 mg/kg) {20}",
+      "**Extended or continuous infusion** of β-lactams after the first bolus {1, 19}",
+      "**Aminoglycosides:** high-dose once daily by weight; levels per protocol",
+      "**Typical adult starting doses (normal kidney function; follow local protocol and label for the indication)**",
+      [
+       "Meropenem 1 g every 8 hours",
+       "Piperacillin-tazobactam 3.375 to 4.5 g every 6 hours",
+       "Micafungin 100 mg daily",
+       "Vancomycin: load, then AUC-guided maintenance"
+      ],
+      "**Renal function changes quickly:** recheck creatinine and urine output daily; a stable-looking creatinine in shock can hide a falling GFR",
+      "**Augmented renal clearance:** young patients with normal creatinine may need higher doses",
+      "**CRRT:** higher doses of many drugs; use local dosing tables",
+      "**Obesity:** use actual body weight for vancomycin loading; maximum dose caps per protocol"
+     ]
+    },
+    {
+     "h": "Vasoactive drug dosing"
+    },
+    {
+     "table": {
+      "title": "Vasoactive doses (label or guideline; confirm against local protocol)",
+      "label": "Drug",
+      "cols": [
+       "Dose",
+       "Note"
+      ],
+      "rows": [
+       {
+        "label": "Norepinephrine",
+        "cells": [
+         "Weight-based mcg/kg/min, titrated to MAP; the protocol sets start and maximum",
+         "Dedicated line; never bolus the line"
+        ]
+       },
+       {
+        "label": "Vasopressin",
+        "cells": [
+         "0.03 units/min fixed {1}",
+         "Do not titrate to MAP"
+        ]
+       },
+       {
+        "label": "Angiotensin II",
+        "cells": [
+         "Start 20 ng/kg/min; increase by up to 15 ng/kg/min every 5 min; maximum 80 ng/kg/min in the first 3 hours, then keep to 40 ng/kg/min or less {11}",
+         "Needs VTE prophylaxis"
+        ]
+       },
+       {
+        "label": "Dobutamine",
+        "cells": [
+         "2.5 to 20 mcg/kg/min",
+         "Arrhythmia; hypotension"
+        ]
+       },
+       {
+        "label": "Epinephrine",
+        "cells": [
+         "Weight-based infusion per protocol",
+         "Lactate may rise"
+        ]
+       },
+       {
+        "label": "Hydrocortisone",
+        "cells": [
+         "50 mg IV every 6 hours, or 200 mg/day by infusion {1, 16}",
+         "Stop by protocol when pressors are off"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       11,
+       16
+      ]
+     }
+    },
+    {
+     "h": "Infusion rate maths"
+    },
+    {
+     "ul": [
+      "**Rate (mL/h) = dose (mcg/kg/min) × weight (kg) × 60 ÷ concentration (mcg/mL)**",
+      "**Fluid bolus (mL) = mL/kg × weight**",
+      "**MAP = (systolic + 2 × diastolic) ÷ 3**"
+     ]
+    },
+    {
+     "table": {
+      "title": "Worked examples",
+      "label": "Order",
+      "cols": [
+       "Working",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Norepinephrine 0.1 mcg/kg/min, 80 kg, 4 mg in 250 mL (16 mcg/mL)",
+        "cells": [
+         "0.1 × 80 × 60 ÷ 16",
+         "30 mL/h"
+        ]
+       },
+       {
+        "label": "Vasopressin 0.03 units/min, 20 units in 100 mL (0.2 units/mL)",
+        "cells": [
+         "0.03 × 60 ÷ 0.2",
+         "9 mL/h"
+        ]
+       },
+       {
+        "label": "30 mL/kg crystalloid, 80 kg",
+        "cells": [
+         "30 × 80",
+         "2,400 mL"
+        ]
+       },
+       {
+        "label": "Blood pressure 90/50 mmHg",
+        "cells": [
+         "(90 + 2 × 50) ÷ 3",
+         "MAP 63 mmHg"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "h": "Organ function adjustments"
+    },
+    {
+     "ul": [
+      "**Acute kidney injury:** avoid nephrotoxins (aminoglycosides, vancomycin with piperacillin-tazobactam, NSAIDs, contrast) when alternatives exist",
+      "**Liver dysfunction:** adjust hepatically cleared drugs (metronidazole, ceftriaxone in severe disease, macrolides) per label",
+      "**Hypoalbuminemia:** free levels of highly bound drugs may be higher",
+      "**Hold home drugs:** antihypertensives, diuretics, metformin, SGLT2 inhibitors, NSAIDs; restart as organs recover"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "At order verification, look at units before drug names: mcg/kg/min versus mcg/min, and which weight the order uses. A norepinephrine order of 0.1 means very different mL/h for 50 kg and 120 kg."
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 90-kg patient in septic shock with AKI (creatinine 2.1 mg/dL) has an order for vancomycin 1,000 mg every 12 hours with no loading dose for suspected MRSA bacteremia. What is the best pharmacist recommendation?",
+      "options": [
+       "Accept; reduce for kidney function",
+       "Give a loading dose of 25 to 30 mg/kg actual body weight, then adjust maintenance by levels or AUC",
+       "Give 500 mg every 24 hours",
+       "Replace with gentamicin alone",
+       "Delay the first dose until creatinine improves"
+      ],
+      "a": 1,
+      "why": "Critically ill patients need a vancomycin loading dose (consensus range 20 to 35 mg/kg actual body weight) regardless of kidney function; maintenance is then guided by levels or AUC. {20}",
+      "cite": [
+       20
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "Monitoring",
+   "blocks": [
+    {
+     "ul": [
+      "**Hemodynamics:** MAP, heart rate, arterial line, capillary refill, urine output {1}",
+      "**Lactate** every 2 to 6 hours until falling {1}",
+      "**Pressor requirement:** dose trend and units",
+      "**Kidney:** creatinine, urine output, potassium; dose review daily",
+      "**Liver, platelets, bilirubin:** SOFA components",
+      "**Antimicrobial levels:** vancomycin AUC or troughs per protocol; aminoglycoside levels {20}",
+      "**Glucose:** every 1 to 2 hours on insulin infusion",
+      "**Infusion site:** peripheral vasopressors, hourly checks",
+      "**Cultures and procalcitonin:** daily review for de-escalation {1}",
+      "**QTc and drug interactions** when adding macrolides, azoles or antiemetics"
+     ]
+    },
+    {
+     "h": "SOFA score"
+    },
+    {
+     "calc": {
+      "title": "SOFA score (baseline assumed 0)",
+      "cite": [
+       2
+      ],
+      "items": [
+       {
+        "t": "Respiration: PaO2/FiO2 (mmHg)",
+        "opts": [
+         [
+          "400 or more",
+          0
+         ],
+         [
+          "Below 400",
+          1
+         ],
+         [
+          "Below 300",
+          2
+         ],
+         [
+          "Below 200 with respiratory support",
+          3
+         ],
+         [
+          "Below 100 with respiratory support",
+          4
+         ]
+        ]
+       },
+       {
+        "t": "Coagulation: platelets (x10^3/microL)",
+        "opts": [
+         [
+          "150 or more",
+          0
+         ],
+         [
+          "Below 150",
+          1
+         ],
+         [
+          "Below 100",
+          2
+         ],
+         [
+          "Below 50",
+          3
+         ],
+         [
+          "Below 20",
+          4
+         ]
+        ]
+       },
+       {
+        "t": "Liver: bilirubin (mg/dL)",
+        "opts": [
+         [
+          "Below 1.2",
+          0
+         ],
+         [
+          "1.2 to 1.9",
+          1
+         ],
+         [
+          "2.0 to 5.9",
+          2
+         ],
+         [
+          "6.0 to 11.9",
+          3
+         ],
+         [
+          "12.0 or more",
+          4
+         ]
+        ]
+       },
+       {
+        "t": "Cardiovascular",
+        "opts": [
+         [
+          "MAP 70 mmHg or more",
+          0
+         ],
+         [
+          "MAP below 70",
+          1
+         ],
+         [
+          "Dopamine 5 or less, or any dobutamine",
+          2
+         ],
+         [
+          "Dopamine above 5, epinephrine 0.1 or less, or norepinephrine 0.1 or less (mcg/kg/min)",
+          3
+         ],
+         [
+          "Dopamine above 15, epinephrine above 0.1, or norepinephrine above 0.1 (mcg/kg/min)",
+          4
+         ]
+        ]
+       },
+       {
+        "t": "Central nervous system: Glasgow Coma Scale",
+        "opts": [
+         [
+          "15",
+          0
+         ],
+         [
+          "13 to 14",
+          1
+         ],
+         [
+          "10 to 12",
+          2
+         ],
+         [
+          "6 to 9",
+          3
+         ],
+         [
+          "Below 6",
+          4
+         ]
+        ]
+       },
+       {
+        "t": "Renal: creatinine (mg/dL) or urine output",
+        "opts": [
+         [
+          "Below 1.2",
+          0
+         ],
+         [
+          "1.2 to 1.9",
+          1
+         ],
+         [
+          "2.0 to 3.4",
+          2
+         ],
+         [
+          "3.5 to 4.9, or urine below 500 mL/day",
+          3
+         ],
+         [
+          "5.0 or more, or urine below 200 mL/day",
+          4
+         ]
+        ]
+       }
+      ],
+      "bands": [
+       {
+        "max": 1,
+        "t": "Little organ dysfunction",
+        "d": "Reassess if the condition changes."
+       },
+       {
+        "min": 2,
+        "max": 5,
+        "t": "Organ dysfunction",
+        "d": "With infection, a rise of 2 or more points from baseline fits sepsis."
+       },
+       {
+        "min": 6,
+        "max": 9,
+        "t": "Significant multi-organ dysfunction",
+        "d": "ICU-level care; review drug doses for each failing organ."
+       },
+       {
+        "min": 10,
+        "t": "Severe multi-organ dysfunction",
+        "d": "Critical illness; involve the ICU consultant and review goals of care."
+       }
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A rising pressor dose with a falling lactate is a patient on the right path. A flat pressor dose with a rising lactate is a call to look for undrained source, missed antimicrobial coverage or low cardiac output."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "counselling",
+   "title": "Communication, handover and discharge",
+   "blocks": [
+    {
+     "ul": [
+      "**Family**",
+      [
+       "Explain that antimicrobials and pressors are life-saving and are changed often",
+       "Explain that many routine drugs are paused and will be restarted"
+      ],
+      "**Handover**",
+      [
+       "Dose, units, weight used and concentration for each infusion",
+       "Antimicrobial start times, planned stop or review date, culture results",
+       "Drugs held and why"
+      ],
+      "**Medication reconciliation at discharge**",
+      [
+       "Restart held drugs only if organ function allows",
+       "Review antimicrobial end date and monitoring",
+       "Check for new drug interactions",
+       "Antibiotic allergy updates in the record"
+      ],
+      "**After sepsis**",
+      [
+       "Post-sepsis fatigue, sleep and memory problems are common",
+       "Early follow-up with the primary care team",
+       "Vaccination review per local schedule"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special populations",
+   "blocks": [
+    {
+     "ul": [
+      "**Pregnancy and postpartum**",
+      [
+       "Norepinephrine is used for hypotension; see [[sepsis in pregnancy and postpartum]]",
+       "Choose antimicrobials with maternal and fetal safety in mind, but do not delay effective treatment"
+      ],
+      "**Children**",
+      [
+       "Weight-based doses and different first-line pressors; see [[pediatric sepsis]]"
+      ],
+      "**Older adults**",
+      [
+       "Reduced reserve; higher risk of AKI and delirium",
+       "Review anticholinergic and sedative drugs"
+      ],
+      "**Chronic kidney disease and dialysis**",
+      [
+       "Full first dose, then adjust by residual function and dialysis schedule",
+       "Dose after dialysis for dialyzable drugs"
+      ],
+      "**Chronic steroid users**",
+      [
+       "Already adrenally suppressed; hydrocortisone for shock covers stress needs"
+      ],
+      "**Obesity**",
+      [
+       "Actual body weight for loading doses of vancomycin; check maximum caps"
+      ],
+      "**Immunocompromised and neutropenic**",
+      [
+       "Broader empirical antibiotic and antifungal cover; follow febrile neutropenia protocols"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "MAP below 65 mmHg despite fluids",
+      "Lactate 4 mmol/L or more",
+      "New confusion, mottled skin, urine below 0.5 mL/kg/h",
+      "Rising pressor dose or new second pressor",
+      "Rash with hypotension after a new drug (anaphylaxis)",
+      "Missed or delayed antimicrobial dose"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "Airway, breathing and large-bore access; oxygen",
+      "Blood cultures, lactate, creatinine, blood count, glucose, gas",
+      "Start antimicrobials (within 1 hour) and balanced crystalloid",
+      "Call the ICU team early",
+      "Identify the likely source and plan source control"
+     ]
+    },
+    {
+     "h": "Escalation for refractory shock"
+    },
+    {
+     "flow": {
+      "title": "Persistent hypotension on norepinephrine plus vasopressin",
+      "cite": [
+       1,
+       11,
+       15
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Persistent hypotension",
+        "items": [
+         "Norepinephrine and vasopressin running"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Look for fixable causes",
+        "items": [
+         "Undrained source, wrong antimicrobial",
+         "Tamponade, pneumothorax, bleeding",
+         "Acidosis, low calcium"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Low cardiac output on echo?"
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Add inotrope",
+        "items": [
+         "Dobutamine 2.5 to 20 mcg/kg/min",
+         "Or epinephrine per protocol"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Vasodilatory",
+        "items": [
+         "Hydrocortisone 200 mg/day",
+         "Angiotensin II per protocol",
+         "Epinephrine"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "warn",
+        "t": "ICU consultant and goals of care",
+        "items": [
+         "Renal replacement if indicated",
+         "Bicarbonate if pH 7.2 or below with AKI"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Peripheral vasopressor extravasation"
+    },
+    {
+     "ul": [
+      "Stop the infusion and keep the cannula in place",
+      "Aspirate the drug from the cannula",
+      "Elevate the limb",
+      "Infiltrate phentolamine around the site per local protocol (commonly 5 to 10 mg in about 10 mL saline)",
+      "Review pressor access and plan a central line",
+      "Document and report"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Antimicrobial given late because the drug was not stocked in the ED or ward",
+      "Dose reduced for renal function on the first dose",
+      "Penicillin allergy label blocks the best drug without a history",
+      "Norepinephrine and sodium bicarbonate run in the same lumen",
+      "Dopamine ordered by habit",
+      "Vasopressin titrated up to MAP instead of fixed",
+      "Home antihypertensive and diuretic still on the chart",
+      "Pump set for mcg/min when the order is mcg/kg/min",
+      "Sedatives that drop the blood pressure without review"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "In septic shock the time to the first effective antibiotic is the pharmacist's key metric. Prepare the antibiotic before the culture result, release a first-dose stock, and ask the nurse to start it within the hour {1, 3, 4}."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient has been on norepinephrine at 0.3 mcg/kg/min for 5 hours plus vasopressin 0.03 units/min, and MAP is still 60 mmHg. What is the best additional drug recommendation?",
+      "options": [
+       "Hydrocortisone 50 mg IV every 6 hours",
+       "Dopamine 5 mcg/kg/min",
+       "High-dose IV vitamin C",
+       "Prednisone 60 mg orally",
+       "Stop vasopressin"
+      ],
+      "a": 0,
+      "why": "SSC 2021 suggests IV hydrocortisone 200 mg/day for ongoing vasopressor requirement (norepinephrine 0.25 mcg/kg/min or more for at least 4 hours). Vitamin C is not recommended, and dopamine is not first-line. {1, 16, 18}",
+      "cite": [
+       1,
+       16,
+       18
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key trials, guideline recommendations and controversies",
+   "blocks": [
+    {
+     "h": "Key trials"
+    },
+    {
+     "table": {
+      "title": "Landmark trials",
+      "label": "Trial",
+      "cols": [
+       "Finding",
+       "Meaning"
+      ],
+      "rows": [
+       {
+        "label": "Kumar 2006",
+        "cells": [
+         "Survival fell with each hour of delay before effective antimicrobials {3}",
+         "Basis for the 1-hour target"
+        ]
+       },
+       {
+        "label": "Seymour 2017 (New York mandate)",
+        "cells": [
+         "Longer time to bundle completion was linked with higher mortality {4}",
+         "Speed matters"
+        ]
+       },
+       {
+        "label": "SMART 2018",
+        "cells": [
+         "Balanced crystalloid reduced major adverse kidney events versus saline {5}",
+         "Prefer balanced fluid"
+        ]
+       },
+       {
+        "label": "CHEST 2012",
+        "cells": [
+         "Starch gave more renal replacement and no mortality benefit {6}",
+         "Avoid starches"
+        ]
+       },
+       {
+        "label": "ALBIOS 2014",
+        "cells": [
+         "Albumin added to crystalloid did not lower 28-day mortality overall {7}",
+         "Albumin after large volumes"
+        ]
+       },
+       {
+        "label": "SOAP II 2010",
+        "cells": [
+         "Dopamine caused more arrhythmia; mortality was not different overall {8}",
+         "Norepinephrine first"
+        ]
+       },
+       {
+        "label": "VASST 2008 and VANISH 2016",
+        "cells": [
+         "Vasopressin did not change overall mortality or kidney failure-free days {9, 10}",
+         "Catecholamine-sparing add-on"
+        ]
+       },
+       {
+        "label": "ATHOS-3 2017",
+        "cells": [
+         "Angiotensin II raised blood pressure in vasodilatory shock {11}",
+         "Option in refractory shock"
+        ]
+       },
+       {
+        "label": "SEPSISPAM 2014 and 65 trial 2020",
+        "cells": [
+         "Higher MAP target gave no mortality benefit and more atrial fibrillation {12}; permissive hypotension was safe in older adults {13}",
+         "MAP 65 is a reasonable starting target"
+        ]
+       },
+       {
+        "label": "CORTICUS, ADRENAL, APROCCHSS",
+        "cells": [
+         "Hydrocortisone speeds shock reversal; mortality benefit seen in APROCCHSS with fludrocortisone {14, 15, 16}",
+         "Hydrocortisone for persistent pressor need"
+        ]
+       },
+       {
+        "label": "VITAMINS 2020 and LOVIT 2022",
+        "cells": [
+         "No benefit from vitamin C-based regimens; vitamin C was linked with worse outcomes in LOVIT {17, 18}",
+         "Do not use routinely"
+        ]
+       },
+       {
+        "label": "BLING III 2024",
+        "cells": [
+         "Continuous β-lactam infusion lowered 90-day mortality versus intermittent {19}",
+         "Extended infusion after the first bolus"
+        ]
+       }
+      ],
+      "cite": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19
+      ]
+     }
+    },
+    {
+     "h": "Guideline recommendations (Surviving Sepsis Campaign 2021) {1}"
+    },
+    {
+     "table": {
+      "title": "Selected recommendations",
+      "label": "Topic",
+      "cols": [
+       "Recommendation",
+       "Strength"
+      ],
+      "rows": [
+       {
+        "label": "Antimicrobials within 1 hour in septic shock",
+        "cells": [
+         "Give immediately",
+         "Strong"
+        ]
+       },
+       {
+        "label": "Initial MAP target of 65 mmHg",
+        "cells": [
+         "Target MAP 65",
+         "Strong"
+        ]
+       },
+       {
+        "label": "Norepinephrine as first-line",
+        "cells": [
+         "Use over other pressors",
+         "Strong"
+        ]
+       },
+       {
+        "label": "Add vasopressin instead of escalating norepinephrine",
+        "cells": [
+         "Add at norepinephrine 0.25 to 0.5 mcg/kg/min",
+         "Weak"
+        ]
+       },
+       {
+        "label": "Corticosteroids",
+        "cells": [
+         "Hydrocortisone 200 mg/day for ongoing pressor need",
+         "Weak"
+        ]
+       },
+       {
+        "label": "Balanced crystalloids",
+        "cells": [
+         "Over saline",
+         "Weak"
+        ]
+       },
+       {
+        "label": "Start pressors peripherally",
+        "cells": [
+         "Rather than delay for central access",
+         "Weak"
+        ]
+       },
+       {
+        "label": "Insulin for hyperglycemia",
+        "cells": [
+         "Start at 180 mg/dL or above",
+         "Strong"
+        ]
+       },
+       {
+        "label": "LMWH over unfractionated heparin for VTE prophylaxis",
+        "cells": [
+         "Use LMWH",
+         "Strong"
+        ]
+       },
+       {
+        "label": "Starches and gelatin",
+        "cells": [
+         "Against",
+         "Strong or weak by product"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Fluid volume:** 30 mL/kg is a weak recommendation; earlier pressors and dynamic assessment are debated {1}",
+      "**Vasopressor timing:** earlier norepinephrine is common; trials of early pressors are limited",
+      "**Hydrocortisone with fludrocortisone:** only one large trial showed mortality benefit {15}",
+      "**Vitamin C regimens:** large trials found no benefit and possible harm {17, 18}",
+      "**Balanced fluids:** benefit is mainly on kidney outcomes {5}",
+      "**Two gram-negative agents:** weak evidence; stewardship cost {1}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Exam favorites: first-line pressor is norepinephrine; vasopressin is added fixed at 0.03 units/min; dopamine causes more arrhythmia; balanced crystalloid over saline; starches are harmful; hydrocortisone 200 mg/day for persistent pressor need; first antimicrobial dose is never reduced for kidney function {1, 6, 8, 9}."
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "For consultant debate, SSC 2021 recommendations are mostly weak with low-quality evidence. Cite SOAP II, VASST and ADRENAL or APROCCHSS when explaining pressor and steroid choices {1, 8, 9, 15, 16}."
+     },
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Septic shock definition",
+        "Pressors for MAP 65 or more plus lactate above 2 after fluids"
+       ],
+       [
+        "Antimicrobial timing in septic shock",
+        "Within 1 hour"
+       ],
+       [
+        "First dose of antibiotic in AKI",
+        "Full standard dose"
+       ],
+       [
+        "Initial fluid",
+        "Balanced crystalloid, at least 30 mL/kg in 3 hours"
+       ],
+       [
+        "First-line vasopressor",
+        "Norepinephrine, MAP target 65"
+       ],
+       [
+        "Second vasopressor",
+        "Vasopressin 0.03 units/min fixed"
+       ],
+       [
+        "Pressor need persists",
+        "Hydrocortisone 50 mg IV every 6 hours"
+       ],
+       [
+        "Dopamine",
+        "More arrhythmias; not first-line"
+       ],
+       [
+        "Vitamin C in sepsis",
+        "Not recommended"
+       ],
+       [
+        "Starches or gelatin",
+        "Not recommended"
+       ],
+       [
+        "Vancomycin in septic shock",
+        "Load 25 to 30 mg/kg actual body weight"
+       ],
+       [
+        "Beta-lactam after first dose",
+        "Extended or continuous infusion"
+       ],
+       [
+        "VTE prophylaxis",
+        "LMWH over unfractionated heparin"
+       ],
+       [
+        "Norepinephrine with sodium bicarbonate",
+        "Do not co-infuse in one lumen"
+       ],
+       [
+        "Extravasation of a pressor",
+        "Stop, aspirate, phentolamine per protocol"
+       ],
+       [
+        "Patient on SSRI needing methylene blue",
+        "Risk of serotonin syndrome"
+       ]
+      ],
+      "cite": [
+       1,
+       8,
+       9,
+       16,
+       18,
+       20
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**Pharmacotherapy order**",
+      [
+       "Cultures, antimicrobials, fluids, norepinephrine, vasopressin, hydrocortisone {1}"
+      ],
+      "**Dose rules**",
+      [
+       "Vasopressin 0.03 units/min",
+       "Hydrocortisone 200 mg/day",
+       "Angiotensin II 20 ng/kg/min start {11}",
+       "Vancomycin load 25 to 30 mg/kg {20}"
+      ],
+      "**Do not**",
+      [
+       "Reduce the first antibiotic dose",
+       "Use dopamine first {8}",
+       "Use starches {6}",
+       "Use vitamin C routinely {18}"
+      ],
+      "**Monitoring**",
+      [
+       "MAP, lactate, SOFA, kidney function, glucose"
+      ]
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A pharmacist reviews an ICU order set for septic shock. Which item should be queried?",
+      "options": [
+       "Norepinephrine as first-line pressor",
+       "Balanced crystalloid bolus",
+       "Hydroxyethyl starch 6% for volume expansion",
+       "Vasopressin 0.03 units/min added at high norepinephrine dose",
+       "LMWH prophylaxis"
+      ],
+      "a": 2,
+      "why": "Starches increase the need for renal replacement without a mortality benefit and are not recommended in sepsis. The other items match SSC 2021 recommendations. {1, 6}",
+      "cite": [
+       1,
+       6
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Evans L, Rhodes A, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021. *Crit Care Med*. 2021;49(11):e1063-e1143.",
+   "doi": "10.1097/CCM.0000000000005337",
+   "title": "Surviving Sepsis Campaign 2021",
+   "source": "Crit Care Med · 2021"
+  },
+  {
+   "text": "Singer M, Deutschman CS, Seymour CW, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). *JAMA*. 2016;315(8):801-810.",
+   "doi": "10.1001/jama.2016.0287",
+   "title": "Sepsis-3 definitions",
+   "source": "JAMA · 2016"
+  },
+  {
+   "text": "Kumar A, Roberts D, Wood KE, et al. Duration of hypotension before initiation of effective antimicrobial therapy is the critical determinant of survival in human septic shock. *Crit Care Med*. 2006;34(6):1589-1596.",
+   "doi": "10.1097/01.CCM.0000217961.75225.E9",
+   "title": "Antimicrobial delay and survival",
+   "source": "Crit Care Med · 2006"
+  },
+  {
+   "text": "Seymour CW, Gesten F, Prescott HC, et al. Time to treatment and mortality during mandated emergency care for sepsis. *N Engl J Med*. 2017;376(23):2235-2244.",
+   "doi": "10.1056/NEJMoa1703058",
+   "title": "Time to treatment in sepsis",
+   "source": "N Engl J Med · 2017"
+  },
+  {
+   "text": "Semler MW, Self WH, Wanderer JP, et al. Balanced crystalloids versus saline in critically ill adults. *N Engl J Med*. 2018;378(9):829-839.",
+   "doi": "10.1056/NEJMoa1711584",
+   "title": "SMART",
+   "source": "N Engl J Med · 2018"
+  },
+  {
+   "text": "Myburgh JA, Finfer S, Bellomo R, et al. Hydroxyethyl starch or saline for fluid resuscitation in intensive care. *N Engl J Med*. 2012;367(20):1901-1911.",
+   "doi": "10.1056/NEJMoa1209759",
+   "title": "CHEST starch trial",
+   "source": "N Engl J Med · 2012"
+  },
+  {
+   "text": "Caironi P, Tognoni G, Masson S, et al. Albumin replacement in patients with severe sepsis or septic shock. *N Engl J Med*. 2014;370(15):1412-1421.",
+   "doi": "10.1056/NEJMoa1305727",
+   "title": "ALBIOS",
+   "source": "N Engl J Med · 2014"
+  },
+  {
+   "text": "De Backer D, Biston P, Devriendt J, et al. Comparison of dopamine and norepinephrine in the treatment of shock. *N Engl J Med*. 2010;362(9):779-789.",
+   "doi": "10.1056/NEJMoa0907118",
+   "title": "SOAP II",
+   "source": "N Engl J Med · 2010"
+  },
+  {
+   "text": "Russell JA, Walley KR, Singer J, et al. Vasopressin versus norepinephrine infusion in patients with septic shock. *N Engl J Med*. 2008;358(9):877-887.",
+   "doi": "10.1056/NEJMoa067373",
+   "title": "VASST",
+   "source": "N Engl J Med · 2008"
+  },
+  {
+   "text": "Gordon AC, Mason AJ, Thirunavukkarasu N, et al. Effect of early vasopressin vs norepinephrine on kidney failure in patients with septic shock: the VANISH randomized clinical trial. *JAMA*. 2016;316(5):509-518.",
+   "doi": "10.1001/jama.2016.10485",
+   "title": "VANISH",
+   "source": "JAMA · 2016"
+  },
+  {
+   "text": "Khanna A, English SW, Wang XS, et al. Angiotensin II for the treatment of vasodilatory shock. *N Engl J Med*. 2017;377(5):419-430.",
+   "doi": "10.1056/NEJMoa1704154",
+   "title": "ATHOS-3",
+   "source": "N Engl J Med · 2017"
+  },
+  {
+   "text": "Asfar P, Meziani F, Hamel JF, et al. High versus low blood-pressure target in patients with septic shock. *N Engl J Med*. 2014;370(17):1583-1593.",
+   "doi": "10.1056/NEJMoa1312173",
+   "title": "SEPSISPAM",
+   "source": "N Engl J Med · 2014"
+  },
+  {
+   "text": "Lamontagne F, Richards-Belle A, Thomas K, et al. Effect of reduced exposure to vasopressors on 90-day mortality in older critically ill patients with vasodilatory hypotension: a randomized clinical trial. *JAMA*. 2020;323(10):938-949.",
+   "doi": "10.1001/jama.2020.0930",
+   "title": "65 trial",
+   "source": "JAMA · 2020"
+  },
+  {
+   "text": "Sprung CL, Annane D, Keh D, et al. Hydrocortisone therapy for patients with septic shock. *N Engl J Med*. 2008;358(2):111-124.",
+   "doi": "10.1056/NEJMoa071366",
+   "title": "CORTICUS",
+   "source": "N Engl J Med · 2008"
+  },
+  {
+   "text": "Annane D, Renault A, Brun-Buisson C, et al. Hydrocortisone plus fludrocortisone for adults with septic shock. *N Engl J Med*. 2018;378(9):809-818.",
+   "doi": "10.1056/NEJMoa1705716",
+   "title": "APROCCHSS",
+   "source": "N Engl J Med · 2018"
+  },
+  {
+   "text": "Venkatesh B, Finfer S, Cohen J, et al. Adjunctive glucocorticoid therapy in patients with septic shock. *N Engl J Med*. 2018;378(9):797-808.",
+   "doi": "10.1056/NEJMoa1705835",
+   "title": "ADRENAL",
+   "source": "N Engl J Med · 2018"
+  },
+  {
+   "text": "Fujii T, Luethi N, Young PJ, et al. Effect of vitamin C, hydrocortisone, and thiamine vs hydrocortisone alone on time alive and free of vasopressor support among patients with septic shock: the VITAMINS randomized clinical trial. *JAMA*. 2020;323(5):423-431.",
+   "doi": "10.1001/jama.2019.22176",
+   "title": "VITAMINS",
+   "source": "JAMA · 2020"
+  },
+  {
+   "text": "Lamontagne F, Masse MH, Menard J, et al. Intravenous vitamin C in adults with sepsis in the intensive care unit. *N Engl J Med*. 2022;386(25):2387-2398.",
+   "doi": "10.1056/NEJMoa2200644",
+   "title": "LOVIT",
+   "source": "N Engl J Med · 2022"
+  },
+  {
+   "text": "Dulhunty JM, Brett SJ, De Waele JJ, et al. Continuous vs intermittent β-lactam antibiotic infusions in critically ill patients with sepsis: the BLING III randomized clinical trial. *JAMA*. 2024;332(8):629-637.",
+   "doi": "10.1001/jama.2024.9779",
+   "title": "BLING III",
+   "source": "JAMA · 2024"
+  },
+  {
+   "text": "Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious methicillin-resistant Staphylococcus aureus infections: a revised consensus guideline and review by the American Society of Health-System Pharmacists, the Infectious Diseases Society of America, the Pediatric Infectious Diseases Society, and the Society of Infectious Diseases Pharmacists. *Am J Health Syst Pharm*. 2020;77(11):835-864.",
+   "doi": "10.1093/ajhp/zxaa036",
+   "title": "Vancomycin monitoring consensus 2020",
+   "source": "Am J Health Syst Pharm · 2020"
+  }
+ ],
+ "glossary": {
+  "septic shock": [
+   "Septic shock",
+   "Sepsis with vasopressor need and lactate above 2 mmol/L despite fluids.",
+   "Internal medicine › Cardiology and angiology"
+  ],
+  "vasopressors in shock": [
+   "Vasopressors in shock",
+   "Drug page on choosing and dosing vasopressors.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ],
+  "sepsis in pregnancy and postpartum": [
+   "Sepsis in pregnancy and postpartum",
+   "Maternal sepsis and its management.",
+   "Obstetrics and gynecology › Pregnancy"
+  ],
+  "pediatric sepsis": [
+   "Pediatric sepsis",
+   "Sepsis in children with age-specific criteria and doses.",
+   "Pediatrics › Infectious diseases"
+  ],
+  "selective serotonin reuptake inhibitors": [
+   "Selective serotonin reuptake inhibitors",
+   "SSRI drug page; methylene blue and linezolid can cause serotonin syndrome with them.",
+   "Pharmacy › Psychiatric pharmacotherapy"
+  ],
+  "map": [
+   "Mean arterial pressure",
+   "(Systolic + 2 × diastolic) ÷ 3; the perfusion pressure target in shock.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ],
+  "lactate": [
+   "Lactate",
+   "Marker of tissue hypoperfusion; above 2 mmol/L in septic shock criteria.",
+   "Internal medicine › Nephrology"
+  ],
+  "sofa score": [
+   "SOFA score",
+   "Sequential Organ Failure Assessment score across 6 organ systems.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ],
+  "qsofa": [
+   "qSOFA",
+   "Three-item bedside prompt for risk of poor outcome in suspected infection.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ],
+  "surviving sepsis campaign": [
+   "Surviving Sepsis Campaign",
+   "International sepsis guideline; latest full update 2021.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ],
+  "balanced crystalloid": [
+   "Balanced crystalloid",
+   "Fluid such as lactated Ringer's or Plasma-Lyte with lower chloride than saline.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ],
+  "augmented renal clearance": [
+   "Augmented renal clearance",
+   "Increased kidney drug clearance in some critically ill patients; risks underdosing.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ],
+  "crrt": [
+   "Continuous renal replacement therapy",
+   "Continuous dialysis in the ICU; removes many drugs.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ],
+  "loading dose": [
+   "Loading dose",
+   "Large first dose that fills the volume of distribution.",
+   "Pharmacy › Pharmacokinetics"
+  ],
+  "extended infusion": [
+   "Extended or continuous infusion",
+   "Giving a β-lactam over hours to keep concentrations above the MIC.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ],
+  "norepinephrine": [
+   "Norepinephrine",
+   "First-line vasopressor for septic shock.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ],
+  "vasopressin": [
+   "Vasopressin",
+   "Second-line vasopressor given at a fixed low dose.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ],
+  "angiotensin ii": [
+   "Angiotensin II",
+   "Vasopressor for refractory vasodilatory shock.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ],
+  "extravasation": [
+   "Extravasation",
+   "Leak of a vesicant or vasoconstrictor into tissue; treat per protocol.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ],
+  "procalcitonin": [
+   "Procalcitonin",
+   "Biomarker that can support stopping antibiotics.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ],
+  "stress ulcer prophylaxis": [
+   "Stress ulcer prophylaxis",
+   "Acid suppression for ICU patients at risk of GI bleeding.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

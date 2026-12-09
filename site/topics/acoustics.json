@@ -1,0 +1,1533 @@
+{
+ "title": "Acoustics",
+ "category": [
+  "Physics",
+  "General physics"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Acoustics is the physics of sound: pressure waves that travel through air, fluid and tissue. In medicine it covers hearing, the stethoscope and percussion, and ultrasound imaging with Doppler."
+    },
+    {
+     "p": "A wave is described by its frequency, wavelength, speed and intensity. Speed depends on the medium (about 1540 m/s in soft tissue), and where two media differ in acoustic impedance, some of the wave is reflected. Reflection is how ultrasound makes images, and mismatch is why the middle ear needs a lever system. {1, 7}"
+    },
+    {
+     "p": "Hearing loss is either conductive (outer or middle ear) or sensorineural (cochlea or nerve). Tuning forks and audiometry separate the two. Sudden sensorineural loss is an emergency that needs steroids early. {9, 10}"
+    },
+    {
+     "p": "Ultrasound sends high-frequency pulses and times the echoes. Higher frequency gives sharper images but less depth. Doppler uses the frequency shift from moving blood to measure velocity and, through the Bernoulli equation, pressure gradients across valves. {1, 5, 6}"
+    },
+    {
+     "mindmap": {
+      "root": "Acoustics",
+      "nodes": [
+       {
+        "t": "Sound waves",
+        "s": "waves",
+        "c": [
+         "Frequency, wavelength, speed",
+         "Intensity and decibels"
+        ]
+       },
+       {
+        "t": "Sound in tissue",
+        "s": "tissue",
+        "c": [
+         "Impedance and reflection",
+         "Attenuation"
+        ]
+       },
+       {
+        "t": "Hearing",
+        "s": "hearing",
+        "c": [
+         "Middle ear lever",
+         "Cochlea and tonotopy",
+         "Tuning fork tests"
+        ]
+       },
+       {
+        "t": "Hearing loss",
+        "s": "hearingloss",
+        "c": [
+         "Conductive vs sensorineural",
+         "Noise and ototoxicity"
+        ]
+       },
+       {
+        "t": "Auscultation",
+        "s": "auscultation",
+        "c": [
+         "Stethoscope physics",
+         "Murmurs and turbulence"
+        ]
+       },
+       {
+        "t": "Ultrasound",
+        "s": "ultrasound",
+        "c": [
+         "Pulse-echo imaging",
+         "Doppler",
+         "Artifacts and safety"
+        ]
+       },
+       {
+        "t": "Clinical use",
+        "s": "clinical",
+        "c": [
+         "Echo gradients",
+         "Lung ultrasound",
+         "Focused ultrasound"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "Sudden hearing loss",
+         "Bedside ultrasound"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Sound:** a longitudinal pressure wave in an elastic medium; it cannot travel through a vacuum",
+      "**Frequency (f):** cycles per second, in hertz (Hz)",
+      "**Wavelength (λ):** distance between two wave peaks",
+      "**Speed (c):** c = f × λ",
+      "**Intensity:** power per area (W/m²), proportional to pressure amplitude squared",
+      "**Decibel (dB):** 10 × log10 of an intensity ratio (20 × log10 for a pressure ratio)",
+      [
+       "+3 dB doubles intensity",
+       "+6 dB doubles pressure",
+       "+10 dB is 10-fold intensity"
+      ],
+      "**Sound pressure level (dB SPL):** referenced to 20 micropascals",
+      "**Hearing level (dB HL):** referenced to normal thresholds; used on audiograms",
+      "**Infrasound:** below 20 Hz; **ultrasound:** above 20 kHz",
+      "**Acoustic impedance (Z):** density × speed of sound; resistance of a medium to sound",
+      "**Attenuation:** loss of intensity from absorption, scattering and reflection",
+      "See [[mathematics]] for logarithms"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "waves",
+   "title": "Sound waves",
+   "blocks": [
+    {
+     "h": "Speed in different media {1}"
+    },
+    {
+     "table": {
+      "title": "Approximate speed of sound",
+      "cols": [
+       "Speed (m/s)"
+      ],
+      "rows": [
+       {
+        "label": "Air",
+        "cells": [
+         "about 340"
+        ]
+       },
+       {
+        "label": "Fat",
+        "cells": [
+         "about 1450"
+        ]
+       },
+       {
+        "label": "Soft tissue (assumed by scanners)",
+        "cells": [
+         "1540"
+        ]
+       },
+       {
+        "label": "Muscle",
+        "cells": [
+         "about 1580"
+        ]
+       },
+       {
+        "label": "Bone",
+        "cells": [
+         "about 3000 to 4000"
+        ]
+       }
+      ],
+      "label": "Medium"
+     }
+    },
+    {
+     "ul": [
+      "**Speed depends on stiffness and density of the medium, not on frequency**",
+      "**Wavelength shrinks as frequency rises:** λ = c / f",
+      [
+       "5 MHz in soft tissue: λ ≈ 0.3 mm"
+      ]
+     ]
+    },
+    {
+     "h": "Loudness and the decibel scale"
+    },
+    {
+     "ul": [
+      "**Typical levels (approximate)**",
+      [
+       "Whisper about 30 dB",
+       "Conversation about 60 dB",
+       "City traffic about 80 dB",
+       "Power tools and loud music about 100 dB",
+       "Pain threshold about 120 dB"
+      ],
+      "**The ear spans a million-fold pressure range**, so a log scale is used (see [[mathematics]])"
+     ]
+    },
+    {
+     "h": "Resonance and standing waves"
+    },
+    {
+     "ul": [
+      "**Resonance:** an object vibrates strongly at its natural frequency",
+      "**Ear canal:** resonates near 3 kHz and boosts sound at 2 to 4 kHz",
+      "**Percussion note** depends on what resonates (air, fluid or solid)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tissue",
+   "title": "Sound in tissue",
+   "blocks": [
+    {
+     "ul": [
+      "**Reflection at an interface** depends on the impedance mismatch",
+      [
+       "Reflected fraction = ((Z2 − Z1) / (Z2 + Z1))²",
+       "Soft tissue to soft tissue: well under 1%",
+       "Soft tissue to bone: about 40%",
+       "Soft tissue to air: about 99.9%"
+      ],
+      "**Consequences**",
+      [
+       "Gel removes air between probe and skin",
+       "Gas (bowel, lung) and bone block deeper imaging",
+       "Fluid-filled structures transmit sound well"
+      ],
+      "**Scattering:** by structures smaller than a wavelength (red cells, parenchyma); gives echo texture",
+      "**Attenuation in soft tissue:** about 0.5 dB per cm per MHz",
+      [
+       "Higher frequency attenuates faster",
+       "Time-gain compensation boosts deep echoes"
+      ],
+      "**Refraction** bends the beam at interfaces of different speed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hearing",
+   "title": "How we hear",
+   "blocks": [
+    {
+     "h": "Outer and middle ear {7}"
+    },
+    {
+     "ul": [
+      "**Pinna and canal** collect sound and amplify 2 to 4 kHz",
+      "**Tympanic membrane** vibrates with the sound pressure",
+      "**Ossicles** (malleus, incus, stapes) transmit the vibration to the oval window",
+      "**Impedance matching:** air to cochlear fluid would reflect nearly all energy",
+      [
+       "Large drum area against small oval window concentrates pressure",
+       "Ossicular lever adds a little more",
+       "Together about 25 to 30 dB of gain"
+      ],
+      "**Eustachian tube** equalises middle ear pressure",
+      "**Stapedius reflex** stiffens the chain in loud sound"
+     ]
+    },
+    {
+     "h": "Cochlea"
+    },
+    {
+     "ul": [
+      "**Basilar membrane:** stiff and narrow at the base (high frequencies), wide and floppy at the apex (low frequencies)",
+      "**Tonotopy:** each place on the membrane responds best to one frequency",
+      "**Outer hair cells** amplify and sharpen tuning (prestin motor); they are lost first in noise and aging",
+      "**Inner hair cells** pass the signal to the auditory nerve",
+      "**Noise damage** appears first as a notch at about 4 kHz",
+      "**Speech vowels** are low frequency; consonants (s, f, th) are high frequency and carry clarity"
+     ]
+    },
+    {
+     "h": "Bedside tests {9}"
+    },
+    {
+     "flow": {
+      "title": "Tuning fork tests (512 Hz)",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Hearing loss",
+        "k": "start",
+        "items": [
+         "Check otoscopy first"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Rinne in the worse ear",
+        "k": "test",
+        "items": [
+         "Fork on mastoid then by ear"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "t": "Bone louder than air",
+        "k": "q",
+        "items": [
+         "Rinne negative"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "t": "Air louder than bone",
+        "k": "q",
+        "items": [
+         "Rinne positive"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "t": "Conductive loss",
+        "k": "dx",
+        "items": [
+         "Weber: toward worse ear"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "t": "Sensorineural loss",
+        "k": "dx",
+        "items": [
+         "Weber: toward better ear"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "b",
+        "d"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "d",
+        "f"
+       ]
+      ],
+      "cite": [
+       9
+      ],
+      "caption": "Confirm with audiometry. Weber alone cannot separate a conductive loss on one side from a sensorineural loss on the other."
+     }
+    },
+    {
+     "ul": [
+      "**Rinne:** compares air and bone conduction in one ear",
+      [
+       "Normal: air louder than bone (positive)",
+       "Conductive loss: bone louder than air (negative)"
+      ],
+      "**Weber:** fork on the forehead",
+      [
+       "Normal: heard in the middle",
+       "Conductive: heard in the worse ear",
+       "Sensorineural: heard in the better ear"
+      ],
+      "**Whispered voice test** is a sensitive bedside screen {9}"
+     ]
+    },
+    {
+     "h": "Formal tests"
+    },
+    {
+     "ul": [
+      "**Pure-tone audiometry:** thresholds in dB HL at 250 to 8000 Hz",
+      [
+       "Air-bone gap over 10 dB means conductive component"
+      ],
+      "**Tympanometry:** middle ear pressure and compliance",
+      [
+       "Flat trace: effusion or perforation",
+       "Negative pressure: Eustachian tube dysfunction"
+      ],
+      "**Otoacoustic emissions:** outer hair cell function; newborn screening",
+      "**Auditory brainstem response:** nerve and brainstem pathway; infants and retrocochlear tests"
+     ]
+    },
+    {
+     "table": {
+      "title": "WHO grades of hearing loss (better ear, average of 0.5, 1, 2, 4 kHz)",
+      "cols": [
+       "Average threshold"
+      ],
+      "rows": [
+       {
+        "label": "Normal",
+        "cells": [
+         "Below 20 dB"
+        ]
+       },
+       {
+        "label": "Mild",
+        "cells": [
+         "20 to below 35 dB"
+        ]
+       },
+       {
+        "label": "Moderate",
+        "cells": [
+         "35 to below 50 dB"
+        ]
+       },
+       {
+        "label": "Moderately severe",
+        "cells": [
+         "50 to below 65 dB"
+        ]
+       },
+       {
+        "label": "Severe",
+        "cells": [
+         "65 to below 80 dB"
+        ]
+       },
+       {
+        "label": "Profound",
+        "cells": [
+         "80 to below 95 dB"
+        ]
+       },
+       {
+        "label": "Complete or total",
+        "cells": [
+         "95 dB or more"
+        ]
+       }
+      ],
+      "label": "Grade",
+      "cite": [
+       7
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 45-year-old woman has slowly progressive hearing loss. The Weber test lateralises to the right ear. The Rinne test is negative on the right and positive on the left. What is the likely diagnosis?",
+      "options": [
+       "Right conductive hearing loss",
+       "Left sensorineural hearing loss",
+       "Right sensorineural hearing loss",
+       "Bilateral normal hearing",
+       "Left conductive hearing loss"
+      ],
+      "a": 0,
+      "why": "Rinne negative on the right (bone louder than air) shows a right conductive component, and Weber heard in that ear fits. Left sensorineural loss would also lateralise Weber to the right, but both Rinne tests would be positive.",
+      "cite": [
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "hearingloss",
+   "title": "Hearing loss",
+   "blocks": [
+    {
+     "h": "Types and causes {7}"
+    },
+    {
+     "table": {
+      "title": "Causes of hearing loss",
+      "cols": [
+       "Typical clues"
+      ],
+      "rows": [
+       {
+        "group": "Conductive"
+       },
+       {
+        "label": "Cerumen impaction",
+        "cells": [
+         "Visible on otoscopy; improves after removal"
+        ]
+       },
+       {
+        "label": "Otitis media with effusion",
+        "cells": [
+         "Flat tympanogram; common in children"
+        ]
+       },
+       {
+        "label": "Tympanic perforation",
+        "cells": [
+         "Trauma, infection, barotrauma, blast"
+        ]
+       },
+       {
+        "label": "Otosclerosis",
+        "cells": [
+         "Stapes fixation; progressive; Rinne negative"
+        ]
+       },
+       {
+        "label": "Cholesteatoma",
+        "cells": [
+         "Foul discharge, retraction pocket in the drum"
+        ]
+       },
+       {
+        "group": "Sensorineural"
+       },
+       {
+        "label": "Presbycusis",
+        "cells": [
+         "Symmetric high-frequency loss with age"
+        ]
+       },
+       {
+        "label": "Noise-induced",
+        "cells": [
+         "Notch at 3 to 6 kHz; tinnitus"
+        ]
+       },
+       {
+        "label": "Ototoxic drugs",
+        "cells": [
+         "Aminoglycosides, cisplatin, loop diuretics, high-dose salicylates, quinine"
+        ]
+       },
+       {
+        "label": "Ménière disease",
+        "cells": [
+         "Fluctuating low-frequency loss, vertigo, tinnitus, ear fullness"
+        ]
+       },
+       {
+        "label": "Vestibular schwannoma",
+        "cells": [
+         "Asymmetric unilateral loss: MRI"
+        ]
+       },
+       {
+        "label": "Sudden sensorineural hearing loss",
+        "cells": [
+         "Over 30 dB within 72 hours; urgent"
+        ]
+       },
+       {
+        "label": "Congenital",
+        "cells": [
+         "Genetic (for example GJB2), cytomegalovirus infection"
+        ]
+       }
+      ],
+      "label": "Cause"
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Noise and prevention {8}"
+    },
+    {
+     "ul": [
+      "**Damage depends on level and time**",
+      "**Occupational limits** are commonly set near 85 dBA for 8 hours, halving the time for every 3 dB rise (per local regulation)",
+      "**Environmental noise** is linked to hearing loss and tinnitus {8}",
+      "**Protection:** reduce source noise, hearing protectors, audiometry surveillance"
+     ]
+    },
+    {
+     "h": "Impact"
+    },
+    {
+     "ul": [
+      "**Hearing loss is a large modifiable midlife risk factor for dementia {11}**",
+      "**Treat with:** hearing aids, cochlear implants, communication strategies {7}",
+      "**In children:** early detection protects speech and language"
+     ]
+    },
+    {
+     "h": "Tinnitus"
+    },
+    {
+     "ul": [
+      "**Non-pulsatile:** noise exposure, presbycusis, ototoxic drugs",
+      "**Pulsatile:** turbulent vascular flow",
+      [
+       "Carotid or vertebral stenosis",
+       "Arteriovenous malformation or fistula",
+       "Glomus tumor",
+       "Idiopathic intracranial hypertension"
+      ],
+      "**Unilateral or pulsatile tinnitus** needs imaging"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "auscultation",
+   "title": "Auscultation and percussion",
+   "blocks": [
+    {
+     "ul": [
+      "**Stethoscope**",
+      [
+       "Diaphragm: filters low sounds, emphasises high pitches (S1, S2, murmurs, breath sounds)",
+       "Bell: light pressure picks up low pitches (S3, S4, mitral stenosis rumble)"
+      ],
+      "**The ear is least sensitive at low frequency**; faint low-pitched sounds are easy to miss",
+      "**Heart sounds** are mostly 20 to 500 Hz",
+      "**Murmurs and bruits** come from turbulent flow (see [[basics of mechanics]])",
+      "**Korotkoff sounds** are turbulent flow as the cuff lets blood through between systolic and diastolic pressure {14}",
+      "**Auscultation skill is variable:** trainees often miss common findings, so confirm with echo or imaging {12}",
+      "**Percussion**",
+      [
+       "Resonant over normal lung",
+       "Dull over fluid or solid (effusion, consolidation)",
+       "Hyperresonant over air (pneumothorax)"
+      ],
+      "**Sound transmission through lung**",
+      [
+       "Consolidation: bronchial breathing, louder voice sounds",
+       "Pleural effusion or pneumothorax: reduced sounds"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ultrasound",
+   "title": "Ultrasound imaging",
+   "blocks": [
+    {
+     "h": "Principles {1}"
+    },
+    {
+     "ul": [
+      "**Transducer:** piezoelectric crystals convert electrical pulses into sound and echoes back into signals",
+      "**Pulse-echo:** the scanner times the echo and assumes 1540 m/s",
+      [
+       "Depth = speed × time ÷ 2",
+       "About 13 microseconds per cm of depth"
+      ],
+      "**Frequency**",
+      [
+       "Diagnostic range about 2 to 15 MHz",
+       "Higher frequency: better resolution, less depth",
+       "Lower frequency: deeper, coarser"
+      ],
+      "**Axial resolution** is about one wavelength; **lateral resolution** depends on beam width"
+     ]
+    },
+    {
+     "table": {
+      "title": "Choosing a probe",
+      "cols": [
+       "Frequency",
+       "Typical use"
+      ],
+      "rows": [
+       {
+        "label": "Linear array",
+        "cells": [
+         "about 5 to 15 MHz",
+         "Vessels, thyroid, nerves, muscle and soft tissue"
+        ]
+       },
+       {
+        "label": "Curvilinear",
+        "cells": [
+         "about 2 to 5 MHz",
+         "Abdomen, pelvis, obstetrics"
+        ]
+       },
+       {
+        "label": "Phased array",
+        "cells": [
+         "about 1 to 5 MHz",
+         "Heart and chest between ribs"
+        ]
+       },
+       {
+        "label": "Endocavity",
+        "cells": [
+         "about 5 to 9 MHz",
+         "Transvaginal, transrectal"
+        ]
+       }
+      ],
+      "label": "Probe"
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Modes"
+    },
+    {
+     "ul": [
+      "**B-mode:** brightness map of echoes (2D image)",
+      "**M-mode:** one line over time; fast motion (valves, lung sliding)",
+      "**Doppler:** velocity from frequency shift",
+      "**Contrast agents:** microbubbles resonate and enhance echoes",
+      "**Elastography:** shear wave speed rises with stiffness, used for liver fibrosis (see [[cirrhosis]])"
+     ]
+    },
+    {
+     "h": "Doppler {5, 6}"
+    },
+    {
+     "ul": [
+      "**Doppler shift:** Δf = 2 × f0 × v × cos θ ÷ c",
+      [
+       "θ is the angle between beam and flow",
+       "cos 90° = 0, so no shift is seen at a right angle",
+       "Keep θ at or below 60 degrees"
+      ],
+      "**Pulsed wave:** measures velocity at a chosen depth; limited by aliasing",
+      "**Continuous wave:** no velocity limit, but no depth information; used for high-velocity jets",
+      "**Color Doppler:** maps mean velocity and direction onto the image",
+      "**Power Doppler:** detects slow flow, shows no direction",
+      "**Aliasing:** velocities above half the pulse repetition frequency wrap around",
+      "**Modified Bernoulli:** pressure gradient (mmHg) ≈ 4 × v²",
+      "**Mitral valve area (pressure half-time):** MVA ≈ 220 ÷ pressure half-time in ms {6}"
+     ]
+    },
+    {
+     "h": "Artifacts"
+    },
+    {
+     "table": {
+      "title": "Common ultrasound artifacts",
+      "cols": [
+       "Cause",
+       "Meaning"
+      ],
+      "rows": [
+       {
+        "label": "Acoustic shadow",
+        "cells": [
+         "Strong reflection or absorption (stone, bone)",
+         "Dark area behind the object"
+        ]
+       },
+       {
+        "label": "Posterior enhancement",
+        "cells": [
+         "Little attenuation in fluid",
+         "Bright area behind a cyst"
+        ]
+       },
+       {
+        "label": "Reverberation",
+        "cells": [
+         "Echoes bounce between two strong reflectors",
+         "Repeated lines; B-lines in lung"
+        ]
+       },
+       {
+        "label": "Mirror image",
+        "cells": [
+         "Reflection from a curved strong boundary",
+         "Duplicate image beyond a diaphragm"
+        ]
+       },
+       {
+        "label": "Aliasing",
+        "cells": [
+         "Doppler velocity above Nyquist limit",
+         "Color or spectral wrap-around"
+        ]
+       }
+      ],
+      "label": "Artifact"
+     }
+    },
+    {
+     "h": "Lung ultrasound {3, 4}"
+    },
+    {
+     "ul": [
+      "**Normal lung:** pleural sliding with horizontal A-lines",
+      "**B-lines:** vertical reverberation lines; three or more in a field suggest interstitial syndrome (edema, fibrosis, pneumonia)",
+      "**Pneumothorax:** absent sliding, A-lines, no B-lines; the lung point is specific",
+      "**Pleural effusion:** anechoic space above the diaphragm"
+     ]
+    },
+    {
+     "h": "Safety {2}"
+    },
+    {
+     "ul": [
+      "**ALARA:** keep exposure as low as reasonably achievable",
+      "**Thermal index (TI)** and **mechanical index (MI)** are shown on screen",
+      "**Heating is greatest** in bone, so limit spectral Doppler in early pregnancy",
+      "**Cavitation risk** (MI) rises with gas bubbles and contrast",
+      "**No confirmed harm** from routine diagnostic scanning, but unnecessary exposure is avoided"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Choosing an ultrasound probe",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "What do you need to see?",
+        "k": "start"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 1,
+        "t": "Superficial structure",
+        "k": "q",
+        "items": [
+         "Skin to about 5 cm"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 2,
+        "t": "Deep abdomen or pelvis",
+        "k": "q"
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 3,
+        "t": "Heart or chest between ribs",
+        "k": "q"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 1,
+        "t": "Linear, high frequency",
+        "k": "tx",
+        "items": [
+         "5 to 15 MHz"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 2,
+        "t": "Curvilinear, low frequency",
+        "k": "tx",
+        "items": [
+         "2 to 5 MHz"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 3,
+        "t": "Phased array",
+        "k": "tx",
+        "items": [
+         "Small footprint"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "a",
+        "c"
+       ],
+       [
+        "a",
+        "d"
+       ],
+       [
+        "b",
+        "e"
+       ],
+       [
+        "c",
+        "f"
+       ],
+       [
+        "d",
+        "g"
+       ]
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A sonographer measures flow velocity in a vessel with the beam perpendicular to the vessel. What will the Doppler spectrum show?",
+      "options": [
+       "No or minimal Doppler shift",
+       "Maximum velocity",
+       "Normal velocity",
+       "Aliasing at all velocities",
+       "Doubled velocity"
+      ],
+      "a": 0,
+      "why": "The shift is proportional to cos θ; at 90 degrees cos θ = 0, so little shift is detected. Keep the beam angle at or below 60 degrees.",
+      "cite": [
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "In a dyspneic patient, which lung ultrasound finding is most specific for pneumothorax?",
+      "options": [
+       "A lung point",
+       "Multiple B-lines",
+       "A-lines alone",
+       "A pleural effusion",
+       "Increased lung sliding"
+      ],
+      "a": 0,
+      "why": "The lung point, where sliding appears and disappears, is specific. Absent sliding alone is not specific, and B-lines make pneumothorax unlikely.",
+      "cite": [
+       3,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical applications",
+   "blocks": [
+    {
+     "ul": [
+      "**Echocardiography**",
+      [
+       "Continuous-wave Doppler: peak velocity across the aortic valve",
+       "Severe aortic stenosis: peak velocity 4 m/s or more, mean gradient 40 mmHg or more {5, 15}",
+       "Mitral stenosis: pressure half-time gives valve area, severe at 1.5 cm² or less {6, 15}"
+      ],
+      "**Vascular:** duplex ultrasound for stenosis and thrombus",
+      "**Obstetrics:** dating, anatomy, growth, Doppler of fetal vessels",
+      "**Abdomen:** gallstones, hydronephrosis, aneurysm, free fluid",
+      "**Procedures:** needle and line placement under direct vision",
+      "**Lung and critical care:** B-lines, effusion, pneumothorax, inferior vena cava {3, 4}",
+      "**Therapeutic**",
+      [
+       "Lithotripsy: focused shock waves break kidney stones",
+       "High-intensity focused ultrasound heats and ablates tissue",
+       "MR-guided focused ultrasound thalamotomy for essential tremor reduced hand tremor scores in a sham-controlled trial {13}",
+       "Phacoemulsification: ultrasonic vibration breaks up the cataract lens"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Sudden hearing loss in one ear within 72 hours is an emergency, even when the ear looks normal. Do not label it 'wax' or 'infection' without an audiogram. {10}"
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "High frequency means short wavelength: better detail, but absorbed faster. Choose the lowest frequency that still gives the resolution you need."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Sudden sensorineural hearing loss {10}"
+    },
+    {
+     "ul": [
+      "**Red flags**",
+      [
+       "Hearing loss over 30 dB within 72 hours",
+       "Vertigo, ataxia, facial weakness or focal neurological signs (consider posterior-circulation stroke)",
+       "Head injury, barotrauma or blast",
+       "Ototoxic drug exposure"
+      ],
+      "**First 10 minutes**",
+      [
+       "Otoscopy to exclude wax, effusion and perforation",
+       "Tuning fork: Weber toward the better ear suggests sensorineural loss",
+       "Neurological examination and blood pressure",
+       "Same-day audiogram and ENT contact"
+      ],
+      "**Treatment**",
+      [
+       "Oral prednisone 1 mg/kg/day, up to 60 mg, for 7 to 14 days, started early",
+       "Or intratympanic steroid as an alternative or salvage option",
+       "MRI to exclude a retrocochlear lesion",
+       "Routine antivirals, anticoagulants or vasodilators are not recommended"
+      ],
+      "**Pitfall:** delaying treatment while waiting for an outpatient audiogram"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Sudden hearing loss",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "t": "Hearing loss over hours to days",
+        "k": "start"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Otoscopy abnormal?",
+        "k": "q",
+        "items": [
+         "Wax, fluid, perforation"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "t": "Conductive cause",
+        "k": "ok",
+        "items": [
+         "Treat the ear"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "t": "Weber to better ear?",
+        "k": "q",
+        "items": [
+         "Neuro signs? Consider stroke"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "t": "Suspected SSNHL",
+        "k": "dx",
+        "items": [
+         "Audiogram today"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "t": "Neurological emergency",
+        "k": "warn",
+        "items": [
+         "Stroke pathway"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 1,
+        "t": "Steroids and MRI",
+        "k": "tx",
+        "items": [
+         "Oral prednisone",
+         "ENT follow-up"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "Focal signs"
+       ],
+       [
+        "e",
+        "g"
+       ]
+      ],
+      "cite": [
+       10
+      ]
+     }
+    },
+    {
+     "h": "Bedside ultrasound in the unstable patient {3, 4}"
+    },
+    {
+     "ul": [
+      "**Look for**",
+      [
+       "Pericardial effusion and tamponade",
+       "Pneumothorax and effusion",
+       "Free fluid in the abdomen",
+       "Right ventricular dilatation",
+       "Collapsed or plethoric inferior vena cava",
+       "B-lines suggesting pulmonary edema"
+      ],
+      "**Use** ultrasound to guide, not delay, resuscitation",
+      "**Pitfalls:** operator dependence, poor windows, treating images instead of the patient"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am, unilateral hearing loss with vertigo or a new neurological sign is a stroke until proven otherwise; unilateral hearing loss with a normal ear and none of these is sudden SSNHL and needs steroids within days."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 38-year-old woke with unilateral hearing loss 2 days ago. Otoscopy is normal. Weber lateralises to the opposite ear and Rinne is positive on both sides. What is the best next step?",
+      "options": [
+       "Urgent audiometry and start oral corticosteroids with ENT referral",
+       "Wait 2 weeks for spontaneous recovery",
+       "Oral antibiotics for otitis media",
+       "Oral antiviral therapy alone",
+       "Reassure and advise ear syringing"
+      ],
+      "a": 0,
+      "why": "This is sudden sensorineural hearing loss. Guidelines recommend early corticosteroids, an audiogram and MRI. Antibiotics and antivirals alone have no proven role, and a delay worsens the chance of recovery.",
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "oncall",
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced notes and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "**Steroids for sudden hearing loss:** benefit is modest and evidence is mixed, but guideline panels advise offering them early {10}",
+      "**Hyperbaric oxygen** may be offered as an adjunct within 2 weeks or as salvage {10}",
+      "**Doppler gradient vs catheter gradient:** pressure recovery can make Doppler overestimate the net gradient {5}",
+      "**Pressure half-time** is unreliable after intervention, with severe aortic regurgitation or changed ventricular compliance {6}",
+      "**Focused ultrasound for tremor:** durable benefit and adverse events such as gait disturbance and paresthesia need follow-up {13}",
+      "**Safety indices** are estimates; clinical benefit usually outweighs the theoretical risk {2}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Weber to the right, Rinne negative on right",
+        "Right conductive hearing loss"
+       ],
+       [
+        "Symmetric high-frequency hearing loss in an older adult",
+        "Presbycusis"
+       ],
+       [
+        "Notch at 4 kHz after years of loud work",
+        "Noise-induced hearing loss"
+       ],
+       [
+        "Over 30 dB hearing loss within 72 hours",
+        "Sudden sensorineural loss: early steroids, audiogram, MRI"
+       ],
+       [
+        "Unilateral progressive sensorineural loss",
+        "MRI for vestibular schwannoma"
+       ],
+       [
+        "Fluctuating low-frequency loss with vertigo",
+        "Ménière disease"
+       ],
+       [
+        "Higher ultrasound frequency",
+        "Better resolution, less depth"
+       ],
+       [
+        "Doppler angle of 90 degrees",
+        "No shift detected; keep 60 degrees or less"
+       ],
+       [
+        "Peak aortic velocity 4 m/s",
+        "Gradient about 64 mmHg (4v²)"
+       ],
+       [
+        "Mitral valve area 220 / PHT",
+        "Severe at 1.5 cm² or less"
+       ],
+       [
+        "Dark band behind a gallstone",
+        "Acoustic shadow"
+       ],
+       [
+        "Three or more vertical lines per lung field",
+        "B-lines: interstitial syndrome"
+       ],
+       [
+        "Absent lung sliding plus lung point",
+        "Pneumothorax"
+       ]
+      ],
+      "cite": [
+       5,
+       6,
+       9,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^Rinne negative = conductive loss; Weber goes to the worse ear in conductive and the better ear in sensorineural loss^^ {9}",
+      "^^Middle ear gives about 25 to 30 dB gain by impedance matching^^ {7}",
+      "^^Aminoglycosides, loop diuretics, cisplatin and salicylates are ototoxic^^",
+      "^^Sudden SNHL: oral steroids within 2 weeks; MRI to exclude retrocochlear lesion^^ {10}",
+      "^^Doppler shift ∝ cos θ; use 60 degrees or less^^ {1}",
+      "^^Ultrasound reflection: tissue-air 99.9%, so gel is needed^^ {1}",
+      "^^Hearing loss is a major modifiable dementia risk factor^^ {11}",
+      "^^Pulsatile tinnitus suggests a vascular cause^^",
+      "^^Pneumothorax on ultrasound: absent sliding, lung point^^ {3}",
+      "^^ALARA principle for ultrasound exposure^^ {2}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Aldrich JE. Basic physics of ultrasound imaging. *Crit Care Med*. 2007;35(5 Suppl):S131-S137.",
+   "doi": "10.1097/01.CCM.0000260624.99430.22",
+   "title": "Basic physics of ultrasound imaging",
+   "source": "Crit Care Med · 2007"
+  },
+  {
+   "text": "Barnett SB, Ter Haar GR, Ziskin MC, et al. International recommendations and guidelines for the safe use of diagnostic ultrasound in medicine. *Ultrasound Med Biol*. 2000;26:355-366.",
+   "doi": "10.1016/S0301-5629(00)00204-0",
+   "title": "Safe use of diagnostic ultrasound",
+   "source": "Ultrasound Med Biol · 2000"
+  },
+  {
+   "text": "Volpicelli G, Elbarbary M, Blaivas M, et al. International evidence-based recommendations for point-of-care lung ultrasound. *Intensive Care Med*. 2012;38:577-591.",
+   "doi": "10.1007/s00134-012-2513-4",
+   "title": "Point-of-care lung ultrasound",
+   "source": "Intensive Care Med · 2012"
+  },
+  {
+   "text": "Lichtenstein DA, Meziere GA. Relevance of lung ultrasound in the diagnosis of acute respiratory failure: the BLUE protocol. *Chest*. 2008;134:117-125.",
+   "doi": "10.1378/chest.07-2800",
+   "title": "BLUE protocol",
+   "source": "Chest · 2008"
+  },
+  {
+   "text": "Baumgartner H, Hung J, Bermejo J, et al. Recommendations on the echocardiographic assessment of aortic valve stenosis: a focused update. *J Am Soc Echocardiogr*. 2017;30:372-392.",
+   "doi": "10.1016/j.echo.2017.02.009",
+   "title": "Echo assessment of aortic stenosis",
+   "source": "JASE · 2017"
+  },
+  {
+   "text": "Hatle L, Angelsen B, Tromsdal A. Noninvasive assessment of atrioventricular pressure half-time by Doppler ultrasound. *Circulation*. 1979;60:1096-1104.",
+   "doi": "10.1161/01.cir.60.5.1096",
+   "title": "Pressure half-time by Doppler",
+   "source": "Circulation · 1979"
+  },
+  {
+   "text": "Chadha S, Kamenov K, Cieza A. The world report on hearing, 2021. *Bull World Health Organ*. 2021;99:242-242A.",
+   "doi": "10.2471/BLT.21.285643",
+   "title": "World report on hearing",
+   "source": "Bull WHO · 2021"
+  },
+  {
+   "text": "Sliwinska-Kowalska M, Zaborowski K. WHO environmental noise guidelines for the European Region: a systematic review on environmental noise and permanent hearing loss and tinnitus. *Int J Environ Res Public Health*. 2017;14:1139.",
+   "doi": "10.3390/ijerph14101139",
+   "title": "Environmental noise and hearing loss",
+   "source": "IJERPH · 2017"
+  },
+  {
+   "text": "Bagai A, Thavendiranathan P, Detsky AS. Does this patient have hearing impairment? *JAMA*. 2006;295:416-428.",
+   "doi": "10.1001/jama.295.4.416",
+   "title": "Does this patient have hearing impairment?",
+   "source": "JAMA · 2006"
+  },
+  {
+   "text": "Chandrasekhar SS, Tsai Do BS, Schwartz SR, et al. Clinical practice guideline: sudden hearing loss (update). *Otolaryngol Head Neck Surg*. 2019;161(1 Suppl):S1-S45.",
+   "doi": "10.1177/0194599819859885",
+   "title": "Sudden hearing loss guideline",
+   "source": "Otolaryngol Head Neck Surg · 2019"
+  },
+  {
+   "text": "Livingston G, Huntley J, Sommerlad A, et al. Dementia prevention, intervention, and care: 2020 report of the Lancet Commission. *Lancet*. 2020;396:413-446.",
+   "doi": "10.1016/S0140-6736(20)30367-6",
+   "title": "Lancet Commission on dementia 2020",
+   "source": "Lancet · 2020"
+  },
+  {
+   "text": "Mangione S, Nieman LZ. Cardiac auscultatory skills of internal medicine and family practice trainees. *JAMA*. 1997;278:717-722.",
+   "doi": "10.1001/jama.1997.03550090041030",
+   "title": "Cardiac auscultatory skills",
+   "source": "JAMA · 1997"
+  },
+  {
+   "text": "Elias WJ, Lipsman N, Ondo WG, et al. A randomized trial of focused ultrasound thalamotomy for essential tremor. *N Engl J Med*. 2016;375:730-739.",
+   "doi": "10.1056/NEJMoa1600159",
+   "title": "Focused ultrasound thalamotomy",
+   "source": "NEJM · 2016"
+  },
+  {
+   "text": "Pickering TG, Hall JE, Appel LJ, et al. Recommendations for blood pressure measurement in humans and experimental animals. *Hypertension*. 2005;45:142-161.",
+   "doi": "10.1161/01.HYP.0000150859.47929.8e",
+   "title": "Blood pressure measurement",
+   "source": "Hypertension · 2005"
+  },
+  {
+   "text": "Otto CM, Nishimura RA, Bonow RO, et al. 2020 ACC/AHA guideline for the management of patients with valvular heart disease. *Circulation*. 2021;143:e72-e227.",
+   "doi": "10.1161/CIR.0000000000000923",
+   "title": "2020 ACC/AHA valve guideline",
+   "source": "Circulation · 2021"
+  }
+ ],
+ "glossary": {
+  "mathematics": [
+   "Mathematics",
+   "Logarithms, exponentials and probability used in medicine.",
+   "Physics › General physics"
+  ],
+  "basics of mechanics": [
+   "Basics of mechanics",
+   "Forces, pressure, flow and elasticity as applied to the body.",
+   "Physics › General physics"
+  ],
+  "cirrhosis": [
+   "Cirrhosis",
+   "Chronic liver disease with fibrosis and nodules; stiffness can be measured by elastography.",
+   "Gastroenterology › Liver diseases"
+  ],
+  "decibel": [
+   "Decibel",
+   "Logarithmic unit comparing two intensities: 10 × log10 of the ratio.",
+   "Physics › General physics"
+  ],
+  "acoustic impedance": [
+   "Acoustic impedance",
+   "Density times speed of sound; mismatch between media causes reflection.",
+   "Physics › General physics"
+  ],
+  "piezoelectric effect": [
+   "Piezoelectric effect",
+   "Crystals that make a voltage when deformed and deform when given a voltage; the basis of ultrasound probes.",
+   "Physics › General physics"
+  ],
+  "doppler effect": [
+   "Doppler effect",
+   "Change in observed frequency when source and observer move relative to each other.",
+   "Physics › General physics"
+  ],
+  "sensorineural hearing loss": [
+   "Sensorineural hearing loss",
+   "Hearing loss from the cochlea, auditory nerve or central pathways.",
+   "Otolaryngology › Ear"
+  ],
+  "conductive hearing loss": [
+   "Conductive hearing loss",
+   "Hearing loss from the outer or middle ear that blocks sound reaching the cochlea.",
+   "Otolaryngology › Ear"
+  ],
+  "presbycusis": [
+   "Presbycusis",
+   "Age-related symmetric high-frequency sensorineural hearing loss.",
+   "Otolaryngology › Ear"
+  ],
+  "otosclerosis": [
+   "Otosclerosis",
+   "Abnormal bone growth fixing the stapes; causes progressive conductive hearing loss.",
+   "Otolaryngology › Ear"
+  ],
+  "tinnitus": [
+   "Tinnitus",
+   "Perception of sound without an external source; pulsatile forms may be vascular.",
+   "Otolaryngology › Ear"
+  ],
+  "otoacoustic emissions": [
+   "Otoacoustic emissions",
+   "Sounds made by outer hair cells; used for newborn hearing screening.",
+   "Otolaryngology › Ear"
+  ],
+  "meniere disease": [
+   "Ménière disease",
+   "Episodes of vertigo, fluctuating low-frequency hearing loss, tinnitus and aural fullness.",
+   "Otolaryngology › Ear"
+  ],
+  "vestibular schwannoma": [
+   "Vestibular schwannoma",
+   "Benign tumor of the vestibulocochlear nerve causing unilateral hearing loss; diagnosed by MRI.",
+   "Otolaryngology › Ear"
+  ],
+  "ototoxicity": [
+   "Ototoxicity",
+   "Damage to the ear from drugs such as aminoglycosides, cisplatin and loop diuretics.",
+   "Pharmacology › Adverse effects"
+  ],
+  "mechanical index": [
+   "Mechanical index",
+   "Ultrasound output measure related to the risk of cavitation.",
+   "Physics › General physics"
+  ],
+  "mitral stenosis": [
+   "Mitral stenosis",
+   "Narrowed mitral valve; severity from valve area, estimated by pressure half-time.",
+   "Cardiology › Valvular heart diseases"
+  ],
+  "aortic stenosis": [
+   "Aortic stenosis",
+   "Narrowed aortic valve; graded by Doppler velocity and gradients.",
+   "Cardiology › Valvular heart diseases"
+  ],
+  "pneumothorax": [
+   "Pneumothorax",
+   "Air in the pleural space; lung ultrasound shows absent sliding and a lung point.",
+   "Pulmonology › Pleural disease"
+  ],
+  "thermodynamics": [
+   "Thermodynamics",
+   "Heat, energy and gas laws in the body.",
+   "Physics › General physics"
+  ],
+  "cochlea": [
+   "Cochlea",
+   "Fluid-filled spiral organ of the inner ear that turns vibration into nerve signals.",
+   "Anatomy › Head and neck"
+  ],
+  "essential tremor": [
+   "Essential tremor",
+   "Common action tremor of the hands; severe cases can be treated with focused ultrasound thalamotomy.",
+   "Neurology › Movement disorders"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "sound",
+  "ultrasound physics",
+  "Doppler",
+  "hearing",
+  "audiology physics"
+ ]
+}

@@ -1,0 +1,1336 @@
+{
+ "title": "Gene expression and transcription",
+ "category": [
+  "Biochemistry",
+  "Molecular biology"
+ ],
+ "aliases": [
+  "transcription",
+  "RNA polymerase",
+  "splicing",
+  "operon",
+  "epigenetics",
+  "lac operon"
+ ],
+ "updated": "2026-12-07",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Gene expression is the flow from DNA to RNA to protein. ==Transcription== copies one strand of a gene into RNA with RNA polymerase. {1}"
+    },
+    {
+     "p": "In bacteria, genes are grouped in operons and switched on or off by repressors and activators. In human cells, RNA polymerase II needs general transcription factors, enhancers, [[mediator complex]] and an open chromatin state. {1, 2, 10}"
+    },
+    {
+     "p": "Every human mRNA is processed before use: a 5' cap, a poly-A tail and ==splicing== that removes introns. Errors in any step, or in the epigenetic marks that control access to DNA, cause disease. {5, 6, 7}"
+    },
+    {
+     "p": "Therapies now target this layer: rifampin blocks bacterial RNA polymerase, azacitidine reverses DNA methylation, antisense drugs correct splicing, and siRNA lowers mRNA levels. {8, 14}"
+    },
+    {
+     "mindmap": {
+      "root": "Gene expression and transcription",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Template and coding strand",
+         "Promoter and enhancer"
+        ]
+       },
+       {
+        "t": "Transcription",
+        "s": "transcription",
+        "c": [
+         "RNA polymerases",
+         "Initiation, elongation, stop"
+        ]
+       },
+       {
+        "t": "RNA processing",
+        "s": "processing",
+        "c": [
+         "Cap, poly-A tail",
+         "Splicing and spliceosome"
+        ]
+       },
+       {
+        "t": "Regulation",
+        "s": "regulation",
+        "c": [
+         "Operons",
+         "Transcription factors",
+         "Enhancers"
+        ]
+       },
+       {
+        "t": "Epigenetics",
+        "s": "epigenetics",
+        "c": [
+         "DNA methylation",
+         "Histone marks",
+         "miRNA"
+        ]
+       },
+       {
+        "t": "Disease",
+        "s": "clinical",
+        "c": [
+         "Mis-splicing: SMA, thalassemia",
+         "Silencing: Rett, imprinting"
+        ]
+       },
+       {
+        "t": "Drugs",
+        "s": "management",
+        "c": [
+         "Rifampin, actinomycin D",
+         "Azacitidine, nusinersen"
+        ]
+       },
+       {
+        "t": "Emergency and on-call",
+        "s": "acute",
+        "c": [
+         "Amanita mushroom poisoning",
+         "Rifampin interactions"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Gene:** DNA segment that is transcribed into functional RNA, with its regulatory sequences",
+      "**Template (antisense) strand:** the strand RNA polymerase reads, 3'→5'",
+      "**Coding (sense) strand:** has the same sequence as the RNA (T instead of U)",
+      "**Transcription direction:** RNA is made 5'→3'",
+      "**Promoter:** DNA near the start site where polymerase and factors assemble",
+      "**Enhancer:** distant DNA element that raises transcription by looping to the promoter {1, 10}",
+      "**Silencer:** element that lowers transcription",
+      "**Transcription factor:** protein that binds DNA and raises or lowers transcription",
+      "**Operon (bacteria):** genes under one promoter, giving one polycistronic mRNA {2}",
+      "**Epigenetics:** heritable changes in expression without a change in DNA sequence {4}",
+      "**Exon:** sequence kept in mature mRNA",
+      "**Intron:** sequence spliced out of pre-mRNA",
+      "**Non-coding RNA:** functional RNA that is not translated (tRNA, rRNA, miRNA, lncRNA) {5}"
+     ]
+    },
+    {
+     "h": "RNA types"
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Role",
+       "Made by"
+      ],
+      "rows": [
+       {
+        "label": "mRNA",
+        "cells": [
+         "Carries the coding message",
+         "RNA polymerase II"
+        ]
+       },
+       {
+        "label": "rRNA",
+        "cells": [
+         "Structural and catalytic part of the ribosome",
+         "RNA polymerase I (28S, 18S, 5.8S); III (5S)"
+        ]
+       },
+       {
+        "label": "tRNA",
+        "cells": [
+         "Brings amino acids to the ribosome",
+         "RNA polymerase III"
+        ]
+       },
+       {
+        "label": "snRNA",
+        "cells": [
+         "Part of the spliceosome",
+         "Mostly RNA polymerase II"
+        ]
+       },
+       {
+        "label": "miRNA, siRNA",
+        "cells": [
+         "Silence mRNA by binding it",
+         "RNA polymerase II (miRNA)"
+        ]
+       },
+       {
+        "label": "lncRNA",
+        "cells": [
+         "Regulates chromatin and transcription (for example XIST)",
+         "RNA polymerase II"
+        ]
+       }
+      ],
+      "label": "RNA",
+      "cite": [
+       5
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "transcription",
+   "title": "Transcription: how RNA is made",
+   "blocks": [
+    {
+     "flow": {
+      "title": "From gene to mature mRNA",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Chromatin opens at the gene"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Initiation",
+        "items": [
+         "Factors and Pol II bind promoter",
+         "TFIIH opens DNA and phosphorylates Pol II"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Elongation",
+        "items": [
+         "Pol II reads the template strand",
+         "RNA is capped as it emerges"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Termination",
+        "items": [
+         "Poly-A signal cut and tail added"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Splicing",
+        "items": [
+         "Introns removed by spliceosome"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Mature mRNA exported to cytoplasm"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "cite": [
+       1,
+       6
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Prokaryotic transcription {2}"
+    },
+    {
+     "ul": [
+      "**One RNA polymerase:** core enzyme plus a σ (sigma) factor",
+      "**σ factor** recognises the promoter, then leaves after initiation",
+      "**Promoter elements:** −35 region (TTGACA) and −10 Pribnow box (TATAAT)",
+      "**Termination**",
+      [
+       "Rho-independent: a GC-rich hairpin followed by a run of uracils",
+       "Rho-dependent: the helicase rho chases the polymerase off"
+      ],
+      "**No introns, no cap, no tail**; translation starts while transcription continues",
+      "**Rifampin** blocks the β subunit and stops initiation {11}"
+     ]
+    },
+    {
+     "h": "Eukaryotic transcription {1, 10}"
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Product",
+       "Sensitivity"
+      ],
+      "rows": [
+       {
+        "label": "RNA polymerase I",
+        "cells": [
+         "rRNA (28S, 18S, 5.8S) in the nucleolus",
+         "Insensitive to α-amanitin"
+        ]
+       },
+       {
+        "label": "RNA polymerase II",
+        "cells": [
+         "mRNA, most snRNA, miRNA, lncRNA",
+         "Strongly inhibited by α-amanitin"
+        ]
+       },
+       {
+        "label": "RNA polymerase III",
+        "cells": [
+         "tRNA, 5S rRNA",
+         "Inhibited only at high α-amanitin doses"
+        ]
+       }
+      ],
+      "label": "Polymerase",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "**Core promoter:** often contains a TATA box about 25–30 bases upstream of the start",
+      "**General transcription factors:** TFIID (with TBP), TFIIA, TFIIB, TFIIE, TFIIF, TFIIH",
+      "**TFIIH** has helicase activity and phosphorylates the polymerase tail (CTD) to start elongation",
+      "**Mediator complex** links enhancer-bound factors to the polymerase {10}",
+      "**Enhancers** act at a distance by DNA looping; insulators and CTCF/cohesin define loop domains {1}",
+      "**Polymerase II is the main drug and toxin target** (α-amanitin from death cap mushrooms)"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Template strand is read 3'→5'; RNA grows 5'→3'. The RNA looks like the coding strand, with U in place of T."
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Polymerase I makes ribosomal RNA in the nucleolus, II makes the message (mRNA), III makes transfer RNA."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "processing",
+   "title": "RNA processing",
+   "blocks": [
+    {
+     "ul": [
+      "**5' cap**",
+      [
+       "7-methylguanosine added to the first nucleotide",
+       "Added while transcription is still running",
+       "Protects RNA from exonucleases and helps ribosome binding"
+      ],
+      "**3' poly-A tail**",
+      [
+       "AAUAAA signal directs cleavage",
+       "Poly-A polymerase adds about 200 adenines",
+       "Stabilises mRNA and aids export"
+      ],
+      "**Splicing**",
+      [
+       "Spliceosome (snRNPs U1, U2, U4, U5, U6) removes introns {6}",
+       "Intron starts with GU and ends with AG",
+       "A branch-point adenine forms a lariat",
+       "Exons are joined, lariat is degraded"
+      ],
+      "**Alternative splicing** lets one gene make several protein isoforms {7}",
+      "**Quality control:** nonsense-mediated decay destroys mRNAs with premature stop codons",
+      "**Prokaryotes** do none of this"
+     ]
+    },
+    {
+     "h": "Clinical links of processing {6, 7}"
+    },
+    {
+     "ul": [
+      "**Anti-Smith antibodies** (SLE) and **anti-U1 RNP** (mixed connective tissue disease) target splicing snRNPs",
+      "**Splice-site mutations** cause some beta-thalassemias {13}",
+      "**Spinal muscular atrophy:** SMN1 is lost and SMN2 skips exon 7, so little full SMN protein is made {8}",
+      "**Cryptic splice sites** and exon skipping underlie many other inherited diseases {7}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Anti-Smith is highly specific for SLE; anti-U1 RNP is high in mixed connective tissue disease. Both target spliceosome parts."
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regulation",
+   "title": "Regulation of transcription",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Lac operon: will the genes be on?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "E. coli lac operon"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Is lactose present?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "ok",
+        "t": "Off",
+        "items": [
+         "Repressor stays on the operator"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "Is glucose low?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "stop",
+        "t": "Low expression",
+        "items": [
+         "cAMP low, no CAP activation"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "dx",
+        "t": "High expression",
+        "items": [
+         "Allolactose frees the repressor",
+         "cAMP-CAP activates"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       2
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Bacterial operons {2}"
+    },
+    {
+     "ul": [
+      "**lac operon (inducible):** lactose metabolism",
+      [
+       "Allolactose binds the repressor and releases it",
+       "Low glucose raises cAMP, which activates CAP and boosts transcription",
+       "Lactose present and glucose present → low expression (catabolite repression)"
+      ],
+      "**trp operon (repressible):** tryptophan synthesis",
+      [
+       "High tryptophan activates the repressor",
+       "Attenuation adds a second control"
+      ]
+     ]
+    },
+    {
+     "h": "Human transcription factors {1}"
+    },
+    {
+     "ul": [
+      "**DNA-binding motifs**",
+      [
+       "Zinc finger",
+       "Leucine zipper",
+       "Helix-loop-helix",
+       "Homeodomain"
+      ],
+      "**Nuclear receptors** are ligand-activated transcription factors",
+      [
+       "Steroid hormones (cortisol, estrogen, testosterone)",
+       "Thyroid hormone",
+       "Vitamin D",
+       "Retinoic acid"
+      ],
+      "**Why steroid effects are slow:** transcription and translation take hours",
+      "**Combination control:** each gene responds to many factors at once",
+      "**Misregulation in disease**",
+      [
+       "MYC placed next to an immunoglobulin enhancer in Burkitt lymphoma",
+       "Overactive or mutated factors drive many cancers {1}"
+      ]
+     ]
+    },
+    {
+     "mcq": {
+      "q": "E. coli grows in a medium that contains lactose but no glucose. What is the state of the lac operon?",
+      "options": [
+       "Off: the repressor stays on the operator",
+       "High expression: repressor released and cAMP-CAP active",
+       "Low expression: repressor released but cAMP is low",
+       "Off: CAP is inactive",
+       "Expression is unchanged by either sugar"
+      ],
+      "a": 1,
+      "why": "Allolactose releases the repressor, and low glucose raises cAMP, which activates CAP. Both conditions give maximal transcription.",
+      "cite": [
+       2
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Glucocorticoids act through transcription, so the effect on inflammation takes hours. In anaphylaxis or shock use epinephrine first; steroids will not help in the first minutes."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "epigenetics",
+   "title": "Epigenetic control",
+   "blocks": [
+    {
+     "ul": [
+      "**DNA methylation**",
+      [
+       "DNMT adds methyl groups to cytosine in CpG islands",
+       "Methylated promoters are silenced",
+       "MeCP2 reads the mark (Rett syndrome when mutated)"
+      ],
+      "**Histone marks** {4}",
+      [
+       "Acetylation (HATs) opens chromatin and raises expression",
+       "Deacetylation (HDACs) closes chromatin",
+       "H3K4me3 marks active promoters",
+       "H3K27me3 and H3K9me3 mark repressed chromatin"
+      ],
+      "**Chromatin remodelers:** SWI/SNF complexes slide nucleosomes; often mutated in cancers {1}",
+      "**X-inactivation:** XIST RNA silences one X chromosome in females",
+      "**Genomic imprinting:** one parental allele is silenced",
+      [
+       "Prader-Willi: paternal 15q11–q13 lost",
+       "Angelman: maternal 15q11–q13 lost (UBE3A) {15}"
+      ],
+      "**Small RNAs**",
+      [
+       "miRNA and siRNA are cut by Dicer",
+       "They guide RISC to mRNA, causing cleavage or translation block {3}"
+      ],
+      "**Environment and age** change marks, and tumors show widespread abnormal methylation {4}"
+     ]
+    },
+    {
+     "h": "Hemoglobin switching as a clinical model {9, 16}"
+    },
+    {
+     "ul": [
+      "**Fetal hemoglobin (HbF)** is silenced after birth by repressors such as BCL11A",
+      "**Why it matters:** HbF reduces sickling and thalassemia severity",
+      "**Gene editing of the BCL11A enhancer** raised HbF and reduced disease in sickle cell and transfusion-dependent thalassemia {9}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical relevance",
+   "blocks": [
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Expression problem",
+       "Key feature"
+      ],
+      "rows": [
+       {
+        "label": "Beta-thalassemia",
+        "cells": [
+         "Splice-site or promoter mutations in HBB",
+         "Reduced beta globin, microcytic anemia {13}"
+        ]
+       },
+       {
+        "label": "Spinal muscular atrophy",
+        "cells": [
+         "SMN2 exon 7 skipping",
+         "Infant weakness, treatable with splice-modifying drug {8}"
+        ]
+       },
+       {
+        "label": "Burkitt lymphoma",
+        "cells": [
+         "MYC moved to immunoglobulin enhancer",
+         "Fast-growing B-cell lymphoma {1}"
+        ]
+       },
+       {
+        "label": "Rett syndrome",
+        "cells": [
+         "MECP2 (methyl-CpG reader) mutation",
+         "Girl with regression, hand-wringing"
+        ]
+       },
+       {
+        "label": "Prader-Willi / Angelman",
+        "cells": [
+         "Imprinting at 15q11–q13",
+         "Hyperphagia / seizures, happy demeanor {15}"
+        ]
+       },
+       {
+        "label": "Rubinstein-Taybi syndrome",
+        "cells": [
+         "CREBBP or EP300 (histone acetyltransferases)",
+         "Broad thumbs, intellectual disability"
+        ]
+       },
+       {
+        "label": "Systemic lupus erythematosus",
+        "cells": [
+         "Antibodies against snRNPs (anti-Smith)",
+         "Highly specific serology"
+        ]
+       },
+       {
+        "label": "MDS",
+        "cells": [
+         "Abnormal DNA methylation",
+         "Responds to hypomethylating agents {14}"
+        ]
+       }
+      ],
+      "label": "Condition",
+      "cite": [
+       1,
+       8,
+       13,
+       14,
+       15
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 5-month-old has progressive weakness, hypotonia and tongue fasciculations. Genetic testing shows loss of SMN1; SMN2 copies are present. How does nusinersen work?",
+      "options": [
+       "It replaces the SMN1 gene using a viral vector",
+       "It alters splicing of SMN2 pre-mRNA to include exon 7",
+       "It blocks histone deacetylases",
+       "It inhibits RNA polymerase II",
+       "It methylates the SMN2 promoter"
+      ],
+      "a": 1,
+      "why": "Nusinersen is an antisense oligonucleotide that modifies SMN2 splicing so exon 7 is included, increasing full-length SMN protein. It does not replace the gene or act on polymerase.",
+      "cite": [
+       8
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient with a malar rash and arthritis has anti-Smith antibodies. The autoantigen is a component of which process?",
+      "options": [
+       "Translation initiation",
+       "Pre-mRNA splicing",
+       "DNA replication",
+       "Protein glycosylation",
+       "Ribosome assembly in the nucleolus"
+      ],
+      "a": 1,
+      "why": "Anti-Smith antibodies target snRNP proteins of the spliceosome, which removes introns from pre-mRNA. They are highly specific for SLE.",
+      "cite": [
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "management",
+   "title": "Drugs and therapies that act on gene expression",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Choosing a gene-expression-directed therapy",
+      "cols": 4,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Disease from altered expression",
+        "w": 2
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 1,
+        "k": "q",
+        "t": "Splicing error (SMN2)"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Epigenetic silencing (MDS)"
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 3,
+        "k": "q",
+        "t": "Too much harmful protein"
+       },
+       {
+        "id": "e",
+        "r": 2,
+        "c": 4,
+        "k": "q",
+        "t": "Regulatory switch (BCL11A)"
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Antisense oligonucleotide",
+        "items": [
+         "Nusinersen"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Hypomethylating agent",
+        "items": [
+         "Azacitidine"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "siRNA or antisense",
+        "items": [
+         "Lowers target mRNA"
+        ]
+       },
+       {
+        "id": "j",
+        "r": 3,
+        "c": 4,
+        "k": "tx",
+        "t": "Gene editing",
+        "items": [
+         "Exa-cel for sickle cell"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "a",
+        "e"
+       ],
+       [
+        "b",
+        "f"
+       ],
+       [
+        "c",
+        "g"
+       ],
+       [
+        "d",
+        "i"
+       ],
+       [
+        "e",
+        "j"
+       ]
+      ],
+      "cite": [
+       8,
+       9,
+       14
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Drug table {9, 11, 14}"
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Target",
+       "Use or caution"
+      ],
+      "rows": [
+       {
+        "label": "Rifampin",
+        "cells": [
+         "Bacterial RNA polymerase (β subunit)",
+         "Tuberculosis; strong CYP inducer; red-orange secretions {11}"
+        ]
+       },
+       {
+        "label": "Actinomycin D",
+        "cells": [
+         "Intercalates DNA, blocks transcription",
+         "Wilms tumor, gestational trophoblastic disease"
+        ]
+       },
+       {
+        "label": "α-amanitin (toxin)",
+        "cells": [
+         "RNA polymerase II",
+         "Death cap mushroom: liver failure"
+        ]
+       },
+       {
+        "label": "Azacitidine, decitabine",
+        "cells": [
+         "DNA methyltransferase",
+         "Myelodysplastic syndromes {14}"
+        ]
+       },
+       {
+        "label": "Vorinostat, other HDAC inhibitors",
+        "cells": [
+         "Histone deacetylases",
+         "Cutaneous T-cell lymphoma"
+        ]
+       },
+       {
+        "label": "Nusinersen",
+        "cells": [
+         "Antisense: SMN2 splicing",
+         "Spinal muscular atrophy {8}"
+        ]
+       },
+       {
+        "label": "siRNA drugs (patisiran, inclisiran)",
+        "cells": [
+         "Silence a specific mRNA",
+         "Hereditary transthyretin amyloidosis; LDL lowering"
+        ]
+       },
+       {
+        "label": "Exagamglogene autotemcel",
+        "cells": [
+         "Edits BCL11A enhancer to raise HbF",
+         "Sickle cell disease, thalassemia {9}"
+        ]
+       }
+      ],
+      "label": "Drug or class",
+      "cite": [
+       8,
+       9,
+       11,
+       14
+      ]
+     },
+     "lv": [
+      "intern",
+      "board"
+     ]
+    },
+    {
+     "h": "Controversies",
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**Epigenetic drugs** have modest effects and unclear specificity {14}",
+      "**Gene editing** has high cost, off-target and long-term safety questions {9}",
+      "**Variant of uncertain significance** in splice regions is hard to classify without RNA studies {7}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Rifampin blocks bacterial RNA polymerase but induces human CYP enzymes: it lowers levels of warfarin, DOACs, oral contraceptives and many antiretrovirals."
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "ul": [
+      "**Death cap (Amanita phalloides) poisoning {12}**",
+      [
+       "Red flags: wild mushrooms eaten, severe vomiting and watery diarrhea 6–24 hours later",
+       "Phase 1 (6–24 h): GI symptoms, dehydration",
+       "Phase 2: apparent recovery; liver injury is developing",
+       "Phase 3 (day 2–4): liver failure, coagulopathy, encephalopathy, kidney injury"
+      ],
+      "**First 10 minutes**",
+      [
+       "ABC, IV access, glucose",
+       "Send AST/ALT, INR, creatinine, electrolytes, lactate, CBC",
+       "Call the poison center early and keep a sample of the mushroom",
+       "Contact transplant hepatology if any transaminase rise"
+      ],
+      "**Treatment**",
+      [
+       "Aggressive IV fluids and electrolyte replacement",
+       "Activated charcoal if early; repeated doses are used in some protocols",
+       "Silibinin and high-dose penicillin G or N-acetylcysteine per local poison-center protocol",
+       "Early transfer to a transplant centre for failing liver function"
+      ],
+      "**ICU:** treat coagulopathy only if bleeding; manage encephalopathy and renal failure; consider liver transplant",
+      "**Rifampin issues on the ward**",
+      [
+       "Interactions: check warfarin, DOAC, contraceptive and antiretroviral dosing",
+       "Hepatitis: check LFTs at baseline and when symptoms appear",
+       "Orange urine and tears are expected and harmless"
+      ],
+      "**Pitfall:** discharging a mushroom-ingestion patient who feels better after the GI phase {12}"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 40-year-old forager has severe watery diarrhea and vomiting 10 hours after eating wild mushrooms. He improves on day 2. ALT is 300 U/L and INR is 1.4. What is the best next step?",
+      "options": [
+       "Discharge with oral rehydration",
+       "Admit, call poison center, start supportive care and plan transplant-centre contact",
+       "Give steroids only",
+       "Start rifampin",
+       "Repeat the ALT in 2 weeks"
+      ],
+      "a": 1,
+      "why": "Delayed GI symptoms after a mushroom meal suggest amatoxin. An early rise in ALT and INR means liver injury is evolving even if the patient feels better. Admit, contact the poison centre and the transplant team.",
+      "cite": [
+       12
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Mushroom poisoning with vomiting 6 hours or more after the meal is dangerous. A delay of symptoms suggests amatoxin. Do not discharge on the basis of recovery; follow LFTs and INR for at least 48–72 hours."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Template strand is read...",
+        "3'→5'; RNA is made 5'→3'"
+       ],
+       [
+        "Bacterial promoter elements",
+        "−35 (TTGACA) and −10 (TATAAT) with σ factor"
+       ],
+       [
+        "Eukaryotic mRNA is made by",
+        "RNA polymerase II"
+       ],
+       [
+        "Poison from death cap mushrooms",
+        "α-amanitin: Pol II, liver failure after a symptom-free gap"
+       ],
+       [
+        "TB drug that blocks transcription",
+        "Rifampin (bacterial RNA polymerase β subunit)"
+       ],
+       [
+        "5' cap and 3' tail",
+        "7-methylguanosine cap; poly-A tail after AAUAAA"
+       ],
+       [
+        "Anti-Smith antibodies",
+        "SLE; target spliceosome snRNPs"
+       ],
+       [
+        "Lac operon: lactose and no glucose",
+        "Highest expression (repressor off, cAMP-CAP on)"
+       ],
+       [
+        "Hypermethylated promoters",
+        "Gene silencing; treated in MDS with azacitidine"
+       ],
+       [
+        "Infant weakness, SMN1 deletion",
+        "SMA; nusinersen corrects SMN2 splicing"
+       ],
+       [
+        "Maternal 15q11–q13 loss",
+        "Angelman syndrome (UBE3A)"
+       ],
+       [
+        "Steroid hormone effect is slow because",
+        "Nuclear receptors act through transcription and translation"
+       ],
+       [
+        "Burkitt lymphoma",
+        "t(8;14): MYC under an immunoglobulin enhancer"
+       ]
+      ],
+      "cite": [
+       1,
+       6,
+       8,
+       11,
+       12,
+       14
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Pol II makes mRNA; α-amanitin blocks it {12}",
+      "Pol I makes rRNA; Pol III makes tRNA",
+      "Spliceosome: GU...AG introns, lariat intermediate {6}",
+      "SMN2 exon 7 inclusion is the target of nusinersen {8}",
+      "Rifampin inhibits bacterial RNA polymerase and induces CYP450 {11}",
+      "Azacitidine inhibits DNA methylation in MDS {14}",
+      "Gene editing of the BCL11A enhancer increases HbF {9}",
+      "Prader-Willi (paternal loss) vs Angelman (maternal loss) {15}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Lee TI, Young RA. Transcriptional regulation and its misregulation in disease. *Cell*. 2013;152(6):1237–1251.",
+   "doi": "10.1016/j.cell.2013.02.014",
+   "title": "Transcription and disease",
+   "source": "Cell · 2013"
+  },
+  {
+   "text": "Jacob F, Monod J. Genetic regulatory mechanisms in the synthesis of proteins. *J Mol Biol*. 1961;3(3):318–356.",
+   "doi": "10.1016/S0022-2836(61)80072-7",
+   "title": "Jacob and Monod, operon",
+   "source": "J Mol Biol · 1961"
+  },
+  {
+   "text": "Bartel DP. MicroRNAs: target recognition and regulatory functions. *Cell*. 2009;136(2):215–233.",
+   "doi": "10.1016/j.cell.2009.01.002",
+   "title": "MicroRNAs",
+   "source": "Cell · 2009"
+  },
+  {
+   "text": "Allis CD, Jenuwein T. The molecular hallmarks of epigenetic control. *Nat Rev Genet*. 2016;17:487–500.",
+   "doi": "10.1038/nrg.2016.59",
+   "title": "Epigenetic control",
+   "source": "Nat Rev Genet · 2016"
+  },
+  {
+   "text": "Cech TR, Steitz JA. The noncoding RNA revolution: trashing old rules to forge new ones. *Cell*. 2014;157(1):77–94.",
+   "doi": "10.1016/j.cell.2014.03.008",
+   "title": "Noncoding RNA",
+   "source": "Cell · 2014"
+  },
+  {
+   "text": "Will CL, Lührmann R. Spliceosome structure and function. *Cold Spring Harb Perspect Biol*. 2011;3(7):a003707.",
+   "doi": "10.1101/cshperspect.a003707",
+   "title": "Spliceosome",
+   "source": "CSH Perspect · 2011"
+  },
+  {
+   "text": "Scotti MM, Swanson MS. RNA mis-splicing in disease. *Nat Rev Genet*. 2016;17:19–32.",
+   "doi": "10.1038/nrg.2015.3",
+   "title": "RNA mis-splicing in disease",
+   "source": "Nat Rev Genet · 2016"
+  },
+  {
+   "text": "Finkel RS, Mercuri E, Darras BT, et al. Nusinersen versus sham control in infantile-onset spinal muscular atrophy. *N Engl J Med*. 2017;377:1723–1732.",
+   "doi": "10.1056/NEJMoa1702752",
+   "title": "ENDEAR trial",
+   "source": "NEJM · 2017"
+  },
+  {
+   "text": "Frangoul H, Altshuler D, Cappellini MD, et al. CRISPR-Cas9 gene editing for sickle cell disease and β-thalassemia. *N Engl J Med*. 2021;384:252–260.",
+   "doi": "10.1056/NEJMoa2031054",
+   "title": "CRISPR for hemoglobinopathies",
+   "source": "NEJM · 2021"
+  },
+  {
+   "text": "Soutourina J. Transcription regulation by the Mediator complex. *Nat Rev Mol Cell Biol*. 2018;19:262–274.",
+   "doi": "10.1038/nrm.2017.115",
+   "title": "Mediator complex",
+   "source": "Nat Rev Mol Cell Biol · 2018"
+  },
+  {
+   "text": "Campbell EA, Korzheva N, Mustaev A, et al. Structural mechanism for rifampicin inhibition of bacterial RNA polymerase. *Cell*. 2001;104(6):901–912.",
+   "doi": "10.1016/S0092-8674(01)00286-0",
+   "title": "Rifampicin and RNA polymerase",
+   "source": "Cell · 2001"
+  },
+  {
+   "text": "Ye Y, Liu Z. Management of Amanita phalloides poisoning: a literature review and update. *J Crit Care*. 2018;46:17–22.",
+   "doi": "10.1016/j.jcrc.2018.03.028",
+   "title": "Amanita poisoning review",
+   "source": "J Crit Care · 2018"
+  },
+  {
+   "text": "Thein SL. The molecular basis of β-thalassemia. *Cold Spring Harb Perspect Med*. 2013;3(5):a011700.",
+   "doi": "10.1101/cshperspect.a011700",
+   "title": "Molecular basis of beta-thalassemia",
+   "source": "CSH Perspect Med · 2013"
+  },
+  {
+   "text": "Fenaux P, Mufti GJ, Hellström-Lindberg E, et al. Efficacy of azacitidine compared with conventional care regimens in higher-risk myelodysplastic syndromes. *Lancet Oncol*. 2009;10(3):223–232.",
+   "doi": "10.1016/S1470-2045(09)70003-8",
+   "title": "Azacitidine in MDS",
+   "source": "Lancet Oncol · 2009"
+  },
+  {
+   "text": "Buiting K. Prader-Willi syndrome and Angelman syndrome. *Am J Med Genet C Semin Med Genet*. 2010;154C(3):365–376.",
+   "doi": "10.1002/ajmg.c.30273",
+   "title": "Prader-Willi and Angelman",
+   "source": "Am J Med Genet C · 2010"
+  },
+  {
+   "text": "Sankaran VG, Orkin SH. The switch from fetal to adult hemoglobin. *Cold Spring Harb Perspect Med*. 2013;3(1):a011643.",
+   "doi": "10.1101/cshperspect.a011643",
+   "title": "Fetal to adult hemoglobin switch",
+   "source": "CSH Perspect Med · 2013"
+  }
+ ],
+ "glossary": {
+  "mediator complex": [
+   "Mediator complex",
+   "Multi-protein bridge that links enhancer-bound factors to RNA polymerase II.",
+   "Biochemistry › Molecular biology"
+  ],
+  "promoter": [
+   "Promoter",
+   "DNA region where RNA polymerase and general factors assemble to start transcription.",
+   "Biochemistry › Molecular biology"
+  ],
+  "enhancer": [
+   "Enhancer",
+   "Distant DNA element that increases transcription of a gene.",
+   "Biochemistry › Molecular biology"
+  ],
+  "spliceosome": [
+   "Spliceosome",
+   "RNA-protein machine (snRNPs) that removes introns from pre-mRNA.",
+   "Biochemistry › Molecular biology"
+  ],
+  "alternative splicing": [
+   "Alternative splicing",
+   "Joining exons in different combinations so one gene makes several proteins.",
+   "Biochemistry › Molecular biology"
+  ],
+  "operon": [
+   "Operon",
+   "Bacterial cluster of genes under one promoter and one control region.",
+   "Biochemistry › Molecular biology"
+  ],
+  "sigma factor": [
+   "Sigma factor",
+   "Bacterial subunit that lets RNA polymerase recognise promoters.",
+   "Biochemistry › Molecular biology"
+  ],
+  "epigenetics": [
+   "Epigenetics",
+   "Heritable control of gene activity by DNA methylation, histone marks and RNAs.",
+   "Biochemistry › Molecular biology"
+  ],
+  "genomic imprinting": [
+   "Genomic imprinting",
+   "Parent-of-origin silencing of one allele, as in Prader-Willi and Angelman syndromes.",
+   "Biochemistry › Molecular biology"
+  ],
+  "microrna": [
+   "microRNA",
+   "Small RNA that guides RISC to mRNA and reduces its expression.",
+   "Biochemistry › Molecular biology"
+  ],
+  "antisense oligonucleotide": [
+   "Antisense oligonucleotide",
+   "Short synthetic nucleic acid that binds RNA to change splicing or lower expression.",
+   "Pharmacology › Gene therapies"
+  ],
+  "rifampin": [
+   "Rifampin",
+   "Rifamycin antibiotic that blocks bacterial RNA polymerase and strongly induces CYP enzymes.",
+   "Pharmacology › Antimicrobials"
+  ],
+  "amatoxin": [
+   "Amatoxin",
+   "Toxin of death cap mushrooms that inhibits RNA polymerase II and injures the liver.",
+   "Emergency medicine › Toxicology"
+  ],
+  "nuclear receptor": [
+   "Nuclear receptor",
+   "Ligand-activated transcription factor (steroid, thyroid, vitamin D, retinoid).",
+   "Biochemistry › Molecular biology"
+  ],
+  "dna methylation": [
+   "DNA methylation",
+   "Addition of methyl groups to cytosine in CpG islands, usually silencing the gene.",
+   "Biochemistry › Molecular biology"
+  ],
+  "histone acetylation": [
+   "Histone acetylation",
+   "Addition of acetyl groups to histones that opens chromatin and raises expression.",
+   "Biochemistry › Molecular biology"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

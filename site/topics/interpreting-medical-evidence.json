@@ -1,0 +1,1563 @@
+{
+ "title": "Interpreting medical evidence",
+ "category": [
+  "Biostatistics and epidemiology",
+  "Interpreting medical evidence"
+ ],
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Interpreting medical evidence means judging whether a study result is **true, important and useful for your patient**. It starts with the question and the study design, then looks at bias, chance and effect size. {20, 9}"
+    },
+    {
+     "p": "Bias, confounding and random error can each mimic or hide a real effect. Randomization controls confounding; blinding and complete follow-up protect against bias; a confidence interval shows the play of chance. {4, 5}"
+    },
+    {
+     "p": "Results are read as **absolute effects** (risk difference, number needed to treat) as well as relative ones. Tests are judged by likelihood ratios and predictive values, which change with prevalence. {8}"
+    },
+    {
+     "p": "The last step is application: does the trial population, outcome and harm profile match this patient? Grade the overall certainty (GRADE) before changing practice. {7}"
+    },
+    {
+     "mindmap": {
+      "root": "Interpreting evidence",
+      "nodes": [
+       {
+        "t": "Designs",
+        "s": "designs",
+        "c": [
+         "RCT, cohort, case-control",
+         "Evidence pyramid"
+        ]
+       },
+       {
+        "t": "Bias",
+        "s": "bias",
+        "c": [
+         "Selection, information, confounding",
+         "Randomize, blind, adjust"
+        ]
+       },
+       {
+        "t": "Effect size",
+        "s": "effects",
+        "c": [
+         "RR, OR, HR, ARR, NNT",
+         "Absolute beats relative"
+        ]
+       },
+       {
+        "t": "Chance",
+        "s": "chance",
+        "c": [
+         "p value, confidence interval",
+         "Power, multiplicity"
+        ]
+       },
+       {
+        "t": "Test studies",
+        "s": "tests",
+        "c": [
+         "Sensitivity, specificity, LR",
+         "PPV depends on prevalence"
+        ]
+       },
+       {
+        "t": "Reviews",
+        "s": "reviews",
+        "c": [
+         "Meta-analysis, heterogeneity",
+         "GRADE certainty"
+        ]
+       },
+       {
+        "t": "Appraisal",
+        "s": "appraisal",
+        "c": [
+         "Valid? Important? Applicable?",
+         "Stepwise checklist"
+        ]
+       },
+       {
+        "t": "Causation",
+        "s": "causation",
+        "c": [
+         "Hill considerations",
+         "Target trial emulation"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Core definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**[[Internal validity]]:** are the results true for the people studied? {4, 5}",
+      "**[[External validity]]:** do the results apply to other patients? (generalizability)",
+      "**[[Bias]]:** systematic error that pushes results in one direction {4}",
+      "**[[Confounding]]:** a third factor linked to both exposure and outcome distorts the association {6}",
+      "**Random error:** chance variation; shrinks as sample size grows",
+      "**Precision** is a narrow confidence interval; **accuracy** is closeness to the truth",
+      "**Efficacy** is effect under ideal trial conditions; **effectiveness** is effect in routine practice"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Bias and chance are different problems. A bigger sample cuts chance, not bias."
+     }
+    },
+    {
+     "h": "Evidence-based practice {20}"
+    },
+    {
+     "ul": [
+      "**Ask** a focused question (PICO: population, intervention, comparison, outcome)",
+      "**Acquire** the best evidence",
+      "**Appraise** it",
+      "**Apply** it with the patient's values and the clinician's judgment",
+      "**Assess** the result"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Ask, find, appraise, apply, check: five steps from question to bedside."
+     }
+    }
+   ]
+  },
+  {
+   "id": "designs",
+   "title": "Study designs and the evidence hierarchy",
+   "blocks": [
+    {
+     "table": {
+      "title": "Common designs",
+      "cols": [
+       "Question it answers",
+       "Main weakness"
+      ],
+      "rows": [
+       {
+        "group": "Experimental"
+       },
+       {
+        "label": "Randomized controlled trial",
+        "cells": [
+         "Does an intervention work?",
+         "Cost, short follow-up, selected patients"
+        ]
+       },
+       {
+        "label": "Cluster or crossover trial",
+        "cells": [
+         "Group-level or within-patient effects",
+         "Contamination; carry-over"
+        ]
+       },
+       {
+        "group": "Observational analytic"
+       },
+       {
+        "label": "Cohort",
+        "cells": [
+         "Risk of outcome after an exposure; incidence",
+         "Confounding, loss to follow-up"
+        ]
+       },
+       {
+        "label": "Case-control",
+        "cells": [
+         "Exposures linked to a rare disease; odds ratio",
+         "Recall and selection bias"
+        ]
+       },
+       {
+        "label": "Cross-sectional",
+        "cells": [
+         "Prevalence at one point in time",
+         "Cannot show sequence of events"
+        ]
+       },
+       {
+        "group": "Descriptive and synthesis"
+       },
+       {
+        "label": "Case report or series",
+        "cells": [
+         "Hypothesis generation",
+         "No comparison group"
+        ]
+       },
+       {
+        "label": "Systematic review and meta-analysis",
+        "cells": [
+         "Pooled answer across studies",
+         "Garbage in, garbage out; publication bias"
+        ]
+       }
+      ],
+      "label": "Design",
+      "cite": [
+       1,
+       3,
+       9
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Hierarchy:** well-conducted systematic reviews of RCTs are strongest; then RCTs; cohort and case-control; case series; expert opinion {9}",
+      [
+       "A flawed RCT can be weaker than a strong cohort study",
+       "Design cannot be fixed by statistics later {9}"
+      ],
+      "**Choose by the question:** harm and rare events often come from observational data {6}",
+      "**Clinical trial phases**",
+      [
+       "Phase 1: safety and dose",
+       "Phase 2: signal of effect",
+       "Phase 3: confirms benefit against a comparator",
+       "Phase 4: post-marketing surveillance"
+      ]
+     ]
+    },
+    {
+     "flow": {
+      "title": "Which design fits the question?",
+      "cite": [
+       1,
+       3,
+       9
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Clinical question"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Intervention you can assign?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Randomized trial",
+        "items": [
+         "Best for treatment effects"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Rare outcome or rare disease?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "test",
+        "t": "Case-control",
+        "items": [
+         "Compare past exposures"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Need incidence or risk over time?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "test",
+        "t": "Cohort",
+        "items": [
+         "Follow exposed and unexposed"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Prevalence or diagnosis",
+        "items": [
+         "Cross-sectional or test study"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "caption": "Randomize whenever the intervention can be assigned; use observational designs for harm, rare disease and exposures."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bias",
+   "title": "Bias and confounding",
+   "blocks": [
+    {
+     "table": {
+      "title": "Common biases",
+      "cols": [
+       "How it arises",
+       "How to reduce it"
+      ],
+      "rows": [
+       {
+        "group": "Selection"
+       },
+       {
+        "label": "Selection bias",
+        "cells": [
+         "Groups differ because of how people entered",
+         "Random allocation, concealed allocation"
+        ]
+       },
+       {
+        "label": "Loss to follow-up",
+        "cells": [
+         "Dropouts differ from completers",
+         "Minimize attrition; intention-to-treat"
+        ]
+       },
+       {
+        "label": "Healthy-user bias",
+        "cells": [
+         "People who take a therapy are healthier overall",
+         "Adjust; active comparator design"
+        ]
+       },
+       {
+        "group": "Information"
+       },
+       {
+        "label": "Recall bias",
+        "cells": [
+         "Cases remember exposures differently",
+         "Use records; blind interviewers"
+        ]
+       },
+       {
+        "label": "Measurement bias",
+        "cells": [
+         "Outcome assessed unevenly",
+         "Blinded outcome assessment"
+        ]
+       },
+       {
+        "label": "Performance and detection bias",
+        "cells": [
+         "Care or looking differs between groups",
+         "Blind patients and staff"
+        ]
+       },
+       {
+        "group": "Screening biases"
+       },
+       {
+        "label": "Lead-time bias",
+        "cells": [
+         "Earlier diagnosis looks like longer survival",
+         "Compare mortality, not survival from diagnosis"
+        ]
+       },
+       {
+        "label": "Length-time bias",
+        "cells": [
+         "Screening finds slow, indolent cases",
+         "Randomize to screening"
+        ]
+       },
+       {
+        "label": "Overdiagnosis",
+        "cells": [
+         "Detects disease that would never cause harm",
+         "Population mortality outcomes"
+        ]
+       }
+      ],
+      "label": "Bias",
+      "cite": [
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "h": "Handling confounding {6}"
+    },
+    {
+     "ul": [
+      "**Design:** randomization, restriction, matching",
+      "**Analysis:** stratification, multivariable regression, propensity scores",
+      "**Limits:** adjustment fixes only measured confounders {6}",
+      "**Residual confounding** remains in all observational work {6, 10}"
+     ]
+    },
+    {
+     "ul": [
+      "**[[Intention-to-treat|intention to treat]]:** analyze as randomized; keeps the benefit of randomization {1}",
+      "**Per-protocol:** analyze those who followed the protocol; can reintroduce bias {1}",
+      "**Concealed allocation** differs from **blinding**: one protects assignment, the other protects assessment {1, 4}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "When a headline trial does not fit the patient in front of you, work from their own baseline risk and the absolute effect, not the relative one."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If a treatment group is healthier at baseline, ask whether the drug or the selection explains the difference."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A screening program reports five-year survival of 90% from diagnosis compared with 60% without screening, but cancer mortality is unchanged. Which bias best explains this?",
+      "options": [
+       "Recall bias",
+       "Lead-time bias",
+       "Confounding by indication",
+       "Attrition bias",
+       "Observer bias"
+      ],
+      "a": 1,
+      "why": "Screening finds disease earlier, so survival measured from diagnosis is longer even if death occurs at the same age. Population mortality is the unbiased outcome.",
+      "cite": [
+       4,
+       6
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "effects",
+   "title": "Effect measures",
+   "blocks": [
+    {
+     "table": {
+      "title": "Measures of effect",
+      "cols": [
+       "Formula",
+       "Reading it"
+      ],
+      "rows": [
+       {
+        "label": "Absolute risk reduction (ARR)",
+        "cells": [
+         "Control event rate minus treatment event rate",
+         "Real change in risk"
+        ]
+       },
+       {
+        "label": "Relative risk (RR)",
+        "cells": [
+         "Treatment risk divided by control risk",
+         "RR < 1 means benefit if the outcome is bad"
+        ]
+       },
+       {
+        "label": "Relative risk reduction (RRR)",
+        "cells": [
+         "1 minus RR",
+         "Large numbers can hide a tiny absolute effect"
+        ]
+       },
+       {
+        "label": "Number needed to treat (NNT)",
+        "cells": [
+         "1 divided by ARR",
+         "Patients treated for one to benefit"
+        ]
+       },
+       {
+        "label": "Number needed to harm (NNH)",
+        "cells": [
+         "1 divided by absolute risk increase",
+         "Patients treated for one harmed"
+        ]
+       },
+       {
+        "label": "Odds ratio (OR)",
+        "cells": [
+         "Odds in exposed divided by odds in unexposed",
+         "Approximates RR when the outcome is rare"
+        ]
+       },
+       {
+        "label": "Hazard ratio (HR)",
+        "cells": [
+         "Ratio of event rates over time",
+         "Average effect across follow-up"
+        ]
+       }
+      ],
+      "label": "Measure",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "h": "Worked example: trial of a drug to prevent a bad outcome"
+    },
+    {
+     "table": {
+      "title": "Same trial, different ways to say it",
+      "cols": [
+       "Value"
+      ],
+      "rows": [
+       {
+        "label": "Events in control",
+        "cells": [
+         "40 of 200 = 20%"
+        ]
+       },
+       {
+        "label": "Events on treatment",
+        "cells": [
+         "20 of 200 = 10%"
+        ]
+       },
+       {
+        "label": "ARR",
+        "cells": [
+         "10 percentage points"
+        ]
+       },
+       {
+        "label": "RR",
+        "cells": [
+         "0.5"
+        ]
+       },
+       {
+        "label": "RRR",
+        "cells": [
+         "50%"
+        ]
+       },
+       {
+        "label": "NNT",
+        "cells": [
+         "1 / 0.10 = 10"
+        ]
+       },
+       {
+        "label": "OR",
+        "cells": [
+         "(20/180) / (40/160) = 0.44"
+        ]
+       }
+      ],
+      "label": "Measure"
+     }
+    },
+    {
+     "ul": [
+      "**Always ask for the baseline risk**",
+      [
+       "The same RRR of 50% is NNT 10 at 20% baseline risk but NNT 200 at 1% baseline risk",
+       "NNT depends on follow-up time: state it"
+      ],
+      "**Relative effects transfer better** between populations; **absolute effects** guide decisions for an individual patient {1}",
+      "**Composite endpoints** can be driven by the softest component; check each part"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "In a trial, 12% of control patients and 9% of treated patients have a stroke over 3 years. What is the NNT over 3 years?",
+      "options": [
+       "3",
+       "8",
+       "33",
+       "25",
+       "100"
+      ],
+      "a": 2,
+      "why": "ARR = 12% - 9% = 3 percentage points = 0.03; NNT = 1 / 0.03, about 33. The relative risk reduction is 25% and is not the NNT.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "ck",
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chance",
+   "title": "Chance: p values, confidence intervals and power",
+   "blocks": [
+    {
+     "ul": [
+      "**[[P value|p value]]:** probability of data at least this extreme if the null hypothesis were true {11}",
+      [
+       "It is **not** the probability that the result is true",
+       "It does not measure effect size or importance {11}"
+      ],
+      "**[[Confidence interval|confidence interval]] (CI):** range of effect sizes compatible with the data",
+      [
+       "Narrow CI → precise",
+       "CI crossing 1 (ratio) or 0 (difference) → not statistically significant at that level",
+       "Read the CI to see whether a clinically important effect is still possible {12}"
+      ],
+      "**Type I error (alpha):** false positive; usually set at 5%",
+      "**Type II error (beta):** false negative; power = 1 - beta",
+      "**Power** rises with sample size, effect size and event rate"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "**Absence of evidence is not evidence of absence** {12}",
+      [
+       "A small trial with a wide CI may simply be underpowered"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Multiplicity, subgroups and early stopping {13, 14}"
+    },
+    {
+     "ul": [
+      "**Many outcomes or subgroups** raise the chance of false positives",
+      [
+       "Prespecify the primary outcome",
+       "Look for a significant interaction test, not separate p values per subgroup"
+      ],
+      "**Multiplicity:** correct for multiple testing when claims will be made on each result; some argue against routine adjustment {13}",
+      "**Early stopping for benefit** tends to overestimate effect",
+      "**Fragility index:** number of event changes that would make a significant result non-significant {14}",
+      [
+       "Many significant RCTs have low fragility {14}"
+      ],
+      "**Statistical significance is not clinical significance** {11, 14}"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "A p value of 0.04 and a p value of 0.06 are not categorically different; the ASA statement warns against using a threshold alone {11}."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A small trial finds no difference in mortality, with a hazard ratio of 0.70 and a 95% CI of 0.40 to 1.22. Which interpretation is best?",
+      "options": [
+       "The treatment is proven ineffective",
+       "The treatment is proven harmful",
+       "The result is inconclusive; a clinically important benefit is still possible",
+       "The p value proves the null hypothesis",
+       "The study is biased"
+      ],
+      "a": 2,
+      "why": "The interval includes both a large benefit and a small harm. Failing to show a difference is not proof of no difference, especially in an underpowered study.",
+      "cite": [
+       12,
+       11
+      ]
+     },
+     "lv": [
+      "board",
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "title": "Studying diagnostic tests",
+   "blocks": [
+    {
+     "ul": [
+      "**[[Sensitivity]]:** proportion of diseased people with a positive test",
+      [
+       "High sensitivity → a negative result helps rule out disease"
+      ],
+      "**[[Specificity]]:** proportion of healthy people with a negative test",
+      [
+       "High specificity → a positive result helps rule in disease"
+      ],
+      "**Positive predictive value (PPV):** probability of disease given a positive test",
+      "**Negative predictive value (NPV):** probability of no disease given a negative test",
+      "**[[Likelihood ratio|likelihood ratio]] positive (LR+):** sensitivity / (1 - specificity)",
+      "**Likelihood ratio negative (LR-):** (1 - sensitivity) / specificity"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "**Sensitivity and specificity** are properties of the test (but vary with case mix) {8}",
+      "**Predictive values** change with disease prevalence {8}",
+      "**Pretest odds × LR = post-test odds**",
+      "**ROC curve:** plots sensitivity against 1 - specificity across cut-offs; area under the curve summarizes discrimination"
+     ]
+    },
+    {
+     "h": "Worked example: prevalence 10% in 1000 patients"
+    },
+    {
+     "table": {
+      "title": "Test with sensitivity 90% and specificity 80%",
+      "cols": [
+       "Diseased",
+       "Not diseased"
+      ],
+      "rows": [
+       {
+        "label": "Test positive",
+        "cells": [
+         "90 (true positive)",
+         "180 (false positive)"
+        ]
+       },
+       {
+        "label": "Test negative",
+        "cells": [
+         "10 (false negative)",
+         "720 (true negative)"
+        ]
+       }
+      ],
+      "label": "Result"
+     }
+    },
+    {
+     "ul": [
+      "**PPV** = 90 / 270 = 33%",
+      "**NPV** = 720 / 730 = 99%",
+      "**LR+** = 0.90 / 0.20 = 4.5",
+      "**LR-** = 0.10 / 0.80 = 0.125",
+      "**At 1% prevalence** the same test has a PPV of about 4%: most positives are false"
+     ]
+    },
+    {
+     "ul": [
+      "**Reporting:** use STARD for diagnostic accuracy studies; judge bias with QUADAS-2 {15, 16}",
+      [
+       "Was the reference standard applied to everyone?",
+       "Was the test interpreted blind to the reference?",
+       "Was the patient spectrum like your practice?",
+       "Did the cut-off come from the same data?"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A positive screening test in a low-prevalence population is mostly false positives. Pretest probability matters more than the lab value."
+     }
+    },
+    {
+     "mcq": {
+      "q": "The same test (sensitivity 90%, specificity 90%) is used in a clinic where disease prevalence is 1% and in a referral centre where it is 30%. What happens to PPV in the clinic compared with the referral centre?",
+      "options": [
+       "It is higher in the clinic",
+       "It is lower in the clinic",
+       "It is unchanged",
+       "Specificity falls in the clinic",
+       "Sensitivity rises in the clinic"
+      ],
+      "a": 1,
+      "why": "PPV falls as prevalence falls, while sensitivity and specificity stay the same. In the clinic most positive tests are false positives.",
+      "cite": [
+       8
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reviews",
+   "title": "Systematic reviews, meta-analysis and certainty",
+   "blocks": [
+    {
+     "ul": [
+      "**Systematic review:** prespecified question, comprehensive search, explicit methods {2}",
+      "**Meta-analysis:** statistical pooling of results; fixed-effect or random-effects model",
+      "**[[Heterogeneity]]:** differences between study results; quantified by I² and examined by subgroup or meta-regression",
+      "**Publication bias:** positive studies are published more; look for funnel plot asymmetry",
+      "**Garbage in, garbage out:** pooling biased trials gives a precise but biased answer"
+     ]
+    },
+    {
+     "h": "GRADE: how certain is the evidence? {7}"
+    },
+    {
+     "ul": [
+      "**High certainty:** further research is unlikely to change the estimate",
+      "**Moderate / low / very low:** progressively less sure",
+      "**Start:** randomized evidence starts high; observational evidence starts low {7}",
+      [
+       "Rate down for risk of bias, inconsistency, indirectness, imprecision, publication bias",
+       "Rate up for large effect, dose-response, plausible confounding that opposes the effect"
+      ],
+      "**Strength of recommendation** is separate: strong or weak (conditional) depending on certainty, balance of harms and benefits, values and cost {7}"
+     ]
+    },
+    {
+     "table": {
+      "title": "Reporting standards and risk-of-bias tools",
+      "cols": [
+       "Use it for",
+       "Source"
+      ],
+      "rows": [
+       {
+        "label": "CONSORT",
+        "cells": [
+         "Reporting randomized trials",
+         "{1}"
+        ]
+       },
+       {
+        "label": "STROBE",
+        "cells": [
+         "Reporting observational studies",
+         "{3}"
+        ]
+       },
+       {
+        "label": "PRISMA 2020",
+        "cells": [
+         "Reporting systematic reviews",
+         "{2}"
+        ]
+       },
+       {
+        "label": "STARD",
+        "cells": [
+         "Reporting diagnostic accuracy studies",
+         "{15}"
+        ]
+       },
+       {
+        "label": "RoB 2",
+        "cells": [
+         "Risk of bias in randomized trials",
+         "{4}"
+        ]
+       },
+       {
+        "label": "ROBINS-I",
+        "cells": [
+         "Risk of bias in non-randomized studies of interventions",
+         "{5}"
+        ]
+       },
+       {
+        "label": "QUADAS-2",
+        "cells": [
+         "Risk of bias in diagnostic accuracy studies",
+         "{16}"
+        ]
+       }
+      ],
+      "label": "Tool",
+      "cite": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       15,
+       16
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "appraisal",
+   "title": "How to appraise a study",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Critical appraisal in four steps",
+      "cite": [
+       4,
+       5,
+       7
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Find the study",
+        "items": [
+         "Identify design and question"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Is it valid?",
+        "items": [
+         "Randomized? Blinded? Complete follow-up?"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "stop",
+        "t": "Discard or downgrade",
+        "items": [
+         "High risk of bias"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Are results important?",
+        "items": [
+         "Absolute effect, CI"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "ok",
+        "t": "Not useful",
+        "items": [
+         "Small or imprecise effect"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Applicable to my patient?",
+        "items": [
+         "Population, setting, outcomes, harms"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "ok",
+        "t": "Do not apply",
+        "items": [
+         "Different population"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Apply with patient values",
+        "items": [
+         "Re-check certainty (GRADE)"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ]
+      ],
+      "caption": "Validity first, then size and precision of effect, then fit to your patient."
+     }
+    },
+    {
+     "h": "Questions to ask of a trial {1, 4}"
+    },
+    {
+     "ul": [
+      "**Randomization and concealment:** were groups comparable at baseline?",
+      "**Blinding:** who knew the allocation?",
+      "**Follow-up:** how many were lost, and was ITT used?",
+      "**Outcomes:** patient-important or surrogate? Was the primary outcome prespecified?",
+      "**Precision:** how wide is the CI?",
+      "**Harms:** were adverse events reported with the same rigor as benefits?",
+      "**Funding and conflicts:** sponsor role in design and analysis",
+      "**Registration:** was the protocol registered beforehand?"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "Special trial types {1, 17}"
+    },
+    {
+     "ul": [
+      "**[[Non-inferiority trial|non-inferiority]]:** shows a new treatment is not worse than the control by more than a prespecified margin",
+      [
+       "Margin must be clinically justified",
+       "Per-protocol and ITT analyses should agree",
+       "Non-inferiority can be wrong by sloppy conduct that favors the new drug"
+      ],
+      "**[[Surrogate endpoint|surrogate endpoint]]:** a lab or imaging marker standing in for a clinical outcome",
+      [
+       "Valid only if the marker predicts the patient outcome and captures the treatment effect",
+       "Association with survival does not guarantee drug effects match {17}"
+      ],
+      "**Subgroup finding:** treat as hypothesis-generating unless prespecified with a significant interaction"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A new anticoagulant is shown to be non-inferior to warfarin for stroke prevention using a prespecified margin. What does this result support?",
+      "options": [
+       "It is superior to warfarin",
+       "It is not worse than warfarin by more than the margin",
+       "It has fewer bleeding events",
+       "It is equivalent in all outcomes",
+       "The trial must have been underpowered"
+      ],
+      "a": 1,
+      "why": "Non-inferiority supports only that the new drug is not unacceptably worse for the primary outcome. Superiority and safety need separate prespecified testing.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "causation",
+   "title": "Causation and modern methods",
+   "blocks": [
+    {
+     "h": "Bradford Hill considerations {18}"
+    },
+    {
+     "ul": [
+      "**Strength** of the association",
+      "**Consistency** across studies and settings",
+      "**Specificity**",
+      "**Temporality:** cause precedes effect (the only essential one)",
+      "**Biological gradient** (dose-response)",
+      "**Plausibility** and **coherence** with biology",
+      "**Experiment:** does removing the exposure reduce risk?",
+      "**Analogy**"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Time first, then size, repeat, dose, biology: the order you ask the questions at the bedside."
+     }
+    },
+    {
+     "h": "Target trial emulation {10}"
+    },
+    {
+     "ul": [
+      "**Idea:** specify the randomized trial you would run, then emulate it with observational data",
+      [
+       "Define eligibility, treatment strategies, time zero, outcome, follow-up and analysis",
+       "Aligning time zero with treatment assignment avoids immortal-time bias {10}"
+      ],
+      "**Real-world evidence** can answer questions RCTs cannot, but only with explicit design and sensitivity analysis"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies {10, 11, 19}"
+    },
+    {
+     "ul": [
+      "**Replication crisis:** small studies and flexible analyses make many findings false {19}",
+      "**p values** versus estimation and CIs {11}",
+      "**Observational versus randomized evidence:** when can observational data guide practice? {6, 10}",
+      "**Surrogate endpoints** in drug approval {17}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Screening raises 5-year survival but not mortality",
+        "Lead-time (or length-time) bias; use mortality"
+       ],
+       [
+        "Trial: ARR 3%",
+        "NNT about 33"
+       ],
+       [
+        "RR 0.5 for rare event at 1% baseline",
+        "NNT 200: small absolute benefit"
+       ],
+       [
+        "Case-control study result",
+        "Odds ratio; recall and selection bias"
+       ],
+       [
+        "Cohort study result",
+        "Relative risk and incidence; confounding"
+       ],
+       [
+        "95% CI for RR 0.7 to 1.3",
+        "Not statistically significant; effect uncertain"
+       ],
+       [
+        "Test with 90% sensitivity, 1% prevalence",
+        "Low PPV; most positives are false"
+       ],
+       [
+        "Rule-out test",
+        "High sensitivity (SnNout)"
+       ],
+       [
+        "Rule-in test",
+        "High specificity (SpPin)"
+       ],
+       [
+        "Analyze patients as randomized",
+        "Intention-to-treat"
+       ],
+       [
+        "Pooled studies differ greatly",
+        "High I²; explore heterogeneity"
+       ],
+       [
+        "Observational evidence starts at",
+        "Low certainty in GRADE; can be rated up"
+       ]
+      ],
+      "cite": [
+       1,
+       8,
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "==Bias is systematic error; chance is random error==",
+      "^^Randomization controls known and unknown confounders^^",
+      "==ITT preserves randomization; per-protocol risks bias==",
+      "^^NNT = 1 / ARR; relative measures hide baseline risk^^",
+      "==PPV and NPV change with prevalence; sensitivity and specificity do not (in principle)==",
+      "^^Absence of evidence is not evidence of absence^^",
+      "==CIs crossing the null mean not statistically significant==",
+      "^^Lead-time bias inflates survival, not mortality benefit^^",
+      "==Non-inferiority needs a prespecified margin==",
+      "^^Temporality is the one essential Hill criterion^^",
+      "==GRADE: RCT start high, observational start low==",
+      "^^Surrogate markers need validation against patient outcomes^^"
+     ],
+     "lv": [
+      "s1",
+      "ck",
+      "intern",
+      "res",
+      "oncall",
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Schulz KF, Altman DG, Moher D, et al. CONSORT 2010 statement: updated guidelines for reporting parallel group randomised trials. *BMJ*. 2010;340:c332.",
+   "doi": "10.1136/bmj.c332",
+   "title": "CONSORT 2010",
+   "source": "BMJ · 2010"
+  },
+  {
+   "text": "Page MJ, McKenzie JE, Bossuyt PM, et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. *BMJ*. 2021;372:n71.",
+   "doi": "10.1136/bmj.n71",
+   "title": "PRISMA 2020",
+   "source": "BMJ · 2021"
+  },
+  {
+   "text": "von Elm E, Altman DG, Egger M, et al. Strengthening the reporting of observational studies in epidemiology (STROBE) statement. *BMJ*. 2007;335(7624):806-808.",
+   "doi": "10.1136/bmj.39335.541782.AD",
+   "title": "STROBE statement",
+   "source": "BMJ · 2007"
+  },
+  {
+   "text": "Sterne JAC, Savović J, Page MJ, et al. RoB 2: a revised tool for assessing risk of bias in randomised trials. *BMJ*. 2019;366:l4898.",
+   "doi": "10.1136/bmj.l4898",
+   "title": "RoB 2 tool",
+   "source": "BMJ · 2019"
+  },
+  {
+   "text": "Sterne JA, Hernán MA, Reeves BC, et al. ROBINS-I: a tool for assessing risk of bias in non-randomised studies of interventions. *BMJ*. 2016;355:i4919.",
+   "doi": "10.1136/bmj.i4919",
+   "title": "ROBINS-I tool",
+   "source": "BMJ · 2016"
+  },
+  {
+   "text": "Black N. Why we need observational studies to evaluate the effectiveness of health care. *BMJ*. 1996;312(7040):1215-1218.",
+   "doi": "10.1136/bmj.312.7040.1215",
+   "title": "Why observational studies",
+   "source": "BMJ · 1996"
+  },
+  {
+   "text": "Guyatt GH, Oxman AD, Vist GE, et al. GRADE: an emerging consensus on rating quality of evidence and strength of recommendations. *BMJ*. 2008;336(7650):924-926.",
+   "doi": "10.1136/bmj.39489.470347.AD",
+   "title": "GRADE consensus",
+   "source": "BMJ · 2008"
+  },
+  {
+   "text": "Altman DG, Bland JM. Diagnostic tests 1: sensitivity and specificity. *BMJ*. 1994;308(6943):1552.",
+   "doi": "10.1136/bmj.308.6943.1552",
+   "title": "Sensitivity and specificity",
+   "source": "BMJ · 1994"
+  },
+  {
+   "text": "Murad MH, Asi N, Alsawas M, Alahdab F. New evidence pyramid. *Evid Based Med*. 2016;21(4):125-127.",
+   "doi": "10.1136/ebmed-2016-110401",
+   "title": "New evidence pyramid",
+   "source": "EBM · 2016"
+  },
+  {
+   "text": "Hernán MA, Robins JM. Using big data to emulate a target trial when a randomized trial is not available. *Am J Epidemiol*. 2016;183(8):758-764.",
+   "doi": "10.1093/aje/kwv254",
+   "title": "Target trial emulation",
+   "source": "Am J Epidemiol · 2016"
+  },
+  {
+   "text": "Wasserstein RL, Lazar NA. The ASA statement on p-values: context, process, and purpose. *Am Stat*. 2016;70(2):129-133.",
+   "doi": "10.1080/00031305.2016.1154108",
+   "title": "ASA statement on p-values",
+   "source": "Am Stat · 2016"
+  },
+  {
+   "text": "Altman DG, Bland JM. Absence of evidence is not evidence of absence. *BMJ*. 1995;311(7003):485.",
+   "doi": "10.1136/bmj.311.7003.485",
+   "title": "Absence of evidence",
+   "source": "BMJ · 1995"
+  },
+  {
+   "text": "Rothman KJ. No adjustments are needed for multiple comparisons. *Epidemiology*. 1990;1(1):43-46.",
+   "doi": "10.1097/00001648-199001000-00010",
+   "title": "Multiple comparisons",
+   "source": "Epidemiology · 1990"
+  },
+  {
+   "text": "Walsh M, Srinathan SK, McAuley DF, et al. The statistical significance of randomized controlled trial results is frequently fragile: a case for a Fragility Index. *J Clin Epidemiol*. 2014;67(6):622-628.",
+   "doi": "10.1016/j.jclinepi.2013.10.019",
+   "title": "Fragility index",
+   "source": "J Clin Epidemiol · 2014"
+  },
+  {
+   "text": "Bossuyt PM, Reitsma JB, Bruns DE, et al. STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies. *BMJ*. 2015;351:h5527.",
+   "doi": "10.1136/bmj.h5527",
+   "title": "STARD 2015",
+   "source": "BMJ · 2015"
+  },
+  {
+   "text": "Whiting PF, Rutjes AWS, Westwood ME, et al. QUADAS-2: a revised tool for the quality assessment of diagnostic accuracy studies. *Ann Intern Med*. 2011;155(8):529-536.",
+   "doi": "10.7326/0003-4819-155-8-201110180-00009",
+   "title": "QUADAS-2",
+   "source": "Ann Intern Med · 2011"
+  },
+  {
+   "text": "Prasad V, Kim C, Burotto M, Vandross A. The strength of association between surrogate end points and survival in oncology. *JAMA Intern Med*. 2015;175(8):1389-1398.",
+   "doi": "10.1001/jamainternmed.2015.2829",
+   "title": "Surrogate end points in oncology",
+   "source": "JAMA Intern Med · 2015"
+  },
+  {
+   "text": "Hill AB. The environment and disease: association or causation? *Proc R Soc Med*. 1965;58(5):295-300.",
+   "doi": "10.1177/003591576505800503",
+   "title": "Hill: association or causation",
+   "source": "Proc R Soc Med · 1965"
+  },
+  {
+   "text": "Ioannidis JPA. Why most published research findings are false. *PLoS Med*. 2005;2(8):e124.",
+   "doi": "10.1371/journal.pmed.0020124",
+   "title": "Why most findings are false",
+   "source": "PLoS Med · 2005"
+  },
+  {
+   "text": "Sackett DL, Rosenberg WMC, Gray JAM, Haynes RB, Richardson WS. Evidence based medicine: what it is and what it isn't. *BMJ*. 1996;312(7023):71-72.",
+   "doi": "10.1136/bmj.312.7023.71",
+   "title": "What EBM is",
+   "source": "BMJ · 1996"
+  }
+ ],
+ "glossary": {
+  "bias": [
+   "Bias",
+   "Systematic error that pushes results away from the truth.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "confounding": [
+   "Confounding",
+   "Distortion of an association by a third factor linked to both exposure and outcome.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "internal validity": [
+   "Internal validity",
+   "Degree to which results are true for the people studied.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "external validity": [
+   "External validity",
+   "Degree to which results apply to other patients and settings.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "rct": [
+   "Randomized controlled trial",
+   "Experiment in which participants are randomly assigned to interventions.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "intention to treat": [
+   "Intention-to-treat analysis",
+   "Analysis of participants in the groups to which they were randomized.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "nnt": [
+   "Number needed to treat",
+   "Reciprocal of the absolute risk reduction.",
+   "Biostatistics and epidemiology › Statistical analysis of data"
+  ],
+  "arr": [
+   "Absolute risk reduction",
+   "Difference in event rates between control and treatment groups.",
+   "Biostatistics and epidemiology › Statistical analysis of data"
+  ],
+  "relative risk": [
+   "Relative risk",
+   "Ratio of event risk in the treated group to the control group.",
+   "Biostatistics and epidemiology › Statistical analysis of data"
+  ],
+  "odds ratio": [
+   "Odds ratio",
+   "Ratio of the odds of exposure or outcome between two groups.",
+   "Biostatistics and epidemiology › Statistical analysis of data"
+  ],
+  "hazard ratio": [
+   "Hazard ratio",
+   "Ratio of instantaneous event rates over time between two groups.",
+   "Biostatistics and epidemiology › Statistical analysis of data"
+  ],
+  "confidence interval": [
+   "Confidence interval",
+   "Range of values compatible with the data at a stated confidence level.",
+   "Biostatistics and epidemiology › Statistical analysis of data"
+  ],
+  "p value": [
+   "P value",
+   "Probability of data at least as extreme as observed if the null hypothesis is true.",
+   "Biostatistics and epidemiology › Statistical analysis of data"
+  ],
+  "power": [
+   "Statistical power",
+   "Probability of detecting a true effect of a given size; 1 minus type II error.",
+   "Biostatistics and epidemiology › Statistical analysis of data"
+  ],
+  "sensitivity": [
+   "Sensitivity",
+   "Proportion of diseased people with a positive test.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "specificity": [
+   "Specificity",
+   "Proportion of non-diseased people with a negative test.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "likelihood ratio": [
+   "Likelihood ratio",
+   "How much a test result changes the odds of disease.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "lead-time bias": [
+   "Lead-time bias",
+   "Earlier detection lengthens apparent survival without changing time of death.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "grade": [
+   "GRADE",
+   "Framework to rate certainty of evidence and strength of recommendations.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "non-inferiority": [
+   "Non-inferiority trial",
+   "Trial showing a new treatment is not worse than control by more than a set margin.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "surrogate endpoint": [
+   "Surrogate endpoint",
+   "Marker used in place of a clinical outcome.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ],
+  "heterogeneity": [
+   "Heterogeneity",
+   "Variation between study results beyond chance, often measured by I squared.",
+   "Biostatistics and epidemiology › Interpreting medical evidence"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "EBM",
+  "evidence-based medicine",
+  "critical appraisal",
+  "biostatistics",
+  "study design",
+  "NNT",
+  "bias"
+ ]
+}
