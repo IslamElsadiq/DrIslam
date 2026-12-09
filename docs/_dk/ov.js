@@ -102,6 +102,10 @@
       pending[url] = fetch(url, { credentials: 'same-origin' }).then(function (r) {
         if (!r.ok) throw new Error(url + ' ' + r.status);
         return r.json();
+      }).catch(function (e) {
+        /* a failed load must not be remembered: the next search retries it */
+        delete pending[url];
+        throw e;
       });
       return pending[url];
     }
@@ -109,11 +113,15 @@
     function topicsLoad() { if (!topics) topics = json(DATA + 'topics.json'); return topics; }
     function keyOf(tok) { var c = tok.charAt(0); return /[a-z0-9]/.test(c) ? c : '_'; }
     function shard(k) {
-      if (!shards[k]) shards[k] = json(DATA + 'idx/' + k + '.json').catch(function () { return {}; });
+      if (!shards[k]) {
+        shards[k] = json(DATA + 'idx/' + k + '.json').catch(function () { delete shards[k]; return {}; });
+      }
       return shards[k];
     }
     function txtShard(n) {
-      if (!txt[n]) txt[n] = json(DATA + 'txt/' + n + '.json').catch(function () { return []; });
+      if (!txt[n]) {
+        txt[n] = json(DATA + 'txt/' + n + '.json').catch(function () { delete txt[n]; return []; });
+      }
       return txt[n];
     }
     function b64(s) {
