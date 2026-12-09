@@ -1,4 +1,4 @@
-# DrKard — full site backup
+# DrIslam — full site backup
 
 A complete static copy of the public website **https://drkard.com/** (DrKard, a free medical
 reference library), captured on **Wednesday 9 December 2026, 08:05–08:16 EET** (06:05–06:16 UTC)
