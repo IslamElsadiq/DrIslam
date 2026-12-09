@@ -67,6 +67,43 @@ One deliberate difference from the live HTML: Cloudflare injects its analytics b
 line, since it is not part of the site's own files, does nothing offline, and would otherwise make
 every page look changed on every run.
 
+## The DrIslam overlay (`docs/` only)
+
+`docs/` is generated, never hand-edited: `python3 build_pages.py` rebuilds it from `site/`. It
+rewrites paths for a subpath, then hands each page to `overlay/build_overlay.py`, which adds the
+overlay and the rebrand below. `sync.py` calls the same builder, so a fresh sync reproduces both
+without any follow-up step, and the saved pages in `site/` stay byte-identical to the capture.
+`.overlay-cache/` holds the parsed index between builds and is git-ignored.
+
+**Rebrand.** In `docs/` only, the site reads **DrIslam** instead of DrKard: page titles, the header
+wordmark, meta and Open Graph titles, the JSON-LD organisation name, the home hero, and the app
+and footer text, plus the titles inside `topics/*.json`. `drkard.com` and `api.drkard.com` are
+real endpoints and are deliberately left alone, which is why the replacement pattern is
+`DrKard(?!\.com)` and case-sensitive.
+
+**What the overlay adds** (assets in `overlay/assets/`, data built into `docs/_dk/`):
+
+- **Full-text search** over the article text, not just titles: `docs/_dk/data/idx/` (one shard per
+  starting character, loaded on demand) and `txt/` (section titles and snippets). Hits show the
+  topic and section and open the article at that section. The home page adds a "Found in the
+  article text" block under the site's own suggestions.
+- **Installable and offline**: `manifest.webmanifest`, `sw.js`, `_dk/offline.html`. Pages, article
+  JSON and photos are cached as they are read, never up front (the mirror is ~530 MB), and the
+  overlay's offline panel shows what is stored and clears it.
+- **One review queue** across every topic at `_dk/review.html`, with the same Again / Hard / Good /
+  Easy grading as the Study panel, a daily count and a new-card budget.
+- **Export**: a print stylesheet (`@media print` in `ov.css`, plus a `dk-printprep` pass that fixes
+  the flowchart column to 180 mm so the drawn connectors match the printed width) for paper or PDF,
+  and Anki export of the flashcards as tab-separated text tagged `DrIslam::<slug>`.
+- **Progress save and restore**: one JSON file with preferences, notes, bookmarks, quiz scores and
+  review state, written from the overlay's Export button and read back by Import.
+
+Verified by serving `docs/` from a subpath and driving it in a headless browser: search returns
+53 hits for "hepcidin" and 137 for "tourniquet" with the right sections, a review card grades and
+advances, `abcde-approach` prints to 24 A4 pages with its flowchart intact, Anki export produces
+26 rows for that article, progress export downloads and re-imports, and with the network cut the
+article still renders from cache.
+
 ## GitHub Pages copy (`docs/`)
 
 `docs/` holds the same mirror with every internal absolute path rewritten to a relative one, so it
