@@ -6,6 +6,8 @@ them inside docs/ so the mirror in site/ stays byte-identical to the capture:
 
 1. rebrand()    rewrites the DrKard name to DrIslam in the Pages copy only,
                 leaving drkard.com / api.drkard.com (real endpoints) alone.
+                Pages go through it directly; the site's own scripts go through
+                copy_asset(), so chat.js and fb.js are rebranded too.
 2. inject()     adds the overlay stylesheet, script and web-app manifest to
                 every page's <head>.
 3. copy_assets() puts the overlay's files (script, styles, service worker,
@@ -56,12 +58,109 @@ def inject(text, prefix):
     return text[:at] + HEAD.format(p=prefix) + text[at:]
 
 
+def copy_asset(src, dst):
+    """Copy one of the site's own assets into docs/.
+
+    HTML is rebranded by build_pages.py, but the shared scripts carry the site
+    name in their own user-visible strings, so a plain copy would leave a
+    widget calling itself DrKard. They are rebranded here too, which keeps the
+    name consistent and survives every later sync; everything else is copied
+    byte for byte.
+    """
+    if src.endswith(".js"):
+        with open(src, encoding="utf-8", errors="surrogateescape") as fh:
+            text = fh.read()
+        new = rebrand(text)
+        if new != text:
+            with open(dst, "w", encoding="utf-8", errors="surrogateescape") as fh:
+                fh.write(new)
+            return
+    shutil.copy2(src, dst)
+
+
+# ---------------------------------------------------------------- nothing leaves
+# The site sends things to its own backend: feedback, reader ratings, topic
+# requests, an app waitlist, reviews, a chat, Google Analytics through
+# analytics.js, and Google Translate through lang.js. This copy keeps none of
+# it. strip_offsite() removes those tags from every page as it is written,
+# clean.css hides their controls before the first paint, clean.js takes them out
+# of the DOM, and the guard below stops any off-origin request that the site's
+# own inline scripts still try, so the network panel stays empty either way.
+# Google Fonts is replaced by the same Inter files served from this copy.
+
+GUARD = (
+    '<script>/* nothing leaves this copy */\n'
+    '(function(){var O=location.origin;'
+    'function off(u){try{return new URL(u,location.href).origin!==O}catch(e){return false}}'
+    'var f=window.fetch;window.fetch=function(i,n){var u=typeof i==="string"?i:(i&&i.url)||"";'
+    'if(off(u))return Promise.reject(new Error("blocked: off-origin request"));'
+    'return f.apply(this,arguments)};'
+    'var o=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){'
+    'this.__off=off(u);if(!this.__off)return o.apply(this,arguments)};'
+    'var s=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.send=function(){'
+    'if(this.__off)return;return s.apply(this,arguments)};'
+    'if(navigator.sendBeacon){var b=navigator.sendBeacon.bind(navigator);'
+    'navigator.sendBeacon=function(u,d){return off(u)?false:b(u,d)}}'
+    '})();</script>\n'
+)
+
+LOCAL_HEAD = (
+    '<link rel="stylesheet" href="{p}_dk/fonts.css">\n'
+    '<link rel="stylesheet" href="{p}_dk/clean.css">\n'
+    '<script defer src="{p}_dk/clean.js"></script>\n'
+)
+
+GTAG = re.compile(r"<script>\s*window\.dataLayer.*?</script>\s*", re.S)
+OFFSITE_SCRIPT = re.compile(r'<script\b[^>]*\bsrc="https?://[^"]*"[^>]*>\s*</script>\s*', re.I)
+BACKEND_SCRIPT = re.compile(
+    r'<script\b[^>]*\bsrc="[^"]*(?:analytics|chat|fb|lang)\.js"[^>]*>\s*</script>\s*', re.I)
+LINK_TAG = re.compile(r"<link\b[^>]*>\s*", re.I)
+HEAD_TAG = re.compile(r"<head[^>]*>", re.I)
+ABS_SRC = re.compile(r'(\bsrc=")https://drkard\.com/')
+REQUEST_RELS = {"stylesheet", "preconnect", "dns-prefetch", "preload", "prefetch",
+                "modulepreload", "icon", "shortcut", "apple-touch-icon", "manifest"}
+
+
+def _drop_link(m):
+    """Keep link tags that are metadata; drop the ones that fetch something off-site."""
+    tag = m.group(0)
+    rel = re.search(r'rel="([^"]*)"', tag, re.I)
+    href = re.search(r'href="([^"]*)"', tag, re.I)
+    if not rel or not href:
+        return tag
+    rels = {r.strip().lower() for r in rel.group(1).split()}
+    if rels & REQUEST_RELS and re.match(r"https?://", href.group(1), re.I):
+        return ""
+    return tag
+
+
+def strip_offsite(text, prefix):
+    """Remove everything on a page that would talk to another server. Idempotent."""
+    if "_dk/clean.js" in text:
+        return text
+    text = GTAG.sub("", text)
+    text = OFFSITE_SCRIPT.sub("", text)
+    text = BACKEND_SCRIPT.sub("", text)
+    text = LINK_TAG.sub(_drop_link, text)
+    # a few articles point their photos at the live site by absolute URL
+    text = ABS_SRC.sub(lambda m: m.group(1) + prefix, text)
+    m = HEAD_TAG.search(text)
+    if m:
+        text = text[:m.end()] + "\n" + GUARD + LOCAL_HEAD.format(p=prefix) + text[m.end():]
+    return text
+
+
 # ---------------------------------------------------------------- assets
 def copy_assets(dst):
     dk = os.path.join(dst, "_dk")
     os.makedirs(dk, exist_ok=True)
-    for name in ("ov.css", "ov.js", "review.html", "review.js", "offline.html"):
+    for name in ("ov.css", "ov.js", "review.html", "review.js", "offline.html",
+                 "clean.css", "clean.js", "fonts.css"):
         shutil.copy2(os.path.join(ASSETS, name), os.path.join(dk, name))
+    fonts_dst = os.path.join(dk, "fonts")
+    os.makedirs(fonts_dst, exist_ok=True)
+    for name in sorted(os.listdir(os.path.join(ASSETS, "fonts"))):
+        shutil.copy2(os.path.join(ASSETS, "fonts", name), os.path.join(fonts_dst, name))
     for name in ("sw.js", "manifest.webmanifest"):
         shutil.copy2(os.path.join(ASSETS, name), os.path.join(dst, name))
     icons_dst = os.path.join(dst, "icons")

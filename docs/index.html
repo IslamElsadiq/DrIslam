@@ -1,15 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>/* nothing leaves this copy */
+(function(){var O=location.origin;function off(u){try{return new URL(u,location.href).origin!==O}catch(e){return false}}var f=window.fetch;window.fetch=function(i,n){var u=typeof i==="string"?i:(i&&i.url)||"";if(off(u))return Promise.reject(new Error("blocked: off-origin request"));return f.apply(this,arguments)};var o=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){this.__off=off(u);if(!this.__off)return o.apply(this,arguments)};var s=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.send=function(){if(this.__off)return;return s.apply(this,arguments)};if(navigator.sendBeacon){var b=navigator.sendBeacon.bind(navigator);navigator.sendBeacon=function(u,d){return off(u)?false:b(u,d)}}})();</script>
+<link rel="stylesheet" href="_dk/fonts.css">
+<link rel="stylesheet" href="_dk/clean.css">
+<script defer src="_dk/clean.js"></script>
+
 <meta charset="utf-8">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ7QSFCFMM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-DQ7QSFCFMM');
-</script>
-<script defer src="analytics.js"></script>
 <link rel="canonical" href="https://drkard.com/">
 <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://drkard.com/llms.txt">
 <meta name="application-name" content="DrIslam">
@@ -25,9 +23,6 @@
 <title>DrIslam — Free Medical Reference &amp; AMBOSS Knowledge Library Alternative</title>
 <meta name="description" content="DrIslam is a free, open-access alternative to the AMBOSS Knowledge Library and UpToDate. Search 1,500+ guideline-cited medical articles, diagnostic flowcharts, clinical calculators, drugs, and procedures.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e5322d'/%3E%3Cpath d='M10 8h6.2C21.6 8 25 11.2 25 16s-3.4 8-8.8 8H10z' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -722,7 +717,5 @@
   };
 })();
 </script>
-<script src="chat.js" defer></script>
-<script src="fb.js" defer></script>
 </body>
 </html>

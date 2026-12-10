@@ -13,6 +13,9 @@ var OFFLINE = new URL('_dk/offline.html', SCOPE).href;
 
 var PRECACHE = [
   '', '_dk/ov.css', '_dk/ov.js', '_dk/offline.html', '_dk/review.html', '_dk/review.js',
+  '_dk/clean.css', '_dk/clean.js', '_dk/fonts.css',
+  '_dk/fonts/inter-latin.woff2', '_dk/fonts/inter-latin-ext.woff2',
+  '_dk/fonts/inter-tight-latin.woff2', '_dk/fonts/inter-tight-latin-ext.woff2',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   '_dk/data/meta.json', '_dk/data/topics.json'
 ].map(function (p) { return new URL(p, SCOPE).href; });

@@ -28,6 +28,8 @@ ATTR = re.compile(r'((?:href|src|action)=")/(?!/)')
 JS = re.compile(r'(["\'`])/(%s)' % NAMES)
 CSSURL = re.compile(r'url\(/(%s)' % NAMES)
 JSONIMG = re.compile(r'"/img/')
+# scripts that talk to the site's own servers; strip_offsite removes their tags too
+BACKEND_SCRIPTS = {"analytics.js", "chat.js", "fb.js"}
 
 def depth_of(rel):
     return len(os.path.dirname(rel).split(os.sep)) if os.path.dirname(rel) else 0
@@ -51,7 +53,8 @@ def main():
             if f.endswith(".html"):
                 prefix = "../" * depth_of(rel)
                 text = open(src, encoding="utf-8", errors="surrogateescape").read()
-                text = build_overlay.inject(build_overlay.rebrand(fix_html(text, prefix)), prefix)
+                text = build_overlay.strip_offsite(fix_html(text, prefix), prefix)
+                text = build_overlay.inject(build_overlay.rebrand(text), prefix)
                 open(out, "w", encoding="utf-8", errors="surrogateescape").write(text)
                 n_html += 1
             elif f.endswith(".json") and rel.startswith("topics" + os.sep):
@@ -60,8 +63,12 @@ def main():
                 text = build_overlay.rebrand(JSONIMG.sub('"../../img/', text))
                 open(out, "w", encoding="utf-8", errors="surrogateescape").write(text)
                 n_json += 1
+            elif f in BACKEND_SCRIPTS:
+                # these exist only to post to the site's backend; the copy has none
+                continue
             else:
-                shutil.copy2(src, out)
+                # text assets are rebranded, binaries copied as they are
+                build_overlay.copy_asset(src, out)
                 n_other += 1
     open(os.path.join(DST, ".nojekyll"), "w").write("")
     print("docs/: %d html rewritten, %d article json rewritten, %d files copied" % (n_html, n_json, n_other))
