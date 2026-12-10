@@ -868,6 +868,7 @@
     anki: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 19h16"/></svg>',
     save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M8 3v6h7M8 15h8"/></svg>',
     restore: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>',
+    hl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5 19.5 8.5 10 18H6v-4z"/><path d="M4 21h11"/></svg>',
     offline: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8 16a6 6 0 0 1 8 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor" stroke="none"/></svg>'
   };
 
@@ -887,6 +888,8 @@
     var items = [
       { id: 'search', icon: ICON.search, label: 'Search every article', sub: 'Titles first, then the text of every article', run: function () { openSearch(''); } },
       { id: 'review', icon: ICON.cards, label: 'Review queue', sub: 'Flashcards from every topic you have studied', run: function () { location.href = BASE + 'review.html'; } },
+      { sep: 1 },
+      { id: 'hl', icon: ICON.hl, label: 'Highlights & notes', sub: SLUG ? 'Saved on this device for this article' : 'Open a topic first', run: function () { HL.open(); } },
       { sep: 1 },
       { id: 'print', icon: ICON.print, label: 'Print / save as PDF', sub: 'Tables and flowcharts laid out for paper', run: doPrint },
       { id: 'anki', icon: ICON.anki, label: 'Export flashcards to Anki', sub: SLUG ? 'This article\u2019s cards as an importable file' : 'Open a topic first', run: exportAnki },
@@ -969,16 +972,540 @@
     wireHomeSearch();
     focusHash();
     initPWA();
+    if (SLUG) { HL.init(); initRelated(); }
     if (SLUG) { LS.set('dki:seen:' + SLUG, Date.now()); }
     var q = new URLSearchParams(location.search).get('dkq');
     if (q) openSearch(q);
+  }
+
+  /* The article is written into #secs from its JSON after the page loads, and
+     the prerender holds a text-only copy that the renderer then replaces.
+     Anything that has to sit inside the article waits for that swap: the
+     renderer's own promise settles first, and a childList change is the
+     fallback if it already happened. */
+  function whenArticleRendered(cb) {
+    var secs = document.getElementById('secs');
+    if (!secs) return;
+    var done = false;
+    function fire() { if (!done) { done = true; cb(); } }
+    if (window.__topic && typeof window.__topic.then === 'function') {
+      window.__topic.then(function () {}, function () {}).then(function () { setTimeout(fire, 0); });
+    }
+    var mo = new MutationObserver(function () {
+      if (secs.querySelector('.sec')) { mo.disconnect(); setTimeout(fire, 0); }
+    });
+    mo.observe(secs, { childList: true });
+    setTimeout(function () { mo.disconnect(); if (secs.querySelector('.sec')) fire(); }, 15000);
+  }
+
+  /* ---------- highlights and notes: anchored to the words, saved here ---------- */
+  /* A highlight is stored as the section it was made in plus the words
+     themselves and the text either side of them, never as a DOM position or a
+     character offset: the article is rebuilt from JSON on every load and its
+     markup changes between captures, but the sentence does not. When the page
+     is painted again the words are found by that text and the surrounding
+     context picks the right one when the same sentence appears twice. */
+  var HL = (function () {
+    var PREFIX = 'dk:hl:';
+    var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 4.5 19.5 8.5 10 18H6v-4z"/><path d="M4 21h11"/></svg>';
+    /* charts are drawn from measured pixel positions and figures are images,
+       so words inside them are never highlighted: wrapping them would break
+       the drawing and the highlight could not be anchored again */
+    var SKIP = 'script,style,svg,button,.cite,.flow,.mm,.mmroot,.fig,.calc,.figt,.dk-noprint,.dk-hlskip';
+    var pill = null, pop = null, pending = null, popFor = null;
+
+    function list() {
+      if (!SLUG) return [];
+      var v = LS.get(PREFIX + SLUG);
+      return Object.prototype.toString.call(v) === '[object Array]' ? v : [];
+    }
+    function save(next) {
+      var ok = LS.set(PREFIX + SLUG, next);
+      if (!ok) toast('This browser would not save it. Private mode blocks storage.');
+      badge();
+      return ok;
+    }
+    function normSpace(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+    function uid() { return 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+    /* every text node in a container, with the offset each one starts at */
+    function mapOf(root) {
+      var nodes = [], text = '', w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+      while ((n = w.nextNode())) {
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP) || !n.data) continue;
+        nodes.push({ node: n, start: text.length });
+        text += n.data;
+      }
+      return { nodes: nodes, text: text };
+    }
+    /* the same text with runs of whitespace collapsed, and where each
+       character came from, so a match can be turned back into a Range */
+    function normMap(map) {
+      var raw = map.text, out = '', at = [], space = false;
+      for (var i = 0; i < raw.length; i++) {
+        var ch = raw.charAt(i);
+        if (/\s/.test(ch)) {
+          if (space) continue;
+          space = true; out += ' '; at.push(i);
+        } else { space = false; out += ch; at.push(i); }
+      }
+      return { text: out, at: at, raw: raw.length };
+    }
+    function offIn(map, node, offset) {
+      for (var i = 0; i < map.nodes.length; i++) {
+        if (map.nodes[i].node === node) return map.nodes[i].start + offset;
+      }
+      return null;
+    }
+    function nodeIndex(map, off) {
+      var lo = 0, hi = map.nodes.length - 1, best = -1;
+      while (lo <= hi) {
+        var mid = (lo + hi) >> 1;
+        if (map.nodes[mid].start <= off) { best = mid; lo = mid + 1; } else hi = mid - 1;
+      }
+      return best;
+    }
+    /* the best place for a stored highlight: the exact words, preferring the
+       one whose neighbours match what was selected and then the same ordinal */
+    function find(text, h) {
+      var q = h.q || '';
+      if (!q) return -1;
+      var from = 0, best = -1, bestScore = -1, occ = 0, guard = 0;
+      while (guard++ < 60) {
+        var i = text.indexOf(q, from);
+        if (i < 0) break;
+        var score = 0;
+        if (h.pre && text.slice(Math.max(0, i - h.pre.length), i) === h.pre) score += 2;
+        if (h.post && text.slice(i + q.length, i + q.length + h.post.length) === h.post) score += 2;
+        if (occ === (h.n || 0)) score += 1;
+        if (score > bestScore) { bestScore = score; best = i; }
+        occ += 1;
+        from = i + 1;
+      }
+      return best;
+    }
+
+    function unwrapAll() {
+      var all = document.querySelectorAll('mark.dk-hl');
+      for (var i = 0; i < all.length; i++) {
+        var m = all[i], p = m.parentNode;
+        if (!p) continue;
+        while (m.firstChild) p.insertBefore(m.firstChild, m);
+        p.removeChild(m);
+      }
+    }
+    /* The words are wrapped one text node at a time rather than as one range
+       across the article: a selection that runs over two paragraphs or two
+       list items would otherwise be cut out of its blocks and leave the list
+       numbering and the paragraph spacing broken. */
+    function wrapIn(host, h) {
+      var map = mapOf(host), norm = normMap(map);
+      var at = find(norm.text, h);
+      if (at < 0) return false;
+      var start = norm.at[at];
+      var stop = at + h.q.length;
+      var end = stop >= norm.at.length ? norm.raw : norm.at[stop];
+      var made = 0;
+      for (var i = 0; i < map.nodes.length; i++) {
+        var n = map.nodes[i], len = n.node.data.length;
+        var a = Math.max(start, n.start), b = Math.min(end, n.start + len);
+        if (b <= a) continue;
+        var r = document.createRange();
+        try { r.setStart(n.node, a - n.start); r.setEnd(n.node, b - n.start); } catch (err) { continue; }
+        var mark = document.createElement('mark');
+        mark.className = 'dk-hl' + (h.note ? ' dk-hl-note' : '');
+        mark.setAttribute('data-hl', h.id);
+        if (h.note) mark.title = h.note;
+        try { r.surroundContents(mark); made += 1; } catch (err) { /* node in a widget: leave it */ }
+      }
+      return made > 0;
+    }
+    function paintOne(h) {
+      var hosts = [];
+      if (h.sec && h.sec !== 'summary') {
+        var s = document.getElementById('s-' + h.sec);
+        if (s) hosts.push(s);
+      } else {
+        var lead = document.getElementById('lead');
+        if (lead) hosts.push(lead);
+      }
+      for (var i = 0; i < hosts.length; i++) if (wrapIn(hosts[i], h)) return true;
+      var wide = [document.getElementById('lead'), document.getElementById('secs')];
+      for (var j = 0; j < wide.length; j++) if (wide[j] && wrapIn(wide[j], h)) return true;
+      return false;
+    }
+    function paint() {
+      unwrapAll();
+      var all = list(), shown = 0;
+      for (var i = 0; i < all.length; i++) if (paintOne(all[i])) shown += 1;
+      badge(all.length);
+      return shown;
+    }
+
+    /* ---------- the pill that appears when words are selected ---------- */
+    function selectionAnchor() {
+      var sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+      var r = sel.getRangeAt(0);
+      var node = r.commonAncestorContainer;
+      if (node.nodeType === 3) node = node.parentElement;
+      if (!node || !node.closest || !node.closest('#lead, #secs')) return null;
+      if (node.closest('#side, #dlg, .dk-noprint, .flow, .mm, .mmroot, .fig, .calc')) return null;
+      var sec = node.closest('.sec');
+      var host = sec || document.getElementById('lead');
+      if (!host) return null;
+      var map = mapOf(host), norm = normMap(map);
+      var s = offIn(map, r.startContainer, r.startOffset);
+      var e = offIn(map, r.endContainer, r.endOffset);
+      var q = (s != null && e != null && e > s) ? map.text.slice(s, e) : r.toString();
+      q = normSpace(q);
+      if (q.length < 3) return null;
+      if (q.length > 600) q = q.slice(0, 600);
+      var at = norm.text.indexOf(q);
+      if (at < 0) return { sec: sec ? sec.dataset.id : 'summary', q: q, pre: '', post: '', n: 0 };
+      var before = 0, from = 0, i;
+      while ((i = norm.text.indexOf(q, from)) >= 0 && i < at) { before += 1; from = i + 1; }
+      return {
+        sec: sec ? sec.dataset.id : 'summary', q: q,
+        pre: norm.text.slice(Math.max(0, at - 40), at),
+        post: norm.text.slice(at + q.length, at + q.length + 40),
+        n: before
+      };
+    }
+    function buildPill() {
+      pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'dk-hlbtn';
+      pill.id = 'dkhlpill';
+      pill.innerHTML = ICON + '<span>Highlight</span>';
+      pill.hidden = true;
+      pill.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      pill.addEventListener('click', function () { add(); });
+      document.body.appendChild(pill);
+      return pill;
+    }
+    function placePill() {
+      if (!SLUG) return;
+      var a = selectionAnchor();
+      if (!a) { hidePill(); return; }
+      var sel = window.getSelection();
+      var box = sel.rangeCount ? sel.getRangeAt(0).getBoundingClientRect() : null;
+      if (!box || (!box.width && !box.height)) { hidePill(); return; }
+      if (!pill) buildPill();
+      pending = a;
+      pill.hidden = false;
+      var fb = document.querySelector('button.fbtn:not([hidden])');
+      if (fb) {
+        var b = fb.getBoundingClientRect();
+        pill.style.left = (b.right + 8 + window.scrollX) + 'px';
+        pill.style.top = (b.top + window.scrollY) + 'px';
+        pill.classList.add('dk-hlside');
+      } else {
+        pill.style.left = (box.left + box.width / 2 + window.scrollX) + 'px';
+        pill.style.top = (box.top + window.scrollY - 8) + 'px';
+        pill.classList.remove('dk-hlside');
+      }
+    }
+    function hidePill() { if (pill) pill.hidden = true; }
+
+    /* ---------- making one ---------- */
+    function add() {
+      if (!pending) return;
+      var sel = window.getSelection();
+      var r = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+      var all = list();
+      if (r) {
+        var marks = document.querySelectorAll('mark.dk-hl'), clash = null;
+        for (var i = 0; i < marks.length; i++) {
+          if (r.intersectsNode(marks[i])) { clash = marks[i]; break; }
+        }
+        if (clash) {
+          hidePill();
+          toast('Those words are already highlighted. Open Highlights to change or remove it.');
+          return;
+        }
+      }
+      var h = {
+        id: uid(), sec: pending.sec, q: pending.q, pre: pending.pre, post: pending.post,
+        n: pending.n, note: '', t: Date.now()
+      };
+      all.push(h);
+      if (!save(all)) return;
+      hidePill();
+      if (sel) sel.removeAllRanges();
+      paint();
+      var mark = document.querySelector('mark.dk-hl[data-hl="' + h.id + '"]');
+      if (mark) noteFor(h, mark);
+      else toast('Saved. The words were not found on this page, so it will show again next time they are.');
+    }
+
+    /* ---------- the note box, right under the new highlight ---------- */
+    function closePop(saveIt) {
+      if (!pop) return;
+      if (saveIt && popFor) {
+        var ta = pop.querySelector('textarea');
+        var text = ta ? normSpace(ta.value) : '';
+        if (text !== (popFor.note || '')) setNote(popFor.id, text);
+      }
+      pop.remove();
+      pop = null;
+      popFor = null;
+    }
+    function setNote(id, text) {
+      var all = list();
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].id === id) {
+          all[i].note = text;
+          save(all);
+          paint();
+          if (!pop) refreshPanel();
+          return;
+        }
+      }
+    }
+    function noteFor(h, mark) {
+      closePop(false);
+      popFor = h;
+      pop = document.createElement('div');
+      pop.className = 'dk-hlpop';
+      pop.setAttribute('role', 'dialog');
+      pop.setAttribute('aria-label', 'Note on this highlight');
+      pop.innerHTML =
+        '<div class="dk-hlq">' + esc(h.q.length > 140 ? h.q.slice(0, 138) + '\u2026' : h.q) + '</div>' +
+        '<textarea class="dk-hlta" rows="2" placeholder="Add a note (optional)" aria-label="Note"></textarea>' +
+        '<div class="dk-hlrow"><button type="button" class="dk-hlb pri" data-a="save">Save</button>' +
+        '<button type="button" class="dk-hlb" data-a="del">Remove</button></div>';
+      document.body.appendChild(pop);
+      var ta = pop.querySelector('textarea');
+      ta.value = h.note || '';
+      var r = mark.getBoundingClientRect();
+      var top = r.bottom + 8 + window.scrollY;
+      var left = Math.max(12, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - pop.offsetWidth - 12));
+      if (r.bottom + 190 > window.innerHeight && r.top > 210) top = r.top - pop.offsetHeight - 8 + window.scrollY;
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+      ta.focus();
+      ta.setSelectionRange(ta.value.length, ta.value.length);
+      pop.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-a]');
+        if (!b) return;
+        if (b.dataset.a === 'save') { closePop(true); toast('Note saved on this device.'); }
+        else { remove(h.id); closePop(false); }
+      });
+      ta.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); closePop(true); }
+        if (e.key === 'Escape') { e.stopPropagation(); closePop(true); }
+      });
+    }
+
+    function remove(id) {
+      var all = list().filter(function (h) { return h.id !== id; });
+      save(all);
+      paint();
+      refreshPanel();
+    }
+    function jump(h) {
+      var sec = h.sec && h.sec !== 'summary' ? document.getElementById('s-' + h.sec) : null;
+      if (sec && !sec.classList.contains('open')) {
+        var tg = sec.querySelector('h2 button.tg') || sec.querySelector('.sh .ic.tg');
+        if (tg) tg.click();
+        else { sec.classList.add('open'); var t2 = sec.querySelector('h2 .tg'); if (t2) t2.setAttribute('aria-expanded', 'true'); }
+      }
+      var mark = document.querySelector('mark.dk-hl[data-hl="' + h.id + '"]');
+      if (!mark) { toast('That highlight is not on this page any more. It is still saved.'); return; }
+      setTimeout(function () {
+        var box = mark.getBoundingClientRect();
+        window.scrollBy({ top: box.top - window.innerHeight / 2 + box.height / 2, behavior: 'smooth' });
+        mark.classList.add('dk-hl-flash');
+        setTimeout(function () { mark.classList.remove('dk-hl-flash'); }, 1800);
+      }, 60);
+    }
+
+    /* ---------- the panel: every highlight on this article ---------- */
+    function sectionName(h) {
+      if (!h.sec || h.sec === 'summary') return 'Summary';
+      var sec = document.getElementById('s-' + h.sec);
+      var st = sec && sec.querySelector('h2 .st');
+      return st ? normSpace(st.textContent) : '';
+    }
+    function panelHtml(all) {
+      if (!all.length) {
+        return '<p class="dk-hlempty">Select words in the article and press <b>Highlight</b> to keep them. ' +
+          'You can add a note to each one.</p>' +
+          '<p class="dk-hlempty dk-hlsub">They are saved in this browser only, on this device, for this topic. ' +
+          'No account, nothing sent anywhere.</p>';
+      }
+      var rows = all.map(function (h, i) {
+        return '<li class="dk-hlr" data-hl="' + esc(h.id) + '">' +
+          '<button type="button" class="dk-hlj" data-act="go" aria-label="Go to this highlight">' +
+            '<span class="dk-hlq">' + esc(h.q.length > 220 ? h.q.slice(0, 218) + '\u2026' : h.q) + '</span>' +
+            '<small>' + esc(sectionName(h)) + '</small></button>' +
+          (h.note ? '<p class="dk-hln">' + esc(h.note) + '</p>' : '') +
+          '<span class="dk-hlact"><button type="button" class="dk-hlb" data-act="note">' + (h.note ? 'Edit note' : 'Note') + '</button>' +
+          '<button type="button" class="dk-hlb dk-hlrm" data-act="del" aria-label="Delete this highlight">Delete</button></span>' +
+          '</li>';
+      }).join('');
+      return '<p class="dk-hlsub">Saved in this browser only, on this device. Nothing is sent anywhere.</p>' +
+        '<ol class="dk-hllist">' + rows + '</ol>';
+    }
+    function wirePanel(root) {
+      if (!root) return;
+      root.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-act]');
+        if (!b) return;
+        var li = b.closest('.dk-hlr');
+        if (!li) return;
+        var h = list().filter(function (x) { return x.id === li.dataset.hl; })[0];
+        if (!h) return;
+        if (b.dataset.act === 'go') { if (typeof window.closeSide === 'function') window.closeSide(); jump(h); }
+        else if (b.dataset.act === 'del') { remove(h.id); }
+        else if (b.dataset.act === 'note') {
+          if (typeof window.closeSide === 'function') window.closeSide();
+          jump(h);
+          setTimeout(function () {
+            var mark = document.querySelector('mark.dk-hl[data-hl="' + h.id + '"]');
+            if (mark) noteFor(h, mark);
+          }, 260);
+        }
+      });
+    }
+    var panelRoot = null;
+    function open() {
+      if (!SLUG) { toast('Open a topic first: highlights belong to one article.'); return; }
+      var all = list();
+      var html = panelHtml(all);
+      if (typeof window.showSide === 'function' && document.getElementById('sideB')) {
+        window.showSide('Highlights', all.length, html, ICON);
+        panelRoot = document.getElementById('sideB');
+        wirePanel(panelRoot);
+        return;
+      }
+      var d = document.createElement('div');
+      d.className = 'dkdlg';
+      d.innerHTML = '<div class="dk-panel" role="dialog" aria-modal="true" aria-label="Highlights"><div class="dk-phead">' +
+        '<h2>Highlights</h2><button class="dk-x" type="button" aria-label="Close">&times;</button></div>' +
+        '<div class="dk-pbody dk-hlbody">' + html + '</div></div>';
+      document.body.appendChild(d);
+      d.addEventListener('click', function (e) { if (e.target === d) d.remove(); });
+      d.querySelector('.dk-x').addEventListener('click', function () { d.remove(); });
+      wirePanel(d.querySelector('.dk-hlbody'));
+    }
+    function refreshPanel() {
+      var side = document.getElementById('side');
+      if (!side || !side.classList.contains('open') || !panelRoot) return;
+      var all = list();
+      var t = document.getElementById('sideT');
+      if (!t || normSpace(t.textContent) !== 'Highlights') return;
+      panelRoot.innerHTML = panelHtml(all);
+      var n = document.getElementById('sideN');
+      if (n) { n.textContent = all.length; n.hidden = !all.length; }
+    }
+
+    /* ---------- the button in the page's own floating stack ---------- */
+    function badge(n) {
+      var b = document.getElementById('dkhlfab');
+      var count = n == null ? list().length : n;
+      if (!b) return;
+      b.setAttribute('data-tip', count ? 'Highlights \u00b7 ' + count : 'Highlights');
+      b.setAttribute('aria-label', count ? 'Highlights and notes, ' + count + ' on this article' : 'Highlights and notes');
+      var s = b.querySelector('.dk-hlnum');
+      if (s) { s.textContent = count > 99 ? '99+' : String(count); s.hidden = !count; }
+    }
+    function buildFab() {
+      var fabs = document.getElementById('fabs');
+      if (!fabs || !SLUG || document.getElementById('dkhlfab')) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fab dk-hlfab';
+      b.id = 'dkhlfab';
+      b.setAttribute('data-tip', 'Highlights');
+      b.setAttribute('aria-label', 'Highlights and notes');
+      b.innerHTML = ICON + '<span class="dk-hlnum" hidden></span>';
+      b.addEventListener('click', open);
+      fabs.appendChild(b);
+      badge();
+    }
+
+    function init() {
+      buildFab();
+      whenArticleRendered(paint);
+      document.addEventListener('mouseup', function () { setTimeout(placePill, 0); });
+      document.addEventListener('keyup', function (e) { if (e.shiftKey || e.key === 'Shift') placePill(); });
+      document.addEventListener('selectionchange', function () {
+        if (!window.getSelection().toString().trim()) hidePill();
+      });
+      document.addEventListener('mousedown', function (e) {
+        if (pill && !pill.hidden && !e.target.closest('#dkhlpill, .fbtn')) hidePill();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { closePop(true); hidePill(); }
+      });
+      document.addEventListener('click', function (e) {
+        if (pop && !e.target.closest('.dk-hlpop') && !e.target.closest('#dkhlpill')) closePop(true);
+      });
+    }
+
+    return { init: init, paint: paint, open: open, list: list, add: add, remove: remove, jump: jump, badge: badge };
+  })();
+
+  /* ---------- related topics, at the foot of the article ---------- */
+  function initRelated() {
+    if (!SLUG) return;
+    var secs = document.getElementById('secs');
+    if (!secs) return;
+    var started = false;
+
+    function start() {
+      if (started) return;
+      started = true;
+      fetch(DATA + 'related.json', { credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .then(draw)
+        .catch(function () { /* a missing file simply leaves the article as it was */ });
+    }
+
+    function draw(data) {
+      if (!data || !data.t || !data.r) return;
+      var index = null, row = null, i;
+      for (i = 0; i < data.t.length; i++) {
+        if (data.t[i][0] === SLUG) { index = i; break; }
+      }
+      if (index == null) return;
+      row = data.r[index] || [];
+      if (!row.length) return;
+      var host = document.getElementById('s-references');
+      if (!host || !host.parentNode) host = secs;
+      var html = '<div class="dk-rel" id="dkrel">' +
+        '<div class="dk-relh"><h2>Related topics</h2>' +
+        '<p>Where this article leads next, from the library\u2019s own cross-references.</p></div><ul>';
+      for (i = 0; i < row.length; i++) {
+        var t = data.t[row[i]];
+        if (!t || !t[0]) continue;
+        html += '<li><a href="' + ROOT + 'topic/' + encodeURIComponent(t[0]) + '/">' +
+          '<b>' + esc(t[1]) + '</b>' + (t[2] ? '<small>' + esc(t[2]) + '</small>' : '') + '</a></li>';
+      }
+      html += '</ul></div>';
+      var wrap = document.createElement('div');
+      wrap.className = 'dk-noprint';
+      wrap.innerHTML = html;
+      if (host.id === 's-references') host.parentNode.insertBefore(wrap, host.nextSibling);
+      else host.appendChild(wrap);
+    }
+
+    /* once the article is on the page, stay out of the way until the browser
+       is idle: the list must never delay the text */
+    whenArticleRendered(function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 2500 });
+      else setTimeout(start, 700);
+    });
   }
 
   window.DK = {
     BASE: BASE, ROOT: ROOT, DATA: DATA, esc: esc, plain: plain, inline: inline,
     cardsFor: cardsFor, toast: toast, openSearch: openSearch, doPrint: doPrint, preparePrint: preparePrint,
     exportAnki: exportAnki, exportProgress: exportProgress, importProgress: importProgress,
-    ankiText: ankiText, download: download, LS: LS, SLUG: SLUG, Search: Search
+    ankiText: ankiText, download: download, LS: LS, SLUG: SLUG, Search: Search, hl: HL
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

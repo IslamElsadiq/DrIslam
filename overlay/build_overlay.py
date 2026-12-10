@@ -12,6 +12,8 @@ them inside docs/ so the mirror in site/ stays byte-identical to the capture:
                 manifest, icons, review page) into docs/.
 4. build_data() builds the full-text index and the flashcard counts from
                 site/topics/*.json.
+5. build_related.main() (build_related.py) works out each article's related
+                topics from the same JSON and writes docs/_dk/data/related.json.
 
 sync.py regenerates docs/ through build_pages.py whenever it changes
 something, so a sync keeps the overlay in place without extra steps.
@@ -284,4 +286,7 @@ def apply(src, dst, cache_root=None):
     meta = build_data(src, dst, cache_root)
     print("overlay: %d topics, %d sections indexed, %d tokens, %d cards" %
           (meta["topics"], meta["sections"], meta["tokens"], meta["cards"]))
+    # imported here: build_related imports this module for block_text()
+    import build_related
+    build_related.main(src, dst)
     return meta
