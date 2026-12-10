@@ -14,10 +14,10 @@
 #dkchat{--ci:light-dark(#18181b,#f2f2f3);--cc:light-dark(#fff,#131416);--cl:light-dark(#e4e4e7,#2a2b30);--cm:light-dark(#71717a,#8b8d94);--cs:light-dark(#f2f2f4,#1f2024);color-scheme:light dark;position:fixed;right:20px;bottom:20px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:14px;font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;color:var(--ci)}
 #dkchat [hidden]{display:none!important}
 #dkchat button{font:inherit}
-#dkchat .cl{all:unset;cursor:pointer;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#e5322d;color:#fff;box-shadow:0 12px 30px -10px rgba(229,50,45,.6);transition:transform .2s}
+#dkchat .cl{all:unset;cursor:pointer;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--cc);color:var(--ci);box-shadow:0 0 0 1px var(--cl),0 8px 22px -12px rgba(0,0,0,.25);transition:transform .2s}
 #dkchat .cl:hover{transform:scale(1.06)}
-#dkchat .cl .lg svg{width:30px;height:30px;display:block}
-#dkchat .cl .lg rect{fill:transparent}
+#dkchat .cl .lg svg{width:26px;height:26px;display:block}
+#dkchat .cl .lg rect{fill:transparent}#dkchat .cl .lg path{stroke:#e5322d}
 #dkchat .cl .dn{display:none}
 #dkchat .cl[aria-expanded="true"]{background:var(--ci);color:var(--cc);box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
 #dkchat .cl[aria-expanded="true"] .lg{display:none}#dkchat .cl[aria-expanded="true"] .dn{display:block}
@@ -174,6 +174,7 @@
   function open(on){
     win.hidden = !on; cl.setAttribute("aria-expanded", on); cl.setAttribute("aria-label", on ? "Close chat" : "Chat with DrKard");
     peek?.remove(); peek = null;
+    if (on && typeof gtag === "function") gtag("event", "chat_open");
     if (on) { ls.set("dk-chat-seen", "1"); scroll(); if (matchMedia("(hover:hover)").matches) input.focus({ preventScroll: true }); }
   }
   cl.addEventListener("click", () => open(win.hidden));
@@ -190,14 +191,6 @@
   }).catch(() => {});
 
   render();
-  // A gentle nudge: a small preview bubble beside the logo, once per visitor.
-  if (!ls.get("dk-chat-seen")) setTimeout(() => {
-    if (!win.hidden) return;
-    peek = document.createElement("div"); peek.className = "pk"; peek.textContent = ask;
-    peek.addEventListener("click", () => open(true));
-    el.appendChild(peek);
-  }, 4000);
-
   window.dkChat = { open(text){ if (text && !state.msgs.length) { ask = text; render(); } open(true); } };
   if (window.dkChatPending) window.dkChat.open(window.dkChatPending);
 })();

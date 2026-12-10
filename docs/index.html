@@ -219,6 +219,89 @@
     .progress { flex-basis: 100%; }
     dialog { padding: 16px 16px 12px; }
   }
+
+  /* Home: one search box, chips below */
+  .center { gap: 0; }
+  .hero { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 30px; font-size: 34px; font-weight: 400; letter-spacing: -.6px; line-height: 1.2; text-align: center; }
+  .hero > svg { width: 38px; height: 38px; flex: none; }
+  .finder { max-width: 780px; }
+  .search { flex-direction: column; align-items: stretch; gap: 0; border-radius: 26px; padding: 12px 12px 10px; border-color: #C9C9CF; box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 4px 14px rgba(0,0,0,.05); }
+  .search input { font-size: 17px; padding: 6px 10px 14px; }
+  .search:focus-within { border-color: #A1A1AA; }
+  .bar2 { display: flex; align-items: center; gap: 8px; }
+  .grow { flex: 1; }
+  .cir, .pill, .ghost, .go { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 40px; cursor: pointer; font: 600 15px Inter, sans-serif; color: var(--ink); background: none; border: 0; border-radius: 999px; flex: none; }
+  .cir { width: 40px; border: 1px solid #E0E0E4; background: #fff; }
+  .pill { padding: 0 14px; border: 1px solid #E0E0E4; background: #fff; }
+  .cir[aria-expanded="true"] { background: var(--red-soft); border-color: #F6CACA; color: var(--red-dark); }
+  .cir:hover, .pill:hover { border-color: #C4C4CA; }
+  .ghost { padding: 0 10px; position: relative; }
+  .ghost:hover { background: #F0F0F2; }
+  .mic { width: 40px; padding: 0; color: var(--muted); }
+  .dot { position: absolute; top: 8px; right: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  .go { padding: 0 18px 0 15px; background: #E5322D; color: #fff; margin-left: 2px; }
+  .go:hover { background: #C9271F; }
+  .search.typing .mic { display: none; }
+  .libwrap { position: relative; }
+  .menu { position: absolute; z-index: 6; top: calc(100% + 8px); left: 0; min-width: 230px; padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,.1); }
+  .menu > button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; width: 100%; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 10px; font-size: 15px; }
+  .menu > button:hover, .menu > button[aria-checked="true"] { background: #F4F4F5; }
+  .menu .sugl { margin-top: 4px; border-top: 1px solid #F0F0F2; border-radius: 0 0 10px 10px; color: var(--red-dark); font-weight: 600; font-size: 14px; }
+  .menu .inl, .pop .inl { display: flex; gap: 6px; padding: 6px; }
+  .inl input { flex: 1; min-width: 0; height: 38px; padding: 0 12px; border: 1px solid #D4D4D8; border-radius: 10px; font: 15px Inter, sans-serif; outline: 0; }
+  .inl input:focus { border-color: #A1A1AA; }
+  .inl .send { flex: none; height: 38px; padding: 0 14px; border: 0; border-radius: 10px; background: #E5322D; color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer; }
+  .pop { min-width: 300px; }
+  .pop .pt { margin: 6px 8px 2px; font-size: 14px; font-weight: 600; }
+  .menu small { color: var(--faint); font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+  .chip { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px; border: 0; border-radius: 14px; background: #F2F2F4; color: #48484A; font: 600 15px Inter, sans-serif; cursor: pointer; }
+  .chip:hover { background: #E9E9EC; color: var(--ink); }
+  dialog.side { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; width: min(420px, 100vw); max-width: 100vw; border-radius: 0; padding: 0; box-shadow: none; }
+  .sh { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #EEEEF0; }
+  .sh h2 { margin: 0; font-size: 17px; font-weight: 600; }
+  .side .close { width: 38px; height: 38px; background: #fff; border: 1px solid #E4E4E7; }
+  #liblist a { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid #EEEEF0; color: var(--ink); }
+  #liblist a:hover { background: #FAFAFA; }
+  #liblist b { display: block; font-size: 16px; font-weight: 600; }
+  #liblist small { font-size: 14px; color: var(--faint); }
+  .fs { padding: 18px 20px 6px; }
+  .fs h3 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg button { height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: #F2F2F4; color: #3F3F46; font: 500 14px Inter, sans-serif; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--red-soft); color: var(--red-dark); font-weight: 600; }
+  dialog.side.wide { width: min(680px, 100vw); }
+  .side.wide .dlg-head { padding: 16px 20px; border-bottom: 1px solid #EEEEF0; }
+  .side.wide .table-wrap, .side.wide .cmp-foot { padding: 0 20px; }
+  .ap { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+  #apem { width: 100%; height: 44px; padding: 0 14px; border: 1px solid #D4D4D8; border-radius: 12px; font: 16px Inter, sans-serif; outline: 0; }
+  #apem:focus { border-color: #A1A1AA; }
+  .hp { position: absolute; left: -9999px; }
+  .apm { margin: 10px 0 0; font-size: 14px; min-height: 20px; }
+  .apm.ok { color: #15803D; } .apm.err { color: var(--red-dark); }
+  .fa { display: flex; gap: 10px; padding: 22px 20px; }
+  .reset, .apply { flex: 1; height: 44px; border-radius: 12px; font: 600 15px Inter, sans-serif; cursor: pointer; border: 1px solid #E4E4E7; background: #fff; color: var(--ink); }
+  .apply { background: #E5322D; border-color: #E5322D; color: #fff; }
+  @media (max-width: 600px) {
+    .hero { font-size: 26px; gap: 12px; flex-direction: column; }
+    .hero > svg { width: 30px; height: 30px; }
+    .go span { display: none; }
+    .go { width: 40px; padding: 0; }
+    .ghost { padding: 0 8px; }
+    .bar2 { gap: 6px; }
+    .chips { gap: 8px; }
+    .chip { height: 40px; padding: 0 14px; font-size: 14px; }
+  }
+  @media (max-width: 360px) {
+    .center { padding: 0 12px 48px; }
+    .mic { display: none !important; }
+    .bar2 { gap: 4px; }
+  }
+  @media (max-width: 420px) {
+    .ghost[data-panel] { font-size: 0; gap: 0; width: 40px; padding: 0; }
+    .pill { padding: 0 11px; }
+    .search { padding: 14px 10px 10px; }
+  }
 .al{margin-left:8px;font-size:12px;font-weight:600;color:#71717a;letter-spacing:.03em}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -227,29 +310,36 @@
 </head>
 <body>
 <div class="page">
-  <header class="top">
-    <a href="" class="tlogo" aria-label="DrIslam home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e5322d"/><path d="M10 8h6.2C21.6 8 25 11.2 25 16s-3.4 8-8.8 8H10z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg></a>
-    <a href="specialties/" class="tl">Library</a>
-    <a href="amboss-alternative/" class="tl">Compare</a>
-  </header>
-
   <main class="center">
-    <div class="brand">
-      <div class="logo">
-        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e5322d"/><path d="M10 8h6.2C21.6 8 25 11.2 25 16s-3.4 8-8.8 8H10z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg>
-        <h1 class="logo-word">DrIslam</h1>
-      </div>
-      <p class="tagline">Trusted medicine. Free for everyone.</p>
-    </div>
+    <h1 class="hero"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e5322d"/><path d="M10 8h6.2C21.6 8 25 11.2 25 16s-3.4 8-8.8 8H10z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg><span><span class="sr-only">DrIslam: </span>Trusted medicine, free for everyone</span></h1>
 
     <div class="finder">
       <form class="search" role="search" id="find" autocomplete="off">
         <label for="q" class="sr-only">Search DrIslam medical library</label>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#71717A" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" name="q" type="search" placeholder="Search any topic" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+        <input id="q" name="q" type="search" placeholder="Search heart failure" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+        <div class="bar2">
+          <div class="libwrap">
+          <button type="button" class="cir" id="reqbtn" aria-label="Request a topic" title="Request a topic" aria-haspopup="dialog" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="menu pop" id="reqpop" hidden><p class="pt">Request a topic</p><div class="inl"><input id="reqin" maxlength="120" placeholder="Which topic should we write?" aria-label="Topic to request"><button type="button" class="send" data-send="reqin" data-pfx="">Send</button></div></div>
+          </div>
+          <div class="libwrap">
+            <button type="button" class="pill" id="libbtn" aria-haspopup="menu" aria-expanded="false"><span id="liblbl">Library</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="menu" id="libmenu" role="menu" hidden></div>
+          </div>
+          <button type="button" class="ghost" data-panel="filterp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter<span class="dot" id="fdot" hidden></span></button>
+          <span class="grow"></span>
+          <button type="button" class="ghost mic" id="mic" aria-label="Search by voice" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <button type="submit" class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
+        </div>
       </form>
       <ul class="sugg" id="sugg" role="listbox" hidden></ul>
     </div>
+
+    <nav class="chips" aria-label="More">
+      <button type="button" class="chip" data-panel="libp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v14M9 19V8a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v11M14 19l3.5-12.5 3.4 1L17.5 20M3 20h18"/></svg>Library</button>
+      <button type="button" class="chip" data-panel="compare"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 8h14M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z"/></svg>Compare</button>
+      <button type="button" class="chip" data-panel="appp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>Get the app</button>
+    </nav>
 
     <div class="status" hidden>
       <div class="progress">
@@ -258,14 +348,29 @@
         </div>
         <div class="count"><strong id="written">1,510</strong> of <span id="goal">5,000</span> articles</div>
       </div>
-      <button type="button" class="btn-outline" data-open="topics">View topics</button>
-      <a class="btn-outline" href="amboss-alternative/">Compare</a>
     </div>
-    <style>.appbar{display:flex;align-items:center;gap:12px;max-width:720px;margin:40px auto 8px;padding:12px 16px;border-radius:16px;background:light-dark(#fbf5f4,#1a1414);border:1px solid light-dark(#f0dcd9,#3a2624);box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(229,50,45,.06);color:inherit;text-decoration:none;font-family:Inter,system-ui,sans-serif;transition:border-color .15s,box-shadow .15s}.appbar:hover{border-color:light-dark(#e8c4bf,#523330);box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(229,50,45,.1)}.appbar>svg{width:36px;height:36px;flex:none}.appbar span{flex:1;display:flex;flex-direction:column;line-height:1.35}.appbar b{font-size:14.5px;font-weight:600}.appbar small{font-size:13px;color:light-dark(#6b6b74,#a1a1aa)}.appbar i{font-style:normal;font-size:13.5px;font-weight:600;color:#c2261f;white-space:nowrap}</style>
-<a class="appbar" href="app/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e5322d"/><path d="M10 8h6.2C21.6 8 25 11.2 25 16s-3.4 8-8.8 8H10z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg><span><b>DrIslam for iPhone and Android</b><small>Coming soon. Get one email on launch day.</small></span><i>Notify me →</i></a>
   </main>
 
-  <section class="revs" id="reviews" aria-labelledby="revs-h">
+  <dialog class="side" id="libp" aria-labelledby="libp-h">
+    <div class="sh"><h2 id="libp-h">Library</h2><button type="button" class="close" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div id="liblist"></div>
+  </dialog>
+
+  <dialog class="side" id="filterp" aria-labelledby="filterp-h">
+    <div class="sh"><h2 id="filterp-h">Filter</h2><button type="button" class="close" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <section class="fs"><h3>Library</h3><div class="seg" id="fl"></div></section>
+    <section class="fs"><h3>Updated</h3><div class="seg" id="fu"></div></section>
+    <div class="fa"><button type="button" class="reset" id="freset">Clear</button><button type="button" class="apply" data-close>Show results</button></div>
+  </dialog>
+
+  <dialog class="side" id="appp" aria-labelledby="appp-h">
+    <div class="sh"><h2 id="appp-h">Get the app</h2><button type="button" class="close" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <section class="fs"><p class="ap">DrIslam for iPhone and Android is coming soon. Read offline and pick up where you left off. We'll send one email on launch day.</p></section>
+    <section class="fs"><h3>Your phone</h3><div class="seg" id="aplat"><button type="button" aria-pressed="true" data-p="ios">iPhone</button><button type="button" aria-pressed="false" data-p="android">Android</button><button type="button" aria-pressed="false" data-p="both">Both</button></div></section>
+    <form class="fs" id="apf" novalidate><h3>Email</h3><input id="apem" type="email" placeholder="you@example.com" autocomplete="email" aria-label="Email"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="apply" style="width:100%;margin-top:12px">Notify me</button><p class="apm" id="apm" role="status"></p></form>
+  </dialog>
+
+  <section class="revs" id="reviews" aria-labelledby="revs-h" hidden>
     <style>
     .revs{max-width:1040px;width:100%;margin:24px auto 40px;padding:0 24px;font-family:Inter,system-ui,sans-serif}
     .revs-top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px}
@@ -341,7 +446,7 @@
   <div class="tlist" id="tlist"></div>
 </dialog>
 
-<dialog id="compare" aria-labelledby="compare-title">
+<dialog class="side wide" id="compare" aria-labelledby="compare-title">
   <div class="dlg-head">
     <span class="pbr"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e5322d"/><path d="M10 8h6.2C21.6 8 25 11.2 25 16s-3.4 8-8.8 8H10z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg><span>DrIslam</span></span><h2 id="compare-title">Compare DrIslam vs. AMBOSS &amp; Paid Libraries</h2>
     <button type="button" class="close" data-close aria-label="Close">
@@ -382,6 +487,42 @@
   const href = t => "topic/" + encodeURIComponent(t.s) + "/";
   let TOPICS = [];
 
+  // Library scope and "Updated" filter (from the c and u fields of /topics/index.json).
+  const LIBS = [["", "All libraries"], ["Medicine", "Medicine"], ["Nursing", "Nursing"], ["Pharmacy", "Pharmacy"], ["Dentistry", "Dentistry"]];
+  const LIBURL = { Medicine: "specialties/", Nursing: "category/nursing/", Pharmacy: "category/pharmacy/", Dentistry: "category/dentistry/" };
+  const AGES = [[0, "Any time"], [31, "Past month"], [92, "Past 3 months"], [366, "Past year"]];
+  const libOf = t => ["Nursing", "Pharmacy", "Dentistry"].includes(t.c) ? t.c : "Medicine";
+  let LIB = "", AGE = 0;
+  const pool = () => TOPICS.filter(t => (!LIB || libOf(t) === LIB) && (!AGE || (t.u && Date.now() - Date.parse(t.u) <= AGE * 864e5)));
+  function buildLib(){
+    const n = {}; TOPICS.forEach(t => { const l = libOf(t); n[l] = (n[l] || 0) + 1; });
+    $("libmenu").innerHTML = LIBS.map(([v, l]) => `<button type="button" role="menuitemradio" aria-checked="${v === LIB}" data-lib="${v}">${l}<small>${fmt(v ? n[v] || 0 : TOPICS.length)}</small></button>`).join("") + `<button type="button" class="sugl" id="suglib">+ Suggest another library</button><div class="inl" id="libinl" hidden><input id="libin" maxlength="80" placeholder="Physiotherapy, midwifery…" aria-label="Library to suggest"><button type="button" class="send" data-send="libin" data-pfx="library: ">Send</button></div>`;
+    $("liblist").innerHTML = LIBS.slice(1).map(([v, l]) => `<a href="${LIBURL[v]}"><span><b>${l}</b><small>${fmt(n[v] || 0)} articles</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>`).join("");
+    $("fl").innerHTML = LIBS.map(([v, l]) => `<button type="button" aria-pressed="${v === LIB}" data-lib="${v}">${v ? l : "All"}</button>`).join("");
+    $("fu").innerHTML = AGES.map(([v, l]) => `<button type="button" aria-pressed="${v === AGE}" data-age="${v}">${l}</button>`).join("");
+    $("liblbl").textContent = LIB || "Library";
+    $("fdot").hidden = !LIB && !AGE;
+  }
+  function setScope(){ buildLib(); if ($("q").value.trim()) suggest(); }
+  document.addEventListener("click", e => {
+    const lb = e.target.closest("[data-lib]"), ag = e.target.closest("[data-age]");
+    if (e.target.closest("#suglib")){ $("suglib").hidden = true; $("libinl").hidden = false; $("libin").focus(); return; }
+    const sd = e.target.closest("[data-send]");
+    if (sd){ const inp = $(sd.dataset.send), v = inp.value.trim().toLowerCase(); if (v.length < 2){ inp.focus(); return; } requestTopic(sd.dataset.pfx + v); inp.value = ""; inp.placeholder = "Thanks. Anything else?"; sd.textContent = "✓ Sent"; setTimeout(() => sd.textContent = "Send", 1800); return; }
+    if (e.target.closest("#reqbtn")){ const pp = $("reqpop"); pp.hidden = !pp.hidden; $("reqbtn").setAttribute("aria-expanded", String(!pp.hidden)); $("libmenu").hidden = true; $("sugg").hidden = true; if (!pp.hidden) $("reqin").focus(); return; }
+    if (!e.target.closest("#reqpop")) { $("reqpop").hidden = true; $("reqbtn").setAttribute("aria-expanded", "false"); }
+    if (lb){ const inMenu = !!lb.closest("#libmenu"); LIB = lb.dataset.lib; setScope(); if (inMenu){ $("libmenu").hidden = true; $("libbtn").setAttribute("aria-expanded", "false"); $("q").focus(); } return; }
+    if (ag){ AGE = +ag.dataset.age; setScope(); return; }
+    if (e.target.closest("#libbtn")){ const m = $("libmenu"); m.hidden = !m.hidden; $("libbtn").setAttribute("aria-expanded", String(!m.hidden)); $("sugg").hidden = true; return; }
+    if (!e.target.closest("#libmenu")) $("libmenu").hidden = true;
+    const pn = e.target.closest("[data-panel]");
+    if (pn){ $("sugg").hidden = true; $(pn.dataset.panel).showModal(); }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape"){ $("libmenu").hidden = true; $("reqpop").hidden = true; }
+    if (e.key === "Enter" && e.target.matches("#reqin, #libin")){ e.preventDefault(); e.target.nextElementSibling.click(); }
+  });
+
   // Progress and topic list come from /topics/index.json (built by scripts/manifest.mjs).
   fetch("topics/index.json", { cache: "no-store" }).then(r => r.json()).then(m => {
     TOPICS = m.topics || (m.articles || []).map(s => ({ s, t: s.replace(/-/g, " ").replace(/^./, c => c.toUpperCase()), g: "", d: "" }));
@@ -390,6 +531,7 @@
     $("bar-fill").style.width = Math.min(100, n / g * 100) + "%";
     const bar = document.querySelector(".bar"); bar.setAttribute("aria-valuenow", n); bar.setAttribute("aria-valuemax", g);
     $("topics-n").textContent = fmt(n);
+    buildLib();
     const q0 = new URLSearchParams(location.search).get("q");
     if (q0){ $("q").value = q0; $("q").focus(); suggest(); }
     if (location.hash === "#topics"){ $("topics").showModal(); renderList(); }
@@ -403,8 +545,9 @@
   };
   const match = (q) => {
     const nq = norm(q);
-    const byT = TOPICS.filter(t => t.t.toLowerCase().includes(q) || t.s.includes(q.replace(/\s+/g, "-")));
-    return byT.concat(TOPICS.filter(t => !byT.includes(t) && alias(t, q))).sort((a, b) => (norm(alias(b, q) || "") === nq) - (norm(alias(a, q) || "") === nq));
+    const P = pool();
+    const byT = P.filter(t => t.t.toLowerCase().includes(q) || t.s.includes(q.replace(/\s+/g, "-")));
+    return byT.concat(P.filter(t => !byT.includes(t) && alias(t, q))).sort((a, b) => (norm(alias(b, q) || "") === nq) - (norm(alias(a, q) || "") === nq));
   };
   const fmtAlias = a => a.includes(" ") || a.includes("-") ? a : a.length <= 6 ? a.toUpperCase() : "";
   const tag = (t, q) => {
@@ -431,6 +574,30 @@
   function requestTopic(q){
     if (asked.has(q)) return; asked.add(q);
     fetch("https://api.drkard.com/request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q }), keepalive: true }).catch(() => {});
+  }
+  let PLAT = "ios";
+  $("aplat").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return; PLAT = b.dataset.p; $("aplat").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); });
+  $("apf").addEventListener("submit", async e => {
+    e.preventDefault();
+    const em = $("apem").value.trim(), m = $("apm"), b = e.target.querySelector("[type=submit]");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ m.className = "apm err"; m.textContent = "Enter a valid email."; $("apem").focus(); return; }
+    b.disabled = true; m.className = "apm"; m.textContent = "Saving…";
+    try {
+      const r = await fetch("https://api.drkard.com/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em, source: PLAT, website: e.target.website.value }) });
+      const d = await r.json(); if (!d.ok) throw new Error(d.error);
+      m.className = "apm ok"; m.textContent = "You're on the list. We'll email you on launch day."; $("apem").value = "";
+      try { localStorage.setItem("dk-signed", "1"); } catch {}
+      if (typeof gtag === "function") gtag("event", "app_waitlist", { platform: PLAT });
+    } catch (err){ m.className = "apm err"; m.textContent = (err?.message || "Something went wrong") + ". Try again."; }
+    b.disabled = false;
+  });
+  $("freset").addEventListener("click", () => { LIB = ""; AGE = 0; setScope(); });
+  // Plus: request a topic we have not written yet.
+  // Voice search where the browser supports it.
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR){
+    $("mic").hidden = false;
+    $("mic").addEventListener("click", () => { const r = new SR(); r.lang = navigator.language || "en-US"; r.onresult = ev => { $("q").value = ev.results[0][0].transcript; suggest(); $("q").focus(); }; r.start(); });
   }
   // Main search: suggestions from written topics.
   let sel = -1, shown = [], searchTimer;
@@ -462,6 +629,7 @@
   });
   function mark(){ $("sugg").querySelectorAll("a").forEach((a, i) => a.classList.toggle("on", i === sel)); }
   $("q").addEventListener("input", suggest);
+  $("q").addEventListener("input", () => $("find").classList.toggle("typing", !!$("q").value));
   $("q").addEventListener("focus", suggest);
   $("q").addEventListener("keydown", e => {
     if (e.key === "ArrowDown" && shown.length){ e.preventDefault(); sel = (sel + 1) % shown.length; mark(); }
