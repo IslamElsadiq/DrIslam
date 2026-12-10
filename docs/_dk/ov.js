@@ -668,13 +668,15 @@
     $$('a[href]').forEach(function (a) {
       var h = a.getAttribute('href');
       if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return;
-      var out = null;
+      var out = null, OWN = 'islamelsadiq.github.io/DrIslam/';
       if (/^https?:/i.test(h)) {
         out = h.replace(/^https?:\/\/(www\.)?/i, '');
-        if (/^(drkard\.com|islamelsadiq\.github\.io)\//i.test(out)) out = out.replace(/^[^/]+\//, 'drkard.com/');
+        var own = out.match(/^(?:drkard\.com|islamelsadiq\.github\.io)\/DrIslam\/(.*)$/i) ||
+                  out.match(/^(?:drkard\.com|islamelsadiq\.github\.io)\/(.*)$/i);
+        if (own) out = OWN + own[1];
       } else {
         var m = h.match(/(?:\.\.\/)*topic\/([^\/?#]+)/);
-        if (m) out = 'drkard.com/topic/' + m[1] + '/';
+        if (m) out = OWN + 'topic/' + m[1] + '/';
       }
       if (out) { a.setAttribute('data-dkurl', out); linked.push(a); }
     });
