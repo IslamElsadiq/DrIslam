@@ -226,9 +226,12 @@ mark.dk-hl-flash{animation:dkhlflash 1.7s ease-out}
   100%{background:color-mix(in srgb,var(--red,#e5322d) 15%,transparent)}}
 
 /* the pill that follows a selection, next to the page's own Feedback pill */
-#dkhlpill{position:absolute;z-index:39;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border:0;
-  border-radius:999px;background:var(--ink,#18181b);color:var(--bg,#fff);font:600 13.5px Inter,system-ui,sans-serif;
-  cursor:pointer;box-shadow:0 8px 22px -10px rgba(0,0,0,.45);transform:translate(-50%,-100%)}
+#dkhlpill{position:absolute;z-index:39;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;
+  border:1px solid var(--line,#e6e6e9);border-radius:999px;background:var(--card,#fff);color:var(--ink,#18181b);
+  font:600 13px Inter,system-ui,sans-serif;cursor:pointer;
+  box-shadow:0 6px 18px -10px rgba(0,0,0,.28);transform:translate(-50%,-100%)}
+#dkhlpill:hover{color:var(--red,#e5322d);border-color:color-mix(in srgb,var(--red,#e5322d) 32%,var(--line,#e6e6e9))}
+#dkhlpill:active{background:color-mix(in srgb,var(--red,#e5322d) 7%,var(--card,#fff))}
 #dkhlpill[hidden]{display:none}
 #dkhlpill.dk-hlside{transform:none}
 #dkhlpill svg{width:15px;height:15px}
@@ -249,12 +252,17 @@ mark.dk-hl-flash{animation:dkhlflash 1.7s ease-out}
 .dk-hlb.pri:hover{background:var(--red-dark,#c2261f)}
 .dk-hlrm{color:var(--red,#e5322d)}
 
-/* the button in the page's floating stack, with its count */
+/* the button in the page's floating stack, with its count.
+   It sits in the page's own .fab stack, so it takes the same 46px circle, the
+   same hairline ring and the same 20px outline glyph as its neighbours. */
 .dk-hlfab{position:relative}
-.dk-hlnum{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;
-  background:var(--red,#e5322d);color:#fff;font:700 10.5px/17px Inter,system-ui,sans-serif;text-align:center;
-  box-shadow:0 0 0 2px var(--card,#fff)}
+.dk-hlfab svg{width:20px;height:20px}
+.dk-hlnum{position:absolute;top:5px;right:5px;min-width:13px;height:13px;padding:0 3px;border-radius:999px;
+  background:color-mix(in srgb,var(--red,#e5322d) 10%,var(--card,#fff));color:var(--red,#e5322d);
+  font:600 9px/13px Inter,system-ui,sans-serif;text-align:center;letter-spacing:.01em;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--red,#e5322d) 24%,transparent)}
 .dk-hlnum[hidden]{display:none}
+@media(max-width:600px){ .dk-hlnum{top:4px;right:4px} }
 
 /* the panel (it opens in the page's own side panel) */
 .dk-hlsub{color:var(--muted,#5f6168);font-size:12.5px;line-height:1.5;margin:0 0 12px}
