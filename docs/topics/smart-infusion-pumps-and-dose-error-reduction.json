@@ -1,0 +1,1411 @@
+{
+ "title": "Smart infusion pumps and dose error reduction",
+ "aliases": [
+  "smart pump",
+  "DERS",
+  "dose error reduction software",
+  "drug library",
+  "infusion pump",
+  "IV pump",
+  "BCMA pump integration",
+  "soft limit",
+  "hard limit",
+  "guardrails"
+ ],
+ "category": [
+  "Pharmacy",
+  "Medication safety"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A [[smart infusion pump|smart pump]] is an infusion pump with dose error reduction software (DERS). It checks the programmed dose, rate or volume against a [[drug library|drug library]] and warns or blocks when a limit is crossed {2, 6}."
+    },
+    {
+     "p": "The library holds each drug's standard concentration, dose units and limits for each care area. A soft limit can be overridden after confirmation; a hard limit cannot be exceeded {1, 6}."
+    },
+    {
+     "p": "Smart pumps catch out-of-range programming but not every error. A wrong drug, wrong patient or a wrong-concentration bag that matches the library entry still passes. Bypassing the library removes the protection {3, 5, 10}."
+    },
+    {
+     "p": "The pharmacist builds and maintains the library, standardises concentrations, reviews alert and override data, and manages changes such as shortages. Integration with [[bar-code medication administration|bcma]] and the electronic record reduces manual keystrokes {1, 12}. Sibling pages: [[medication errors types and causes|mederrors]] and [[high-alert medications|highalert]]."
+    },
+    {
+     "mindmap": {
+      "root": "Smart infusion pumps",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "DERS and drug library",
+         "Soft and hard limits"
+        ]
+       },
+       {
+        "t": "Library design",
+        "s": "library",
+        "c": [
+         "Standard concentrations",
+         "Care-area profiles"
+        ]
+       },
+       {
+        "t": "Errors",
+        "s": "errors",
+        "c": [
+         "What pumps catch",
+         "What they miss"
+        ]
+       },
+       {
+        "t": "Integration",
+        "s": "integration",
+        "c": [
+         "BCMA and EHR",
+         "Auto-programming"
+        ]
+       },
+       {
+        "t": "Governance",
+        "s": "governance",
+        "c": [
+         "Library updates",
+         "Alert and override review"
+        ]
+       },
+       {
+        "t": "Calculations",
+        "s": "calculations",
+        "c": [
+         "Dose to mL/h",
+         "Cross-check rates"
+        ]
+       },
+       {
+        "t": "Verification",
+        "s": "verification",
+        "c": [
+         "Order to pump check",
+         "Escalation"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Overinfusion response",
+         "3 am pitfalls"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "ICU trial, pediatric data",
+         "ASHP guidance"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and how a smart pump works",
+   "blocks": [
+    {
+     "ul": [
+      "**Smart pump:** infusion pump with a drug library and dose-checking software {2, 6}",
+      "**Dose error reduction software (DERS):** the dose-checking function inside the pump",
+      "**Drug library:** the list of drug entries with concentration, units and limits",
+      "**Soft limit:** warning the user can override after confirming",
+      "**Hard limit:** stop the user cannot override at the bedside",
+      "**Care area or profile:** a set of entries for a unit such as adult ICU, pediatrics or neonates",
+      "**Bypass:** programming a basic infusion without selecting a drug, which skips the checks {3, 10}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "How a dose check flows"
+    },
+    {
+     "ul": [
+      "The user selects a drug and care area on the pump",
+      "The pump shows the library concentration and dose units",
+      "The user enters a dose and, for weight-based drugs, the patient weight",
+      "The software compares the dose or rate with the limits",
+      "Inside limits: the infusion starts",
+      "Soft limit exceeded: alert; the user must confirm or change",
+      "Hard limit exceeded: the pump will not accept the entry"
+     ],
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "table": {
+      "title": "Pump types",
+      "cols": [
+       "Typical use",
+       "Smart-pump issue"
+      ],
+      "rows": [
+       {
+        "label": "Large-volume pump",
+        "cells": [
+         "Maintenance fluids, intermittent and continuous infusions",
+         "Primary and secondary lines, library compliance"
+        ]
+       },
+       {
+        "label": "Syringe pump",
+        "cells": [
+         "Neonatal and low-volume infusions, anesthesia",
+         "Syringe size and concentration entry"
+        ]
+       },
+       {
+        "label": "Patient-controlled analgesia pump",
+        "cells": [
+         "Opioid PCA",
+         "PCA library limits, lockout and basal rate"
+        ]
+       },
+       {
+        "label": "Ambulatory pump",
+        "cells": [
+         "Home infusions, chemotherapy",
+         "Programming by clinician or patient; limited limits"
+        ]
+       }
+      ],
+      "label": "Pump",
+      "cite": [
+       1,
+       6
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "A smart pump is a spell-checker for infusion rates. It can flag a number that looks wrong but cannot tell that the bag is the wrong drug."
+     }
+    }
+   ]
+  },
+  {
+   "id": "library",
+   "title": "Drug library design",
+   "blocks": [
+    {
+     "h": "Entries and limits"
+    },
+    {
+     "ul": [
+      "**One entry per drug and concentration** used in the hospital",
+      "**Dose units:** match what clinicians order, for example mcg/kg/min, mcg/min or units/h",
+      "**Soft minimum and maximum, hard maximum** based on references and local protocol {1, 6}",
+      "**Bolus and loading limits** where a bolus is allowed",
+      "**Maximum duration** for bolus or intermittent infusions where needed",
+      "**Weight and body-size rules:** weight-based drugs need a weight entry"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Standard concentrations"
+    },
+    {
+     "ul": [
+      "Limit the number of concentrations per drug",
+      "Match pharmacy compounding and premixed bags to the library",
+      "Use the same concentrations across units where possible",
+      "Pediatric and neonatal concentrations need their own entries {4}"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "table": {
+      "title": "Soft and hard limits compared",
+      "cols": [
+       "Can be overridden?",
+       "Typical purpose"
+      ],
+      "rows": [
+       {
+        "label": "Soft limit",
+        "cells": [
+         "Yes, after confirmation",
+         "Flag unusual but possible doses"
+        ]
+       },
+       {
+        "label": "Hard limit",
+        "cells": [
+         "No",
+         "Prevent doses that would be unsafe or implausible"
+        ]
+       }
+      ],
+      "label": "Limit",
+      "cite": [
+       1,
+       6
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "h": "Care-area profiles"
+    },
+    {
+     "ul": [
+      "Adult ICU, medical-surgical, pediatric, neonatal, oncology, perioperative",
+      "Limits differ because patients and doses differ",
+      "Profile errors (adult profile on a child) defeat the library"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A nurse programming a heparin infusion on a smart pump sees an alert that the rate exceeds the soft maximum and is prompted to confirm. What is the correct action?",
+      "options": [
+       "Confirm immediately to continue",
+       "Stop and check the order, concentration and weight, then confirm only if the order is verified correct",
+       "Switch to basic infusion mode to avoid the alert",
+       "Lower the rate to half without telling anyone",
+       "Ignore the alert if the pump is new"
+      ],
+      "a": 1,
+      "why": "A soft-limit alert asks the user to verify. The correct response is to recheck the order, concentration and entries, and call the prescriber if a doubt remains. Switching to a basic infusion mode bypasses the library.",
+      "cite": [
+       1,
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "errors",
+   "title": "What smart pumps catch and what they miss",
+   "blocks": [
+    {
+     "h": "Caught well"
+    },
+    {
+     "ul": [
+      "Dose or rate outside the library limits (for example a decimal error producing a tenfold overdose)",
+      "Wrong dose units when the entry demands specific units",
+      "Wrong weight entered, if the dose then exceeds the limit",
+      "Bolus delivered too fast for a drug with a bolus limit"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Missed or only partly caught"
+    },
+    {
+     "ul": [
+      "**Wrong drug:** the nurse selects the correct library entry for a different bag",
+      "**Wrong concentration bag:** bag differs from the library entry; the pump calculates a wrong mL/h",
+      "**Wrong patient**",
+      "**Plausible but wrong dose:** inside limits, so no alert",
+      "**Wrong channel or line:** the pump is correct, the tubing is connected to the wrong line",
+      "**Bypass:** programmed as a basic infusion",
+      "**Prescribing and transcription errors upstream:** not seen by the pump",
+      "**Library gaps:** drug or concentration missing, so staff bypass the library {3, 10}"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "flow": {
+      "title": "What a smart pump check can and cannot do",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Infusion programmed",
+        "items": [
+         "Drug, concentration, dose"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Library entry used?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Bypass",
+        "items": [
+         "No dose check",
+         "Document and review"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Dose inside the limits?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Alert",
+        "items": [
+         "Soft: verify then confirm",
+         "Hard: change the entry"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Bag matches library entry?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Silent error risk",
+        "items": [
+         "Wrong concentration or drug",
+         "Needs scan or independent check"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Infusion starts",
+        "items": [
+         "Monitor patient and line"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       3,
+       5,
+       10
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Evidence is mixed:** an ICU trial found that smart pumps alone did not significantly cut serious errors {3}",
+      "**Direct observation** finds IV errors are common and that not all are intercepted by pump software {5, 7, 9}",
+      "**Pediatric data:** standard concentrations with smart pumps reduced continuous infusion errors {4}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "An 80-kg patient is on norepinephrine. The pump library entry is 16 mcg/mL (4 mg in 250 mL), but the nurse hangs a bag labelled 32 mcg/mL (8 mg in 250 mL) and programs the library entry for 0.1 mcg/kg/min. What happens and which safeguard would have caught it?",
+      "options": [
+       "The pump will alarm because of a limit breach",
+       "The patient receives about half the intended dose; a bar-code scan or independent check would catch it",
+       "The patient receives about double the intended dose; a bar-code scan or independent check would catch it",
+       "The pump detects the concentration mismatch automatically",
+       "No error; the concentrations are interchangeable"
+      ],
+      "a": 2,
+      "why": "The pump calculates the rate (30 mL/h) assuming 16 mcg/mL. With a 32 mcg/mL bag the real dose doubles to about 0.2 mcg/kg/min, within limits so no alert. Scanning the bag against the library or an independent double check is needed.",
+      "cite": [
+       1,
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "integration",
+   "title": "Integration with bar-code and the electronic record",
+   "blocks": [
+    {
+     "ul": [
+      "**Bar-code medication administration (BCMA):** scanning the patient and bag checks the right drug and patient {12}",
+      "**Interoperability:** the pump receives the order from the electronic record, so the nurse does not type the dose",
+      "**Auto-documentation:** the pump sends start, stop and rate changes back to the record",
+      "**Closed loop:** order, pharmacy verification, scan, pump programming and documentation connected",
+      "**Remaining risks:** wrong concentration if the scan is skipped; software or network failure; alert fatigue"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Closed-loop infusion pathway",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Prescriber orders infusion",
+        "items": [
+         "Dose, units, concentration"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Pharmacist verifies",
+        "items": [
+         "Dose, weight, interactions"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Nurse scans patient and bag",
+        "items": [
+         "Right drug and concentration"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Pump auto-programs",
+        "items": [
+         "Or manual entry with check"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Infusion runs and is documented",
+        "items": [
+         "Alerts reviewed later"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ]
+      ],
+      "cite": [
+       1,
+       12
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Integration removes keystrokes, not responsibility. Staff must still scan, confirm and look at the pump display against the order."
+     }
+    }
+   ]
+  },
+  {
+   "id": "governance",
+   "title": "Pharmacist role: library governance and data review",
+   "blocks": [
+    {
+     "h": "Governance tasks"
+    },
+    {
+     "ul": [
+      "**Team:** pharmacy, nursing, physicians, biomedical engineering, informatics, safety",
+      "**Build entries** from standard concentrations and reference limits",
+      "**Prioritise high-alert drugs** such as insulin, heparin, opioids, vasopressors, potassium, magnesium {1}",
+      "**Version control:** documented changes, testing before release",
+      "**Update schedule:** review regularly and after shortages or protocol changes, per local policy",
+      "**Distribute updates** to all pumps and confirm each pump has the current version"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Data review (continuous quality improvement)"
+    },
+    {
+     "ul": [
+      "**Alert rates and override rates** by drug and unit",
+      "**Bypass rate:** how often the library is skipped, and for which drugs",
+      "**Repeated overrides** suggest the limit is too tight or practice is unsafe",
+      "**Never overrides** suggest limits are too loose to help",
+      "**Near misses (good catches):** programmed doses stopped by hard limits",
+      "**Feedback to units** and to the P&T committee or medication safety committee"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Managing a drug shortage substitution",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Shortage: alternative concentration supplied",
+        "items": [
+         "Different bag or vial"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Entry for this concentration in library?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Dispense with clear labels",
+        "items": [
+         "Alert units and bar-code"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "warn",
+        "t": "Do not release yet",
+        "items": [
+         "Add library entry and test",
+         "Push update to pumps"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Educate nurses",
+        "items": [
+         "Show the new concentration"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Release and monitor",
+        "items": [
+         "Check override and bypass data"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "cite": [
+       1,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "calculations",
+   "title": "Infusion calculations and cross-checks",
+   "blocks": [
+    {
+     "ul": [
+      "**Rate (mL/h) from a weight-based dose:** dose (mcg/kg/min) x weight (kg) x 60 / concentration (mcg/mL)",
+      "**Rate from a fixed dose:** dose per hour / concentration per mL",
+      "**Check units:** mcg vs mg, per minute vs per hour, per kg vs total",
+      "**Reverse check:** convert the pump rate back to a dose and compare it with the order"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Worked examples"
+    },
+    {
+     "table": {
+      "title": "Rate calculations",
+      "cols": [
+       "Calculation",
+       "Pump rate"
+      ],
+      "rows": [
+       {
+        "label": "Norepinephrine 0.1 mcg/kg/min, 80 kg, 32 mcg/mL (8 mg in 250 mL)",
+        "cells": [
+         "0.1 x 80 x 60 / 32 = 480 / 32",
+         "15 mL/h"
+        ]
+       },
+       {
+        "label": "Norepinephrine 0.1 mcg/kg/min, 80 kg, 16 mcg/mL (4 mg in 250 mL)",
+        "cells": [
+         "0.1 x 80 x 60 / 16 = 480 / 16",
+         "30 mL/h"
+        ]
+       },
+       {
+        "label": "Heparin 18 units/kg/h, 80 kg, 100 units/mL (25,000 units in 250 mL)",
+        "cells": [
+         "18 x 80 / 100 = 1,440 / 100",
+         "14.4 mL/h"
+        ]
+       },
+       {
+        "label": "Insulin 5 units/h, 1 unit/mL (100 units in 100 mL)",
+        "cells": [
+         "5 / 1",
+         "5 mL/h"
+        ]
+       }
+      ],
+      "label": "Scenario",
+      "cite": [
+       6
+      ]
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Decimal and unit pitfalls:** 0.1 vs 1 or 10; 15 mL/h vs 150 mL/h",
+      "**mL/h versus dose entry:** the pump may ask for dose, not rate; confirm the units",
+      "**Weight update:** old weight entered after a weight change shifts every dose"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A pharmacist verifies a heparin infusion order for an 80-kg patient at 18 units/kg/h from a 25,000 units/250 mL bag. The pump is set to 144 mL/h. What is the problem?",
+      "options": [
+       "No problem; correct rate",
+       "The rate is ten times too high; the correct rate is 14.4 mL/h",
+       "The rate is half the intended dose",
+       "The rate is correct if the patient has a bolus",
+       "The pump library should be bypassed"
+      ],
+      "a": 1,
+      "why": "18 units/kg/h x 80 kg = 1,440 units/h. At 100 units/mL the rate is 14.4 mL/h. A rate of 144 mL/h is a tenfold decimal error; it should be stopped and corrected immediately.",
+      "cite": [
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "verification",
+   "title": "Verifying orders and pump programming",
+   "blocks": [
+    {
+     "h": "Order verification for pumps"
+    },
+    {
+     "ul": [
+      "Dose, units and weight in the order",
+      "Concentration matches the library entry and the product supplied",
+      "Rate and dose are within the library limits and local protocol",
+      "Titration and maximum rates are written",
+      "High-alert drugs have standard orders or double checks",
+      "Line compatibility and separate lines for incompatible drugs"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "Independent double check"
+    },
+    {
+     "ul": [
+      "Use for high-alert infusions per local policy {1}",
+      "The second person checks the order, bag label and pump screen independently",
+      "Check rate, dose, units, concentration, patient, line"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Escalate when"
+    },
+    {
+     "ul": [
+      "The order exceeds a hard limit or standard dose",
+      "The library has no entry for the ordered concentration",
+      "The pump shows a mismatch with the order that cannot be resolved",
+      "A repeated override pattern appears on a unit"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Unexpected hemodynamic change after an infusion change",
+      "Infusion rate on the pump differs from the order by tenfold or more",
+      "Bypass used for a high-alert drug",
+      "Free flow: a set removed or loaded without the clamp closed",
+      "Pump alarm that staff repeatedly silence",
+      "Patient with low glucose, bradycardia or sedation on an infusion"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "First 10 minutes after suspected overinfusion"
+    },
+    {
+     "ul": [
+      "**Stop the infusion** at the pump; clamp the line",
+      "**ABC and monitoring;** bedside glucose where relevant",
+      "**Call the physician or rapid response**",
+      "**Give antidote or supportive treatment** per local protocol (insulin: dextrose; opioid: naloxone; heparin: protamine per protocol)",
+      "**Keep the bag, tubing and pump;** do not reprogram or discard",
+      "**Record** drug, rate, bag label, pump screen and time"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Suspected infusion pump overdose",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Overdose suspected",
+        "items": [
+         "Rate or concentration looks wrong"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Stop infusion, clamp line",
+        "items": [
+         "Assess ABC"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "warn",
+        "t": "Treat the patient",
+        "items": [
+         "Antidote or supportive care",
+         "Per local protocol"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Secure evidence",
+        "items": [
+         "Pump, bag, tubing, library version"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Report and review",
+        "items": [
+         "Safety report, biomedical engineering"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ]
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "h": "Who to call"
+    },
+    {
+     "ul": [
+      "Physician or rapid response for patient care",
+      "Charge nurse and pharmacy on call",
+      "Biomedical engineering if the pump malfunctioned",
+      "Safety officer and the manufacturer; report to the regulator per local policy"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "3 am pitfalls"
+    },
+    {
+     "ul": [
+      "Basic infusion mode used because the new concentration is not in the library",
+      "Wrong care-area profile after a patient transfer",
+      "Pump set for 'mL/h' when the order is 'mcg/kg/min'",
+      "Secondary infusion running when the primary was intended",
+      "Alarm fatigue: repeated silencing of occlusion or air alarms",
+      "Titration done at the pump without a documented order"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "If a high-alert drug is running through a basic infusion, treat the pump as if it has no safety net. Do an independent double check and ask pharmacy to add the entry."
+     }
+    },
+    {
+     "mcq": {
+      "q": "At 03:00 a nurse reports that the pharmacy supplied potassium chloride 20 mEq/100 mL bags but the pump library only holds a different concentration. The nurse wants to run the infusion in basic mode. What is the best pharmacist advice?",
+      "options": [
+       "Allow basic mode; the dose is only potassium",
+       "Do an independent double check, keep the infusion at the ordered rate, and have pharmacy add or correct the library entry as soon as possible",
+       "Run it as a bolus",
+       "Dilute the bag at the bedside",
+       "Tell the nurse to wait until morning"
+      ],
+      "a": 1,
+      "why": "Basic mode removes dose checking for a high-alert drug. Keep the safe rate with an independent double check, and fix the library gap. Never dilute at the bedside or give a bolus.",
+      "cite": [
+       1,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key studies, guidance and controversies",
+   "blocks": [
+    {
+     "h": "Key studies"
+    },
+    {
+     "ul": [
+      "**ICU trial (Rothschild):** smart pumps did not significantly reduce serious medication errors by themselves {3}",
+      "**Pediatric intervention (Larsen):** standard concentrations plus smart pumps reduced continuous infusion errors {4}",
+      "**Direct observation (Taxis, Husch, Lyons, Schnock):** IV errors are common; pump-related errors persist {5, 7, 9, 10}",
+      "**BCMA trial (Poon):** bar-code technology reduced administration errors {12}",
+      "**Systematic review (Ohashi):** benefits of smart pumps are modest and depend on use and context {2}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Guidance"
+    },
+    {
+     "table": {
+      "title": "Guidance on smart pumps",
+      "cols": [
+       "Recommendation",
+       "Source"
+      ],
+      "rows": [
+       {
+        "label": "Library",
+        "cells": [
+         "Use a drug library with limits and keep it current",
+         "ASHP guidelines {1}"
+        ]
+       },
+       {
+        "label": "Compliance",
+        "cells": [
+         "Monitor and reduce bypass and override",
+         "ISMP guidance (no DOI); {2, 10}"
+        ]
+       },
+       {
+        "label": "Integration",
+        "cells": [
+         "Link pumps with the electronic record and bar-code systems where possible",
+         "Published reviews {2, 12}"
+        ]
+       }
+      ],
+      "label": "Topic"
+     },
+     "lv": [
+      "cons",
+      "board"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Whether the evidence shows reduced patient harm, not only fewer errors {2, 3}",
+      "How tight limits should be before alert fatigue sets in",
+      "Cost and workload of library maintenance",
+      "How much integration is needed to benefit from pumps"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Smart pump",
+        "Pump with drug library and dose error reduction software"
+       ],
+       [
+        "Soft limit",
+        "Warning; user can override after confirmation"
+       ],
+       [
+        "Hard limit",
+        "Cannot be exceeded at the bedside"
+       ],
+       [
+        "Bypass",
+        "Basic infusion mode skips the checks"
+       ],
+       [
+        "Pump can miss",
+        "Wrong drug, wrong patient, wrong-concentration bag, in-range wrong dose"
+       ],
+       [
+        "Key safeguard",
+        "BCMA scan plus pump integration and independent double check"
+       ],
+       [
+        "Rate formula",
+        "dose (mcg/kg/min) x weight x 60 / concentration (mcg/mL)"
+       ],
+       [
+        "Heparin 18 units/kg/h, 80 kg, 100 units/mL",
+        "14.4 mL/h"
+       ],
+       [
+        "Library errors",
+        "Missing entry, old version, wrong profile"
+       ],
+       [
+        "Shortage substitution",
+        "Add library entry before dispensing"
+       ],
+       [
+        "Pharmacist role",
+        "Library, concentrations, data review, high-alert drugs"
+       ],
+       [
+        "Overdose action",
+        "Stop infusion, treat, keep the pump and bag, report"
+       ]
+      ],
+      "cite": [
+       1,
+       3,
+       6,
+       10,
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Soft limit can be overridden; hard limit cannot {1, 6}",
+      "Smart pump alone does not catch wrong-concentration bags {3, 5}",
+      "Basic infusion bypasses the library {10}",
+      "Library should match standard concentrations used in pharmacy {1, 4}",
+      "BCMA plus integrated pumps give closed-loop safety {12}",
+      "Verify weight-based rate: dose x weight x 60 / concentration {6}",
+      "Review alert and override data regularly {1}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "On a medication-safety question, the safest answer is the system fix: standard concentrations, library update, scan and integration, not \"be more careful\"."
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Billstein-Leber M, et al. ASHP guidelines on preventing medication errors in hospitals. *Am J Health-Syst Pharm*. 2018;75:1493–1517.",
+   "doi": "10.2146/ajhp170811",
+   "title": "ASHP medication error guidelines",
+   "source": "AJHP · 2018"
+  },
+  {
+   "text": "Ohashi K, Dalleur O, Dykes PC, Bates DW. Benefits and risks of using smart pumps to reduce medication error rates: a systematic review. *Drug Saf*. 2014;37:1011–1020.",
+   "doi": "10.1007/s40264-014-0232-1",
+   "title": "Smart pump systematic review",
+   "source": "Drug Saf · 2014"
+  },
+  {
+   "text": "Rothschild JM, et al. A controlled trial of smart infusion pumps to improve medication safety in critically ill patients. *Crit Care Med*. 2005;33:533–540.",
+   "doi": "10.1097/01.ccm.0000155912.73313.cd",
+   "title": "Smart pumps in the ICU",
+   "source": "Crit Care Med · 2005"
+  },
+  {
+   "text": "Larsen GY, et al. Standard drug concentrations and smart-pump technology reduce continuous-medication-infusion errors in pediatric patients. *Pediatrics*. 2005;116:e21–e25.",
+   "doi": "10.1542/peds.2004-2452",
+   "title": "Standard concentrations in pediatrics",
+   "source": "Pediatrics · 2005"
+  },
+  {
+   "text": "Husch M, et al. Insights from the sharp end of intravenous medication errors: implications for infusion pump technology. *Qual Saf Health Care*. 2005;14:80–86.",
+   "doi": "10.1136/qshc.2004.011957",
+   "title": "Sharp end of IV errors",
+   "source": "Qual Saf Health Care · 2005"
+  },
+  {
+   "text": "Wilson K, Sullivan M. Preventing medication errors with smart infusion technology. *Am J Health-Syst Pharm*. 2004;61:177–183.",
+   "doi": "10.1093/ajhp/61.2.177",
+   "title": "Smart infusion technology",
+   "source": "AJHP · 2004"
+  },
+  {
+   "text": "Taxis K, Barber N. Ethnographic study of incidence and severity of intravenous drug errors. *BMJ*. 2003;326:684.",
+   "doi": "10.1136/bmj.326.7391.684",
+   "title": "IV drug errors",
+   "source": "BMJ · 2003"
+  },
+  {
+   "text": "Taxis K, Barber N. Causes of intravenous medication errors: an ethnographic study. *Qual Saf Health Care*. 2003;12:343–347.",
+   "doi": "10.1136/qhc.12.5.343",
+   "title": "Causes of IV errors",
+   "source": "Qual Saf Health Care · 2003"
+  },
+  {
+   "text": "Lyons I, et al. Errors and discrepancies in the administration of intravenous infusions: a mixed methods multihospital observational study. *BMJ Qual Saf*. 2018;27:892–901.",
+   "doi": "10.1136/bmjqs-2017-007476",
+   "title": "IV infusion discrepancies",
+   "source": "BMJ Qual Saf · 2018"
+  },
+  {
+   "text": "Schnock KO, et al. The frequency of intravenous medication administration errors related to smart infusion pumps: a multihospital observational study. *BMJ Qual Saf*. 2017;26:131–140.",
+   "doi": "10.1136/bmjqs-2015-004465",
+   "title": "Smart pump errors observed",
+   "source": "BMJ Qual Saf · 2017"
+  },
+  {
+   "text": "Trbovich P, et al. The impact of traditional and smart pump infusion technology on nurse medication administration performance in a simulated environment. *Qual Saf Health Care*. 2010;19:430–434.",
+   "doi": "10.1136/qshc.2009.032839",
+   "title": "Smart pump simulation",
+   "source": "Qual Saf Health Care · 2010"
+  },
+  {
+   "text": "Poon EG, et al. Effect of bar-code technology on the safety of medication administration. *N Engl J Med*. 2010;362:1698–1707.",
+   "doi": "10.1056/NEJMsa0907115",
+   "title": "Bar-code technology trial",
+   "source": "NEJM · 2010"
+  },
+  {
+   "text": "Hertzel C, Sousa VD. The use of smart pumps for preventing medication errors. *J Infus Nurs*. 2009;32:257–267.",
+   "doi": "10.1097/nan.0b013e3181b40e2e",
+   "title": "Smart pumps review",
+   "source": "J Infus Nurs · 2009"
+  }
+ ],
+ "glossary": {
+  "smart pump": [
+   "Smart infusion pump",
+   "Infusion pump with dose error reduction software and a drug library.",
+   "Pharmacy › Medication safety"
+  ],
+  "drug library": [
+   "Drug library",
+   "List of drug entries, concentrations and limits stored in a smart pump.",
+   "Pharmacy › Medication safety"
+  ],
+  "ders": [
+   "Dose error reduction software",
+   "Pump software that checks programmed doses against library limits.",
+   "Pharmacy › Medication safety"
+  ],
+  "soft limit": [
+   "Soft limit",
+   "Warning limit that can be overridden after confirmation.",
+   "Pharmacy › Medication safety"
+  ],
+  "hard limit": [
+   "Hard limit",
+   "Limit that cannot be overridden at the bedside.",
+   "Pharmacy › Medication safety"
+  ],
+  "bypass": [
+   "Library bypass",
+   "Programming a basic infusion without a drug entry.",
+   "Pharmacy › Medication safety"
+  ],
+  "bar-code medication administration": [
+   "Bar-code medication administration",
+   "Scanning patient and drug to confirm identity before administration.",
+   "Pharmacy › Medication safety"
+  ],
+  "interoperability": [
+   "Pump interoperability",
+   "Electronic link that sends orders to the pump and records pump events.",
+   "Pharmacy › Medication safety"
+  ],
+  "alert fatigue": [
+   "Alert fatigue",
+   "Ignoring alerts because there are too many.",
+   "Pharmacy › Medication safety"
+  ],
+  "standard concentration": [
+   "Standard concentration",
+   "Agreed single concentration of a drug used across the hospital.",
+   "Pharmacy › Medication safety"
+  ],
+  "care area": [
+   "Care area profile",
+   "Set of library entries and limits for one unit or patient group.",
+   "Pharmacy › Medication safety"
+  ],
+  "free flow": [
+   "Free flow",
+   "Uncontrolled gravity flow when a set is unloaded or the clamp fails.",
+   "Pharmacy › Medication safety"
+  ],
+  "high-alert medications": [
+   "High-alert medications",
+   "Drugs with high risk of serious harm when used in error.",
+   "Pharmacy › Medication safety"
+  ],
+  "medication errors types and causes": [
+   "Medication errors: types and causes",
+   "Pharmacy page on how errors arise.",
+   "Pharmacy › Medication safety"
+  ],
+  "independent double check": [
+   "Independent double check",
+   "Second clinician verifies the order, product and pump separately.",
+   "Pharmacy › Medication safety"
+  ],
+  "near miss": [
+   "Near miss",
+   "Error caught before it reaches the patient.",
+   "Pharmacy › Medication safety"
+  ],
+  "mederrors": [
+   "Medication errors: types and causes",
+   "Pharmacy page on how errors arise.",
+   "Pharmacy › Medication safety"
+  ],
+  "highalert": [
+   "High-alert medications",
+   "Pharmacy page on drugs needing extra safeguards.",
+   "Pharmacy › Medication safety"
+  ],
+  "bcma": [
+   "Bar-code medication administration",
+   "Scanning patient and drug to confirm identity before administration.",
+   "Pharmacy › Medication safety"
+  ]
+ },
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

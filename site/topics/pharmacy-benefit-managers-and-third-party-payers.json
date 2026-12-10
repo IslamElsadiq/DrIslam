@@ -1,0 +1,1772 @@
+{
+ "title": "Pharmacy benefit managers and third-party payers",
+ "category": [
+  "Pharmacy",
+  "Pharmacy practice and management"
+ ],
+ "aliases": [
+  "PBM",
+  "PBMs",
+  "third-party payers",
+  "insurance pharmacy",
+  "prior authorization",
+  "formulary tiers",
+  "rebates",
+  "DIR fees",
+  "pharmacy reimbursement",
+  "Part D"
+ ],
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A third-party payer is any organization that pays for medicines on behalf of the patient: a commercial insurer, an employer plan, Medicare, Medicaid or another government program. A pharmacy benefit manager (PBM) is a company hired by the payer to run the drug benefit: it builds the formulary, forms the pharmacy network, processes claims, negotiates rebates and manages utilization {1, 9}."
+    },
+    {
+     "p": "For the pharmacist this explains most daily friction: why a claim is rejected, why a drug needs prior authorization, why a copay is higher than the cash price, and why reimbursement can be lower than acquisition cost {4, 6, 7}."
+    },
+    {
+     "p": "Three flows matter: the claim (the pharmacy sends a message and the PBM answers in seconds), the money (patient copay, plan payment, pharmacy reimbursement, manufacturer rebates) and the rules (formulary, tiers, utilization management, network contracts, law) {1, 3, 4}."
+    },
+    {
+     "p": "Rules vary by country and state. US federal law is the base on this page; notes on Saudi Arabia (SFDA, CCHI) and the UK (NHS, MHRA) are limited to points that are well established. Related pages: [[formulary management and P&T committees|formulary-management-and-pt-committee]], [[medication therapy management|medication-therapy-management]] and [[OBRA 90 and DUR|obra-90-and-prospective-drug-utilization-review]]."
+    },
+    {
+     "mindmap": {
+      "root": "PBMs and payers",
+      "nodes": [
+       {
+        "t": "Players",
+        "s": "definitions",
+        "c": [
+         "Payer, PBM, pharmacy",
+         "Manufacturer, wholesaler"
+        ]
+       },
+       {
+        "t": "Claim flow",
+        "s": "claims",
+        "c": [
+         "Adjudication in seconds",
+         "Reject codes"
+        ]
+       },
+       {
+        "t": "Benefit design",
+        "s": "benefit",
+        "c": [
+         "Tiers, copay, deductible",
+         "Networks"
+        ]
+       },
+       {
+        "t": "Utilization",
+        "s": "um",
+        "c": [
+         "Prior authorization",
+         "Step therapy, limits"
+        ]
+       },
+       {
+        "t": "Money",
+        "s": "reimbursement",
+        "c": [
+         "AWP, WAC, NADAC, MAC",
+         "Rebates and spread"
+        ]
+       },
+       {
+        "t": "Programs",
+        "s": "programs",
+        "c": [
+         "Medicare Part D",
+         "Medicaid, 340B"
+        ]
+       },
+       {
+        "t": "Practice",
+        "s": "practice",
+        "c": [
+         "Appeals and audits",
+         "Quality measures"
+        ]
+       },
+       {
+        "t": "Law",
+        "s": "law",
+        "c": [
+         "Federal law base",
+         "State PBM laws"
+        ]
+       },
+       {
+        "t": "Urgent access",
+        "s": "urgent",
+        "c": [
+         "Critical drug rejected",
+         "Override and emergency supply"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Prices and rebates",
+         "Controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Players and terms",
+   "blocks": [
+    {
+     "h": "Who does what {1, 9}"
+    },
+    {
+     "table": {
+      "title": "Player",
+      "label": "Player",
+      "cols": [
+       "Role",
+       "Pharmacist relevance"
+      ],
+      "rows": [
+       {
+        "label": "Payer or plan sponsor",
+        "cells": [
+         "Pays for drugs: insurer, employer, Medicare, Medicaid",
+         "Sets benefit design; sometimes self-funded (employer)"
+        ]
+       },
+       {
+        "label": "PBM",
+        "cells": [
+         "Runs the drug benefit for payers",
+         "Claims processing, formulary, rebates, network, mail and specialty pharmacy"
+        ]
+       },
+       {
+        "label": "Pharmacy",
+        "cells": [
+         "Community, chain, independent, mail, specialty, long-term care",
+         "Contracts with PBMs; paid per claim"
+        ]
+       },
+       {
+        "label": "Wholesaler",
+        "cells": [
+         "Buys from manufacturers and sells to pharmacies",
+         "Sets acquisition cost"
+        ]
+       },
+       {
+        "label": "Manufacturer",
+        "cells": [
+         "Sets list price; pays rebates for formulary access",
+         "Copay cards and patient assistance"
+        ]
+       },
+       {
+        "label": "Rebate aggregator or GPO",
+        "cells": [
+         "Pools PBM clients to negotiate rebates",
+         "Rarely visible to the pharmacy"
+        ]
+       },
+       {
+        "label": "Regulators",
+        "cells": [
+         "CMS, state insurance departments, FTC, boards of pharmacy",
+         "Rules on networks, pricing, audits and privacy"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       9
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "ul": [
+      "**Formulary:** the list of covered drugs, usually in tiers {1, 2}",
+      "**Cost sharing:** deductible, copay (fixed amount), coinsurance (percentage), out-of-pocket maximum",
+      "**Adjudication:** the payer's real-time answer to a pharmacy claim",
+      "**Rebate:** a payment from the manufacturer to the PBM or plan, often for preferred formulary placement {4}",
+      "**Spread pricing:** the PBM charges the plan more than it pays the pharmacy and keeps the difference {7}",
+      "**Network:** the pharmacies allowed to fill under the plan; may be preferred or narrow"
+     ],
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "The PBM is the pharmacy's customer and its gatekeeper at the same time: it pays the claim but also limits what the pharmacy may dispense and at what price."
+     }
+    }
+   ]
+  },
+  {
+   "id": "claims",
+   "title": "The claim: from counter to payment",
+   "blocks": [
+    {
+     "flow": {
+      "title": "A pharmacy claim",
+      "cite": [
+       1,
+       9
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Prescription received"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Enter claim: BIN, PCN, group, member ID"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "PBM adjudicates in seconds"
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Claim paid?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Reject: read code and message"
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Collect patient pay amount",
+        "items": [
+         "Copay, coinsurance, deductible"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "q",
+        "t": "Fixed and resubmitted?"
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Dispense and counsel"
+       },
+       {
+        "id": "i",
+        "r": 6,
+        "c": 3,
+        "k": "warn",
+        "t": "Prescriber or plan action",
+        "items": [
+         "PA, change, appeal, cash"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g"
+       ],
+       [
+        "f",
+        "h"
+       ],
+       [
+        "g",
+        "f",
+        "Yes"
+       ],
+       [
+        "g",
+        "i",
+        "No"
+       ]
+      ],
+      "caption": "A rejection is information, not a final answer."
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "h": "Common NCPDP reject codes {1}"
+    },
+    {
+     "table": {
+      "title": "Code",
+      "label": "Code",
+      "cols": [
+       "Meaning",
+       "Usual action"
+      ],
+      "rows": [
+       {
+        "label": "41",
+        "cells": [
+         "Submit to other processor or primary payer",
+         "Bill the primary plan first"
+        ]
+       },
+       {
+        "label": "65",
+        "cells": [
+         "Patient not covered",
+         "Check member ID, birth date, eligibility; ask for new card"
+        ]
+       },
+       {
+        "label": "70",
+        "cells": [
+         "Product or service not covered",
+         "Prescriber change or patient pays cash"
+        ]
+       },
+       {
+        "label": "75",
+        "cells": [
+         "Prior authorization required",
+         "Start PA with prescriber"
+        ]
+       },
+       {
+        "label": "76",
+        "cells": [
+         "Plan limitations exceeded",
+         "Quantity or days supply change, or exception request"
+        ]
+       },
+       {
+        "label": "79",
+        "cells": [
+         "Refill too soon",
+         "Wait, or request override for travel or dose change"
+        ]
+       },
+       {
+        "label": "88",
+        "cells": [
+         "DUR reject",
+         "Resolve the interaction; use correct DUR codes if overridden"
+        ]
+       },
+       {
+        "label": "MR",
+        "cells": [
+         "Product not on formulary",
+         "Formulary alternative or exception request"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Dispense as written (DAW) codes:** DAW 0 no product selection indicated; DAW 1 substitution not allowed by prescriber; DAW 2 patient requested brand",
+      "**Usual and customary (U&C) price:** the cash price the pharmacy gives the general public; claims must not exceed it",
+      "**Coordination of benefits:** primary and secondary payers; Medicaid is the payer of last resort"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benefit",
+   "title": "Benefit design",
+   "blocks": [
+    {
+     "ul": [
+      "**Tiered formularies**",
+      [
+       "Tier 1: preferred generics, lowest copay",
+       "Tier 2: preferred brands or other generics",
+       "Tier 3: non-preferred brands",
+       "Specialty tier: high-cost drugs, often coinsurance and specialty pharmacy"
+      ],
+      "**Formulary types:** open (broad coverage, may use tiers) and closed (non-listed drugs not covered without an exception) {1}",
+      "**Cost sharing:** deductible, copay, coinsurance, out-of-pocket maximum",
+      "**Exclusions:** products plans do not cover (some weight-loss drugs, cosmetic drugs, some OTCs)",
+      "**Networks:** preferred, narrow, specialty-only and mail-order-only models",
+      "**Copay accumulators and maximizers:** manufacturer assistance may not count toward the deductible or out-of-pocket maximum",
+      "**Preventive drugs:** many are covered at no cost sharing under US law when they meet the rules",
+      "**Benefit year and refill limits:** days supply limits and refill-too-soon thresholds"
+     ],
+     "lv": [
+      "ck",
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "When a patient says a drug is suddenly unaffordable, check the deductible phase, the tier and the plan year before blaming the pharmacy. The same drug can cost far more in January than in March."
+     }
+    }
+   ]
+  },
+  {
+   "id": "um",
+   "title": "Utilization management",
+   "blocks": [
+    {
+     "h": "Tools and the pharmacist's role {1, 2}"
+    },
+    {
+     "table": {
+      "title": "Tool",
+      "label": "Tool",
+      "cols": [
+       "What it does",
+       "What the pharmacist does"
+      ],
+      "rows": [
+       {
+        "label": "Prior authorization (PA)",
+        "cells": [
+         "Plan approves before covering",
+         "Tell the prescriber; supply data; track the decision date"
+        ]
+       },
+       {
+        "label": "Step therapy",
+        "cells": [
+         "Try a preferred drug first",
+         "Document prior trials and failures for an exception"
+        ]
+       },
+       {
+        "label": "Quantity limits",
+        "cells": [
+         "Cap units per fill or per month",
+         "Confirm dosing; request exception when clinically needed"
+        ]
+       },
+       {
+        "label": "Refill-too-soon edits",
+        "cells": [
+         "Block early refills",
+         "Request override for vacation or dose change"
+        ]
+       },
+       {
+        "label": "Generic substitution",
+        "cells": [
+         "Preferred generic first",
+         "Check therapeutic equivalence ([[Orange Book|orange-book-and-therapeutic-equivalence-codes]])"
+        ]
+       },
+       {
+        "label": "Specialty mandate",
+        "cells": [
+         "Specialty drugs must be filled at designated pharmacies",
+         "Transfer prescriptions and coordinate counselling"
+        ]
+       },
+       {
+        "label": "DUR edits",
+        "cells": [
+         "Real-time safety checks",
+         "Resolve and document the override"
+        ]
+       },
+       {
+        "label": "Mandatory mail order",
+        "cells": [
+         "Maintenance drugs by mail",
+         "Discuss delays and emergency supplies"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Exceptions:** a formulary or tier exception is a request to cover a non-covered drug or reduce cost sharing; the prescriber supports it with clinical reasons",
+      "**Documentation that wins:** diagnosis, prior drugs and dates, outcomes, contraindications, labs and the plan's own criteria",
+      "**Time limits:** Medicare Part D standard coverage decisions are within 72 hours and expedited decisions within 24 hours",
+      "**Common mistakes:** PA submitted without the plan's form, missing diagnosis codes, expired approvals"
+     ],
+     "lv": [
+      "intern",
+      "res",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reimbursement",
+   "title": "Pricing and reimbursement",
+   "blocks": [
+    {
+     "h": "Price benchmarks {3, 4}"
+    },
+    {
+     "table": {
+      "title": "Term",
+      "label": "Term",
+      "cols": [
+       "Meaning",
+       "Used for"
+      ],
+      "rows": [
+       {
+        "label": "AWP",
+        "cells": [
+         "Average wholesale price; a published list-style price, not a true transaction price",
+         "Brand reimbursement formulas (AWP minus a discount)"
+        ]
+       },
+       {
+        "label": "WAC",
+        "cells": [
+         "Wholesaler acquisition cost; the manufacturer's list price to wholesalers",
+         "Cost benchmarks"
+        ]
+       },
+       {
+        "label": "NADAC",
+        "cells": [
+         "National Average Drug Acquisition Cost; CMS survey of pharmacy purchase cost",
+         "Medicaid reimbursement and pricing checks"
+        ]
+       },
+       {
+        "label": "MAC",
+        "cells": [
+         "Maximum allowable cost; PBM list of upper payment limits for generics",
+         "Generic reimbursement"
+        ]
+       },
+       {
+        "label": "AMP",
+        "cells": [
+         "Average manufacturer price",
+         "Medicaid rebate calculation"
+        ]
+       },
+       {
+        "label": "ASP",
+        "cells": [
+         "Average sales price",
+         "Medicare Part B payment"
+        ]
+       },
+       {
+        "label": "U&C",
+        "cells": [
+         "Usual and customary price; the cash price",
+         "Cap on what the claim can charge"
+        ]
+       }
+      ],
+      "cite": [
+       3,
+       4
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck",
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "**Pharmacy payment** = ingredient cost reimbursement + dispensing fee (the patient copay is part of this total)",
+      "**Pharmacy margin** = payment − acquisition cost; underwater claims occur when payment is below acquisition cost",
+      "**Spread pricing:** a PBM may charge the plan more than it pays the pharmacy {7}",
+      "**Rebates:** manufacturers pay rebates for formulary access; list prices and rebates have risen together {3, 4}",
+      "**DIR fees:** pharmacy price concessions assessed after the claim; since 2024 Medicare Part D requires negotiated prices at the point of sale to include them",
+      "**Mail and specialty pharmacies** owned by PBMs can capture margin; networks may steer patients to them"
+     ],
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Worked example (illustrative numbers only) {4}"
+    },
+    {
+     "table": {
+      "title": "Item",
+      "label": "Item",
+      "cols": [
+       "Value",
+       "Calculation"
+      ],
+      "rows": [
+       {
+        "label": "MAC for a generic",
+        "cells": [
+         "$0.10 per tablet",
+         "Set by the PBM list"
+        ]
+       },
+       {
+        "label": "Quantity",
+        "cells": [
+         "30 tablets",
+         "Days supply 30"
+        ]
+       },
+       {
+        "label": "Ingredient cost reimbursed",
+        "cells": [
+         "$3.00",
+         "$0.10 x 30"
+        ]
+       },
+       {
+        "label": "Dispensing fee",
+        "cells": [
+         "$1.50",
+         "Contract term"
+        ]
+       },
+       {
+        "label": "Pharmacy acquisition cost",
+        "cells": [
+         "$2.60",
+         "Invoice price"
+        ]
+       },
+       {
+        "label": "Pharmacy margin",
+        "cells": [
+         "$1.90",
+         "$3.00 + $1.50 − $2.60"
+        ]
+       },
+       {
+        "label": "Patient copay",
+        "cells": [
+         "$10.00",
+         "Cash price may be lower; see below"
+        ]
+       }
+      ],
+      "cite": [
+       4
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Copay above cash price:** a copay can exceed the drug's cost; federal law now bars gag clauses so pharmacists may tell patients about the lower cash price {6}",
+      "**Pass the savings on legally:** process the claim as cash only when your contract and state law allow"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "programs",
+   "title": "Government programs and special programs",
+   "blocks": [
+    {
+     "h": "Medicare Part D {11, 12}"
+    },
+    {
+     "ul": [
+      "**What it is:** private plans (stand-alone or inside Medicare Advantage) offer the Medicare drug benefit; created by the Medicare Modernization Act and started in 2006",
+      "**Redesign (Inflation Reduction Act):** coverage gap removed; annual out-of-pocket cap ($2,000 in 2025, indexed after); manufacturer discount program; Medicare Prescription Payment Plan to smooth costs {11, 12}",
+      "**Price negotiation:** CMS negotiates prices for selected high-spend drugs; first negotiated prices took effect in 2026",
+      "**Protected classes:** plans must cover substantially all drugs in six classes (antidepressants, antipsychotics, anticonvulsants, antineoplastics, antiretrovirals, immunosuppressants for transplant)",
+      "**Formulary rules:** at least two drugs per category or class; transition fills for new enrollees; exceptions process",
+      "**Low-income subsidy (Extra Help):** lower cost sharing for eligible members",
+      "**Part B versus Part D:** clinician-administered drugs often fall under Part B; self-administered drugs under Part D",
+      "**MTM:** Part D plans must offer medication therapy management to eligible members, including a yearly comprehensive review [[MTM|medication-therapy-management]] {16}",
+      "**Appeals:** coverage determination, redetermination, independent review entity, administrative law judge, Medicare Appeals Council, federal court"
+     ],
+     "lv": [
+      "ck",
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Medicaid and 340B {10}"
+    },
+    {
+     "ul": [
+      "**Medicaid:** state-run; most states use preferred drug lists and supplemental rebates; many use PBMs in managed care {8}",
+      "**Medicaid Drug Rebate Program:** manufacturers that want Medicaid coverage pay statutory rebates; minimum basic rebate is 23.1% of AMP for brand drugs and 13% for generics",
+      "**340B Drug Pricing Program:** covered entities (such as disproportionate-share hospitals, federally qualified health centers) buy outpatient drugs at the 340B ceiling price (AMP minus unit rebate amount); duplicate Medicaid discounts are not allowed {10}",
+      "**Contract pharmacies:** many 340B entities use outside pharmacies; flagging and record-keeping are strict",
+      "**Commercial plans:** employer plans are fully insured (state regulated) or self-funded (federal ERISA rules)",
+      "**Specialty and limited distribution:** manufacturer or plan rules may restrict where a drug can be dispensed {14}"
+     ],
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Other countries (verify locally)"
+    },
+    {
+     "ul": [
+      "**UK:** NHS pharmacies are reimbursed through NHS Business Services Authority using Drug Tariff prices; no US-style PBMs",
+      "**Saudi Arabia:** private insurance is regulated by the Council of Cooperative Health Insurance; insurers and third-party administrators apply formularies and prior approvals",
+      "**Rule:** local law governs; confirm the current rules before advising"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Working with payers in practice",
+   "blocks": [
+    {
+     "h": "Everyday tasks {1, 16}"
+    },
+    {
+     "ul": [
+      "**Verify eligibility** on the claim: card, BIN, PCN, group, secondary coverage",
+      "**Read the full reject message,** not only the code",
+      "**Contact the prescriber** early for PA, tier or quantity problems and give the plan's form",
+      "**Offer options:** formulary alternative, exception request, manufacturer program, cash price",
+      "**Document:** call time, plan representative, reference number, outcome",
+      "**Track pending PAs** and call patients when a decision arrives",
+      "**Appeal underpayments:** submit a MAC appeal with the invoice and wholesaler price per contract",
+      "**Prepare for audits:** keep signed logs, invoices, prescriptions and records; know the PBM audit rules in your contract and state law"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Appeal pathway for a denied drug {1}"
+    },
+    {
+     "flow": {
+      "title": "Denied coverage: from rejection to appeal",
+      "cite": [
+       1,
+       2
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Claim rejected or PA denied"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Urgent clinical need?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Expedited review",
+        "items": [
+         "Prescriber states urgency"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Collect clinical documentation"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Prescriber submits PA or exception"
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Approved?"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "tx",
+        "t": "Internal appeal, then external review"
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Dispense; log approval end date"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ]
+      ],
+      "caption": "Part D uses redetermination and an independent review entity; commercial plans use internal and external review."
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Quality measures and adherence {17}"
+    },
+    {
+     "ul": [
+      "**Medicare Star Ratings** include adherence measures for statins, RAS antagonists and diabetes drugs, plus MTM program measures",
+      "**Proportion of days covered (PDC)** = days covered by drug supply ÷ days in the period × 100; 80% or higher is the common cutoff {17}",
+      "**Pharmacist levers:** refill synchronization, 90-day supplies, reminders, delivery, and resolving cost barriers",
+      "**Cost sharing and adherence:** higher cost sharing is linked to lower adherence"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "table": {
+      "title": "PDC worked example",
+      "label": "PDC worked example",
+      "cols": [
+       "Value",
+       "Calculation"
+      ],
+      "rows": [
+       {
+        "label": "Period",
+        "cells": [
+         "120 days",
+         "Measurement window"
+        ]
+       },
+       {
+        "label": "Fills",
+        "cells": [
+         "30 days on day 1, day 40 and day 80",
+         "Covered days 1 to 30, 40 to 69, 80 to 109"
+        ]
+       },
+       {
+        "label": "Covered days",
+        "cells": [
+         "90",
+         "3 x 30"
+        ]
+       },
+       {
+        "label": "PDC",
+        "cells": [
+         "75%",
+         "90 ÷ 120; below the 80% cutoff"
+        ]
+       }
+      ],
+      "cite": [
+       17
+      ]
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A statin is filled for 30 days on day 1, day 40 and day 80 of a 120-day measurement period (no overlap). What is the PDC?",
+      "options": [
+       "50%",
+       "63%",
+       "75%",
+       "90%",
+       "100%"
+      ],
+      "a": 2,
+      "why": "PDC is covered days divided by days in the period: 90 ÷ 120 = 75%, below the common 80% adherence cutoff {17}.",
+      "cite": [
+       17
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "law",
+   "title": "Regulation and law (US federal base)",
+   "blocks": [
+    {
+     "table": {
+      "title": "Law or rule",
+      "label": "Law or rule",
+      "cols": [
+       "What it does",
+       "Practical effect"
+      ],
+      "rows": [
+       {
+        "label": "HIPAA",
+        "cells": [
+         "Allows use of health information for treatment, payment and operations",
+         "Pharmacies can submit claims without separate authorization; see [[HIPAA in pharmacy|hipaa-and-patient-privacy-in-pharmacy]]"
+        ]
+       },
+       {
+        "label": "Anti-Kickback Statute",
+        "cells": [
+         "Prohibits payment for referrals in federal programs",
+         "Manufacturer copay coupons are not allowed for Medicare or Medicaid patients {15}"
+        ]
+       },
+       {
+        "label": "Medicare Modernization Act",
+        "cells": [
+         "Created Part D",
+         "Plans, formularies, MTM and appeals follow CMS rules"
+        ]
+       },
+       {
+        "label": "Inflation Reduction Act",
+        "cells": [
+         "Part D redesign, negotiation, insulin cap",
+         "Changes in patient costs and plan design {11, 12}"
+        ]
+       },
+       {
+        "label": "OBRA 90",
+        "cells": [
+         "Medicaid DUR, counselling, rebate program",
+         "See [[OBRA 90 and DUR|obra-90-and-prospective-drug-utilization-review]]"
+        ]
+       },
+       {
+        "label": "Veterans Health Care Act of 1992",
+        "cells": [
+         "Created the 340B program",
+         "Ceiling prices for covered entities {10}"
+        ]
+       },
+       {
+        "label": "ERISA",
+        "cells": [
+         "Governs self-funded employer plans",
+         "Can limit state regulation, but states may regulate PBM reimbursement rates (Rutledge v. PCMA, 2020)"
+        ]
+       },
+       {
+        "label": "Gag clause bans (2018)",
+        "cells": [
+         "Block contract terms that stop pharmacists from telling patients lower prices",
+         "Pharmacists may share the cash price {6}"
+        ]
+       },
+       {
+        "label": "State PBM laws",
+        "cells": [
+         "Licensure, MAC transparency, audit rights, any-willing-provider rules",
+         "Vary by state; check the board and insurance department"
+        ]
+       },
+       {
+        "label": "Affordable Care Act",
+        "cells": [
+         "Essential health benefits include drugs; preventive coverage; external appeals",
+         "Zero-cost-sharing items and appeal rights"
+        ]
+       }
+      ],
+      "cite": [
+       6,
+       10,
+       11,
+       12,
+       15
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**Source note:** these rules come from statutes and agency guidance; check the current text for changes",
+      "**Federal and state PBM legislation is changing;** verify the status before acting on a specific rule",
+      "**Ethics:** document conflicts of interest and keep patient welfare first when payer rules conflict with care"
+     ],
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "urgent",
+   "title": "Urgent access problems (on-call)",
+   "blocks": [
+    {
+     "h": "Red flags: a critical drug the patient cannot get"
+    },
+    {
+     "ul": [
+      "Anticoagulant, insulin or antiepileptic about to run out",
+      "Transplant immunosuppressant, antiretroviral or buprenorphine interruption",
+      "Inhaled rescue or controller medicine for a patient with severe asthma or COPD",
+      "Antibiotic for an active infection",
+      "Controlled-substance rejection after hours"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "**Confirm clinical urgency** with the patient and prescriber",
+      "**Recheck the claim:** member ID, plan, secondary coverage, refill-too-soon dates",
+      "**Call the PBM help desk** for an override (dose change, vacation, lost medicine) or an emergency supply per plan and state rules",
+      "**Check cash price and discount programs**",
+      "**Dispense a short partial supply** if allowed, and arrange the rest",
+      "**Document** the call, reference number and quantity"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Critical drug rejected after hours",
+      "cite": [
+       1
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Critical drug rejected"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Read reject; recheck eligibility"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Override or emergency supply allowed?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Call PBM help desk; apply override"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Patient can pay cash or partial?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Dispense short supply; document"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "warn",
+        "t": "Contact prescriber for urgent plan"
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Follow up next day: PA, appeal, refill"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "h"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ],
+      "caption": "Patient safety comes first; use legal routes and document each step."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am a rejected claim for a critical drug is a safety problem first and a billing problem second: find a legal way to dispense a bridging supply, and document who approved it."
+     }
+    },
+    {
+     "ul": [
+      "**Never** change a drug without the prescriber",
+      "**Do not** break the contract or the law to force payment",
+      "**Escalate** to the pharmacist-in-charge or manager for exceptions"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence, policy statements and controversies",
+   "blocks": [
+    {
+     "h": "Selected sources {3, 4, 5, 6, 7, 8, 9, 10}"
+    },
+    {
+     "table": {
+      "title": "Source",
+      "label": "Source",
+      "cols": [
+       "Topic",
+       "Finding or point"
+      ],
+      "rows": [
+       {
+        "label": "Hernandez 2020 {3}",
+        "cells": [
+         "Branded drug prices",
+         "List prices rose while discounts rose too, so net price growth was smaller than list growth"
+        ]
+       },
+       {
+        "label": "Rubin 2020 {4}",
+        "cells": [
+         "Rebates",
+         "Explains how rebates relate to rising list prices"
+        ]
+       },
+       {
+        "label": "Kesselheim 2016 {5}",
+        "cells": [
+         "High drug prices",
+         "Describes causes of high US drug prices and reform options"
+        ]
+       },
+       {
+        "label": "Van Nuys 2018 {6}",
+        "cells": [
+         "Copays",
+         "Some copays exceeded the drug's cost"
+        ]
+       },
+       {
+        "label": "Mattingly 2023 {7}",
+        "cells": [
+         "Spread pricing",
+         "Describes PBM pricing and spread for common generics"
+        ]
+       },
+       {
+        "label": "Bendicksen 2022 {8}",
+        "cells": [
+         "Medicaid managed care and PBMs",
+         "Reviews efficiencies and real costs"
+        ]
+       },
+       {
+        "label": "Taddei-Allen 2020 {9}",
+        "cells": [
+         "PBM and community pharmacy",
+         "Describes how the relationship evolved"
+        ]
+       },
+       {
+        "label": "Conti 2014 {10}",
+        "cells": [
+         "340B",
+         "Hospital 340B profits and program growth"
+        ]
+       },
+       {
+        "label": "Viswanathan 2015 {16}",
+        "cells": [
+         "MTM interventions",
+         "Pooled outpatient MTM evidence"
+        ]
+       }
+      ],
+      "cite": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       16
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies",
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**Rebates and list prices:** do rebates push list prices up or only reflect negotiation? {3, 4}",
+      "**Vertical integration:** PBMs owned by insurers that also own pharmacies raise conflict-of-interest questions {9}",
+      "**Spread pricing and DIR fees:** transparency and effects on independent pharmacies {7, 8}",
+      "**340B program:** value to safety-net providers versus profit and scope {10}",
+      "**Utilization management:** cost control versus delay and burden for patients and prescribers",
+      "**Manufacturer coupons:** help patients but may keep brand prices high {15}",
+      "**Specialty drug spending:** concentration of spend on a small number of drugs {13, 14}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mcq",
+   "title": "Practice questions",
+   "blocks": [
+    {
+     "mcq": {
+      "q": "A pharmacy claim for adalimumab rejects with code 75. What is the best next step?",
+      "options": [
+       "Substitute infliximab without calling the prescriber",
+       "Tell the patient the plan will not cover any biologic",
+       "Contact the prescriber to submit a prior authorization with the diagnosis and prior drug history",
+       "Process the claim as refill too soon",
+       "Split the claim into two smaller fills"
+      ],
+      "a": 2,
+      "why": "Reject code 75 means prior authorization is required; the pharmacist coordinates with the prescriber, who supplies the clinical documentation {1}.",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient's generic copay is $18, but the pharmacy's cash price is $9. She asks if there is a cheaper option. What is the best response?",
+      "options": [
+       "Say you are not allowed to discuss it",
+       "Tell her the lower cash price and, if allowed, process the claim as cash",
+       "Raise the cash price to match the copay",
+       "Refuse to fill",
+       "Tell her to ask the PBM"
+      ],
+      "a": 1,
+      "why": "Gag clause bans allow pharmacists to share the lower cash price. Some copays exceed drug cost {6}.",
+      "cite": [
+       6
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Which of these Medicare Part D drug classes is a protected class in which plans must cover substantially all drugs?",
+      "options": [
+       "Antihistamines",
+       "Antipsychotics",
+       "Proton pump inhibitors",
+       "Statins",
+       "Muscle relaxants"
+      ],
+      "a": 1,
+      "why": "Part D protected classes are antidepressants, antipsychotics, anticonvulsants, antineoplastics, antiretrovirals and immunosuppressants for transplant rejection (CMS rule).",
+      "cite": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "PBM",
+        "Runs the drug benefit for payers: formulary, network, claims, rebates {1, 9}"
+       ],
+       [
+        "Reject 75",
+        "Prior authorization required; contact prescriber {1}"
+       ],
+       [
+        "Reject 79",
+        "Refill too soon; request override if justified {1}"
+       ],
+       [
+        "Reject 88",
+        "DUR reject; resolve and document {1}"
+       ],
+       [
+        "MAC",
+        "PBM payment limit for generics {4}"
+       ],
+       [
+        "NADAC",
+        "CMS survey of pharmacy acquisition cost {4}"
+       ],
+       [
+        "Spread pricing",
+        "Plan charged more than pharmacy is paid {7}"
+       ],
+       [
+        "Copay above cash price",
+        "Share cash price; gag clauses are banned {6}"
+       ],
+       [
+        "Part D protected classes",
+        "Six classes: antidepressants, antipsychotics, anticonvulsants, antineoplastics, antiretrovirals, transplant immunosuppressants"
+       ],
+       [
+        "Part D decision times",
+        "72 hours standard, 24 hours expedited"
+       ],
+       [
+        "340B",
+        "Covered entities buy at ceiling price; duplicate discounts barred {10}"
+       ],
+       [
+        "Medicaid rebates",
+        "23.1% of AMP brand, 13% generic (minimum basic rebate)"
+       ],
+       [
+        "Coupons",
+        "Not allowed in federal programs {15}"
+       ],
+       [
+        "PDC",
+        "Covered days ÷ days in period; 80% cutoff {17}"
+       ]
+      ],
+      "cite": [
+       1,
+       4,
+       6,
+       7,
+       9,
+       10,
+       15,
+       17
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**PBM roles:** formulary, network, claims, rebates, mail and specialty pharmacy {1, 9}",
+      "**Pricing terms:** AWP, WAC, NADAC, MAC, AMP, ASP, U&C {3, 4}",
+      "**Part D redesign:** $2,000 out-of-pocket cap in 2025; coverage gap removed {11, 12}",
+      "**Protected classes** in Part D (CMS rule)",
+      "**340B:** ceiling price; no duplicate discounts {10}",
+      "**Anti-Kickback:** no manufacturer coupons in federal programs {15}",
+      "**ERISA:** self-funded plans; Rutledge allows state regulation of PBM reimbursement",
+      "**Gag clauses banned** by federal law {6}",
+      "**Reject codes:** 65, 70, 75, 76, 79, 88, MR",
+      "**PDC:** 80% cutoff {17}"
+     ],
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "AMCP Format Executive Committee. The AMCP Format for Formulary Submissions: welcome to version 4.0. *J Manag Care Spec Pharm*. 2016;22:444–446.",
+   "doi": "10.18553/jmcp.2016.16071",
+   "title": "AMCP Format 4.0",
+   "source": "J Manag Care Spec Pharm · 2016"
+  },
+  {
+   "text": "ASHP. ASHP statement on the pharmacy and therapeutics committee and the formulary system. *Am J Health-Syst Pharm*. 2008;65:2384–2386.",
+   "doi": "10.2146/ajhp080413",
+   "title": "ASHP P&T and formulary statement",
+   "source": "Am J Health-Syst Pharm · 2008"
+  },
+  {
+   "text": "Hernandez I, San-Juan-Rodriguez A, Good CB, Gellad WF. Changes in list prices, net prices, and discounts for branded drugs in the US, 2007-2018. *JAMA*. 2020;323:854–862.",
+   "doi": "10.1001/jama.2020.1012",
+   "title": "Branded drug prices and discounts",
+   "source": "JAMA · 2020"
+  },
+  {
+   "text": "Rubin R. Rebates: the little-known factor behind increasing drug list prices. *JAMA*. 2020;323:812.",
+   "doi": "10.1001/jama.2020.1208",
+   "title": "Rebates and list prices",
+   "source": "JAMA · 2020"
+  },
+  {
+   "text": "Kesselheim AS, Avorn J, Sarpatwari A. The high cost of prescription drugs in the United States: origins and prospects for reform. *JAMA*. 2016;316:858–871.",
+   "doi": "10.1001/jama.2016.11237",
+   "title": "High cost of prescription drugs",
+   "source": "JAMA · 2016"
+  },
+  {
+   "text": "Van Nuys K, Joyce G, Ribero R, Goldman DP. Frequency and magnitude of co-payments exceeding prescription drug costs. *JAMA*. 2018;319:1045–1047.",
+   "doi": "10.1001/jama.2018.0102",
+   "title": "Copays exceeding drug cost",
+   "source": "JAMA · 2018"
+  },
+  {
+   "text": "Mattingly TJ 2nd, Ben-Umeh KC, Bai G, Anderson GF. Pharmacy benefit manager pricing and spread pricing for high-utilization generic drugs. *JAMA Health Forum*. 2023;4:e233660.",
+   "doi": "10.1001/jamahealthforum.2023.3660",
+   "title": "PBM spread pricing",
+   "source": "JAMA Health Forum · 2023"
+  },
+  {
+   "text": "Bendicksen L, Kesselheim AS. Anticipated efficiencies, real costs: Medicaid managed care organizations and the pharmacy benefit manager. *J Manag Care Spec Pharm*. 2022;28:354–361.",
+   "doi": "10.18553/jmcp.2022.28.3.354",
+   "title": "Medicaid MCOs and PBMs",
+   "source": "J Manag Care Spec Pharm · 2022"
+  },
+  {
+   "text": "Taddei-Allen P. Evolution of the pharmacy benefit manager/community pharmacy relationship: an opportunity for strategic partnership. *J Manag Care Spec Pharm*. 2020;26:708–710.",
+   "doi": "10.18553/jmcp.2020.26.6.708",
+   "title": "PBM and community pharmacy",
+   "source": "J Manag Care Spec Pharm · 2020"
+  },
+  {
+   "text": "Conti RM, Bach PB. The 340B drug discount program: hospitals generate profits by expanding to reach more affluent patients. *Health Aff*. 2014;33:1786–1792.",
+   "doi": "10.1377/hlthaff.2014.0540",
+   "title": "340B program and hospital profits",
+   "source": "Health Aff · 2014"
+  },
+  {
+   "text": "Dusetzina SB. Relief in sight: estimated savings under Medicare Part D redesign. *N Engl J Med*. 2021;385(26).",
+   "doi": "10.1056/nejmp2116586",
+   "title": "Medicare Part D redesign savings",
+   "source": "N Engl J Med · 2021"
+  },
+  {
+   "text": "Sachs RE, Frank RG. Assessing the effect of the Medicare Part D redesign. *JAMA*. 2025;333:663.",
+   "doi": "10.1001/jama.2024.25827",
+   "title": "Part D redesign effects",
+   "source": "JAMA · 2025"
+  },
+  {
+   "text": "Dusetzina SB, Huskamp HA, Keating NL. Specialty drug pricing and out-of-pocket spending on orally administered anticancer drugs in Medicare Part D, 2010 to 2019. *JAMA*. 2019;321:2025–2027.",
+   "doi": "10.1001/jama.2019.4492",
+   "title": "Specialty oral cancer drug spending",
+   "source": "JAMA · 2019"
+  },
+  {
+   "text": "Hill SC, Miller GE, Ding Y. Net spending on retail specialty drugs grew rapidly, especially for private insurance and Medicare Part D. *Health Aff*. 2020;39:1970–1976.",
+   "doi": "10.1377/hlthaff.2019.01830",
+   "title": "Net specialty drug spending",
+   "source": "Health Aff · 2020"
+  },
+  {
+   "text": "Ross JS, Kesselheim AS. Prescription-drug coupons: no such thing as a free lunch. *N Engl J Med*. 2013;369:1188–1189.",
+   "doi": "10.1056/nejmp1301993",
+   "title": "Prescription-drug coupons",
+   "source": "N Engl J Med · 2013"
+  },
+  {
+   "text": "Viswanathan M, Kahwati LC, Golin CE, et al. Medication therapy management interventions in outpatient settings: a systematic review and meta-analysis. *JAMA Intern Med*. 2015;175:76–87.",
+   "doi": "10.1001/jamainternmed.2014.5841",
+   "title": "MTM systematic review",
+   "source": "JAMA Intern Med · 2015"
+  },
+  {
+   "text": "Loucks J, Zuckerman AD, Berni A, et al. Proportion of days covered as a measure of medication adherence. *Am J Health-Syst Pharm*. 2022;79:492–496.",
+   "doi": "10.1093/ajhp/zxab392",
+   "title": "Proportion of days covered",
+   "source": "Am J Health-Syst Pharm · 2022"
+  }
+ ],
+ "glossary": {
+  "formulary-management-and-pt-committee": [
+   "Formulary management and P&T committees",
+   "Pharmacy page on how formularies are built and managed.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "medication-therapy-management": [
+   "Medication therapy management",
+   "Pharmacy page on MTM services.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "obra-90-and-prospective-drug-utilization-review": [
+   "OBRA 90 and DUR",
+   "Pharmacy page on Medicaid DUR and counselling law.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "orange-book-and-therapeutic-equivalence-codes": [
+   "Orange Book and therapeutic equivalence",
+   "Pharmacy page on generic substitution codes.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "hipaa-and-patient-privacy-in-pharmacy": [
+   "HIPAA in pharmacy",
+   "Pharmacy page on privacy law.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "drug-utilization-review": [
+   "Drug utilization review",
+   "Pharmacy page on DUR.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "medication-adherence-strategies": [
+   "Medication adherence strategies",
+   "Pharmacy page on improving adherence.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "purple-book-and-biosimilar-interchangeability": [
+   "Purple Book and biosimilars",
+   "Pharmacy page on biologic substitution.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "pbm": [
+   "Pharmacy benefit manager",
+   "Company that runs a payer's drug benefit: formulary, network, claims and rebates.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "awp": [
+   "Average wholesale price",
+   "Published list-style price; not an actual transaction price.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "nadac": [
+   "NADAC",
+   "CMS survey of the average price pharmacies pay for drugs.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "mac": [
+   "Maximum allowable cost",
+   "PBM upper payment limit for a generic drug.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "spread pricing": [
+   "Spread pricing",
+   "PBM charges the plan more than it pays the pharmacy and keeps the difference.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "340b": [
+   "340B program",
+   "Federal program letting covered entities buy outpatient drugs at ceiling prices.",
+   "Pharmacy › Pharmacy law"
+  ],
+  "pdc": [
+   "Proportion of days covered",
+   "Adherence measure: days covered by supply divided by days in the period.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "prior authorization": [
+   "Prior authorization",
+   "Plan approval needed before a drug is covered.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "gag clause": [
+   "Gag clause",
+   "Contract term that stopped pharmacists from telling patients lower prices; now barred by law.",
+   "Pharmacy › Pharmacy law"
+  ]
+ }
+}

@@ -1,0 +1,1328 @@
+{
+ "title": "Estimating kidney function for drug dosing",
+ "category": [
+  "Pharmacy",
+  "Pharmacokinetics and TDM"
+ ],
+ "aliases": [
+  "CrCl",
+  "eGFR",
+  "Cockcroft-Gault",
+  "CKD-EPI",
+  "renal dosing",
+  "creatinine clearance",
+  "GFR estimation"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Almost every renal dose adjustment starts with an **estimate of kidney function**, and every estimate is imperfect. The pharmacist must know which estimate the drug label or protocol uses, which body weight goes into it, and when the number cannot be trusted. {1, 3, 5, 6}"
+    },
+    {
+     "p": "[[Cockcroft-Gault|cockcroft-gault]] gives a creatinine clearance in mL/min and uses body weight. [[CKD-EPI|ckd-epi]] gives an eGFR indexed to 1.73 m² of body surface. They can differ by more than one dose band in older, small, very large or muscular patients. {1, 2, 4, 6, 16}"
+    },
+    {
+     "p": "Both depend on a steady serum creatinine and normal creatinine production. They fail in acute kidney injury, low muscle mass, cirrhosis, extreme size, dialysis and with drugs that block tubular creatinine secretion. In those cases use [[cystatin C|cystatin c]], measured clearance, drug levels and clinical judgement. {3, 5, 13, 14}"
+    },
+    {
+     "p": "This page is about the decision: which estimate, which weight, indexed or not, and what to do when creatinine is unstable. For the underlying renal physiology and drug lists, see the [[renal drug clearance|renal drug clearance]] page. {5, 18}"
+    },
+    {
+     "mindmap": {
+      "root": "Estimating kidney function for dosing",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "GFR, eGFR, CrCl",
+         "Steady state"
+        ]
+       },
+       {
+        "t": "Equations",
+        "s": "equations",
+        "c": [
+         "Cockcroft-Gault",
+         "CKD-EPI 2021, Schwartz"
+        ]
+       },
+       {
+        "t": "Which to use",
+        "s": "choice",
+        "c": [
+         "Label measure first",
+         "De-index for size"
+        ]
+       },
+       {
+        "t": "Body weight",
+        "s": "weights",
+        "c": [
+         "Actual, ideal, adjusted",
+         "Obesity and underweight"
+        ]
+       },
+       {
+        "t": "Unstable creatinine",
+        "s": "unstable",
+        "c": [
+         "AKI and recovery",
+         "Kinetic estimates"
+        ]
+       },
+       {
+        "t": "Cystatin C and measured",
+        "s": "cystatin",
+        "c": [
+         "When creatinine misleads",
+         "Timed urine collections"
+        ]
+       },
+       {
+        "t": "Special populations",
+        "s": "special",
+        "c": [
+         "Older adults, cirrhosis",
+         "Children, pregnancy"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Secretion blockers",
+         "Assay interference"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "First dose in AKI",
+         "Dialysis"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Guidelines",
+         "Controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and concepts",
+   "blocks": [
+    {
+     "ul": [
+      "**GFR:** Volume of plasma filtered per minute by all nephrons; the true value is measured with an exogenous marker",
+      "**eGFR:** GFR estimated from a marker (creatinine, cystatin C) and covariates; reported per 1.73 m² {2, 4}",
+      "**Creatinine clearance (CrCl):** Urine creatinine excretion over plasma creatinine; also the output of the Cockcroft-Gault formula, in mL/min {1}",
+      "**Indexed:** Scaled to a standard body surface of 1.73 m²; an eGFR of 60 mL/min/1.73 m² means different absolute clearances in a small and a large patient {16}",
+      "**[[De-indexed|de-indexed egfr]] (absolute):** eGFR multiplied by the patient's BSA divided by 1.73; gives mL/min {3, 5}",
+      "**Steady state:** Creatinine production equals elimination; equations assume it",
+      "**[[Tubular secretion|tubular secretion]] and why creatinine misleads:** It comes from muscle and diet, and the tubules secrete a share of it {17}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Creatinine is a filtration marker only if production is constant and secretion is small. A low serum creatinine can mean good kidneys or little muscle. {14, 17}"
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A drug label's renal cut-off belongs to a specific estimate. Using a different estimate is a protocol deviation, not a refinement. {5, 6, 8}"
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "equations",
+   "title": "Equations and worked examples",
+   "blocks": [
+    {
+     "h": "Formulas {1, 2, 12}"
+    },
+    {
+     "ul": [
+      "**Cockcroft-Gault (CrCl, mL/min)**",
+      [
+       "(140 − age in years) × weight in kg ÷ (72 × serum creatinine in mg/dL)",
+       "Multiply by 0.85 in women",
+       "Derived in men in 1976 from creatinine measured by older assays {1}"
+      ],
+      "**CKD-EPI 2021 creatinine (eGFR, mL/min/1.73 m²)**",
+      [
+       "142 × min(SCr/κ, 1)^α × max(SCr/κ, 1)^−1.200 × 0.9938^age × 1.012 if female",
+       "κ is 0.7 (women) or 0.9 (men); α is −0.241 (women) or −0.302 (men)",
+       "Race is not a variable in the 2021 version; the 2009 equation was its predecessor {2, 4, 15}"
+      ],
+      "**[[Bedside Schwartz|bedside schwartz]] (children 1 to 16 years)**",
+      [
+       "0.413 × height in cm ÷ serum creatinine in mg/dL, in mL/min/1.73 m² {12}"
+      ],
+      "**Mosteller BSA (m²)**",
+      [
+       "Square root of (height in cm × weight in kg ÷ 3600)"
+      ],
+      "**[[Ideal body weight|ideal body weight]], Devine**",
+      [
+       "Men: 50 kg + 2.3 kg per inch over 60 inches",
+       "Women: 45.5 kg + 2.3 kg per inch over 60 inches"
+      ],
+      "**Adjusted body weight**",
+      [
+       "IBW + 0.4 × (actual weight − IBW); the 0.4 factor is a convention in common use {10}"
+      ],
+      "**De-indexing**",
+      [
+       "eGFR in mL/min = eGFR per 1.73 m² × BSA ÷ 1.73"
+      ]
+     ]
+    },
+    {
+     "h": "Worked examples (arithmetic from the formulas above)"
+    },
+    {
+     "table": {
+      "cols": [
+       "Inputs",
+       "Cockcroft-Gault",
+       "eGFR per 1.73 m²",
+       "BSA and de-indexed eGFR"
+      ],
+      "rows": [
+       {
+        "label": "A: man, 70 years",
+        "cells": [
+         "80 kg, 175 cm, SCr 1.2 mg/dL",
+         "65 mL/min (actual weight; IBW 70 kg)",
+         "65",
+         "1.97 m²; 74 mL/min"
+        ]
+       },
+       {
+        "label": "B: woman, 45 years, obese",
+        "cells": [
+         "120 kg, 165 cm, SCr 0.9 mg/dL (IBW 57 kg, adjusted 82 kg)",
+         "150 (actual), 102 (adjusted), 71 (ideal)",
+         "80",
+         "2.35 m²; 109 mL/min"
+        ]
+       },
+       {
+        "label": "C: woman, 88 years, small",
+        "cells": [
+         "45 kg, 150 cm, SCr 0.7 mg/dL",
+         "39 mL/min",
+         "83",
+         "1.37 m²; 66 mL/min"
+        ]
+       },
+       {
+        "label": "C with SCr rounded up to 1.0",
+        "cells": [
+         "Same",
+         "28 mL/min",
+         "(not applicable)",
+         "(not applicable)"
+        ]
+       },
+       {
+        "label": "D: child, 8 years",
+        "cells": [
+         "125 cm, SCr 0.6 mg/dL",
+         "(not used in children)",
+         "86 by bedside Schwartz",
+         "(not applicable)"
+        ]
+       }
+      ],
+      "label": "Patient",
+      "cite": [
+       1,
+       2,
+       12
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Patient B:** The weight choice moves CrCl by a factor of two; the label's weight rule decides the dose {9, 10}",
+      "**Patient C:** CrCl is 39 but eGFR is 83; a label cut-off of 50 mL/min CrCl would call for a reduction, an eGFR reading would not",
+      "**Rounding creatinine** moved patient C from 39 to 28 mL/min; practice varies and evidence is mixed, so follow local policy {9}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "In examples like patient C, state in the note which equation, weight and creatinine you used. The next pharmacist will otherwise get a different answer from the same chart. {6}"
+     },
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choice",
+   "title": "Which estimate to use",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Choosing an estimate for a renal dose",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 1,
+        "k": "start",
+        "t": "Renally cleared drug to dose"
+       },
+       {
+        "id": "b",
+        "r": 1,
+        "c": 2,
+        "k": "q",
+        "t": "Label or protocol names a measure?"
+       },
+       {
+        "id": "c",
+        "r": 1,
+        "c": 3,
+        "k": "tx",
+        "t": "Use that measure and its cut-offs",
+        "items": [
+         "CrCl by Cockcroft-Gault or eGFR as stated",
+         "Document equation and weight"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Creatinine stable over days?"
+       },
+       {
+        "id": "e",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Not steady state",
+        "items": [
+         "Number is unreliable",
+         "See unstable creatinine"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Extreme size, low muscle, or narrow-index drug?"
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "De-index and cross-check",
+        "items": [
+         "Consider cystatin C",
+         "Consider measured clearance or levels"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "eGFR or CG with agreed weight rule",
+        "items": [
+         "Per local policy"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       3,
+       5,
+       6,
+       8
+      ]
+     }
+    },
+    {
+     "h": "Rules of thumb {3, 5, 6, 7, 8}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Estimate",
+       "Comment"
+      ],
+      "rows": [
+       {
+        "label": "Label cut-off written as CrCl",
+        "cells": [
+         "Cockcroft-Gault",
+         "DOAC and many older labels use it; see the [[DOAC dosing|doac dosing]] page {8}"
+        ]
+       },
+       {
+        "label": "Label written as eGFR",
+        "cells": [
+         "eGFR as labelled",
+         "Check whether label means indexed or absolute {3}"
+        ]
+       },
+       {
+        "label": "Typical adult, near 1.73 m²",
+        "cells": [
+         "Either; results are close",
+         "Most dosing bands tolerate small differences {7}"
+        ]
+       },
+       {
+        "label": "BSA far from 1.73 m²",
+        "cells": [
+         "De-indexed eGFR",
+         "Indexed values mislead in very small or large patients {16}"
+        ]
+       },
+       {
+        "label": "Narrow-index or toxic drug",
+        "cells": [
+         "Best available estimate plus drug level",
+         "Cystatin C or measured GFR when decisions turn on it {3}"
+        ]
+       },
+       {
+        "label": "Child under 18",
+        "cells": [
+         "Bedside Schwartz or the neonatal approach",
+         "CKD-EPI is for adults {12}"
+        ]
+       },
+       {
+        "label": "Dialysis or CRRT",
+        "cells": [
+         "Neither equation",
+         "Use drug-specific dialysis guidance"
+        ]
+       }
+      ],
+      "label": "Situation",
+      "cite": [
+       3,
+       5,
+       6,
+       7,
+       8,
+       12,
+       16
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "weights",
+   "title": "Choosing the weight",
+   "blocks": [
+    {
+     "ul": [
+      "**Actual (total) body weight:** Overestimates CrCl in obesity {9, 10}",
+      "**Ideal body weight:** Can underestimate in obesity and in muscular patients",
+      "**Adjusted body weight:** Often used when actual weight exceeds IBW by a set margin; the threshold is a local choice {10}",
+      "**Lean body weight:** Another scalar proposed for obese patients; not part of the usual Cockcroft-Gault practice {20}",
+      "**Underweight:** Actual weight is lower than IBW; use actual weight to avoid overestimating",
+      "**Amputees and edema:** Weight misrepresents lean mass; document the assumption",
+      "**No weight is best for every drug:** Evidence is mixed and depends on the study population {9, 10}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If your hospital has an agreed weight rule for Cockcroft-Gault, follow it even when you prefer another. Consistent estimates make level interpretation and handover possible. {6, 9}"
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unstable",
+   "title": "Unstable creatinine",
+   "blocks": [
+    {
+     "ul": [
+      "**Rising creatinine ([[AKI|acute kidney injury]]):** The serum value lags true GFR; the real clearance is lower than any equation shows {5, 11}",
+      "**Falling creatinine (recovery):** The real clearance is higher than the equation shows; reassess dosing as it recovers",
+      "**What to do**",
+      [
+       "Treat the estimate as an upper limit when creatinine is rising",
+       "Use drug levels where they exist (vancomycin, aminoglycosides, antiseizure drugs)",
+       "Reassess daily and after any change in urine output",
+       "Remember that loading doses depend on volume of distribution, not on clearance {5}"
+      ],
+      "**[[Kinetic eGFR|kinetic egfr]]:** Models creatinine change over time to estimate GFR in AKI; a research and ICU tool, not a routine order {11}",
+      "**Short timed urine collections (for example 8 hours):** Used in some ICUs, especially to find [[augmented renal clearance|augmented renal clearance]]; collection errors are common {17}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "In AKI, CrCl from a single creatinine can overestimate function when creatinine is rising and underestimate it when it is falling. {5, 11}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cystatin",
+   "title": "Cystatin C and measured clearance",
+   "blocks": [
+    {
+     "ul": [
+      "**Why cystatin C:** Production is less tied to muscle mass than creatinine {13, 14}",
+      "**Equations:** The 2021 CKD-EPI creatinine-cystatin equation is more accurate than creatinine alone {2}",
+      "**Raised by (not GFR):** Obesity, smoking, systemic inflammation, glucocorticoids, hyperthyroidism {19}",
+      "**Lowered by:** Hypothyroidism {19}",
+      "**Availability:** Not in every lab; ask the nephrology or lab team before assuming",
+      "**When it helps:** Low muscle mass, sarcopenia, cirrhosis, amputation, extremes of body size, and when drug decisions depend on GFR {3}",
+      "**[[Measured GFR|measured gfr]] (iohexol, iothalamate, nuclear clearance):** The reference; reserved for high-stakes cases such as chemotherapy dose or transplant donors {3, 17}",
+      "**24-hour urine creatinine clearance:** Overestimates GFR because of tubular secretion and collection errors {17}",
+      [
+       "Check completeness: typical 24-hour creatinine excretion is about 20 to 25 mg/kg in men and 15 to 20 mg/kg in women {17}"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special populations",
+   "blocks": [
+    {
+     "h": "Older adults and low muscle mass {14, 17}"
+    },
+    {
+     "ul": [
+      "Low creatinine from low muscle means the equations overestimate GFR",
+      "Cockcroft-Gault falls with age and weight; it often gives a lower number than eGFR in frail patients {1, 6}",
+      "Consider cystatin C or the lower of two estimates for narrow-index drugs per local policy"
+     ]
+    },
+    {
+     "h": "Cirrhosis"
+    },
+    {
+     "ul": [
+      "Creatinine production is low and tubular secretion changes, so equations overestimate GFR {17, 19}",
+      "Hepatorenal physiology can drop GFR with little creatinine change at first",
+      "Use cystatin C or measured clearance where decisions are critical"
+     ]
+    },
+    {
+     "h": "Obesity and underweight {9, 10, 20}"
+    },
+    {
+     "ul": [
+      "Obesity: actual weight inflates CrCl; indexed eGFR can under-represent absolute function",
+      "De-index eGFR to BSA when dosing drugs scaled to absolute clearance",
+      "Underweight: actual weight; consider cystatin C"
+     ]
+    },
+    {
+     "h": "Children and neonates {12}"
+    },
+    {
+     "ul": [
+      "Bedside Schwartz for ages 1 to 16 years",
+      "Neonates: serum creatinine reflects maternal creatinine in the first days; interpret with a neonatal reference",
+      "Use the pediatric pharmacokinetics page for age-dependent clearance"
+     ]
+    },
+    {
+     "h": "Pregnancy"
+    },
+    {
+     "ul": [
+      "Creatinine falls in pregnancy; the usual equations are not validated",
+      "Interpret with obstetric and nephrology input and the drug's pregnancy guidance"
+     ]
+    },
+    {
+     "h": "Dialysis, transplant and CRRT"
+    },
+    {
+     "ul": [
+      "Equations do not apply; use dialysis-specific dosing guidance",
+      "Residual kidney function matters in peritoneal dialysis and incremental hemodialysis",
+      "After transplant, creatinine reflects the graft; use equations with caution and the transplant team's protocol"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls that change the number",
+   "blocks": [
+    {
+     "h": "Drugs and substances that move creatinine without changing GFR {17, 19}"
+    },
+    {
+     "ul": [
+      "**Block tubular secretion (creatinine rises, GFR unchanged):**",
+      [
+       "Trimethoprim",
+       "Cimetidine",
+       "Dolutegravir and bictegravir",
+       "Cobicistat",
+       "Pyrimethamine"
+      ],
+      "**Raise creatinine through diet or supplements:** Cooked meat meal, creatine supplements",
+      "**Assay interference:** Jaffe-method creatinine reads falsely high with ketoacids (as in DKA) and some drugs such as cefoxitin; enzymatic methods are less affected {17}",
+      "**Muscle changes:** Rhabdomyolysis, steroid myopathy, bodybuilding, and bed rest all shift creatinine production {14}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If creatinine rose after starting trimethoprim, dolutegravir or cimetidine with no urine output change, check cystatin C before cutting renally cleared drugs. {13, 19}"
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Process errors"
+    },
+    {
+     "ul": [
+      "Using weight in pounds or height in inches in the wrong place",
+      "Mixing mg/dL and micromol/L (divide micromol/L by 88.4 to get mg/dL)",
+      "Using a stale creatinine from days ago",
+      "Applying CKD-EPI to a child, or Schwartz to an adult",
+      "Using an indexed eGFR for a drug whose label expects CrCl",
+      "Forgetting the 0.85 factor in women"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "Monitoring and documentation",
+   "blocks": [
+    {
+     "ul": [
+      "Reassess the estimate whenever creatinine, weight or the drug changes",
+      "Record in the note: equation, weight used, creatinine, date, and the resulting dose band",
+      "After AKI recovery, increase the dose back toward the usual dose per label or protocol",
+      "For drugs with levels, recheck the level after each major change in estimated function",
+      "Communicate to the prescriber when the estimate crosses a label cut-off"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Creatinine rising by 0.3 mg/dL or more in 48 hours, or low urine output",
+      "A time-critical drug (antibiotic, antiseizure drug, anticoagulant) with a stale creatinine",
+      "Cirrhosis or sepsis with unexpectedly normal creatinine",
+      "Dialysis or CRRT starting"
+     ]
+    },
+    {
+     "h": "First 10 minutes {5}"
+    },
+    {
+     "ul": [
+      "Do not delay a first dose of a time-critical drug to refine the estimate",
+      "Give a full loading dose; loading depends on volume of distribution",
+      "Look up the current creatinine, urine output and trend",
+      "Choose a maintenance plan with a level or a close recheck"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Rising creatinine and an urgent renally cleared drug",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 1,
+        "k": "start",
+        "t": "AKI or rising creatinine"
+       },
+       {
+        "id": "b",
+        "r": 1,
+        "c": 2,
+        "k": "q",
+        "t": "Time-critical drug?"
+       },
+       {
+        "id": "c",
+        "r": 1,
+        "c": 3,
+        "k": "tx",
+        "t": "Full loading dose now",
+        "items": [
+         "Do not wait for an estimate"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Maintenance for reduced function",
+        "items": [
+         "Level-guided when possible",
+         "Per local protocol"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Dialysis or CRRT",
+        "items": [
+         "Specialist dosing"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Recheck creatinine and urine output",
+        "items": [
+         "Reassess dose daily"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "d",
+        "f",
+        "If on RRT"
+       ]
+      ],
+      "cite": [
+       5
+      ]
+     }
+    },
+    {
+     "h": "Who to call"
+    },
+    {
+     "ul": [
+      "Nephrology for dialysis, CRRT, or doubt about function",
+      "Infectious diseases or the toxicology service for drug-level questions",
+      "The prescriber when the estimate changes a dose by a band"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Copying yesterday's estimate for a patient whose creatinine has changed",
+      "Cutting the first dose of an antibiotic because of a creatinine of 2.0",
+      "Mixing the equations used by two shifts",
+      "Trusting a normal creatinine in a cirrhotic or frail patient",
+      "Missing a creatinine-raising drug that is not nephrotoxic"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am the question is not 'what is the exact GFR?' but 'is the first dose safe, and when will I recheck?' Give the loading dose, set a recheck time and a level if one exists. {5}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence, guidelines and controversies",
+   "blocks": [
+    {
+     "h": "Guideline positions"
+    },
+    {
+     "evidence": {
+      "title": "Statements on estimating function for dosing",
+      "system": "GRADE",
+      "items": [
+       {
+        "rec": "Use eGFR with creatinine and cystatin C when creatinine-based eGFR is less accurate and the result changes decisions",
+        "strength": "Recommended",
+        "certainty": "KDIGO 2024",
+        "cite": [
+         3
+        ]
+       },
+       {
+        "rec": "Consider non-indexed eGFR for drug dosing when body size is far from 1.73 m² or the drug is narrow-index",
+        "strength": "Practice point",
+        "certainty": "KDIGO 2024 and KDIGO conference",
+        "cite": [
+         3,
+         5
+        ]
+       },
+       {
+        "rec": "The race coefficient is removed from creatinine and cystatin equations",
+        "strength": "Recommended",
+        "certainty": "NKF-ASN 2021, CKD-EPI 2021",
+        "cite": [
+         2,
+         4
+        ]
+       },
+       {
+        "rec": "Follow the drug label's stated renal measure",
+        "strength": "Standard practice",
+        "certainty": "Pharmacy position",
+        "cite": [
+         6,
+         8
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "h": "Key studies"
+    },
+    {
+     "ul": [
+      "**Cockcroft and Gault 1976:** Derived the creatinine clearance formula in men {1}",
+      "**CKD-EPI 2021 (Inker):** Race-free creatinine and creatinine-cystatin equations {2}",
+      "**Winter 2012 and Pai 2012:** Choice of weight and creatinine alters CG accuracy and bias {9, 10}",
+      "**Nyman 2011 (ACCP opinion):** Compared CG and MDRD for dosing {6}",
+      "**Stevens and Levey 2009:** MDRD for drug dosing {7}",
+      "**Chen 2013:** Kinetic GFR in AKI {11}"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Cockcroft-Gault versus eGFR as the dosing standard {6, 7, 8}",
+      "Indexing for body surface area {16}",
+      "Best weight in obesity {9, 10, 20}",
+      "Rounding low serum creatinine {9}",
+      "Access to cystatin C and its non-renal determinants {19}",
+      "Impact of removing race on drug dosing thresholds {2, 4}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Treat conflicting estimates as a signal about the patient, not a computation error: ask what drug, what margin of safety, and whether a level can resolve the question. {3, 5}"
+     },
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "questions",
+   "title": "Practice questions",
+   "blocks": [
+    {
+     "mcq": {
+      "q": "An 88-year-old woman weighs 45 kg with serum creatinine 0.7 mg/dL (CrCl by Cockcroft-Gault about 39 mL/min; eGFR about 83 mL/min/1.73 m²). A renally cleared drug's label reduces the dose at CrCl below 50 mL/min. Which action is best?",
+      "options": [
+       "Use the reduced dose, because the label's measure is CrCl",
+       "Use the full dose, because eGFR is above 50",
+       "Average the two values",
+       "Round creatinine to 1.2 and decide",
+       "Avoid the drug without calling the prescriber"
+      ],
+      "a": 0,
+      "why": "Labels with CrCl cut-offs refer to the Cockcroft-Gault estimate. In this small, older patient CG is 39 mL/min, so the reduced dose applies {1, 6, 8}.",
+      "cite": [
+       1,
+       6,
+       8
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient's creatinine rose from 1.0 to 2.4 mg/dL in 24 hours. Cockcroft-Gault gives 45 mL/min using the new value. A time-critical antibiotic is due. What is the best approach?",
+      "options": [
+       "Give the full loading dose, then reduce maintenance and recheck creatinine and levels",
+       "Skip the dose until creatinine stabilizes",
+       "Halve the first dose",
+       "Use the value from admission",
+       "Use eGFR instead; it works in AKI"
+      ],
+      "a": 0,
+      "why": "Equations assume steady state. In AKI the real clearance is lower than the estimate; loading doses depend on volume of distribution, so give the load, then individualize maintenance {5, 11}.",
+      "cite": [
+       5,
+       11
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 140-kg, 165-cm woman with serum creatinine 0.9 mg/dL needs a dose based on CrCl. Which action is most appropriate?",
+      "options": [
+       "Apply the hospital's weight rule (for example adjusted body weight) and document it",
+       "Use actual body weight because it is measured",
+       "Use ideal body weight in every obese patient",
+       "Use ideal weight in kilograms as pounds",
+       "Skip the estimate"
+      ],
+      "a": 0,
+      "why": "Actual weight overestimates CrCl in obesity. No single weight is validated for every drug, so follow the agreed rule and document it {9, 10}.",
+      "cite": [
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "After starting trimethoprim-sulfamethoxazole, a patient's creatinine rises from 0.9 to 1.2 mg/dL; urine output is normal. Which is the best interpretation?",
+      "options": [
+       "Reduced tubular secretion of creatinine may explain it; cystatin C can help confirm true GFR",
+       "Definite AKI requiring dose cuts of all renal drugs",
+       "Rhabdomyolysis",
+       "Lab error only",
+       "Hyperkalemia"
+      ],
+      "a": 0,
+      "why": "Trimethoprim blocks tubular creatinine secretion, raising serum creatinine without changing GFR. Cystatin C is a useful cross-check {13, 19}.",
+      "cite": [
+       13,
+       19
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Cockcroft-Gault",
+        "(140 − age) × weight ÷ (72 × SCr), × 0.85 in women; mL/min {1}"
+       ],
+       [
+        "CKD-EPI 2021",
+        "Race-free; per 1.73 m² {2}"
+       ],
+       [
+        "De-indexed eGFR",
+        "eGFR × BSA ÷ 1.73 {3, 5}"
+       ],
+       [
+        "Mosteller BSA",
+        "Square root of (height × weight ÷ 3600)"
+       ],
+       [
+        "Adjusted body weight",
+        "IBW + 0.4 × (actual − IBW) {10}"
+       ],
+       [
+        "Child, 1 to 16 years",
+        "Bedside Schwartz: 0.413 × height cm ÷ SCr {12}"
+       ],
+       [
+        "Rising creatinine",
+        "Equation overestimates real function {5, 11}"
+       ],
+       [
+        "Falling creatinine",
+        "Equation underestimates real function"
+       ],
+       [
+        "Loading dose in AKI",
+        "Not reduced; depends on volume of distribution {5}"
+       ],
+       [
+        "Creatinine-secretion blockers",
+        "Trimethoprim, cimetidine, dolutegravir, cobicistat, pyrimethamine {19}"
+       ],
+       [
+        "Cirrhosis or sarcopenia",
+        "Creatinine overestimates GFR; consider cystatin C {3, 14}"
+       ],
+       [
+        "24-hour urine CrCl",
+        "Overestimates GFR; check completeness {17}"
+       ],
+       [
+        "Obese patient, CG",
+        "Actual weight overestimates; use local weight rule {9, 10}"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       5,
+       9,
+       10,
+       11,
+       12,
+       14,
+       17,
+       19
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**Label measure:** Use the estimate the label names, usually CrCl by Cockcroft-Gault {6, 8}",
+      "**Indexed versus absolute:** De-index eGFR for patients far from 1.73 m² {3, 16}",
+      "**Weight:** Obese patients get adjusted or ideal body weight per local rule; underweight patients use actual {9, 10}",
+      "**AKI:** Equations assume steady state and mislead {5, 11}",
+      "**Loading doses** are not reduced in renal impairment {5}",
+      "**Creatinine falsely high without GFR change:** Trimethoprim, cimetidine, dolutegravir {19}",
+      "**Creatinine falsely low as a marker:** Low muscle mass, cirrhosis {14, 17}",
+      "**Cystatin C** helps when creatinine is unreliable but is raised by obesity, inflammation and steroids {19}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Exam trick: if two estimates disagree, ask which one the label uses, then whether the patient is small, large, or in AKI. {3, 6, 8}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. *Nephron*. 1976;16:31-41.",
+   "doi": "10.1159/000180580",
+   "title": "Cockcroft-Gault equation",
+   "source": "Nephron · 1976"
+  },
+  {
+   "text": "Inker LA, Eneanya ND, Coresh J, et al. New creatinine- and cystatin C-based equations to estimate GFR without race. *N Engl J Med*. 2021;385:1737-49.",
+   "doi": "10.1056/NEJMoa2102953",
+   "title": "CKD-EPI 2021 equations",
+   "source": "N Engl J Med · 2021"
+  },
+  {
+   "text": "Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 clinical practice guideline for the evaluation and management of chronic kidney disease. *Kidney Int*. 2024;105(4S):S117-314.",
+   "doi": "10.1016/j.kint.2023.10.018",
+   "title": "KDIGO 2024 CKD guideline",
+   "source": "Kidney Int · 2024"
+  },
+  {
+   "text": "Delgado C, Baweja M, Crews DC, et al. A unifying approach for GFR estimation: recommendations of the NKF-ASN task force on reassessing the inclusion of race in diagnosing kidney disease. *Am J Kidney Dis*. 2022;79:268-88.",
+   "doi": "10.1053/j.ajkd.2021.08.003",
+   "title": "NKF-ASN task force on GFR estimation",
+   "source": "Am J Kidney Dis · 2022"
+  },
+  {
+   "text": "Matzke GR, Aronoff GR, Atkinson AJ Jr, et al. Drug dosing consideration in patients with acute and chronic kidney disease: a clinical update from KDIGO. *Kidney Int*. 2011;80:1122-37.",
+   "doi": "10.1038/ki.2011.322",
+   "title": "KDIGO drug dosing update",
+   "source": "Kidney Int · 2011"
+  },
+  {
+   "text": "Nyman HA, Dowling TC, Hudson JQ, St Peter WL, Joy MS, Nolin TD. Comparative evaluation of the Cockcroft-Gault equation and the MDRD study equation for drug dosing: an opinion of the Nephrology Practice and Research Network of the ACCP. *Pharmacotherapy*. 2011;31:1130-44.",
+   "doi": "10.1592/phco.31.11.1130",
+   "title": "CG versus MDRD for dosing",
+   "source": "Pharmacotherapy · 2011"
+  },
+  {
+   "text": "Stevens LA, Levey AS. Use of the MDRD study equation to estimate kidney function for drug dosing. *Clin Pharmacol Ther*. 2009;86:465-7.",
+   "doi": "10.1038/clpt.2009.124",
+   "title": "MDRD for drug dosing",
+   "source": "Clin Pharmacol Ther · 2009"
+  },
+  {
+   "text": "Dowling TC, Matzke GR, Murphy JE, Burckart GJ. Evaluation of renal drug dosing: prescribing information and clinical pharmacist approaches. *Pharmacotherapy*. 2010;30:776-86.",
+   "doi": "10.1592/phco.30.8.776",
+   "title": "Renal dosing in prescribing information",
+   "source": "Pharmacotherapy · 2010"
+  },
+  {
+   "text": "Winter MA, Guhr KN, Berg GM. Impact of various body weights and serum creatinine concentrations on the bias and accuracy of the Cockcroft-Gault equation. *Pharmacotherapy*. 2012;32:604-12.",
+   "doi": "10.1002/j.1875-9114.2012.01098.x",
+   "title": "Weights and creatinine in Cockcroft-Gault",
+   "source": "Pharmacotherapy · 2012"
+  },
+  {
+   "text": "Pai MP. Drug dosing based on weight and body surface area: mathematical assumptions and limitations in obese adults. *Pharmacotherapy*. 2012;32:856-68.",
+   "doi": "10.1002/j.1875-9114.2012.01108.x",
+   "title": "Dosing by weight and BSA in obesity",
+   "source": "Pharmacotherapy · 2012"
+  },
+  {
+   "text": "Chen S. Retooling the creatinine clearance equation to estimate kinetic GFR when the plasma creatinine is changing acutely. *J Am Soc Nephrol*. 2013;24:877-88.",
+   "doi": "10.1681/asn.2012070653",
+   "title": "Kinetic GFR",
+   "source": "J Am Soc Nephrol · 2013"
+  },
+  {
+   "text": "Schwartz GJ, Muñoz A, Schneider MF, et al. New equations to estimate GFR in children with CKD. *J Am Soc Nephrol*. 2009;20:629-37.",
+   "doi": "10.1681/ASN.2008030287",
+   "title": "Bedside Schwartz equation",
+   "source": "J Am Soc Nephrol · 2009"
+  },
+  {
+   "text": "Shlipak MG, Matsushita K, Ärnlöv J, et al. Cystatin C versus creatinine in determining risk based on kidney function. *N Engl J Med*. 2013;369:932-43.",
+   "doi": "10.1056/NEJMoa1214234",
+   "title": "Cystatin C versus creatinine",
+   "source": "N Engl J Med · 2013"
+  },
+  {
+   "text": "Baxmann AC, Ahmed MS, Marques NC, et al. Influence of muscle mass and physical activity on serum and urinary creatinine and serum cystatin C. *Clin J Am Soc Nephrol*. 2008;3:348-54.",
+   "doi": "10.2215/CJN.02870707",
+   "title": "Muscle mass and creatinine",
+   "source": "Clin J Am Soc Nephrol · 2008"
+  },
+  {
+   "text": "Levey AS, Stevens LA, Schmid CH, et al. A new equation to estimate glomerular filtration rate. *Ann Intern Med*. 2009;150:604-12.",
+   "doi": "10.7326/0003-4819-150-9-200905050-00006",
+   "title": "CKD-EPI 2009 equation",
+   "source": "Ann Intern Med · 2009"
+  },
+  {
+   "text": "Delanaye P, Mariat C, Cavalier E, Krzesinski JM. Errors induced by indexing glomerular filtration rate for body surface area: reductio ad absurdum. *Nephrol Dial Transplant*. 2009;24:3593-6.",
+   "doi": "10.1093/ndt/gfp431",
+   "title": "Indexing GFR for body surface area",
+   "source": "Nephrol Dial Transplant · 2009"
+  },
+  {
+   "text": "Stevens LA, Coresh J, Greene T, Levey AS. Assessing kidney function: measured and estimated glomerular filtration rate. *N Engl J Med*. 2006;354:2473-83.",
+   "doi": "10.1056/nejmra054415",
+   "title": "Measured and estimated GFR",
+   "source": "N Engl J Med · 2006"
+  },
+  {
+   "text": "Hudson JQ, Nyman HA. Use of estimated glomerular filtration rate for drug dosing in the chronic kidney disease patient. *Curr Opin Nephrol Hypertens*. 2011;20:482-91.",
+   "doi": "10.1097/mnh.0b013e328348c11f",
+   "title": "eGFR for drug dosing in CKD",
+   "source": "Curr Opin Nephrol Hypertens · 2011"
+  },
+  {
+   "text": "Inker LA, Titan S. Measurement and estimation of GFR for use in clinical practice: core curriculum 2021. *Am J Kidney Dis*. 2021;78:736-49.",
+   "doi": "10.1053/j.ajkd.2021.04.016",
+   "title": "GFR measurement and estimation core curriculum",
+   "source": "Am J Kidney Dis · 2021"
+  },
+  {
+   "text": "Janmahasatian S, Duffull SB, Ash S, et al. Quantification of lean bodyweight. *Clin Pharmacokinet*. 2005;44:1051-65.",
+   "doi": "10.2165/00003088-200544100-00004",
+   "title": "Lean body weight quantification",
+   "source": "Clin Pharmacokinet · 2005"
+  }
+ ],
+ "glossary": {
+  "gfr": [
+   "Glomerular filtration rate (GFR)",
+   "Plasma volume filtered by the kidneys per minute; measured with an exogenous marker or estimated.",
+   "Nephrology › Physiology"
+  ],
+  "cockcroft-gault": [
+   "Cockcroft-Gault equation",
+   "Weight-based creatinine clearance formula in mL/min that many drug labels still use.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "ckd-epi": [
+   "CKD-EPI equation",
+   "Race-free eGFR equation (2021) indexed to 1.73 m².",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "cystatin c": [
+   "Cystatin C",
+   "Filtration marker less dependent on muscle mass than creatinine; raised by obesity, inflammation and steroids.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "renal drug clearance": [
+   "Renal drug clearance (Pharmacy page)",
+   "Physiology of renal drug elimination and the lists of drugs that need adjustment.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "de-indexed egfr": [
+   "De-indexed eGFR",
+   "eGFR multiplied by BSA over 1.73 to give an absolute clearance in mL/min.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "ideal body weight": [
+   "Ideal body weight (IBW)",
+   "Devine formula based on height and sex; used for dose scaling.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "adjusted body weight": [
+   "Adjusted body weight",
+   "IBW plus 0.4 times the excess weight; a convention used in obesity.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "steady state": [
+   "Steady state (creatinine)",
+   "Production equals elimination; the equations need it.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "tubular secretion": [
+   "Tubular secretion",
+   "Active transport into urine; some creatinine is secreted, and some drugs block it.",
+   "Nephrology › Physiology"
+  ],
+  "kinetic egfr": [
+   "Kinetic eGFR",
+   "Estimate from the rate of creatinine change in AKI.",
+   "Nephrology › Acute kidney injury"
+  ],
+  "measured gfr": [
+   "Measured GFR",
+   "Clearance of an exogenous marker such as iohexol or iothalamate.",
+   "Nephrology › Physiology"
+  ],
+  "bedside schwartz": [
+   "Bedside Schwartz equation",
+   "0.413 times height over creatinine; pediatric eGFR.",
+   "Pediatrics › Nephrology"
+  ],
+  "doac dosing": [
+   "DOAC dosing in renal impairment",
+   "Direct oral anticoagulant dose bands use Cockcroft-Gault in most labels.",
+   "Pharmacy › Hematology pharmacotherapy"
+  ],
+  "acute kidney injury": [
+   "Acute kidney injury (medical page)",
+   "Rapid creatinine rise or low urine output; equations are unreliable.",
+   "Internal medicine › Nephrology"
+  ],
+  "chronic kidney disease": [
+   "Chronic kidney disease (medical page)",
+   "Persistent reduced GFR or kidney damage.",
+   "Internal medicine › Nephrology"
+  ],
+  "augmented renal clearance": [
+   "Augmented renal clearance",
+   "High clearance in some critically ill patients; underdosing risk.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

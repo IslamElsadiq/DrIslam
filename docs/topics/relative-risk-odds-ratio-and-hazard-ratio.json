@@ -1,0 +1,1398 @@
+{
+ "title": "Relative risk, odds ratio and hazard ratio",
+ "category": [
+  "Pharmacy",
+  "Biostatistics and pharmacoeconomics"
+ ],
+ "aliases": [
+  "RR",
+  "OR",
+  "HR",
+  "risk ratio",
+  "relative risk",
+  "odds ratio",
+  "hazard ratio",
+  "Cox model",
+  "effect measures"
+ ],
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Relative risk (RR), odds ratio (OR) and hazard ratio (HR) are three ways to say how much more or less likely an outcome is in one group than another. Each answers a slightly different question, and each hides the absolute size of the effect {3, 4, 6}."
+    },
+    {
+     "p": "RR compares the chance of an outcome by the end of follow-up. OR compares odds, which is what case-control studies and logistic regression give. HR compares the instantaneous rate of an event over time and comes from survival analysis and Cox models {1, 7, 14}."
+    },
+    {
+     "p": "OR and RR are close when the outcome is rare and drift apart when it is common; the OR then looks bigger than the RR. An HR is not a risk ratio, and it is not a ratio of survival times {2, 5, 8}."
+    },
+    {
+     "p": "The pharmacist's task is to read the measure correctly, check the confidence interval, and turn it into an absolute number a patient can understand. Related pages: [[NNT, NNH, ARR, RRR and hazard ratios|clinical-significance-nnt-nnh-arr-rrr-and-hazard-ratios]], [[confidence intervals|confidence-intervals]], [[cohort and case-control studies|observational-pharmacoepidemiology-cohort-case-control-and-confounding]] and [[survival analysis|survival-analysis-and-kaplan-meier-curves]]."
+    },
+    {
+     "mindmap": {
+      "root": "RR, OR and HR",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Risk, odds, hazard",
+         "Ratio of each"
+        ]
+       },
+       {
+        "t": "2 by 2 table",
+        "s": "twobytwo",
+        "c": [
+         "RR and OR formulas",
+         "Worked example"
+        ]
+       },
+       {
+        "t": "Choosing",
+        "s": "choose",
+        "c": [
+         "Study design decides",
+         "Flow chart"
+        ]
+       },
+       {
+        "t": "OR versus RR",
+        "s": "convert",
+        "c": [
+         "Rare outcome rule",
+         "Conversion formula"
+        ]
+       },
+       {
+        "t": "Hazard ratio",
+        "s": "hazard",
+        "c": [
+         "Kaplan-Meier, Cox",
+         "Proportional hazards"
+        ]
+       },
+       {
+        "t": "Confidence intervals",
+        "s": "ci",
+        "c": [
+         "Does it include 1",
+         "Precision"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Relative only",
+         "Non-collapsibility"
+        ]
+       },
+       {
+        "t": "Practice",
+        "s": "application",
+        "c": [
+         "Drug information",
+         "Safety alerts"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Risk:** events divided by all people at risk in the group, a/(a+b)",
+      "**Odds:** events divided by non-events in the group, a/b",
+      "**Rate:** events per person-time, for example per 1000 person-years",
+      "**Hazard:** the instantaneous event rate at one moment among those still event-free",
+      "**Ratio value of 1:** no difference between groups",
+      "**Ratio below 1:** lower risk, odds or hazard with the exposure or treatment",
+      "**Ratio above 1:** higher risk, odds or hazard"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "The three ratios {3, 7}"
+    },
+    {
+     "table": {
+      "title": "Measure",
+      "label": "Measure",
+      "cols": [
+       "Compares",
+       "Typical source",
+       "Plain meaning"
+      ],
+      "rows": [
+       {
+        "label": "Relative risk (RR)",
+        "cells": [
+         "Risk in exposed ÷ risk in unexposed",
+         "Randomized trials, cohort studies with fixed follow-up",
+         "How many times more (or less) likely by the end of follow-up"
+        ]
+       },
+       {
+        "label": "Odds ratio (OR)",
+        "cells": [
+         "Odds in exposed ÷ odds in unexposed",
+         "Case-control studies, logistic regression, meta-analyses",
+         "How many times higher the odds are"
+        ]
+       },
+       {
+        "label": "Hazard ratio (HR)",
+        "cells": [
+         "Hazard in one group ÷ hazard in the other",
+         "Cox models in time-to-event trials and cohorts",
+         "How much faster or slower events occur at any moment"
+        ]
+       }
+      ],
+      "cite": [
+       3,
+       7
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "ul": [
+      "**Relative risk reduction (RRR):** 1 − RR",
+      "**Absolute risk reduction (ARR):** risk in control − risk in treated",
+      "**Number needed to treat (NNT):** 1 ÷ ARR; see [[clinical significance page|clinical-significance-nnt-nnh-arr-rrr-and-hazard-ratios]] {15}"
+     ],
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Odds are not probabilities. A probability of 0.5 is odds of 1; a probability of 0.8 is odds of 4."
+     }
+    }
+   ]
+  },
+  {
+   "id": "twobytwo",
+   "title": "The 2 by 2 table and worked example",
+   "blocks": [
+    {
+     "table": {
+      "title": "Layout",
+      "label": "Layout",
+      "cols": [
+       "Outcome present",
+       "Outcome absent"
+      ],
+      "rows": [
+       {
+        "label": "Exposed or treated",
+        "cells": [
+         "a",
+         "b"
+        ]
+       },
+       {
+        "label": "Unexposed or control",
+        "cells": [
+         "c",
+         "d"
+        ]
+       }
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "ul": [
+      "**Risk in exposed:** a ÷ (a + b)",
+      "**Risk in unexposed:** c ÷ (c + d)",
+      "**RR:** [a ÷ (a + b)] ÷ [c ÷ (c + d)]",
+      "**OR:** (a ÷ b) ÷ (c ÷ d) = (a × d) ÷ (b × c)",
+      "**Absolute risk difference:** risk in exposed − risk in unexposed",
+      "**95% CI for RR:** exp[ln RR ± 1.96 × √(1/a − 1/(a+b) + 1/c − 1/(c+d))]",
+      "**95% CI for OR:** exp[ln OR ± 1.96 × √(1/a + 1/b + 1/c + 1/d)]"
+     ],
+     "lv": [
+      "ck",
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Worked example A: common outcome",
+     "lv": [
+      "ck",
+      "board"
+     ]
+    },
+    {
+     "table": {
+      "title": "Group",
+      "label": "Group",
+      "cols": [
+       "Event",
+       "No event",
+       "Risk"
+      ],
+      "rows": [
+       {
+        "label": "Drug users",
+        "cells": [
+         "30",
+         "70",
+         "30%"
+        ]
+       },
+       {
+        "label": "Non-users",
+        "cells": [
+         "10",
+         "90",
+         "10%"
+        ]
+       }
+      ]
+     },
+     "lv": [
+      "ck",
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "**RR:** 0.30 ÷ 0.10 = 3.0",
+      "**OR:** (30 × 90) ÷ (70 × 10) = 2700 ÷ 700 = 3.86",
+      "**Absolute risk difference:** 20 percentage points; NNH = 5",
+      "**95% CI for RR:** 1.55 to 5.80",
+      "**95% CI for OR:** 1.77 to 8.42",
+      "**Note:** the OR (3.86) overstates the RR (3.0) because the outcome is common"
+     ],
+     "lv": [
+      "ck",
+      "board"
+     ]
+    },
+    {
+     "h": "Worked example B: rare outcome",
+     "lv": [
+      "ck",
+      "board"
+     ]
+    },
+    {
+     "table": {
+      "title": "Group",
+      "label": "Group",
+      "cols": [
+       "Event",
+       "No event",
+       "Risk"
+      ],
+      "rows": [
+       {
+        "label": "Drug users",
+        "cells": [
+         "3",
+         "997",
+         "0.3%"
+        ]
+       },
+       {
+        "label": "Non-users",
+        "cells": [
+         "1",
+         "999",
+         "0.1%"
+        ]
+       }
+      ]
+     },
+     "lv": [
+      "ck",
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "**RR:** 3.0",
+      "**OR:** (3 × 999) ÷ (997 × 1) = 3.01",
+      "**Absolute risk difference:** 0.2 percentage points; NNH = 500",
+      "**Lesson:** the same RR of 3 can mean 1 extra event in 500 or in 5"
+     ],
+     "lv": [
+      "ck",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choose",
+   "title": "Which measure fits which study",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Choosing the effect measure",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "What was measured?"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Time-to-event data with censoring?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Hazard ratio (Cox model)"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Sampled by outcome (case-control)?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Odds ratio"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Logistic regression model?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Odds ratio; convert if common"
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Fixed follow-up: relative risk"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "caption": "Study design decides the measure; always report the absolute risk too.",
+      "cite": [
+       3,
+       6,
+       16
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "table": {
+      "title": "Design",
+      "label": "Design",
+      "cols": [
+       "Usual measure",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "Randomized trial, fixed follow-up",
+        "cells": [
+         "RR, risk difference, NNT",
+         "Report relative and absolute effects {16}"
+        ]
+       },
+       {
+        "label": "Randomized trial, time-to-event",
+        "cells": [
+         "HR, plus median or landmark survival",
+         "Check proportional hazards {9}"
+        ]
+       },
+       {
+        "label": "Cohort study",
+        "cells": [
+         "RR, rate ratio or HR",
+         "Depends on follow-up design"
+        ]
+       },
+       {
+        "label": "Case-control study",
+        "cells": [
+         "OR",
+         "Cannot give incidence directly; see [[observational pharmacoepidemiology|observational-pharmacoepidemiology-cohort-case-control-and-confounding]]"
+        ]
+       },
+       {
+        "label": "Cross-sectional study",
+        "cells": [
+         "Prevalence ratio or OR",
+         ""
+        ]
+       },
+       {
+        "label": "Meta-analysis",
+        "cells": [
+         "RR, OR or HR pooled",
+         "Same limits as the pieces"
+        ]
+       }
+      ],
+      "cite": [
+       9,
+       16
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "convert",
+   "title": "Odds ratio versus relative risk",
+   "blocks": [
+    {
+     "h": "When the OR misleads {2, 4}"
+    },
+    {
+     "ul": [
+      "**Rare outcome (roughly under 10% in the unexposed):** OR is close to RR",
+      "**Common outcome:** OR is further from 1 than RR",
+      "**Direction never flips:** both are above 1 or both below 1",
+      "**Reading an OR as a RR** makes the effect look larger than it is"
+     ],
+     "lv": [
+      "ck",
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Conversion formula {1}"
+    },
+    {
+     "p": "RR = OR ÷ (1 − P0 + P0 × OR), where P0 is the risk in the unexposed group."
+    },
+    {
+     "table": {
+      "title": "Baseline risk P0",
+      "label": "Baseline risk P0",
+      "cols": [
+       "RR when OR = 2",
+       "RR when OR = 3"
+      ],
+      "rows": [
+       {
+        "label": "1%",
+        "cells": [
+         "1.98",
+         "2.94"
+        ]
+       },
+       {
+        "label": "10%",
+        "cells": [
+         "1.82",
+         "2.50"
+        ]
+       },
+       {
+        "label": "30%",
+        "cells": [
+         "1.54",
+         "1.88"
+        ]
+       },
+       {
+        "label": "50%",
+        "cells": [
+         "1.33",
+         "1.50"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "**Check against example A:** OR 3.86 with P0 = 0.10 gives 3.86 ÷ (0.9 + 0.386) = 3.0",
+      "**Use:** when a cohort or logistic model reports an OR for a common outcome, convert it before explaining it to a patient {1, 5}"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "An OR of 3 for an outcome that occurs in 30% of unexposed people is a risk ratio of about 1.9, not 3."
+     }
+    }
+   ]
+  },
+  {
+   "id": "hazard",
+   "title": "Hazard ratio",
+   "blocks": [
+    {
+     "h": "What it is {7, 11}"
+    },
+    {
+     "ul": [
+      "**Time-to-event data:** each person is followed until the event or until censoring",
+      "**Censored:** lost, withdrawn or still event-free at the end of follow-up",
+      "**Kaplan-Meier curve:** estimates the share still event-free over time {11}",
+      "**Log-rank test:** compares whole curves {12}",
+      "**Cox model:** gives the HR and adjusts for covariates {13, 14}",
+      "**HR 0.80:** at any moment, treated patients have a rate of the event 20% lower than controls, among those still event-free"
+     ],
+     "lv": [
+      "s1",
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "h": "Proportional hazards assumption {9}",
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "A single HR assumes the ratio stays constant over time",
+      "Crossing or late-separating Kaplan-Meier curves break the assumption",
+      "In that case one HR can mislead; report absolute differences at fixed times or restricted mean survival time {10}",
+      "A p value test of proportional hazards is not a good guide by itself {9}"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "What an HR is not {8}",
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**Not a risk ratio:** it uses timing, not only counts at the end",
+      "**Not a ratio of survival times:** except under special models",
+      "**Not a probability:** HR 0.70 does not mean a 30% chance of benefit",
+      "**Period-specific HRs** can reflect who is left at risk, not only the drug {8}"
+     ],
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Worked example: rates and HR",
+     "lv": [
+      "ck",
+      "board"
+     ]
+    },
+    {
+     "table": {
+      "title": "Group",
+      "label": "Group",
+      "cols": [
+       "Events",
+       "Person-years",
+       "Rate per 1000 person-years"
+      ],
+      "rows": [
+       {
+        "label": "Treated",
+        "cells": [
+         "30",
+         "1000",
+         "30"
+        ]
+       },
+       {
+        "label": "Control",
+        "cells": [
+         "50",
+         "1000",
+         "50"
+        ]
+       }
+      ]
+     },
+     "lv": [
+      "ck",
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "**Rate ratio:** 30 ÷ 50 = 0.60",
+      "**HR:** close to 0.60 if the rate is steady and groups are comparable; the Cox model gives the exact estimate",
+      "**Absolute effect:** 20 fewer events per 1000 person-years"
+     ],
+     "lv": [
+      "ck",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ci",
+   "title": "Confidence intervals and what counts as significant",
+   "blocks": [
+    {
+     "ul": [
+      "**95% CI for a ratio:** the range of values consistent with the data; calculated on the log scale {17}",
+      "**Excludes 1:** statistically significant at the 5% level",
+      "**Includes 1:** not shown to differ; the effect may still matter if the interval is wide",
+      "**Width:** a narrow interval means precise; a wide one means few events",
+      "**Both ends matter:** an HR of 0.80 (0.50 to 1.28) allows a large benefit and a modest harm",
+      "**Not symmetric:** intervals for ratios are skewed, longer on the upper side"
+     ],
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "h": "Quick reading of a reported result",
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "table": {
+      "title": "Reported",
+      "label": "Reported",
+      "cols": [
+       "Plain reading"
+      ],
+      "rows": [
+       {
+        "label": "OR 0.75 (0.60 to 0.94)",
+        "cells": [
+         "Odds about 25% lower; interval excludes 1, so significant; the true effect could be 6% to 40% lower"
+        ]
+       },
+       {
+        "label": "RR 1.30 (0.90 to 1.88)",
+        "cells": [
+         "30% higher estimate but not significant; interval includes 1"
+        ]
+       },
+       {
+        "label": "HR 0.80 (0.70 to 0.92)",
+        "cells": [
+         "Event rate about 20% lower at any time; significant"
+        ]
+       },
+       {
+        "label": "HR 1.05 (0.95 to 1.16)",
+        "cells": [
+         "No clear difference"
+        ]
+       }
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "p": "From a reported OR 0.75 (0.60 to 0.94): the standard error of ln OR is (ln 0.94 − ln 0.60) ÷ 3.92 = 0.115, and the point estimate is close to the geometric centre of the interval, √(0.60 × 0.94) = 0.75."
+    },
+    {
+     "flow": {
+      "title": "Interpreting a reported ratio",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Ratio and 95% CI reported"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "CI includes 1?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Not shown to differ; check power"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Outcome common (over 10%)?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Convert OR to RR"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Find absolute risk and NNT or NNH"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Weigh against harms and costs"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "c",
+        "f"
+       ]
+      ],
+      "caption": "Always finish with an absolute number.",
+      "cite": [
+       1,
+       6,
+       15
+      ]
+     },
+     "lv": [
+      "res",
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls",
+   "blocks": [
+    {
+     "ul": [
+      "**Relative only:** a big relative effect on a rare outcome can be a tiny absolute effect {6, 15}",
+      "**Odds read as risks:** inflation when the outcome is common {2, 4}",
+      "**Non-collapsibility:** adding a covariate changes the OR or HR even without confounding {5, 8}",
+      "**Subgroups:** ratios in small subgroups are unstable; check for interaction tests",
+      "**Competing risks:** deaths from other causes can distort standard HRs",
+      "**Time-varying exposure:** immortal time bias distorts cohort HRs; see [[observational pharmacoepidemiology|observational-pharmacoepidemiology-cohort-case-control-and-confounding]]",
+      "**Adjusted versus unadjusted:** check which is reported and what was adjusted",
+      "**Confidence intervals ignored:** point estimates alone mislead {17}",
+      "**Unequal follow-up:** compare rates, not raw counts"
+     ],
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "application",
+   "title": "Using ratios in practice",
+   "blocks": [
+    {
+     "h": "Drug information response",
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "Identify the design and the measure",
+      "Find the absolute baseline risk and the follow-up time",
+      "Compute ARR or ARI and NNT or NNH {15}",
+      "Look at the CI, not only the point estimate",
+      "Check the comparator and the population",
+      "Say it simply: out of 1000 similar patients over 5 years, how many more or fewer events"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "table": {
+      "title": "Question",
+      "label": "Question",
+      "cols": [
+       "Approach"
+      ],
+      "rows": [
+       {
+        "label": "A patient fears a drug that raises odds of an adverse event 3 times",
+        "cells": [
+         "Ask baseline risk; if 0.1%, the absolute rise is 0.2 percentage points"
+        ]
+       },
+       {
+        "label": "A trial reports RRR 25%",
+        "cells": [
+         "Ask the control event rate; with 2%, ARR is 0.5 percentage points and NNT is 200"
+        ]
+       },
+       {
+        "label": "Two drugs differ with HR 0.85 and 0.80",
+        "cells": [
+         "Compare absolute event rates and harms, not just HRs"
+        ]
+       },
+       {
+        "label": "Meta-analysis reports OR",
+        "cells": [
+         "Convert to RR using the control risk"
+        ]
+       }
+      ]
+     },
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "h": "Safety signal call from a prescriber at night",
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "ul": [
+      "**Read** the abstract numbers: measure, CI, baseline risk, follow-up",
+      "**Never stop** an essential drug (anticoagulant, antiepileptic, transplant drug, beta-blocker) on one observational ratio",
+      "**Check** whether regulators or guidelines changed advice",
+      "**Document** the advice and arrange review in the morning"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am a headline ratio is not a reason to stop a drug. Ask for the absolute risk and the design, and escalate to the morning drug-information service."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcq",
+   "title": "Practice questions",
+   "blocks": [
+    {
+     "mcq": {
+      "q": "A case-control study of drug X and hepatotoxicity (a rare outcome) reports OR 2.5 (95% CI 1.2 to 5.0). Which interpretation is best?",
+      "options": [
+       "Users have 2.5 times the odds of hepatotoxicity; close to a risk ratio because the outcome is rare; statistically significant",
+       "Users have a 2.5% higher risk",
+       "The result is not significant",
+       "Incidence in users is 2.5 per 100",
+       "The OR is much larger than the RR"
+      ],
+      "a": 0,
+      "why": "OR approximates RR for rare outcomes; the interval excludes 1 so the result is significant; case-control designs do not give incidence {2, 3}.",
+      "cite": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "In a trial, 20% of placebo patients and 15% of drug patients have the event. What is the odds ratio?",
+      "options": [
+       "0.75",
+       "0.71",
+       "0.05",
+       "1.33",
+       "0.85"
+      ],
+      "a": 1,
+      "why": "Odds drug 0.15 ÷ 0.85 = 0.176; odds placebo 0.20 ÷ 0.80 = 0.25; OR = 0.71. RR is 0.75, ARR 5 points, NNT 20 {3, 15}.",
+      "cite": [
+       3,
+       15
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A trial reports an HR of 0.80 (95% CI 0.65 to 0.98) for stroke. Which statement is correct?",
+      "options": [
+       "Treated patients live 20% longer",
+       "At any time, the rate of stroke among those still stroke-free is about 20% lower with treatment",
+       "There will be exactly 20% fewer strokes at 5 years",
+       "The result is not significant",
+       "The HR is the same as the risk ratio"
+      ],
+      "a": 1,
+      "why": "An HR compares instantaneous rates; the CI excludes 1, so it is significant. It is not a ratio of survival times or a risk ratio {7, 8}.",
+      "cite": [
+       7,
+       8
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A cohort study of a common outcome (30% in the unexposed) reports an adjusted OR of 3.0 for hospitalization. What is the approximate relative risk?",
+      "options": [
+       "3.0",
+       "1.9",
+       "0.9",
+       "2.5",
+       "1.0"
+      ],
+      "a": 1,
+      "why": "RR = OR ÷ (1 − P0 + P0 × OR) = 3 ÷ (0.7 + 0.9) = 1.9; the OR overstates the RR for common outcomes {1, 4}.",
+      "cite": [
+       1,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "RR",
+        "Risk in exposed ÷ risk in unexposed {3}"
+       ],
+       [
+        "OR",
+        "(a × d) ÷ (b × c); odds ratio {3}"
+       ],
+       [
+        "HR",
+        "Ratio of instantaneous event rates from Cox model {7, 14}"
+       ],
+       [
+        "Value 1",
+        "No difference"
+       ],
+       [
+        "CI includes 1",
+        "Not statistically significant"
+       ],
+       [
+        "Rare outcome",
+        "OR close to RR {2}"
+       ],
+       [
+        "Common outcome",
+        "OR exaggerates RR; convert {1}"
+       ],
+       [
+        "Conversion",
+        "RR = OR ÷ (1 − P0 + P0 × OR) {1}"
+       ],
+       [
+        "RRR and NNT",
+        "RRR = 1 − RR; NNT = 1 ÷ ARR {15}"
+       ],
+       [
+        "Case-control",
+        "Gives OR, not incidence"
+       ],
+       [
+        "Proportional hazards",
+        "One HR assumes constant ratio over time {9}"
+       ],
+       [
+        "Non-proportional hazards",
+        "Report absolute differences or RMST {10}"
+       ],
+       [
+        "Always",
+        "Ask for the absolute risk {6, 16}"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       6,
+       7,
+       9,
+       10,
+       14,
+       15,
+       16
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**RR = risk ÷ risk; OR = ad ÷ bc** {3}",
+      "**OR approximates RR only for rare outcomes** {2, 4}",
+      "**OR overstates RR for common outcomes;** conversion formula {1}",
+      "**Case-control studies give OR**",
+      "**HR** compares instantaneous event rates; not RR; assumes proportional hazards {7, 9}",
+      "**95% CI excluding 1** means significant",
+      "**RRR = 1 − RR; NNT = 1 ÷ ARR** {15}",
+      "**Round NNT up**",
+      "**Report absolute and relative effects** per CONSORT {16}",
+      "**Ratios from small subgroups** are unstable"
+     ],
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Zhang J, Yu KF. What's the relative risk? A method of correcting the odds ratio in cohort studies of common outcomes. *JAMA*. 1998;280:1690–1691.",
+   "doi": "10.1001/jama.280.19.1690",
+   "title": "Correcting the odds ratio",
+   "source": "JAMA · 1998"
+  },
+  {
+   "text": "Davies HTO, Crombie IK, Tavakoli M. When can odds ratios mislead? *BMJ*. 1998;316:989–991.",
+   "doi": "10.1136/bmj.316.7136.989",
+   "title": "When odds ratios mislead",
+   "source": "BMJ · 1998"
+  },
+  {
+   "text": "Bland JM, Altman DG. Statistics notes: the odds ratio. *BMJ*. 2000;320:1468.",
+   "doi": "10.1136/bmj.320.7247.1468",
+   "title": "The odds ratio",
+   "source": "BMJ · 2000"
+  },
+  {
+   "text": "Cummings P. The relative merits of risk ratios and odds ratios. *Arch Pediatr Adolesc Med*. 2009;163:438–445.",
+   "doi": "10.1001/archpediatrics.2009.31",
+   "title": "Risk ratios and odds ratios",
+   "source": "Arch Pediatr Adolesc Med · 2009"
+  },
+  {
+   "text": "Norton EC, Dowd BE, Maciejewski ML. Odds ratios: current best practice and use. *JAMA*. 2018;320:84–85.",
+   "doi": "10.1001/jama.2018.6971",
+   "title": "Odds ratios best practice",
+   "source": "JAMA · 2018"
+  },
+  {
+   "text": "Schechtman E. Odds ratio, relative risk, absolute risk reduction, and the number needed to treat: which of these should we use? *Value Health*. 2002;5:431–436.",
+   "doi": "10.1046/j.1524-4733.2002.55150.x",
+   "title": "Which effect measure to use",
+   "source": "Value Health · 2002"
+  },
+  {
+   "text": "Spruance SL, Reid JE, Grace M, Samore M. Hazard ratio in clinical trials. *Antimicrob Agents Chemother*. 2004;48:2787–2792.",
+   "doi": "10.1128/AAC.48.8.2787-2792.2004",
+   "title": "Hazard ratio in clinical trials",
+   "source": "Antimicrob Agents Chemother · 2004"
+  },
+  {
+   "text": "Hernán MA. The hazards of hazard ratios. *Epidemiology*. 2010;21:13–15.",
+   "doi": "10.1097/EDE.0b013e3181c1ea43",
+   "title": "Hazards of hazard ratios",
+   "source": "Epidemiology · 2010"
+  },
+  {
+   "text": "Stensrud MJ, Hernán MA. Why test for proportional hazards? *JAMA*. 2020;323:1401–1402.",
+   "doi": "10.1001/jama.2020.1267",
+   "title": "Proportional hazards testing",
+   "source": "JAMA · 2020"
+  },
+  {
+   "text": "Uno H, Claggett B, Tian L, et al. Moving beyond the hazard ratio in quantifying the between-group difference in survival analysis. *J Clin Oncol*. 2014;32:2380–2385.",
+   "doi": "10.1200/JCO.2014.55.2208",
+   "title": "Beyond the hazard ratio",
+   "source": "J Clin Oncol · 2014"
+  },
+  {
+   "text": "Bland JM, Altman DG. Survival probabilities (the Kaplan-Meier method). *BMJ*. 1998;317:1572.",
+   "doi": "10.1136/bmj.317.7172.1572",
+   "title": "Kaplan-Meier method",
+   "source": "BMJ · 1998"
+  },
+  {
+   "text": "Bland JM, Altman DG. The logrank test. *BMJ*. 2004;328:1073.",
+   "doi": "10.1136/bmj.328.7447.1073",
+   "title": "The logrank test",
+   "source": "BMJ · 2004"
+  },
+  {
+   "text": "Bradburn MJ, Clark TG, Love SB, Altman DG. Survival analysis part II: multivariate data analysis, an introduction to concepts and methods. *Br J Cancer*. 2003;89:431–436.",
+   "doi": "10.1038/sj.bjc.6601119",
+   "title": "Survival analysis part II",
+   "source": "Br J Cancer · 2003"
+  },
+  {
+   "text": "Cox DR. Regression models and life-tables. *J R Stat Soc Series B*. 1972;34:187–202.",
+   "doi": "10.1111/j.2517-6161.1972.tb00899.x",
+   "title": "Cox proportional hazards model",
+   "source": "J R Stat Soc B · 1972"
+  },
+  {
+   "text": "Cook RJ, Sackett DL. The number needed to treat: a clinically useful measure of treatment effect. *BMJ*. 1995;310:452–454.",
+   "doi": "10.1136/bmj.310.6977.452",
+   "title": "Number needed to treat",
+   "source": "BMJ · 1995"
+  },
+  {
+   "text": "Schulz KF, Altman DG, Moher D; CONSORT Group. CONSORT 2010 statement: updated guidelines for reporting parallel group randomised trials. *BMJ*. 2010;340:c332.",
+   "doi": "10.1136/bmj.c332",
+   "title": "CONSORT 2010",
+   "source": "BMJ · 2010"
+  },
+  {
+   "text": "Gardner MJ, Altman DG. Confidence intervals rather than P values: estimation rather than hypothesis testing. *BMJ*. 1986;292:746–750.",
+   "doi": "10.1136/bmj.292.6522.746",
+   "title": "Confidence intervals rather than P values",
+   "source": "BMJ · 1986"
+  }
+ ],
+ "glossary": {
+  "clinical-significance-nnt-nnh-arr-rrr-and-hazard-ratios": [
+   "NNT, NNH, ARR, RRR and hazard ratios",
+   "Pharmacy page on absolute and relative effect measures.",
+   "Pharmacy › Pharmacy practice, ethics and evidence appraisal"
+  ],
+  "confidence-intervals": [
+   "Confidence intervals",
+   "Page on confidence interval meaning and calculation.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "observational-pharmacoepidemiology-cohort-case-control-and-confounding": [
+   "Observational pharmacoepidemiology",
+   "Pharmacy page on cohort and case-control designs, bias and confounding.",
+   "Pharmacy › Pharmacy practice, ethics and evidence appraisal"
+  ],
+  "survival-analysis-and-kaplan-meier-curves": [
+   "Survival analysis and Kaplan-Meier curves",
+   "Page on time-to-event analysis.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "relative risk": [
+   "Relative risk (RR)",
+   "Risk in the exposed group divided by risk in the unexposed group.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "odds ratio": [
+   "Odds ratio (OR)",
+   "Odds of the outcome in one group divided by the odds in the other.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "hazard ratio": [
+   "Hazard ratio (HR)",
+   "Ratio of instantaneous event rates between groups from a time-to-event model.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "odds": [
+   "Odds",
+   "Events divided by non-events, a ÷ b.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "hazard": [
+   "Hazard",
+   "Instantaneous event rate at a moment among those still event-free.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "censoring": [
+   "Censoring",
+   "A person's follow-up ends before the event is seen.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "proportional hazards": [
+   "Proportional hazards",
+   "Assumption that the hazard ratio is constant over time.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "absolute risk reduction": [
+   "Absolute risk reduction (ARR)",
+   "Control event rate minus treatment event rate.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "nnt": [
+   "Number needed to treat (NNT)",
+   "1 divided by the absolute risk reduction.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "noncollapsibility": [
+   "Non-collapsibility",
+   "Property of OR and HR where adjusting for a non-confounder changes the estimate.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "rare outcome assumption": [
+   "Rare outcome assumption",
+   "OR approximates RR when the outcome is uncommon, roughly under 10%.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "rmst": [
+   "Restricted mean survival time (RMST)",
+   "Average event-free time up to a fixed horizon.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "kaplan-meier": [
+   "Kaplan-Meier curve",
+   "Step curve of event-free probability over time.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ]
+ }
+}

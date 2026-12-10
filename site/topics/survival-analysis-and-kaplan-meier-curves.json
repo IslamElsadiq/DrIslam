@@ -1,0 +1,1774 @@
+{
+ "title": "Survival analysis and Kaplan-Meier curves",
+ "category": [
+  "Pharmacy",
+  "Biostatistics and pharmacoeconomics"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Survival analysis studies the time until an event happens, such as death, progression, stroke or treatment failure. Its special feature is [[censoring|censoring]]: some patients have not had the event by the end of follow-up, but their time still carries information. {5, 1}"
+    },
+    {
+     "p": "The [[Kaplan-Meier curve|kaplan-meier]] estimates the chance of staying event-free over time. It is a staircase that drops at each event, and it keeps censored patients in the denominator until they leave the study. Readers use the median, survival at fixed times and the number-at-risk table. {1, 5}"
+    },
+    {
+     "p": "Curves are compared with the log-rank test, and the effect is summarised by the [[hazard ratio|hazard ratio]] from a [[Cox model|cox model]]. ==A hazard ratio is a relative rate of events at any moment, not a gain in time and not a change in the proportion alive.== It is only a fair summary when hazards are roughly proportional. {2, 4, 8, 9}"
+    },
+    {
+     "p": "For pharmacists the skill is appraisal: check the axes, the number at risk, the censoring, whether curves cross, whether the endpoint matters to patients, and how large the absolute benefit is. The wider choice of tests is on [[choosing a statistical test|choosing-a-statistical-test]] and [[statistical analysis of data|statistical-analysis-of-data]]. {7, 10, 11}"
+    },
+    {
+     "mindmap": {
+      "root": "Survival analysis",
+      "nodes": [
+       {
+        "t": "Core ideas",
+        "s": "definitions",
+        "c": [
+         "Time to event, censoring",
+         "Survival and hazard"
+        ]
+       },
+       {
+        "t": "Kaplan-Meier",
+        "s": "construction",
+        "c": [
+         "Step-down product of survival",
+         "Censored patients stay at risk"
+        ]
+       },
+       {
+        "t": "Reading a curve",
+        "s": "reading",
+        "c": [
+         "Median, landmark survival",
+         "Number at risk table"
+        ]
+       },
+       {
+        "t": "Comparing groups",
+        "s": "comparing",
+        "c": [
+         "Log-rank test",
+         "Cox model and HR"
+        ]
+       },
+       {
+        "t": "Hazard ratio",
+        "s": "hr",
+        "c": [
+         "Relative hazard, not time gain",
+         "Convert to absolute benefit"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Informative censoring",
+         "Non-proportional hazards"
+        ]
+       },
+       {
+        "t": "Alternatives",
+        "s": "alternatives",
+        "c": [
+         "Restricted mean survival time",
+         "Landmark and competing risks"
+        ]
+       },
+       {
+        "t": "In practice",
+        "s": "practice",
+        "c": [
+         "OS, PFS, DFS endpoints",
+         "Drug information appraisal"
+        ]
+       },
+       {
+        "t": "Appraisal",
+        "s": "algorithm",
+        "c": [
+         "Method choice flow",
+         "Figure checklist"
+        ]
+       },
+       {
+        "t": "Controversies",
+        "s": "evidence",
+        "c": [
+         "HR vs RMST",
+         "Surrogate endpoints"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Core definitions",
+   "blocks": [
+    {
+     "h": "Time-to-event data {5}"
+    },
+    {
+     "ul": [
+      "**Event:** the outcome of interest",
+      [
+       "Death (overall survival)",
+       "Progression or death (progression-free survival)",
+       "Stroke, MI, relapse, hospitalisation"
+      ],
+      "**Time origin:** the moment the clock starts, for example randomisation",
+      "**Time:** from origin to event or to the last follow-up",
+      "**[[Censoring|censoring]]:** the exact event time is unknown",
+      [
+       "**Right censoring:** event not yet seen at end of study or patient lost to follow-up",
+       "The patient is event-free up to the censoring time",
+       "Most common type in trials"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Key functions {5, 2}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Meaning",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "Survival function S(t)",
+        "cells": [
+         "Probability of being event-free beyond time t",
+         "Starts at 1 (100%) and falls; what the KM curve plots"
+        ]
+       },
+       {
+        "label": "Hazard h(t)",
+        "cells": [
+         "Instantaneous event rate at time t among those still at risk",
+         "A rate, not a probability"
+        ]
+       },
+       {
+        "label": "Cumulative hazard",
+        "cells": [
+         "Sum of the hazard over time",
+         "S(t) = exp(minus cumulative hazard)"
+        ]
+       },
+       {
+        "label": "Median survival",
+        "cells": [
+         "Time at which S(t) first reaches 50% or below",
+         "Not defined if the curve stays above 50%"
+        ]
+       },
+       {
+        "label": "Hazard ratio",
+        "cells": [
+         "Ratio of the hazards in two groups",
+         "1 means no difference"
+        ]
+       }
+      ],
+      "label": "Term"
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Assumptions"
+    },
+    {
+     "ul": [
+      "**Non-informative censoring:** censored patients have the same future risk as those who remain",
+      "**Independent patients:** one event per patient in a simple analysis",
+      "**Consistent time origin and event definition** in both arms",
+      "**Proportional hazards** for log-rank power and for a single HR {2, 17}"
+     ],
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Censored does not mean dropped out and ignored. The patient counts as at risk up to the censoring time and then leaves the denominator. {1, 5}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "construction",
+   "title": "How a Kaplan-Meier curve is built",
+   "blocks": [
+    {
+     "h": "Product-limit method {1}"
+    },
+    {
+     "ul": [
+      "Order all event and censoring times",
+      "At each event time, compute the fraction surviving: (number at risk - events) / number at risk",
+      "Multiply by the previous survival value",
+      "Censored patients reduce the number at risk afterwards but cause no drop",
+      "The curve is flat between events; it drops only at events"
+     ],
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "h": "Worked example: 10 patients (months)"
+    },
+    {
+     "p": "Times: 2 event, 3 event, 4 censored, 5 event, 5 event, 6 censored, 7 event, 9 censored, 10 event, 12 censored."
+    },
+    {
+     "table": {
+      "cols": [
+       "At risk",
+       "Events",
+       "Censored",
+       "Step factor",
+       "S(t)"
+      ],
+      "rows": [
+       {
+        "label": "2",
+        "cells": [
+         "10",
+         "1",
+         "0",
+         "9/10",
+         "0.900"
+        ]
+       },
+       {
+        "label": "3",
+        "cells": [
+         "9",
+         "1",
+         "0",
+         "8/9",
+         "0.800"
+        ]
+       },
+       {
+        "label": "4",
+        "cells": [
+         "8",
+         "0",
+         "1",
+         "1",
+         "0.800"
+        ]
+       },
+       {
+        "label": "5",
+        "cells": [
+         "7",
+         "2",
+         "0",
+         "5/7",
+         "0.571"
+        ]
+       },
+       {
+        "label": "6",
+        "cells": [
+         "5",
+         "0",
+         "1",
+         "1",
+         "0.571"
+        ]
+       },
+       {
+        "label": "7",
+        "cells": [
+         "4",
+         "1",
+         "0",
+         "3/4",
+         "0.429"
+        ]
+       },
+       {
+        "label": "9",
+        "cells": [
+         "3",
+         "0",
+         "1",
+         "1",
+         "0.429"
+        ]
+       },
+       {
+        "label": "10",
+        "cells": [
+         "2",
+         "1",
+         "0",
+         "1/2",
+         "0.214"
+        ]
+       },
+       {
+        "label": "12",
+        "cells": [
+         "1",
+         "0",
+         "1",
+         "1",
+         "0.214"
+        ]
+       }
+      ],
+      "label": "Time (months)",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Median survival is 7 months: S(t) first falls below 50% at month 7",
+      "S at 5 months is 0.571, so 57% of patients are event-free at 5 months",
+      "Last observation (12 months) is censored, so the curve does not reach zero",
+      "The estimate is unstable late in follow-up when few patients remain"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Confidence intervals {5}"
+    },
+    {
+     "ul": [
+      "Greenwood's formula gives the variance of S(t) {5}",
+      "Intervals widen as the number at risk falls",
+      "Always read the interval, not only the point estimate",
+      "The median also has a confidence interval; it is wide with few events"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Most of the late tail of a KM curve is based on very few patients. Look at the number at risk before trusting the plateau. {7}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "title": "Reading a Kaplan-Meier figure",
+   "blocks": [
+    {
+     "h": "What to look at {5, 7}"
+    },
+    {
+     "ul": [
+      "**Y-axis:** survival probability; check it runs from 0 to 100% or is clearly marked if truncated",
+      "**X-axis:** time and units, and the length of follow-up",
+      "**Number-at-risk table:** patients still under observation at each time",
+      "**Censor marks:** small ticks showing where patients were censored",
+      "**Confidence bands:** if shown, how wide they are",
+      "**Median and landmark survival:** for example survival at 12 months or 2 years",
+      "**Median follow-up:** how long patients were really followed"
+     ],
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "h": "Questions the curve answers"
+    },
+    {
+     "table": {
+      "cols": [
+       "How to read it"
+      ],
+      "rows": [
+       {
+        "label": "What is the median survival?",
+        "cells": [
+         "Move horizontally from 50% to the curve, then down to the time axis"
+        ]
+       },
+       {
+        "label": "What is survival at 12 months?",
+        "cells": [
+         "Read the curve height at 12 months"
+        ]
+       },
+       {
+        "label": "How big is the difference?",
+        "cells": [
+         "Compare heights at a clinically meaningful time; avoid only quoting a p-value"
+        ]
+       },
+       {
+        "label": "Is the effect early or late?",
+        "cells": [
+         "Where do the curves separate? Late separation suggests delayed benefit"
+        ]
+       },
+       {
+        "label": "Do the curves cross?",
+        "cells": [
+         "Crossing means no single HR describes the effect"
+        ]
+       }
+      ],
+      "label": "Question",
+      "cite": [
+       5,
+       7
+      ]
+     }
+    },
+    {
+     "h": "Median versus mean"
+    },
+    {
+     "ul": [
+      "Median is robust to the long tail; it is the usual summary",
+      "Mean survival needs the whole curve; it is replaced by [[restricted mean survival time|restricted mean survival time]] when follow-up is limited {10}",
+      "A small change in the median can hide a large change in the tail, and the opposite"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "In a randomised trial the median PFS was 9.0 months with the new drug and 6.5 months with control; the hazard ratio was 0.72 (95% CI 0.60 to 0.87). What is the best interpretation?",
+      "options": [
+       "72% of patients on the new drug were progression-free at 9 months",
+       "At any time during the trial, the rate of progression or death on the new drug was about 28% lower than control, and the CI excludes 1",
+       "Patients live 28% longer",
+       "The drug works in 28% of patients",
+       "The result is not significant because the HR is below 1"
+      ],
+      "a": 1,
+      "why": "A hazard ratio is a relative event rate. HR 0.72 means a 28% lower rate of progression or death at any moment, assuming proportional hazards. The interval 0.60 to 0.87 excludes 1, so the result is statistically significant at the 5% level. It is not a proportion of patients and not a gain in time. {8, 9}",
+      "cite": [
+       8,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "comparing",
+   "title": "Comparing curves",
+   "blocks": [
+    {
+     "h": "Log-rank test {3, 4}"
+    },
+    {
+     "ul": [
+      "Compares observed and expected events in each group at each event time",
+      "Null hypothesis: the survival curves are the same",
+      "Gives a p-value for the whole follow-up; it does not give effect size",
+      "Most powerful when hazards are proportional",
+      "With two groups the test statistic follows a chi-square distribution with 1 degree of freedom"
+     ],
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "h": "Cox proportional hazards model {2, 6}"
+    },
+    {
+     "ul": [
+      "Model: h(t | x) = h0(t) x exp(b1 x1 + b2 x2 + ...)",
+      "exp(b) is the hazard ratio for a one-unit increase in x",
+      "Gives an HR with a 95% CI and adjusts for covariates",
+      "Baseline hazard h0(t) is left unspecified (semi-parametric)",
+      "Works with continuous and categorical covariates"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Checking proportional hazards**",
+      [
+       "Plot log(-log S) curves: should be parallel {6}",
+       "Test Schoenfeld residuals against time {17}",
+       "Look for crossing KM curves"
+      ],
+      "**Events per variable:** too many covariates for the number of events gives unstable models"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Which test for which question"
+    },
+    {
+     "table": {
+      "cols": [
+       "Method"
+      ],
+      "rows": [
+       {
+        "label": "Describe survival in one group",
+        "cells": [
+         "Kaplan-Meier with median and CI"
+        ]
+       },
+       {
+        "label": "Compare two or more groups",
+        "cells": [
+         "Log-rank test"
+        ]
+       },
+       {
+        "label": "Estimate an adjusted effect",
+        "cells": [
+         "Cox model, HR with 95% CI"
+        ]
+       },
+       {
+        "label": "Hazards not proportional",
+        "cells": [
+         "Restricted mean survival time, landmark analysis, or weighted tests"
+        ]
+       },
+       {
+        "label": "Competing events",
+        "cells": [
+         "Cumulative incidence (Fine-Gray) or cause-specific hazards {18}"
+        ]
+       }
+      ],
+      "label": "Question"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "The log-rank test gives significance; the Cox model gives magnitude. Neither alone is complete reporting. {3, 4, 2}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hr",
+   "title": "Understanding the hazard ratio",
+   "blocks": [
+    {
+     "h": "What an HR means {8, 9}"
+    },
+    {
+     "ul": [
+      "HR below 1: fewer events per unit time in the treatment arm",
+      "HR of 0.70 means a 30% lower hazard at any time (under proportional hazards)",
+      "HR above 1: more events in the treatment arm",
+      "The CI tells precision: an interval crossing 1 is not significant at 5%",
+      "An HR is not the ratio of the proportions that are event-free",
+      "An HR is not a ratio of times unless survival is exponential"
+     ],
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "h": "Useful formulas and worked examples {8, 9}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Formula or value",
+       "Worked example"
+      ],
+      "rows": [
+       {
+        "label": "Event rate",
+        "cells": [
+         "events / person-time",
+         "30 events in 600 person-months = 0.05 per month"
+        ]
+       },
+       {
+        "label": "Exponential median",
+        "cells": [
+         "ln 2 / rate = 0.693 / rate",
+         "0.693 / 0.05 = 13.9 months"
+        ]
+       },
+       {
+        "label": "Exponential survival",
+        "cells": [
+         "S(t) = exp(minus rate x t)",
+         "S(12) = exp(-0.6) = 0.549"
+        ]
+       },
+       {
+        "label": "HR from Cox",
+        "cells": [
+         "exp(b)",
+         "b = -0.357 gives HR = 0.70"
+        ]
+       },
+       {
+        "label": "Treated survival under PH",
+        "cells": [
+         "S_treat(t) = S_control(t) to the power HR",
+         "0.40 to the power 0.70 = 0.527"
+        ]
+       },
+       {
+        "label": "Absolute benefit",
+        "cells": [
+         "S_treat(t) - S_control(t)",
+         "0.527 - 0.400 = 12.7 percentage points"
+        ]
+       },
+       {
+        "label": "NNT at that time",
+        "cells": [
+         "1 / absolute benefit",
+         "1 / 0.127 = 7.9, round up to 8"
+        ]
+       }
+      ],
+      "label": "Item",
+      "cite": [
+       8,
+       9
+      ]
+     }
+    },
+    {
+     "ul": [
+      "A given HR gives a larger absolute benefit when baseline risk is high",
+      "Report both HR and absolute difference at a stated time",
+      "NNT from survival depends on the time point chosen"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Events, not patients, power the study {19}"
+    },
+    {
+     "ul": [
+      "For two equal arms, number of events needed = 4 x (z-alpha/2 + z-beta)^2 / (ln HR)^2",
+      "For HR 0.70, two-sided alpha 0.05 and 80% power: 4 x 7.84 / 0.127 = about 247 events",
+      "Fewer events than planned means low power, even with many patients",
+      "Long follow-up and high event rates reach the target faster"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A trial reports HR 0.85 for overall survival with a 95% CI of 0.70 to 1.04. Which conclusion is best?",
+      "options": [
+       "The new drug significantly improves survival",
+       "The drug significantly harms survival",
+       "The result is compatible with a 30% hazard reduction and a 4% hazard increase, and is not statistically significant at the 5% level",
+       "The HR must be wrong because it is below 1",
+       "The study proves no benefit"
+      ],
+      "a": 2,
+      "why": "The interval includes 1, so the result is not statistically significant at 5%. The data are compatible with meaningful benefit and with slight harm. A non-significant result is not proof of no effect. {8, 9}",
+      "cite": [
+       8,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls and biases",
+   "blocks": [
+    {
+     "h": "Common problems {7, 16}"
+    },
+    {
+     "table": {
+      "cols": [
+       "What goes wrong",
+       "What to look for"
+      ],
+      "rows": [
+       {
+        "label": "Informative censoring",
+        "cells": [
+         "Patients leave because of the outcome or treatment",
+         "More censoring in one arm; reasons for dropout"
+        ]
+       },
+       {
+        "label": "Immortal time bias",
+        "cells": [
+         "Time before exposure start is wrongly counted as exposed, making the exposed look better {16}",
+         "Observational studies of drug exposure; classification by later treatment"
+        ]
+       },
+       {
+        "label": "Non-proportional hazards",
+        "cells": [
+         "A single HR misleads",
+         "Crossing or late-separating curves; delayed effects"
+        ]
+       },
+       {
+        "label": "Small numbers at risk",
+        "cells": [
+         "Late plateau is unreliable",
+         "Very few patients still at risk in the tail"
+        ]
+       },
+       {
+        "label": "Truncated y-axis",
+        "cells": [
+         "Visual exaggeration of difference",
+         "Axis not starting at 0 or ending below 100%"
+        ]
+       },
+       {
+        "label": "Crossover and switching",
+        "cells": [
+         "Control patients receive the active drug later, diluting OS difference",
+         "Crossover rates; adjusted analyses"
+        ]
+       },
+       {
+        "label": "Competing risks",
+        "cells": [
+         "KM overestimates the event probability when other events remove patients",
+         "Other causes of death or non-cancer events"
+        ]
+       },
+       {
+        "label": "Subgroup and post-hoc analyses",
+        "cells": [
+         "Spurious findings",
+         "Prespecified? Interaction test?"
+        ]
+       }
+      ],
+      "label": "Problem",
+      "cite": [
+       7,
+       16,
+       18
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Follow-up and data cut-off should be comparable in both arms {7}"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If one arm has far more early censoring than the other, doubt the curve before you trust the HR. {7}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "alternatives",
+   "title": "Beyond the hazard ratio",
+   "blocks": [
+    {
+     "h": "Restricted mean survival time (RMST) {10, 11, 12}"
+    },
+    {
+     "ul": [
+      "Area under the survival curve up to a chosen time (tau)",
+      "Interpreted as average event-free time within tau",
+      "Difference in RMST is in months or years, easy to explain to patients",
+      "Does not need proportional hazards",
+      "Depends on the chosen tau, which should be prespecified and clinically meaningful"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "h": "Landmark analysis"
+    },
+    {
+     "ul": [
+      "Starts follow-up at a fixed time and compares only patients still event-free",
+      "Used to deal with responder bias and immortal time",
+      "Loses patients and power"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Competing risks {18}"
+    },
+    {
+     "ul": [
+      "Use cumulative incidence functions when other events preclude the event of interest",
+      "Fine-Gray and cause-specific hazard models answer different questions"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Reconstructing data from published curves {13}"
+    },
+    {
+     "ul": [
+      "Methods digitise the KM curve and number at risk to recreate approximate patient-level data",
+      "Useful for indirect comparison and cost-effectiveness models",
+      "Results are approximate and depend on figure quality"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Other options"
+    },
+    {
+     "ul": [
+      "Weighted log-rank tests when hazards are not proportional",
+      "Milestone survival: proportion event-free at a fixed time",
+      "Parametric models for extrapolation in cost-effectiveness analyses; extrapolation beyond trial data is uncertain"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Survival endpoints in drug evaluation",
+   "blocks": [
+    {
+     "h": "Common endpoints {14, 15}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Definition",
+       "Key caution"
+      ],
+      "rows": [
+       {
+        "label": "Overall survival (OS)",
+        "cells": [
+         "Time from randomisation to death from any cause",
+         "Gold standard; affected by later treatments"
+        ]
+       },
+       {
+        "label": "Progression-free survival (PFS)",
+        "cells": [
+         "Time to progression or death",
+         "Surrogate; depends on imaging schedule and RECIST rules {15}"
+        ]
+       },
+       {
+        "label": "Disease-free survival (DFS)",
+        "cells": [
+         "Time to recurrence or death after curative treatment",
+         "Definition differs between trials"
+        ]
+       },
+       {
+        "label": "Event-free survival (EFS)",
+        "cells": [
+         "Time to the first of several events",
+         "Check what counts as an event"
+        ]
+       },
+       {
+        "label": "Time to treatment failure",
+        "cells": [
+         "Includes discontinuation for any reason",
+         "Mixes toxicity and efficacy"
+        ]
+       },
+       {
+        "label": "Cardiovascular composite (MACE)",
+        "cells": [
+         "Time to first of several events",
+         "Components differ in importance"
+        ]
+       }
+      ],
+      "label": "Endpoint",
+      "cite": [
+       14,
+       15
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Surrogate endpoints do not always predict OS or quality of life {14}",
+      "Check if the benefit is large enough to matter and whether toxicity offsets it",
+      "Look at quality of life and adverse event data alongside survival"
+     ],
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "A pharmacist's drug-information approach"
+    },
+    {
+     "ul": [
+      "Identify the primary endpoint and its definition",
+      "Find the KM figure and the number at risk",
+      "Record median, landmark survival, HR with CI and absolute difference",
+      "Note follow-up length, crossover and censoring",
+      "Judge applicability to the patient in front of you",
+      "Combine with safety, quality of life and cost for the formulary decision"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Quick approach when asked at 3 am"
+    },
+    {
+     "ul": [
+      "Ask which endpoint and which time point matter to the decision",
+      "Give the absolute benefit with its interval, not only the HR",
+      "State clearly if the evidence is immature or based on a surrogate",
+      "Offer to send the full appraisal later"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Urgent drug-information question? Give the endpoint, the absolute difference and the main harm first; send the full appraisal after. {7, 11}"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "When a prescriber asks if a drug works, give the median, the absolute difference at a set time, the HR with its interval and one line on harms. {7, 11}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "algorithm",
+   "title": "Method choice and appraisal flows",
+   "blocks": [
+    {
+     "h": "Which analysis? {2, 4, 18}"
+    },
+    {
+     "flow": {
+      "title": "Choosing a survival analysis",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Outcome is time to an event"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Competing events present?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Use cumulative incidence",
+        "items": [
+         "Fine-Gray or cause-specific hazard",
+         "Do not use 1 minus KM"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Describe with Kaplan-Meier",
+        "items": [
+         "Median, landmark survival",
+         "Number at risk"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Compare groups?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "ok",
+        "t": "Report KM only",
+        "items": [
+         "With CI"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Log-rank test",
+        "items": [
+         "Tests the whole curve"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "q",
+        "t": "Need effect size or adjustment?"
+       },
+       {
+        "id": "i",
+        "r": 6,
+        "c": 3,
+        "k": "ok",
+        "t": "Log-rank and KM enough",
+        "items": [
+         "Add absolute difference"
+        ]
+       },
+       {
+        "id": "j",
+        "r": 7,
+        "c": 2,
+        "k": "tx",
+        "t": "Cox model",
+        "items": [
+         "HR with 95% CI",
+         "Check proportional hazards"
+        ]
+       },
+       {
+        "id": "k",
+        "r": 8,
+        "c": 2,
+        "k": "q",
+        "t": "Hazards proportional?"
+       },
+       {
+        "id": "l",
+        "r": 8,
+        "c": 3,
+        "k": "tx",
+        "t": "Use RMST or landmark",
+        "items": [
+         "Weighted tests",
+         "Report absolute difference"
+        ]
+       },
+       {
+        "id": "m",
+        "r": 9,
+        "c": 2,
+        "k": "dx",
+        "t": "Report HR with absolute benefit"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g",
+        "Yes"
+       ],
+       [
+        "g",
+        "h"
+       ],
+       [
+        "h",
+        "i",
+        "No"
+       ],
+       [
+        "h",
+        "j",
+        "Yes"
+       ],
+       [
+        "j",
+        "k"
+       ],
+       [
+        "k",
+        "l",
+        "No"
+       ],
+       [
+        "k",
+        "m",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       2,
+       4,
+       18
+      ]
+     }
+    },
+    {
+     "h": "Appraising a published Kaplan-Meier figure {7, 16}"
+    },
+    {
+     "flow": {
+      "title": "Checking a Kaplan-Meier figure",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Trial KM figure"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Check the axes",
+        "items": [
+         "Full y-axis",
+         "Time units, follow-up"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Read number at risk",
+        "items": [
+         "Enough late patients",
+         "Similar in both arms"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Early or unequal censoring?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Possible informative censoring",
+        "items": [
+         "Read the dropout reasons"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Curves cross or separate late?"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "Hazards not proportional",
+        "items": [
+         "HR may mislead",
+         "Prefer RMST or landmark"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "test",
+        "t": "Read the effect",
+        "items": [
+         "Median, landmark survival",
+         "HR with CI",
+         "Absolute difference"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 7,
+        "c": 2,
+        "k": "q",
+        "t": "Surrogate endpoint?"
+       },
+       {
+        "id": "j",
+        "r": 7,
+        "c": 3,
+        "k": "tx",
+        "t": "Weigh OS and quality of life"
+       },
+       {
+        "id": "k",
+        "r": 8,
+        "c": 2,
+        "k": "ok",
+        "t": "Judge benefit against harm and cost"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ],
+       [
+        "h",
+        "i"
+       ],
+       [
+        "i",
+        "j",
+        "Yes"
+       ],
+       [
+        "i",
+        "k",
+        "No"
+       ],
+       [
+        "j",
+        "k"
+       ]
+      ],
+      "cite": [
+       7,
+       16
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "In a trial, the Kaplan-Meier curves for two arms cross at 6 months, with the new drug worse early and better later. Which statement is best?",
+      "options": [
+       "A single hazard ratio from a Cox model fully describes the effect",
+       "The proportional hazards assumption is likely violated; consider RMST or landmark analysis and describe the early and late effects separately",
+       "The log-rank test is always the most powerful here",
+       "The result is invalid and should be ignored",
+       "Median survival is unaffected by crossing"
+      ],
+      "a": 1,
+      "why": "Crossing curves mean the hazard ratio changes over time, so a single HR can be misleading and the log-rank test loses power. RMST, landmark times and reporting survival at several points are more informative. {2, 10, 11, 17}",
+      "cite": [
+       2,
+       10,
+       11,
+       17
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Controversies and key sources",
+   "blocks": [
+    {
+     "h": "Key methodological sources {1, 2, 3}"
+    },
+    {
+     "ul": [
+      "**Kaplan and Meier (1958)** introduced the product-limit estimator {1}",
+      "**Cox (1972)** introduced the proportional hazards model {2}",
+      "**Peto and colleagues (1977)** describe log-rank-type analysis in trials {3}",
+      "**Pocock and colleagues (2002)** set out good practice for survival plots {7}",
+      "**Bradburn and Clark (2003)** give accessible overviews for clinicians {5, 6}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies {9, 10, 11, 12}"
+    },
+    {
+     "ul": [
+      "**Is the hazard ratio causal and easy to interpret?** Hernan argues it has a built-in selection effect over time {9}",
+      "**HR versus RMST:** RMST is easier to read and needs no proportional hazards, but depends on the chosen horizon {10, 11, 12}",
+      "**Surrogate endpoints:** correlation between PFS and OS is often weak {14}",
+      "**Magnitude of benefit scales** such as the ESMO Magnitude of Clinical Benefit Scale try to grade clinical meaning, but are debated",
+      "**Immature data:** early reports with few events overstate or understate long-term effects {7}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A prescriber asks whether a cancer drug's survival benefit justifies formulary addition. The trial shows median OS 14.0 vs 10.0 months, HR 0.71 (95% CI 0.58 to 0.88), 2-year OS 31% vs 20%. Which is the best summary for the committee?",
+      "options": [
+       "Report only the HR",
+       "Report median OS, the 2-year absolute difference of 11 percentage points, the HR with interval, follow-up, crossover and toxicity",
+       "Report only the median because it is simplest",
+       "Report p-value only",
+       "Report the HR and conclude it extends life by 29%"
+      ],
+      "a": 1,
+      "why": "Committees need the absolute difference at a defined time, the HR with CI, follow-up and harms. An HR of 0.71 is a relative hazard, not a 29% longer life. {8, 9, 11}",
+      "cite": [
+       8,
+       9,
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Why not a simple proportion?",
+        "Censoring: follow-up differs and some patients have not had the event"
+       ],
+       [
+        "Kaplan-Meier estimate",
+        "Product of (at risk - events)/at risk at each event time"
+       ],
+       [
+        "Censored patient",
+        "Stays in the at-risk group until the censoring time"
+       ],
+       [
+        "Median survival",
+        "Time when S(t) first reaches 50% or less"
+       ],
+       [
+        "Compare two curves",
+        "Log-rank test (p-value only)"
+       ],
+       [
+        "Adjusted effect and HR",
+        "Cox proportional hazards model"
+       ],
+       [
+        "HR 0.70",
+        "30% lower hazard at any time, not 30% longer life"
+       ],
+       [
+        "CI of HR includes 1",
+        "Not statistically significant at 5%"
+       ],
+       [
+        "Crossing curves",
+        "Proportional hazards violated; use RMST or landmark"
+       ],
+       [
+        "Events needed (HR 0.70, 80% power, alpha 0.05)",
+        "About 247 events"
+       ],
+       [
+        "Immortal time bias",
+        "Time to exposure wrongly counted as exposed"
+       ],
+       [
+        "Surrogate endpoint",
+        "PFS and DFS may not predict OS"
+       ],
+       [
+        "Competing risks",
+        "Use cumulative incidence, not 1 minus KM"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       8,
+       9,
+       16,
+       18,
+       19
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "==A hazard ratio is a relative rate of events, not a ratio of survival times or proportions== {8, 9}",
+      "Kaplan-Meier handles censoring; censored patients remain at risk until censored {1, 5}",
+      "Log-rank tests equality of curves; Cox estimates HR and adjusts for covariates {2, 4}",
+      "Proportional hazards must hold for a single HR; check with log(-log) plots or Schoenfeld residuals {17}",
+      "Under PH, S_treat = S_control^HR; use it to estimate absolute benefit {8}",
+      "CI crossing 1 means not significant at 5% {8}",
+      "RMST gives an average event-free time and does not need PH {10, 11}",
+      "Number-at-risk table and censoring pattern should be checked {7}",
+      "Immortal time bias inflates the apparent benefit of exposure {16}",
+      "Competing events: use cumulative incidence {18}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "If an exam gives HR 0.60 and asks what it means, the answer is a 40% lower hazard at any moment, not 40% fewer deaths overall and not survival 40% longer. {8, 9}"
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Kaplan EL, Meier P. Nonparametric estimation from incomplete observations. *J Am Stat Assoc*. 1958;53:457-481.",
+   "doi": "10.1080/01621459.1958.10501452",
+   "title": "Kaplan-Meier estimator",
+   "source": "JASA · 1958"
+  },
+  {
+   "text": "Cox DR. Regression models and life-tables. *J R Stat Soc Series B*. 1972;34:187-220.",
+   "doi": "10.1111/j.2517-6161.1972.tb00899.x",
+   "title": "Cox proportional hazards model",
+   "source": "JRSS B · 1972"
+  },
+  {
+   "text": "Peto R, Pike MC, Armitage P, et al. Design and analysis of randomized clinical trials requiring prolonged observation of each patient. II. Analysis and examples. *Br J Cancer*. 1977;35:1-39.",
+   "doi": "10.1038/bjc.1977.1",
+   "title": "Analysis of trials with prolonged follow-up",
+   "source": "Br J Cancer · 1977"
+  },
+  {
+   "text": "Bland JM, Altman DG. The logrank test. *BMJ*. 2004;328:1073.",
+   "doi": "10.1136/bmj.328.7447.1073",
+   "title": "The logrank test",
+   "source": "BMJ · 2004"
+  },
+  {
+   "text": "Clark TG, Bradburn MJ, Love SB, Altman DG. Survival analysis part I: basic concepts and first analyses. *Br J Cancer*. 2003;89:232-238.",
+   "doi": "10.1038/sj.bjc.6601118",
+   "title": "Survival analysis part I",
+   "source": "Br J Cancer · 2003"
+  },
+  {
+   "text": "Bradburn MJ, Clark TG, Love SB, Altman DG. Survival analysis part II: multivariate data analysis - an introduction to concepts and methods. *Br J Cancer*. 2003;89:431-436.",
+   "doi": "10.1038/sj.bjc.6601119",
+   "title": "Survival analysis part II",
+   "source": "Br J Cancer · 2003"
+  },
+  {
+   "text": "Pocock SJ, Clayton TC, Altman DG. Survival plots of time-to-event outcomes in clinical trials: good practice and pitfalls. *Lancet*. 2002;359:1686-1689.",
+   "doi": "10.1016/S0140-6736(02)08594-X",
+   "title": "Survival plots good practice",
+   "source": "Lancet · 2002"
+  },
+  {
+   "text": "Spruance SL, Reid JE, Grace M, Samore M. Hazard ratio in clinical trials. *Antimicrob Agents Chemother*. 2004;48:2787-2792.",
+   "doi": "10.1128/AAC.48.8.2787-2792.2004",
+   "title": "Hazard ratio in clinical trials",
+   "source": "AAC · 2004"
+  },
+  {
+   "text": "Hernan MA. The hazards of hazard ratios. *Epidemiology*. 2010;21:13-15.",
+   "doi": "10.1097/EDE.0b013e3181c1ea43",
+   "title": "Hazards of hazard ratios",
+   "source": "Epidemiology · 2010"
+  },
+  {
+   "text": "Royston P, Parmar MKB. Restricted mean survival time: an alternative to the hazard ratio for the design and analysis of randomized trials with a time-to-event outcome. *BMC Med Res Methodol*. 2013;13:152.",
+   "doi": "10.1186/1471-2288-13-152",
+   "title": "Restricted mean survival time",
+   "source": "BMC Med Res Methodol · 2013"
+  },
+  {
+   "text": "Uno H, Claggett B, Tian L, et al. Moving beyond the hazard ratio in quantifying the between-group difference in survival analysis. *J Clin Oncol*. 2014;32:2380-2385.",
+   "doi": "10.1200/JCO.2014.55.2208",
+   "title": "Beyond the hazard ratio",
+   "source": "J Clin Oncol · 2014"
+  },
+  {
+   "text": "Trinquart L, Jacot J, Conner SC, Porcher R. Comparison of treatment effects measured by the hazard ratio and by the ratio of restricted mean survival times in oncology randomized controlled trials. *J Clin Oncol*. 2016;34:1813-1819.",
+   "doi": "10.1200/JCO.2015.64.2488",
+   "title": "HR versus RMST ratio in oncology",
+   "source": "J Clin Oncol · 2016"
+  },
+  {
+   "text": "Guyot P, Ades AE, Ouwens MJNM, Welton NJ. Enhanced secondary analysis of survival data: reconstructing the data from published Kaplan-Meier survival curves. *BMC Med Res Methodol*. 2012;12:9.",
+   "doi": "10.1186/1471-2288-12-9",
+   "title": "Reconstructing KM data",
+   "source": "BMC Med Res Methodol · 2012"
+  },
+  {
+   "text": "Prasad V, Kim C, Burotto M, Vandross A. The strength of association between surrogate end points and survival in oncology. *JAMA Intern Med*. 2015;175:1389-1398.",
+   "doi": "10.1001/jamainternmed.2015.2829",
+   "title": "Surrogates and survival in oncology",
+   "source": "JAMA Intern Med · 2015"
+  },
+  {
+   "text": "Eisenhauer EA, Therasse P, Bogaerts J, et al. New response evaluation criteria in solid tumours: revised RECIST guideline (version 1.1). *Eur J Cancer*. 2009;45:228-247.",
+   "doi": "10.1016/j.ejca.2008.10.026",
+   "title": "RECIST 1.1",
+   "source": "Eur J Cancer · 2009"
+  },
+  {
+   "text": "Suissa S. Immortal time bias in pharmacoepidemiology. *Am J Epidemiol*. 2008;167:492-499.",
+   "doi": "10.1093/aje/kwm324",
+   "title": "Immortal time bias",
+   "source": "Am J Epidemiol · 2008"
+  },
+  {
+   "text": "Schoenfeld D. Partial residuals for the proportional hazards regression model. *Biometrika*. 1982;69:239-241.",
+   "doi": "10.1093/biomet/69.1.239",
+   "title": "Partial residuals for the proportional hazards model",
+   "source": "Biometrika · 1982"
+  },
+  {
+   "text": "Austin PC, Lee DS, Fine JP. Introduction to the analysis of survival data in the presence of competing risks. *Circulation*. 2016;133:601-609.",
+   "doi": "10.1161/CIRCULATIONAHA.115.017719",
+   "title": "Competing risks introduction",
+   "source": "Circulation · 2016"
+  },
+  {
+   "text": "Schoenfeld DA. Sample-size formula for the proportional-hazards regression model. *Biometrics*. 1983;39:499-503.",
+   "doi": "10.2307/2531021",
+   "title": "Sample size for proportional hazards",
+   "source": "Biometrics · 1983"
+  }
+ ],
+ "glossary": {
+  "choosing-a-statistical-test": [
+   "Choosing a statistical test",
+   "Companion page on matching tests to data types.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "statistical-analysis-of-data": [
+   "Statistical analysis of data",
+   "Companion overview of common analyses.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "censoring": [
+   "Censoring",
+   "The exact event time is unknown because follow-up ended or the patient left the study.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "kaplan-meier": [
+   "Kaplan-Meier curve",
+   "Step-down estimate of the chance of staying event-free over time.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "hazard ratio": [
+   "Hazard ratio",
+   "Ratio of event rates between groups at any moment in time.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "cox model": [
+   "Cox proportional hazards model",
+   "Regression model that estimates hazard ratios and adjusts for covariates.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "restricted mean survival time": [
+   "Restricted mean survival time",
+   "Average event-free time up to a chosen horizon, equal to the area under the survival curve.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "log-rank test": [
+   "Log-rank test",
+   "Test comparing observed and expected events across survival curves.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "median survival": [
+   "Median survival",
+   "Time by which half of the patients have had the event.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "proportional hazards": [
+   "Proportional hazards",
+   "Assumption that the hazard ratio is constant over time.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "immortal time bias": [
+   "Immortal time bias",
+   "Bias from counting follow-up time during which the event could not occur.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "competing risks": [
+   "Competing risks",
+   "Other events that prevent the event of interest from occurring.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "progression-free survival": [
+   "Progression-free survival",
+   "Time to progression or death; a common cancer trial surrogate.",
+   "Oncology › Trial endpoints"
+  ],
+  "overall survival": [
+   "Overall survival",
+   "Time from randomisation to death from any cause.",
+   "Oncology › Trial endpoints"
+  ],
+  "surrogate endpoint": [
+   "Surrogate endpoint",
+   "Marker used in place of a patient-important outcome.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "number at risk": [
+   "Number at risk",
+   "Patients still under observation at a given time point.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "number needed to treat": [
+   "Number needed to treat",
+   "Patients to treat for one extra good outcome; 1 divided by the absolute benefit.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "Kaplan-Meier",
+  "KM curve",
+  "survival curve",
+  "hazard ratio",
+  "HR",
+  "log-rank",
+  "Cox regression",
+  "time-to-event",
+  "censoring",
+  "PFS",
+  "OS"
+ ]
+}

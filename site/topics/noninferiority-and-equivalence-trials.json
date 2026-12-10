@@ -1,0 +1,1332 @@
+{
+ "title": "Noninferiority and equivalence trials",
+ "aliases": [
+  "NI trial",
+  "non-inferiority",
+  "noninferiority margin",
+  "equivalence margin",
+  "TOST",
+  "bioequivalence",
+  "delta",
+  "biocreep"
+ ],
+ "category": [
+  "Pharmacy",
+  "Drug information and literature evaluation"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A [[noninferiority trial|noninferiority trial]] asks whether a new treatment is not worse than an active comparator by more than a stated amount, the margin. It is used when the new drug is not expected to work better but offers safety, cost, convenience or access {1, 5}."
+    },
+    {
+     "p": "An [[equivalence trial|equivalence trial]] asks whether two treatments differ by no more than the margin in either direction. Bioequivalence studies of generics are the best-known example {9}."
+    },
+    {
+     "p": "The result is read from the [[confidence interval|confidence interval]] against the margin, not from a p-value for difference. A non-significant difference in a superiority trial does not show noninferiority {2, 3}."
+    },
+    {
+     "p": "The pharmacist checks the margin and its justification, the confidence limit, the analysis populations and the comparator before accepting a claim. A weak margin or a sloppy trial makes anything look noninferior {1, 4, 13}. Sibling pages: [[evaluating randomized controlled trials|rct]] and [[type I and type II errors and statistical power|power]]."
+    },
+    {
+     "mindmap": {
+      "root": "Noninferiority and equivalence",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Noninferiority vs equivalence",
+         "One- and two-sided tests"
+        ]
+       },
+       {
+        "t": "Hypotheses",
+        "s": "hypotheses",
+        "c": [
+         "Null and alternative",
+         "Superiority tests after NI"
+        ]
+       },
+       {
+        "t": "Margin",
+        "s": "margin",
+        "c": [
+         "M1 and M2",
+         "Constancy, assay sensitivity"
+        ]
+       },
+       {
+        "t": "Analysis",
+        "s": "analysis",
+        "c": [
+         "CI against margin",
+         "ITT and per protocol"
+        ]
+       },
+       {
+        "t": "Sample size",
+        "s": "sample",
+        "c": [
+         "Smaller margin, larger trial",
+         "Worked HbA1c example"
+        ]
+       },
+       {
+        "t": "Bioequivalence",
+        "s": "equivalence",
+        "c": [
+         "TOST and 90% CI",
+         "80 to 125%"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Biocreep",
+         "Wide margins"
+        ]
+       },
+       {
+        "t": "Practice",
+        "s": "application",
+        "c": [
+         "Checklist",
+         "Formulary use"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "RE-LY, ARISTOTLE",
+         "CONSORT extension"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and when to use each design",
+   "blocks": [
+    {
+     "ul": [
+      "**Superiority trial:** tests whether the new treatment is better than the control",
+      "**Noninferiority trial:** tests whether the new treatment is not worse than the active control by more than the margin {1, 5}",
+      "**Equivalence trial:** tests whether the difference lies within the margin on both sides {2, 9}",
+      "**Margin (delta):** the largest loss of effect that would still be clinically acceptable",
+      "**Active control:** a comparator with proven benefit over placebo; noninferiority without it has no meaning {1, 4}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Why noninferiority trials exist"
+    },
+    {
+     "ul": [
+      "Placebo is unethical when an effective treatment exists",
+      "Many new drugs aim for safety, convenience or cost, not higher efficacy",
+      "A superiority trial would be too large or impossible if the benefit is small",
+      "Regulators accept the design for new antibiotics, anticoagulants, biosimilars and device studies {1}"
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Which design fits the question?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "New treatment versus active standard",
+        "items": [
+         "State the clinical question"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Expected to work better?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Superiority trial",
+        "items": [
+         "Two-sided test",
+         "Choose a clinically important difference"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Advantage in safety, cost or convenience?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Noninferiority trial",
+        "items": [
+         "Pick margin from active-control effect",
+         "Powered on the upper CI limit"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Same exposure expected (generic, biosimilar)?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Equivalence or bioequivalence",
+        "items": [
+         "Two-sided margin",
+         "90% CI for ratio in 80 to 125%"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "stop",
+        "t": "Reconsider the trial",
+        "items": [
+         "No clear question"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       5,
+       9
+      ]
+     }
+    },
+    {
+     "table": {
+      "title": "Design comparison",
+      "cols": [
+       "Superiority",
+       "Noninferiority",
+       "Equivalence"
+      ],
+      "rows": [
+       {
+        "label": "Question",
+        "cells": [
+         "New better than control?",
+         "New not worse than control by more than delta?",
+         "New within plus or minus delta of control?"
+        ]
+       },
+       {
+        "label": "Test",
+        "cells": [
+         "Two-sided",
+         "One-sided (alpha 0.025 for 95% CI)",
+         "Two one-sided tests (90% CI)"
+        ]
+       },
+       {
+        "label": "Conclusion drawn from",
+        "cells": [
+         "Whether CI excludes no difference",
+         "Whether the confidence limit on the worse side stays inside the margin",
+         "Whether the whole CI lies inside the margin"
+        ]
+       },
+       {
+        "label": "Typical use",
+        "cells": [
+         "Efficacy of a new drug",
+         "New drug with other advantages",
+         "Generics, biosimilars, formulations"
+        ]
+       }
+      ],
+      "label": "Feature",
+      "cite": [
+       1,
+       2,
+       9
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Not significantly different is not the same as equivalent. A small trial can fail to show a difference simply because it is too small."
+     }
+    }
+   ]
+  },
+  {
+   "id": "hypotheses",
+   "title": "Hypotheses and testing",
+   "blocks": [
+    {
+     "ul": [
+      "**Noninferiority null hypothesis:** the new treatment is worse than control by at least the margin",
+      "**Noninferiority alternative:** the new treatment is worse by less than the margin, or better",
+      "**Rejecting the null** shows noninferiority; failing to reject means noninferiority is not shown (not that the drug is inferior)",
+      "**CI shortcut:** for an outcome where lower is better, noninferiority is shown if the upper limit of the two-sided 95% CI for new minus control is below the margin {5}",
+      "**One-sided alpha:** 0.025 matches a two-sided 95% CI {1}"
+     ],
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "h": "Superiority after noninferiority"
+    },
+    {
+     "ul": [
+      "If the upper limit is also below zero, the new drug is superior as well",
+      "No multiplicity penalty applies because the hypotheses are tested in a fixed order (closed testing) {1, 5}",
+      "The reverse order is not valid: a failed superiority trial cannot be rescued by a margin chosen afterwards {1}"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Equivalence testing"
+    },
+    {
+     "ul": [
+      "**Two one-sided tests (TOST):** test that the difference is above minus delta and below plus delta {9}",
+      "**CI equivalent:** the 90% CI (not 95%) must lie inside minus delta to plus delta when each test uses alpha 0.05",
+      "**Interpretation:** both tests must be significant"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "margin",
+   "title": "Choosing the margin",
+   "blocks": [
+    {
+     "ul": [
+      "**M1:** the whole effect of the active control over placebo, taken from historical trials (often the conservative end of its CI) {1, 4, 5}",
+      "**M2:** the margin actually used, a fraction of M1 that preserves a clinically meaningful part of the control effect {1, 5}",
+      "**Clinical judgement** also limits M2: an absolute increase in deaths of a few percent may be unacceptable even if it keeps half of M1",
+      "**Constancy assumption:** the control effect in the new trial matches the historical effect {4}",
+      "**Assay sensitivity:** the trial must be able to detect a difference if one exists {1, 13}"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "**Placebo-controlled history needed:** if the control effect is uncertain or small, noninferiority cannot be interpreted {4}",
+      "**Relative or absolute margin:** relative margins (hazard ratio) are used for time-to-event outcomes; absolute margins for response rates or mean differences",
+      "**Report the rationale:** CONSORT asks for the margin and how it was chosen {2}"
+     ],
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "h": "Worked examples of margins"
+    },
+    {
+     "table": {
+      "title": "Margins by outcome type",
+      "cols": [
+       "Example margin",
+       "How read"
+      ],
+      "rows": [
+       {
+        "label": "Mean difference",
+        "cells": [
+         "HbA1c: new minus control; margin 0.3 percentage points",
+         "Upper CI limit must be below 0.3"
+        ]
+       },
+       {
+        "label": "Risk difference",
+        "cells": [
+         "Cure rate in infection: new minus control; margin minus 10 percentage points",
+         "Lower CI limit must be above minus 10"
+        ]
+       },
+       {
+        "label": "Hazard ratio",
+        "cells": [
+         "Stroke or embolism; margin hazard ratio 1.38 (illustrative)",
+         "Upper CI limit must be below 1.38"
+        ]
+       }
+      ],
+      "label": "Outcome",
+      "cite": [
+       1,
+       5
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Always find the margin in the methods before reading the results. A result that looks close can still fail a tight margin, and a very wide margin can make a poor drug look fine."
+     }
+    }
+   ]
+  },
+  {
+   "id": "analysis",
+   "title": "Analysis and interpretation",
+   "blocks": [
+    {
+     "h": "Reading the confidence interval against the margin"
+    },
+    {
+     "table": {
+      "title": "Common patterns (new minus control, lower is better, margin 0.3)",
+      "cols": [
+       "95% CI and conclusion"
+      ],
+      "rows": [
+       {
+        "label": "Example A",
+        "cells": [
+         "-0.20 to 0.15: noninferior and superior (upper limit below 0)"
+        ]
+       },
+       {
+        "label": "Example B",
+        "cells": [
+         "-0.05 to 0.25: noninferior, superiority not shown (upper limit below 0.3 but above 0)"
+        ]
+       },
+       {
+        "label": "Example C",
+        "cells": [
+         "-0.10 to 0.35: noninferiority not shown (upper limit above margin); inconclusive"
+        ]
+       },
+       {
+        "label": "Example D",
+        "cells": [
+         "0.35 to 0.60: inferior (whole CI beyond the margin)"
+        ]
+       }
+      ],
+      "label": "Example",
+      "cite": [
+       5
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Reading a noninferiority result",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Claim of noninferiority",
+        "items": [
+         "Find the margin and its rationale"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Margin justified (M1, M2)?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Treat claim with caution",
+        "items": [
+         "Margin unexplained or too wide"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Upper CI limit below margin?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Noninferiority not shown",
+        "items": [
+         "Inconclusive, not proof of inferiority"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "ITT and per protocol agree?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Doubt the result",
+        "items": [
+         "Poor adherence or crossover can bias to NI"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Upper limit below zero?"
+       },
+       {
+        "id": "i",
+        "r": 5,
+        "c": 3,
+        "k": "dx",
+        "t": "Superior as well",
+        "items": [
+         "Closed testing, no penalty"
+        ]
+       },
+       {
+        "id": "j",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Noninferior",
+        "items": [
+         "Check the harms and cost"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ],
+       [
+        "h",
+        "i",
+        "Yes"
+       ],
+       [
+        "h",
+        "j",
+        "No"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       5,
+       13
+      ]
+     }
+    },
+    {
+     "h": "Analysis populations {2}"
+    },
+    {
+     "ul": [
+      "**Intention to treat (ITT):** keeps the benefits of randomisation but dilutes differences, which favours finding noninferiority",
+      "**Per protocol (PP):** analyses adherent patients; can be biased by who drops out",
+      "**Both analyses** should support noninferiority; CONSORT asks authors to report both {2, 5}",
+      "**Modified ITT** needs a clear definition"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A noninferiority trial of a new oral drug compared with standard therapy for hospital pneumonia uses a margin of 10 percentage points for clinical cure (new minus control). The 95% confidence interval for the difference is minus 6 to plus 4. What is the correct conclusion?",
+      "options": [
+       "The new drug is superior",
+       "The new drug is noninferior",
+       "Noninferiority is not shown",
+       "The new drug is inferior",
+       "No conclusion is possible without a p-value"
+      ],
+      "a": 1,
+      "why": "For a higher-is-better outcome, the lower confidence limit (minus 6) is above the margin of minus 10, so noninferiority is shown. The interval includes zero, so superiority is not shown. The CI against the margin, not a p-value for difference, decides.",
+      "cite": [
+       2,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sample",
+   "title": "Sample size",
+   "blocks": [
+    {
+     "ul": [
+      "**Formula (continuous outcome, one-sided alpha 0.025, true difference zero):** n per group = 2 x SD squared x (Z alpha + Z beta) squared / margin squared {13}",
+      "**Z values:** Z alpha 1.96; Z beta 0.84 for 80% power, 1.28 for 90% power",
+      "**Halving the margin quadruples the sample**",
+      "**Event-driven trials** (hazard ratio) are planned by the number of events needed instead of patients"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Worked example: HbA1c"
+    },
+    {
+     "table": {
+      "title": "Sample size per group for an HbA1c trial with SD 1.0 (alpha 0.025 one-sided, 80% power)",
+      "cols": [
+       "Calculation",
+       "Patients per group"
+      ],
+      "rows": [
+       {
+        "label": "0.4",
+        "cells": [
+         "2 x 1 x 7.84 / 0.16",
+         "98"
+        ]
+       },
+       {
+        "label": "0.3",
+        "cells": [
+         "2 x 1 x 7.84 / 0.09",
+         "175"
+        ]
+       },
+       {
+        "label": "0.2",
+        "cells": [
+         "2 x 1 x 7.84 / 0.04",
+         "392"
+        ]
+       }
+      ],
+      "label": "Margin (percentage points)",
+      "cite": [
+       13
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Power for 90%:** with margin 0.3, 2 x 10.50 / 0.09 gives about 234 per group",
+      "**Dropouts:** add patients for loss to follow-up; both arms"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A noninferiority trial is redesigned with the margin halved but everything else unchanged (same SD, alpha and power). What happens to the required sample size per group?",
+      "options": [
+       "It halves",
+       "It is unchanged",
+       "It roughly doubles",
+       "It roughly quadruples",
+       "It falls to one quarter"
+      ],
+      "a": 3,
+      "why": "Sample size varies with the inverse of the margin squared. Halving the margin therefore multiplies the sample size by four.",
+      "cite": [
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "equivalence",
+   "title": "Equivalence and bioequivalence",
+   "blocks": [
+    {
+     "ul": [
+      "**Bioequivalence:** same rate and extent of absorption of the active ingredient",
+      "**Measures:** AUC and Cmax, analysed after log transformation",
+      "**Criterion:** the 90% CI of the geometric mean ratio (test/reference) lies within 80.00% to 125.00% {9}",
+      "**Why 90% CI:** it corresponds to two one-sided tests at 5% each {9}",
+      "**Design:** usually a crossover study in healthy volunteers",
+      "**Narrow therapeutic index drugs:** tighter limits apply per regulator; check the current regulatory guidance"
+     ],
+     "lv": [
+      "s1",
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "h": "Why the limits are symmetric on the log scale"
+    },
+    {
+     "ul": [
+      "Ratios are multiplicative, so the limits are 0.80 and 1.25 (the reciprocal)",
+      "A 20% lower exposure and 25% higher exposure are equal on the log scale"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A generic tablet and the reference product are compared in a crossover bioequivalence study. The 90% confidence interval for the geometric mean ratio of AUC is 0.86 to 1.18 and for Cmax is 0.78 to 1.10. What is the conclusion?",
+      "options": [
+       "Bioequivalent for both",
+       "Not bioequivalent because the Cmax lower limit is below 0.80",
+       "Bioequivalent because the point estimates are near 1",
+       "Not bioequivalent because AUC is outside limits",
+       "Bioequivalence cannot be judged without the 95% CI"
+      ],
+      "a": 1,
+      "why": "The 90% CI must lie within 0.80 to 1.25 for both AUC and Cmax. The Cmax interval starts at 0.78, so equivalence is not shown for Cmax even though AUC passes.",
+      "cite": [
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls and biases",
+   "blocks": [
+    {
+     "ul": [
+      "**Wide or unexplained margin:** almost any drug passes {1, 5}",
+      "**Biocreep:** each noninferior drug is slightly worse; a chain of trials against the previous new drug erodes efficacy {1}",
+      "**Placebo creep:** the comparator itself may have lost effect through repeated noninferiority steps",
+      "**Sloppy conduct:** poor adherence, crossover or misclassification bias toward no difference {2, 13}",
+      "**ITT only:** may favour noninferiority; PP only may be biased",
+      "**Subjective or soft endpoints:** easier to blur differences",
+      "**Post-hoc margin or switching claims:** not acceptable {1, 2}",
+      "**Underpowered 'no difference':** a failed superiority trial is not evidence of equivalence",
+      "**Safety trade-off:** noninferior efficacy does not make a drug better overall if adverse effects are worse"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "In a shortage, a noninferiority trial in a different population or with a different dose does not license a substitution. Check the trial population and dose first."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Ask what you would lose if the true effect were at the upper limit of the confidence interval. If that loss is unacceptable, the trial does not support switching."
+     }
+    },
+    {
+     "ul": [
+      "**Hospital P&T and shortages:** when a drug is short, check whether an alternative has noninferiority evidence for the same outcome and population"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "application",
+   "title": "Practical application for pharmacists",
+   "blocks": [
+    {
+     "h": "Checklist for a noninferiority claim"
+    },
+    {
+     "ul": [
+      "Is the active control an established standard?",
+      "Is the margin stated, justified and clinically acceptable?",
+      "Does the CI limit stay inside the margin?",
+      "Do ITT and PP agree?",
+      "Is the control dose and use optimal in the trial?",
+      "Are the population and setting like my patients?",
+      "What are the harms, cost and convenience?",
+      "Was a superiority claim made after, not before, noninferiority?"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Examples from drug therapy"
+    },
+    {
+     "table": {
+      "title": "Noninferiority results in common drug classes",
+      "cols": [
+       "Design",
+       "Take-home"
+      ],
+      "rows": [
+       {
+        "label": "RE-LY (dabigatran vs warfarin)",
+        "cells": [
+         "Noninferiority margin; two doses tested",
+         "110 mg noninferior; 150 mg superior for stroke or embolism {10}"
+        ]
+       },
+       {
+        "label": "ROCKET AF (rivaroxaban vs warfarin)",
+        "cells": [
+         "Noninferiority",
+         "Per protocol noninferior; ITT superiority not shown {14}"
+        ]
+       },
+       {
+        "label": "ARISTOTLE (apixaban vs warfarin)",
+        "cells": [
+         "Noninferiority with hierarchical superiority",
+         "Noninferior and superior for stroke or embolism {11}"
+        ]
+       },
+       {
+        "label": "CAROLINA (linagliptin vs glimepiride)",
+        "cells": [
+         "Cardiovascular safety noninferiority",
+         "Noninferior for the primary composite {12}"
+        ]
+       }
+      ],
+      "label": "Trial",
+      "cite": [
+       10,
+       11,
+       12,
+       14
+      ]
+     },
+     "lv": [
+      "ck",
+      "res",
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A reviewer notes that a published trial of a new antibiotic reports that cure rates 'did not differ significantly' from the comparator (p = 0.30), with wide confidence intervals and no noninferiority margin. What is the best interpretation?",
+      "options": [
+       "The new antibiotic is equivalent",
+       "The trial shows noninferiority",
+       "Neither noninferiority nor equivalence can be concluded",
+       "The new antibiotic is inferior",
+       "The trial proves safety"
+      ],
+      "a": 2,
+      "why": "A non-significant difference in a superiority trial does not demonstrate noninferiority or equivalence. Without a prespecified margin and a CI inside it, the trial is simply inconclusive.",
+      "cite": [
+       1,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key trials, guideline recommendations and controversies",
+   "blocks": [
+    {
+     "h": "Key sources"
+    },
+    {
+     "ul": [
+      "**RE-LY, ROCKET AF, ARISTOTLE:** large noninferiority trials of anticoagulants that changed practice {10, 11, 14}",
+      "**CAROLINA:** cardiovascular-safety noninferiority comparison in type 2 diabetes {12}",
+      "**FDA and CONSORT guidance:** report the margin, both analysis sets and the CI {2}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Reporting recommendations"
+    },
+    {
+     "table": {
+      "title": "Reporting recommendations",
+      "cols": [
+       "Recommendation",
+       "Source"
+      ],
+      "rows": [
+       {
+        "label": "Hypothesis and margin",
+        "cells": [
+         "State the noninferiority or equivalence hypothesis and the margin with its justification",
+         "CONSORT extension {2}"
+        ]
+       },
+       {
+        "label": "Analysis sets",
+        "cells": [
+         "Report ITT and per-protocol analyses",
+         "CONSORT extension {2}"
+        ]
+       },
+       {
+        "label": "Confidence interval",
+        "cells": [
+         "Report the CI for the treatment effect and relate it to the margin",
+         "CONSORT extension {2}"
+        ]
+       },
+       {
+        "label": "Margin choice",
+        "cells": [
+         "Preserve a fraction of the active control effect (M2 from M1)",
+         "Regulatory and methods literature {1, 4, 5}"
+        ]
+       }
+      ],
+      "label": "Topic"
+     },
+     "lv": [
+      "cons",
+      "board"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "How much of the control effect must be preserved (50%, 75%)",
+      "Whether reporting systems for noninferiority trials are adequate (many reports omit key items) {8}",
+      "Whether a one-sided 97.5% CI is enough for safety outcomes",
+      "The ethical value of trials of 'me-too' drugs with wide margins"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Noninferiority",
+        "New not worse than control by more than margin"
+       ],
+       [
+        "Equivalence",
+        "Difference within margin in both directions"
+       ],
+       [
+        "Noninferior if",
+        "Upper CI limit (new minus control, lower better) below the margin"
+       ],
+       [
+        "Superior as well if",
+        "Upper limit below zero"
+       ],
+       [
+        "Equivalence test",
+        "Two one-sided tests; 90% CI inside the margin"
+       ],
+       [
+        "Bioequivalence limits",
+        "90% CI of geometric mean ratio 80.00 to 125.00%"
+       ],
+       [
+        "ITT in noninferiority",
+        "Dilutes differences; also report per protocol"
+       ],
+       [
+        "Margin rule",
+        "M2 is a fraction of M1 (effect of control over placebo)"
+       ],
+       [
+        "Sample size",
+        "Inversely proportional to margin squared"
+       ],
+       [
+        "Biocreep",
+        "Chain of slightly worse drugs"
+       ],
+       [
+        "Non-significant superiority test",
+        "Does not show equivalence"
+       ],
+       [
+        "Report",
+        "Margin, rationale, CI, ITT and PP (CONSORT extension)"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       5,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Noninferiority is judged by the CI against the margin {5}",
+      "Failing to show a difference does not show equivalence {3}",
+      "Bioequivalence needs the 90% CI within 80 to 125% {9}",
+      "ITT can bias toward noninferiority; report PP too {2}",
+      "Halving the margin needs four times the sample {13}",
+      "Superiority can be tested after noninferiority without alpha adjustment {1}",
+      "RE-LY: dabigatran 110 mg noninferior, 150 mg superior to warfarin {10}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "On a licensing question that shows a CI and a margin, draw both on a number line. Noninferiority needs the confidence limit on the worse side to stay inside the margin."
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Mauri L, D'Agostino RB. Challenges in the design and interpretation of noninferiority trials. *N Engl J Med*. 2017;377:1357–1367.",
+   "doi": "10.1056/NEJMra1510063",
+   "title": "Noninferiority challenges",
+   "source": "NEJM · 2017"
+  },
+  {
+   "text": "Piaggio G, et al. Reporting of noninferiority and equivalence randomized trials: extension of the CONSORT 2010 statement. *JAMA*. 2012;308:2594–2604.",
+   "doi": "10.1001/jama.2012.87802",
+   "title": "CONSORT NI extension",
+   "source": "JAMA · 2012"
+  },
+  {
+   "text": "Schumi J, Wittes JT. Through the looking glass: understanding non-inferiority. *Trials*. 2011;12:106.",
+   "doi": "10.1186/1745-6215-12-106",
+   "title": "Understanding non-inferiority",
+   "source": "Trials · 2011"
+  },
+  {
+   "text": "Fleming TR. Current issues in non-inferiority trials. *Stat Med*. 2008;27:317–332.",
+   "doi": "10.1002/sim.2855",
+   "title": "Issues in NI trials",
+   "source": "Stat Med · 2008"
+  },
+  {
+   "text": "Kaul S, Diamond GA. Good enough: a primer on the analysis and interpretation of noninferiority trials. *Ann Intern Med*. 2006;145:62–69.",
+   "doi": "10.7326/0003-4819-145-1-200607040-00011",
+   "title": "Primer on noninferiority",
+   "source": "Ann Intern Med · 2006"
+  },
+  {
+   "text": "Head SJ, et al. Non-inferiority study design: lessons to be learned from cardiovascular trials. *Eur Heart J*. 2012;33:1318–1324.",
+   "doi": "10.1093/eurheartj/ehs099",
+   "title": "NI lessons from cardiology",
+   "source": "Eur Heart J · 2012"
+  },
+  {
+   "text": "Hahn S. Understanding noninferiority trials. *Korean J Pediatr*. 2012;55:403–407.",
+   "doi": "10.3345/kjp.2012.55.11.403",
+   "title": "Understanding NI trials",
+   "source": "Korean J Pediatr · 2012"
+  },
+  {
+   "text": "Rehal S, et al. Non-inferiority trials: are they inferior? A systematic review of reporting in major medical journals. *BMJ Open*. 2016;6:e012594.",
+   "doi": "10.1136/bmjopen-2016-012594",
+   "title": "Reporting of NI trials",
+   "source": "BMJ Open · 2016"
+  },
+  {
+   "text": "Schuirmann DJ. A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability. *J Pharmacokinet Biopharm*. 1987;15:657–680.",
+   "doi": "10.1007/BF01068419",
+   "title": "TOST for bioequivalence",
+   "source": "J Pharmacokinet Biopharm · 1987"
+  },
+  {
+   "text": "Connolly SJ, et al. Dabigatran versus warfarin in patients with atrial fibrillation (RE-LY). *N Engl J Med*. 2009;361:1139–1151.",
+   "doi": "10.1056/NEJMoa0905561",
+   "title": "RE-LY",
+   "source": "NEJM · 2009"
+  },
+  {
+   "text": "Granger CB, et al. Apixaban versus warfarin in patients with atrial fibrillation (ARISTOTLE). *N Engl J Med*. 2011;365:981–992.",
+   "doi": "10.1056/NEJMoa1107039",
+   "title": "ARISTOTLE",
+   "source": "NEJM · 2011"
+  },
+  {
+   "text": "Rosenstock J, et al. Effect of linagliptin vs glimepiride on major adverse cardiovascular outcomes in patients with type 2 diabetes: the CAROLINA randomized clinical trial. *JAMA*. 2019;322:1155–1166.",
+   "doi": "10.1001/jama.2019.13772",
+   "title": "CAROLINA",
+   "source": "JAMA · 2019"
+  },
+  {
+   "text": "D'Agostino RB, Massaro JM, Sullivan LM. Non-inferiority trials: design concepts and issues. *Stat Med*. 2003;22:169–186.",
+   "doi": "10.1002/sim.1425",
+   "title": "NI design concepts",
+   "source": "Stat Med · 2003"
+  },
+  {
+   "text": "Patel MR, et al. Rivaroxaban versus warfarin in nonvalvular atrial fibrillation (ROCKET AF). *N Engl J Med*. 2011;365:883–891.",
+   "doi": "10.1056/NEJMoa1009638",
+   "title": "ROCKET AF",
+   "source": "NEJM · 2011"
+  },
+  {
+   "text": "Schulz KF, et al. CONSORT 2010 statement: updated guidelines for reporting parallel group randomised trials. *BMJ*. 2010;340:c332.",
+   "doi": "10.1136/bmj.c332",
+   "title": "CONSORT 2010",
+   "source": "BMJ · 2010"
+  },
+  {
+   "text": "Sterne JAC, et al. RoB 2: a revised tool for assessing risk of bias in randomised trials. *BMJ*. 2019;366:l4898.",
+   "doi": "10.1136/bmj.l4898",
+   "title": "RoB 2",
+   "source": "BMJ · 2019"
+  }
+ ],
+ "glossary": {
+  "noninferiority trial": [
+   "Noninferiority trial",
+   "Trial showing a new treatment is not worse than an active control by more than a prespecified margin.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "equivalence trial": [
+   "Equivalence trial",
+   "Trial showing two treatments differ by no more than the margin in either direction.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "confidence interval": [
+   "Confidence interval",
+   "Range of values compatible with the data at a stated confidence level.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "rct": [
+   "Evaluating randomized controlled trials",
+   "Pharmacy page on appraising randomized trials.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "power": [
+   "Type I and type II errors and statistical power",
+   "Pharmacy page on error rates and power.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "margin": [
+   "Noninferiority margin",
+   "Largest acceptable loss of effect (delta).",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "m1": [
+   "M1",
+   "Effect of the active control over placebo from historical data.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "m2": [
+   "M2",
+   "Margin used in the trial: a preserved fraction of M1.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "itt": [
+   "Intention to treat",
+   "Analysis of participants as randomised.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "per protocol": [
+   "Per-protocol analysis",
+   "Analysis of participants who followed the protocol.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "tost": [
+   "Two one-sided tests",
+   "Method to test equivalence with two one-sided hypotheses.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "bioequivalence": [
+   "Bioequivalence",
+   "Same rate and extent of drug absorption between test and reference product.",
+   "Pharmacy › Biopharmaceutics and pharmacokinetics"
+  ],
+  "geometric mean ratio": [
+   "Geometric mean ratio",
+   "Ratio of log-transformed means used in bioequivalence.",
+   "Pharmacy › Biopharmaceutics and pharmacokinetics"
+  ],
+  "biocreep": [
+   "Biocreep",
+   "Gradual loss of efficacy across successive noninferiority comparisons.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "assay sensitivity": [
+   "Assay sensitivity",
+   "Ability of a trial to detect a true difference between treatments.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "constancy assumption": [
+   "Constancy assumption",
+   "Assumption that the control effect in the new trial equals its historical effect.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "consort": [
+   "CONSORT",
+   "Reporting guideline for randomised trials, with a noninferiority extension.",
+   "Pharmacy › Drug information and literature evaluation"
+  ],
+  "hazard ratio": [
+   "Hazard ratio",
+   "Ratio of event rates over time between two groups.",
+   "Pharmacy › Drug information and literature evaluation"
+  ]
+ },
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

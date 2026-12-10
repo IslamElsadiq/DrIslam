@@ -1,0 +1,1412 @@
+{
+ "title": "Drug discovery and development pipeline",
+ "category": [
+  "Pharmacy",
+  "Medicinal chemistry"
+ ],
+ "aliases": [
+  "drug development",
+  "drug discovery",
+  "clinical trial phases",
+  "phase 1 2 3",
+  "IND NDA",
+  "FDA approval process",
+  "preclinical"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Drug development moves a molecule from a biological idea to an approved medicine. It runs through discovery, preclinical testing, three phases of human trials, regulatory review and post-marketing surveillance. {1, 10}"
+    },
+    {
+     "p": "Most candidates fail. Lack of efficacy and unmanageable toxicity are the main causes, and only about one in ten drugs that enter phase I reach approval. {5, 7}"
+    },
+    {
+     "p": "Each stage asks one question: does it hit the target (discovery), is it safe enough for humans (preclinical), what does it do in people (phases 1 to 3), and does the benefit outweigh the risk (review and phase 4). {10}"
+    },
+    {
+     "p": "Pharmacists meet the pipeline as investigational drug service staff, trial reviewers, regulators and pharmacovigilance staff, and when they judge new drugs from limited trial data. {10}"
+    },
+    {
+     "mindmap": {
+      "root": "Drug discovery and development pipeline",
+      "nodes": [
+       {
+        "t": "Stages overview",
+        "s": "definitions",
+        "c": [
+         "Discovery to phase 4",
+         "Decision gates"
+        ]
+       },
+       {
+        "t": "Discovery",
+        "s": "discovery",
+        "c": [
+         "Target, hit, lead",
+         "Rule of five"
+        ]
+       },
+       {
+        "t": "Preclinical",
+        "s": "preclinical",
+        "c": [
+         "Safety and ADME studies",
+         "First-in-human dose"
+        ]
+       },
+       {
+        "t": "Clinical phases",
+        "s": "clinical",
+        "c": [
+         "Phase 1, 2, 3, 4",
+         "Endpoints"
+        ]
+       },
+       {
+        "t": "Regulation",
+        "s": "regulatory",
+        "c": [
+         "IND, NDA, BLA",
+         "Expedited programs"
+        ]
+       },
+       {
+        "t": "Attrition and cost",
+        "s": "attrition",
+        "c": [
+         "Why drugs fail",
+         "Economics"
+        ]
+       },
+       {
+        "t": "Pharmacist role",
+        "s": "pharmacist",
+        "c": [
+         "Investigational drug service",
+         "Pharmacovigilance"
+        ]
+       },
+       {
+        "t": "Safety and emergencies",
+        "s": "safety",
+        "c": [
+         "Serious adverse events",
+         "Unblinding"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Stages and decision gates",
+   "blocks": [
+    {
+     "ul": [
+      "**Discovery:** find a target and a molecule that modulates it.",
+      "**Preclinical:** test in vitro and in animals for activity, ADME and toxicity.",
+      "**Phase 1:** first use in humans; safety, tolerability, pharmacokinetics.",
+      "**Phase 2:** early efficacy, dose selection, further safety.",
+      "**Phase 3:** large confirmatory trials for the approval decision.",
+      "**Regulatory review:** the agency weighs benefit against risk.",
+      "**Phase 4 and surveillance:** monitoring after marketing. {10}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Drug development pipeline",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Target and hit identification"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Lead optimization",
+        "items": [
+         "Potency, selectivity, drug-likeness"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Safe and drug-like in animals?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "stop",
+        "t": "Stop or redesign"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "IND, phase 1",
+        "items": [
+         "Safety, PK, dose"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Safe with early signal?"
+       },
+       {
+        "id": "g",
+        "r": 6,
+        "c": 2,
+        "k": "tx",
+        "t": "Phase 2 then phase 3",
+        "items": [
+         "Efficacy and risk confirmed"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 7,
+        "c": 2,
+        "k": "q",
+        "t": "Benefit exceeds risk?"
+       },
+       {
+        "id": "i",
+        "r": 7,
+        "c": 3,
+        "k": "stop",
+        "t": "Not approved"
+       },
+       {
+        "id": "j",
+        "r": 8,
+        "c": 2,
+        "k": "dx",
+        "t": "Approval, then phase 4 and PV"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "e",
+        "Yes"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "g",
+        "h"
+       ],
+       [
+        "h",
+        "i",
+        "No"
+       ],
+       [
+        "h",
+        "j",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       1,
+       10
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "The pipeline is a series of go or no-go gates. A drug that fails a gate is dropped, which is why most molecules never become medicines."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "discovery",
+   "title": "Discovery and lead optimization",
+   "blocks": [
+    {
+     "h": "From target to candidate {1}"
+    },
+    {
+     "ul": [
+      "**Target identification:** genetics, disease biology, omics, or a phenotype that matters.",
+      "**Target validation:** show that changing the target changes disease (knockout, CRISPR, tool compounds).",
+      "**Assay development:** a reliable test, usually in cells or with purified protein.",
+      "**Hit finding:** screen compound libraries, fragments, or virtual libraries.",
+      "**Hit to lead:** confirm activity and remove false positives.",
+      "**Lead optimization:** improve potency, selectivity, solubility, permeability and metabolic stability through structure-activity relationships.",
+      "**Candidate selection:** choose one molecule to enter safety studies."
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Phenotypic or target-based {2}"
+    },
+    {
+     "ul": [
+      "**Target-based:** start from a defined protein; fast and mechanistic.",
+      "**Phenotypic:** start from a disease effect; finds unexpected targets.",
+      "**Retrospective data:** phenotypic screens gave more first-in-class small-molecule drugs than target-based ones in 1999 to 2008. {2}"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "h": "Lipinski rule of five {9}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Limit for good oral absorption"
+      ],
+      "rows": [
+       {
+        "label": "Molecular weight",
+        "cells": [
+         "500 or less"
+        ]
+       },
+       {
+        "label": "Calculated logP",
+        "cells": [
+         "5 or less"
+        ]
+       },
+       {
+        "label": "H-bond donors",
+        "cells": [
+         "5 or less"
+        ]
+       },
+       {
+        "label": "H-bond acceptors",
+        "cells": [
+         "10 or less"
+        ]
+       }
+      ],
+      "label": "Property",
+      "cite": [
+       9
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "ul": [
+      "**Meaning:** a compound that breaks two or more of these is more likely to be poorly absorbed. {9}",
+      "**Limit:** a screening guide; many natural products and biologics are exceptions.",
+      "**Related pages:** drug-likeness and Lipinski rule of five; functional groups and drug properties; stereochemistry."
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Potency alone does not make a drug. A very potent compound with poor solubility or high clearance is a lead that still needs work."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "preclinical",
+   "title": "Preclinical studies and the first human dose",
+   "blocks": [
+    {
+     "h": "What is tested"
+    },
+    {
+     "ul": [
+      "**Pharmacology:** target activity and selectivity in vitro and in vivo.",
+      "**ADME:** absorption, distribution, metabolism and excretion in animals and in human-derived systems.",
+      "**Safety pharmacology:** effects on heart (including hERG and QT), brain and lungs.",
+      "**Toxicology:** repeat-dose studies in animal species under good laboratory practice (GLP).",
+      "**Genotoxicity** and, later, reproductive and carcinogenicity studies.",
+      "**Result:** a no-observed-adverse-effect level (NOAEL) and target organs of toxicity."
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "From animal dose to first human dose {11}"
+    },
+    {
+     "ul": [
+      "**Formula:** HED (mg/kg) = animal dose (mg/kg) × (animal Km ÷ human Km).",
+      "**Km values:** mouse 3, rat 6, rabbit 12, monkey 12, dog 20, human 37.",
+      "**Maximum recommended starting dose (MRSD):** HED of the NOAEL divided by a safety factor, often 10.",
+      "**Biologics and immune agonists:** use the minimal anticipated biological effect level (MABEL) approach. {12}"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Value"
+      ],
+      "rows": [
+       {
+        "label": "Rat NOAEL",
+        "cells": [
+         "50 mg/kg"
+        ]
+       },
+       {
+        "label": "HED = 50 × 6 ÷ 37",
+        "cells": [
+         "8.1 mg/kg"
+        ]
+       },
+       {
+        "label": "Safety factor 10",
+        "cells": [
+         "0.81 mg/kg"
+        ]
+       },
+       {
+        "label": "For a 60 kg adult",
+        "cells": [
+         "about 49 mg"
+        ]
+       }
+      ],
+      "label": "Step",
+      "cite": [
+       11
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Why MABEL exists {12}"
+    },
+    {
+     "ul": [
+      "**Event:** in 2006 healthy volunteers given the anti-CD28 antibody TGN1412 developed severe cytokine release and multiorgan failure.",
+      "**Lesson:** animal NOAEL doses may not predict effects of immune-activating drugs in humans.",
+      "**Changes:** MABEL-based dosing, staggered dosing of volunteers, and tighter first-in-human oversight."
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Always check species scaling by body surface area (Km), not by body weight alone."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical development phases",
+   "blocks": [
+    {
+     "h": "Phases in outline {10}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Participants",
+       "Main questions",
+       "Typical features"
+      ],
+      "rows": [
+       {
+        "label": "Phase 0 (exploratory)",
+        "cells": [
+         "Very few",
+         "Does the drug reach the target at a tiny dose?",
+         "Microdosing; no therapeutic aim"
+        ]
+       },
+       {
+        "label": "Phase 1",
+        "cells": [
+         "Tens; healthy volunteers, patients in oncology",
+         "Safety, tolerability, PK, dose range",
+         "Dose escalation; find the maximum tolerated dose"
+        ]
+       },
+       {
+        "label": "Phase 2",
+        "cells": [
+         "Up to several hundred patients",
+         "Early efficacy, dose and regimen",
+         "Often randomized; surrogate endpoints"
+        ]
+       },
+       {
+        "label": "Phase 3",
+        "cells": [
+         "Hundreds to thousands",
+         "Confirm benefit and measure risk",
+         "Randomized, controlled; pivotal for approval"
+        ]
+       },
+       {
+        "label": "Phase 4",
+        "cells": [
+         "Large populations after approval",
+         "Rare harms, real-world use, new indications",
+         "Registries, studies, surveillance"
+        ]
+       }
+      ],
+      "label": "Phase",
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "Design points"
+    },
+    {
+     "ul": [
+      "**Dose escalation:** a classic 3 + 3 design or a model-based design; stop at dose-limiting toxicity.",
+      "**Randomization and blinding:** reduce bias; the pharmacist often keeps the code.",
+      "**Endpoints:** clinical outcomes are strongest; surrogates are quicker but less certain.",
+      "**Non-inferiority:** used when placebo is unethical; see the non-inferiority trial topic.",
+      "**Ethics:** informed consent, ethics review and a data monitoring committee; Declaration of Helsinki. {13}"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Judging a new drug from trial data",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "New drug trial result"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Randomized with clinical endpoint?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Surrogate or single-arm",
+        "items": [
+         "Ask what confirms benefit"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Population like my patients?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Limited applicability",
+        "items": [
+         "Check subgroups"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Absolute benefit exceeds harms?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "stop",
+        "t": "Do not add to formulary yet"
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Consider use; plan monitoring"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Phase 1 is about safety and pharmacokinetics, not benefit. Do not expect efficacy data from it."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regulatory",
+   "title": "Regulatory path (United States)",
+   "blocks": [
+    {
+     "h": "Main steps {10}"
+    },
+    {
+     "ul": [
+      "**IND (investigational new drug application):** needed to start human trials; the agency has 30 days before the study may begin unless it places a clinical hold.",
+      "**NDA (small molecules) or BLA (biologics):** the full application after phase 3.",
+      "**Review:** filing review, inspections, advisory committee if called, and labeling negotiation.",
+      "**Review goals:** about 10 months for standard review and 6 months for priority review, after filing.",
+      "**Phase 4 and REMS:** postmarketing studies; risk evaluation and mitigation strategies for serious risks."
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "Expedited programs {10}"
+    },
+    {
+     "table": {
+      "cols": [
+       "What it gives",
+       "Typical condition"
+      ],
+      "rows": [
+       {
+        "label": "Fast track",
+        "cells": [
+         "More frequent agency contact; rolling review",
+         "Serious disease, unmet need"
+        ]
+       },
+       {
+        "label": "Breakthrough therapy",
+        "cells": [
+         "Intensive guidance",
+         "Substantial early improvement over existing therapy"
+        ]
+       },
+       {
+        "label": "Priority review",
+        "cells": [
+         "Shorter review goal",
+         "Significant improvement in safety or effectiveness"
+        ]
+       },
+       {
+        "label": "Accelerated approval",
+        "cells": [
+         "Approval on a surrogate endpoint",
+         "Confirmatory trial required"
+        ]
+       }
+      ],
+      "label": "Program",
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Generics, biosimilars, orphans {10}"
+    },
+    {
+     "ul": [
+      "**Generic (ANDA):** shows pharmaceutical equivalence and bioequivalence; no repeat of full efficacy trials.",
+      "**Bioequivalence:** 90% confidence interval of the ratio of AUC and Cmax within 80 to 125%.",
+      "**Biosimilar:** highly similar to the reference biologic, with no clinically meaningful difference.",
+      "**Orphan drug:** disease affecting fewer than 200,000 people in the United States; incentives apply."
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Which regulatory route?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Product ready for filing"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Copy of an approved drug?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "ANDA or biosimilar pathway",
+        "items": [
+         "Bioequivalence or similarity data"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Serious disease, unmet need?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Request expedited program",
+        "items": [
+         "Fast track, breakthrough, priority"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Standard NDA or BLA"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Review, labeling, postmarketing plan"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       10
+      ]
+     },
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Accelerated approval rests on a surrogate endpoint and requires a confirmatory trial. {10}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "attrition",
+   "title": "Attrition, cost and productivity",
+   "blocks": [
+    {
+     "ul": [
+      "**Success rate:** about 1 in 10 drugs entering phase 1 reach approval. {5}",
+      "**Main causes of failure:** lack of efficacy and unmanageable toxicity; poor drug-like properties and commercial reasons matter less. {7}",
+      "**Earlier fix:** adding ADME screening cut failures due to poor pharmacokinetics. {3}",
+      "**Cost:** estimates of the cost per approved drug exceed US$2 billion and are debated, because they include the cost of failures and of capital. {8}",
+      "**Productivity:** rising cost per approval has driven interest in better target validation and biomarkers. {4}",
+      "**Success varies** by therapeutic area, being lowest in oncology. {6}"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Surrogate endpoints:** speed access but may not predict outcomes. {10}",
+      "**Cost estimates:** contested; they depend on assumptions. {8}",
+      "**Animal models:** poor predictors for some diseases; alternatives are gaining ground."
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pharmacist",
+   "title": "The pharmacist and the pipeline",
+   "blocks": [
+    {
+     "h": "Investigational drug service"
+    },
+    {
+     "ul": [
+      "**Receipt and storage:** check shipment, temperature and expiry; log everything.",
+      "**Accountability:** count and reconcile every unit; return or destroy per protocol.",
+      "**Dispensing:** only against a valid order for an enrolled participant.",
+      "**Randomization and blinding:** keep the code secure; prepare matching products.",
+      "**Screening:** check each participant's medicines against protocol exclusions and interactions.",
+      "**Documentation:** keep records ready for audit."
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "After approval"
+    },
+    {
+     "ul": [
+      "**Postmarketing safety:** report suspected adverse reactions to the national system (in the United States, FDA MedWatch).",
+      "**Label and REMS:** apply new restrictions in order verification.",
+      "**New-drug review:** appraise pivotal trials before formulary decisions. {10}"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A new drug has been studied in selected patients for a short time. Plan for older, sicker patients and for rare harms that trials could not detect."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "Investigational drug safety and on-call issues",
+   "blocks": [
+    {
+     "h": "Red flags in a trial participant"
+    },
+    {
+     "ul": [
+      "Anaphylaxis or infusion reaction",
+      "Cytokine release signs (fever, hypotension, hypoxia) after an immune-active drug",
+      "Unexpected organ toxicity",
+      "Pregnancy",
+      "Overdose or dosing error"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Serious adverse event in a trial",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Serious adverse event suspected"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Treat the participant first",
+        "items": [
+         "Stop the study drug if needed"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Need to know the assigned drug?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Emergency unblinding",
+        "items": [
+         "Per protocol; investigator decides"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Notify investigator and sponsor",
+        "items": [
+         "Within the protocol timeline"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Record and report; keep drug supply"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "cite": [
+       12,
+       13
+      ]
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "ul": [
+      "**Pharmacist at 3 am:** know where the protocol, randomization code and emergency contact are kept.",
+      "**Never** break the blind without the process defined in the protocol.",
+      "**Quarantine** the drug lot if a quality problem is suspected.",
+      "**Reporting:** serious events and unexpected suspected reactions have strict reporting timelines; follow the protocol."
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Unblind only when the treatment decision depends on knowing the assignment, and record who, when and why."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Order of the pipeline?",
+        "Discovery, preclinical, phases 1 to 3, review, phase 4 {10}"
+       ],
+       [
+        "Phase 1 aim?",
+        "Safety, tolerability, PK {10}"
+       ],
+       [
+        "Phase 2 aim?",
+        "Early efficacy and dose {10}"
+       ],
+       [
+        "Phase 3 aim?",
+        "Confirm benefit and risk {10}"
+       ],
+       [
+        "Approval rate after phase 1?",
+        "About 1 in 10 {5}"
+       ],
+       [
+        "Main reason for clinical failure?",
+        "Lack of efficacy, then toxicity {7}"
+       ],
+       [
+        "HED formula?",
+        "Animal dose × (animal Km ÷ human Km) {11}"
+       ],
+       [
+        "Km of rat and human?",
+        "6 and 37 {11}"
+       ],
+       [
+        "Rule of five limits?",
+        "MW 500, logP 5, donors 5, acceptors 10 {9}"
+       ],
+       [
+        "IND wait time?",
+        "30 days unless clinical hold {10}"
+       ],
+       [
+        "Accelerated approval needs?",
+        "Surrogate endpoint and confirmatory trial {10}"
+       ],
+       [
+        "Lesson of TGN1412?",
+        "Use MABEL and staggered first-in-human dosing {12}"
+       ]
+      ],
+      "cite": [
+       5,
+       7,
+       9,
+       10,
+       11,
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^Phase 1^^ is safety and PK; ^^phase 3^^ confirms efficacy. {10}",
+      "^^HED^^ uses Km: rat 6, human 37. {11}",
+      "^^MABEL^^ for immune agonists after TGN1412. {12}",
+      "^^Rule of five^^ predicts oral absorption. {9}",
+      "^^Accelerated approval^^: surrogate endpoint; confirmatory trial. {10}",
+      "^^Bioequivalence^^: 90% CI within 80 to 125%.",
+      "^^Investigational pharmacist^^: accountability, blinding, storage, screening."
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A rat NOAEL is 30 mg/kg. Km for rat is 6 and for human 37. Using a safety factor of 10, what is the MRSD for a 70 kg adult?",
+      "options": [
+       "About 3.4 mg",
+       "About 34 mg",
+       "About 340 mg",
+       "About 210 mg",
+       "About 2,100 mg"
+      ],
+      "a": 1,
+      "why": "HED = 30 × 6 ÷ 37 = 4.9 mg/kg; divided by 10 = 0.49 mg/kg; × 70 kg = about 34 mg. {11}",
+      "cite": [
+       11
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A drug for a serious disease is approved on the basis of a surrogate endpoint. Which statement is correct?",
+      "options": [
+       "No further trials are needed",
+       "The sponsor must run confirmatory trials",
+       "The drug cannot be marketed",
+       "It is limited to orphan diseases",
+       "It skips phase 1"
+      ],
+      "a": 1,
+      "why": "Accelerated approval relies on a surrogate reasonably likely to predict benefit and requires postmarketing confirmatory trials. {10}",
+      "cite": [
+       10
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A first-in-human trial will test an immune-activating monoclonal antibody. Which approach to the starting dose is best?",
+      "options": [
+       "Use the animal NOAEL scaled by body weight",
+       "Use a MABEL-based dose with staggered dosing of participants",
+       "Start at the maximum tolerated dose",
+       "Use 10 times the animal dose",
+       "Use a healthy-volunteer placebo only"
+      ],
+      "a": 1,
+      "why": "After TGN1412 caused cytokine storm at a dose far below the animal NOAEL, MABEL-based starting doses and staggered enrolment became standard. {12}",
+      "cite": [
+       12
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A compound has molecular weight 620, logP 6.2, 4 donors and 9 acceptors. What is expected for oral absorption?",
+      "options": [
+       "Good absorption",
+       "Poor absorption likely; two rules broken",
+       "Good only if given IV",
+       "Unaffected by size",
+       "Requires a prodrug"
+      ],
+      "a": 1,
+      "why": "It violates the molecular weight and logP limits; two violations predict poor absorption or permeation. {9}",
+      "cite": [
+       9
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Hughes JP, Rees S, Kalindjian SB, Philpott KL. Principles of early drug discovery. *Br J Pharmacol*. 2011;162(6):1239-1249.",
+   "doi": "10.1111/j.1476-5381.2010.01127.x",
+   "title": "Principles of early drug discovery",
+   "source": "Br J Pharmacol · 2011"
+  },
+  {
+   "text": "Swinney DC, Anthony J. How were new medicines discovered? *Nat Rev Drug Discov*. 2011;10(7):507-519.",
+   "doi": "10.1038/nrd3480",
+   "title": "How were new medicines discovered?",
+   "source": "Nat Rev Drug Discov · 2011"
+  },
+  {
+   "text": "Kola I, Landis J. Can the pharmaceutical industry reduce attrition rates? *Nat Rev Drug Discov*. 2004;3(8):711-715.",
+   "doi": "10.1038/nrd1470",
+   "title": "Reducing attrition rates",
+   "source": "Nat Rev Drug Discov · 2004"
+  },
+  {
+   "text": "Paul SM, Mytelka DS, Dunwiddie CT, et al. How to improve R&D productivity: the pharmaceutical industry's grand challenge. *Nat Rev Drug Discov*. 2010;9(3):203-214.",
+   "doi": "10.1038/nrd3078",
+   "title": "Improving R&D productivity",
+   "source": "Nat Rev Drug Discov · 2010"
+  },
+  {
+   "text": "Hay M, Thomas DW, Craighead JL, Economides C, Rosenthal J. Clinical development success rates for investigational drugs. *Nat Biotechnol*. 2014;32(1):40-51.",
+   "doi": "10.1038/nbt.2786",
+   "title": "Clinical development success rates",
+   "source": "Nat Biotechnol · 2014"
+  },
+  {
+   "text": "Wong CH, Siah KW, Lo AW. Estimation of clinical trial success rates and related parameters. *Biostatistics*. 2019;20(2):273-286.",
+   "doi": "10.1093/biostatistics/kxx069",
+   "title": "Clinical trial success rates",
+   "source": "Biostatistics · 2019"
+  },
+  {
+   "text": "Sun D, Gao W, Hu H, Zhou S. Why 90% of clinical drug development fails and how to improve it? *Acta Pharm Sin B*. 2022;12(7):3049-3062.",
+   "doi": "10.1016/j.apsb.2022.02.002",
+   "title": "Why clinical drug development fails",
+   "source": "Acta Pharm Sin B · 2022"
+  },
+  {
+   "text": "DiMasi JA, Grabowski HG, Hansen RW. Innovation in the pharmaceutical industry: new estimates of R&D costs. *J Health Econ*. 2016;47:20-33.",
+   "doi": "10.1016/j.jhealeco.2016.01.012",
+   "title": "New estimates of R&D costs",
+   "source": "J Health Econ · 2016"
+  },
+  {
+   "text": "Lipinski CA, Lombardo F, Dominy BW, Feeney PJ. Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. *Adv Drug Deliv Rev*. 1997;23(1-3):3-25.",
+   "doi": "10.1016/S0169-409X(96)00423-1",
+   "title": "Rule of five",
+   "source": "Adv Drug Deliv Rev · 1997"
+  },
+  {
+   "text": "Darrow JJ, Avorn J, Kesselheim AS. FDA approval and regulation of pharmaceuticals, 1983-2018. *JAMA*. 2020;323(2):164-176.",
+   "doi": "10.1001/jama.2019.20288",
+   "title": "FDA approval and regulation",
+   "source": "JAMA · 2020"
+  },
+  {
+   "text": "Nair AB, Jacob S. A simple practice guide for dose conversion between animals and human. *J Basic Clin Pharm*. 2016;7(2):27-31.",
+   "doi": "10.4103/0976-0105.177703",
+   "title": "Animal to human dose conversion",
+   "source": "J Basic Clin Pharm · 2016"
+  },
+  {
+   "text": "Suntharalingam G, Perry MR, Ward S, et al. Cytokine storm in a phase 1 trial of the anti-CD28 monoclonal antibody TGN1412. *N Engl J Med*. 2006;355(10):1018-1028.",
+   "doi": "10.1056/NEJMoa063842",
+   "title": "TGN1412 cytokine storm",
+   "source": "N Engl J Med · 2006"
+  },
+  {
+   "text": "World Medical Association. World Medical Association Declaration of Helsinki: ethical principles for medical research involving human subjects. *JAMA*. 2013;310(20):2191-2194.",
+   "doi": "10.1001/jama.2013.281053",
+   "title": "Declaration of Helsinki",
+   "source": "JAMA · 2013"
+  }
+ ],
+ "glossary": {
+  "ind": [
+   "Investigational new drug application",
+   "Application needed to begin human trials of a new drug in the United States.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "nda": [
+   "New drug application",
+   "Application for approval of a new small-molecule drug.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "bla": [
+   "Biologics license application",
+   "Application for approval of a biologic product.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "noael": [
+   "No-observed-adverse-effect level",
+   "Highest dose in animal toxicology studies without adverse effects.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "hed": [
+   "Human equivalent dose",
+   "Animal dose converted to a human dose using body surface area (Km) scaling.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "mrsd": [
+   "Maximum recommended starting dose",
+   "Highest first-in-human dose recommended, from the HED divided by a safety factor.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "mabel": [
+   "Minimal anticipated biological effect level",
+   "Lowest dose expected to have a biological effect; used for immune-active drugs.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "rule of five": [
+   "Lipinski rule of five",
+   "Property limits that predict oral absorption; see the drug-likeness topic.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "hit": [
+   "Hit",
+   "Compound that shows desired activity in a primary screen.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "lead": [
+   "Lead compound",
+   "Optimized hit with promising activity and properties, chosen for further development.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "sar": [
+   "Structure-activity relationship",
+   "How changes in chemical structure change biological activity.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "glp": [
+   "Good laboratory practice",
+   "Quality system for nonclinical safety studies.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "surrogate endpoint": [
+   "Surrogate endpoint",
+   "Marker expected to predict a clinical outcome.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "accelerated approval": [
+   "Accelerated approval",
+   "US pathway approving a drug on a surrogate endpoint with required confirmatory trials.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "bioequivalence": [
+   "Bioequivalence",
+   "Similar rate and extent of absorption of a generic versus its reference drug.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "rems": [
+   "REMS",
+   "Risk evaluation and mitigation strategy for drugs with serious risks.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "ids": [
+   "Investigational drug service",
+   "Pharmacy service that stores, dispenses and accounts for trial drugs.",
+   "Pharmacy › Medicinal chemistry"
+  ]
+ },
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

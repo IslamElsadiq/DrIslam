@@ -1,0 +1,1511 @@
+{
+ "title": "Phase I and phase II drug metabolism",
+ "category": [
+  "Pharmacy",
+  "Pharmacokinetics and TDM"
+ ],
+ "aliases": [
+  "drug metabolism",
+  "biotransformation",
+  "CYP450",
+  "cytochrome P450",
+  "glucuronidation",
+  "conjugation",
+  "first-pass",
+  "induction inhibition"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Drug metabolism turns lipid-soluble drugs into water-soluble products the kidney or bile can remove. Most of it happens in the liver, and some in the gut wall, kidney and lung. {1}"
+    },
+    {
+     "p": "**Phase I** reactions add or expose a reactive group by oxidation, reduction or hydrolysis; the cytochrome P450 (CYP) enzymes do most of this. **Phase II** reactions attach a polar group, such as glucuronic acid, sulfate, glutathione or acetyl, to make the product soluble. {2, 4}"
+    },
+    {
+     "p": "The order is not fixed: a drug can go straight to phase II, and phase I can make an active drug, a prodrug activation or a toxic product. {1, 14}"
+    },
+    {
+     "p": "The pharmacist uses this to predict interactions, genetic differences and organ-disease effects: which enzyme, inhibited or induced, by how much, and what to do about it. {1, 3, 8}"
+    },
+    {
+     "mindmap": {
+      "root": "Phase I and phase II metabolism",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Phase I functionalization",
+         "Phase II conjugation"
+        ]
+       },
+       {
+        "t": "Phase I",
+        "s": "phase1",
+        "c": [
+         "CYP450 and other enzymes",
+         "Active and toxic products"
+        ]
+       },
+       {
+        "t": "Phase II",
+        "s": "phase2",
+        "c": [
+         "UGT, SULT, GST, NAT",
+         "Cofactors"
+        ]
+       },
+       {
+        "t": "Key CYP enzymes",
+        "s": "cyp",
+        "c": [
+         "3A4, 2D6, 2C9, 2C19, 1A2",
+         "Substrates, inhibitors, inducers"
+        ]
+       },
+       {
+        "t": "Regulation",
+        "s": "regulation",
+        "c": [
+         "Induction and inhibition",
+         "Genetics, age, disease"
+        ]
+       },
+       {
+        "t": "Hepatic clearance",
+        "s": "kinetics",
+        "c": [
+         "Extraction ratio",
+         "Well-stirred model"
+        ]
+       },
+       {
+        "t": "Clinical relevance",
+        "s": "clinical",
+        "c": [
+         "Interactions",
+         "Prodrugs, pharmacogenes"
+        ]
+       },
+       {
+        "t": "Toxicity",
+        "s": "acute",
+        "c": [
+         "Acetaminophen and NAPQI",
+         "Acetylcysteine"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and big picture",
+   "blocks": [
+    {
+     "ul": [
+      "**Metabolism (biotransformation):** enzyme-catalyzed chemical change of a drug.",
+      "**Phase I (functionalization):** adds or unmasks a group such as OH, NH2 or COOH.",
+      "**Phase II (conjugation):** links the drug or its phase I product to a polar endogenous molecule.",
+      "**Aim:** more polar, usually less active, easier to excrete.",
+      "**Exceptions:** prodrugs are activated; some metabolites are active or toxic. {1}",
+      "**First-pass metabolism:** gut wall and liver metabolism before the drug reaches the systemic circulation."
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Where a drug goes in the liver",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Drug enters the hepatocyte"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Already polar enough to be excreted?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "Excreted unchanged",
+        "items": [
+         "Kidney or bile"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Has a group to conjugate?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Phase I first",
+        "items": [
+         "CYP oxidation, reduction, hydrolysis"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Phase II conjugation",
+        "items": [
+         "Glucuronide, sulfate, glutathione, acetyl"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Check the metabolite",
+        "items": [
+         "Inactive, active or toxic?"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "dx",
+        "t": "Water-soluble product leaves in bile or urine"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       4
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Phase I makes a handle; phase II hangs a polar weight on it. Phase II can skip phase I when the drug already has a handle, such as lorazepam."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phase1",
+   "title": "Phase I reactions",
+   "blocks": [
+    {
+     "h": "Reactions and enzymes {1, 2, 6}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Enzyme examples",
+       "Drug examples"
+      ],
+      "rows": [
+       {
+        "label": "Oxidation",
+        "cells": [
+         "CYP450 (hepatic, gut); flavin monooxygenases",
+         "Most drugs; see the CYP table"
+        ]
+       },
+       {
+        "label": "Oxidation (non-CYP)",
+        "cells": [
+         "Alcohol and aldehyde dehydrogenase; monoamine oxidase; xanthine oxidase",
+         "Ethanol; serotonin and tyramine; 6-mercaptopurine"
+        ]
+       },
+       {
+        "label": "Reduction",
+        "cells": [
+         "CYP reductases, bacterial gut enzymes",
+         "Warfarin ketone reduction; some azo drugs"
+        ]
+       },
+       {
+        "label": "Hydrolysis",
+        "cells": [
+         "Esterases, amidases, epoxide hydrolase",
+         "Remifentanil, succinylcholine, aspirin, enalapril"
+        ]
+       }
+      ],
+      "label": "Reaction",
+      "cite": [
+       1,
+       2,
+       6
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Why CYP450 dominates {2, 3}"
+    },
+    {
+     "ul": [
+      "**Heme-containing** membrane enzymes in the endoplasmic reticulum.",
+      "**Many isoforms** with wide, overlapping substrate ranges.",
+      "**Highest levels** in liver and small-intestine mucosa.",
+      "**Needs** NADPH and oxygen; one oxygen atom goes onto the drug.",
+      "**Related page:** the cytochrome P450 catalytic cycle topic."
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Active, prodrug and toxic phase I products {1, 14}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Example",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Prodrug activated",
+        "cells": [
+         "Codeine → morphine (CYP2D6)",
+         "No effect in poor metabolizers; toxicity in ultrarapid"
+        ]
+       },
+       {
+        "label": "Prodrug activated",
+        "cells": [
+         "Clopidogrel (CYP2C19, esterases)",
+         "Less effect in poor metabolizers"
+        ]
+       },
+       {
+        "label": "Active metabolite",
+        "cells": [
+         "Diazepam → desmethyldiazepam",
+         "Long action, accumulation in older adults"
+        ]
+       },
+       {
+        "label": "Toxic metabolite",
+        "cells": [
+         "Acetaminophen → NAPQI (CYP2E1, 3A4, 1A2)",
+         "Liver necrosis when glutathione is exhausted"
+        ]
+       },
+       {
+        "label": "Toxic metabolite",
+        "cells": [
+         "Meperidine → normeperidine",
+         "Seizures, especially in renal failure"
+        ]
+       }
+      ],
+      "label": "Type",
+      "cite": [
+       1,
+       14
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phase2",
+   "title": "Phase II reactions",
+   "blocks": [
+    {
+     "h": "Conjugation pathways {4, 5}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Enzyme",
+       "Cofactor",
+       "Examples"
+      ],
+      "rows": [
+       {
+        "label": "Glucuronidation",
+        "cells": [
+         "UDP-glucuronosyltransferase (UGT)",
+         "UDP-glucuronic acid",
+         "Morphine, lorazepam, acetaminophen, bilirubin, SN-38"
+        ]
+       },
+       {
+        "label": "Sulfation",
+        "cells": [
+         "Sulfotransferase (SULT)",
+         "PAPS",
+         "Acetaminophen (high share in children), minoxidil activation"
+        ]
+       },
+       {
+        "label": "Glutathione conjugation",
+        "cells": [
+         "Glutathione S-transferase (GST)",
+         "Glutathione",
+         "NAPQI, ethacrynic acid"
+        ]
+       },
+       {
+        "label": "Acetylation",
+        "cells": [
+         "N-acetyltransferase (NAT2)",
+         "Acetyl-CoA",
+         "Isoniazid, hydralazine, procainamide, sulfonamides"
+        ]
+       },
+       {
+        "label": "Methylation",
+        "cells": [
+         "TPMT, COMT, others",
+         "S-adenosylmethionine",
+         "Azathioprine, mercaptopurine, levodopa, catecholamines"
+        ]
+       },
+       {
+        "label": "Amino acid conjugation",
+        "cells": [
+         "Acyl-CoA N-acyltransferases",
+         "Glycine, glutamine",
+         "Salicylate, benzoate"
+        ]
+       }
+      ],
+      "label": "Pathway",
+      "cite": [
+       4,
+       5
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "**UGT:** in the endoplasmic reticulum; the most important phase II route for drugs. {5}",
+      "**SULT, GST, NAT:** mainly cytosolic. {4}",
+      "**Saturable:** sulfation saturates before glucuronidation at acetaminophen overdose, shifting more drug to NAPQI. {14}",
+      "**Glucuronides** are usually inactive but morphine-6-glucuronide is active and accumulates in kidney failure.",
+      "**Biliary glucuronides** can be cleaved by gut bacteria and reabsorbed (enterohepatic recirculation)."
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Lorazepam, oxazepam and temazepam are cleared mainly by glucuronidation with no active metabolites. They are the usual benzodiazepines when liver disease or age make oxidation unreliable."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cyp",
+   "title": "Key CYP enzymes and drug examples",
+   "blocks": [
+    {
+     "h": "Substrates, inhibitors and inducers {1, 3, 6, 9, 10}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Example substrates",
+       "Example inhibitors",
+       "Example inducers"
+      ],
+      "rows": [
+       {
+        "label": "CYP3A4/5",
+        "cells": [
+         "Simvastatin, tacrolimus, midazolam, many others",
+         "Ketoconazole, itraconazole, clarithromycin, ritonavir, cobicistat, grapefruit (gut)",
+         "Rifampin, carbamazepine, phenytoin, phenobarbital, St John's wort"
+        ]
+       },
+       {
+        "label": "CYP2D6",
+        "cells": [
+         "Codeine, tramadol, tamoxifen, metoprolol",
+         "Fluoxetine, paroxetine, bupropion, quinidine",
+         "None clinically important"
+        ]
+       },
+       {
+        "label": "CYP2C9",
+        "cells": [
+         "S-warfarin, phenytoin, celecoxib, losartan",
+         "Fluconazole, amiodarone, sulfamethoxazole",
+         "Rifampin"
+        ]
+       },
+       {
+        "label": "CYP2C19",
+        "cells": [
+         "Clopidogrel, omeprazole, voriconazole, citalopram",
+         "Omeprazole, fluvoxamine, fluconazole",
+         "Rifampin"
+        ]
+       },
+       {
+        "label": "CYP1A2",
+        "cells": [
+         "Caffeine, theophylline, clozapine, tizanidine",
+         "Ciprofloxacin, fluvoxamine",
+         "Tobacco smoke, charbroiled food"
+        ]
+       },
+       {
+        "label": "CYP2E1",
+        "cells": [
+         "Ethanol, acetaminophen, isoniazid",
+         "Disulfiram",
+         "Chronic ethanol, isoniazid"
+        ]
+       },
+       {
+        "label": "CYP2B6",
+        "cells": [
+         "Efavirenz, methadone, bupropion",
+         "Ticlopidine, clopidogrel",
+         "Rifampin, efavirenz"
+        ]
+       }
+      ],
+      "label": "Enzyme",
+      "cite": [
+       1,
+       3,
+       6,
+       9,
+       10
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Rule of thumb:** CYP3A4 handles a very large share of oral drugs, so it carries the most interactions. {3}",
+      "**Strong inhibitors** can raise exposure several-fold; strong inducers can cut it sharply. {8, 9}",
+      "**Check** a current interaction database and the label for the exact drug pair."
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Inducers: **PC-RBS** (Phenytoin, Carbamazepine, Rifampin, Barbiturates, St John's wort). Cut the level of whatever the enzyme clears."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regulation",
+   "title": "Regulation and variability",
+   "blocks": [
+    {
+     "h": "Induction and inhibition {8, 9}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Inhibition",
+       "Induction"
+      ],
+      "rows": [
+       {
+        "label": "Mechanism",
+        "cells": [
+         "Competition or irreversible binding of the enzyme",
+         "More enzyme made through nuclear receptors (PXR, CAR, AhR)"
+        ]
+       },
+       {
+        "label": "Onset",
+        "cells": [
+         "Hours to days; fast with a short-half-life inhibitor",
+         "Days to about 2 weeks"
+        ]
+       },
+       {
+        "label": "Offset",
+        "cells": [
+         "Follows the inhibitor half-life",
+         "Slow decline over days to weeks"
+        ]
+       },
+       {
+        "label": "Effect on substrate",
+        "cells": [
+         "Level up; toxicity",
+         "Level down; failure"
+        ]
+       },
+       {
+        "label": "Effect on prodrug",
+        "cells": [
+         "Less activation",
+         "More activation"
+        ]
+       }
+      ],
+      "label": "Feature",
+      "cite": [
+       8,
+       9
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Mechanism-based inhibitors:** clarithromycin, erythromycin, diltiazem, verapamil inactivate CYP3A4 until new enzyme is made.",
+      "**Grapefruit:** inhibits gut-wall CYP3A4; oral drugs rise, intravenous drugs are little affected. {10}",
+      "**Rifampin:** induces CYP3A4, 2C9, 2C19 and UGT, lowering many drugs. {9}",
+      "**Stopping an inducer** can cause toxicity as enzyme falls back; check levels."
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Genetics {1, 7}"
+    },
+    {
+     "ul": [
+      "**CYP2D6, CYP2C19, CYP2C9:** poor, intermediate, normal, rapid and ultrarapid metabolizers.",
+      "**UGT1A1 (low-activity allele):** Gilbert syndrome; higher irinotecan toxicity; atazanavir hyperbilirubinemia. {13}",
+      "**TPMT/NUDT15:** thiopurine toxicity in low-activity genotypes. {12}",
+      "**NAT2 slow acetylators:** isoniazid neuropathy and hydralazine lupus-like syndrome. {15}",
+      "**Related pages:** pharmacogenomics fundamentals; CYP2D6 and CYP2C19 pages."
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Age, organ disease, environment"
+    },
+    {
+     "ul": [
+      "**Neonates:** immature UGT and CYP; some enzymes mature over months.",
+      "**Older adults:** less liver mass and blood flow; phase I clearance often falls.",
+      "**Cirrhosis:** oxidation often impaired more than glucuronidation.",
+      "**Smoking:** induces CYP1A2; stopping raises clozapine and theophylline levels.",
+      "**Inflammation and critical illness:** can lower CYP activity."
+     ],
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kinetics",
+   "title": "Hepatic clearance and extraction",
+   "blocks": [
+    {
+     "h": "Well-stirred model {1}"
+    },
+    {
+     "ul": [
+      "**Formula:** CLH = Q × fu × CLint ÷ (Q + fu × CLint).",
+      "**Extraction ratio:** E = CLH ÷ Q.",
+      "**Hepatic bioavailability:** F = 1 − E.",
+      "**Q:** hepatic blood flow, about 90 L/h; **fu:** unbound fraction; **CLint:** intrinsic enzyme capacity."
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Rule",
+       "Examples",
+       "What changes clearance"
+      ],
+      "rows": [
+       {
+        "label": "High extraction (E above about 0.7)",
+        "cells": [
+         "CLH ≈ Q",
+         "Propranolol, lidocaine, verapamil, morphine",
+         "Blood flow; little effect from induction or protein binding"
+        ]
+       },
+       {
+        "label": "Low extraction (E below about 0.3)",
+        "cells": [
+         "CLH ≈ fu × CLint",
+         "Warfarin, phenytoin, theophylline, diazepam",
+         "Enzyme activity and unbound fraction"
+        ]
+       }
+      ],
+      "label": "Class",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Worked examples (Q = 90 L/h)"
+    },
+    {
+     "table": {
+      "cols": [
+       "fu",
+       "CLint (L/h)",
+       "CLH (L/h)",
+       "E",
+       "After tripling CLint (induction)"
+      ],
+      "rows": [
+       {
+        "label": "Low extraction",
+        "cells": [
+         "0.02",
+         "500",
+         "9",
+         "0.10",
+         "22.5 (×2.5)"
+        ]
+       },
+       {
+        "label": "High extraction",
+        "cells": [
+         "1.0",
+         "2000",
+         "86.1",
+         "0.96",
+         "88.7 (×1.03)"
+        ]
+       }
+      ],
+      "label": "Drug type"
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Meaning:** inducers cut the level of low-extraction drugs a lot and high-extraction drugs very little.",
+      "**First pass:** high-extraction oral drugs have low bioavailability and big differences in liver disease.",
+      "**Related pages:** drug clearance; bioavailability and first-pass metabolism."
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical relevance",
+   "blocks": [
+    {
+     "h": "What to do with an interaction {8}"
+    },
+    {
+     "flow": {
+      "title": "Checking a metabolic interaction",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "New drug added to a regimen"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Which enzyme clears the drugs?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Inhibitor or inducer present?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "ok",
+        "t": "Likely no metabolic interaction"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Narrow therapeutic index or prodrug?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Monitor, adjust, check timing",
+        "items": [
+         "Watch for onset of induction"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "warn",
+        "t": "Avoid or choose another drug",
+        "items": [
+         "Strong inhibitor with simvastatin"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "test",
+        "t": "Plan levels and follow-up"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "e",
+        "Yes"
+       ],
+       [
+        "e",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g",
+        "Yes"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ],
+      "cite": [
+       8,
+       9
+      ]
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "Examples a pharmacist acts on"
+    },
+    {
+     "table": {
+      "cols": [
+       "Mechanism",
+       "Action"
+      ],
+      "rows": [
+       {
+        "label": "Warfarin started with rifampin",
+        "cells": [
+         "CYP2C9, 3A4, 1A2 induction",
+         "Higher warfarin dose; INR in 1 to 2 weeks and when rifampin stops {9}"
+        ]
+       },
+       {
+        "label": "Simvastatin with clarithromycin",
+        "cells": [
+         "CYP3A4 inhibition",
+         "Stop or hold the statin; choose another macrolide or statin"
+        ]
+       },
+       {
+        "label": "Codeine in a child",
+        "cells": [
+         "CYP2D6 ultrarapid metabolism",
+         "Avoid codeine in this situation {11}"
+        ]
+       },
+       {
+        "label": "Tamoxifen with paroxetine",
+        "cells": [
+         "CYP2D6 inhibition",
+         "Choose an antidepressant with less 2D6 inhibition"
+        ]
+       },
+       {
+        "label": "Lamotrigine with valproate",
+        "cells": [
+         "UGT inhibition",
+         "Lamotrigine dose reduced"
+        ]
+       },
+       {
+        "label": "Azathioprine with allopurinol",
+        "cells": [
+         "Xanthine oxidase inhibition",
+         "Large dose reduction of the thiopurine; monitor counts"
+        ]
+       },
+       {
+        "label": "Clozapine after smoking stops",
+        "cells": [
+         "CYP1A2 de-induction",
+         "Check level; reduce dose"
+        ]
+       },
+       {
+        "label": "Grapefruit with felodipine",
+        "cells": [
+         "Gut CYP3A4 inhibition",
+         "Avoid grapefruit juice {10}"
+        ]
+       }
+      ],
+      "label": "Situation",
+      "cite": [
+       9,
+       10,
+       11
+      ]
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "Controversies and limits {7, 8}"
+    },
+    {
+     "ul": [
+      "**Predicting interactions:** in vitro enzyme data do not always predict the size of an in vivo interaction. {8}",
+      "**Transporters:** P-glycoprotein and OATP often act with CYP enzymes, so enzyme-only reasoning can miss effects. {3, 8}",
+      "**Genotype-guided prescribing:** strong for some pairs (thiopurines, codeine); evidence is weaker for many others. {7, 11, 12}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At night, the question is rarely \"is there an interaction\" but \"which direction\": inhibitor gives toxicity within days; inducer gives failure over about 1 to 2 weeks."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 58-year-old on stable warfarin (INR 2.4) starts rifampin for latent tuberculosis. What is the most likely effect and best action?",
+      "options": [
+       "INR will rise; reduce warfarin now",
+       "INR will fall over 1 to 2 weeks; plan a higher dose with frequent INR checks",
+       "No effect; rifampin is not a CYP inducer",
+       "INR will rise; give vitamin K",
+       "Stop warfarin permanently"
+      ],
+      "a": 1,
+      "why": "Rifampin induces CYP2C9, 3A4 and 1A2, lowering warfarin effect as new enzyme accumulates over days to about 2 weeks. Check INR often and re-adjust when rifampin stops. {9}",
+      "cite": [
+       9
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient on felodipine drinks a large glass of grapefruit juice every morning. What is the mechanism of the interaction?",
+      "options": [
+       "Induction of hepatic CYP2D6",
+       "Inhibition of intestinal CYP3A4, increasing oral bioavailability",
+       "Inhibition of glucuronidation",
+       "Increased renal secretion",
+       "Chelation in the gut"
+      ],
+      "a": 1,
+      "why": "Furanocoumarins irreversibly inhibit gut-wall CYP3A4, raising levels of oral substrates such as felodipine. {10}",
+      "cite": [
+       10
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 5-year-old is prescribed codeine after tonsillectomy. What does the pharmacist recommend?",
+      "options": [
+       "Give the dose as written",
+       "Avoid codeine; use a non-codeine analgesic",
+       "Double the dose for CYP2D6 induction",
+       "Give with fluoxetine",
+       "Switch to meperidine"
+      ],
+      "a": 1,
+      "why": "Codeine is a CYP2D6 prodrug of morphine; ultrarapid metabolism can cause fatal respiratory depression, so alternatives are advised in children. {11}",
+      "cite": [
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call: acetaminophen toxicity",
+   "blocks": [
+    {
+     "h": "Why metabolism matters {14}"
+    },
+    {
+     "ul": [
+      "**Usual dose:** mostly glucuronidation and sulfation.",
+      "**Overdose:** those pathways saturate; more goes through CYP2E1, 3A4 and 1A2 to NAPQI.",
+      "**NAPQI** is neutralized by glutathione; when glutathione runs out, NAPQI binds hepatocyte proteins and causes necrosis.",
+      "**Higher risk:** fasting, chronic alcohol use, enzyme inducers, malnutrition."
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Acetaminophen overdose",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Acetaminophen ingestion"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Time and amount known, under 24 h?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Unknown time or staggered",
+        "items": [
+         "Start acetylcysteine",
+         "Call poison center"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Level at 4 h or later, plot",
+        "items": [
+         "Treatment nomogram"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Above the treatment line?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Acetylcysteine",
+        "items": [
+         "Per label or poison center"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Stop; no treatment needed"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ]
+      ],
+      "cite": [
+       14
+      ]
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "ul": [
+      "**Acetylcysteine** restores glutathione; best given within 8 hours of ingestion. {14}",
+      "**IV label regimen:** 150 mg/kg over 1 hour, then 50 mg/kg over 4 hours, then 100 mg/kg over 16 hours; follow the poison center. {14}",
+      "**Monitor:** liver enzymes, INR, creatinine, glucose, lactate.",
+      "**Call** the poison center and toxicology early; transplant center for liver failure."
+     ],
+     "lv": [
+      "oncall",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Phase I reactions?",
+        "Oxidation, reduction, hydrolysis {1}"
+       ],
+       [
+        "Phase II reactions?",
+        "Glucuronidation, sulfation, glutathione, acetylation, methylation {4}"
+       ],
+       [
+        "Most important phase I enzyme family?",
+        "CYP450 {2}"
+       ],
+       [
+        "Most important phase II reaction?",
+        "Glucuronidation (UGT) {5}"
+       ],
+       [
+        "Benzodiazepines mainly glucuronidated?",
+        "Lorazepam, oxazepam, temazepam"
+       ],
+       [
+        "Strong CYP3A4 inhibitors?",
+        "Ketoconazole, itraconazole, clarithromycin, ritonavir {3}"
+       ],
+       [
+        "Classic inducers?",
+        "Rifampin, carbamazepine, phenytoin, phenobarbital, St John's wort {9}"
+       ],
+       [
+        "Grapefruit effect?",
+        "Gut CYP3A4 inhibition; raises oral drug levels {10}"
+       ],
+       [
+        "Codeine activation?",
+        "CYP2D6 to morphine {11}"
+       ],
+       [
+        "Acetaminophen toxic metabolite?",
+        "NAPQI; antidote acetylcysteine {14}"
+       ],
+       [
+        "Slow NAT2 acetylators?",
+        "Isoniazid neuropathy; hydralazine lupus {15}"
+       ],
+       [
+        "Which drugs change little with induction?",
+        "High-extraction drugs, flow-limited"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       9,
+       10,
+       11,
+       14,
+       15
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^Phase I^^ functionalizes; ^^phase II^^ conjugates. Phase II can occur without phase I. {1}",
+      "^^Induction^^ takes days; ^^inhibition^^ is fast. {8, 9}",
+      "^^Low-extraction^^ drugs depend on enzyme activity; ^^high-extraction^^ drugs depend on blood flow. {1}",
+      "^^Neonates^^ glucuronidate poorly: gray baby syndrome with chloramphenicol.",
+      "^^TPMT^^ and ^^NUDT15^^ deficiency: thiopurine toxicity; ^^UGT1A1^^: irinotecan toxicity. {12, 13}",
+      "^^CYP2D6^^ prodrugs: codeine, tramadol, tamoxifen. {11}",
+      "^^Acetylcysteine^^ for NAPQI toxicity. {14}"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 62-year-old with Child-Pugh C cirrhosis needs a benzodiazepine for severe agitation. Which has the most predictable clearance?",
+      "options": [
+       "Diazepam",
+       "Chlordiazepoxide",
+       "Lorazepam",
+       "Flurazepam",
+       "Clonazepam"
+      ],
+      "a": 2,
+      "why": "Lorazepam is cleared mainly by glucuronidation with no active metabolites; oxidized benzodiazepines accumulate when CYP activity is reduced. {4, 5}",
+      "cite": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 30-year-old arrives 3 hours after taking 25 g acetaminophen. Which is the main reason liver injury develops?",
+      "options": [
+       "Saturation of glucuronidation leaves more drug to form NAPQI, exhausting glutathione",
+       "Accumulation of morphine-6-glucuronide",
+       "Reduced sulfate production only",
+       "Direct renal toxicity",
+       "Inhibition of CYP2D6"
+      ],
+      "a": 0,
+      "why": "At overdose, conjugation pathways saturate; more NAPQI forms and glutathione is depleted, binding hepatocyte proteins. Acetylcysteine replenishes glutathione. {14}",
+      "cite": [
+       14
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Wilkinson GR. Drug metabolism and variability among patients in drug response. *N Engl J Med*. 2005;352(21):2211-2221.",
+   "doi": "10.1056/NEJMra032424",
+   "title": "Drug metabolism and variability",
+   "source": "N Engl J Med · 2005"
+  },
+  {
+   "text": "Guengerich FP. Cytochrome P450 and chemical toxicology. *Chem Res Toxicol*. 2008;21(1):70-83.",
+   "doi": "10.1021/tx700079z",
+   "title": "Cytochrome P450 and chemical toxicology",
+   "source": "Chem Res Toxicol · 2008"
+  },
+  {
+   "text": "Zanger UM, Schwab M. Cytochrome P450 enzymes in drug metabolism: regulation of gene expression, enzyme activities, and impact of genetic variation. *Pharmacol Ther*. 2013;138(1):103-141.",
+   "doi": "10.1016/j.pharmthera.2012.12.007",
+   "title": "CYP450 in drug metabolism",
+   "source": "Pharmacol Ther · 2013"
+  },
+  {
+   "text": "Jancova P, Anzenbacher P, Anzenbacherova E. Phase II drug metabolizing enzymes. *Biomed Pap Med Fac Univ Palacky Olomouc Czech Repub*. 2010;154(2):103-116.",
+   "doi": "10.5507/bp.2010.017",
+   "title": "Phase II drug metabolizing enzymes",
+   "source": "Biomed Pap · 2010"
+  },
+  {
+   "text": "Rowland A, Miners JO, Mackenzie PI. The UDP-glucuronosyltransferases: their role in drug metabolism and detoxification. *Int J Biochem Cell Biol*. 2013;45(6):1121-1132.",
+   "doi": "10.1016/j.biocel.2013.02.019",
+   "title": "UDP-glucuronosyltransferases",
+   "source": "Int J Biochem Cell Biol · 2013"
+  },
+  {
+   "text": "Rendic S, Guengerich FP. Survey of human oxidoreductases and cytochrome P450 enzymes involved in the metabolism of xenobiotic and natural chemicals. *Chem Res Toxicol*. 2015;28(1):38-42.",
+   "doi": "10.1021/tx500444e",
+   "title": "Human oxidoreductases and CYP survey",
+   "source": "Chem Res Toxicol · 2015"
+  },
+  {
+   "text": "Evans WE, Relling MV. Pharmacogenomics: translating functional genomics into rational therapeutics. *Science*. 1999;286(5439):487-491.",
+   "doi": "10.1126/science.286.5439.487",
+   "title": "Pharmacogenomics",
+   "source": "Science · 1999"
+  },
+  {
+   "text": "Wienkers LC, Heath TG. Predicting in vivo drug interactions from in vitro drug discovery data. *Nat Rev Drug Discov*. 2005;4(10):825-833.",
+   "doi": "10.1038/nrd1851",
+   "title": "Predicting drug interactions",
+   "source": "Nat Rev Drug Discov · 2005"
+  },
+  {
+   "text": "Niemi M, Backman JT, Fromm MF, Neuvonen PJ, Kivistö KT. Pharmacokinetic interactions with rifampicin: clinical relevance. *Clin Pharmacokinet*. 2003;42(9):819-850.",
+   "doi": "10.2165/00003088-200342090-00003",
+   "title": "Interactions with rifampicin",
+   "source": "Clin Pharmacokinet · 2003"
+  },
+  {
+   "text": "Bailey DG, Dresser G, Arnold JMO. Grapefruit-medication interactions: forbidden fruit or avoidable consequences? *CMAJ*. 2013;185(4):309-316.",
+   "doi": "10.1503/cmaj.120951",
+   "title": "Grapefruit-medication interactions",
+   "source": "CMAJ · 2013"
+  },
+  {
+   "text": "Crews KR, Monte AA, Huddart R, et al. Clinical Pharmacogenetics Implementation Consortium guideline for CYP2D6, OPRM1, and COMT genotypes and select opioid therapy. *Clin Pharmacol Ther*. 2021;110(4):888-896.",
+   "doi": "10.1002/cpt.2149",
+   "title": "CPIC CYP2D6 and opioids",
+   "source": "Clin Pharmacol Ther · 2021"
+  },
+  {
+   "text": "Relling MV, Schwab M, Whirl-Carrillo M, et al. Clinical Pharmacogenetics Implementation Consortium guideline for thiopurine dosing based on TPMT and NUDT15 genotypes: 2018 update. *Clin Pharmacol Ther*. 2019;105(5):1095-1105.",
+   "doi": "10.1002/cpt.1304",
+   "title": "CPIC TPMT and NUDT15",
+   "source": "Clin Pharmacol Ther · 2019"
+  },
+  {
+   "text": "Gammal RS, Court MH, Haidar CE, et al. Clinical Pharmacogenetics Implementation Consortium (CPIC) guideline for UGT1A1 and atazanavir prescribing. *Clin Pharmacol Ther*. 2017;102(1):37-44.",
+   "doi": "10.1002/cpt.597",
+   "title": "CPIC UGT1A1 and atazanavir",
+   "source": "Clin Pharmacol Ther · 2016"
+  },
+  {
+   "text": "Heard KJ. Acetylcysteine for acetaminophen poisoning. *N Engl J Med*. 2008;359(3):285-292.",
+   "doi": "10.1056/NEJMct0708278",
+   "title": "Acetylcysteine for acetaminophen poisoning",
+   "source": "N Engl J Med · 2008"
+  },
+  {
+   "text": "McDonagh EM, Boukouvala S, Aklillu E, et al. PharmGKB summary: very important pharmacogene information for N-acetyltransferase 2. *Pharmacogenet Genomics*. 2014;24(8):409-425.",
+   "doi": "10.1097/FPC.0000000000000062",
+   "title": "PharmGKB NAT2 summary",
+   "source": "Pharmacogenet Genomics · 2014"
+  }
+ ],
+ "glossary": {
+  "phase i": [
+   "Phase I metabolism",
+   "Oxidation, reduction or hydrolysis that adds or exposes a functional group.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "phase ii": [
+   "Phase II metabolism",
+   "Conjugation of a drug or metabolite to a polar molecule such as glucuronic acid, sulfate or glutathione.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "cyp450": [
+   "Cytochrome P450",
+   "Family of heme enzymes that oxidize most drugs; see the cytochrome P450 catalytic cycle topic.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "ugt": [
+   "UDP-glucuronosyltransferase",
+   "Enzyme family that attaches glucuronic acid to drugs and bilirubin.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "sult": [
+   "Sulfotransferase",
+   "Cytosolic enzymes that add a sulfate group, using PAPS.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "gst": [
+   "Glutathione S-transferase",
+   "Enzymes that conjugate reactive metabolites with glutathione.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "nat2": [
+   "N-acetyltransferase 2",
+   "Acetylating enzyme with slow and fast genotypes; affects isoniazid and hydralazine.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "tpmt": [
+   "TPMT",
+   "Methylates thiopurines; low activity raises toxicity; see the TPMT and NUDT15 pharmacogenomics topic.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "prodrug": [
+   "Prodrug",
+   "Inactive drug converted to its active form in the body; see the prodrugs topic.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "napqi": [
+   "NAPQI",
+   "Toxic reactive metabolite of acetaminophen, detoxified by glutathione.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "extraction ratio": [
+   "Hepatic extraction ratio",
+   "Fraction of drug removed by the liver on one pass through it.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "first-pass": [
+   "First-pass metabolism",
+   "Metabolism in gut wall and liver before systemic circulation; see the absorption and first-pass topic.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "enzyme induction": [
+   "Enzyme induction",
+   "Increase in enzyme amount that lowers levels of its substrates over days.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "enzyme inhibition": [
+   "Enzyme inhibition",
+   "Reduced enzyme activity that raises levels of its substrates.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "enterohepatic recirculation": [
+   "Enterohepatic recirculation",
+   "Biliary excretion followed by gut reabsorption of the drug or its deconjugated metabolite.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "acetylcysteine": [
+   "Acetylcysteine",
+   "Antidote for acetaminophen overdose; restores glutathione.",
+   "Pharmacy › Critical care and emergency pharmacy"
+  ]
+ },
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

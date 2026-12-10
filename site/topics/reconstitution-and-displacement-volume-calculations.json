@@ -1,0 +1,1008 @@
+{
+ "title": "Reconstitution and displacement volume calculations",
+ "category": [
+  "Pharmacy",
+  "Pharmaceutics"
+ ],
+ "updated": "2026-12-09",
+ "aliases": [
+  "displacement volume",
+  "powder volume",
+  "reconstitution",
+  "DV",
+  "PV",
+  "dry powder reconstitution",
+  "antibiotic reconstitution",
+  "dilution calculation"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A dry powder drug **takes up space** when it dissolves. The final volume is the diluent you add plus the ==displacement volume (powder volume)==. The concentration is the drug amount divided by the final volume, not by the diluent volume. {1, 9}"
+    },
+    {
+     "p": "If you follow the label (\"add X mL to give Y mg/mL\") you do not need the displacement volume. You need it when you want a different concentration, for example a smaller volume for a child. Then: ==displacement = final volume − diluent added==. {1}"
+    },
+    {
+     "p": "Ignoring displacement gives a lower dose than intended, and the error is largest with small diluent volumes. Errors in preparation are common and can be tenfold. {2, 3, 4, 6, 7}"
+    },
+    {
+     "p": "The pharmacist's tools: the label table, the displacement equation, a second independent check, rounding to measurable volumes, and a sense check of the final concentration. {1, 9, 10}"
+    },
+    {
+     "mindmap": {
+      "root": "Reconstitution and displacement",
+      "nodes": [
+       {
+        "t": "Principles",
+        "s": "principles",
+        "c": [
+         "Powder occupies volume",
+         "Final = diluent + displacement"
+        ]
+       },
+       {
+        "t": "Formulas",
+        "s": "formulas",
+        "c": [
+         "Displacement from the label",
+         "Diluent for a target concentration"
+        ]
+       },
+       {
+        "t": "Worked examples",
+        "s": "examples",
+        "c": [
+         "Change concentration",
+         "Pediatric and unit doses"
+        ]
+       },
+       {
+        "t": "Workflow",
+        "s": "workflow",
+        "c": [
+         "Label first",
+         "Calculate only if needed"
+        ]
+       },
+       {
+        "t": "Special cases",
+        "s": "special",
+        "c": [
+         "Oral powders, neonates",
+         "Diluent choice"
+        ]
+       },
+       {
+        "t": "Verification",
+        "s": "verify",
+        "c": [
+         "Second check",
+         "Sense check"
+        ]
+       },
+       {
+        "t": "Urgent cases",
+        "s": "urgent",
+        "c": [
+         "STAT preparation",
+         "Label missing"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Errors are common",
+         "ASHP and ISMP guidance"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "principles",
+   "title": "Principles and definitions",
+   "lv": [
+    "s1"
+   ],
+   "blocks": [
+    {
+     "ul": [
+      "**Reconstitution:** adding a diluent to a dry powder so it dissolves or suspends",
+      "**Diluent:** the liquid added, such as sterile water for injection or 0.9% sodium chloride; use only those on the label",
+      "**Displacement volume (powder volume, PV):** the volume of the powder in solution",
+      "**Final volume:** diluent volume plus displacement volume",
+      "**Concentration:** drug amount divided by final volume",
+      "**Why it matters**",
+      [
+       "A 1 g vial rarely makes exactly 1 mL of volume per mL of diluent",
+       "Powder volume differs between products and manufacturers",
+       "Labels give a diluent volume and often the resulting volume or concentration"
+      ],
+      "**Rules vary by product:** always follow the current label and your local protocol"
+     ]
+    },
+    {
+     "figure": {
+      "svg": "<svg viewBox=\"0 0 560 150\" width=\"560\" role=\"img\" aria-label=\"Diluent plus powder volume equals final volume\"><g font-family=\"sans-serif\" font-size=\"12\" fill=\"currentColor\"><rect x=\"30\" y=\"30\" width=\"70\" height=\"90\" rx=\"6\" fill=\"#ea580c\" fill-opacity=\".2\" stroke=\"#ea580c\" data-tip=\"**Powder:** the dry drug takes up space (displacement volume, DV).\"/><text x=\"65\" y=\"78\" text-anchor=\"middle\">Powder</text><text x=\"65\" y=\"92\" text-anchor=\"middle\">DV</text><text x=\"125\" y=\"78\" font-size=\"20\" text-anchor=\"middle\">+</text><rect x=\"150\" y=\"30\" width=\"110\" height=\"90\" rx=\"6\" fill=\"#2563eb\" fill-opacity=\".15\" stroke=\"#2563eb\" data-tip=\"**Diluent:** the liquid you add (V diluent).\"/><text x=\"205\" y=\"78\" text-anchor=\"middle\">Diluent</text><text x=\"285\" y=\"78\" font-size=\"20\" text-anchor=\"middle\">=</text><rect x=\"310\" y=\"20\" width=\"120\" height=\"100\" rx=\"6\" fill=\"#16a34a\" fill-opacity=\".15\" stroke=\"#16a34a\" data-tip=\"**Final volume:** concentration = drug amount divided by this volume.\"/><text x=\"370\" y=\"72\" text-anchor=\"middle\">Final volume</text><text x=\"370\" y=\"90\" text-anchor=\"middle\">C = amount / V</text></g></svg>",
+      "caption": "Final volume is diluent plus powder volume",
+      "credit": "Original DrKard diagram",
+      "hint": "Hover or tap a block"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Powder is not weightless in volume terms. Put 1 g of drug in 9 mL of liquid and you get more than 9 mL of solution."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "On NAPLEX-style questions, check whether the label gives the final volume. If it does, use it; do not add displacement a second time. {1}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formulas",
+   "title": "Formulas",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Formula",
+       "When to use"
+      ],
+      "rows": [
+       {
+        "label": "Displacement volume (DV)",
+        "cells": [
+         "DV = V final − V diluent",
+         "The label gives final volume or concentration and diluent used"
+        ]
+       },
+       {
+        "label": "DV from concentration",
+        "cells": [
+         "DV = Amount / C − V diluent",
+         "Label gives the concentration and the diluent volume"
+        ]
+       },
+       {
+        "label": "Concentration",
+        "cells": [
+         "C = Amount / (V diluent + DV)",
+         "You add a stated diluent volume"
+        ]
+       },
+       {
+        "label": "Diluent for a target concentration",
+        "cells": [
+         "V diluent = Amount / C target − DV",
+         "You want a different concentration"
+        ]
+       },
+       {
+        "label": "Volume to draw up",
+        "cells": [
+         "V dose = Dose / C",
+         "Always after the concentration is known"
+        ]
+       },
+       {
+        "label": "Dilution of a liquid",
+        "cells": [
+         "C1 x V1 = C2 x V2",
+         "Making a weaker solution from a stock solution"
+        ]
+       }
+      ],
+      "label": "Quantity",
+      "cite": [
+       1,
+       9
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Units:** keep the same units throughout (mg with mL, or units with mL)",
+      "**Display** the intermediate concentration to a sensible number of figures; round only at the end",
+      "**Do not transfer a displacement volume** from one brand or strength to another; use the label for that product"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Write the product, vial amount, diluent, final volume and concentration on the worksheet. It makes the calculation checkable. {9, 10}"
+     }
+    }
+   ],
+   "lv": [
+    "ck"
+   ]
+  },
+  {
+   "id": "examples",
+   "title": "Worked examples",
+   "blocks": [
+    {
+     "p": "Product values below are made-up teaching numbers, not real labels. Always use the label for the real product."
+    },
+    {
+     "table": {
+      "cols": [
+       "Calculation"
+      ],
+      "rows": [
+       {
+        "label": "1. Displacement from the label",
+        "cells": [
+         "Vial 1 g. Label: add 9.2 mL to make 10 mL. DV = 10 − 9.2 = 0.8 mL. Concentration = 1000 mg / 10 mL = 100 mg/mL."
+        ]
+       },
+       {
+        "label": "2. Diluent for a new concentration",
+        "cells": [
+         "Want 250 mg/mL. Final volume = 1000 / 250 = 4 mL. Diluent = 4 − 0.8 = 3.2 mL."
+        ]
+       },
+       {
+        "label": "3. Volume for a dose",
+        "cells": [
+         "Dose 125 mg at 250 mg/mL: 125 / 250 = 0.5 mL."
+        ]
+       },
+       {
+        "label": "4. Error from ignoring displacement",
+        "cells": [
+         "Added 4 mL (assuming 250 mg/mL). True final volume = 4.8 mL, so C = 1000 / 4.8 = 208.3 mg/mL. Drawing 0.5 mL gives 104.2 mg, a 16.7% underdose."
+        ]
+       },
+       {
+        "label": "5. Units product",
+        "cells": [
+         "1,000,000 units, DV 0.6 mL. Add 3.4 mL: final 4.0 mL = 250,000 units/mL. Dose 300,000 units: 300,000 / 250,000 = 1.2 mL."
+        ]
+       },
+       {
+        "label": "6. Pediatric weight-based dose",
+        "cells": [
+         "8 kg x 40 mg/kg = 320 mg. At 100 mg/mL: 320 / 100 = 3.2 mL."
+        ]
+       },
+       {
+        "label": "7. Further dilution of a solution",
+        "cells": [
+         "Need 500 mg from 100 mg/mL stock: 500 / 100 = 5 mL. Into a 100 mL bag (with 5 mL removed first): 500 mg / 100 mL = 5 mg/mL. Without removing: 500 / 105 = 4.76 mg/mL."
+        ]
+       },
+       {
+        "label": "8. Very small volume",
+        "cells": [
+         "Neonatal dose 3 mg from 100 mg/mL = 0.03 mL, too small to measure. Dilute 1 mL stock with 9 mL diluent (10 mg/mL): 3 / 10 = 0.3 mL."
+        ]
+       }
+      ],
+      "label": "Example",
+      "cite": [
+       1,
+       9
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Example 4 shows the pattern: the smaller the diluent volume, the bigger the percent error from ignoring displacement. {1}"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Sense check every result: does the final concentration fall in the label range, and is the volume measurable in the syringe you have? {9, 10}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "Partial vials"
+    },
+    {
+     "ul": [
+      "**Reconstitute the whole vial,** then draw the dose; do not try to split dry powder",
+      "**Single-dose vials:** discard the unused portion unless local policy and beyond-use rules allow it; see [[beyond-use dating]] and [[sterile compounding usp 797]]",
+      "**Multiple-dose vials:** follow the label and BUD rules",
+      "**Record** the date, time and concentration if the vial is kept"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "workflow",
+   "title": "Workflow",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Reconstituting a dry powder",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 1,
+        "k": "start",
+        "t": "Order for a powder for injection"
+       },
+       {
+        "id": "b",
+        "r": 1,
+        "c": 2,
+        "k": "q",
+        "t": "Label gives diluent volume and concentration?"
+       },
+       {
+        "id": "c",
+        "r": 1,
+        "c": 3,
+        "k": "tx",
+        "t": "Follow the label",
+        "items": [
+         "Add the stated diluent",
+         "Use stated concentration"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Need a different concentration?"
+       },
+       {
+        "id": "e",
+        "r": 2,
+        "c": 3,
+        "k": "test",
+        "t": "Find displacement",
+        "items": [
+         "DV = V final − V diluent",
+         "Use the label figures"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Calculate diluent",
+        "items": [
+         "V diluent = amount / C − DV"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Dose volume measurable?",
+        "items": [
+         "Smallest accurate syringe volume",
+         "Per local policy"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Dilute further or use another syringe",
+        "items": [
+         "Check new concentration",
+         "Independent check"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 4,
+        "c": 2,
+        "k": "ok",
+        "t": "Draw up and label",
+        "items": [
+         "Concentration, date, time",
+         "Check with second person"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "g"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "g",
+        "No"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "g",
+        "h",
+        "No"
+       ],
+       [
+        "g",
+        "i",
+        "Yes"
+       ],
+       [
+        "h",
+        "i"
+       ]
+      ],
+      "cite": [
+       1,
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Label first:** use the diluent type and volume on the product label for the route (IM or IV) {1}",
+      "**Calculate only when the concentration must change,** for example pediatric dosing or a maximum concentration limit",
+      "**Check compatibility:** use only labelled diluents; confirm the maximum concentration and stability after mixing",
+      "**Mix as directed:** swirl or shake per label; some biologics need gentle swirling",
+      "**Label the product** with concentration, date and time, and the preparer's initials",
+      "**Use aseptic technique;** see [[aseptic technique]]"
+     ]
+    }
+   ],
+   "lv": [
+    "res"
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special cases",
+   "blocks": [
+    {
+     "ul": [
+      "**Oral powders for suspension:** the label states the water to add and the final volume (for example \"add X mL to make Y mL\"); follow it, and add water in portions with shaking if directed; see [[powders and granules]] and [[compounded oral suspensions]]",
+      "**Neonates and infants**",
+      [
+       "Avoid bacteriostatic diluents containing benzyl alcohol; the [[gasping syndrome]] is fatal {12}",
+       "Use preservative-free diluents and small, measurable volumes",
+       "Dilution protocols are standardised in many units {11}"
+      ],
+      "**IM products:** some products allow a local anaesthetic diluent for intramuscular use only, per label",
+      "**Biologics and proteins:** gentle swirling; avoid foaming; use the label's diluent",
+      "**Hazardous drugs:** use a closed-system transfer device and containment per local policy",
+      "**Ready-to-use products:** use them when available; they avoid preparation errors {9}",
+      "**Beyond-use time:** stability after reconstitution is on the label and in USP rules; see [[beyond-use dating]]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "verify",
+   "title": "Verification and error prevention",
+   "lv": [
+    "intern"
+   ],
+   "blocks": [
+    {
+     "ul": [
+      "**Check the product, strength and diluent** against the order and the label",
+      "**Recalculate independently** without looking at the first result; see [[independent double check]] {9, 10}",
+      "**Use two different methods** when possible: a label table and the displacement equation",
+      "**Sense check:** is the volume realistic? A tenfold decimal error often gives an impossible volume {6, 7}",
+      "**Pediatric doses:** confirm weight in kilograms, mg/kg and total dose before the volume",
+      "**Round only at the end,** and only to a syringe-measurable volume per policy",
+      "**Document** every concentration and calculation step on the worksheet",
+      "**Use technology** (barcode, gravimetric checks) when available {10}",
+      "**Escalate** when the label lacks a displacement volume or the answer is outside the labelled range"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If the dose volume is smaller than the syringe can measure accurately (per local policy), do not round it. Dilute further and recalculate. {10, 11}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "urgent",
+   "title": "Urgent preparation and on-call",
+   "lv": [
+    "oncall"
+   ],
+   "blocks": [
+    {
+     "h": "Common urgent problems"
+    },
+    {
+     "ul": [
+      "**STAT antibiotic in sepsis:** use the label table, double check, label and release; do not skip the second check",
+      "**Label or package insert missing:** use the manufacturer or approved reference; do not guess a displacement volume",
+      "**Only part of the vial needed:** reconstitute the full vial and draw the dose",
+      "**Pediatric dose looks too large or small:** recalculate by mg/kg and confirm weight",
+      "**Diluent shortage:** use only an alternative that is on the label; call the prescriber",
+      "**Product precipitates or is cloudy:** do not use; discard",
+      "**Wrong concentration drawn up:** discard and restart; report"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "Identify product, strength and route",
+      "Find the label table",
+      "Calculate concentration and volume",
+      "Independent check",
+      "Label and release"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am, speed causes the 10-fold error. Slow down for the decimal point, units and weight. {6, 7}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence, guidelines and controversies",
+   "lv": [
+    "cons",
+    "board"
+   ],
+   "blocks": [
+    {
+     "h": "Evidence"
+    },
+    {
+     "ul": [
+      "**IV preparation errors are common:** observed in direct studies in several countries {2, 3, 4}",
+      "**Pediatric inpatients:** higher error and potential harm rates; many occur at prescribing but preparation matters {5, 6}",
+      "**Tenfold errors** occur in prescribing and preparation and are the most feared {6, 7}",
+      "**Calculation skill is necessary but not enough:** systems and checks matter {8}",
+      "**Guidance:** ASHP and ISMP advise independent checks, standardised concentrations and ready-to-use products {1, 9, 10}"
+     ]
+    },
+    {
+     "h": "Guidance"
+    },
+    {
+     "table": {
+      "cols": [
+       "Position"
+      ],
+      "rows": [
+       {
+        "label": "ASHP sterile compounding guidelines",
+        "cells": [
+         "Verification of accuracy of calculations, labelling and documentation {1}"
+        ]
+       },
+       {
+        "label": "ASHP preventing medication errors",
+        "cells": [
+         "Standardised concentrations; ready-to-use or pharmacy-prepared when feasible {9}"
+        ]
+       },
+       {
+        "label": "ISMP sterile preparation summit",
+        "cells": [
+         "Independent verification, technology and workflow design {10}"
+        ]
+       }
+      ],
+      "label": "Source",
+      "cite": [
+       1,
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Gravimetric versus volumetric checks:** speed against precision {10}",
+      "**Using displacement volumes** from literature versus labels: label values are preferred",
+      "**How small is too small?** thresholds for syringe measurement vary by policy",
+      "**Dose rounding** limits differ by unit and drug; follow local policy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "questions",
+   "title": "Practice questions",
+   "blocks": [
+    {
+     "mcq": {
+      "q": "A 1 g vial is labelled: add 9.2 mL of sterile water to give a final volume of 10 mL. A pharmacist wants a concentration of 250 mg/mL. How much diluent should be added?",
+      "options": [
+       "3.2 mL",
+       "4.0 mL",
+       "2.4 mL",
+       "9.2 mL",
+       "0.8 mL"
+      ],
+      "a": 0,
+      "why": "DV = 10 − 9.2 = 0.8 mL. Target volume = 1000 / 250 = 4 mL. Diluent = 4 − 0.8 = 3.2 mL. {1}",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A pharmacist adds 4 mL of diluent to a vial whose powder volume is 0.8 mL and contains 1000 mg. What is the actual concentration?",
+      "options": [
+       "208 mg/mL",
+       "250 mg/mL",
+       "200 mg/mL",
+       "125 mg/mL",
+       "1000 mg/mL"
+      ],
+      "a": 0,
+      "why": "Final volume = 4 + 0.8 = 4.8 mL. C = 1000 / 4.8 = 208.3 mg/mL. Assuming 250 mg/mL gives a 16.7% underdose. {1}",
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A neonatal dose of 3 mg is needed from a 100 mg/mL solution. Which action is best?",
+      "options": [
+       "Dilute to 10 mg/mL and draw 0.3 mL, with an independent check",
+       "Draw 0.03 mL in a 1 mL syringe",
+       "Round to 0.05 mL",
+       "Use a bacteriostatic diluent for dilution",
+       "Give 0.1 mL"
+      ],
+      "a": 0,
+      "why": "A volume of 0.03 mL is too small to measure accurately. Further dilution with a preservative-free diluent and an independent check is safer. Benzyl alcohol is avoided in neonates. {10, 11, 12}",
+      "cite": [
+       10,
+       11,
+       12
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "The label of an oral powder says add 90 mL of water to make 100 mL of suspension. How should the pharmacist proceed?",
+      "options": [
+       "Add 90 mL of water as directed; the label already accounts for the powder volume",
+       "Add 100 mL of water",
+       "Add 100 mL minus the powder weight",
+       "Add water to the 100 mL mark in one step regardless of label",
+       "Calculate displacement again and add it"
+      ],
+      "a": 0,
+      "why": "The label already specifies the water that gives the stated final volume; do not add displacement again. {1}",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Final volume",
+        "Diluent + displacement volume {1}"
+       ],
+       [
+        "Displacement volume",
+        "Final volume − diluent volume {1}"
+       ],
+       [
+        "Concentration",
+        "Amount / final volume {1}"
+       ],
+       [
+        "Diluent for a target concentration",
+        "Amount / target − displacement {1}"
+       ],
+       [
+        "Dose volume",
+        "Dose / concentration"
+       ],
+       [
+        "When displacement matters",
+        "When changing concentration, especially small diluent volumes {1}"
+       ],
+       [
+        "Label gives concentration",
+        "Use it; do not recalculate {1}"
+       ],
+       [
+        "Partial vial",
+        "Reconstitute the whole vial, then draw the dose"
+       ],
+       [
+        "Dose volume too small",
+        "Dilute further; independent check {10, 11}"
+       ],
+       [
+        "Neonates",
+        "Avoid benzyl alcohol diluents {12}"
+       ],
+       [
+        "Tenfold error",
+        "Check decimal, units, weight {6, 7}"
+       ],
+       [
+        "Verification",
+        "Independent double check {9, 10}"
+       ]
+      ],
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**Final volume = diluent + displacement volume** {1}",
+      "**Displacement = label final volume − diluent** {1}",
+      "**New concentration:** diluent = amount / target concentration − displacement",
+      "**Do not use** a displacement volume from another product",
+      "**Oral powder:** follow the label's water volume; it already includes the powder",
+      "**Benzyl alcohol:** avoid in neonates {12}",
+      "**Independent double check** reduces preparation errors {9, 10}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "If the question gives the final volume after adding diluent, subtract to get displacement. If it gives only the diluent volume and a final concentration, work backwards. {1}"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "\"Powder pushes\": the powder pushes the liquid level up, so add it to the diluent when you count volume."
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "ASHP Guidelines on Compounding Sterile Preparations. *Am J Health Syst Pharm*. 2014;71:145–166.",
+   "doi": "10.2146/sp140001",
+   "title": "ASHP compounding sterile preparations",
+   "source": "AJHP · 2014"
+  },
+  {
+   "text": "Parshuram CS, To T, Seto W, Trope A, Koren G, Laupacis A. Systematic evaluation of errors occurring during the preparation of intravenous medication. *CMAJ*. 2008;178:42–48.",
+   "doi": "10.1503/cmaj.061743",
+   "title": "Errors in IV medication preparation",
+   "source": "CMAJ · 2008"
+  },
+  {
+   "text": "Taxis K, Barber N. Ethnographic study of incidence and severity of intravenous drug errors. *BMJ*. 2003;326:684.",
+   "doi": "10.1136/bmj.326.7391.684",
+   "title": "Incidence and severity of IV drug errors",
+   "source": "BMJ · 2003"
+  },
+  {
+   "text": "Cousins DH, Sabatier B, Begue D, Schmitt C, Hoppe-Tichy T. Medication errors in intravenous drug preparation and administration: a multicentre audit in the UK, Germany and France. *Qual Saf Health Care*. 2005;14:190–195.",
+   "doi": "10.1136/qshc.2003.006676",
+   "title": "Multicentre audit of IV preparation errors",
+   "source": "Qual Saf Health Care · 2005"
+  },
+  {
+   "text": "Kaushal R, Bates DW, Landrigan C, et al. Medication errors and adverse drug events in pediatric inpatients. *JAMA*. 2001;285:2114–2120.",
+   "doi": "10.1001/jama.285.16.2114",
+   "title": "Pediatric medication errors",
+   "source": "JAMA · 2001"
+  },
+  {
+   "text": "Doherty C, Mc Donnell C. Tenfold medication errors: 5 years' experience at a university-affiliated pediatric hospital. *Pediatrics*. 2012;129:916–924.",
+   "doi": "10.1542/peds.2011-2526",
+   "title": "Tenfold medication errors",
+   "source": "Pediatrics · 2012"
+  },
+  {
+   "text": "Lesar TS. Tenfold medication dose prescribing errors. *Ann Pharmacother*. 2002;36:1833–1839.",
+   "doi": "10.1345/aph.1c032",
+   "title": "Tenfold dose prescribing errors",
+   "source": "Ann Pharmacother · 2002"
+  },
+  {
+   "text": "Wright K. Do calculation errors by nurses cause medication errors in clinical practice? A literature review. *Nurse Educ Today*. 2010;30:85–97.",
+   "doi": "10.1016/j.nedt.2009.06.009",
+   "title": "Calculation errors and medication errors",
+   "source": "Nurse Educ Today · 2010"
+  },
+  {
+   "text": "Billstein-Leber M, Carrillo CJD, Cassano AT, Moline K, Robertson JJ. ASHP guidelines on preventing medication errors in hospitals. *Am J Health Syst Pharm*. 2018;75:1493–1517.",
+   "doi": "10.2146/ajhp170811",
+   "title": "ASHP guidelines on preventing medication errors",
+   "source": "AJHP · 2018"
+  },
+  {
+   "text": "Rich DS, Fricker MP, Cohen MR, Levine SR. Guidelines for the safe preparation of sterile compounds: results of the ISMP Sterile Preparation Compounding Safety Summit of October 2011. *Hosp Pharm*. 2013;48:282–301.",
+   "doi": "10.1310/hpj4804-282",
+   "title": "ISMP safe preparation of sterile compounds",
+   "source": "Hosp Pharm · 2013"
+  },
+  {
+   "text": "Nieuwoudt CD. Dilution of intravenous medications for neonates. *Am J Health Syst Pharm*. 1995;52:1320–1322.",
+   "doi": "10.1093/ajhp/52.12.1320",
+   "title": "Dilution of IV medications for neonates",
+   "source": "AJHP · 1995"
+  },
+  {
+   "text": "Gershanik J, Boecler B, Ensley H, McCloskey S, George W. The gasping syndrome and benzyl alcohol poisoning. *N Engl J Med*. 1982;307:1384–1388.",
+   "doi": "10.1056/nejm198211253072206",
+   "title": "Gasping syndrome and benzyl alcohol",
+   "source": "NEJM · 1982"
+  }
+ ],
+ "glossary": {
+  "reconstitution": [
+   "Reconstitution",
+   "Adding a diluent to a dry powder drug so it becomes a solution or suspension for use.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "displacement volume": [
+   "Displacement volume (powder volume)",
+   "Volume the dry powder takes up in the solution: final volume minus diluent added.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "diluent": [
+   "Diluent",
+   "Liquid added to reconstitute or dilute a drug, such as sterile water or 0.9% sodium chloride.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "final volume": [
+   "Final volume",
+   "Total volume after reconstitution: diluent volume plus displacement volume.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "concentration": [
+   "Concentration",
+   "Amount of drug per unit volume, for example mg/mL or units/mL.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "c1v1": [
+   "C1V1 = C2V2",
+   "Dilution equation: stock concentration times stock volume equals final concentration times final volume.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "bacteriostatic diluent": [
+   "Bacteriostatic diluent",
+   "Diluent with preservative (often benzyl alcohol); avoid in neonates.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "gasping syndrome": [
+   "Gasping syndrome",
+   "Fatal toxicity in neonates from benzyl alcohol preservative.",
+   "Pediatrics › Neonatology"
+  ],
+  "single-dose vial": [
+   "Single-dose vial",
+   "Vial intended for one patient and one use; the remainder follows beyond-use rules.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "beyond-use dating": [
+   "Beyond-use dating (Pharmacy page)",
+   "How long a prepared product may be used after preparation.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "sterile compounding usp 797": [
+   "Sterile compounding: USP 797 (Pharmacy page)",
+   "Standards for preparing sterile products, including entering vials and BUDs.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "aseptic technique": [
+   "Aseptic technique (Pharmacy page)",
+   "Techniques that prevent contamination when preparing injections.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "pediatric dose calculations": [
+   "Pediatric dose calculations (Pharmacy page)",
+   "Weight-based and BSA dosing in children.",
+   "Pharmacy › Pediatric pharmacy"
+  ],
+  "powders and granules": [
+   "Powders and granules (Pharmacy page)",
+   "Pharmaceutics of powders, including dry powders for oral suspension.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "compounded oral suspensions": [
+   "Compounded oral suspensions (Pharmacy page)",
+   "Preparing liquid oral dosage forms.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "independent double check": [
+   "Independent double check",
+   "Second person performs the calculation or verification without seeing the first result.",
+   "Pharmacy › Medication safety and pharmacovigilance"
+  ],
+  "tenfold error": [
+   "Tenfold (10-fold) error",
+   "Dose or concentration error by a factor of ten, often from a decimal point or unit mistake.",
+   "Pharmacy › Medication safety and pharmacovigilance"
+  ],
+  "ready-to-use": [
+   "Ready-to-use product",
+   "Commercial product that needs no reconstitution or dilution; lowers preparation errors.",
+   "Pharmacy › Medication safety and pharmacovigilance"
+  ],
+  "iv flow rate": [
+   "IV flow rate and drip rate calculation (Nursing page)",
+   "How to convert infusion volume and time into mL/h and drops/min.",
+   "Nursing › Medication administration and dosage calculation"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

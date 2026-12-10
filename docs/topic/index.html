@@ -1280,7 +1280,11 @@ function evPillTip(tok){
   return "Clinical evidence grade. Click for EvidenceGrade guide.";
 }
 function decorateEv(html){
-  const re = /\b(Class\s+(?:III(?:\s*(?:Harm|No Benefit))?|II[ab]|I)|LOE\s+(?:A|B-(?:NR|R)|B|C-(?:LD|EO)|C)|Grade\s+[12][ABC])\b/g;
+  // Dentistry pages use "Class I/II/III" for Angle, Black and Kennedy classes, not ACC/AHA recommendation classes.
+  const dent = typeof DATA !== "undefined" && DATA && Array.isArray(DATA.category) && DATA.category[0] === "Dentistry";
+  const re = dent
+    ? /\b(LOE\s+(?:A|B-(?:NR|R)|B|C-(?:LD|EO)|C)|Grade\s+[12][ABC])\b/g
+    : /\b(Class\s+(?:III(?:\s*(?:Harm|No Benefit))?|II[ab]|I)|LOE\s+(?:A|B-(?:NR|R)|B|C-(?:LD|EO)|C)|Grade\s+[12][ABC])\b/g;
   return html.split(/(<[^>]+>)/g).map(seg => seg.startsWith("<") ? seg : seg.replace(re, m => `<button type="button" class="evp ${evPillClass(m)}" data-ev="${esc(m)}" title="${esc(evPillTip(m))}">${m}</button>`)).join("");
 }
 function evidenceBlock(ev){

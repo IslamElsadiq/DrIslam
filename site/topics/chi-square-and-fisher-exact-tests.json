@@ -1,0 +1,1374 @@
+{
+ "title": "Chi-square and Fisher exact tests",
+ "category": [
+  "Pharmacy",
+  "Biostatistics and pharmacoeconomics"
+ ],
+ "aliases": [
+  "Chi-squared",
+  "χ2 test",
+  "Pearson chi-square",
+  "Fisher's exact",
+  "Fisher-Irwin",
+  "McNemar",
+  "Contingency table",
+  "2x2 table",
+  "Categorical data test"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "The chi-square test and Fisher exact test ask one question: are two categorical variables linked, or could the pattern in a table of counts be chance? {9} Both work on counts (not percentages) in a contingency table, such as drug (A or B) by outcome (event or no event)."
+    },
+    {
+     "p": "The ==chi-square test== compares observed counts with the counts expected if there were no link: χ² = Σ (O − E)² ÷ E. {1, 9} It is an approximation that works when expected counts are large enough."
+    },
+    {
+     "p": "The ==Fisher exact test== calculates the exact probability from the hypergeometric distribution and is used when expected counts are small. {2, 9} McNemar test is the version for paired binary data."
+    },
+    {
+     "p": "A small p-value says an association is unlikely to be chance; it does not say how big or important it is. Always add an effect measure (risk difference, relative risk, odds ratio) with a confidence interval. {10, 12} See also [[choosing a statistical test]] and [[hypothesis testing and p-values]]."
+    },
+    {
+     "mindmap": {
+      "root": "Chi-square and Fisher",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Contingency table",
+         "Observed and expected"
+        ]
+       },
+       {
+        "t": "Chi-square test",
+        "s": "chisquare",
+        "c": [
+         "Formula and df",
+         "Steps"
+        ]
+       },
+       {
+        "t": "Choosing the test",
+        "s": "choosing",
+        "c": [
+         "Assumptions",
+         "Selection flow"
+        ]
+       },
+       {
+        "t": "Fisher exact test",
+        "s": "fisher",
+        "c": [
+         "Small expected counts",
+         "Exact p-value"
+        ]
+       },
+       {
+        "t": "Variants",
+        "s": "variants",
+        "c": [
+         "Yates, McNemar",
+         "Trend, goodness-of-fit"
+        ]
+       },
+       {
+        "t": "Effect size",
+        "s": "effect",
+        "c": [
+         "RR, OR, NNT",
+         "Phi and Cramer V"
+        ]
+       },
+       {
+        "t": "Worked examples",
+        "s": "worked",
+        "c": [
+         "2 × 2 chi-square",
+         "Fisher versus chi-square"
+        ]
+       },
+       {
+        "t": "Pharmacy use",
+        "s": "applications",
+        "c": [
+         "ADR rates, MUE audits",
+         "Reading trials"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Percentages, pairs",
+         "Multiple tests"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Categorical variable:** values are groups (yes or no, drug A or B, mild, moderate, severe)",
+      "**Contingency table:** counts of subjects in each combination of two categorical variables",
+      [
+       "Rows and columns are mutually exclusive categories",
+       "A 2 × 2 table has two rows and two columns"
+      ],
+      "**Observed count (O):** what the study found in a cell",
+      "**Expected count (E):** the count if the two variables were unrelated",
+      [
+       "E = (row total × column total) ÷ grand total"
+      ],
+      "**Null hypothesis:** no association between the variables",
+      "**Degrees of freedom (df):** (rows − 1) × (columns − 1)",
+      "**p-value:** probability of a result at least this extreme if the null hypothesis were true {10}"
+     ]
+    },
+    {
+     "h": "Critical values of χ² at α = 0.05"
+    },
+    {
+     "table": {
+      "title": "",
+      "label": "Degrees of freedom",
+      "cols": [
+       "Critical value"
+      ],
+      "rows": [
+       {
+        "label": "1 (2 × 2 table)",
+        "cells": [
+         "3.84"
+        ]
+       },
+       {
+        "label": "2",
+        "cells": [
+         "5.99"
+        ]
+       },
+       {
+        "label": "3",
+        "cells": [
+         "7.81"
+        ]
+       },
+       {
+        "label": "4",
+        "cells": [
+         "9.49"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Expected counts answer the question: what would the table look like if the drug made no difference? The test measures how far the real table is from that picture."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chisquare",
+   "title": "Pearson chi-square test",
+   "blocks": [
+    {
+     "h": "Formula {1}"
+    },
+    {
+     "ul": [
+      "**Statistic:** χ² = Σ (O − E)² ÷ E, summed over every cell",
+      "**Decision:** compare χ² with the critical value for the df, or read the p-value",
+      "**Large χ²** means observed counts are far from expected counts",
+      "**Null hypothesis** is rejected if p is below the chosen α (often 0.05)"
+     ]
+    },
+    {
+     "h": "Steps"
+    },
+    {
+     "flow": {
+      "title": "Running a chi-square test",
+      "cite": [
+       1,
+       9
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "State the hypotheses",
+        "items": [
+         "Null: no association"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Build the table of counts",
+        "items": [
+         "Use counts, not percentages"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Compute expected counts",
+        "items": [
+         "Row total × column total ÷ N"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Expected counts adequate?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Use Fisher exact",
+        "items": [
+         "Small expected counts"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Compute χ² and df",
+        "items": [
+         "Σ (O − E)² ÷ E"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 6,
+        "c": 2,
+        "k": "q",
+        "t": "p below α?"
+       },
+       {
+        "id": "h",
+        "r": 7,
+        "c": 1,
+        "k": "ok",
+        "t": "No evidence of association",
+        "items": [
+         "Not proof of no effect"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 7,
+        "c": 3,
+        "k": "dx",
+        "t": "Association likely",
+        "items": [
+         "Report effect size and CI"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "g",
+        "h",
+        "No"
+       ],
+       [
+        "g",
+        "i",
+        "Yes"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Three common uses {1, 9}"
+    },
+    {
+     "table": {
+      "title": "",
+      "label": "Use",
+      "cols": [
+       "Question",
+       "Setup",
+       "df"
+      ],
+      "rows": [
+       {
+        "label": "Independence",
+        "cells": [
+         "Are two variables linked?",
+         "One sample, two categorical variables",
+         "(r − 1)(c − 1)"
+        ]
+       },
+       {
+        "label": "Homogeneity",
+        "cells": [
+         "Do groups have the same distribution?",
+         "Separate samples, one categorical outcome",
+         "(r − 1)(c − 1)"
+        ]
+       },
+       {
+        "label": "Goodness of fit",
+        "cells": [
+         "Does one variable match a stated distribution?",
+         "One variable and expected proportions",
+         "categories − 1"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "In the common 2 × 2 drug-versus-outcome table, the independence and homogeneity tests are the same calculation."
+     }
+    }
+   ]
+  },
+  {
+   "id": "choosing",
+   "title": "Assumptions and choosing the test",
+   "blocks": [
+    {
+     "h": "Assumptions of the chi-square test {2, 9}"
+    },
+    {
+     "ul": [
+      "Counts, not percentages or means",
+      "Each subject counted once (independent observations)",
+      "Categories do not overlap",
+      "Expected counts large enough",
+      [
+       "Common rule: no expected count below 1, and at least 80% of cells at 5 or more",
+       "For a 2 × 2 table, many texts want every expected count at 5 or more {9}"
+      ],
+      "Random or representative sampling"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Choosing a test for a categorical outcome",
+      "cite": [
+       2,
+       5,
+       9
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Compare categories",
+        "items": [
+         "Counts in groups"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Same subjects measured twice?"
+       },
+       {
+        "id": "m",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "McNemar test",
+        "items": [
+         "Paired binary outcome"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Ordered groups, trend?"
+       },
+       {
+        "id": "t",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Chi-square for trend",
+        "items": [
+         "Ordinal exposure"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Any expected count too small?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Fisher exact test",
+        "items": [
+         "Or combine categories"
+        ]
+       },
+       {
+        "id": "p",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Pearson chi-square",
+        "items": [
+         "Add RR or OR with CI"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "m",
+        "Yes"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "c",
+        "t",
+        "Yes"
+       ],
+       [
+        "c",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "d",
+        "p",
+        "No"
+       ]
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "If a table has small expected counts and more than two rows or columns, combine sensible categories or use an exact test in software, not a hand calculation."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fisher",
+   "title": "Fisher exact test",
+   "blocks": [
+    {
+     "ul": [
+      "**Purpose:** exact test of association in a 2 × 2 table {2, 7}",
+      "**How:** finds the probability of the observed table and every table as extreme, given the row and column totals fixed (hypergeometric distribution)",
+      "**Use when:** expected counts are small, such as a smallest expected count below 5 {9}",
+      "**One-sided or two-sided:** state which; two-sided is the default in papers",
+      "**Output:** an exact p-value; no test statistic to compare with a critical value",
+      "**Limitation:** conservative, so it can miss real differences; alternatives exist {8}",
+      "**Larger tables:** an extension (Freeman-Halton) is available in software"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Fisher exact test conditions on the margins; it needs no minimum sample size and no assumption about expected counts. {2, 9}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "variants",
+   "title": "Variants",
+   "blocks": [
+    {
+     "table": {
+      "title": "",
+      "label": "Test",
+      "cols": [
+       "Use",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "Yates continuity correction",
+        "cells": [
+         "2 × 2 chi-square: use |O − E| − 0.5",
+         "Makes the test conservative; value debated; R and some packages apply it by default for 2 × 2 {3, 4}"
+        ]
+       },
+       {
+        "label": "N − 1 chi-square",
+        "cells": [
+         "Multiply χ² by (N − 1) ÷ N",
+         "Recommended by some when all expected counts are 1 or more {2}"
+        ]
+       },
+       {
+        "label": "McNemar test",
+        "cells": [
+         "Paired binary data (before and after, matched pairs)",
+         "χ² = (b − c)² ÷ (b + c) using the discordant pairs only; exact version if few pairs {5, 14}"
+        ]
+       },
+       {
+        "label": "Chi-square for trend (Cochran-Armitage)",
+        "cells": [
+         "Ordered exposure with binary outcome",
+         "More power than ordinary chi-square for a dose-response pattern"
+        ]
+       },
+       {
+        "label": "Mantel-Haenszel",
+        "cells": [
+         "Several 2 × 2 tables (strata)",
+         "Combines strata, controls for a confounder {15}"
+        ]
+       },
+       {
+        "label": "Goodness of fit",
+        "cells": [
+         "One variable against expected proportions",
+         "df = categories − 1 {6}"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Before and after in the same patients is a paired design. Using an ordinary chi-square on it counts each patient twice and gives wrong answers."
+     },
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "effect",
+   "title": "Effect size: how big is the association?",
+   "blocks": [
+    {
+     "h": "Measures from a 2 × 2 table {12}"
+    },
+    {
+     "table": {
+      "title": "",
+      "label": "Measure",
+      "cols": [
+       "Formula",
+       "Reading"
+      ],
+      "rows": [
+       {
+        "label": "Risk (proportion)",
+        "cells": [
+         "events ÷ group size",
+         "Absolute risk in each group"
+        ]
+       },
+       {
+        "label": "Risk difference",
+        "cells": [
+         "risk₁ − risk₂",
+         "Absolute change; NNT = 1 ÷ risk difference"
+        ]
+       },
+       {
+        "label": "Relative risk (RR)",
+        "cells": [
+         "risk₁ ÷ risk₂",
+         "1 = no difference; below 1 = lower risk in group 1"
+        ]
+       },
+       {
+        "label": "Odds ratio (OR)",
+        "cells": [
+         "(a ÷ b) ÷ (c ÷ d)",
+         "Close to RR when events are rare"
+        ]
+       },
+       {
+        "label": "Phi (2 × 2)",
+        "cells": [
+         "√(χ² ÷ N)",
+         "Strength of association; conventional benchmarks 0.1, 0.3, 0.5"
+        ]
+       },
+       {
+        "label": "Cramer V",
+        "cells": [
+         "√(χ² ÷ (N × min(r − 1, c − 1)))",
+         "Same idea for larger tables"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ul": [
+      "A p-value mixes effect size and sample size; large samples make tiny effects significant {10, 12}",
+      "Report a confidence interval so readers see the range of plausible effects {13}",
+      "A non-significant result in a small study is not evidence of no effect {11}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "A rare serious adverse event with p above 0.05 in a small case series is not reassurance. Report the counts and an exact interval, and escalate the signal. {11}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worked",
+   "title": "Worked examples",
+   "blocks": [
+    {
+     "h": "Example 1: chi-square in a 2 × 2 table"
+    },
+    {
+     "ul": [
+      "Question: does drug A lower infection compared with drug B? 100 patients per group"
+     ]
+    },
+    {
+     "table": {
+      "title": "",
+      "label": "Observed counts",
+      "cols": [
+       "Infection",
+       "No infection",
+       "Total"
+      ],
+      "rows": [
+       {
+        "label": "Drug A",
+        "cells": [
+         "30",
+         "70",
+         "100"
+        ]
+       },
+       {
+        "label": "Drug B",
+        "cells": [
+         "45",
+         "55",
+         "100"
+        ]
+       },
+       {
+        "label": "Total",
+        "cells": [
+         "75",
+         "125",
+         "200"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "table": {
+      "title": "",
+      "label": "Calculation",
+      "cols": [
+       "Working",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Expected, A infection",
+        "cells": [
+         "100 × 75 ÷ 200",
+         "37.5 (others 62.5, 37.5, 62.5)"
+        ]
+       },
+       {
+        "label": "χ² contribution of each cell",
+        "cells": [
+         "(O − E)² ÷ E",
+         "1.5, 0.9, 1.5, 0.9"
+        ]
+       },
+       {
+        "label": "χ² (df 1)",
+        "cells": [
+         "sum",
+         "4.80, p = 0.028"
+        ]
+       },
+       {
+        "label": "With Yates correction",
+        "cells": [
+         "|O − E| − 0.5 = 7",
+         "4.18, p = 0.041"
+        ]
+       },
+       {
+        "label": "Risks",
+        "cells": [
+         "30% versus 45%",
+         "Risk difference −15 points"
+        ]
+       },
+       {
+        "label": "Relative risk",
+        "cells": [
+         "0.30 ÷ 0.45",
+         "0.67"
+        ]
+       },
+       {
+        "label": "Odds ratio",
+        "cells": [
+         "(30 ÷ 70) ÷ (45 ÷ 55)",
+         "0.52"
+        ]
+       },
+       {
+        "label": "NNT",
+        "cells": [
+         "1 ÷ 0.15",
+         "6.7, round up to 7"
+        ]
+       },
+       {
+        "label": "Phi",
+        "cells": [
+         "√(4.8 ÷ 200)",
+         "0.15 (small)"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Conclusion: infection was less common with drug A (p = 0.028); the effect is small to moderate, and the CI should be reported"
+     ]
+    },
+    {
+     "h": "Example 2: small counts, chi-square versus Fisher"
+    },
+    {
+     "table": {
+      "title": "",
+      "label": "Responders",
+      "cols": [
+       "Responded",
+       "No response",
+       "Total"
+      ],
+      "rows": [
+       {
+        "label": "Regimen X",
+        "cells": [
+         "8",
+         "2",
+         "10"
+        ]
+       },
+       {
+        "label": "Regimen Y",
+        "cells": [
+         "3",
+         "7",
+         "10"
+        ]
+       },
+       {
+        "label": "Total",
+        "cells": [
+         "11",
+         "9",
+         "20"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Smallest expected count = 10 × 9 ÷ 20 = 4.5, which is below 5",
+      "Pearson χ² = 5.05, p = 0.025 (unreliable here)",
+      "Fisher exact two-sided p = 0.070 (appropriate)",
+      "The tests disagree because the approximation fails when counts are small"
+     ]
+    },
+    {
+     "h": "Example 3: McNemar test"
+    },
+    {
+     "ul": [
+      "Same 100 patients, adherent before and after a counselling program",
+      "Discordant pairs: 15 became adherent, 5 became non-adherent",
+      "χ² = (15 − 5)² ÷ (15 + 5) = 5.0, p = 0.025",
+      "Concordant pairs (no change) do not enter the calculation"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "In a 3 × 4 contingency table, the row total is 40, the column total is 30 and the grand total is 200. What are the expected count of this cell and the table's degrees of freedom?",
+      "options": [
+       "Expected 6; df 6",
+       "Expected 6; df 12",
+       "Expected 7.5; df 6",
+       "Expected 0.17; df 12",
+       "Expected 6; df 5"
+      ],
+      "a": 0,
+      "why": "Expected = 40 × 30 ÷ 200 = 6. df = (3 − 1)(4 − 1) = 6. {1, 9}",
+      "cite": [
+       1,
+       9
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "applications",
+   "title": "Use in pharmacy practice",
+   "blocks": [
+    {
+     "table": {
+      "title": "",
+      "label": "Question",
+      "cols": [
+       "Data",
+       "Test"
+      ],
+      "rows": [
+       {
+        "label": "Adverse reaction rate on drug A versus drug B (separate patients)",
+        "cells": [
+         "Counts of event and no event",
+         "Chi-square, or Fisher if small counts"
+        ]
+       },
+       {
+        "label": "MUE compliance before and after an intervention, different patients each period",
+        "cells": [
+         "Compliant or not",
+         "Chi-square (independent samples)"
+        ]
+       },
+       {
+        "label": "Same patients, adherent before and after counselling",
+        "cells": [
+         "Paired yes or no",
+         "McNemar"
+        ]
+       },
+       {
+        "label": "Vaccination or screening rate across clinics",
+        "cells": [
+         "Counts in 3 or more groups",
+         "Chi-square (r × c)"
+        ]
+       },
+       {
+        "label": "Response across dose levels 1, 2, 3",
+        "cells": [
+         "Ordered groups, binary outcome",
+         "Chi-square for trend"
+        ]
+       },
+       {
+        "label": "Is observed formulary use in line with expected shares?",
+        "cells": [
+         "One variable",
+         "Goodness of fit"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "h": "Reading a trial table"
+    },
+    {
+     "ul": [
+      "Check that counts match the percentages",
+      "Find which test was used and whether it fits the design",
+      "Look at the effect size and CI, not only the p-value",
+      "Check for multiple comparisons",
+      "Ask whether the outcome matters to patients"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls",
+   "blocks": [
+    {
+     "ul": [
+      "Running chi-square on percentages or means",
+      "Ignoring small expected counts",
+      "Using an unpaired test on paired data {5}",
+      "Treating p = 0.049 and p = 0.051 as opposites {10, 16}",
+      "Running many tests and reporting the significant ones: adjust or state the number of tests",
+      "Reading a significant association as causation; confounding and bias remain",
+      "Dropping categories after seeing the data",
+      "Treating no significance as proof of no difference {11}"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A trial of 20,000 patients reports a chi-square p-value of 0.03 for an outcome occurring in 10.2% with drug A and 10.0% with drug B. What is the best interpretation?",
+      "options": [
+       "The result is statistically significant but the difference may be clinically trivial",
+       "The drugs are proven equivalent",
+       "The finding is clinically important because p is below 0.05",
+       "The sample is too small to draw any conclusion",
+       "The result proves causation"
+      ],
+      "a": 0,
+      "why": "With a very large sample, tiny differences reach significance. The pharmacist should look at the effect size and CI and judge clinical importance. {10, 12}",
+      "cite": [
+       10,
+       12
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A trial compares clinical cure with regimen X (8 of 10) and regimen Y (3 of 10). All other assumptions are met. Which test is most appropriate?",
+      "options": [
+       "Pearson chi-square without correction",
+       "Fisher exact test",
+       "McNemar test",
+       "Paired t-test",
+       "Chi-square for trend"
+      ],
+      "a": 1,
+      "why": "The smallest expected count is 4.5 (below 5), so the chi-square approximation is unreliable. Fisher exact is appropriate for independent groups with small counts. {2, 9}",
+      "cite": [
+       2,
+       9
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A pharmacy residency tests adherence (yes or no) in the same 80 patients before and after a counselling program. Which test should be used?",
+      "options": [
+       "Pearson chi-square test of independence",
+       "McNemar test",
+       "Unpaired t-test",
+       "Fisher exact test on the total counts",
+       "One-way ANOVA"
+      ],
+      "a": 1,
+      "why": "Before and after data in the same patients are paired binary data, so McNemar test on the discordant pairs is correct. A standard chi-square treats each patient as two independent subjects. {5, 14}",
+      "cite": [
+       5,
+       14
+      ]
+     },
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Controversies and guidance",
+   "blocks": [
+    {
+     "ul": [
+      "**Yates correction:** often too conservative; many authors advise against routine use {3, 4}",
+      "**Fisher exact conservatism:** its actual error rate is below the nominal level; mid-p and unconditional tests are alternatives {8}",
+      "**Which test for small samples:** a study recommended the N − 1 chi-square when all expected counts are at least 1, and Fisher-Irwin otherwise {2}",
+      "**p-values:** the American Statistical Association advises against reducing a result to significant or not {10, 16}",
+      "**Estimation over testing:** report intervals so the range of effects is clear {13}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Counts, pairs, expected: counts not percentages, pairs not independent, expected not too small."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "When software offers several lines (Pearson, continuity correction, likelihood ratio, Fisher), decide the line from the design and expected counts before you look at the p-values."
+     },
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Two categorical variables, large counts",
+        "Pearson chi-square"
+       ],
+       [
+        "2 × 2 table with expected count below 5",
+        "Fisher exact test"
+       ],
+       [
+        "Paired binary data",
+        "McNemar test"
+       ],
+       [
+        "Ordered exposure, binary outcome",
+        "Chi-square for trend"
+       ],
+       [
+        "One variable against expected shares",
+        "Chi-square goodness of fit"
+       ],
+       [
+        "Expected count",
+        "Row total × column total ÷ grand total"
+       ],
+       [
+        "Degrees of freedom",
+        "(rows − 1) × (columns − 1)"
+       ],
+       [
+        "2 × 2 chi-square df",
+        "1; critical value 3.84 at α 0.05"
+       ],
+       [
+        "Association strength",
+        "Phi, Cramer V, RR, OR; NNT = 1 ÷ risk difference"
+       ],
+       [
+        "Large sample, tiny difference",
+        "Significant but maybe unimportant"
+       ],
+       [
+        "Same patients before and after",
+        "Do not use ordinary chi-square"
+       ],
+       [
+        "Input data",
+        "Counts, not percentages"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       5,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Chi-square tests association between categorical variables using counts {1, 9}",
+      "χ² = Σ (O − E)² ÷ E; df = (r − 1)(c − 1) {1}",
+      "Fisher exact for small expected counts; exact p from the hypergeometric distribution {2, 9}",
+      "McNemar for paired binary data; uses only discordant pairs {5, 14}",
+      "Yates correction is conservative and debated {3, 4}",
+      "Chi-square cannot show strength: add RR, OR or risk difference with CI {12}",
+      "Odds ratio approximates relative risk only when the outcome is rare",
+      "No significance does not prove no difference {11}",
+      "Mantel-Haenszel combines 2 × 2 tables across strata {15}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Pearson K. On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling. *Philos Mag*. 1900;50(302):157-175.",
+   "doi": "10.1080/14786440009463897",
+   "title": "Pearson chi-square (1900)",
+   "source": "Philos Mag · 1900"
+  },
+  {
+   "text": "Campbell I. Chi-squared and Fisher-Irwin tests of two-by-two tables with small sample recommendations. *Stat Med*. 2007;26(19):3661-3675.",
+   "doi": "10.1002/sim.2832",
+   "title": "Chi-squared and Fisher-Irwin small samples",
+   "source": "Stat Med · 2007"
+  },
+  {
+   "text": "Haviland MG. Yates's correction for continuity and the analysis of 2 × 2 contingency tables. *Stat Med*. 1990;9(4):363-367.",
+   "doi": "10.1002/sim.4780090403",
+   "title": "Yates's correction",
+   "source": "Stat Med · 1990"
+  },
+  {
+   "text": "Richardson JTE. The analysis of 2 × 2 contingency tables: yet again. *Stat Med*. 2011;30(8):890.",
+   "doi": "10.1002/sim.4116",
+   "title": "Analysis of 2 x 2 tables, yet again",
+   "source": "Stat Med · 2011"
+  },
+  {
+   "text": "McNemar Q. Note on the sampling error of the difference between correlated proportions or percentages. *Psychometrika*. 1947;12(2):153-157.",
+   "doi": "10.1007/BF02295996",
+   "title": "McNemar test",
+   "source": "Psychometrika · 1947"
+  },
+  {
+   "text": "Cochran WG. The chi-square test of goodness of fit. *Ann Math Stat*. 1952;23(3):315-345.",
+   "doi": "10.1214/aoms/1177729380",
+   "title": "Chi-square goodness of fit",
+   "source": "Ann Math Stat · 1952"
+  },
+  {
+   "text": "Fisher RA. On the interpretation of χ2 from contingency tables, and the calculation of P. *J R Stat Soc*. 1922;85(1):87-94.",
+   "doi": "10.2307/2340521",
+   "title": "Fisher on chi-square and P",
+   "source": "J R Stat Soc · 1922"
+  },
+  {
+   "text": "Lydersen S, Fagerland MW, Laake P. Recommended tests for association in 2 × 2 tables. *Stat Med*. 2009;28(7):1159-1175.",
+   "doi": "10.1002/sim.3531",
+   "title": "Recommended tests for 2 x 2 tables",
+   "source": "Stat Med · 2009"
+  },
+  {
+   "text": "Kim HY. Statistical notes for clinical researchers: chi-squared test and Fisher's exact test. *Restor Dent Endod*. 2017;42(2):152-155.",
+   "doi": "10.5395/rde.2017.42.2.152",
+   "title": "Chi-squared and Fisher exact notes",
+   "source": "Restor Dent Endod · 2017"
+  },
+  {
+   "text": "Wasserstein RL, Lazar NA. The ASA statement on p-values: context, process, and purpose. *Am Stat*. 2016;70(2):129-133.",
+   "doi": "10.1080/00031305.2016.1154108",
+   "title": "ASA statement on p-values",
+   "source": "Am Stat · 2016"
+  },
+  {
+   "text": "Altman DG, Bland JM. Absence of evidence is not evidence of absence. *BMJ*. 1995;311(7003):485.",
+   "doi": "10.1136/bmj.311.7003.485",
+   "title": "Absence of evidence",
+   "source": "BMJ · 1995"
+  },
+  {
+   "text": "Sullivan GM, Feinn R. Using effect size, or why the P value is not enough. *J Grad Med Educ*. 2012;4(3):279-282.",
+   "doi": "10.4300/JGME-D-12-00156.1",
+   "title": "Effect size, not only P",
+   "source": "J Grad Med Educ · 2012"
+  },
+  {
+   "text": "Gardner MJ, Altman DG. Confidence intervals rather than P values: estimation rather than hypothesis testing. *Br Med J (Clin Res Ed)*. 1986;292(6522):746-750.",
+   "doi": "10.1136/bmj.292.6522.746",
+   "title": "Confidence intervals rather than P values",
+   "source": "BMJ · 1986"
+  },
+  {
+   "text": "Fagerland MW, Lydersen S, Laake P. The McNemar test for binary matched-pairs data: mid-p and asymptotic are better than exact conditional. *BMC Med Res Methodol*. 2013;13:91.",
+   "doi": "10.1186/1471-2288-13-91",
+   "title": "McNemar test variants",
+   "source": "BMC Med Res Methodol · 2013"
+  },
+  {
+   "text": "Mantel N, Haenszel W. Statistical aspects of the analysis of data from retrospective studies of disease. *J Natl Cancer Inst*. 1959;22(4):719-748.",
+   "doi": "10.1093/jnci/22.4.719",
+   "title": "Mantel-Haenszel",
+   "source": "J Natl Cancer Inst · 1959"
+  },
+  {
+   "text": "Greenland S, Senn SJ, Rothman KJ, et al. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. *Eur J Epidemiol*. 2016;31(4):337-350.",
+   "doi": "10.1007/s10654-016-0149-3",
+   "title": "Misinterpretations of P values",
+   "source": "Eur J Epidemiol · 2016"
+  }
+ ],
+ "glossary": {
+  "choosing a statistical test": [
+   "Choosing a statistical test",
+   "Pharmacy page on matching test to data type and design.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "hypothesis testing and p-values": [
+   "Hypothesis testing and p-values",
+   "Pharmacy page on null hypotheses, p-values and decision rules.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "type i and type ii errors and statistical power": [
+   "Type I and type II errors and statistical power",
+   "Pharmacy page on false positives, false negatives and power.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "confidence intervals": [
+   "Confidence intervals",
+   "Pharmacy page on interval estimates of an effect.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "contingency table": [
+   "Contingency table",
+   "Table of counts for two categorical variables.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "expected count": [
+   "Expected count",
+   "Count in a cell if the variables were independent: row total times column total over N.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "degrees of freedom": [
+   "Degrees of freedom",
+   "Number of values free to vary; (r − 1)(c − 1) for a contingency table.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "hypergeometric distribution": [
+   "Hypergeometric distribution",
+   "Distribution behind the Fisher exact test.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "mcnemar test": [
+   "McNemar test",
+   "Test for paired binary data using discordant pairs.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "yates correction": [
+   "Yates continuity correction",
+   "Adjustment that makes the 2 × 2 chi-square more conservative.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "relative risk": [
+   "Relative risk",
+   "Ratio of event risks in two groups.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "odds ratio": [
+   "Odds ratio",
+   "Ratio of odds of an event in two groups.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "number needed to treat": [
+   "Number needed to treat",
+   "1 divided by absolute risk reduction.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "cramer v": [
+   "Cramer V",
+   "Effect size for association in an r × c table.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "mantel-haenszel": [
+   "Mantel-Haenszel",
+   "Method for combining 2 × 2 tables across strata.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

@@ -1,0 +1,1312 @@
+{
+ "title": "Pharmacy financial management and budgeting",
+ "category": [
+  "Pharmacy",
+  "Pharmacy practice and management"
+ ],
+ "aliases": [
+  "pharmacy budget",
+  "340B",
+  "inventory turnover",
+  "gross margin",
+  "markup",
+  "pharmacoeconomics",
+  "ICER",
+  "drug budget",
+  "pharmacy business",
+  "pharmacy finance"
+ ],
+ "updated": "2026-12-10",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Pharmacy financial management is how a pharmacy plans, spends, earns and controls money while keeping medicines safe and available. A hospital pharmacy runs mostly on a budget; a community pharmacy runs on margin and cash flow. {1, 9}"
+    },
+    {
+     "p": "Drugs are the biggest cost, so most of the work is about purchasing, inventory, formulary decisions and reimbursement. Payer rules and discount programs change the margin on each prescription. {1, 8, 11}"
+    },
+    {
+     "p": "The core tools are a few formulas (gross margin, markup, turnover, variance, break-even, payback) and a budget cycle: plan, approve, track monthly, explain variances, adjust. {2}"
+    },
+    {
+     "p": "Value is shown with pharmacoeconomics and cost avoidance, reported in a standard way, not by raw savings claims. Shortages and price spikes need fast, documented decisions. {2, 3, 4, 5, 6}"
+    },
+    {
+     "mindmap": {
+      "root": "Pharmacy financial management",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "COGS, margin, markup",
+         "Operating vs capital budget"
+        ]
+       },
+       {
+        "t": "Budgets",
+        "s": "budgets",
+        "c": [
+         "Zero-based vs incremental",
+         "Flexible budget"
+        ]
+       },
+       {
+        "t": "Cost drivers",
+        "s": "drivers",
+        "c": [
+         "Specialty drugs",
+         "Shortages and price"
+        ]
+       },
+       {
+        "t": "Calculations",
+        "s": "calculations",
+        "c": [
+         "Turnover, variance",
+         "Break-even, payback"
+        ]
+       },
+       {
+        "t": "Budget cycle",
+        "s": "process",
+        "c": [
+         "Plan, track, explain",
+         "Variance flow"
+        ]
+       },
+       {
+        "t": "Cost control",
+        "s": "containment",
+        "c": [
+         "Formulary, generics, biosimilars",
+         "Purchasing"
+        ]
+       },
+       {
+        "t": "Revenue",
+        "s": "revenue",
+        "c": [
+         "Reimbursement terms",
+         "340B"
+        ]
+       },
+       {
+        "t": "Pharmacoeconomics",
+        "s": "pharmacoeconomics",
+        "c": [
+         "ICER and QALY",
+         "Budget impact"
+        ]
+       },
+       {
+        "t": "Settings",
+        "s": "special",
+        "c": [
+         "Hospital vs community",
+         "Health-system"
+        ]
+       },
+       {
+        "t": "Urgent decisions",
+        "s": "urgent",
+        "c": [
+         "Shortages",
+         "Emergency purchase"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and key terms",
+   "blocks": [
+    {
+     "ul": [
+      "**Money in and out**",
+      [
+       "**Revenue:** money from prescriptions, charges and services",
+       "**[[COGS (cost of goods sold)|cogs]]:** purchase cost of drugs sold in the period",
+       "**[[Gross margin|margin]]:** revenue minus COGS",
+       "**Operating expense:** salaries, supplies, rent, utilities, software",
+       "**Net income:** revenue minus all expenses"
+      ],
+      "**Pricing terms**",
+      [
+       "**Acquisition cost:** what the pharmacy pays the wholesaler or manufacturer",
+       "**[[WAC|wac]]:** wholesale acquisition cost, the list price from the manufacturer to wholesalers",
+       "**[[AWP|awp]]:** average wholesale price, a published benchmark often used in older contracts",
+       "**[[NADAC|nadac]]:** national average drug acquisition cost, a survey-based benchmark used by Medicaid",
+       "**MAC:** maximum allowable cost that a payer will pay for a generic",
+       "**U&C:** usual and customary price charged to cash customers",
+       "**Dispensing fee:** payment for the service of dispensing"
+      ],
+      "**Budget terms**",
+      [
+       "**Operating budget:** day-to-day costs for a year",
+       "**Capital budget:** large equipment bought and used over several years",
+       "**[[Variance|variance]]:** actual minus budget",
+       "**[[Cost avoidance|cost avoidance]]:** cost that did not occur because of an action; not the same as savings",
+       "**Cost savings:** actual reduction in spending"
+      ],
+      "**Metrics**",
+      [
+       "**[[Inventory turnover|turnover]]:** how often stock is sold and replaced in a year",
+       "**Days on hand:** days of stock held",
+       "**Fill rate:** share of lines the wholesaler supplies",
+       "**Cost per adjusted patient day:** hospital drug spend divided by adjusted patient days"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "==Margin is a share of price; markup is a share of cost.== A 30% markup is a 23% margin."
+     }
+    }
+   ]
+  },
+  {
+   "id": "budgets",
+   "title": "Types of budgets",
+   "blocks": [
+    {
+     "h": "Budget approaches"
+    },
+    {
+     "table": {
+      "title": "Budget approaches",
+      "cols": [
+       "How it works",
+       "Pharmacy use"
+      ],
+      "rows": [
+       {
+        "label": "Incremental",
+        "cells": [
+         "Last year plus or minus a percentage",
+         "Simple; hides waste"
+        ]
+       },
+       {
+        "label": "Zero-based",
+        "cells": [
+         "Every line justified from zero each year",
+         "Useful for new services or big cuts"
+        ]
+       },
+       {
+        "label": "Flexible",
+        "cells": [
+         "Spending targets move with volume (e.g. patient days)",
+         "Good for drug budgets that follow census"
+        ]
+       },
+       {
+        "label": "Activity-based",
+        "cells": [
+         "Costs assigned to the activity that causes them",
+         "Shows cost of IV compounding or clinic visits"
+        ]
+       },
+       {
+        "label": "Capital",
+        "cells": [
+         "Equipment, robots, cabinets, cleanrooms, with return calculation",
+         "Payback, net present value"
+        ]
+       }
+      ],
+      "label": "Approach",
+      "cite": [
+       2
+      ]
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "What is in a pharmacy operating budget"
+    },
+    {
+     "ul": [
+      "**Drug expense**",
+      [
+       "Purchases, usually the largest line",
+       "Inpatient and outpatient infusion drugs",
+       "Specialty and oncology drugs"
+      ],
+      "**Personnel**",
+      [
+       "Pharmacists, technicians, overtime, training",
+       "Staffing ratios and coverage hours"
+      ],
+      "**Non-drug**",
+      [
+       "Supplies and IV sets",
+       "Software and maintenance contracts",
+       "Equipment leases"
+      ],
+      "**Revenue**",
+      [
+       "Outpatient dispensing",
+       "Infusion and clinic charges",
+       "Cognitive service billing where allowed"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "==Tie the drug budget to volume.== A flat dollar budget for a growing patient census guarantees a false overspend."
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers",
+   "title": "What drives drug spending",
+   "blocks": [
+    {
+     "ul": [
+      "**Price and mix**",
+      [
+       "Specialty drugs and new brand products add the most spend",
+       "Price increases on older brands and generics",
+       "Shift of patients to higher-cost agents"
+      ],
+      "**Volume**",
+      [
+       "More patients, more procedures, longer stays",
+       "Aging population and chronic disease"
+      ],
+      "**Supply**",
+      [
+       "Drug shortages push use of costlier alternatives {2, 3}",
+       "Short-dated or recalled stock is a loss"
+      ],
+      "**Offsets**",
+      [
+       "Generic and biosimilar entry",
+       "Competitive contracting and rebates",
+       "Formulary management and protocols {11}"
+      ]
+     ]
+    },
+    {
+     "ul": [
+      "National trend reports show spending growing fastest on specialty drugs and in health-system and clinic settings {1}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calculations",
+   "title": "Key calculations",
+   "blocks": [
+    {
+     "h": "Formulas"
+    },
+    {
+     "ul": [
+      "**Gross margin** = revenue − COGS; **gross margin %** = (revenue − COGS) / revenue",
+      "**[[Markup|markup]] %** = (selling price − cost) / cost",
+      "**Inventory turnover** = COGS / average inventory value",
+      "**Days on hand** = 365 / turnover",
+      "**Variance** = actual − budget; **variance %** = variance / budget",
+      "**Break-even units** = fixed costs / (price − variable cost per unit)",
+      "**Payback period** = initial cost / annual net savings",
+      "**Straight-line depreciation** = (cost − salvage value) / useful life",
+      "**[[ICER|icer]]** = (cost of new − cost of old) / (effect of new − effect of old)",
+      "**Return on investment** = (benefit − cost) / cost"
+     ]
+    },
+    {
+     "h": "Worked examples"
+    },
+    {
+     "table": {
+      "title": "Worked examples",
+      "cols": [
+       "Inputs",
+       "Answer"
+      ],
+      "rows": [
+       {
+        "label": "Gross margin",
+        "cells": [
+         "Revenue 2,000,000; COGS 1,640,000",
+         "360,000, which is 18%"
+        ]
+       },
+       {
+        "label": "Markup and margin",
+        "cells": [
+         "Cost 40; price 52",
+         "Markup 30%; margin 23.1%"
+        ]
+       },
+       {
+        "label": "Inventory turnover",
+        "cells": [
+         "COGS 12,000,000; average inventory 1,000,000",
+         "12 turns; 30.4 days on hand"
+        ]
+       },
+       {
+        "label": "Budget variance",
+        "cells": [
+         "Budget 4,200,000; actual 4,536,000",
+         "+336,000 over; +8.0%"
+        ]
+       },
+       {
+        "label": "Break-even",
+        "cells": [
+         "Fixed costs 120,000 a year; contribution 6 per unit",
+         "20,000 units"
+        ]
+       },
+       {
+        "label": "Payback",
+        "cells": [
+         "Cabinet cost 200,000; savings 50,000 a year",
+         "4 years"
+        ]
+       },
+       {
+        "label": "Depreciation",
+        "cells": [
+         "Equipment 90,000; salvage 10,000; 8 years",
+         "10,000 a year"
+        ]
+       },
+       {
+        "label": "Dispensing margin",
+        "cells": [
+         "Ingredient cost paid 12 + fee 9; acquisition 13",
+         "Paid 21; gross margin 8"
+        ]
+       },
+       {
+        "label": "Cost per adjusted patient day",
+        "cells": [
+         "Drug expense 30,000,000; 400,000 adjusted patient days",
+         "75 per day"
+        ]
+       },
+       {
+        "label": "ICER",
+        "cells": [
+         "New 60,000 and 1.5 QALY; old 40,000 and 1.2 QALY",
+         "20,000 / 0.3 = 66,667 per QALY"
+        ]
+       }
+      ],
+      "label": "Calculation",
+      "cite": [
+       5,
+       6
+      ]
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Always say what the denominator is: turnover per year, margin per sale, cost per patient day."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A product costs a pharmacy 40 and sells for 52. What are the markup and gross margin?",
+      "options": [
+       "Markup 23.1%, margin 30%",
+       "Markup 30%, margin 23.1%",
+       "Both 30%",
+       "Markup 12%, margin 12%",
+       "Markup 77%, margin 30%"
+      ],
+      "a": 1,
+      "why": "Markup is gain divided by cost: 12/40 = 30%. Margin is gain divided by price: 12/52 = 23.1%. {9}",
+      "cite": [
+       9
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A hospital pharmacy has annual COGS of 24,000,000 and an average inventory of 2,000,000. What are the turnover and days on hand?",
+      "options": [
+       "12 turns; 30 days",
+       "6 turns; 61 days",
+       "24 turns; 15 days",
+       "12 turns; 61 days",
+       "2 turns; 183 days"
+      ],
+      "a": 0,
+      "why": "Turnover is 24,000,000 / 2,000,000 = 12 turns a year. Days on hand = 365 / 12, about 30 days. {2}",
+      "cite": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "process",
+   "title": "Budget cycle and variance review",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Monthly budget variance review",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Monthly report arrives"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Is variance outside the set limit?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "No action",
+        "items": [
+         "Note and keep tracking"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Find the driver",
+        "items": [
+         "Volume or census",
+         "Price or mix",
+         "Shortage or substitution"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Is it controllable?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Act",
+        "items": [
+         "Formulary or protocol change",
+         "Contract or purchasing change",
+         "Waste and returns review"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Explain and forecast",
+        "items": [
+         "Write variance note",
+         "Reforecast the year",
+         "Ask for budget adjustment"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       2
+      ],
+      "caption": "Variances driven by volume are explained and the budget reforecast; price and mix variances call for action."
+     }
+    },
+    {
+     "h": "Annual cycle"
+    },
+    {
+     "ul": [
+      "**Plan:** gather volume forecast, price assumptions, new drugs in pipeline",
+      "**Request:** submit operating and capital requests with justification",
+      "**Approve:** finance and leadership review",
+      "**Track:** monthly actual versus budget",
+      "**Explain:** variance notes to leadership",
+      "**Adjust:** reforecast and corrective actions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "containment",
+   "title": "Cost containment strategies",
+   "blocks": [
+    {
+     "table": {
+      "title": "Strategies",
+      "cols": [
+       "What it is",
+       "Watch-outs"
+      ],
+      "rows": [
+       {
+        "group": "Formulary and prescribing"
+       },
+       {
+        "label": "Formulary restriction and therapeutic interchange",
+        "cells": [
+         "Use the least costly equivalent through the P&T committee; see [[Formulary management and the P&T committee|formulary]]",
+         "Must keep clinical safety first {11}"
+        ]
+       },
+       {
+        "label": "Generic and biosimilar substitution",
+        "cells": [
+         "Lower acquisition cost",
+         "Check protocols, switch policies and patient education"
+        ]
+       },
+       {
+        "label": "IV to oral conversion and dose rounding",
+        "cells": [
+         "Reduces cost and nursing time",
+         "Needs pharmacist protocol authority"
+        ]
+       },
+       {
+        "label": "Waste reduction: vial sizes, batching, dose banding",
+        "cells": [
+         "Cuts discarded drug",
+         "Follow sterile compounding rules"
+        ]
+       },
+       {
+        "group": "Purchasing and inventory"
+       },
+       {
+        "label": "Prime vendor and group purchasing",
+        "cells": [
+         "Volume discounts",
+         "Contract compliance matters; see [[Inventory management and purchasing|inventory]]"
+        ]
+       },
+       {
+        "label": "[[Par levels|par]] and turnover targets",
+        "cells": [
+         "Cuts stock holding cost",
+         "Too lean risks stock-outs"
+        ]
+       },
+       {
+        "label": "Return and expiry management",
+        "cells": [
+         "Recovers value",
+         "Track returns credit"
+        ]
+       },
+       {
+        "label": "Automation",
+        "cells": [
+         "Dispensing cabinets and robots reduce loss; see [[Pharmacy automation and dispensing systems|automation]]",
+         "Payback analysis needed"
+        ]
+       },
+       {
+        "group": "Revenue"
+       },
+       {
+        "label": "Outpatient and specialty pharmacy capture",
+        "cells": [
+         "Keeps patients in system",
+         "Payer contracts and access rules"
+        ]
+       },
+       {
+        "label": "[[340B|340b]]",
+        "cells": [
+         "Savings on outpatient drugs for eligible entities",
+         "Strict compliance rules {8}"
+        ]
+       }
+      ],
+      "label": "Strategy",
+      "cite": [
+       2,
+       8,
+       11
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "==A good saving never beats a safe order.== Any cost action should pass the P&T committee and a safety check. {11}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "revenue",
+   "title": "Reimbursement and revenue",
+   "blocks": [
+    {
+     "h": "How pharmacies are paid"
+    },
+    {
+     "ul": [
+      "**Third-party payment**",
+      [
+       "Payer pays ingredient cost plus dispensing fee, less patient copay",
+       "Rates follow a benchmark (NADAC, MAC or AWP-based)",
+       "Contracts are usually set by a pharmacy benefit manager; see [[Pharmacy benefit managers and third-party payers|pbm]]"
+      ],
+      "**Hospital outpatient and infusion**",
+      [
+       "Part B drugs are paid at average sales price plus an add-on",
+       "Billing codes and documentation drive payment"
+      ],
+      "**Medicare Part D**",
+      [
+       "Pharmacy price concessions have been applied at the point of sale since 2024; check current rules"
+      ],
+      "**Cognitive services**",
+      [
+       "Medication therapy management and clinic visits may be billable depending on payer and state"
+      ]
+     ]
+    },
+    {
+     "h": "340B drug pricing program {8}"
+    },
+    {
+     "ul": [
+      "**What it is**",
+      [
+       "Eligible hospitals and clinics buy outpatient drugs at a discounted ceiling price",
+       "Savings are retained to support services"
+      ],
+      "**Compliance**",
+      [
+       "No diversion to ineligible patients",
+       "No duplicate discounts (340B and Medicaid rebate)",
+       "Audits by the program regulator",
+       "Contract pharmacy arrangements need oversight"
+      ],
+      "**Debate**",
+      [
+       "Critics say savings do not always reach low-income patients {8}"
+      ]
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A payer reimburses ingredient cost of 20 plus a 10 dispensing fee. The pharmacy acquisition cost is 24. What is the gross margin on the prescription?",
+      "options": [
+       "6",
+       "-4",
+       "10",
+       "30",
+       "4"
+      ],
+      "a": 0,
+      "why": "Payment is 20 + 10 = 30. Gross margin is 30 − 24 = 6. {9}",
+      "cite": [
+       9
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pharmacoeconomics",
+   "title": "Pharmacoeconomics and showing value",
+   "blocks": [
+    {
+     "h": "Types of analysis {4, 5}"
+    },
+    {
+     "table": {
+      "title": "Types of analysis",
+      "cols": [
+       "Measures",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Cost-minimization",
+        "cells": [
+         "Cost only, same outcome",
+         "Cheapest option"
+        ]
+       },
+       {
+        "label": "Cost-effectiveness",
+        "cells": [
+         "Cost per clinical unit (e.g. event avoided)",
+         "Cost per unit effect"
+        ]
+       },
+       {
+        "label": "Cost-utility",
+        "cells": [
+         "Cost per quality-adjusted life year ([[QALY|qaly]])",
+         "ICER per QALY"
+        ]
+       },
+       {
+        "label": "Cost-benefit",
+        "cells": [
+         "Money for both cost and benefit",
+         "Net benefit or ratio"
+        ]
+       },
+       {
+        "label": "[[Budget impact|bia]]",
+        "cells": [
+         "Effect on total spending of adopting a drug",
+         "Annual cost to the payer or hospital {7}"
+        ]
+       }
+      ],
+      "label": "Type",
+      "cite": [
+       4,
+       5,
+       7
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**ICER thresholds**",
+      [
+       "There is no single true threshold",
+       "Cost-per-QALY benchmarks such as 50,000 have been used for decades, and higher figures are now often discussed {6}"
+      ],
+      "**Reporting**",
+      [
+       "Use a recognised reporting standard (CHEERS 2022) so analyses are comparable {4}",
+       "State perspective, time horizon, discounting and uncertainty (sensitivity analysis)"
+      ],
+      "**Clinical pharmacy value**",
+      [
+       "Reviews show clinical pharmacy services return more in benefit than they cost, though study quality varies {9, 10}",
+       "Separate true savings from cost avoidance in reports"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "==Budget impact asks 'can we afford it'; cost-effectiveness asks 'is it good value'.== Both are needed for a formulary decision. {5, 7}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Settings",
+   "blocks": [
+    {
+     "table": {
+      "title": "Settings",
+      "cols": [
+       "Financial focus"
+      ],
+      "rows": [
+       {
+        "label": "Community pharmacy",
+        "cells": [
+         "Margin per script, inventory turnover, third-party contracts, cash flow, wholesaler terms"
+        ]
+       },
+       {
+        "label": "Hospital pharmacy",
+        "cells": [
+         "Department budget, drug expense per adjusted patient day, formulary, 340B, infusion revenue"
+        ]
+       },
+       {
+        "label": "Health-system or specialty pharmacy",
+        "cells": [
+         "Revenue cycle, payer contracting, access and adherence outcomes"
+        ]
+       },
+       {
+        "label": "Ambulatory care clinic",
+        "cells": [
+         "Billing for services, collaborative practice, value-based contracts"
+        ]
+       },
+       {
+        "label": "Long-term care",
+        "cells": [
+         "Per-diem contracts, returns, consultant pharmacist fees"
+        ]
+       },
+       {
+        "label": "Saudi (SFDA) and UK (NHS) notes",
+        "cells": [
+         "Public systems budget centrally; UK pharmacies are paid through national contracts. Rules differ by jurisdiction and change"
+        ]
+       }
+      ],
+      "label": "Setting",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "urgent",
+   "title": "Urgent and on-call financial decisions",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Drug shortage of a critical product",
+      "Sudden wholesaler price spike or allocation",
+      "Recall or expired stock found",
+      "Controlled-substance loss"
+     ]
+    },
+    {
+     "h": "First hour"
+    },
+    {
+     "ul": [
+      "Check inventory and days of supply for the affected drug",
+      "Find clinical alternatives with the P&T chair or on-call clinical pharmacist",
+      "Contact wholesaler, manufacturer, alternate suppliers; check regulatory emergency-import options",
+      "Tell nursing and prescribers what is available"
+     ]
+    },
+    {
+     "h": "Principles {2, 3}"
+    },
+    {
+     "ul": [
+      "**Safety first:** do not buy from unverified gray-market suppliers",
+      "**Document:** reason, price, supplier, approval",
+      "**Conserve:** restrict to the clinical indications that need it",
+      "**Keep records:** cost impact for the budget variance note"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Buying from an unlicensed source",
+      "Giving a new product without updating pump libraries or labels",
+      "Not recording the extra cost",
+      "Using a substitute with a different concentration"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "==For a shortage, the first call is the clinical team, not the purchasing desk.== Choose the alternative, then price it. {2}"
+     }
+    },
+    {
+     "mcq": {
+      "q": "The pharmacy learns that a critical injectable will be unavailable for weeks. A gray-market vendor offers it at a high price. What is the best action?",
+      "options": [
+       "Buy from the gray-market vendor immediately",
+       "Use the shortage process: assess supply, restrict use, select an alternative via P&T, and buy only from verified suppliers",
+       "Ignore the problem",
+       "Substitute any similar product without notice",
+       "Raise the budget and wait"
+      ],
+      "a": 1,
+      "why": "ASHP shortage guidance supports an organised response with clinical review and communication, and avoids unverified suppliers. {2}",
+      "cite": [
+       2
+      ]
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence, standards and controversies",
+   "blocks": [
+    {
+     "h": "Key sources"
+    },
+    {
+     "ul": [
+      "**ASHP guidelines on managing drug product shortages** set out a team approach {2}",
+      "**Impact of shortages:** US health systems reported large added labor and drug costs {3}",
+      "**Annual national drug-spending trends reports** project spending and its drivers {1}",
+      "**CHEERS 2022** sets reporting standards for economic evaluations {4}",
+      "**Second US Panel on Cost-Effectiveness** gives methods for analyses {5}",
+      "**ISPOR budget-impact principles** guide affordability analyses {7}",
+      "**ASHP P&T statement** places cost review inside the formulary system {11}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Whether 340B savings reach patients {8}",
+      "Value thresholds per QALY {6}",
+      "How to count cost avoidance versus true savings",
+      "Fairness of rebate and price benchmark systems",
+      "Mark-ups and pricing transparency in the supply chain"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "==Cost avoidance is not on the bottom line.== Only actual spending reduction counts as savings. {9}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Gross margin",
+        "Revenue − COGS"
+       ],
+       [
+        "Markup",
+        "(Price − cost) / cost"
+       ],
+       [
+        "Margin vs markup",
+        "Cost 40, price 52: markup 30%, margin 23.1%"
+       ],
+       [
+        "Inventory turnover",
+        "COGS / average inventory; days on hand = 365 / turnover"
+       ],
+       [
+        "Variance",
+        "Actual − budget"
+       ],
+       [
+        "Break-even",
+        "Fixed costs / (price − variable cost)"
+       ],
+       [
+        "Payback",
+        "Cost / annual savings"
+       ],
+       [
+        "ICER",
+        "Δ cost / Δ effect"
+       ],
+       [
+        "Operating vs capital budget",
+        "Daily costs vs large multi-year equipment"
+       ],
+       [
+        "Zero-based budget",
+        "Justify every line from zero"
+       ],
+       [
+        "Flexible budget",
+        "Moves with volume (patient days)"
+       ],
+       [
+        "NADAC",
+        "Survey-based acquisition benchmark (Medicaid)"
+       ],
+       [
+        "340B",
+        "Discount outpatient drugs; no diversion, no duplicate discount"
+       ],
+       [
+        "Savings vs cost avoidance",
+        "Avoidance is not cash saved"
+       ]
+      ],
+      "cite": [
+       2,
+       5,
+       8,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**Margin vs markup:** margin uses price, markup uses cost {9}",
+      "**Turnover:** COGS divided by average inventory {2}",
+      "**Days on hand:** 365 divided by turnover {2}",
+      "**Variance:** actual minus budget; explain by volume, price, mix {2}",
+      "**Flexible budget:** adjusts to volume",
+      "**ICER:** extra cost per extra QALY {5, 6}",
+      "**Budget impact analysis:** total spending change from adopting a drug {7}",
+      "**340B:** discounted outpatient drugs for eligible entities; avoid diversion and duplicate discounts {8}",
+      "**Cost avoidance:** not savings {9}",
+      "**Shortages:** safe supplier, clinical review, document {2, 3}",
+      "**Related:** [[Formulary management and the P&T committee|formulary]], [[Inventory management and purchasing|inventory]] and [[Pharmacy benefit managers and third-party payers|pbm]]"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Tichy EM, Hoffman JM, Tadrous M, et al. National trends in prescription drug expenditures and projections for 2024. *Am J Health Syst Pharm*. 2024;81(14):583-598.",
+   "doi": "10.1093/ajhp/zxae105",
+   "title": "Drug expenditure trends 2024",
+   "source": "AJHP · 2024"
+  },
+  {
+   "text": "Fox ER, McLaughlin MM. ASHP guidelines on managing drug product shortages. *Am J Health Syst Pharm*. 2018.",
+   "doi": "10.2146/ajhp180441",
+   "title": "ASHP drug shortage guidelines",
+   "source": "AJHP · 2018"
+  },
+  {
+   "text": "Kaakeh R, Sweet BV, Reilly C, et al. Impact of drug shortages on U.S. health systems. *Am J Health Syst Pharm*. 2011;68(19):1811-1819.",
+   "doi": "10.2146/ajhp110210",
+   "title": "Impact of drug shortages",
+   "source": "AJHP · 2011"
+  },
+  {
+   "text": "Husereau D, Drummond M, Augustovski F, et al. Consolidated Health Economic Evaluation Reporting Standards 2022 (CHEERS 2022) statement. *BMJ*. 2022;376:e067975.",
+   "doi": "10.1136/bmj-2021-067975",
+   "title": "CHEERS 2022",
+   "source": "BMJ · 2022"
+  },
+  {
+   "text": "Sanders GD, Neumann PJ, Basu A, et al. Recommendations for conduct, methodological practices, and reporting of cost-effectiveness analyses: Second Panel on Cost-Effectiveness in Health and Medicine. *JAMA*. 2016;316(10):1093-1103.",
+   "doi": "10.1001/jama.2016.12195",
+   "title": "Second Panel on cost-effectiveness",
+   "source": "JAMA · 2016"
+  },
+  {
+   "text": "Neumann PJ, Cohen JT, Weinstein MC. Updating cost-effectiveness: the curious resilience of the $50,000-per-QALY threshold. *N Engl J Med*. 2014;371(9):796-797.",
+   "doi": "10.1056/NEJMp1405158",
+   "title": "Cost per QALY threshold",
+   "source": "NEJM · 2014"
+  },
+  {
+   "text": "Sullivan SD, Mauskopf JA, Augustovski F, et al. Budget impact analysis: principles of good practice: report of the ISPOR 2012 Budget Impact Analysis Good Practice II Task Force. *Value Health*. 2014;17(1):5-14.",
+   "doi": "10.1016/j.jval.2013.08.2291",
+   "title": "ISPOR budget impact principles",
+   "source": "Value Health · 2014"
+  },
+  {
+   "text": "Conti RM, Bach PB. The 340B drug discount program: hospitals generate profits by expanding to reach more affluent communities. *Health Aff*. 2014;33(10):1786-1792.",
+   "doi": "10.1377/hlthaff.2014.0540",
+   "title": "340B hospital profits",
+   "source": "Health Affairs · 2014"
+  },
+  {
+   "text": "Schumock GT, Butler MG, Meek PD, et al. Evidence of the economic benefit of clinical pharmacy services: 1996-2000. *Pharmacotherapy*. 2003;23(1):113-132.",
+   "doi": "10.1592/phco.23.1.113.31910",
+   "title": "Economic benefit of clinical pharmacy",
+   "source": "Pharmacotherapy · 2003"
+  },
+  {
+   "text": "Chisholm-Burns MA, Kim Lee J, Spivey CA, et al. US pharmacists' effect as team members on patient care: systematic review and meta-analyses. *Med Care*. 2010;48(10):923-933.",
+   "doi": "10.1097/MLR.0b013e3181e57962",
+   "title": "Pharmacists as team members",
+   "source": "Med Care · 2010"
+  },
+  {
+   "text": "ASHP statement on the pharmacy and therapeutics committee and the formulary system. *Am J Health Syst Pharm*. 2008;65(24):2384-2386.",
+   "doi": "10.2146/ajhp080413",
+   "title": "ASHP P&T statement",
+   "source": "AJHP · 2008"
+  }
+ ],
+ "glossary": {
+  "formulary": [
+   "Formulary management and the P&T committee",
+   "DrKard pharmacy page on how drugs are selected and restricted.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "inventory": [
+   "Inventory management and purchasing",
+   "DrKard pharmacy page on par levels, turnover and wholesaler contracts.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "pbm": [
+   "Pharmacy benefit managers and third-party payers",
+   "DrKard pharmacy page on PBMs, rebates and claims adjudication.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "automation": [
+   "Pharmacy automation and dispensing systems",
+   "DrKard pharmacy page on cabinets, robots and barcode checks.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "cogs": [
+   "Cost of goods sold (COGS)",
+   "Purchase cost of drugs sold in a period.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "margin": [
+   "Gross margin",
+   "Revenue minus COGS, often shown as a percentage of revenue.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "markup": [
+   "Markup",
+   "Selling price minus cost, as a share of cost.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "turnover": [
+   "Inventory turnover",
+   "COGS divided by average inventory; shows how fast stock sells.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "variance": [
+   "Budget variance",
+   "Actual spending minus budget.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "wac": [
+   "WAC",
+   "Wholesale acquisition cost: list price from manufacturer to wholesaler.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "awp": [
+   "AWP",
+   "Average wholesale price: published benchmark used in some reimbursement contracts.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "nadac": [
+   "NADAC",
+   "National average drug acquisition cost: survey benchmark used by Medicaid.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "340b": [
+   "340B program",
+   "US program giving eligible entities discounted outpatient drug prices.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "icer": [
+   "ICER",
+   "Incremental cost-effectiveness ratio: extra cost per extra unit of benefit.",
+   "Pharmacy › Pharmacoeconomics"
+  ],
+  "qaly": [
+   "QALY",
+   "Quality-adjusted life year: one year in full health.",
+   "Pharmacy › Pharmacoeconomics"
+  ],
+  "bia": [
+   "Budget impact analysis",
+   "Estimate of total spending change if a drug is adopted.",
+   "Pharmacy › Pharmacoeconomics"
+  ],
+  "cost avoidance": [
+   "Cost avoidance",
+   "Cost that did not happen because of an action; not cash saved.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "par": [
+   "Par level",
+   "Target stock quantity that triggers reorder.",
+   "Pharmacy › Pharmacy practice and management"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-10",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

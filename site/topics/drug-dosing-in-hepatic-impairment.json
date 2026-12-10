@@ -1,0 +1,1491 @@
+{
+ "title": "Drug dosing in hepatic impairment",
+ "category": [
+  "Pharmacy",
+  "Pharmacokinetics and TDM"
+ ],
+ "aliases": [
+  "liver disease dosing",
+  "cirrhosis dosing",
+  "hepatic dose adjustment",
+  "Child-Pugh dosing",
+  "hepatic insufficiency",
+  "liver impairment dose"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "The liver clears a large share of drugs by metabolism and bile. In **cirrhosis**, blood flow, enzyme activity, albumin and bile flow all change, so drug exposure, protein binding and sensitivity can all shift. There is no single liver equivalent of creatinine clearance. {1, 2, 6}"
+    },
+    {
+     "p": "Labels group patients by **[[Child-Pugh|child-pugh]]** class (A, B, C), which is crude but is the common language. Dose advice is often 'start low, go slow', avoid in class C, or no data. Real patients also have kidney, sodium, bleeding and brain changes that matter as much as enzymes. {1, 3, 4}"
+    },
+    {
+     "p": "The key decisions are: is this drug cleared by the liver, is its extraction high or low, is the therapeutic index narrow, and does it harm what cirrhosis already damages (brain, kidney, gut bleeding, blood pressure)? Then choose a safer agent or a lower, slower dose, and monitor effect rather than a liver test. {1, 3, 4, 5}"
+    },
+    {
+     "p": "For clearance concepts, see [[hepatic clearance and extraction ratio|hepatic clearance and extraction ratio]]. For kidney equations, see [[estimating kidney function for drug dosing|estimating kidney function for drug dosing]]."
+    },
+    {
+     "mindmap": {
+      "root": "Drug dosing in hepatic impairment",
+      "nodes": [
+       {
+        "t": "Principles",
+        "s": "principles",
+        "c": [
+         "Flow, enzymes, binding",
+         "Extraction ratio"
+        ]
+       },
+       {
+        "t": "Grading",
+        "s": "grading",
+        "c": [
+         "Child-Pugh",
+         "MELD, ALBI limits"
+        ]
+       },
+       {
+        "t": "Pharmacokinetics",
+        "s": "pk",
+        "c": [
+         "First-pass and shunting",
+         "Albumin, free drug"
+        ]
+       },
+       {
+        "t": "Approach",
+        "s": "approach",
+        "c": [
+         "Choose, then dose",
+         "Titrate to effect"
+        ]
+       },
+       {
+        "t": "Drug examples",
+        "s": "drugs",
+        "c": [
+         "Label adjustments",
+         "Classes to avoid"
+        ]
+       },
+       {
+        "t": "Monitoring",
+        "s": "monitoring",
+        "c": [
+         "Effect not LFTs",
+         "Kidney, sodium, glucose"
+        ]
+       },
+       {
+        "t": "Special",
+        "s": "special",
+        "c": [
+         "Acute liver injury",
+         "Cholestasis, alcohol"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Sedative HE",
+         "Acetaminophen overdose"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "principles",
+   "title": "Principles",
+   "blocks": [
+    {
+     "ul": [
+      "**Hepatic clearance:** Blood flow, intrinsic enzyme activity and unbound fraction set how fast the liver removes a drug {1, 6}",
+      "**Well-stirred model:** CL(H) = Q × fu × CL(int) ÷ [Q + fu × CL(int)]; Q is hepatic blood flow {6, 14}",
+      "**High extraction drugs (ER above about 0.7)**",
+      [
+       "Clearance is limited by blood flow",
+       "Change in enzyme activity has little effect on IV clearance",
+       "Oral bioavailability is low (F ≈ 1 − ER) and can rise sharply with shunting {1, 6}",
+       "Examples: propranolol, morphine, labetalol, verapamil, lidocaine, midazolam (partly)"
+      ],
+      "**Low extraction drugs (ER below about 0.3)**",
+      [
+       "Clearance depends on enzyme activity and protein binding",
+       "Falling enzyme function and albumin both matter",
+       "Examples: warfarin, diazepam, phenytoin, theophylline, many antidepressants"
+      ],
+      "**Intermediate drugs:** Both flow and enzymes matter",
+      "**Biliary excretion:** Cholestasis cuts clearance of drugs excreted in bile (rifampin, some cephalosporins, statins) {1}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "What it means for dosing"
+      ],
+      "rows": [
+       {
+        "label": "Lower hepatic blood flow and portosystemic shunts",
+        "cells": [
+         "High-ER oral drugs bypass first-pass; exposure rises"
+        ]
+       },
+       {
+        "label": "Lower CYP activity (not all isoenzymes equally)",
+        "cells": [
+         "Longer half-lives for CYP-cleared drugs {7}"
+        ]
+       },
+       {
+        "label": "Lower albumin and altered binding",
+        "cells": [
+         "Higher free fraction of highly bound drugs"
+        ]
+       },
+       {
+        "label": "Ascites and edema",
+        "cells": [
+         "Larger volume of distribution for water-soluble drugs; loading may need to rise"
+        ]
+       },
+       {
+        "label": "Hepatorenal changes",
+        "cells": [
+         "Kidney function overestimated by creatinine; renal drugs accumulate {9}"
+        ]
+       },
+       {
+        "label": "Portal hypertension and gut edema",
+        "cells": [
+         "Variable absorption; slower gastric emptying"
+        ]
+       },
+       {
+        "label": "Brain sensitivity",
+        "cells": [
+         "Sedatives trigger encephalopathy at normal doses {10}"
+        ]
+       }
+      ],
+      "label": "Change",
+      "cite": [
+       1,
+       7,
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Calculation fact: for a high-ER drug, F ≈ 1 − ER. If shunting drops ER from 0.8 to 0.4, F rises from about 0.2 to 0.6, a threefold higher oral exposure from the same tablet. {1, 6}"
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grading",
+   "title": "Grading liver function",
+   "blocks": [
+    {
+     "h": "Child-Pugh score {3}"
+    },
+    {
+     "calc": {
+      "title": "Child-Pugh score",
+      "cite": [
+       3
+      ],
+      "items": [
+       {
+        "t": "Total bilirubin",
+        "opts": [
+         [
+          "Below 2 mg/dL (34 micromol/L)",
+          1
+         ],
+         [
+          "2 to 3 mg/dL",
+          2
+         ],
+         [
+          "Above 3 mg/dL (51 micromol/L)",
+          3
+         ]
+        ]
+       },
+       {
+        "t": "Serum albumin",
+        "opts": [
+         [
+          "Above 3.5 g/dL",
+          1
+         ],
+         [
+          "2.8 to 3.5 g/dL",
+          2
+         ],
+         [
+          "Below 2.8 g/dL",
+          3
+         ]
+        ]
+       },
+       {
+        "t": "INR",
+        "opts": [
+         [
+          "Below 1.7",
+          1
+         ],
+         [
+          "1.7 to 2.3",
+          2
+         ],
+         [
+          "Above 2.3",
+          3
+         ]
+        ]
+       },
+       {
+        "t": "Ascites",
+        "opts": [
+         [
+          "None",
+          1
+         ],
+         [
+          "Mild or controlled with diuretics",
+          2
+         ],
+         [
+          "Moderate to severe or refractory",
+          3
+         ]
+        ]
+       },
+       {
+        "t": "Hepatic encephalopathy",
+        "opts": [
+         [
+          "None",
+          1
+         ],
+         [
+          "Grade 1 to 2, or controlled with medication",
+          2
+         ],
+         [
+          "Grade 3 to 4, or refractory",
+          3
+         ]
+        ]
+       }
+      ],
+      "bands": [
+       {
+        "max": 6,
+        "t": "Class A (5 to 6): well compensated",
+        "d": "Most drugs allowed at usual doses; lower doses for high-ER or sensitive drugs."
+       },
+       {
+        "min": 7,
+        "max": 9,
+        "t": "Class B (7 to 9): significant compromise",
+        "d": "Reduce dose of hepatically cleared drugs; avoid where labelled."
+       },
+       {
+        "min": 10,
+        "t": "Class C (10 to 15): decompensated",
+        "d": "Many labels say avoid; if used, lowest dose, longest interval, close monitoring."
+       }
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Used by:** Most FDA and EMA labels set hepatic impairment categories by Child-Pugh class {1, 3}",
+      "**Limits:** Subjective items (ascites, encephalopathy); not validated for dose prediction for most drugs; invalid in acute liver injury {2, 11}",
+      "**Alternatives**",
+      [
+       "MELD and MELD-Na: predict mortality, rarely used for dosing",
+       "ALBI grade: albumin and bilirubin, used in oncology {15}",
+       "Dynamic tests (galactose, indocyanine green): research or specialist only"
+      ],
+      "**Liver enzymes (ALT, AST) are not function tests:** They show injury, not clearance {1, 2}",
+      "**Bilirubin and albumin:** Better markers of function than transaminases {1, 3}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Record the Child-Pugh class and date in the chart when you adjust. Class changes with ascites and encephalopathy, and the dose may need to change with it. {3, 5}"
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Child-Pugh was derived in 1973 to predict surgical risk in variceal bleeding, not to dose drugs. Its use in labels is a convention, not a PK law. {3, 11}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pk",
+   "title": "Pharmacokinetic changes in detail",
+   "blocks": [
+    {
+     "h": "First-pass and shunting {1, 6}"
+    },
+    {
+     "ul": [
+      "Oral dose of high-ER drugs: reduce by a large margin or use a non-hepatic alternative (per local protocol)",
+      "IV route avoids first-pass but not the liver's flow-limited clearance",
+      "Drugs given as prodrugs may be less activated if enzymes fall (clopidogrel, codeine, tramadol)"
+     ]
+    },
+    {
+     "h": "CYP and phase II {7, 12}"
+    },
+    {
+     "ul": [
+      "CYP activity falls with disease severity, but not uniformly",
+      [
+       "Some isoenzymes (such as CYP2C19) fall earlier and more than others",
+       "CYP2D6 is often relatively preserved until advanced disease; patterns differ between studies {7}"
+      ],
+      "Glucuronidation is relatively preserved until late disease",
+      [
+       "Lorazepam, oxazepam and temazepam (glucuronidated) are often preferred to diazepam in practice {5}"
+      ],
+      "Enzyme induction by alcohol (CYP2E1) can persist in non-cirrhotic alcohol disease {1}"
+     ]
+    },
+    {
+     "h": "Protein binding and free drug {1}"
+    },
+    {
+     "ul": [
+      "Albumin falls; bilirubin and uremic toxins compete for binding sites",
+      "Total concentrations of highly bound drugs can look low while free drug is normal or high",
+      "Examples: phenytoin, valproate, warfarin",
+      "Dose to free levels or clinical effect where assays exist"
+     ]
+    },
+    {
+     "h": "Volume of distribution"
+    },
+    {
+     "ul": [
+      "Ascites and edema enlarge the apparent volume for hydrophilic drugs",
+      [
+       "Loading dose may need to be unchanged or higher; maintenance still falls if clearance falls",
+       "Example: aminoglycoside peak depends on volume; see [[one-compartment pharmacokinetic model|one-compartment pharmacokinetic model]]"
+      ]
+     ]
+    },
+    {
+     "h": "Worked example (illustrative numbers)"
+    },
+    {
+     "table": {
+      "cols": [
+       "Healthy",
+       "Cirrhosis with shunting"
+      ],
+      "rows": [
+       {
+        "label": "Extraction ratio",
+        "cells": [
+         "0.8",
+         "0.4"
+        ]
+       },
+       {
+        "label": "Oral bioavailability (F ≈ 1 − ER)",
+        "cells": [
+         "0.2",
+         "0.6"
+        ]
+       },
+       {
+        "label": "Same 10 mg oral dose, relative systemic exposure",
+        "cells": [
+         "1 (reference)",
+         "About 3 times"
+        ]
+       },
+       {
+        "label": "Dosing implication",
+        "cells": [
+         "Usual dose",
+         "Start with one-third or less; titrate to effect"
+        ]
+       }
+      ],
+      "label": "Quantity",
+      "cite": [
+       1,
+       6
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "approach",
+   "title": "Approach to dosing",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Choosing a drug and dose in liver disease",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 1,
+        "k": "start",
+        "t": "Cirrhosis or hepatic impairment"
+       },
+       {
+        "id": "b",
+        "r": 1,
+        "c": 2,
+        "k": "q",
+        "t": "Acute liver injury, not chronic?"
+       },
+       {
+        "id": "c",
+        "r": 1,
+        "c": 3,
+        "k": "warn",
+        "t": "Child-Pugh does not apply",
+        "items": [
+         "Use drug level and specialist advice"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Is a safer alternative available?"
+       },
+       {
+        "id": "e",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Use agent not cleared by liver",
+        "items": [
+         "Renal or non-hepatic route"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Label gives Child-Pugh advice?"
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Follow label by class",
+        "items": [
+         "Start low, titrate"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "No data: general rules",
+        "items": [
+         "High-ER: reduce oral dose",
+         "Low-ER: extend interval"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Step 1:** Is liver disease acute (hepatitis, toxin) or chronic cirrhosis? {2, 11}",
+      "**Step 2:** Does the drug have a safer alternative with kidney or non-hepatic clearance?",
+      "**Step 3:** Read the label by Child-Pugh class and by renal function",
+      "**Step 4:** If no data, use extraction ratio rules and start low",
+      "**Step 5:** Pick a measurable endpoint (BP, pain score, INR, level) and a recheck time",
+      "**Step 6:** Review at each admission; class and kidney function change {5}"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Practical rule"
+      ],
+      "rows": [
+       {
+        "label": "High-ER, oral (propranolol, morphine)",
+        "cells": [
+         "Lower first dose; stretch interval; titrate to effect {1, 5}"
+        ]
+       },
+       {
+        "label": "Low-ER, highly bound (warfarin, phenytoin)",
+        "cells": [
+         "Dose to INR or free level; expect sensitivity {1}"
+        ]
+       },
+       {
+        "label": "Prodrug needing hepatic activation",
+        "cells": [
+         "Consider a drug that is already active"
+        ]
+       },
+       {
+        "label": "Renally cleared drug",
+        "cells": [
+         "Avoid assuming safety; check true GFR in cirrhosis {9}"
+        ]
+       },
+       {
+        "label": "Narrow therapeutic index drug",
+        "cells": [
+         "Use TDM where available; choose a drug with a level"
+        ]
+       },
+       {
+        "label": "Drug that worsens HE, bleeding, renal function or BP",
+        "cells": [
+         "Avoid; see class table below {9, 10, 13}"
+        ]
+       }
+      ],
+      "label": "Situation",
+      "cite": [
+       1,
+       5,
+       9,
+       10,
+       13
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drugs",
+   "title": "Drug examples and classes",
+   "blocks": [
+    {
+     "h": "Examples of label-driven adjustments (check the current label)"
+    },
+    {
+     "table": {
+      "cols": [
+       "Typical label statement",
+       "Comment"
+      ],
+      "rows": [
+       {
+        "label": "Voriconazole",
+        "cells": [
+         "Child-Pugh A and B: usual loading dose, half the maintenance dose; no data in C",
+         "Monitor levels and LFTs"
+        ]
+       },
+       {
+        "label": "Caspofungin",
+        "cells": [
+         "Child-Pugh B: reduced daily maintenance after the usual loading dose; no data in C",
+         "Per label"
+        ]
+       },
+       {
+        "label": "Tigecycline",
+        "cells": [
+         "Child-Pugh C: reduced maintenance dose after the usual loading dose",
+         "Per label"
+        ]
+       },
+       {
+        "label": "Lamotrigine",
+        "cells": [
+         "Moderate or severe impairment: reduce initial, escalation and maintenance doses",
+         "Larger reduction with ascites; per label"
+        ]
+       },
+       {
+        "label": "Quetiapine",
+        "cells": [
+         "Start low; titrate slowly",
+         "Sedation and hypotension"
+        ]
+       },
+       {
+        "label": "Rivaroxaban",
+        "cells": [
+         "Avoid in Child-Pugh B and C (coagulopathy)",
+         "Per label"
+        ]
+       },
+       {
+        "label": "Apixaban",
+        "cells": [
+         "Not recommended in severe impairment; caution in moderate",
+         "Per label"
+        ]
+       },
+       {
+        "label": "Edoxaban",
+        "cells": [
+         "Not recommended in Child-Pugh B and C",
+         "Per label"
+        ]
+       },
+       {
+        "label": "Duloxetine",
+        "cells": [
+         "Avoid in chronic liver disease or substantial alcohol use",
+         "Per label"
+        ]
+       },
+       {
+        "label": "Valproate",
+        "cells": [
+         "Contraindicated in significant hepatic disease",
+         "Per label"
+        ]
+       },
+       {
+        "label": "Metformin",
+        "cells": [
+         "Avoid in significant hepatic impairment (lactic acidosis risk)",
+         "Per label"
+        ]
+       }
+      ],
+      "label": "Drug",
+      "cite": [
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "h": "Common drug groups in cirrhosis {5, 9, 10, 13}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Reason"
+      ],
+      "rows": [
+       {
+        "label": "NSAIDs: avoid",
+        "cells": [
+         "Kidney injury, bleeding, diuretic resistance in ascites {9, 13}"
+        ]
+       },
+       {
+        "label": "ACE inhibitors and ARBs: avoid in ascites",
+        "cells": [
+         "Hypotension and kidney injury {9, 13}"
+        ]
+       },
+       {
+        "label": "Acetaminophen: preferred analgesic at lower total dose (often up to 2 g/day)",
+        "cells": [
+         "Safe at reduced dose; avoid with active heavy alcohol use {8}"
+        ]
+       },
+       {
+        "label": "Opioids: use cautiously",
+        "cells": [
+         "Encephalopathy and constipation; prefer low doses, longer intervals {8, 5}"
+        ]
+       },
+       {
+        "label": "Benzodiazepines and sedative-hypnotics: avoid or minimise",
+        "cells": [
+         "Precipitate encephalopathy; if needed, short-acting glucuronidated agent {5, 10}"
+        ]
+       },
+       {
+        "label": "Non-selective beta blockers (propranolol, carvedilol)",
+        "cells": [
+         "Variceal prophylaxis; reduce or stop with hypotension, AKI or refractory ascites {9, 13}"
+        ]
+       },
+       {
+        "label": "Statins: use with caution",
+        "cells": [
+         "Low-dose in compensated disease; avoid in decompensated per labels {5}"
+        ]
+       },
+       {
+        "label": "Aminoglycosides",
+        "cells": [
+         "Nephrotoxic; avoid where alternatives exist {9}"
+        ]
+       },
+       {
+        "label": "Anticoagulants",
+        "cells": [
+         "Baseline INR unreliable; DOAC labels restrict use in Child-Pugh B and C"
+        ]
+       },
+       {
+        "label": "Proton pump inhibitors",
+        "cells": [
+         "Overused; linked to infection and HE; use only with a clear indication {5}"
+        ]
+       }
+      ],
+      "label": "Class",
+      "cite": [
+       5,
+       8,
+       9,
+       10,
+       13
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "In cirrhosis, the safest analgesic plan is usually scheduled acetaminophen up to a conservative daily cap, topical agents, and the lowest effective dose of a suitable opioid. Avoid NSAIDs entirely if ascites is present. {8, 9}"
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "Monitoring and reassessment",
+   "blocks": [
+    {
+     "ul": [
+      "**Effect first:** Pain score, blood pressure, heart rate, sedation, INR, seizure control, infection response {5}",
+      "**Brain:** Daily mental status check; new drowsiness or confusion means review of sedatives {10}",
+      "**Kidney:** Creatinine, urine output, sodium, potassium; avoid nephrotoxins {9}",
+      "**Liver:** ALT, AST, bilirubin, INR trend for drug-induced injury; repeat if a hepatotoxic drug is added {13}",
+      "**Levels:** Where available (phenytoin free level, voriconazole trough, vancomycin AUC)",
+      "**Glucose:** Cirrhosis impairs glycogen storage; hypoglycemia is common with fasting and insulin",
+      "**Bleeding:** Platelets, INR do not predict bleeding risk well; avoid combining antithrombotics and NSAIDs",
+      "**Reassess** at each admission, after paracentesis, GI bleed, infection or a new diuretic {5, 9}"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special situations",
+   "blocks": [
+    {
+     "ul": [
+      "**Acute liver injury or hepatitis**",
+      [
+       "Child-Pugh does not apply; PK often near normal in mild injury but can fall sharply in fulminant failure {2, 13}",
+       "Stop suspected hepatotoxins; see [[drug-induced liver injury|drug-induced liver injury]]"
+      ],
+      "**Cholestasis:** Avoid drugs cleared in bile; some drugs themselves cause cholestasis {1}",
+      "**Alcohol-related liver disease:** Enzyme changes vary; acetaminophen caps stay conservative {8}",
+      "**Hepatocellular carcinoma:** ALBI and Child-Pugh both guide oncology doses {15}",
+      "**Transplant:** Immunosuppressant dosing follows the transplant protocol; see [[liver transplant immunosuppression|liver transplant immunosuppression]]",
+      "**Obesity and NAFLD:** Mild impairment often does not need adjustment; see [[drug dosing in obesity|drug dosing in obesity]]",
+      "**Pregnancy and children:** Few data; per local protocol",
+      "**Renal failure with cirrhosis:** Use eGFR from cystatin C or measured clearance where decisions are critical {9}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "New drowsiness, asterixis or confusion after a sedative or opioid",
+      "Overdose of acetaminophen in a patient with cirrhosis or chronic alcohol use",
+      "Hypotension after beta blocker, ACE inhibitor or vasodilator in ascites",
+      "Rising creatinine after NSAID, aminoglycoside or contrast",
+      "Bleeding with raised INR on a DOAC or warfarin"
+     ]
+    },
+    {
+     "h": "First 10 minutes {10}"
+    },
+    {
+     "ul": [
+      "Stop or hold the likely culprit (sedative, opioid, NSAID, diuretic)",
+      "Check airway, glucose, vital signs and a recent medication list",
+      "Send CBC, creatinine, sodium, potassium, INR, bilirubin, lactate and cultures if febrile",
+      "Treat precipitants of encephalopathy: infection, bleed, constipation, electrolytes, drugs {10}",
+      "Call hepatology and the ICU early for grade 3 to 4 encephalopathy"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Drowsy patient with cirrhosis after a new medicine",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 1,
+        "k": "start",
+        "t": "Confusion or sedation in cirrhosis"
+       },
+       {
+        "id": "b",
+        "r": 1,
+        "c": 2,
+        "k": "q",
+        "t": "New sedative or opioid given?"
+       },
+       {
+        "id": "c",
+        "r": 1,
+        "c": 3,
+        "k": "tx",
+        "t": "Hold it; supportive care",
+        "items": [
+         "Lactulose per protocol",
+         "Look for other triggers"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Infection, bleed or AKI present?"
+       },
+       {
+        "id": "e",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Treat the precipitant urgently",
+        "items": [
+         "Cultures, antibiotics per protocol",
+         "Specialist input"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 2,
+        "k": "ok",
+        "t": "Reassess mental status; recheck doses"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "cite": [
+       10
+      ]
+     }
+    },
+    {
+     "h": "Immediate treatment"
+    },
+    {
+     "ul": [
+      "**Encephalopathy:** Lactulose and other therapy per local protocol and AASLD guidance {10}",
+      "**Acetaminophen overdose in cirrhosis:** Acetylcysteine per local protocol; treat early because the nomogram may under-call risk in chronic alcohol use or poor nutrition {8}",
+      "**Hypotension:** Stop vasodilators and beta blockers; resuscitate per local protocol; avoid fluid overload",
+      "**Hepatorenal risk:** Stop diuretics and nephrotoxins; albumin and vasoconstrictors per AASLD guidance {9}"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Using ALT and AST as a function test",
+      "Choosing diazepam or a long-acting benzodiazepine for agitation",
+      "Using the creatinine value alone for a renally cleared drug",
+      "Continuing home NSAIDs in a patient admitted with ascites",
+      "Ignoring a negative acetaminophen level and delayed treatment"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am a cirrhotic patient who becomes drowsy after a night-time sedative needs a drug review before any scan. Stop the sedative first. {10}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence, guidelines and controversies",
+   "blocks": [
+    {
+     "h": "Guideline and review positions"
+    },
+    {
+     "table": {
+      "cols": [
+       "Source"
+      ],
+      "rows": [
+       {
+        "label": "NSAIDs avoided in cirrhosis with ascites",
+        "cells": [
+         "AASLD 2021; EASL 2018 {9, 13}"
+        ]
+       },
+       {
+        "label": "ACE inhibitors and ARBs avoided in ascites",
+        "cells": [
+         "AASLD 2021; EASL 2018 {9, 13}"
+        ]
+       },
+       {
+        "label": "Sedatives and opioids are common HE precipitants",
+        "cells": [
+         "AASLD/EASL HE guideline {10}"
+        ]
+       },
+       {
+        "label": "Child-Pugh class is the label standard but lacks validation for dosing",
+        "cells": [
+         "Delcò 2005; Verbeeck 2008 {1, 2}"
+        ]
+       },
+       {
+        "label": "Drug dosing in cirrhosis often relies on low-quality evidence and expert opinion",
+        "cells": [
+         "Weersink 2016 {5}"
+        ]
+       },
+       {
+        "label": "DILI guidelines recommend stopping suspected hepatotoxins and using causality tools",
+        "cells": [
+         "EASL 2019 {13}"
+        ]
+       }
+      ],
+      "label": "Position",
+      "cite": [
+       1,
+       2,
+       5,
+       9,
+       10,
+       13
+      ]
+     },
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Key studies and reviews"
+    },
+    {
+     "ul": [
+      "**Pugh 1973:** Origin of the Child-Pugh score in surgical risk {3}",
+      "**Verbeeck 2008 and Delcò 2005:** Reviews of PK and dose adjustment in liver disease {1, 2}",
+      "**Weersink 2016:** Literature review and expert opinion on safety and dosing in cirrhosis {5}",
+      "**Frye 2006:** Liver disease modulates individual CYP enzymes unevenly {7}",
+      "**Johnson 2010 and Edginton 2008:** Physiology-based models of clearance in cirrhosis {12, 14}",
+      "**Rodighiero 1999:** Early synthesis of PK effects of liver disease {6}"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Child-Pugh versus MELD or ALBI for dosing",
+      "Whether any drug needs adjustment in mild impairment",
+      "Acetaminophen cap and its evidence base {8}",
+      "PBPK models as substitutes for clinical studies in cirrhosis {12, 14}",
+      "Beta blockers in advanced cirrhosis {9, 13}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Board answer pattern: label says 'avoid in Child-Pugh C' means dose is unsafe or unstudied, not that the drug is toxic to everyone. State the class, then choose the alternative. {1, 3}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "questions",
+   "title": "Practice questions",
+   "blocks": [
+    {
+     "mcq": {
+      "q": "A patient has bilirubin 2.5 mg/dL, albumin 2.9 g/dL, INR 1.9, mild ascites controlled with spironolactone, and no encephalopathy. What is the Child-Pugh class?",
+      "options": [
+       "Class A",
+       "Class B",
+       "Class C",
+       "MELD 30",
+       "Cannot be calculated"
+      ],
+      "a": 1,
+      "why": "Points: bilirubin 2, albumin 2, INR 2, ascites 2, encephalopathy 1 = 9, which is Class B (7 to 9). {3}",
+      "cite": [
+       3
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient with cirrhosis needs a new oral drug that has a high hepatic extraction ratio and extensive first-pass. Which dosing approach is best?",
+      "options": [
+       "Use the standard dose",
+       "Start well below the usual dose and titrate to effect because shunting can raise bioavailability",
+       "Double the dose because albumin is low",
+       "Give it only intravenously",
+       "Use ALT to guide the dose"
+      ],
+      "a": 1,
+      "why": "High-ER oral drugs bypass first-pass in cirrhosis with shunting, so exposure can rise several fold. {1, 6}",
+      "cite": [
+       1,
+       6
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient with decompensated cirrhosis and ascites needs pain relief. Which is the best choice?",
+      "options": [
+       "Ibuprofen 400 mg three times daily",
+       "Scheduled acetaminophen at a conservative daily cap with other measures",
+       "Diclofenac gel plus oral diclofenac",
+       "Ketorolac injection",
+       "High-dose codeine"
+      ],
+      "a": 1,
+      "why": "NSAIDs risk kidney injury and bleeding in ascites; acetaminophen at a reduced total dose is generally preferred. {8, 9}",
+      "cite": [
+       8,
+       9
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A cirrhotic patient with agitation at night is prescribed diazepam. What should the pharmacist recommend?",
+      "options": [
+       "Proceed",
+       "Avoid benzodiazepines if possible; if needed use a short-acting glucuronidated agent at a low dose and review for precipitants of HE",
+       "Increase dose",
+       "Add haloperidol and diazepam",
+       "Give it with a PPI"
+      ],
+      "a": 1,
+      "why": "Sedatives can precipitate encephalopathy; look for the cause of agitation and minimise sedation. {5, 10}",
+      "cite": [
+       5,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Child-Pugh A, B, C",
+        "5 to 6, 7 to 9, 10 to 15 points {3}"
+       ],
+       [
+        "ALT or AST",
+        "Injury markers, not function"
+       ],
+       [
+        "High-ER oral drug",
+        "Bioavailability rises with shunting; start low {1, 6}"
+       ],
+       [
+        "Low-ER, highly bound",
+        "Sensitive to enzyme and albumin changes {1}"
+       ],
+       [
+        "Preferred glucuronidated sedatives",
+        "Lorazepam, oxazepam, temazepam over diazepam {5}"
+       ],
+       [
+        "NSAIDs",
+        "Avoid in ascites {9, 13}"
+       ],
+       [
+        "Acetaminophen",
+        "Preferred analgesic at lower total dose {8}"
+       ],
+       [
+        "Creatinine in cirrhosis",
+        "Overestimates GFR {9}"
+       ],
+       [
+        "Encephalopathy precipitants",
+        "Sedatives, infection, bleed, constipation {10}"
+       ],
+       [
+        "DOACs",
+        "Rivaroxaban and edoxaban avoided in Child-Pugh B and C per label"
+       ],
+       [
+        "Acute liver injury",
+        "Child-Pugh not valid {2, 13}"
+       ],
+       [
+        "Effect first",
+        "Monitor clinical effect and levels, not LFTs"
+       ]
+      ],
+      "cite": [
+       1,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**Child-Pugh** items: bilirubin, albumin, INR, ascites, encephalopathy {3}",
+      "**Extraction ratio:** High ER = flow-limited; low ER = enzyme-limited {1, 6}",
+      "**F ≈ 1 − ER** for a fully absorbed oral drug; shunting raises F {1, 6}",
+      "**Albumin** low means higher free fraction of highly bound drugs {1}",
+      "**Avoid NSAIDs and ACE inhibitors** in cirrhosis with ascites {9, 13}",
+      "**Benzodiazepines** can precipitate HE {10}",
+      "**Lamotrigine, voriconazole, caspofungin, tigecycline** have hepatic dose rules by label",
+      "**Kidney function** is overestimated by creatinine in cirrhosis {9}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "If the stem lists high-ER drug, cirrhosis and oral route, the answer is a large dose reduction, not an IV conversion. {1, 6}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Verbeeck RK. Pharmacokinetics and dosage adjustment in patients with hepatic dysfunction. *Eur J Clin Pharmacol*. 2008;64:1147-61.",
+   "doi": "10.1007/s00228-008-0553-z",
+   "title": "PK in hepatic dysfunction",
+   "source": "Eur J Clin Pharmacol · 2008"
+  },
+  {
+   "text": "Delcò F, Tchambaz L, Schlienger R, et al. Dose adjustment in patients with liver disease. *Drug Saf*. 2005;28:529-45.",
+   "doi": "10.2165/00002018-200528060-00005",
+   "title": "Dose adjustment in liver disease",
+   "source": "Drug Saf · 2005"
+  },
+  {
+   "text": "Pugh RN, Murray-Lyon IM, Dawson JL, et al. Transection of the oesophagus for bleeding oesophageal varices. *Br J Surg*. 1973;60:646-9.",
+   "doi": "10.1002/bjs.1800600817",
+   "title": "Child-Pugh origin",
+   "source": "Br J Surg · 1973"
+  },
+  {
+   "text": "Lewis JH, Stine JG. Review article: prescribing medications in patients with cirrhosis - a practical guide. *Aliment Pharmacol Ther*. 2013;37:1132-56.",
+   "doi": "10.1111/apt.12324",
+   "title": "Prescribing in cirrhosis",
+   "source": "Aliment Pharmacol Ther · 2013"
+  },
+  {
+   "text": "Weersink RA, Bouma M, Burger DM, et al. Evaluating the safety and dosing of drugs in patients with liver cirrhosis by literature review and expert opinion. *BMJ Open*. 2016;6:e012991.",
+   "doi": "10.1136/bmjopen-2016-012991",
+   "title": "Drug safety and dosing in cirrhosis",
+   "source": "BMJ Open · 2016"
+  },
+  {
+   "text": "Rodighiero V. Effects of liver disease on pharmacokinetics. An update. *Clin Pharmacokinet*. 1999;37:399-431.",
+   "doi": "10.2165/00003088-199937050-00004",
+   "title": "Liver disease and PK",
+   "source": "Clin Pharmacokinet · 1999"
+  },
+  {
+   "text": "Frye RF, Zgheib NK, Matzke GR, et al. Liver disease selectively modulates cytochrome P450-mediated metabolism. *Clin Pharmacol Ther*. 2006;80:235-45.",
+   "doi": "10.1016/j.clpt.2006.05.006",
+   "title": "Liver disease and CYP",
+   "source": "Clin Pharmacol Ther · 2006"
+  },
+  {
+   "text": "Chandok N, Watt KD. Pain management in the cirrhotic patient: the clinical challenge. *Mayo Clin Proc*. 2010;85:451-8.",
+   "doi": "10.4065/mcp.2009.0534",
+   "title": "Pain management in cirrhosis",
+   "source": "Mayo Clin Proc · 2010"
+  },
+  {
+   "text": "Biggins SW, Angeli P, Garcia-Tsao G, et al. Diagnosis, evaluation, and management of ascites, spontaneous bacterial peritonitis and hepatorenal syndrome: 2021 practice guidance by the AASLD. *Hepatology*. 2021;74:1014-48.",
+   "doi": "10.1002/hep.31884",
+   "title": "AASLD ascites and HRS 2021",
+   "source": "Hepatology · 2021"
+  },
+  {
+   "text": "Vilstrup H, Amodio P, Bajaj J, et al. Hepatic encephalopathy in chronic liver disease: 2014 practice guideline by AASLD and EASL. *Hepatology*. 2014;60:715-35.",
+   "doi": "10.1002/hep.27210",
+   "title": "HE guideline 2014",
+   "source": "Hepatology · 2014"
+  },
+  {
+   "text": "Johnson TN, Boussery K, Rowland-Yeo K, et al. A semi-mechanistic model to predict the effects of liver cirrhosis on drug clearance. *Clin Pharmacokinet*. 2010;49:189-206.",
+   "doi": "10.2165/11318160-000000000-00000",
+   "title": "Cirrhosis clearance model",
+   "source": "Clin Pharmacokinet · 2010"
+  },
+  {
+   "text": "European Association for the Study of the Liver. EASL clinical practice guidelines for the management of patients with decompensated cirrhosis. *J Hepatol*. 2018;69:406-60.",
+   "doi": "10.1016/j.jhep.2018.03.024",
+   "title": "EASL decompensated cirrhosis",
+   "source": "J Hepatol · 2018"
+  },
+  {
+   "text": "European Association for the Study of the Liver. EASL clinical practice guidelines: drug-induced liver injury. *J Hepatol*. 2019;70:1222-61.",
+   "doi": "10.1016/j.jhep.2019.02.014",
+   "title": "EASL DILI",
+   "source": "J Hepatol · 2019"
+  },
+  {
+   "text": "Edginton AN, Willmann S. Physiology-based simulations of a pathological condition: prediction of pharmacokinetics in patients with liver cirrhosis. *Clin Pharmacokinet*. 2008;47:743-52.",
+   "doi": "10.2165/00003088-200847110-00005",
+   "title": "PBPK in cirrhosis",
+   "source": "Clin Pharmacokinet · 2008"
+  },
+  {
+   "text": "Johnson PJ, Berhane S, Kagebayashi C, et al. Assessment of liver function in patients with hepatocellular carcinoma: a new evidence-based approach, the ALBI grade. *J Clin Oncol*. 2015;33:550-8.",
+   "doi": "10.1200/JCO.2014.57.9151",
+   "title": "ALBI grade",
+   "source": "J Clin Oncol · 2015"
+  }
+ ],
+ "glossary": {
+  "child-pugh": [
+   "Child-Pugh score",
+   "Five-item score (bilirubin, albumin, INR, ascites, encephalopathy) giving class A, B or C; used in drug labels.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "hepatic clearance and extraction ratio": [
+   "Hepatic clearance and extraction ratio",
+   "Pharmacy page on blood-flow and enzyme-limited clearance.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "estimating kidney function for drug dosing": [
+   "Estimating kidney function for drug dosing",
+   "Pharmacy page on Cockcroft-Gault, CKD-EPI and weight choices.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "one-compartment pharmacokinetic model": [
+   "One-compartment pharmacokinetic model",
+   "Pharmacy page on volume, clearance and half-life.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "drug-induced liver injury": [
+   "Drug-induced liver injury",
+   "Medical page on hepatocellular, cholestatic and mixed injury from drugs.",
+   "Internal medicine › Hepatology"
+  ],
+  "liver transplant immunosuppression": [
+   "Liver transplant immunosuppression",
+   "Pharmacy page on tacrolimus and related drugs after liver transplant.",
+   "Pharmacy › Immunology, transplant and rheumatology pharmacy"
+  ],
+  "drug dosing in obesity": [
+   "Drug dosing in obesity",
+   "Pharmacy page on weight choices for dosing.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "extraction ratio": [
+   "Extraction ratio",
+   "Fraction of drug removed from blood in one pass through the liver.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "first-pass metabolism": [
+   "First-pass metabolism",
+   "Loss of oral drug in gut wall and liver before it reaches the systemic circulation.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "portosystemic shunt": [
+   "Portosystemic shunt",
+   "Blood bypassing the liver through collateral vessels in portal hypertension.",
+   "Internal medicine › Hepatology"
+  ],
+  "hepatic encephalopathy": [
+   "Hepatic encephalopathy",
+   "Reversible brain dysfunction in liver failure; sedatives can precipitate it.",
+   "Internal medicine › Hepatology"
+  ],
+  "ascites": [
+   "Ascites",
+   "Fluid in the abdominal cavity, common in cirrhosis.",
+   "Internal medicine › Hepatology"
+  ],
+  "meld": [
+   "MELD",
+   "Model for End-stage Liver Disease; predicts survival, used for transplant allocation.",
+   "Internal medicine › Hepatology"
+  ],
+  "albi": [
+   "ALBI grade",
+   "Albumin-bilirubin grade of liver function used in oncology.",
+   "Oncology › Hepatocellular carcinoma"
+  ],
+  "hepatorenal syndrome": [
+   "Hepatorenal syndrome",
+   "Kidney failure from severe circulatory dysfunction in cirrhosis.",
+   "Internal medicine › Hepatology"
+  ],
+  "glucuronidation": [
+   "Glucuronidation",
+   "Phase II conjugation, relatively preserved in cirrhosis; used by lorazepam and oxazepam.",
+   "Pharmacology › Drug metabolism"
+  ],
+  "free fraction": [
+   "Free (unbound) fraction",
+   "Drug not bound to plasma proteins; the active portion.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

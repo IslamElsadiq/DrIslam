@@ -1,0 +1,1670 @@
+{
+ "title": "Nucleoside analogue medicinal chemistry",
+ "category": [
+  "Pharmacy",
+  "Medicinal chemistry"
+ ],
+ "aliases": [
+  "NRTI",
+  "HLA-B*57:01",
+  "nucleoside reverse transcriptase inhibitor",
+  "nucleotide analogue",
+  "antimetabolite",
+  "ProTide",
+  "TDF",
+  "TAF"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A ==nucleoside analogue== is a drug that copies a natural nucleoside (base + sugar) closely enough to enter nucleic acid synthesis, but differs enough to stop or corrupt it. {1, 2}"
+    },
+    {
+     "p": "Most are inactive until cells add three phosphates. The first phosphorylation is usually the slow, selective step. Medicinal chemistry mostly tries to fix that step, improve absorption, and avoid human polymerases. {1, 3}"
+    },
+    {
+     "p": "Chemists change the base, the sugar or the phosphate. Missing 3'-OH gives a chain terminator. Phosphonates, phosphoramidate ProTides and ester prodrugs deliver the drug where it is needed. {3, 4, 5}"
+    },
+    {
+     "p": "Toxicity follows structure: mitochondrial polymerase γ inhibition, renal tubular uptake, bone marrow suppression and enzyme deficiency (DPD, HLA-B∗57:01 for abacavir). The pharmacist links each risk to the structural feature that causes it. {11, 12, 17}"
+    },
+    {
+     "mindmap": {
+      "root": "Nucleoside analogues",
+      "nodes": [
+       {
+        "t": "Concept",
+        "s": "definitions",
+        "c": [
+         "Base + sugar mimic",
+         "Antiviral and anticancer"
+        ]
+       },
+       {
+        "t": "Structure changes",
+        "s": "structure",
+        "c": [
+         "Sugar, base, acyclic",
+         "L-enantiomers"
+        ]
+       },
+       {
+        "t": "Activation",
+        "s": "activation",
+        "c": [
+         "Kinases, 3 phosphates",
+         "First step is limiting"
+        ]
+       },
+       {
+        "t": "Prodrugs",
+        "s": "prodrugs",
+        "c": [
+         "Esters, ProTide",
+         "TDF versus TAF"
+        ]
+       },
+       {
+        "t": "Drug classes",
+        "s": "drugs",
+        "c": [
+         "HIV, HBV, HCV, herpes",
+         "Cancer agents"
+        ]
+       },
+       {
+        "t": "Resistance",
+        "s": "resistance",
+        "c": [
+         "M184V, K65R, TAMs",
+         "Discrimination or excision"
+        ]
+       },
+       {
+        "t": "Toxicity",
+        "s": "toxicity",
+        "c": [
+         "Pol γ, kidney, marrow",
+         "Pharmacogenes"
+        ]
+       },
+       {
+        "t": "Interactions",
+        "s": "interactions",
+        "c": [
+         "Kinase competition",
+         "Renal transporters"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Abacavir HSR",
+         "Lactic acidosis, 5-FU"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Key trials",
+         "Controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Core concepts",
+   "blocks": [
+    {
+     "h": "What counts as an analogue {1, 2}"
+    },
+    {
+     "ul": [
+      "**Nucleoside:** a base joined to a sugar (ribose or deoxyribose)",
+      [
+       "Bases: adenine, guanine, cytosine, thymine, uracil",
+       "DNA sugar lacks the 2'-OH"
+      ],
+      "**Nucleotide:** a nucleoside with 1 to 3 phosphates on the 5'-OH",
+      "**Nucleoside analogue:** a modified nucleoside that is a substrate for host or viral enzymes",
+      "**Nucleotide analogue (phosphonate):** carries a stable P-C bond instead of a P-O bond",
+      [
+       "Example: tenofovir, adefovir, cidofovir",
+       "Already has one 'phosphate', so skips the first kinase step"
+      ],
+      "**Antimetabolite:** the older term used for cancer analogues such as 5-fluorouracil"
+     ]
+    },
+    {
+     "h": "The common mechanism {1, 2}"
+    },
+    {
+     "ul": [
+      "Enters the cell by a nucleoside transporter or passive diffusion",
+      [
+       "Equilibrative (ENT) and concentrative (CNT) transporters",
+       "Hydrophilic drugs depend on them"
+      ],
+      "Is phosphorylated three times to the triphosphate (the active form)",
+      [
+       "Nucleoside kinase, then monophosphate kinase, then diphosphate kinase"
+      ],
+      "Competes with the natural triphosphate for a polymerase",
+      "Is incorporated into the growing chain",
+      "Then does one of three things",
+      [
+       "**Obligate chain termination:** no 3'-OH, so no next bond (zidovudine, acyclovir)",
+       "**Non-obligate or delayed termination:** 3'-OH present but the chain stalls (sofosbuvir, remdesivir, gemcitabine)",
+       "**Lethal mutagenesis:** the analogue pairs ambiguously and fills the genome with errors (molnupiravir, ribavirin)"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Think of the triphosphate as a counterfeit brick. The polymerase builds with it, but the next brick cannot be added."
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Three steps to a counterfeit: Enter, Phosphorylate x3, Compete, Terminate."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "structure",
+   "title": "Structure and modifications",
+   "blocks": [
+    {
+     "h": "Where chemists change the molecule {1, 2, 3}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Example",
+       "Effect on drug"
+      ],
+      "rows": [
+       {
+        "group": "Sugar"
+       },
+       {
+        "label": "3'-OH removed or replaced",
+        "cells": [
+         "Zidovudine (3'-azido); didanosine (2',3'-dideoxy)",
+         "Obligate chain terminator; no further extension"
+        ]
+       },
+       {
+        "label": "2'-fluoro or 2'-C-methyl",
+        "cells": [
+         "Sofosbuvir (2'-F, 2'-C-methyl)",
+         "Blocks translocation; resists excision by many RNA polymerases"
+        ]
+       },
+       {
+        "label": "2',2'-difluoro",
+        "cells": [
+         "Gemcitabine",
+         "Masked chain termination; also inhibits ribonucleotide reductase"
+        ]
+       },
+       {
+        "label": "Ring opened (acyclic)",
+        "cells": [
+         "Acyclovir, ganciclovir, tenofovir",
+         "Flexible tail mimics sugar; can still be phosphorylated"
+        ]
+       },
+       {
+        "label": "Ring carbon replaces oxygen (carbocyclic)",
+        "cells": [
+         "Abacavir, entecavir",
+         "Resists glycosidic cleavage by phosphorylase enzymes"
+        ]
+       },
+       {
+        "label": "Sulfur in the ring (oxathiolane)",
+        "cells": [
+         "Lamivudine, emtricitabine",
+         "Unnatural L-configuration; low pol γ affinity"
+        ]
+       },
+       {
+        "label": "Arabinose (2'-OH on the opposite face)",
+        "cells": [
+         "Cytarabine, fludarabine",
+         "Slows chain extension; recognized by dCK"
+        ]
+       },
+       {
+        "group": "Base"
+       },
+       {
+        "label": "Halogen on base",
+        "cells": [
+         "5-Fluorouracil; 2-chloro or 2-fluoro adenine (cladribine, fludarabine)",
+         "Blocks thymidylate synthase or deamination by adenosine deaminase"
+        ]
+       },
+       {
+        "label": "Aza or nitrogen change",
+        "cells": [
+         "Azacitidine, decitabine",
+         "Traps DNA methyltransferase; deaminated by cytidine deaminase"
+        ]
+       },
+       {
+        "group": "Phosphate"
+       },
+       {
+        "label": "Phosphonate (P-C bond)",
+        "cells": [
+         "Tenofovir, adefovir, cidofovir",
+         "Stable to phosphatases; carries negative charge so needs a prodrug"
+        ]
+       },
+       {
+        "label": "Masked monophosphate (ProTide)",
+        "cells": [
+         "Sofosbuvir, tenofovir alafenamide, remdesivir",
+         "Bypasses the slow first kinase; cell-loading"
+        ]
+       }
+      ],
+      "label": "Change",
+      "cite": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "h": "Stereochemistry matters {2}"
+    },
+    {
+     "ul": [
+      "Natural nucleosides are **D**-sugars; human enzymes expect them",
+      "**L-nucleosides** (lamivudine, emtricitabine, telbivudine) are accepted by viral polymerases and kinases",
+      [
+       "Poorly accepted by human polymerases, including mitochondrial pol γ",
+       "Lower mitochondrial toxicity than early D-dideoxy drugs"
+      ],
+      "The sugar pucker and the anomeric (β) configuration must also match the enzyme pocket",
+      "See [[stereochemistry]] for chiral drugs in general"
+     ]
+    },
+    {
+     "h": "Why polar drugs need help {1, 3}"
+    },
+    {
+     "ul": [
+      "Free nucleosides and phosphonates are hydrophilic, with low passive permeability",
+      "Phosphonates are charged at physiological pH, so oral absorption is poor",
+      "Solutions are chemical, not formulation, fixes",
+      [
+       "Amino-acid ester (valacyclovir, valganciclovir): transporter PEPT1 uptake",
+       "Acyloxy ester or carbonate (tenofovir disoproxil)",
+       "Phosphoramidate (ProTide, TAF)"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Two cytosine analogues, lamivudine and emtricitabine, share the same kinase and resistance mutation. Using both adds toxicity risk, not potency."
+     },
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "activation",
+   "title": "Intracellular activation and selectivity",
+   "blocks": [
+    {
+     "flow": {
+      "title": "From prodrug to polymerase inhibitor",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 1,
+        "k": "start",
+        "t": "Prodrug or nucleoside outside cell"
+       },
+       {
+        "id": "b",
+        "r": 1,
+        "c": 2,
+        "k": "test",
+        "t": "Uptake",
+        "items": [
+         "ENT/CNT transporters",
+         "PEPT1 for amino-acid esters"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 1,
+        "c": 3,
+        "k": "test",
+        "t": "Prodrug cleavage",
+        "items": [
+         "Esterases, CatA, CES1",
+         "HINT1 for ProTides"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 1,
+        "k": "q",
+        "t": "First phosphorylation",
+        "items": [
+         "Nucleoside kinase: TK, dCK",
+         "Viral TK for acyclovir"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Monophosphate then diphosphate",
+        "items": [
+         "Cellular NMP/NDP kinases"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 2,
+        "c": 3,
+        "k": "dx",
+        "t": "Active triphosphate"
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 1,
+        "k": "warn",
+        "t": "If slow: use a ProTide or phosphonate"
+       },
+       {
+        "id": "h",
+        "r": 3,
+        "c": 3,
+        "k": "ok",
+        "t": "Polymerase blocked or corrupted",
+        "items": [
+         "Chain termination",
+         "Lethal mutagenesis"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "d",
+        "g",
+        "slow"
+       ],
+       [
+        "f",
+        "h"
+       ]
+      ],
+      "cite": [
+       1,
+       3
+      ],
+      "caption": "Rate-limiting step is usually the first phosphorylation."
+     }
+    },
+    {
+     "h": "What makes a drug selective {1, 2}"
+    },
+    {
+     "ul": [
+      "**Selective activation by a viral enzyme**",
+      [
+       "Acyclovir is phosphorylated by herpes thymidine kinase far better than by human TK",
+       "Uninfected cells make little triphosphate"
+      ],
+      "**Selective inhibition of the viral polymerase**",
+      [
+       "HIV reverse transcriptase, HBV polymerase, HCV NS5B, SARS-CoV-2 RdRp",
+       "Human DNA polymerase α, β, δ, ε are weakly inhibited",
+       "Human mitochondrial polymerase γ is the usual off-target"
+      ],
+      "**Selective cytotoxicity (cancer)**",
+      [
+       "Dividing cells have high dCK and high demand for DNA synthesis",
+       "Normal rapidly dividing tissues (marrow, gut) are also hit"
+      ]
+     ]
+    },
+    {
+     "h": "Enzymes that inactivate analogues {1}"
+    },
+    {
+     "ul": [
+      "**Cytidine deaminase** converts cytarabine, gemcitabine and azacitidine to uridine forms",
+      [
+       "Cedazuridine inhibits it, allowing oral decitabine"
+      ],
+      "**Adenosine deaminase** converts adenosine analogues to inosine forms",
+      [
+       "2-Halogen substitution (fludarabine, cladribine) blocks this"
+      ],
+      "**Dihydropyrimidine dehydrogenase (DPD)** breaks down 5-fluorouracil",
+      [
+       "Deficiency causes severe, sometimes fatal toxicity {18}"
+      ],
+      "**Phosphatases and nucleotidases** dephosphorylate the active forms"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "If a nucleoside drug looks like adenosine or cytidine, ask which deaminase destroys it and how the chemist blocked it."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prodrugs",
+   "title": "Prodrug strategies",
+   "blocks": [
+    {
+     "h": "Common prodrug designs {3, 5}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Parent",
+       "Design",
+       "Why it helps"
+      ],
+      "rows": [
+       {
+        "label": "Valacyclovir",
+        "cells": [
+         "Acyclovir",
+         "L-valyl ester",
+         "PEPT1 transport; oral bioavailability rises several-fold {15}"
+        ]
+       },
+       {
+        "label": "Valganciclovir",
+        "cells": [
+         "Ganciclovir",
+         "L-valyl ester",
+         "Oral therapy for CMV; same PEPT1 idea"
+        ]
+       },
+       {
+        "label": "Tenofovir disoproxil fumarate (TDF)",
+        "cells": [
+         "Tenofovir",
+         "Bis-carbonate ester",
+         "Hydrolysed in gut and plasma; high plasma tenofovir {5}"
+        ]
+       },
+       {
+        "label": "Tenofovir alafenamide (TAF)",
+        "cells": [
+         "Tenofovir",
+         "Phosphonoamidate (ProTide)",
+         "Cleaved inside lymphocytes and hepatocytes; lower plasma tenofovir {5, 6}"
+        ]
+       },
+       {
+        "label": "Sofosbuvir",
+        "cells": [
+         "2'-F-2'-C-methyl uridine monophosphate",
+         "Phosphoramidate ProTide",
+         "Delivers the monophosphate to hepatocytes; avoids poor first kinase step {4}"
+        ]
+       },
+       {
+        "label": "Remdesivir",
+        "cells": [
+         "GS-441524 (1'-cyano C-nucleoside)",
+         "Phosphoramidate ProTide, IV",
+         "Intracellular loading; delayed chain termination {7, 8, 19}"
+        ]
+       },
+       {
+        "label": "Molnupiravir",
+        "cells": [
+         "β-D-N4-hydroxycytidine (NHC)",
+         "Isopropyl ester, oral",
+         "Better absorption; NHC causes lethal mutagenesis {9}"
+        ]
+       },
+       {
+        "label": "Capecitabine",
+        "cells": [
+         "5-Fluorouracil",
+         "Carbamate, enzyme cascade",
+         "Oral; final step by thymidine phosphorylase, higher in tumour"
+        ]
+       }
+      ],
+      "label": "Prodrug",
+      "cite": [
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "h": "ProTide activation, step by step {3, 4}"
+    },
+    {
+     "ul": [
+      "Esterase (cathepsin A or carboxylesterase 1) removes the aryl-linked ester",
+      "The side chain cyclizes and loses the aryl group",
+      "HINT1 (histidine triad nucleotide-binding protein 1) cleaves the P-N bond",
+      "The nucleoside monophosphate is trapped inside the cell (charged)",
+      "Cellular kinases add the second and third phosphates"
+     ]
+    },
+    {
+     "h": "TDF versus TAF in practice {5, 6}"
+    },
+    {
+     "ul": [
+      "**TAF** gives lower plasma tenofovir at a much smaller dose",
+      [
+       "Less renal tubular exposure",
+       "Less bone mineral density loss in trials {6}"
+      ],
+      "TAF is a P-glycoprotein substrate, so inducers (rifampicin) lower exposure",
+      "Weight gain and lipid rises have been seen with TAF; the cause is debated",
+      "Either can be used for HBV; check renal function and bone risk to choose"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "An oral-prodrug nucleoside cannot be crushed and given through a tube without checking: many are poorly stable or hazardous. Check handling rules with the pharmacy before any change in route."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drugs",
+   "title": "Key drugs by structural class",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Examples",
+       "Key structural feature",
+       "Main use"
+      ],
+      "rows": [
+       {
+        "group": "Antivirals: HIV and HBV (NRTIs)"
+       },
+       {
+        "label": "Dideoxy / azido",
+        "cells": [
+         "Zidovudine, didanosine, stavudine",
+         "No 3'-OH",
+         "HIV; older, more toxic"
+        ]
+       },
+       {
+        "label": "Oxathiolane L-nucleosides",
+        "cells": [
+         "Lamivudine, emtricitabine",
+         "S in ring; L-enantiomer",
+         "HIV and HBV backbone"
+        ]
+       },
+       {
+        "label": "Carbocyclic",
+        "cells": [
+         "Abacavir, entecavir",
+         "CH2 replaces ring O",
+         "HIV (abacavir); HBV (entecavir)"
+        ]
+       },
+       {
+        "label": "Acyclic nucleoside phosphonate",
+        "cells": [
+         "Tenofovir (TDF, TAF), adefovir",
+         "P-C bond; no ring",
+         "HIV and HBV"
+        ]
+       },
+       {
+        "group": "Antivirals: herpesviruses and others"
+       },
+       {
+        "label": "Acyclic guanosine",
+        "cells": [
+         "Acyclovir, valacyclovir, ganciclovir, valganciclovir",
+         "Viral kinase activation",
+         "HSV, VZV, CMV"
+        ]
+       },
+       {
+        "label": "Phosphonate",
+        "cells": [
+         "Cidofovir",
+         "Does not need viral kinase",
+         "CMV, adenovirus (specialist)"
+        ]
+       },
+       {
+        "label": "2'-modified ProTide",
+        "cells": [
+         "Sofosbuvir",
+         "2'-F, 2'-C-methyl uridine",
+         "HCV NS5B inhibitor {4}"
+        ]
+       },
+       {
+        "label": "RNA analogues",
+        "cells": [
+         "Remdesivir, molnupiravir, ribavirin",
+         "C-nucleoside, NHC, guanosine mimic",
+         "SARS-CoV-2; ribavirin for RSV/HCV combination"
+        ]
+       },
+       {
+        "group": "Anticancer"
+       },
+       {
+        "label": "Pyrimidine",
+        "cells": [
+         "Cytarabine, gemcitabine, 5-fluorouracil, capecitabine",
+         "Arabinose, difluoro, fluorinated base",
+         "AML; solid tumours {14}"
+        ]
+       },
+       {
+        "label": "Purine",
+        "cells": [
+         "Fludarabine, cladribine, clofarabine",
+         "2-Halogen blocks deamination",
+         "Lymphoid and some myeloid cancers"
+        ]
+       },
+       {
+        "label": "Hypomethylating",
+        "cells": [
+         "Azacitidine, decitabine",
+         "Aza-cytosine traps DNMT",
+         "MDS, AML"
+        ]
+       }
+      ],
+      "label": "Class",
+      "cite": [
+       1,
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Related pages:** [[prodrugs]] for general design; [[hepatitis b]] and [[hiv]] for regimens and monitoring"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Best next recommendation for chronic hepatitis B with reduced eGFR: entecavir (renally dosed) or TAF rather than TDF {5, 6}."
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Acyclovir-class drugs need viral thymidine kinase. Thymidine kinase-negative HSV or CMV UL97 mutants resist; foscarnet or cidofovir do not need that step."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "resistance",
+   "title": "Resistance mechanisms",
+   "blocks": [
+    {
+     "h": "Two ways the virus escapes an NRTI {16}"
+    },
+    {
+     "ul": [
+      "**Discrimination:** the mutant polymerase picks the natural substrate over the analogue",
+      [
+       "M184V (lamivudine, emtricitabine): high-level resistance",
+       "K65R (tenofovir, abacavir, didanosine): lower susceptibility",
+       "Q151M complex: broad NRTI resistance"
+      ],
+      "**Excision:** the mutant polymerase removes the terminator with ATP (pyrophosphorolysis)",
+      [
+       "Thymidine analogue mutations (TAMs) such as M41L, D67N, K70R, L210W, T215Y/F, K219Q/E",
+       "Cross-resistance among zidovudine, stavudine and partly abacavir/tenofovir"
+      ]
+     ]
+    },
+    {
+     "h": "Useful interactions between mutations {16}"
+    },
+    {
+     "ul": [
+      "M184V reduces viral replication capacity",
+      "M184V partly re-sensitizes virus to zidovudine and tenofovir",
+      "K65R and TAMs rarely occur together (they oppose each other)"
+     ]
+    },
+    {
+     "h": "Herpesviruses and cancer cells"
+    },
+    {
+     "ul": [
+      "**HSV and VZV:** loss of viral thymidine kinase, or altered polymerase",
+      "**CMV:** UL97 kinase mutation (ganciclovir), UL54 polymerase mutation (cross-resistance)",
+      "**Cancer cells:** lower dCK, higher cytidine deaminase, higher efflux, altered ribonucleotide pools"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "When treatment fails, ask whether the first phosphorylation (activation) or the polymerase (target) has changed. The fix differs: a ProTide helps the first; a different class helps the second."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toxicity",
+   "title": "Toxicity linked to structure",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Drugs",
+       "Features",
+       "Why it happens"
+      ],
+      "rows": [
+       {
+        "label": "Mitochondrial polymerase γ inhibition",
+        "cells": [
+         "Stavudine, didanosine, zalcitabine; less with zidovudine",
+         "Lactic acidosis, hepatic steatosis, pancreatitis, peripheral neuropathy, lipoatrophy",
+         "Pol γ accepts the triphosphate; mtDNA falls {11, 12}"
+        ]
+       },
+       {
+        "label": "Fialuridine (FIAU) tragedy",
+        "cells": [
+         "Investigational HBV drug",
+         "Liver failure and lactic acidosis in 1993 trial",
+         "Human mitochondria incorporated it; not seen in animal models {13}"
+        ]
+       },
+       {
+        "label": "Renal proximal tubule",
+        "cells": [
+         "Tenofovir (TDF > TAF), adefovir, cidofovir",
+         "Proximal tubulopathy, Fanconi syndrome, ↓ phosphate, ↑ creatinine",
+         "OAT1/OAT3 take drug into cells; MRP4 efflux; mitochondrial damage {17}"
+        ]
+       },
+       {
+        "label": "Bone marrow",
+        "cells": [
+         "Zidovudine, ganciclovir, cytarabine, fludarabine",
+         "Anemia, neutropenia, thrombocytopenia",
+         "DNA synthesis in progenitors"
+        ]
+       },
+       {
+        "label": "Hypersensitivity",
+        "cells": [
+         "Abacavir",
+         "Fever, rash, GI and respiratory symptoms in first 6 weeks",
+         "HLA-B∗57:01 presents abacavir-altered peptides {10}"
+        ]
+       },
+       {
+        "label": "DPD deficiency",
+        "cells": [
+         "5-Fluorouracil, capecitabine",
+         "Severe mucositis, diarrhea, neutropenia, neurotoxicity",
+         "Reduced catabolism of 5-FU {18}"
+        ]
+       },
+       {
+        "label": "Hemolytic anemia and teratogenicity",
+        "cells": [
+         "Ribavirin",
+         "Hemolysis; contraindicated in pregnancy",
+         "Accumulates in red cells; mutagenic"
+        ]
+       },
+       {
+        "label": "Neurotoxicity",
+        "cells": [
+         "High-dose cytarabine; acyclovir at high levels with renal failure",
+         "Cerebellar toxicity; confusion, seizures",
+         "Renal clearance falls; deaminated metabolite or crystal nephropathy"
+        ]
+       }
+      ],
+      "label": "Mechanism",
+      "cite": [
+       10,
+       11,
+       12,
+       13,
+       17,
+       18
+      ]
+     }
+    },
+    {
+     "h": "Practical risk management"
+    },
+    {
+     "ul": [
+      "Screen HLA-B∗57:01 before abacavir; never rechallenge after suspected hypersensitivity {10}",
+      "Check eGFR, urine protein and phosphate before and during tenofovir",
+      "Hydrate and adjust dose for acyclovir, valacyclovir and cidofovir in renal impairment",
+      "Do not combine d4T and ddI (pancreatitis, lactic acidosis, neuropathy)",
+      "Consider DPYD genotype before fluoropyrimidines; follow CPIC dose guidance {18}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Ask 'does the mitochondrion mistake it for a natural nucleotide?' Older D-dideoxy analogues do. L-nucleosides and acyclic phosphonates mostly do not."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interactions",
+   "title": "Interactions and pharmacokinetics",
+   "blocks": [
+    {
+     "h": "Mechanisms to know {1, 2}"
+    },
+    {
+     "ul": [
+      "**Kinase competition** (same activating enzyme)",
+      [
+       "Zidovudine and stavudine antagonize each other (thymidine kinase)",
+       "Lamivudine and emtricitabine are redundant (dCK)",
+       "Ribavirin can reduce zidovudine phosphorylation in vitro"
+      ],
+      "**Raised parent levels**",
+      [
+       "Tenofovir increases didanosine exposure",
+       "Probenecid reduces renal secretion of acyclovir, cidofovir and zidovudine"
+      ],
+      "**Additive toxicity**",
+      [
+       "Ribavirin with didanosine: lactic acidosis, pancreatitis",
+       "Ganciclovir or zidovudine with other marrow-suppressing drugs",
+       "Tenofovir with NSAIDs, aminoglycosides, amphotericin B: kidney injury"
+      ],
+      "**Transporters**",
+      [
+       "Cobicistat and dolutegravir raise serum creatinine without changing true GFR (tubular secretion block)"
+      ],
+      "**P-gp induction:** rifampicin lowers TAF exposure"
+     ]
+    },
+    {
+     "h": "Elimination"
+    },
+    {
+     "ul": [
+      "Many nucleosides and phosphonates are cleared unchanged by the kidney",
+      [
+       "Adjust dose to creatinine clearance per label",
+       "Lamivudine, emtricitabine, acyclovir, valganciclovir, tenofovir"
+      ],
+      "Abacavir and zidovudine are mainly metabolized in the liver (glucuronidation, alcohol dehydrogenase for abacavir)",
+      "Intracellular triphosphate half-lives are longer than plasma half-lives, which allows once-daily dosing"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "A creatinine rise on cobicistat or dolutegravir may be artifact. Check cystatin C or urine before stopping tenofovir in a stable patient."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Toxicity emergencies and on-call approach",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Fever and rash in first 6 weeks of abacavir",
+      "Abdominal pain, vomiting, fast breathing and tiredness on an NRTI",
+      "Mucositis, severe diarrhea or neutropenia within days of fluorouracil or capecitabine",
+      "Rising creatinine with low phosphate on tenofovir",
+      "Confusion or myoclonus on high-dose acyclovir with renal failure"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Suspected NRTI-related toxicity at 3 am",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 1,
+        "k": "start",
+        "t": "Patient on NRTI, unwell"
+       },
+       {
+        "id": "b",
+        "r": 1,
+        "c": 2,
+        "k": "q",
+        "t": "Rash, fever, GI or chest symptoms on abacavir?"
+       },
+       {
+        "id": "c",
+        "r": 1,
+        "c": 3,
+        "k": "warn",
+        "t": "Stop abacavir; never rechallenge"
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Tachypnea, abdominal pain, high anion gap?"
+       },
+       {
+        "id": "e",
+        "r": 2,
+        "c": 3,
+        "k": "test",
+        "t": "Lactate, bicarbonate, lipase, LFTs"
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Stop NRTI; supportive ICU care"
+       },
+       {
+        "id": "g",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Creatinine up, phosphate down, glucosuria?"
+       },
+       {
+        "id": "h",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Review tenofovir; renal dose; call specialist"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "d",
+        "g",
+        "No"
+       ],
+       [
+        "g",
+        "h",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       10,
+       11,
+       12
+      ]
+     }
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "ABC and vital signs; fluids if hypotensive",
+      "Send: venous lactate, electrolytes with bicarbonate, creatinine, phosphate, LFTs, lipase, CBC",
+      "Stop the suspected drug if hypersensitivity or lactic acidosis is likely",
+      "Pharmacist task: full medicine list, including combination tablets that hide an NRTI"
+     ]
+    },
+    {
+     "h": "Specific problems"
+    },
+    {
+     "ul": [
+      "**Abacavir hypersensitivity**",
+      [
+       "Stop abacavir and give supportive care",
+       "Document as a permanent allergy; reintroduction can be fatal {10}"
+      ],
+      "**NRTI lactic acidosis**",
+      [
+       "Stop the drug; supportive care; hemodialysis in severe cases per local protocol",
+       "Avoid restarting the same drug"
+      ],
+      "**Fluorouracil overdose or early severe toxicity**",
+      [
+       "Uridine triacetate is an antidote when started within 96 hours of the end of fluorouracil (label)",
+       "Call oncology and toxicology"
+      ],
+      "**Tenofovir Fanconi syndrome**",
+      [
+       "Stop TDF; replace phosphate and bicarbonate; check for TAF or another agent"
+      ],
+      "**Acyclovir neurotoxicity or crystal nephropathy**",
+      [
+       "Stop or reduce; IV fluids; hemodialysis if severe per local protocol"
+      ]
+     ]
+    },
+    {
+     "h": "Who to call"
+    },
+    {
+     "ul": [
+      "Infectious diseases or HIV pharmacist for NRTI problems",
+      "Oncology pharmacist and on-call oncologist for fluoropyrimidine or cytarabine toxicity",
+      "Poison center for overdose",
+      "Nephrology for suspected tubulopathy or dialysis decisions"
+     ]
+    },
+    {
+     "h": "3 am pitfalls"
+    },
+    {
+     "ul": [
+      "Missing a hidden NRTI in a fixed-dose combination",
+      "Restarting abacavir after a 'mild' reaction",
+      "Giving fluorouracil again before the cause of toxicity is found (DPD)",
+      "Forgetting to renal-adjust acyclovir or valganciclovir"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Any fixed-dose HIV or HBV tablet may contain abacavir, tenofovir or lamivudine. Read the ingredients before declaring an allergy or renal dose."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key trials, guideline notes and controversies",
+   "blocks": [
+    {
+     "h": "Key studies {4, 6, 10, 13}"
+    },
+    {
+     "ul": [
+      "**PREDICT-1 and similar work (abacavir)** {10}",
+      [
+       "HLA-B∗57:01 screening cut immunologically confirmed hypersensitivity to zero in the trial"
+      ],
+      "**TAF versus TDF in HIV** {6}",
+      [
+       "Non-inferior virologic efficacy",
+       "Smaller changes in eGFR, proteinuria and bone density"
+      ],
+      "**Sofosbuvir development** {4}",
+      [
+       "ProTide design delivered the monophosphate and gave high sustained response in HCV regimens"
+      ],
+      "**FIAU** {13}",
+      [
+       "Showed that animal studies can miss mitochondrial toxicity of nucleosides"
+      ]
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Are TAF weight and lipid effects real drug effects or a return-to-health effect after stopping TDF?",
+      "Is molnupiravir mutagenesis a theoretical risk to host cells or to emerging viral variants? {9}",
+      "Is the mitochondrial toxicity of 'safer' NRTIs truly nil, or only slow?",
+      "Cost versus benefit of DPYD genotyping before every fluoropyrimidine start {18}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Lamivudine and emtricitabine are enantiomers of cytosine analogues with an oxathiolane ring; M184V resists both. Tenofovir is a nucleotide analogue: acyclic and already phosphonated."
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Cite the label for dose and renal cut-offs. Medicinal chemistry explains why a toxicity occurs; it does not replace the dosing table."
+     },
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "questions",
+   "title": "Practice questions",
+   "blocks": [
+    {
+     "mcq": {
+      "q": "A 55-year-old woman receiving a fluoropyrimidine develops severe mucositis and neutropenia after the first cycle. Which enzyme deficiency should be suspected?",
+      "options": [
+       "Dihydropyrimidine dehydrogenase",
+       "Thymidine kinase",
+       "Cytidine deaminase",
+       "Thiopurine methyltransferase",
+       "Adenosine deaminase"
+      ],
+      "a": 0,
+      "why": "DPD catabolizes most of an administered fluorouracil dose. Deficiency raises exposure and causes early severe toxicity; CPIC recommends genotype-guided dosing {18}. Cytidine deaminase inactivates cytarabine and gemcitabine, not fluorouracil.",
+      "cite": [
+       18
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A prodrug design adds a phosphoramidate group to the 5'-position of a nucleoside. What is the main purpose?",
+      "options": [
+       "Deliver a monophosphate into cells and bypass the rate-limiting first kinase step",
+       "Raise water solubility for intravenous use",
+       "Block excretion by OAT1",
+       "Increase binding to cytidine deaminase",
+       "Prevent chain termination"
+      ],
+      "a": 0,
+      "why": "ProTides (for example sofosbuvir, tenofovir alafenamide) mask the charged phosphate, cross membranes and release the monophosphate inside the cell, avoiding the slow first phosphorylation {3, 4}.",
+      "cite": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient on HIV therapy develops virus with the M184V mutation. Which pair of drugs loses most activity?",
+      "options": [
+       "Lamivudine and emtricitabine",
+       "Zidovudine and stavudine",
+       "Tenofovir and abacavir",
+       "Dolutegravir and raltegravir",
+       "Efavirenz and rilpivirine"
+      ],
+      "a": 0,
+      "why": "M184V in reverse transcriptase causes high-level resistance to the two oxathiolane cytosine analogues, but lowers viral fitness and may increase susceptibility to zidovudine and tenofovir {16}.",
+      "cite": [
+       16
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Compared with tenofovir disoproxil fumarate, tenofovir alafenamide produces which result?",
+      "options": [
+       "Lower plasma tenofovir and less renal and bone exposure at a smaller dose",
+       "Higher plasma tenofovir at the same dose",
+       "No activity against HBV",
+       "Need for viral thymidine kinase",
+       "Greater dependence on probenecid"
+      ],
+      "a": 0,
+      "why": "TAF is cleaved inside target cells so plasma tenofovir is lower; trials showed smaller eGFR and bone density changes than TDF {5, 6}.",
+      "cite": [
+       5,
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Counterfeit nucleotide that stops chain elongation",
+        "Nucleoside analogue triphosphate (chain terminator)"
+       ],
+       [
+        "Lacks 3'-OH",
+        "Obligate chain terminator: zidovudine, acyclovir"
+       ],
+       [
+        "Needs viral thymidine kinase for first phosphorylation",
+        "Acyclovir, ganciclovir (UL97 for CMV)"
+       ],
+       [
+        "Poor oral bioavailability of acyclovir",
+        "Valacyclovir, L-valyl ester via PEPT1"
+       ],
+       [
+        "Bypasses the first kinase step",
+        "ProTide: sofosbuvir, TAF, remdesivir"
+       ],
+       [
+        "Fever and rash in first weeks on antiretroviral",
+        "Abacavir hypersensitivity; HLA-B∗57:01"
+       ],
+       [
+        "Lactic acidosis, neuropathy, pancreatitis with NRTI",
+        "Pol γ inhibition: d4T, ddI, ddC"
+       ],
+       [
+        "Low phosphate, glucosuria and rising creatinine on tenofovir",
+        "Proximal tubulopathy (Fanconi); OAT1 uptake"
+       ],
+       [
+        "M184V in HIV",
+        "Resistance to lamivudine and emtricitabine"
+       ],
+       [
+        "Excision of terminator by ATP",
+        "Thymidine analogue mutations (TAMs)"
+       ],
+       [
+        "Cytarabine or gemcitabine inactivated by",
+        "Cytidine deaminase (cedazuridine inhibitor for oral decitabine)"
+       ],
+       [
+        "Severe toxicity after first fluorouracil",
+        "DPD deficiency; uridine triacetate antidote if early"
+       ],
+       [
+        "Mutagenic nucleoside for COVID-19",
+        "Molnupiravir (NHC)"
+       ]
+      ],
+      "cite": [
+       1,
+       4,
+       10,
+       18
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^Nucleoside analogues need three phosphorylations to be active; the first is usually rate-limiting^^ {1, 2}",
+      "^^ProTide prodrugs bypass the first phosphorylation^^ {3, 4}",
+      "^^Acyclovir is selectively activated by viral thymidine kinase^^ {2}",
+      "^^Abacavir: test HLA-B∗57:01; never rechallenge after hypersensitivity^^ {10}",
+      "^^Mitochondrial toxicity ranks: ddC, ddI, d4T high; lamivudine, abacavir, tenofovir low^^ {11, 12}",
+      "^^Tenofovir causes proximal tubulopathy through OAT1 uptake; TAF is less nephrotoxic than TDF^^ {5, 6, 17}",
+      "^^M184V gives high-level lamivudine/emtricitabine resistance^^ {16}",
+      "^^DPD deficiency causes severe fluorouracil toxicity; CPIC supports dose reduction or avoidance^^ {18}",
+      "^^Ribavirin: hemolytic anemia and teratogenic; avoid with didanosine^^ {1}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Active form equals triphosphate. Always ask who adds each phosphate."
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Lactate high plus an NRTI: stop the drug first, then investigate."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Jordheim LP, Durantel D, Zoulim F, Dumontet C. Advances in the development of nucleoside and nucleotide analogues for cancer and viral diseases. *Nat Rev Drug Discov*. 2013;12:447-464.",
+   "doi": "10.1038/nrd4010",
+   "title": "Nucleoside and nucleotide analogues review",
+   "source": "Nat Rev Drug Discov · 2013"
+  },
+  {
+   "text": "Seley-Radtke KL, Yates MK. The evolution of nucleoside analogue antivirals: a review for chemists and non-chemists. Part 1. *Antiviral Res*. 2018;154:66-86.",
+   "doi": "10.1016/j.antiviral.2018.04.004",
+   "title": "Evolution of nucleoside analogue antivirals",
+   "source": "Antiviral Res · 2018"
+  },
+  {
+   "text": "Pradere U, Garnier-Amblard EC, Coats SJ, Amblard F, Schinazi RF. Synthesis of nucleoside phosphate and phosphonate prodrugs. *Chem Rev*. 2014;114:9154-9218.",
+   "doi": "10.1021/cr5002035",
+   "title": "Nucleoside phosphate and phosphonate prodrugs",
+   "source": "Chem Rev · 2014"
+  },
+  {
+   "text": "Sofia MJ, Bao D, Chang W, et al. Discovery of a β-D-2'-deoxy-2'-α-fluoro-2'-β-C-methyluridine nucleotide prodrug (PSI-7977). *J Med Chem*. 2010;53:7202-7218.",
+   "doi": "10.1021/jm100863x",
+   "title": "Discovery of sofosbuvir",
+   "source": "J Med Chem · 2010"
+  },
+  {
+   "text": "Ray AS, Fordyce MW, Hitchcock MJ. Tenofovir alafenamide: a novel prodrug of tenofovir for the treatment of HIV. *Antiviral Res*. 2016;125:63-70.",
+   "doi": "10.1016/j.antiviral.2015.11.009",
+   "title": "Tenofovir alafenamide review",
+   "source": "Antiviral Res · 2016"
+  },
+  {
+   "text": "Sax PE, Wohl D, Yin MT, et al. Tenofovir alafenamide versus tenofovir disoproxil fumarate, coformulated with elvitegravir, cobicistat and emtricitabine. *Lancet*. 2015;385:2606-2615.",
+   "doi": "10.1016/S0140-6736(15)60616-X",
+   "title": "TAF versus TDF trials",
+   "source": "Lancet · 2015"
+  },
+  {
+   "text": "Eastman RT, Roth JS, Brimacombe KR, et al. Remdesivir: a review of its discovery and development leading to emergency use authorization for treatment of COVID-19. *ACS Cent Sci*. 2020;6:672-683.",
+   "doi": "10.1021/acscentsci.0c00489",
+   "title": "Remdesivir discovery and development",
+   "source": "ACS Cent Sci · 2020"
+  },
+  {
+   "text": "Gordon CJ, Tchesnokov EP, Woolner E, et al. Remdesivir is a direct-acting antiviral that inhibits RNA-dependent RNA polymerase from SARS-CoV-2 with high potency. *J Biol Chem*. 2020;295:6785-6797.",
+   "doi": "10.1074/jbc.RA120.013679",
+   "title": "Remdesivir inhibits SARS-CoV-2 RdRp",
+   "source": "J Biol Chem · 2020"
+  },
+  {
+   "text": "Kabinger F, Stiller C, Schmitzová J, et al. Mechanism of molnupiravir-induced SARS-CoV-2 mutagenesis. *Nat Struct Mol Biol*. 2021;28:740-746.",
+   "doi": "10.1038/s41594-021-00651-0",
+   "title": "Molnupiravir mutagenesis",
+   "source": "Nat Struct Mol Biol · 2021"
+  },
+  {
+   "text": "Mallal S, Phillips E, Carosi G, et al. HLA-B∗5701 screening for hypersensitivity to abacavir. *N Engl J Med*. 2008;358:568-579.",
+   "doi": "10.1056/NEJMoa0706135",
+   "title": "HLA-B∗5701 screening for abacavir",
+   "source": "N Engl J Med · 2008"
+  },
+  {
+   "text": "Lewis W, Dalakas MC. Mitochondrial toxicity of antiviral drugs. *Nat Med*. 1995;1:417-422.",
+   "doi": "10.1038/nm0595-417",
+   "title": "Mitochondrial toxicity of antiviral drugs",
+   "source": "Nat Med · 1995"
+  },
+  {
+   "text": "Brinkman K, Smeitink JA, Romijn JA, Reiss P. Mitochondrial toxicity induced by nucleoside-analogue reverse-transcriptase inhibitors is a key factor in the pathogenesis of antiretroviral-therapy-related lipodystrophy. *Lancet*. 1999;354:1112-1115.",
+   "doi": "10.1016/s0140-6736(99)06102-4",
+   "title": "NRTI mitochondrial toxicity and lipodystrophy",
+   "source": "Lancet · 1999"
+  },
+  {
+   "text": "McKenzie R, Fried MW, Sallie R, et al. Hepatic failure and lactic acidosis due to fialuridine (FIAU), an investigational nucleoside analogue for chronic hepatitis B. *N Engl J Med*. 1995;333:1099-1105.",
+   "doi": "10.1056/nejm199510263331702",
+   "title": "Fialuridine hepatotoxicity",
+   "source": "N Engl J Med · 1995"
+  },
+  {
+   "text": "Longley DB, Harkin DP, Johnston PG. 5-Fluorouracil: mechanisms of action and clinical strategies. *Nat Rev Cancer*. 2003;3:330-338.",
+   "doi": "10.1038/nrc1074",
+   "title": "5-Fluorouracil mechanisms",
+   "source": "Nat Rev Cancer · 2003"
+  },
+  {
+   "text": "Ganapathy ME, Huang W, Wang H, Ganapathy V, Leibach FH. Valacyclovir: a substrate for the intestinal and renal peptide transporters PEPT1 and PEPT2. *Biochem Biophys Res Commun*. 1998;246:470-475.",
+   "doi": "10.1006/bbrc.1998.8628",
+   "title": "Valacyclovir and PEPT1",
+   "source": "BBRC · 1998"
+  },
+  {
+   "text": "Arts EJ, Hazuda DJ. HIV-1 antiretroviral drug therapy. *Cold Spring Harb Perspect Med*. 2012;2:a007161.",
+   "doi": "10.1101/cshperspect.a007161",
+   "title": "HIV-1 antiretroviral drug therapy",
+   "source": "CSH Perspect Med · 2012"
+  },
+  {
+   "text": "Kohler JJ, Hosseini SH, Green E, et al. Tenofovir renal proximal tubular toxicity is regulated by OAT1 and MRP4 transporters. *Lab Invest*. 2011;91:852-858.",
+   "doi": "10.1038/labinvest.2011.48",
+   "title": "Tenofovir tubular toxicity transporters",
+   "source": "Lab Invest · 2011"
+  },
+  {
+   "text": "Amstutz U, Henricks LM, Offer SM, et al. Clinical Pharmacogenetics Implementation Consortium (CPIC) guideline for dihydropyrimidine dehydrogenase genotype and fluoropyrimidine dosing: 2017 update. *Clin Pharmacol Ther*. 2018;103:210-216.",
+   "doi": "10.1002/cpt.911",
+   "title": "CPIC DPYD guideline",
+   "source": "Clin Pharmacol Ther · 2018"
+  },
+  {
+   "text": "Warren TK, Jordan R, Lo MK, et al. Therapeutic efficacy of the small molecule GS-5734 against Ebola virus in rhesus monkeys. *Nature*. 2016;531:381-385.",
+   "doi": "10.1038/nature17180",
+   "title": "GS-5734 against Ebola",
+   "source": "Nature · 2016"
+  }
+ ],
+ "glossary": {
+  "nucleoside analogue": [
+   "Nucleoside analogue",
+   "Modified nucleoside that is activated to a triphosphate and inhibits or corrupts nucleic acid synthesis.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "nucleotide analogue": [
+   "Nucleotide analogue",
+   "Nucleoside analogue that already carries a phosphate or stable phosphonate group (for example tenofovir).",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "chain terminator": [
+   "Chain terminator",
+   "Analogue lacking a 3'-OH, so no further nucleotide can be added after incorporation.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "protide": [
+   "ProTide (phosphoramidate prodrug)",
+   "Masked nucleoside monophosphate that enters cells and releases the monophosphate, bypassing the first kinase.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "polymerase gamma": [
+   "DNA polymerase γ",
+   "Mitochondrial DNA polymerase; inhibition by some NRTIs causes lactic acidosis, neuropathy and lipoatrophy.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "m184v": [
+   "M184V",
+   "Reverse transcriptase mutation causing high-level resistance to lamivudine and emtricitabine.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "tams": [
+   "Thymidine analogue mutations (TAMs)",
+   "Mutations that let reverse transcriptase excise zidovudine or stavudine from the chain.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "hla-b∗57:01": [
+   "HLA-B∗57:01",
+   "Allele linked to abacavir hypersensitivity; test before use.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "dpd": [
+   "Dihydropyrimidine dehydrogenase (DPD)",
+   "Enzyme that inactivates fluorouracil; deficiency causes severe toxicity.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "cytidine deaminase": [
+   "Cytidine deaminase",
+   "Enzyme that converts cytarabine, gemcitabine and azacitidine to inactive uridine forms.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "dck": [
+   "Deoxycytidine kinase (dCK)",
+   "Activating kinase for cytarabine, gemcitabine, cladribine and lamivudine.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "pept1": [
+   "PEPT1",
+   "Intestinal peptide transporter that carries valacyclovir and valganciclovir.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "oat1": [
+   "OAT1",
+   "Renal tubular uptake transporter for tenofovir, adefovir and cidofovir.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "fanconi syndrome": [
+   "Fanconi syndrome",
+   "Proximal tubule dysfunction with loss of phosphate, glucose, bicarbonate and amino acids.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "lethal mutagenesis": [
+   "Lethal mutagenesis",
+   "Error catastrophe caused by an analogue that pairs ambiguously during RNA replication (molnupiravir).",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "uridine triacetate": [
+   "Uridine triacetate",
+   "Antidote for fluorouracil or capecitabine overdose or early severe toxicity.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "stereochemistry": [
+   "Stereochemistry page",
+   "See the Pharmacy page on stereochemistry and chiral drugs for enantiomer concepts.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "prodrugs": [
+   "Prodrugs page",
+   "See the Pharmacy page on prodrugs for general design principles.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "hepatitis b": [
+   "Hepatitis B antiviral therapy",
+   "See the page on chronic hepatitis B antiviral pharmacotherapy for tenofovir and entecavir use.",
+   "Pharmacy › Clinical pharmacotherapy"
+  ],
+  "hiv": [
+   "HIV and AIDS",
+   "See the medical page on HIV and AIDS for staging and antiretroviral regimens.",
+   "Infectious diseases › HIV"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

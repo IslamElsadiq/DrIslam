@@ -1,0 +1,1009 @@
+{
+ "title": "Pharmacy quality measures",
+ "category": [
+  "Pharmacy",
+  "Pharmacy practice and management"
+ ],
+ "updated": "2026-12-10",
+ "aliases": [
+  "PDC",
+  "Star Ratings",
+  "PQA",
+  "HEDIS",
+  "quality measures",
+  "medication adherence measures",
+  "SUPD"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A quality measure turns care into a number so that it can be compared and improved. Pharmacy quality measures count things such as how often patients refill chronic drugs, how many take a statin when they should, and how many get a medication review. {1}"
+    },
+    {
+     "p": "In the United States most pharmacy measures come from the Pharmacy Quality Alliance (PQA), are used in Medicare Part D Star Ratings and HEDIS, and are attached to payment or network status. The best known is ==proportion of days covered (PDC), with 80% as the adherence cut-off==. {3, 8}"
+    },
+    {
+     "p": "Pharmacists influence measures through refill outreach, 90-day and synchronized fills, adherence packaging, statin and medication-review programs, and by flagging unsafe combinations. Good practice improves patient outcomes first; the score follows. {4, 2}"
+    },
+    {
+     "p": "Improvement uses a simple loop: choose one measure, get baseline data, test one small change, study the result, and spread what works. Beware of gaming and of chasing a number at the expense of the patient. {5, 6}"
+    },
+    {
+     "mindmap": {
+      "root": "Pharmacy quality measures",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Structure, process, outcome",
+         "Who defines measures"
+        ]
+       },
+       {
+        "t": "Key measures",
+        "s": "measures",
+        "c": [
+         "Adherence (PDC)",
+         "SUPD, CMR, safety"
+        ]
+       },
+       {
+        "t": "PDC calculation",
+        "s": "calculation",
+        "c": [
+         "Days covered ÷ days in period",
+         "80% threshold"
+        ]
+       },
+       {
+        "t": "Improving scores",
+        "s": "improving",
+        "c": [
+         "Outreach and 90-day fills",
+         "Adherence packaging"
+        ]
+       },
+       {
+        "t": "QI method",
+        "s": "qi",
+        "c": [
+         "PDSA cycles",
+         "Run charts"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Gaming and exclusions",
+         "Escalate safety events"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and framework",
+   "blocks": [
+    {
+     "ul": [
+      "**Donabedian model** {1}",
+      [
+       "**Structure:** resources and setup, such as a pharmacist-led refill clinic",
+       "**Process:** what is done, such as a completed medication review",
+       "**Outcome:** what happens to the patient, such as admission for a drug event"
+      ],
+      "**Quality measure:** a standardized numerator and denominator with exclusions and a measurement period",
+      "**Measure developers and users**",
+      [
+       "PQA develops pharmacy measures",
+       "CMS uses them in Part D Star Ratings",
+       "NCQA HEDIS includes statin and other drug-related measures",
+       "Health plans pass performance on to pharmacies in contracts"
+      ],
+      "**Adherence vocabulary** {3, 8}",
+      [
+       "Initiation, implementation and persistence are separate steps",
+       "PDC and medication possession ratio measure implementation from claims"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "p": "Specifications change yearly. Always check the current PQA, CMS and NCQA technical documents before reporting; this page gives the principles.",
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "measures",
+   "title": "Key pharmacy measures",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "What it counts",
+       "Pharmacist action"
+      ],
+      "rows": [
+       {
+        "group": "Adherence (PDC)"
+       },
+       {
+        "label": "Medication adherence: diabetes medications",
+        "cells": [
+         "PDC ≥ 80% for non-insulin diabetes drugs",
+         "Refill outreach, 90-day fills; insulin users are excluded"
+        ]
+       },
+       {
+        "label": "Medication adherence: renin-angiotensin system antagonists",
+        "cells": [
+         "PDC ≥ 80% for ACE inhibitors, ARBs, direct renin inhibitors",
+         "Sacubitril/valsartan patients are excluded"
+        ]
+       },
+       {
+        "label": "Medication adherence: statins",
+        "cells": [
+         "PDC ≥ 80% for statins",
+         "Address side effects and cost"
+        ]
+       },
+       {
+        "group": "Appropriate drug use"
+       },
+       {
+        "label": "Statin use in persons with diabetes (SUPD)",
+        "cells": [
+         "Age 40–75 with 2 or more diabetes fills who filled a statin",
+         "Recommend a statin to the prescriber; ADA advises statins in this group {9}"
+        ]
+       },
+       {
+        "label": "Statin therapy measures (HEDIS)",
+        "cells": [
+         "Statin use and adherence in cardiovascular disease or diabetes",
+         "Same approach {10}"
+        ]
+       },
+       {
+        "group": "Medication review"
+       },
+       {
+        "label": "MTM program: comprehensive medication review (CMR)",
+        "cells": [
+         "Share of enrollees who received a CMR in the year",
+         "Offer and document CMRs early in the year"
+        ]
+       },
+       {
+        "group": "Safety"
+       },
+       {
+        "label": "Polypharmacy: anticholinergics (Poly-ACH) and CNS drugs (Poly-CNS)",
+        "cells": [
+         "Older adults on several such drugs at once",
+         "Deprescribe; use the Beers criteria {12}"
+        ]
+       },
+       {
+        "label": "Concurrent opioid and benzodiazepine use",
+        "cells": [
+         "Overlapping supply of both",
+         "Check overlap; CDC advises caution {11}"
+        ]
+       },
+       {
+        "label": "High-dose opioid use",
+        "cells": [
+         "Daily morphine milligram equivalents above a set limit",
+         "Review dose and naloxone co-prescribing"
+        ]
+       }
+      ],
+      "label": "Measure",
+      "cite": [
+       3,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Adherence measures carry extra weight in recent Star Ratings; check current CMS technical notes",
+      "Process measures are easier to move than outcome measures, so also track patient outcomes"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which of the following is an outcome measure?",
+      "options": [
+       "Percentage of enrollees who received a comprehensive medication review",
+       "Percentage of patients with PDC at least 80% for statins",
+       "Rate of hospital admission for adverse drug events",
+       "Number of pharmacists trained in outreach",
+       "Percentage of prescriptions filled in 90-day quantities"
+      ],
+      "a": 2,
+      "why": "Outcomes describe what happens to the patient. The others are process or structure measures (Donabedian).",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calculation",
+   "title": "PDC calculation",
+   "blocks": [
+    {
+     "ul": [
+      "**Formula:** PDC = days covered by drug on hand ÷ days in the measurement period × 100 {3, 8}",
+      "**Measurement period:** from the first fill (index date) to the end of the year, or to disenrollment or death",
+      "**Denominator:** patients with at least two fills of the drug class on different dates",
+      "**Overlap:** early refills of the same drug are carried forward, so they do not count twice",
+      "**Different drugs in one class:** a day is counted once",
+      "**Hospital or nursing-facility stays:** specifications adjust for days when the plan does not pay for the drug (follow the current rules)",
+      "**Adherent:** PDC of 80% or more"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Days supplied",
+       "Days covered",
+       "Gap before fill (days)"
+      ],
+      "rows": [
+       {
+        "label": "15 Jan",
+        "cells": [
+         "30",
+         "30",
+         "0"
+        ]
+       },
+       {
+        "label": "20 Feb",
+        "cells": [
+         "30",
+         "30",
+         "6"
+        ]
+       },
+       {
+        "label": "1 Apr",
+        "cells": [
+         "90",
+         "90",
+         "10"
+        ]
+       },
+       {
+        "label": "10 Aug",
+        "cells": [
+         "90",
+         "90",
+         "41"
+        ]
+       },
+       {
+        "label": "After last fill",
+        "cells": [
+         "—",
+         "0",
+         "54 (8 Nov to 31 Dec)"
+        ]
+       }
+      ],
+      "label": "Fill date"
+     }
+    },
+    {
+     "ul": [
+      "Covered days = 30 + 30 + 90 + 90 = 240",
+      "PDC = 240 ÷ 351 = 68%, so not adherent",
+      "Days needed to reach 80% = 0.80 × 351 = 281, about 41 more covered days",
+      "A 90-day fill instead of the 30-day fill in February, or an earlier August refill, would have closed the gap"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient's measurement period is 300 days. The pharmacy record shows 234 covered days. What is the PDC and the result?",
+      "options": [
+       "78%, not adherent",
+       "80%, adherent",
+       "82%, adherent",
+       "70%, not adherent",
+       "Cannot be calculated"
+      ],
+      "a": 0,
+      "why": "PDC = 234 ÷ 300 = 78%. This is below the 80% threshold, so the patient is classified as non-adherent.",
+      "cite": [
+       3,
+       8
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "improving",
+   "title": "Improving performance",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Working a refill-gap list",
+      "cols": 4,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Patient with refill gap",
+        "items": [
+         "Late fill or PDC trending below 80%"
+        ],
+        "w": 2
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Review fill history",
+        "items": [
+         "Days covered, last fill",
+         "Exclusions: hospice, insulin"
+        ],
+        "w": 2
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Why the gap?",
+        "w": 2
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Cost or access",
+        "items": [
+         "Lower copay options",
+         "90-day or mail order"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Side effects or doubt",
+        "items": [
+         "Counsel on benefit",
+         "Call prescriber about alternatives"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Forgetting",
+        "items": [
+         "Reminders, synchronized fills",
+         "Adherence packaging"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 4,
+        "c": 4,
+        "k": "ok",
+        "t": "Stopped by prescriber",
+        "items": [
+         "Confirm, document",
+         "Remove from outreach"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Document and recheck",
+        "items": [
+         "Recalculate PDC next month"
+        ],
+        "w": 2
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "c",
+        "f"
+       ],
+       [
+        "c",
+        "h",
+        "Intentional"
+       ],
+       [
+        "e",
+        "g"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       4
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Pharmacy-level strategies**",
+      [
+       "Refill reminders by text or call",
+       "Medication synchronization",
+       "90-day supplies for stable drugs",
+       "Adherence packaging for complex regimens",
+       "Delivery or mail order"
+      ],
+      "**Clinical strategies**",
+      [
+       "Review for side effects and barriers",
+       "Motivational interviewing",
+       "Recommend a statin when the SUPD gap is real",
+       "Offer a comprehensive medication review early in the year"
+      ],
+      "**System strategies**",
+      [
+       "Gap lists from the plan or the pharmacy system",
+       "Workflow time for outreach",
+       "Track which interventions work"
+      ]
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "p": "Reviews show that interventions to improve adherence help modestly and work best when they combine several steps and address the patient's reasons. {4}",
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "p": "Pharmacist-led medication reconciliation at hospital transitions improves clinical outcomes in meta-analysis. {7}",
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "p": "Pharmacists as team members improve patient care outcomes across many conditions in meta-analysis. {2}",
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "qi",
+   "title": "Quality improvement method",
+   "blocks": [
+    {
+     "flow": {
+      "title": "A PDSA cycle for one measure",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Pick one measure",
+        "items": [
+         "One aim, one number"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Baseline data",
+        "items": [
+         "Run chart, 6–12 points"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Plan and Do",
+        "items": [
+         "Test one change",
+         "Small scale: 10 patients"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Study",
+        "items": [
+         "Plot results on the chart",
+         "Compare with baseline"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Improved?"
+       },
+       {
+        "id": "f",
+        "r": 6,
+        "c": 1,
+        "k": "tx",
+        "t": "Adapt",
+        "items": [
+         "Change and retest"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 6,
+        "c": 3,
+        "k": "ok",
+        "t": "Adopt and spread",
+        "items": [
+         "Standardize, keep monitoring"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**SQUIRE 2.0** guides reporting of improvement work {5}",
+      "Test changes on a small scale first {6}",
+      "Track a balancing measure, such as pharmacist workload or errors"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls, ethics and urgent issues",
+   "blocks": [
+    {
+     "ul": [
+      "**Gaming:** do not refill or call patients only to raise a score",
+      "**Exclusions:** check hospice, ESRD and insulin exclusions before outreach",
+      "**Patient choice:** a gap can be a valid decision by the patient or prescriber",
+      "**Data quality:** cash fills, samples and outside pharmacy fills are invisible to claims",
+      "**Over-reliance on process measures:** a high score does not prove better health",
+      "**Equity:** check results by language, income and neighborhood"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "h": "Urgent issues found during outreach"
+    },
+    {
+     "ul": [
+      "Patient stopped a drug and has symptoms (chest pain, high glucose symptoms): escalate the same day",
+      "Suspected adverse drug event or overdose: contact the prescriber and report per local safety policy",
+      "Opioid plus benzodiazepine overlap in a sedated patient: contact the prescriber and offer naloxone"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "A gap list is a patient list. If outreach reveals a possible harm, stop the script and escalate, then deal with the measure."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "PDC tells you the days a drug was available, not whether the patient took it."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Ask what got in the way before restating the importance of the drug."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 62-year-old with diabetes fills metformin and glipizide regularly but has no statin fill. Which pharmacist action best improves both the SUPD measure and patient care?",
+      "options": [
+       "Do nothing, since the patient has no cardiovascular disease",
+       "Recommend a moderate-intensity statin to the prescriber and counsel the patient",
+       "Start a statin on the pharmacist's own authority without contacting the prescriber",
+       "Change metformin to insulin",
+       "Mark the patient as an exclusion"
+      ],
+      "a": 1,
+      "why": "ADA standards advise statin therapy for most adults aged 40–75 with diabetes. The pharmacist's role is to recommend and counsel; the prescriber decides.",
+      "cite": [
+       9
+      ]
+     },
+     "lv": [
+      "ck",
+      "res",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "cite": [
+       3,
+       8
+      ],
+      "rows": [
+       [
+        "PDC adherence cut-off",
+        "80% or more"
+       ],
+       [
+        "PDC formula",
+        "Days covered ÷ days in measurement period"
+       ],
+       [
+        "Denominator for adherence measures",
+        "At least two fills on different dates"
+       ],
+       [
+        "Diabetes adherence measure excludes",
+        "Insulin users"
+       ],
+       [
+        "RASA adherence measure excludes",
+        "Sacubitril/valsartan users"
+       ],
+       [
+        "SUPD population",
+        "Age 40–75, 2 or more diabetes fills"
+       ],
+       [
+        "CMR measure",
+        "Share of MTM enrollees with a comprehensive medication review"
+       ],
+       [
+        "Poly-ACH",
+        "Older adults on 2 or more anticholinergics"
+       ],
+       [
+        "Process measure example",
+        "Medication review completed"
+       ],
+       [
+        "Outcome measure example",
+        "Admission for adverse drug event"
+       ],
+       [
+        "Early refill of the same drug",
+        "Carried forward, not double counted"
+       ],
+       [
+        "Improvement method",
+        "PDSA with run chart"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Donabedian: structure, process, outcome {1}",
+      "PDC ≥ 80% defines adherence in PQA and Star Ratings measures {3, 8}",
+      "PQA develops, CMS and NCQA apply measures",
+      "SUPD relates to ADA statin recommendation for diabetes aged 40–75 {9}",
+      "Beers criteria support Poly-ACH and CNS deprescribing {12}",
+      "SQUIRE 2.0 is the reporting guideline for improvement studies {5}",
+      "PDSA: plan, do, study, act {6}"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "In a PDSA cycle, what is done in the 'Study' step?",
+      "options": [
+       "Roll out the change to all pharmacies",
+       "Compare the results with predictions and baseline",
+       "Write the policy",
+       "Select the measure",
+       "Close the project"
+      ],
+      "a": 1,
+      "why": "The study step analyzes the test results against the baseline, before adopting, adapting or abandoning the change.",
+      "cite": [
+       6
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Donabedian A. Evaluating the quality of medical care. *Milbank Q*. 2005;83(4):691–729.",
+   "doi": "10.1111/j.1468-0009.2005.00397.x",
+   "title": "Donabedian quality framework",
+   "source": "Milbank Q · 2005"
+  },
+  {
+   "text": "Chisholm-Burns MA, Kim Lee J, Spivey CA, et al. US pharmacists' effect as team members on patient care: systematic review and meta-analyses. *Med Care*. 2010;48(10):923–933.",
+   "doi": "10.1097/MLR.0b013e3181e57962",
+   "title": "Pharmacists on care teams",
+   "source": "Med Care · 2010"
+  },
+  {
+   "text": "Raebel MA, Schmittdiel J, Karter AJ, Konidari JL, Magid DJ. Standardizing terminology and definitions of medication adherence and persistence in research employing electronic databases. *Med Care*. 2013;51(8 Suppl 3):S11–S21.",
+   "doi": "10.1097/MLR.0b013e31829b1d2a",
+   "title": "Adherence definitions in databases",
+   "source": "Med Care · 2013"
+  },
+  {
+   "text": "Viswanathan M, Golin CE, Jones CD, et al. Interventions to improve adherence to self-administered medications for chronic diseases in the United States: a systematic review. *Ann Intern Med*. 2012;157(11):785–795.",
+   "doi": "10.7326/0003-4819-157-11-201212040-00538",
+   "title": "Adherence interventions review",
+   "source": "Ann Intern Med · 2012"
+  },
+  {
+   "text": "Ogrinc G, Davies L, Goodman D, Batalden P, Davidoff F, Stevens D. SQUIRE 2.0: revised publication guidelines from a detailed consensus process. *BMJ Qual Saf*. 2016;25(12):986–992.",
+   "doi": "10.1136/bmjqs-2015-004411",
+   "title": "SQUIRE 2.0",
+   "source": "BMJ Qual Saf · 2016"
+  },
+  {
+   "text": "Berwick DM. Developing and testing changes in delivery of care. *Ann Intern Med*. 1998;128(8):651–656.",
+   "doi": "10.7326/0003-4819-128-8-199804150-00009",
+   "title": "Testing changes in care delivery",
+   "source": "Ann Intern Med · 1998"
+  },
+  {
+   "text": "Mekonnen AB, McLachlan AJ, Brien JA. Effectiveness of pharmacist-led medication reconciliation programmes on clinical outcomes at hospital transitions: a systematic review and meta-analysis. *BMJ Open*. 2016;6(2):e010003.",
+   "doi": "10.1136/bmjopen-2015-010003",
+   "title": "Pharmacist medication reconciliation",
+   "source": "BMJ Open · 2016"
+  },
+  {
+   "text": "Vrijens B, De Geest S, Hughes DA, et al. A new taxonomy for describing and defining adherence to medications. *Br J Clin Pharmacol*. 2012;73(5):691–705.",
+   "doi": "10.1111/j.1365-2125.2012.04167.x",
+   "title": "Adherence taxonomy",
+   "source": "Br J Clin Pharmacol · 2012"
+  },
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 10. Cardiovascular disease and risk management: Standards of Care in Diabetes—2025. *Diabetes Care*. 2025;48(Suppl 1):S207–S238.",
+   "doi": "10.2337/dc25-S010",
+   "title": "ADA 2025 cardiovascular risk",
+   "source": "Diabetes Care · 2025"
+  },
+  {
+   "text": "Grundy SM, Stone NJ, Bailey AL, et al. 2018 AHA/ACC guideline on the management of blood cholesterol. *Circulation*. 2019;139(25):e1082–e1143.",
+   "doi": "10.1161/CIR.0000000000000625",
+   "title": "2018 AHA/ACC cholesterol guideline",
+   "source": "Circulation · 2019"
+  },
+  {
+   "text": "Dowell D, Ragan KR, Jones CM, Baldwin GT, Chou R. CDC clinical practice guideline for prescribing opioids for pain—United States, 2022. *MMWR Recomm Rep*. 2022;71(3):1–95.",
+   "doi": "10.15585/mmwr.rr7103a1",
+   "title": "CDC opioid guideline 2022",
+   "source": "MMWR · 2022"
+  },
+  {
+   "text": "2023 American Geriatrics Society Beers Criteria Update Expert Panel. American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults. *J Am Geriatr Soc*. 2023;71(7):2052–2081.",
+   "doi": "10.1111/jgs.18372",
+   "title": "AGS Beers Criteria 2023",
+   "source": "J Am Geriatr Soc · 2023"
+  }
+ ],
+ "glossary": {
+  "pdc": [
+   "Proportion of days covered",
+   "Share of days in a period when a patient has drug on hand; 80% or more is adherent.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "pqa": [
+   "Pharmacy Quality Alliance",
+   "Organization that develops pharmacy quality measures.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "star ratings": [
+   "Medicare Part D Star Ratings",
+   "CMS quality scores for drug plans that include adherence and medication-review measures.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "hedis": [
+   "HEDIS",
+   "NCQA measure set used by health plans.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "supd": [
+   "Statin use in persons with diabetes",
+   "Measure of statin fills in adults 40–75 with diabetes.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "cmr": [
+   "Comprehensive medication review",
+   "Interactive review of all drugs by a pharmacist within an MTM program.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "mtm": [
+   "Medication therapy management",
+   "Pharmacist service to optimize drug use; see Medication therapy management.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "donabedian": [
+   "Donabedian model",
+   "Quality framework of structure, process and outcome.",
+   "Social sciences › Public health and health care systems"
+  ],
+  "pdsa": [
+   "PDSA cycle",
+   "Plan-Do-Study-Act cycle for testing a change.",
+   "Social sciences › Public health and health care systems"
+  ],
+  "run chart": [
+   "Run chart",
+   "Plot of a measure over time used to see change.",
+   "Pharmacy › Biostatistics"
+  ],
+  "adherence strategies": [
+   "Medication adherence strategies",
+   "Pharmacy page on improving adherence in practice.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "qi": [
+   "Quality improvement",
+   "Systematic approach to improving care; medical overview.",
+   "Social sciences › Public health and health care systems"
+  ],
+  "beers": [
+   "AGS Beers Criteria",
+   "List of potentially inappropriate drugs in older adults.",
+   "Pharmacy › Geriatric pharmacy"
+  ],
+  "polypharmacy": [
+   "Polypharmacy",
+   "Use of many drugs at once; see the polypharmacy page.",
+   "Pharmacy › Geriatric pharmacy"
+  ],
+  "exclusion": [
+   "Measure exclusion",
+   "Patient group removed from a measure, such as hospice.",
+   "Pharmacy › Pharmacy practice and management"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-10",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

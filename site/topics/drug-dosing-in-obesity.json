@@ -1,0 +1,331 @@
+{
+ "title": "Drug dosing in obesity",
+ "category": ["Pharmacy", "Pharmacokinetics and TDM"],
+ "aliases": ["obesity dosing", "dosing weight", "adjusted body weight", "AdjBW", "IBW", "LBW", "lean body weight", "ideal body weight", "morbid obesity dosing", "bariatric patient dosing", "BMI dosing"],
+ "updated": "2026-12-09",
+ "sections": [
+  {"id": "summary", "title": "Summary", "blocks": [
+   {"p": "Obesity changes body composition, organ size, blood flow and drug-handling enzymes. Fat tissue adds volume that some drugs enter and others do not, so one weight cannot be right for every drug. {1, 2}"},
+   {"p": "Most dosing studies and labels were built on people of average weight. For many drugs there is little or no data above a BMI of 40, so pharmacists work from principles: lipophilicity, which weight fits the volume of distribution, which weight fits clearance, and how narrow the therapeutic window is. {1, 3}"},
+   {"p": "The practical steps are: calculate the right weight descriptors, follow a label or guideline weight rule when one exists, use a pharmacokinetic rule when it does not, and confirm with drug levels or clinical effect for narrow-index drugs. {3, 5}"},
+   {"p": "Two errors are common. Underdosing an infection, anticoagulant or chemotherapy because the weight was capped without evidence, and overdosing a hydrophilic or narrow-index drug on total body weight. [[Renal function estimates|estimating kidney function for drug dosing]] in obesity add a third error."},
+   {"mindmap": {"root": "Drug dosing in obesity", "nodes": [
+    {"t": "Weights", "s": "definitions", "c": ["Total, ideal, adjusted, lean", "BMI and BSA"]},
+    {"t": "Physiology", "s": "physiology", "c": ["Volume of distribution", "Clearance changes"]},
+    {"t": "Approach", "s": "approach", "c": ["Load vs maintenance", "Pick the weight"]},
+    {"t": "Drug by drug", "s": "drugs", "c": ["Antimicrobials, heparins", "DOACs, chemo, anesthesia"]},
+    {"t": "Kidney function", "s": "kidney", "c": ["Cockcroft-Gault weight", "Alternatives"]},
+    {"t": "Practice", "s": "practice", "c": ["Order verification", "Counselling, monitoring"]},
+    {"t": "Emergencies", "s": "acute", "c": ["First dose in sepsis", "Airway and sedatives"]},
+    {"t": "Evidence", "s": "evidence", "c": ["Guidelines", "Controversies"]}
+   ]}}
+  ]},
+  {"id": "definitions", "title": "Definitions and weight descriptors", "blocks": [
+   {"h": "Classes of obesity"},
+   {"ul": [
+    "**Obesity:** BMI 30 kg/m² or more",
+    ["Class 1: 30.0 to 34.9", "Class 2: 35.0 to 39.9", "Class 3: 40 or more (often called severe or morbid obesity)"],
+    "**BMI:** weight (kg) divided by height (m) squared",
+    "**Why it matters:** BMI says nothing about fat versus muscle, so it is a screening number, not a dosing weight"
+   ]},
+   {"h": "Weight descriptors used in dosing {3, 4}"},
+   {"table": {"label": "Descriptor", "cols": ["Meaning", "Formula"], "rows": [
+    {"label": "Total body weight (TBW)", "cells": ["Actual measured weight", "Scale weight; also called actual body weight"]},
+    {"label": "Ideal body weight (IBW)", "cells": ["Estimate of lean build for height and sex", "Male: 50 kg + 2.3 kg per inch over 60 in. Female: 45.5 kg + 2.3 kg per inch over 60 in"]},
+    {"label": "Adjusted body weight (AdjBW)", "cells": ["IBW plus a fraction of the excess weight", "IBW + 0.4 × (TBW − IBW) is the usual factor; some drugs use another factor"]},
+    {"label": "Lean body weight (LBW)", "cells": ["Weight without fat; tracks organ size and cardiac output better than IBW", "Male: 9270 × TBW ÷ (6680 + 216 × BMI). Female: 9270 × TBW ÷ (8780 + 244 × BMI)"]},
+    {"label": "Body surface area (BSA)", "cells": ["Used for chemotherapy and some pediatric doses", "Mosteller: square root of (height cm × weight kg ÷ 3600)"]}
+   ], "cite": [3, 4, 17]}},
+   {"h": "Worked example"},
+   {"ul": [
+    "**Patient:** man, 175 cm (68.9 in), 140 kg, age 50, serum creatinine 1.0 mg/dL",
+    ["BMI = 140 ÷ 1.75² = 45.7", "IBW = 50 + 2.3 × 8.9 = 70.5 kg", "AdjBW = 70.5 + 0.4 × (140 − 70.5) = 98.3 kg", "LBW = 9270 × 140 ÷ (6680 + 216 × 45.7) = 78.4 kg", "BSA (Mosteller) = square root of (175 × 140 ÷ 3600) = 2.61 m²"]
+   ]},
+   {"h": "Same patient, three creatinine clearances"},
+   {"table": {"label": "Weight used in Cockcroft-Gault", "cols": ["Calculation", "CrCl (mL/min)"], "rows": [
+    {"label": "IBW 70.5 kg", "cells": ["(140 − 50) × 70.5 ÷ (72 × 1.0)", "88"]},
+    {"label": "AdjBW 98.3 kg", "cells": ["(140 − 50) × 98.3 ÷ (72 × 1.0)", "123"]},
+    {"label": "TBW 140 kg", "cells": ["(140 − 50) × 140 ÷ (72 × 1.0)", "175"]}
+   ], "cite": [13, 14]}},
+   {"ul": [
+    "Same patient, same creatinine, answers from 88 to 175 mL/min",
+    "Document which weight you used so the next pharmacist can reproduce the dose"
+   ]},
+   {"pearl": {"kind": "student", "text": "Fat is not inert but it holds little water. Water-soluble drugs spread mostly into lean tissue and extra blood volume, so they follow lean weight. Fat-soluble drugs also enter fat, so their volume rises more with total weight."}, "lv": ["s1"]}
+  ]},
+  {"id": "physiology", "title": "How obesity changes pharmacokinetics", "blocks": [
+   {"h": "Absorption"},
+   {"ul": [
+    "Oral absorption is usually little changed in obesity {1}",
+    "Subcutaneous and intramuscular absorption can be slower or less predictable because of reduced blood flow in fat",
+    ["Standard-length needles may deposit an intramuscular dose in fat rather than muscle", "Consider a longer needle for gluteal injections"],
+    "After bariatric surgery absorption changes again, see the page on [[bariatric surgery|bariatric surgery]]"
+   ]},
+   {"h": "Distribution {1, 2}"},
+   {"ul": [
+    "**Lipophilic drugs:** volume of distribution rises with fat mass",
+    ["Examples reported with larger volumes: benzodiazepines such as diazepam and midazolam", "Longer half-life follows from larger volume at unchanged clearance"],
+    "**Hydrophilic drugs:** volume rises only a little, because they enter lean mass and extra blood and extracellular fluid",
+    ["Examples: aminoglycosides, many beta-lactams, vancomycin (volume correlates partly with total weight)"],
+    "**Protein binding:** changes are small for most drugs; alpha-1 acid glycoprotein and lipoproteins may be higher",
+    "**Cardiac output and blood volume:** higher in absolute terms, which also affects peak concentrations after a bolus"
+   ]},
+   {"h": "Metabolism and elimination {1, 2}"},
+   {"ul": [
+    "**Renal clearance:** often higher in absolute terms in obesity (larger kidneys, higher GFR), but fat-adjusted estimates are not reliable",
+    "**Hepatic clearance:** no single rule; effects differ by pathway",
+    ["Glucuronidation and sulfation often show increased clearance", "CYP3A4 activity may be lower, CYP2E1 may be higher", "Fatty liver can add unpredictable effects"],
+    "**Clearance scales between IBW and TBW** for most drugs studied, which is why AdjBW or LBW are practical compromises"
+   ]},
+   {"pearl": {"kind": "clinical", "text": "Volume decides the loading dose; clearance decides the maintenance dose. Ask two questions for every drug: which weight fits the volume, and which weight fits the clearance. The answers can differ."}, "lv": ["ck"]}
+  ]},
+  {"id": "approach", "title": "Approach to choosing a dosing weight", "blocks": [
+   {"h": "Step by step {3, 5}"},
+   {"ul": [
+    "**Step 1:** look for a label or guideline weight rule and follow it exactly",
+    "**Step 2:** if none, think about lipophilicity and volume of distribution",
+    "**Step 3:** split the dose: loading by the weight that fits volume, maintenance by the weight that fits clearance",
+    "**Step 4:** check the narrow-index drugs with levels or a validated biomarker",
+    "**Step 5:** apply the usual maximum dose, because most trials stopped at that dose",
+    "**Step 6:** reassess when weight, renal function or albumin changes"
+   ]},
+   {"flow": {"title": "Choosing the dosing weight", "cols": 3, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "Dose needed in obesity"},
+    {"id": "b", "r": 2, "c": 2, "k": "q", "t": "Label or guideline names a weight?"},
+    {"id": "c", "r": 2, "c": 3, "k": "tx", "t": "Use it exactly", "items": ["Daptomycin: actual weight", "Vancomycin load: actual weight", "Chemotherapy: actual weight"]},
+    {"id": "d", "r": 3, "c": 2, "k": "q", "t": "Mostly hydrophilic drug?"},
+    {"id": "e", "r": 3, "c": 3, "k": "tx", "t": "Small volume rise", "items": ["Use IBW or adjusted weight", "Add levels if narrow index"]},
+    {"id": "f", "r": 4, "c": 2, "k": "tx", "t": "Lipophilic: split the dose", "items": ["Load on total weight", "Maintain on lean or ideal weight"]},
+    {"id": "g", "r": 5, "c": 2, "k": "dx", "t": "Confirm and cap", "items": ["Levels or effect", "Usual maximum dose"]}
+   ], "edges": [["a", "b"], ["b", "c", "Yes"], ["b", "d", "No"], ["d", "e", "Yes"], ["d", "f", "No"], ["e", "g"], ["f", "g"]], "cite": [3, 5, 9], "caption": "A reasoning aid when no label rule exists. Always prefer published, drug-specific guidance."}},
+   {"pearl": {"kind": "oncall", "text": "Do not reduce a first dose of an antimicrobial in sepsis because the patient is heavy and the creatinine is high. Load fully, then adjust the maintenance dose once the kidney picture is clear."}, "lv": ["oncall"]}
+  ]},
+  {"id": "drugs", "title": "Drug-by-drug guidance", "blocks": [
+   {"h": "Dosing weights by drug"},
+   {"table": {"label": "Drug or class", "cols": ["Weight or approach", "Notes"], "rows": [
+    {"group": "Antimicrobials"},
+    {"label": "Vancomycin", "cells": ["Loading 20 to 35 mg/kg actual body weight; maintenance by AUC-guided monitoring", "Consider capping a single loading dose at about 3,000 mg. Target AUC/MIC 400 to 600 using Bayesian software or two levels {7}"]},
+    {"label": "Gentamicin, tobramycin, amikacin", "cells": ["Adjusted body weight (factor 0.4 is common)", "Use levels or a nomogram; extended-interval regimens follow local protocol {5}"]},
+    {"label": "Beta-lactams", "cells": ["Little data; do not reduce dose for weight", "Consider extended or continuous infusion in severe infection per local protocol {5, 6}"]},
+    {"label": "Cefazolin surgical prophylaxis", "cells": ["2 g standard; 3 g for 120 kg or more", "Redose by procedure length per the surgical prophylaxis guideline {8}"]},
+    {"label": "Daptomycin", "cells": ["Per kg of actual body weight (label)", "Monitor creatine kinase weekly"]},
+    {"group": "Anticoagulants"},
+    {"label": "Enoxaparin, VTE treatment", "cells": ["1 mg/kg every 12 hours or 1.5 mg/kg once daily on actual weight", "No routine dose cap; consider anti-Xa in extreme weight or renal impairment {10, 16}"]},
+    {"label": "Enoxaparin, prophylaxis", "cells": ["Standard fixed dose may be low in BMI 40 or more", "Weight-tiered or twice-daily regimens exist; use local protocol {10}"]},
+    {"label": "Rivaroxaban, apixaban", "cells": ["Standard doses for VTE treatment and prevention", "Supported by the ISTH guidance even above BMI 40 or 120 kg; see the page on [[DOAC dosing in renal impairment and obesity]] {11, 15}"]},
+    {"label": "Dabigatran, edoxaban", "cells": ["Standard doses acceptable; less data in the heaviest patients", "Fewer data than for rivaroxaban and apixaban {11}"]},
+    {"label": "Warfarin", "cells": ["INR-guided; no weight correction of the target", "Weight may add to the dose needed to reach goal"]},
+    {"group": "Cancer therapy"},
+    {"label": "Cytotoxic chemotherapy", "cells": ["Full weight-based dose using actual body weight", "Do not cap BSA or use IBW without a clinical reason, especially with curative intent {12}"]},
+    {"group": "Anesthesia and critical care"},
+    {"label": "Propofol", "cells": ["Induction on lean weight; maintenance infusion on total weight", "Titrate to effect {9}"]},
+    {"label": "Rocuronium, vecuronium", "cells": ["Ideal body weight", "Larger doses on total weight prolong block {9}"]},
+    {"label": "Succinylcholine", "cells": ["Total body weight", "Higher pseudocholinesterase activity in obesity {9}"]},
+    {"label": "Remifentanil", "cells": ["Lean body weight", "Titrate to effect {9}"]},
+    {"label": "Lipophilic sedatives", "cells": ["Load on total weight, maintain on a smaller weight", "Midazolam and diazepam accumulate with repeated doses {1}"]}
+   ], "cite": [1, 5, 7, 8, 9, 10, 11, 12]}},
+   {"h": "Rules of thumb that keep patients safe"},
+   {"ul": [
+    "A weight-based dose in an obese patient can exceed the studied maximum; check the labelled maximum",
+    "Fixed-dose drugs (many tablets, linezolid, some biologics) are usually not adjusted for weight unless the label says so",
+    "In children with obesity, do not exceed the usual adult maximum dose",
+    "Narrow-index drugs need levels: vancomycin, aminoglycosides, digoxin, antiseizure drugs, immunosuppressants",
+    "Document the weight used and the reason in the verification note"
+   ]},
+   {"mcq": {"q": "A 150 kg patient is to receive vancomycin for MRSA bacteremia. Which loading dose approach is supported by the 2020 consensus guideline?", "options": ["Loading dose of 15 mg/kg on ideal body weight", "Loading dose of 20 to 35 mg/kg on actual body weight, with a cap near 3,000 mg", "Loading dose of 10 mg/kg on adjusted body weight", "No loading dose; start the maintenance dose and check a trough"], "a": 1, "why": "The guideline supports a loading dose of 20 to 35 mg/kg of actual body weight for serious infections, with a single-dose maximum around 3,000 mg for large patients, and AUC-guided maintenance {7}.", "cite": [7]}, "lv": ["ck"]}
+  ]},
+  {"id": "kidney", "title": "Estimating kidney function in obesity", "blocks": [
+   {"h": "Which weight in Cockcroft-Gault? {13, 14}"},
+   {"ul": [
+    "**Formula:** CrCl = (140 − age) × weight ÷ (72 × SCr) for men; multiply by 0.85 for women",
+    "**TBW:** overestimates clearance in obesity, risk of overdose of renally cleared drugs",
+    "**IBW:** often underestimates, risk of subtherapeutic dosing",
+    "**AdjBW:** common compromise in many hospitals",
+    "**Bias and accuracy depend on both weight and creatinine,** so no weight choice is always right {13}",
+    "**DOAC labels** were built on Cockcroft-Gault with actual weight; follow the label for the specific agent"
+   ]},
+   {"h": "Alternatives and safeguards"},
+   {"ul": [
+    "eGFR (CKD-EPI) is normalised to 1.73 m² and can be de-indexed to the patient's BSA for drug dosing in very large patients",
+    "Cystatin C-based estimates reduce the muscle mass bias; see [[estimating kidney function for drug dosing|estimating kidney function for drug dosing]]",
+    "Do not use creatinine-based estimates in unstable renal function (AKI)",
+    "Use levels for aminoglycosides and vancomycin when kidney function is uncertain"
+   ]},
+   {"pearl": {"kind": "clinical", "text": "When two weights give a different dose band (for example a DOAC cut-off), record both numbers, choose the safer label-based option, and review at the next kidney or weight change."}, "lv": ["res"]}
+  ]},
+  {"id": "practice", "title": "Order verification, monitoring and counselling", "blocks": [
+   {"h": "Order verification checklist"},
+   {"ul": [
+    "Weight and height recorded and recent",
+    "Dosing weight stated in the order or note",
+    "Dose within the labelled or studied maximum",
+    "Renal function estimate uses a stated weight",
+    "Narrow-index drugs have a monitoring plan",
+    "Interactions and organ function reviewed (fatty liver, sleep apnea with sedatives)"
+   ]},
+   {"h": "Monitoring"},
+   {"ul": [
+    "**Antimicrobials:** vancomycin AUC, aminoglycoside levels, clinical response and cultures",
+    "**Anticoagulants:** anti-Xa for LMWH in extreme weight or reduced kidney function; INR for warfarin; bleeding and thrombosis signs",
+    "**Sedatives and opioids:** sedation score and respiratory rate (sleep apnea is common)",
+    "**Oncology:** toxicity grading per cycle; avoid silent dose reduction"
+   ]},
+   {"h": "Counselling points"},
+   {"ul": [
+    "Explain that dose is chosen by drug type, not by a single weight rule",
+    "Report weight changes of more than 10 percent",
+    "Take injectable drugs as taught; ask for a longer needle if the dose does not seem to work",
+    "After weight-loss therapy or surgery, ask the pharmacist to recheck doses",
+    "Do not stop anticoagulants or antibiotics early because of side effects without advice"
+   ]},
+   {"mcq": {"q": "A pharmacist verifies enoxaparin 40 mg subcutaneously once daily as VTE prophylaxis for a 165 kg, BMI 52 patient after surgery. What is the best recommendation?", "options": ["Approve as written; prophylaxis is always fixed at 40 mg", "Reduce to 30 mg once daily to limit bleeding", "Ask the prescriber to review the dose for the high BMI, using a weight-tiered or twice-daily protocol with or without anti-Xa monitoring", "Switch to oral aspirin"], "a": 2, "why": "Fixed prophylactic dosing may give low anti-Xa levels in severe obesity, and higher regimens are used per local protocol; the pharmacist should flag it rather than choose a number alone {10}.", "cite": [10]}, "lv": ["intern"]}
+  ]},
+  {"id": "acute", "title": "Emergency, ICU and on-call", "blocks": [
+   {"h": "Red flags"},
+   {"ul": [
+    "Sepsis or septic shock in a patient with obesity",
+    "Airway or sedation emergency (rapid sequence intubation, sleep apnea)",
+    "Major bleeding or new clot on an anticoagulant dosed by weight",
+    "Aminoglycoside or vancomycin level far above expected after a weight-based dose"
+   ]},
+   {"h": "First 10 minutes"},
+   {"ul": [
+    "Get a measured or reliable weight; bed scales are acceptable, estimated weight is a last resort",
+    "Calculate TBW, IBW, AdjBW and LBW once and write them on the chart",
+    "Send creatinine, urea, lactate, cultures and, for anticoagulants, coagulation tests or anti-Xa",
+    "Decide the first dose from the label or protocol before waiting for kidney function"
+   ]},
+   {"h": "Immediate dosing points"},
+   {"ul": [
+    "**Antimicrobials in sepsis:** full first dose, then adjust; early effective therapy matters more than perfect dosing {18}",
+    "**Vancomycin:** 20 to 35 mg/kg actual weight loading dose, cap near 3,000 mg {7}",
+    "**Rapid sequence intubation:** propofol or induction agents by lean weight; succinylcholine by total weight; rocuronium by ideal weight {9}; ensure sugammadex or reversal availability",
+    "**Enoxaparin treatment:** by actual weight; check anti-Xa in extreme weight if bleeding or kidney failure {10}",
+    "**Reversal agents:** follow the product label or local protocol; do not guess from total weight"
+   ]},
+   {"flow": {"title": "First antibiotic dose in sepsis with obesity", "cols": 3, "nodes": [
+    {"id": "a", "r": 1, "c": 2, "k": "start", "t": "Sepsis, patient with obesity"},
+    {"id": "b", "r": 2, "c": 2, "k": "warn", "t": "Give the first dose now", "items": ["Full loading dose", "Do not cut for kidneys yet"]},
+    {"id": "c", "r": 3, "c": 2, "k": "q", "t": "Vancomycin in the plan?"},
+    {"id": "d", "r": 3, "c": 3, "k": "tx", "t": "Load 20 to 35 mg/kg", "items": ["Actual body weight", "Cap about 3,000 mg"]},
+    {"id": "e", "r": 4, "c": 2, "k": "q", "t": "Aminoglycoside in the plan?"},
+    {"id": "f", "r": 4, "c": 3, "k": "tx", "t": "Use adjusted weight", "items": ["Per local protocol", "Levels at the next dose"]},
+    {"id": "g", "r": 5, "c": 2, "k": "dx", "t": "Reassess at 24 to 48 hours", "items": ["Kidney function", "Cultures and levels"]}
+   ], "edges": [["a", "b"], ["b", "c"], ["c", "d", "Yes"], ["c", "e", "No"], ["e", "f", "Yes"], ["e", "g", "No"], ["f", "g"], ["d", "e"]], "cite": [5, 7, 18], "caption": "Beta-lactam first doses are not reduced for weight; consider extended infusion after the first dose."}},
+   {"h": "Who to call"},
+   {"ul": [
+    "Intensivist or anesthetist for airway doses and reversal",
+    "Infectious diseases pharmacist for MRSA, Gram-negative or levels outside target",
+    "Hematology or anticoagulation service for bleeding or thrombosis on a heavy-weight regimen"
+   ]},
+   {"h": "Common 3 am pitfalls"},
+   {"ul": [
+    "Using a stale or estimated weight",
+    "Using TBW in Cockcroft-Gault and overdosing a renally cleared drug",
+    "Capping a vancomycin load far below 20 mg/kg because the number looks large",
+    "Giving the full pediatric weight-based dose above the adult maximum in an adolescent",
+    "Giving one fixed dose to every patient regardless of weight when the protocol is tiered"
+   ]},
+   {"pearl": {"kind": "oncall", "text": "Ask for the dosing weight in the sign-out. If nobody knows which weight the order used, the next level or dose will be wrong."}, "lv": ["oncall"]},
+   {"mcq": {"q": "A 38-year-old woman (BMI 48) is intubated for sepsis. The team asks for the succinylcholine dose. Which weight should be used?", "options": ["Ideal body weight", "Lean body weight", "Total body weight", "Adjusted body weight"], "a": 2, "why": "Succinylcholine is dosed on total body weight because pseudocholinesterase activity and extracellular volume increase with obesity; rocuronium and vecuronium use ideal body weight {9}.", "cite": [9]}, "lv": ["oncall"]}
+  ]},
+  {"id": "evidence", "title": "Guidelines, evidence and controversies", "blocks": [
+   {"h": "Guideline recommendations {7, 8, 11, 12}"},
+   {"evidence": {"title": "Selected dosing recommendations in obesity", "system": "GRADE", "items": [
+    {"rec": "Use actual body weight for vancomycin loading dose, 20 to 35 mg/kg, and AUC-guided maintenance", "strength": "Consensus guideline", "certainty": "Low to moderate", "cite": [7]},
+    {"rec": "Cefazolin prophylaxis: 3 g for patients 120 kg or more", "strength": "Guideline", "certainty": "Expert consensus", "cite": [8]},
+    {"rec": "Rivaroxaban or apixaban in standard doses for VTE treatment and prevention in obesity", "strength": "ISTH guidance", "certainty": "Low (observational and subgroup data)", "cite": [11]},
+    {"rec": "Full weight-based chemotherapy dosing in obese adults, using actual weight", "strength": "Strong", "certainty": "Moderate", "cite": [12]}
+   ]}},
+   {"h": "Controversies"},
+   {"ul": [
+    "**Adjusted body weight factor:** 0.4 is convention, evidence supports different factors for different drugs {5}",
+    "**Capping BSA:** older practice; ASCO supports full dosing {12}",
+    "**DOACs above 120 kg or BMI 40:** limited trial data; pharmacokinetic and observational data show similar efficacy; consider levels in very high weights {11, 15}",
+    "**LMWH prophylaxis:** optimal regimen in class 3 obesity is not settled {10}",
+    "**Kidney function:** no single weight or equation is validated for all obese patients {13}",
+    "**Drug levels:** AUC-guided dosing reduces reliance on weight rules for vancomycin {7}"
+   ]},
+   {"pearl": {"kind": "board", "text": "Exam pattern: weight-based vancomycin loading uses actual body weight; aminoglycosides use adjusted weight; succinylcholine uses total weight; rocuronium uses ideal weight."}, "lv": ["board"]},
+   {"pearl": {"kind": "clinical", "text": "Consultant view: an obesity dosing rule is a prior, not a result. Replace it with a measured level, anti-Xa or clinical response when the drug allows it."}, "lv": ["cons"]},
+   {"mcq": {"q": "Which approach to chemotherapy dosing in an obese adult with a curable cancer is recommended by the 2021 ASCO guideline?", "options": ["Cap BSA at 2.0 m²", "Dose on ideal body weight", "Full weight-based dose using actual body weight", "Reduce dose by 20 percent as a precaution"], "a": 2, "why": "ASCO recommends full weight-based dosing using actual body weight, particularly when treatment intent is curative {12}.", "cite": [12]}, "lv": ["board"]}
+  ]},
+  {"id": "rapid", "title": "Rapid review", "blocks": [
+   {"rapid": {"rows": [
+    ["IBW, male", "50 kg + 2.3 kg per inch over 60 inches"],
+    ["Adjusted body weight", "IBW + 0.4 × (TBW − IBW)"],
+    ["Obesity class 3", "BMI 40 or more"],
+    ["Lipophilic drug", "Larger volume; load on total weight, maintain on a smaller weight"],
+    ["Hydrophilic drug", "Small volume rise; IBW or adjusted weight"],
+    ["Vancomycin loading", "20 to 35 mg/kg actual weight, cap near 3,000 mg; AUC-guided"],
+    ["Aminoglycosides", "Adjusted body weight with levels"],
+    ["Cefazolin prophylaxis at 120 kg or more", "3 g"],
+    ["Enoxaparin VTE treatment", "1 mg/kg every 12 hours on actual weight"],
+    ["DOACs in obesity", "Standard doses for rivaroxaban and apixaban (ISTH)"],
+    ["Chemotherapy", "Full weight-based dose on actual weight (ASCO)"],
+    ["Succinylcholine", "Total body weight"],
+    ["Rocuronium", "Ideal body weight"],
+    ["Cockcroft-Gault in obesity", "Weight choice changes CrCl; document it"]
+   ], "cite": [3, 5, 7, 8, 9, 10, 11, 12]}}
+  ]},
+  {"id": "exam", "title": "High-yield exam points", "blocks": [
+   {"ul": [
+    "Volume of distribution sets the loading dose; clearance sets the maintenance dose",
+    "Lipophilic drugs have a larger volume in obesity; hydrophilic drugs change little",
+    "Adjusted body weight is used for aminoglycosides; factor 0.4 is the standard",
+    "Vancomycin load uses actual body weight (20 to 35 mg/kg) with a cap near 3,000 mg",
+    "Maintenance vancomycin is AUC-guided, not trough-guided",
+    "Cefazolin 2 g standard; 3 g from 120 kg",
+    "Enoxaparin treatment dose uses actual weight without a routine cap",
+    "ISTH: standard DOAC doses (rivaroxaban, apixaban) in obesity",
+    "ASCO: full weight-based chemotherapy dose using actual weight",
+    "Propofol induction on lean weight; succinylcholine on total weight; rocuronium on ideal weight",
+    "Cockcroft-Gault results vary with the weight chosen; DOAC labels use actual weight",
+    "Children with obesity: do not exceed the adult maximum dose"
+   ]}
+  ]}
+ ],
+ "references": [
+  {"text": "Hanley MJ, Abernethy DR, Greenblatt DJ. Effect of obesity on the pharmacokinetics of drugs in humans. *Clin Pharmacokinet*. 2010;49:71-87.", "doi": "10.2165/11318100-000000000-00000", "title": "Obesity and pharmacokinetics", "source": "Clin Pharmacokinet · 2010"},
+  {"text": "Cheymol G. Effects of obesity on pharmacokinetics: implications for drug therapy. *Clin Pharmacokinet*. 2000;39:215-231.", "doi": "10.2165/00003088-200039030-00004", "title": "Effects of obesity on PK", "source": "Clin Pharmacokinet · 2000"},
+  {"text": "Pai MP. Drug dosing based on weight and body surface area: mathematical assumptions and limitations in obese adults. *Pharmacotherapy*. 2012;32:856-868.", "doi": "10.1002/j.1875-9114.2012.01108.x", "title": "Weight and BSA dosing in obesity", "source": "Pharmacotherapy · 2012"},
+  {"text": "Janmahasatian S, Duffull SB, Ash S, et al. Quantification of lean bodyweight. *Clin Pharmacokinet*. 2005;44:1051-1065.", "doi": "10.2165/00003088-200544100-00004", "title": "Quantification of lean bodyweight", "source": "Clin Pharmacokinet · 2005"},
+  {"text": "Pai MP, Bearden DT. Antimicrobial dosing considerations in obese adult patients. *Pharmacotherapy*. 2007;27:1081-1091.", "doi": "10.1592/phco.27.8.1081", "title": "Antimicrobial dosing in obesity", "source": "Pharmacotherapy · 2007"},
+  {"text": "Alobaid AS, Hites M, Lipman J, Taccone FS, Roberts JA. Effect of obesity on the pharmacokinetics of antimicrobials in critically ill patients: a structured review. *Int J Antimicrob Agents*. 2016;47:259-268.", "doi": "10.1016/j.ijantimicag.2016.01.009", "title": "Obesity and antimicrobial PK in ICU", "source": "Int J Antimicrob Agents · 2016"},
+  {"text": "Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious MRSA infections: a revised consensus guideline. *Am J Health Syst Pharm*. 2020;77:835-864.", "doi": "10.1093/ajhp/zxaa036", "title": "Vancomycin monitoring guideline", "source": "Am J Health Syst Pharm · 2020"},
+  {"text": "Bratzler DW, Dellinger EP, Olsen KM, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. *Am J Health Syst Pharm*. 2013;70:195-283.", "doi": "10.2146/ajhp120568", "title": "Surgical prophylaxis guideline", "source": "Am J Health Syst Pharm · 2013"},
+  {"text": "Ingrande J, Lemmens HJM. Dose adjustment of anaesthetics in the morbidly obese. *Br J Anaesth*. 2010;105(Suppl 1):i16-i23.", "doi": "10.1093/bja/aeq312", "title": "Anaesthetic dosing in obesity", "source": "Br J Anaesth · 2010"},
+  {"text": "Nutescu EA, Spinler SA, Wittkowsky A, Dager WE. Low-molecular-weight heparins in renal impairment and obesity: available evidence and clinical practice recommendations across medical and surgical settings. *Ann Pharmacother*. 2009;43:1064-1083.", "doi": "10.1345/aph.1L194", "title": "LMWH in renal impairment and obesity", "source": "Ann Pharmacother · 2009"},
+  {"text": "Martin KA, Beyer-Westendorf J, Davidson BL, et al. Use of direct oral anticoagulants in patients with obesity for treatment and prevention of venous thromboembolism: updated communication from the ISTH SSC Subcommittee on Control of Anticoagulation. *J Thromb Haemost*. 2021;19:1874-1882.", "doi": "10.1111/jth.15358", "title": "ISTH DOACs in obesity", "source": "J Thromb Haemost · 2021"},
+  {"text": "Griggs JJ, Bohlke K, Balaban EP, et al. Appropriate systemic therapy dosing for obese adult patients with cancer: ASCO guideline update. *J Clin Oncol*. 2021;39:2037-2048.", "doi": "10.1200/JCO.21.00471", "title": "ASCO obesity dosing guideline", "source": "J Clin Oncol · 2021"},
+  {"text": "Winter MA, Guhr KN, Berg GM. Impact of various body weights and serum creatinine concentrations on the bias and accuracy of the Cockcroft-Gault equation. *Pharmacotherapy*. 2012;32:604-612.", "doi": "10.1002/j.1875-9114.2012.01098.x", "title": "Weight choice in Cockcroft-Gault", "source": "Pharmacotherapy · 2012"},
+  {"text": "Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. *Nephron*. 1976;16:31-41.", "doi": "10.1159/000180580", "title": "Cockcroft-Gault equation", "source": "Nephron · 1976"},
+  {"text": "Kushnir M, Choi Y, Eisenberg R, et al. Efficacy and safety of direct oral factor Xa inhibitors compared with warfarin in patients with morbid obesity: a single-centre, retrospective analysis of chart data. *Lancet Haematol*. 2019;6:e359-e365.", "doi": "10.1016/S2352-3026(19)30086-9", "title": "Factor Xa inhibitors in morbid obesity", "source": "Lancet Haematol · 2019"},
+  {"text": "Stevens SM, Woller SC, Baumann Kreuziger L, et al. Antithrombotic therapy for VTE disease: second update of the CHEST guideline and expert panel report. *Chest*. 2021;160:e545-e608.", "doi": "10.1016/j.chest.2021.07.055", "title": "CHEST VTE guideline 2021", "source": "Chest · 2021"},
+  {"text": "Mosteller RD. Simplified calculation of body-surface area. *N Engl J Med*. 1987;317:1098.", "doi": "10.1056/NEJM198710223171717", "title": "Mosteller BSA", "source": "N Engl J Med · 1987"},
+  {"text": "Evans L, Rhodes A, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021. *Crit Care Med*. 2021;49:e1063-e1143.", "doi": "10.1097/CCM.0000000000005337", "title": "Surviving Sepsis Campaign 2021", "source": "Crit Care Med · 2021"}
+ ],
+ "glossary": {
+  "total body weight": ["Total body weight (TBW)", "Actual measured body weight; also called actual body weight.", "Pharmacy › Pharmacokinetics and TDM"],
+  "ideal body weight": ["Ideal body weight (IBW)", "Height- and sex-based estimate of lean build, 50 kg (men) or 45.5 kg (women) plus 2.3 kg per inch over 60.", "Pharmacy › Pharmacokinetics and TDM"],
+  "adjusted body weight": ["Adjusted body weight (AdjBW)", "IBW plus a fraction (often 0.4) of the excess over IBW; a compromise weight for hydrophilic drugs and kidney estimates.", "Pharmacy › Pharmacokinetics and TDM"],
+  "lean body weight": ["Lean body weight (LBW)", "Body weight without fat, estimated from weight and BMI; better than IBW at tracking organ size.", "Pharmacy › Pharmacokinetics and TDM"],
+  "body mass index": ["Body mass index (BMI)", "Weight in kg divided by height in metres squared; obesity is 30 or more.", "Internal medicine › Endocrinology"],
+  "body surface area": ["Body surface area (BSA)", "Surface area estimate (Mosteller: square root of height × weight ÷ 3600) used for chemotherapy and some pediatric doses.", "Pharmacy › Pharmacokinetics and TDM"],
+  "volume of distribution": ["Volume of distribution", "Apparent volume that relates the amount of drug in the body to its plasma concentration; sets the loading dose.", "Pharmacy › Pharmacokinetics and TDM"],
+  "clearance": ["Clearance", "Volume of plasma cleared of drug per unit time; sets the maintenance dose.", "Pharmacy › Pharmacokinetics and TDM"],
+  "lipophilic drug": ["Lipophilic drug", "Fat-soluble drug that enters adipose tissue and has a larger volume of distribution in obesity.", "Pharmacy › Pharmacokinetics and TDM"],
+  "hydrophilic drug": ["Hydrophilic drug", "Water-soluble drug that stays mostly in lean tissue and extracellular fluid.", "Pharmacy › Pharmacokinetics and TDM"],
+  "loading dose": ["Loading dose", "First, larger dose given to reach target concentration quickly; depends on volume of distribution.", "Pharmacy › Pharmacokinetics and TDM"],
+  "cockcroft-gault": ["Cockcroft-Gault equation", "Creatinine clearance estimate from age, weight, sex and serum creatinine; the weight used changes the result in obesity.", "Pharmacy › Pharmacokinetics and TDM"],
+  "estimating kidney function for drug dosing": ["Estimating kidney function for drug dosing", "Companion page on Cockcroft-Gault, CKD-EPI and cystatin C for dose adjustment.", "Pharmacy › Pharmacokinetics and TDM"],
+  "doac dosing in renal impairment and obesity": ["DOAC dosing in renal impairment and obesity", "Companion page on direct oral anticoagulant dose rules in kidney disease and high body weight.", "Pharmacy › Hematology and anticoagulation pharmacy"],
+  "bariatric surgery": ["Bariatric surgery", "Gastric or intestinal surgery for weight loss that changes drug absorption.", "Surgery › Metabolic surgery"],
+  "auc-guided dosing": ["AUC-guided dosing", "Adjusting a dose to a target area under the concentration-time curve, for example vancomycin 400 to 600 mg·h/L.", "Pharmacy › Pharmacokinetics and TDM"],
+  "anti-xa": ["Anti-Xa level", "Chromogenic assay that measures heparin or factor Xa inhibitor activity.", "Pharmacy › Hematology and anticoagulation pharmacy"],
+  "pseudocholinesterase": ["Pseudocholinesterase", "Plasma enzyme that breaks down succinylcholine; activity is higher in obesity.", "Anesthesiology › Neuromuscular blockade"],
+  "chemotherapy dosing, body surface area capping and calvert formula": ["Chemotherapy dosing, BSA capping and Calvert formula", "Nursing companion page on BSA-based chemotherapy dosing.", "Nursing › Oncology nursing"],
+  "weight-based dosing calculations": ["Weight-based dosing calculations", "Nursing companion page on mg/kg calculations and safety checks.", "Nursing › Medication administration and dosage calculation"]
+ },
+ "changes": [{"date": "2026-12-09", "text": "First version: one fact per line, flowcharts, calculators and practice questions"}]
+}

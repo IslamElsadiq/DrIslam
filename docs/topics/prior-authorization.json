@@ -1,0 +1,1685 @@
+{
+ "title": "Prior authorization",
+ "category": [
+  "Pharmacy",
+  "Pharmacy practice and management"
+ ],
+ "aliases": [
+  "PA",
+  "prior auth",
+  "pre-authorization",
+  "preauthorization",
+  "pre-certification",
+  "step therapy",
+  "reject 75",
+  "ePA",
+  "coverage determination"
+ ],
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Prior authorization (PA) is a plan rule that a drug is covered only after the plan has approved it. The prescriber or the plan reviews the diagnosis, past drugs, labs and dose against written criteria before the claim can pay {1, 2, 13}."
+    },
+    {
+     "p": "Plans use it to steer use toward safe, evidence-based and lower-cost options. It also adds delay and paperwork, and some patients never collect the drug {1, 4, 5}."
+    },
+    {
+     "p": "The pharmacist sees PA first as a rejected claim. The job is to read the reject, find out who must act, get the right facts to the plan quickly, track the decision and protect the patient from a gap in therapy {2, 10}."
+    },
+    {
+     "p": "This page covers the process end to end: criteria, electronic PA, timelines, exceptions and appeals, and urgent access. Plans, payers and claim codes are on [[pharmacy benefit managers and payers|pharmacy-benefit-managers-and-third-party-payers]]; how criteria are built is on [[formulary management and P&T committees|formulary-management-and-pt-committee]]. US federal rules are the base; state, Saudi and UK points are limited to what is well established."
+    },
+    {
+     "mindmap": {
+      "root": "Prior authorization",
+      "nodes": [
+       {
+        "t": "What it is",
+        "s": "definitions",
+        "c": [
+         "Approval before payment",
+         "Types of PA"
+        ]
+       },
+       {
+        "t": "Pharmacy workflow",
+        "s": "process",
+        "c": [
+         "Reject 75 to decision",
+         "Who does what"
+        ]
+       },
+       {
+        "t": "Plan criteria",
+        "s": "criteria",
+        "c": [
+         "Diagnosis, labs, past drugs",
+         "Typical denial reasons"
+        ]
+       },
+       {
+        "t": "Electronic PA",
+        "s": "epa",
+        "c": [
+         "ePA transactions",
+         "Real-time benefit tools"
+        ]
+       },
+       {
+        "t": "Appeals",
+        "s": "appeals",
+        "c": [
+         "Exceptions",
+         "Appeal levels and clocks"
+        ]
+       },
+       {
+        "t": "Programs and law",
+        "s": "special",
+        "c": [
+         "Part D, Medicaid, commercial",
+         "Saudi and UK notes"
+        ]
+       },
+       {
+        "t": "Urgent access",
+        "s": "urgent",
+        "c": [
+         "Bridge supply",
+         "Expedited review"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Burden and delays",
+         "Controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "What prior authorization is",
+   "blocks": [
+    {
+     "h": "Core idea {1, 13}"
+    },
+    {
+     "ul": [
+      "**Definition:** a payer requirement for approval before a drug is covered",
+      "**Aim:** match the drug to the right patient, dose and duration",
+      "**Mechanism:** a claim hits a PA edit and rejects until an approval is on file",
+      "**Decision maker:** the plan or its PBM, using written clinical criteria",
+      "**Requester:** usually the prescriber, who holds the clinical facts"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Types of PA and related rules {1, 12}"
+    },
+    {
+     "table": {
+      "title": "Rule",
+      "label": "Rule",
+      "cols": [
+       "What it means",
+       "Typical pharmacy action"
+      ],
+      "rows": [
+       {
+        "label": "Initial (new start) [[PA]]",
+        "cells": [
+         "Approval needed for the first fill",
+         "Alert prescriber; start the request"
+        ]
+       },
+       {
+        "label": "Renewal or reauthorization",
+        "cells": [
+         "Approval expires after a set period",
+         "Track the end date; ask for renewal early"
+        ]
+       },
+       {
+        "label": "[[Step therapy]]",
+        "cells": [
+         "A preferred drug must be tried first",
+         "Document earlier trials and failures"
+        ]
+       },
+       {
+        "label": "Quantity or duration limit",
+        "cells": [
+         "Cap on units or days",
+         "Confirm dose; request a limit exception if justified"
+        ]
+       },
+       {
+        "label": "[[Formulary exception]]",
+        "cells": [
+         "Request to cover a non-listed drug",
+         "Prescriber supporting statement"
+        ]
+       },
+       {
+        "label": "[[Tiering exception]]",
+        "cells": [
+         "Request for a lower cost-sharing tier",
+         "Prescriber supporting statement"
+        ]
+       },
+       {
+        "label": "Medical-benefit PA",
+        "cells": [
+         "Clinic-administered or infused drug billed to medical benefit",
+         "Confirm which benefit pays before ordering"
+        ]
+       },
+       {
+        "label": "Site-of-care or specialty mandate",
+        "cells": [
+         "Drug must be given or filled at named sites",
+         "Transfer or route the prescription"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       12,
+       13
+      ]
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "PA is a gate placed on the claim, not a judgment on the prescriber. The same drug can need PA on one plan and none on another."
+     }
+    },
+    {
+     "ul": [
+      "**Where PA is common**",
+      [
+       "High-cost brand and specialty drugs",
+       "Drugs with safer or cheaper alternatives",
+       "Drugs with abuse potential or narrow approved uses",
+       "New-to-market drugs",
+       "Doses or quantities above usual limits"
+      ],
+      "**Where PA should be rare:** older generics with clear first-line status"
+     ],
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "process",
+   "title": "Pharmacy workflow",
+   "blocks": [
+    {
+     "flow": {
+      "title": "From reject to decision",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Claim rejects: PA required"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Read code and plan message"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Is it urgent?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Bridge supply and expedited request"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Formulary alternative acceptable?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Prescriber changes drug"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Contact prescriber: start PA",
+        "items": [
+         "Send plan form or ePA"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "test",
+        "t": "Track decision date"
+       },
+       {
+        "id": "i",
+        "r": 7,
+        "c": 2,
+        "k": "q",
+        "t": "Approved?"
+       },
+       {
+        "id": "j",
+        "r": 7,
+        "c": 3,
+        "k": "warn",
+        "t": "Denied: exception or appeal"
+       },
+       {
+        "id": "k",
+        "r": 8,
+        "c": 2,
+        "k": "ok",
+        "t": "Rerun claim, dispense, counsel"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "g"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "k"
+       ],
+       [
+        "g",
+        "h"
+       ],
+       [
+        "h",
+        "i"
+       ],
+       [
+        "i",
+        "j",
+        "No"
+       ],
+       [
+        "i",
+        "k",
+        "Yes"
+       ],
+       [
+        "j",
+        "g"
+       ]
+      ],
+      "caption": "Do the urgent check first; a decision is not the end if the answer is no.",
+      "cite": [
+       2,
+       10
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "h": "Who does what {2, 10}"
+    },
+    {
+     "table": {
+      "title": "Step",
+      "label": "Step",
+      "cols": [
+       "Pharmacy",
+       "Prescriber's office",
+       "Plan or PBM"
+      ],
+      "rows": [
+       {
+        "label": "Identify",
+        "cells": [
+         "Read reject, confirm plan and member ID",
+         "Receives notice",
+         "Sends reject message"
+        ]
+       },
+       {
+        "label": "Request",
+        "cells": [
+         "Notify prescriber; supply plan form or portal link",
+         "Completes clinical questions and sends records",
+         "Opens a case and sets a clock"
+        ]
+       },
+       {
+        "label": "Review",
+        "cells": [
+         "Track status; refill reminder",
+         "Answers requests for more data",
+         "Applies written criteria; may seek peer review"
+        ]
+       },
+       {
+        "label": "Decision",
+        "cells": [
+         "Rerun claim after approval; tell patient",
+         "Receives letter",
+         "Sends approval or denial to prescriber and patient"
+        ]
+       },
+       {
+        "label": "If denied",
+        "cells": [
+         "Offer alternative or cash price",
+         "Appeal or peer-to-peer call",
+         "Gives reasons and appeal rights"
+        ]
+       }
+      ],
+      "cite": [
+       2,
+       10
+      ]
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Call script for the prescriber's office",
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "ul": [
+      "**Opening:** name, pharmacy, patient name and date of birth",
+      "**Problem:** the plan rejected the drug with code 75, PA required",
+      "**Ask:** please start a PA; here is the plan form, fax, portal or ePA route",
+      "**Offer:** a formulary alternative if the prescriber prefers",
+      "**Close:** agree who will call the patient and the date to check status"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "What to record",
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "Date and time of reject and of each contact",
+      "Names of people spoken to and reference numbers",
+      "Date the request was sent and the plan's stated decision deadline",
+      "Quantity given as a bridge, if any, and who authorized it",
+      "Patient notified, and how",
+      "Link adherence follow-up: see [[medication adherence strategies|medication-adherence-strategies]] and [[drug utilization review|drug-utilization-review]]"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Start the PA the same day the reject appears. Each day of waiting is a day of therapy at risk, and the plan's clock only starts when it receives a complete request."
+     }
+    }
+   ]
+  },
+  {
+   "id": "criteria",
+   "title": "What the plan checks",
+   "blocks": [
+    {
+     "h": "Information the plan usually needs {2, 4, 13}"
+    },
+    {
+     "table": {
+      "title": "Item",
+      "label": "Item",
+      "cols": [
+       "Why it matters"
+      ],
+      "rows": [
+       {
+        "label": "Diagnosis and ICD-10 code",
+        "cells": [
+         "Drug must match an approved or compendium-supported use"
+        ]
+       },
+       {
+        "label": "Drug, strength, dose, quantity, duration",
+        "cells": [
+         "Checked against limits and label"
+        ]
+       },
+       {
+        "label": "Prior drugs with dates, doses and outcome",
+        "cells": [
+         "Proves step therapy or treatment failure"
+        ]
+       },
+       {
+        "label": "Key labs or tests",
+        "cells": [
+         "Shows disease severity or a required baseline"
+        ]
+       },
+       {
+        "label": "Prescriber specialty",
+        "cells": [
+         "Some criteria need a specialist"
+        ]
+       },
+       {
+        "label": "Contraindications or intolerance to preferred drugs",
+        "cells": [
+         "Basis for a step exception"
+        ]
+       },
+       {
+        "label": "Prescriber statement of medical necessity",
+        "cells": [
+         "Required for formulary and tiering exceptions"
+        ]
+       }
+      ],
+      "cite": [
+       2,
+       4,
+       13
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "h": "Typical denial reasons"
+    },
+    {
+     "ul": [
+      "Criteria not met, for example the lab value is outside the range",
+      "Required step drug not tried or not documented",
+      "Missing diagnosis, labs or chart notes",
+      "Use outside label or outside recognized references",
+      "Quantity or duration above the limit",
+      "Duplicate therapy",
+      "Request sent on the wrong form or to the wrong plan",
+      "Member not eligible on the date of service"
+     ],
+     "lv": [
+      "ck",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Most avoidable denials are paperwork denials. A complete first request with dates and numbers beats a perfect appeal later."
+     }
+    },
+    {
+     "h": "Worked example: decision deadline {1}"
+    },
+    {
+     "table": {
+      "title": "Event",
+      "label": "Event",
+      "cols": [
+       "Time"
+      ],
+      "rows": [
+       {
+        "label": "Complete standard Part D coverage determination received",
+        "cells": [
+         "Monday 10:00"
+        ]
+       },
+       {
+        "label": "Plan decision due within 72 hours",
+        "cells": [
+         "Thursday 10:00"
+        ]
+       },
+       {
+        "label": "Expedited request received (prescriber says delay could seriously harm health)",
+        "cells": [
+         "Monday 10:00"
+        ]
+       },
+       {
+        "label": "Plan decision due within 24 hours",
+        "cells": [
+         "Tuesday 10:00"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "epa",
+   "title": "Electronic PA and decision-support tools",
+   "blocks": [
+    {
+     "h": "Electronic PA (ePA) {3, 6}"
+    },
+    {
+     "ul": [
+      "**[[ePA]]:** the request and answer travel inside the prescriber's EHR or a portal instead of fax and phone",
+      "**Standard:** the [[NCPDP]] SCRIPT standard includes ePA message types {3}",
+      "**Flow**",
+      [
+       "Prescriber sends a prescription",
+       "Plan flags that PA is needed",
+       "Questions come back inside the EHR",
+       "Prescriber answers",
+       "Plan sends approval, denial or request for more data"
+      ],
+      "**Benefit:** fewer calls and faxes, faster turnaround",
+      "**Limit:** providers still report time cost and variable ease of use {6}"
+     ],
+     "lv": [
+      "res",
+      "cons"
+     ]
+    },
+    {
+     "h": "Real-time benefit tools",
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "Show the prescriber the patient's cost, tier and PA status before the prescription is sent",
+      "May list formulary alternatives",
+      "Can prevent the reject, but accuracy depends on plan data",
+      "A pharmacist can ask prescribers to use them for high-risk drugs"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Other process tools",
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "Plan PA criteria and forms are public on most plan websites",
+      "Pharmacy systems can flag drugs that usually need PA at order entry",
+      "A shared tracking log (patient, date, owner, deadline) prevents lost requests",
+      "Some health systems run pharmacist-initiated PA services {10}"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "appeals",
+   "title": "Denials, exceptions and appeals",
+   "blocks": [
+    {
+     "h": "Exceptions versus appeals"
+    },
+    {
+     "ul": [
+      "**[[Coverage determination]] or PA:** the first decision on a drug or exception",
+      "**Exception request:** asks the plan to waive a rule (non-formulary, tier, step, limit)",
+      [
+       "Prescriber must give a supporting statement",
+       "Plan clock starts when the statement arrives"
+      ],
+      "**Appeal:** asks for review of a denial",
+      "**[[Peer-to-peer]]:** prescriber speaks to the plan's reviewing clinician"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Medicare Part D appeal ladder",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Coverage determination denied"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Redetermination by the plan"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Independent review entity"
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Administrative law judge"
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Medicare Appeals Council"
+       },
+       {
+        "id": "f",
+        "r": 6,
+        "c": 2,
+        "k": "tx",
+        "t": "Federal court"
+       },
+       {
+        "id": "g",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Expedited if health at risk"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "g",
+        "b"
+       ]
+      ],
+      "caption": "Each step has its own deadlines and, at higher levels, dollar thresholds.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Part D clocks (federal rules, 42 CFR Part 423 subpart M)",
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "table": {
+      "title": "Step",
+      "label": "Step",
+      "cols": [
+       "Standard",
+       "Expedited"
+      ],
+      "rows": [
+       {
+        "label": "Coverage determination",
+        "cells": [
+         "72 hours",
+         "24 hours"
+        ]
+       },
+       {
+        "label": "Plan [[redetermination]]",
+        "cells": [
+         "7 days",
+         "72 hours"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "Prescriber can request expedited review if delay could seriously harm health",
+      "Plan must send a written denial with reasons and appeal rights",
+      "Enrollee, representative or prescriber can ask for redetermination within the notice window",
+      "A pharmacist cannot appeal for the patient unless properly appointed; the pharmacy supports the prescriber"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "h": "Commercial plans",
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "Internal appeal first, then external independent review for non-grandfathered plans",
+      "Urgent requests get shorter clocks",
+      "Self-funded employer plans follow federal ERISA rules; insured plans also follow state law",
+      "State rules differ on decision times, ePA mandates and continuity of care"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Writing a strong appeal letter",
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "State the diagnosis and the requested drug and dose",
+      "List each prior drug with dates, dose, duration and reason it failed or was not tolerated",
+      "Add objective data: labs, scores, imaging, adverse events",
+      "Cite the label or a guideline recommendation",
+      "Say what happens if therapy is delayed",
+      "Attach the denial letter and ask for expedited review when justified"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Programs, law and other countries",
+   "blocks": [
+    {
+     "table": {
+      "title": "Setting",
+      "label": "Setting",
+      "cols": [
+       "How PA works",
+       "Pharmacist point"
+      ],
+      "rows": [
+       {
+        "label": "Medicare Part D",
+        "cells": [
+         "Plans set PA, step and limits; [[transition fill|transition fill]] supplies for new enrollees; protected classes",
+         "Know the plan's transition and exception process"
+        ]
+       },
+       {
+        "label": "Medicaid",
+        "cells": [
+         "State sets PA through its drug review; must follow federal DUR rules",
+         "Check the state list and emergency supply rules"
+        ]
+       },
+       {
+        "label": "Commercial",
+        "cells": [
+         "Plan or PBM criteria; state insurance law applies",
+         "Use the plan's form or ePA route"
+        ]
+       },
+       {
+        "label": "Medical benefit",
+        "cells": [
+         "Infused or clinic drugs often need PA before the visit",
+         "Confirm who is billing before scheduling"
+        ]
+       },
+       {
+        "label": "Saudi Arabia",
+        "cells": [
+         "Private insurers regulated by CCHI commonly pre-approve selected drugs and services",
+         "Follow the insurer's approval route"
+        ]
+       },
+       {
+        "label": "UK NHS",
+        "cells": [
+         "No insurer PA; access depends on local formulary and commissioning rules",
+         "Check local formulary or specialist approval"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       13
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Law and privacy",
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "[[HIPAA|hipaa-and-patient-privacy-in-pharmacy]] allows sharing health information for payment, which covers PA requests",
+      "Share the minimum needed and use secure channels",
+      "Do not alter claims or codes to get a drug paid",
+      "State law may set decision deadlines, ePA duties and exemptions for chronic therapy",
+      "Federal 2024 CMS rule on PA timelines and APIs does not cover drugs; check for later changes"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "h": "Medication access examples {8, 9}",
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**Buprenorphine for [[opioid use disorder|opioid-use-disorder]]:** PA was common in Part D; many states have since barred PA for these medicines {8, 9}",
+      "**Oral anticancer drugs:** PA is linked to delayed or discontinued first fills {5, 11}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "urgent",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags: when a PA reject is urgent"
+    },
+    {
+     "ul": [
+      "Anticoagulant, insulin, antiepileptic or transplant drug about to run out",
+      "Antiretroviral, buprenorphine or methadone interruption",
+      "Active infection needing an antibiotic or antifungal",
+      "Discharge from hospital with a new drug and no supply",
+      "Cancer drug start with a treatment date set"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "First 10 minutes",
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "ul": [
+      "Confirm urgency with the patient and prescriber",
+      "Recheck plan, member ID and any second coverage",
+      "Read the reject message and code",
+      "Call the plan help desk for an override or emergency supply, where rules allow",
+      "Check cash price and manufacturer or discount options",
+      "Dispense a short bridge supply if law and policy allow; document who approved it",
+      "Ask the prescriber to file an expedited request"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "After-hours PA reject for a critical drug",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Critical drug rejects for PA"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Check plan, ID, reject code"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Emergency supply or override allowed?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Call plan; dispense short supply"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Can patient pay cash for a bridge?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Dispense bridge; document"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "warn",
+        "t": "Call prescriber for alternative or urgent plan"
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Next day: expedited PA and follow-up"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "h"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ],
+      "caption": "Patient safety first; use only legal, documented routes.",
+      "cite": [
+       2
+      ]
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "ul": [
+      "**Escalate** to the pharmacist-in-charge for any exception",
+      "**Never** swap the drug without the prescriber",
+      "**Never** change claim data to force payment",
+      "**Pitfall:** closing the case when the bridge supply is dispensed; the PA still needs a decision"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am a PA reject on a critical drug is a safety problem before it is a billing problem. Bridge legally, write down who approved it, and hand the PA to day staff with the deadline."
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and controversies",
+   "blocks": [
+    {
+     "h": "Selected sources {1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15}"
+    },
+    {
+     "table": {
+      "title": "Source",
+      "label": "Source",
+      "cols": [
+       "Point"
+      ],
+      "rows": [
+       {
+        "label": "Resneck 2020 {1}",
+        "cells": [
+         "Argues PA should be refocused on its intended purpose: appropriate, evidence-based use"
+        ]
+       },
+       {
+        "label": "AMCP forum 2020 {2}",
+        "cells": [
+         "Stakeholder recommendations to improve PA for appropriate drug selection"
+        ]
+       },
+       {
+        "label": "NCPDP ePA forum 2015 {3}",
+        "cells": [
+         "Managed care plan for adopting electronic PA standards"
+        ]
+       },
+       {
+        "label": "Morley 2013 {4}",
+        "cells": [
+         "Primary care offices report staff time spent on PA"
+        ]
+       },
+       {
+        "label": "Kyle and Keating 2024 {5}",
+        "cells": [
+         "PA linked to delayed or discontinued fills of oral anticancer drugs"
+        ]
+       },
+       {
+        "label": "Salzbrenner 2022 {6}",
+        "cells": [
+         "Provider survey of ePA software"
+        ]
+       },
+       {
+        "label": "Psotka 2020 {7}",
+        "cells": [
+         "Calls for streamlined PA under value-based contracts"
+        ]
+       },
+       {
+        "label": "Mark 2019 {8}",
+        "cells": [
+         "Part D PA requirements for buprenorphine products"
+        ]
+       },
+       {
+        "label": "Hu 2025 {9}",
+        "cells": [
+         "State laws barring PA for opioid use disorder drugs grew over 2015 to 2023"
+        ]
+       },
+       {
+        "label": "Allen 2015 {10}",
+        "cells": [
+         "Describes a pharmacist-initiated PA process in a psychiatric hospital"
+        ]
+       },
+       {
+        "label": "Lichtenstein 2024 {11}",
+        "cells": [
+         "Time to receipt of oral anticancer drugs related to PA and insurance type"
+        ]
+       },
+       {
+        "label": "Step therapy review 2023 {12}",
+        "cells": [
+         "Use of step therapy varied among Medicare Advantage plans"
+        ]
+       },
+       {
+        "label": "Rand 2018 {15}",
+        "cells": [
+         "Discusses PA as a possible support for patient-centered care"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       15
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies",
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "**Cost control versus delay:** PA may cut low-value use but can delay needed therapy {1, 5}",
+      "**Burden:** staff time and burnout in prescriber offices and pharmacies {4}",
+      "**Criteria quality:** are rules evidence-based and updated {1, 2}",
+      "**Automation:** ePA helps but needs real interoperability {3, 6}",
+      "**[[Gold carding]]:** exempting prescribers with high approval rates; rules vary by state",
+      "**Value-based contracts:** may reduce the need for PA {7}",
+      "**Equity:** some conditions, such as opioid use disorder, faced extra PA hurdles {8, 9}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mcq",
+   "title": "Practice questions",
+   "blocks": [
+    {
+     "mcq": {
+      "q": "A new Medicare Part D enrollee has been stable on a long-term drug for months. The pharmacy claim rejects with code 75. The patient has two days of tablets left. What is the best next step?",
+      "options": [
+       "Tell the patient to stop the drug until a decision",
+       "Switch to a different drug without calling the prescriber",
+       "Ask the plan about a transition fill and have the prescriber start PA or an exception",
+       "Process the claim as refill too soon",
+       "Ask the patient to pay cash and say nothing about PA"
+      ],
+      "a": 2,
+      "why": "A bridge through the plan's transition process or an override lets therapy continue while the prescriber starts the PA; changing the drug needs the prescriber {2, 10}.",
+      "cite": [
+       2,
+       10
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A prescriber submits a standard Part D coverage determination with all required information on Monday at 10:00. By when must the plan decide?",
+      "options": [
+       "Monday 22:00",
+       "Tuesday 10:00",
+       "Wednesday 10:00",
+       "Thursday 10:00",
+       "The following Monday"
+      ],
+      "a": 3,
+      "why": "Standard coverage determinations are due within 72 hours; expedited ones within 24 hours (federal Part D rules) {1}.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient's PA for a second-line diabetes drug is denied because step therapy was not shown. Records show metformin and a sulfonylurea were tried at her last plan. What is the best step?",
+      "options": [
+       "Accept the denial and give cash price only",
+       "Ask the prescriber to resubmit with drug names, doses, dates and outcomes, or request a step exception",
+       "Dispense metformin instead",
+       "Call the plan and request a refill-too-soon override",
+       "Wait for the next plan year"
+      ],
+      "a": 1,
+      "why": "Denials for missing step documentation are fixed by supplying dated trial and failure data or a step exception {2, 13}.",
+      "cite": [
+       2,
+       13
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient on an antiepileptic is denied a refill on a PA appeal and has one day of tablets left. Which action is most appropriate?",
+      "options": [
+       "Wait for the standard redetermination",
+       "Ask the prescriber for an expedited redetermination, and arrange a legal bridge supply",
+       "Tell the patient to halve the dose",
+       "Change the days supply on the claim",
+       "Dispense a different antiepileptic without calling"
+      ],
+      "a": 1,
+      "why": "Expedited review is for cases where delay could seriously harm health; a bridge protects the patient while the plan decides {1, 10}.",
+      "cite": [
+       1,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Reject code 75",
+        "PA required: contact prescriber, start request {13}"
+       ],
+       [
+        "PA purpose",
+        "Appropriate, evidence-based use before payment {1, 2}"
+       ],
+       [
+        "Step therapy",
+        "Document prior drugs, doses, dates, outcomes {2}"
+       ],
+       [
+        "Formulary exception",
+        "Needs prescriber supporting statement"
+       ],
+       [
+        "Tiering exception",
+        "Request lower cost-sharing tier; prescriber statement"
+       ],
+       [
+        "Part D standard decision",
+        "72 hours {1}"
+       ],
+       [
+        "Part D expedited decision",
+        "24 hours {1}"
+       ],
+       [
+        "Plan [[redetermination]]",
+        "7 days standard, 72 hours expedited"
+       ],
+       [
+        "Appeal ladder",
+        "Plan, [[IRE]], ALJ, Appeals Council, federal court"
+       ],
+       [
+        "Urgent reject on a critical drug",
+        "Bridge supply, expedited request, document {10}"
+       ],
+       [
+        "ePA",
+        "Electronic PA inside the EHR; NCPDP SCRIPT {3}"
+       ],
+       [
+        "PA burden",
+        "Staff time in offices; delayed fills for some drugs {4, 5}"
+       ],
+       [
+        "HIPAA",
+        "Payment purposes cover PA information sharing"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       10,
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**Definition:** approval required before payment {1, 13}",
+      "**Reject 75 means PA required;** 70 not covered; 79 refill too soon",
+      "**Who requests:** the prescriber supplies clinical facts; the pharmacy supports and tracks {2, 10}",
+      "**Part D clocks:** 72 hours standard and 24 hours expedited for coverage determinations {1}",
+      "**Exceptions** (formulary, tier) need a prescriber supporting statement",
+      "**Appeal levels:** plan, IRE, ALJ, Appeals Council, federal court",
+      "**ePA:** NCPDP SCRIPT standard {3}",
+      "**Documentation:** dates, names, reference numbers",
+      "**Safety:** bridge supply and expedited request for critical drugs {10}",
+      "**Evidence:** PA linked to delays and burden {4, 5}"
+     ],
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Resneck JS. Refocusing medication prior authorization on its intended purpose. *JAMA*. 2020;323:703.",
+   "doi": "10.1001/jama.2019.21428",
+   "title": "Refocusing medication prior authorization",
+   "source": "JAMA · 2020"
+  },
+  {
+   "text": "AMCP Partnership Forum. Optimizing prior authorization for appropriate medication selection. *J Manag Care Spec Pharm*. 2020;26:55–62.",
+   "doi": "10.18553/jmcp.2020.26.1.55",
+   "title": "Optimizing prior authorization",
+   "source": "J Manag Care Spec Pharm · 2020"
+  },
+  {
+   "text": "AMCP Partnership Forum. NCPDP electronic prior authorization standards: building a managed care implementation plan. *J Manag Care Spec Pharm*. 2015;21:545–550.",
+   "doi": "10.18553/jmcp.2015.21.7.545",
+   "title": "NCPDP ePA standards",
+   "source": "J Manag Care Spec Pharm · 2015"
+  },
+  {
+   "text": "Morley CP, Badolato DJ, Hickner J, et al. The impact of prior authorization requirements on primary care physicians' offices. *J Am Board Fam Med*. 2013;26:93–95.",
+   "doi": "10.3122/jabfm.2013.01.120062",
+   "title": "PA in primary care offices",
+   "source": "J Am Board Fam Med · 2013"
+  },
+  {
+   "text": "Kyle MA, Keating NL. Prior authorization and association with delayed or discontinued prescription fills. *J Clin Oncol*. 2024;42:951–960.",
+   "doi": "10.1200/jco.23.01693",
+   "title": "PA and delayed fills",
+   "source": "J Clin Oncol · 2024"
+  },
+  {
+   "text": "Salzbrenner SG, McAdam-Marx C, Lydiatt M, et al. Perceptions of prior authorization by use of electronic prior authorization software. *J Manag Care Spec Pharm*. 2022;28:1121–1128.",
+   "doi": "10.18553/jmcp.2022.28.10.1121",
+   "title": "Provider views of ePA",
+   "source": "J Manag Care Spec Pharm · 2022"
+  },
+  {
+   "text": "Psotka MA, Singletary EA, Bleser WK, et al. Streamlining and reimagining prior authorization under value-based contracts. *Circ Cardiovasc Qual Outcomes*. 2020;13.",
+   "doi": "10.1161/circoutcomes.120.006564",
+   "title": "PA under value-based contracts",
+   "source": "Circ Cardiovasc Qual Outcomes · 2020"
+  },
+  {
+   "text": "Mark TL, Parish W, Zarkin GA. Association between Medicare and FDA policies and prior authorization requirements for buprenorphine products in Medicare Part D plans. *JAMA*. 2019;322:166.",
+   "doi": "10.1001/jama.2019.6581",
+   "title": "Buprenorphine PA in Part D",
+   "source": "JAMA · 2019"
+  },
+  {
+   "text": "Hu J, Hutchings K, Jalali A, et al. State laws banning prior authorization for medications for opioid use disorder increased substantially, 2015–23. *Health Aff*. 2025;44:1369–1377.",
+   "doi": "10.1377/hlthaff.2025.00191",
+   "title": "State laws banning PA for MOUD",
+   "source": "Health Aff · 2025"
+  },
+  {
+   "text": "Allen SN, Ojong-Salako M. Pharmacist-initiated prior authorization process to improve patient care in a psychiatric acute care hospital. *J Pharm Pract*. 2015;28:31–34.",
+   "doi": "10.1177/0897190014562383",
+   "title": "Pharmacist-initiated PA",
+   "source": "J Pharm Pract · 2015"
+  },
+  {
+   "text": "Lichtenstein MR, Beauchemin MP, Raghunathan R, et al. Association between copayment assistance, insurance type, prior authorization, and time to receipt of oral anticancer drugs. *JCO Oncol Pract*. 2024;20:85–92.",
+   "doi": "10.1200/op.23.00205",
+   "title": "Time to oral anticancer drugs",
+   "source": "JCO Oncol Pract · 2024"
+  },
+  {
+   "text": "Varied use of step therapy among Medicare Advantage plans. *Am J Manag Care*. 2023;29:464–468.",
+   "doi": "10.37765/ajmc.2023.89426",
+   "title": "Step therapy in Medicare Advantage",
+   "source": "Am J Manag Care · 2023"
+  },
+  {
+   "text": "AMCP Format Executive Committee. The AMCP Format for Formulary Submissions: welcome to version 4.0. *J Manag Care Spec Pharm*. 2016;22:444–446.",
+   "doi": "10.18553/jmcp.2016.16071",
+   "title": "AMCP Format 4.0",
+   "source": "J Manag Care Spec Pharm · 2016"
+  },
+  {
+   "text": "ASHP statement on the pharmacy and therapeutics committee and the formulary system. *Am J Health-Syst Pharm*. 2008;65:2384–2386.",
+   "doi": "10.2146/ajhp080413",
+   "title": "ASHP P&T and formulary statement",
+   "source": "Am J Health-Syst Pharm · 2008"
+  },
+  {
+   "text": "Rand L, Berger Z. Prior authorization as a potential support of patient-centered care. *Patient*. 2018;11:371–375.",
+   "doi": "10.1007/s40271-018-0299-3",
+   "title": "PA and patient-centered care",
+   "source": "Patient · 2018"
+  }
+ ],
+ "glossary": {
+  "pharmacy-benefit-managers-and-third-party-payers": [
+   "Pharmacy benefit managers and payers",
+   "Pharmacy page on payers, PBMs, claims and benefit design.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "formulary-management-and-pt-committee": [
+   "Formulary management and P&T committees",
+   "Pharmacy page on how formularies and criteria are built.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "medication-adherence-strategies": [
+   "Medication adherence strategies",
+   "Pharmacy page on keeping patients on therapy.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "drug-utilization-review": [
+   "Drug utilization review",
+   "Pharmacy page on prospective and retrospective DUR.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "hipaa-and-patient-privacy-in-pharmacy": [
+   "HIPAA in pharmacy",
+   "Pharmacy page on privacy rules including disclosure for payment.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "opioid-use-disorder": [
+   "Opioid use disorder",
+   "Medical page on diagnosis and treatment of opioid use disorder.",
+   "Psychiatry › Substance use disorders"
+  ],
+  "pa": [
+   "Prior authorization (PA)",
+   "Payer approval required before a drug claim is paid.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "step therapy": [
+   "Step therapy",
+   "Plan rule requiring a preferred drug to be tried first.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "coverage determination": [
+   "Coverage determination",
+   "Part D plan's first decision on whether and how a drug is covered.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "redetermination": [
+   "Redetermination",
+   "First-level Part D appeal decided by the plan.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "ire": [
+   "Independent review entity (IRE)",
+   "Outside body that reviews Part D denials at the second appeal level.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "formulary exception": [
+   "Formulary exception",
+   "Request to cover a drug that is not on the plan's formulary.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "tiering exception": [
+   "Tiering exception",
+   "Request for a lower cost-sharing tier for a covered drug.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "epa": [
+   "Electronic prior authorization (ePA)",
+   "PA request and answer sent electronically through the EHR or a portal.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "peer-to-peer": [
+   "Peer-to-peer review",
+   "Prescriber discusses the case directly with the plan's reviewing clinician.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "gold carding": [
+   "Gold carding",
+   "Exempting prescribers with high approval rates from PA.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "ncpdp": [
+   "NCPDP",
+   "Standards body for pharmacy claims and e-prescribing messages.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "transition fill": [
+   "Transition fill",
+   "Temporary supply a plan gives a new enrollee while PA or exception is arranged.",
+   "Pharmacy › Pharmacy practice and management"
+  ]
+ }
+}

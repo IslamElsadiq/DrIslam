@@ -1,0 +1,1213 @@
+{
+ "title": "Nonparametric statistical tests",
+ "category": [
+  "Pharmacy",
+  "Biostatistics and pharmacoeconomics"
+ ],
+ "aliases": [
+  "Mann-Whitney",
+  "Wilcoxon",
+  "Kruskal-Wallis",
+  "Friedman test",
+  "Spearman",
+  "rank tests",
+  "distribution-free tests",
+  "non-parametric"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Nonparametric tests compare groups or measure association without assuming a normal distribution. They work on ranks (order) instead of raw values, so skewed data, outliers and ordinal scores such as pain ratings are handled safely."
+    },
+    {
+     "p": "The main tests mirror the common parametric ones. Mann-Whitney U replaces the independent t-test, Wilcoxon signed-rank replaces the paired t-test, Kruskal-Wallis replaces one-way ANOVA, Friedman replaces repeated-measures ANOVA, and Spearman replaces Pearson correlation {13, 17}."
+    },
+    {
+     "p": "They give up little power when data are normal and can gain power when data are skewed or heavy-tailed {7, 8}. They do not test medians in every case, and they do not fix a design problem such as pairing or confounding {9}."
+    },
+    {
+     "p": "In practice the pharmacist must pick the test from the design (independent, paired, number of groups) and the data type, then read the result correctly. See [[choosing a statistical test]], [[t-tests and analysis of variance]] and [[hypothesis testing and p-values]] for the parametric background."
+    },
+    {
+     "mindmap": {
+      "root": "Nonparametric statistical tests",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Parametric vs nonparametric",
+         "Ranks replace values"
+        ]
+       },
+       {
+        "t": "When to use",
+        "s": "when",
+        "c": [
+         "Ordinal or skewed data",
+         "Small samples, outliers"
+        ]
+       },
+       {
+        "t": "Test map",
+        "s": "tests",
+        "c": [
+         "Mann-Whitney, Wilcoxon",
+         "Kruskal-Wallis, Friedman"
+        ]
+       },
+       {
+        "t": "Flow",
+        "s": "algorithm",
+        "c": [
+         "Check assumptions first",
+         "Pick by design"
+        ]
+       },
+       {
+        "t": "Worked examples",
+        "s": "worked",
+        "c": [
+         "Ranks and ties",
+         "U, W, H, rho by hand"
+        ]
+       },
+       {
+        "t": "Post hoc and effect",
+        "s": "posthoc",
+        "c": [
+         "Dunn with correction",
+         "Hodges-Lehmann shift"
+        ]
+       },
+       {
+        "t": "Reporting",
+        "s": "reporting",
+        "c": [
+         "Median and IQR",
+         "Exact p for small n"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Not just medians",
+         "Paired vs independent"
+        ]
+       },
+       {
+        "t": "Pitfalls and controversies",
+        "s": "pitfalls",
+        "c": [
+         "Normality tests",
+         "Likert sums"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Parametric test:** assumes a distribution shape (usually normal) and compares means",
+      "**Nonparametric test:** makes few distribution assumptions; often uses ranks",
+      "**Rank:** the position of a value in the sorted list (smallest = 1)",
+      "**Tied values:** equal values share the average of the ranks they occupy",
+      "**Ordinal data:** ordered categories without equal spacing (pain scale, NYHA class)",
+      "**Robust:** little affected by outliers or skew",
+      "**Exact p-value:** computed from the true permutation distribution; best for small samples",
+      "**Asymptotic p-value:** based on a large-sample approximation (normal or chi-square)",
+      "**Median and IQR:** the usual summary for rank-based comparisons"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Ranking throws away distance and keeps order. That is why a single extreme value cannot dominate a rank test the way it can dominate a mean."
+     }
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "title": "When to use a nonparametric test",
+   "blocks": [
+    {
+     "h": "Good reasons"
+    },
+    {
+     "ul": [
+      "Outcome is ordinal (pain, Likert item, symptom grade)",
+      "Outcome is clearly skewed and no transformation fixes it (length of stay, cost, drug concentrations)",
+      "Small sample where normality cannot be checked or is clearly wrong",
+      "Outliers that are real and cannot be removed",
+      "Data are counts with many zeros or ceilings and floors"
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "Poor reasons"
+    },
+    {
+     "ul": [
+      "Large sample with mild skew: the t-test is robust through the central limit theorem {7, 16}",
+      "A significant normality test in a huge sample: it detects trivial departures {11}",
+      "Wanting a smaller p-value",
+      "Paired data analyzed as independent: the problem is the design, not the distribution"
+     ]
+    },
+    {
+     "h": "Decide with plots first"
+    },
+    {
+     "ul": [
+      "Histogram or box plot of each group",
+      "Q-Q plot against the normal line",
+      "Sample size per group",
+      "Is a log transform enough? Right-skewed positive data often are {10}",
+      "Check the shapes of the groups: similar or different?"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Plot before you test. A normality test in a tiny sample has little power and in a huge sample flags harmless deviations {11}."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "title": "Test map",
+   "blocks": [
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Parametric",
+       "Nonparametric",
+       "Hypothesis in plain words"
+      ],
+      "rows": [
+       {
+        "label": "One sample or paired differences",
+        "cells": [
+         "One-sample or paired t-test",
+         "Wilcoxon signed-rank; sign test",
+         "The center of the differences is zero {2}"
+        ]
+       },
+       {
+        "label": "Two independent groups",
+        "cells": [
+         "Independent t-test",
+         "Mann-Whitney U (Wilcoxon rank-sum)",
+         "A random value from one group is equally likely to be larger or smaller than one from the other {1}"
+        ]
+       },
+       {
+        "label": "Three or more independent groups",
+        "cells": [
+         "One-way ANOVA",
+         "Kruskal-Wallis",
+         "At least one group tends to give higher values {3}"
+        ]
+       },
+       {
+        "label": "Three or more related measures",
+        "cells": [
+         "Repeated-measures ANOVA",
+         "Friedman",
+         "Treatments rank the same within each subject {5}"
+        ]
+       },
+       {
+        "label": "Association of two variables",
+        "cells": [
+         "Pearson r",
+         "Spearman rho; Kendall tau",
+         "Monotonic association {4, 6}"
+        ]
+       },
+       {
+        "label": "Paired binary outcome",
+        "cells": [
+         "Paired proportions",
+         "McNemar test",
+         "Discordant pairs are balanced"
+        ]
+       },
+       {
+        "label": "Survival (time to event)",
+        "cells": [
+         "None",
+         "Log-rank test",
+         "Survival curves are the same"
+        ]
+       },
+       {
+        "label": "Independent proportions",
+        "cells": [
+         "z test",
+         "Chi-square or Fisher exact",
+         "See [[chi-square and fisher exact tests]]"
+        ]
+       }
+      ],
+      "label": "Design",
+      "cite": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "ul": [
+      "Sign test uses only the direction of each difference: low power but minimal assumptions",
+      "Kendall tau suits small samples with many ties",
+      "Log-rank and Kaplan-Meier methods are rank-based and used for time-to-event data",
+      "Permutation and bootstrap tests are flexible resampling alternatives"
+     ]
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Key assumptions"
+      ],
+      "rows": [
+       {
+        "label": "Mann-Whitney U",
+        "cells": [
+         "Independent observations; ordinal or continuous; same shape to interpret as a median shift {9}"
+        ]
+       },
+       {
+        "label": "Wilcoxon signed-rank",
+        "cells": [
+         "Paired data; differences roughly symmetric around the center {2}"
+        ]
+       },
+       {
+        "label": "Kruskal-Wallis",
+        "cells": [
+         "Independent groups; ordinal or continuous; similar shapes help interpretation {3}"
+        ]
+       },
+       {
+        "label": "Friedman",
+        "cells": [
+         "Complete blocks, one value per subject per condition {5}"
+        ]
+       },
+       {
+        "label": "Spearman",
+        "cells": [
+         "Monotonic relation; pairs independent {4}"
+        ]
+       }
+      ],
+      "label": "Test",
+      "cite": [
+       2,
+       3,
+       4,
+       5,
+       9
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "algorithm",
+   "title": "Choosing the test",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Is a nonparametric test needed?",
+      "cite": [
+       10,
+       11,
+       16
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Outcome measured"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Plot the data",
+        "items": [
+         "Histogram, box plot",
+         "Q-Q plot"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "t": "Roughly symmetric, or n large?"
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 1,
+        "k": "ok",
+        "t": "Parametric test",
+        "items": [
+         "t-test or ANOVA"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "t": "Skewed, ordinal or tiny n?"
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Try a transformation",
+        "items": [
+         "Log for right skew",
+         "Recheck the plot"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "tx",
+        "t": "Rank-based test",
+        "items": [
+         "Pick by design (flow above)"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ],
+       [
+        "e",
+        "f",
+        "Positive data"
+       ],
+       [
+        "e",
+        "g",
+        "Ordinal or still skewed"
+       ]
+      ]
+     }
+    },
+    {
+     "flow": {
+      "title": "Choosing a rank-based test",
+      "cite": [
+       13,
+       17
+      ],
+      "cols": 4,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Data not suitable for t-test or ANOVA"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Association or comparison?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Association",
+        "items": [
+         "Spearman rho",
+         "Kendall tau for small n or ties"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "t": "How many groups or time points?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Two independent groups",
+        "items": [
+         "Mann-Whitney U"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Two paired groups",
+        "items": [
+         "Wilcoxon signed-rank"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 4,
+        "t": "Three or more",
+        "items": [
+         "Independent or repeated?"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 3,
+        "k": "tx",
+        "t": "Independent groups",
+        "items": [
+         "Kruskal-Wallis"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 5,
+        "c": 4,
+        "k": "tx",
+        "t": "Repeated measures",
+        "items": [
+         "Friedman"
+        ]
+       },
+       {
+        "id": "j",
+        "r": 6,
+        "c": 3,
+        "k": "tx",
+        "t": "If overall test is significant",
+        "items": [
+         "Post hoc: Dunn with Holm or Bonferroni"
+        ],
+        "s": "posthoc"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Association"
+       ],
+       [
+        "b",
+        "d",
+        "Comparison"
+       ],
+       [
+        "d",
+        "e",
+        "2, independent"
+       ],
+       [
+        "d",
+        "f",
+        "2, paired"
+       ],
+       [
+        "d",
+        "g",
+        "3 or more"
+       ],
+       [
+        "g",
+        "h",
+        "Independent"
+       ],
+       [
+        "g",
+        "i",
+        "Repeated"
+       ],
+       [
+        "h",
+        "j"
+       ]
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "Two independent groups of 12 patients each rate pain on a 0 to 10 scale after drug A or drug B. The distributions are skewed. Which test is most appropriate?",
+      "options": [
+       "Paired t-test",
+       "Mann-Whitney U test",
+       "Wilcoxon signed-rank test",
+       "Pearson correlation",
+       "One-way ANOVA"
+      ],
+      "a": 1,
+      "why": "Two independent groups with ordinal or skewed data call for the Mann-Whitney U test. Signed-rank and paired t-tests need paired data.",
+      "cite": [
+       1,
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "worked",
+   "title": "Mechanics and worked examples",
+   "blocks": [
+    {
+     "h": "Ranking rules"
+    },
+    {
+     "ul": [
+      "Pool all values and sort from smallest to largest",
+      "Assign ranks 1, 2, 3 and so on",
+      "Tied values receive the average of the ranks they would occupy",
+      "Sum ranks within each group (R)",
+      "For paired tests rank the absolute differences and drop zero differences"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Formulas"
+    },
+    {
+     "table": {
+      "title": "",
+      "cols": [
+       "Statistic",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "Mann-Whitney U",
+        "cells": [
+         "U1 = n1·n2 + n1(n1+1)/2 − R1;  U1 + U2 = n1·n2;  U = smaller of U1, U2",
+         "Small U means the groups separate"
+        ]
+       },
+       {
+        "label": "Wilcoxon signed-rank",
+        "cells": [
+         "W+ = sum of ranks of positive differences; W− likewise; W = smaller",
+         "W+ + W− = n(n+1)/2 with n = non-zero pairs"
+        ]
+       },
+       {
+        "label": "Kruskal-Wallis",
+        "cells": [
+         "H = [12 / (N(N+1))] · Σ(Ri² / ni) − 3(N+1)",
+         "About chi-square with k − 1 df in large samples"
+        ]
+       },
+       {
+        "label": "Friedman",
+        "cells": [
+         "χ² = [12 / (n·k·(k+1))] · ΣRj² − 3n(k+1)",
+         "k conditions, n subjects; df = k − 1"
+        ]
+       },
+       {
+        "label": "Spearman",
+        "cells": [
+         "ρ = 1 − 6Σd² / [n(n² − 1)]",
+         "d = rank difference; no ties"
+        ]
+       }
+      ],
+      "label": "Test",
+      "cite": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Example 1: Mann-Whitney"
+    },
+    {
+     "ul": [
+      "Pain scores A: 2, 3, 4, 4, 6  and B: 5, 6, 7, 8, 9",
+      "Pooled ranks: 2→1, 3→2, 4→3.5, 4→3.5, 5→5, 6→6.5, 6→6.5, 7→8, 8→9, 9→10",
+      "R(A) = 1 + 2 + 3.5 + 3.5 + 6.5 = 16.5",
+      "U(A) = 16.5 − 15 = 1.5; U(B) = 25 − 1.5 = 23.5; U = 1.5",
+      "Exact two-sided p about 0.02 (ties handled by permutation): drug A gives lower scores"
+     ]
+    },
+    {
+     "h": "Example 2: Wilcoxon signed-rank"
+    },
+    {
+     "ul": [
+      "Paired differences (before minus after): +4, +3, −1, +5, +2, +6, +7",
+      "Absolute values rank 1 to 7 in order (no ties, no zeros)",
+      "W− = 1; W+ = 27; W = 1",
+      "Exact two-sided p = 4/128, about 0.031"
+     ]
+    },
+    {
+     "h": "Example 3: Spearman"
+    },
+    {
+     "ul": [
+      "Five pairs with rank differences d = −1, +1, −1, +1, 0",
+      "Σd² = 4",
+      "ρ = 1 − 6(4) / [5(25 − 1)] = 1 − 24/120 = 0.80"
+     ]
+    },
+    {
+     "h": "Example 4: Kruskal-Wallis"
+    },
+    {
+     "ul": [
+      "Three groups of 3; ranks A = 1, 2, 4; B = 3, 5, 6; C = 7, 8, 9",
+      "R = 7, 14, 24; N = 9",
+      "H = (12/90)(49/3 + 196/3 + 576/3) − 30 = 6.49",
+      "Chi-square approximation (2 df) gives p about 0.039; the exact permutation p is about 0.011",
+      "Small groups make the approximation poor: ask for exact p-values"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "With n = 5 per group and no ties, the smallest possible two-sided Mann-Whitney p-value is 2/252, about 0.008. A rank test cannot give an arbitrarily small p-value in a tiny sample."
+     }
+    },
+    {
+     "mcq": {
+      "q": "In a crossover study, 10 patients each rated nausea after drug X and after drug Y. Scores are skewed. Which test is most appropriate?",
+      "options": [
+       "Mann-Whitney U",
+       "Wilcoxon signed-rank",
+       "Kruskal-Wallis",
+       "Chi-square test",
+       "Independent t-test"
+      ],
+      "a": 1,
+      "why": "Each patient has two measurements, so the data are paired. The nonparametric counterpart of the paired t-test is the Wilcoxon signed-rank test. Mann-Whitney assumes independent groups.",
+      "cite": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "posthoc",
+   "title": "Post hoc testing and effect size",
+   "blocks": [
+    {
+     "ul": [
+      "Kruskal-Wallis and Friedman are omnibus tests: they only say that groups differ somewhere",
+      "Follow with pairwise comparisons: Dunn test for Kruskal-Wallis {14}",
+      "Adjust for multiple testing (Bonferroni or Holm)",
+      "Do not run uncorrected pairwise Mann-Whitney tests: type I error inflates",
+      "**Effect size:** rank-biserial correlation, probability of superiority (chance a random value from A exceeds one from B)",
+      "**Median difference:** the Hodges-Lehmann estimate (median of all pairwise differences) with its confidence interval {15}",
+      "A p-value alone does not give size or direction: report an effect and an interval"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A Kruskal-Wallis test on length of stay in three hospitals gives p = 0.01. What is the best next step?",
+      "options": [
+       "Conclude that all three hospitals differ",
+       "Perform post hoc pairwise comparisons (such as Dunn) with multiplicity correction",
+       "Repeat with a paired t-test",
+       "Run three Mann-Whitney tests at α = 0.05 with no correction",
+       "Report only the median of all patients"
+      ],
+      "a": 1,
+      "why": "The omnibus test shows only that at least one group differs. Pairwise tests with correction identify which, while uncorrected pairwise tests inflate type I error.",
+      "cite": [
+       3,
+       14
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "reporting",
+   "title": "Reporting and interpretation",
+   "blocks": [
+    {
+     "ul": [
+      "Report median with IQR (or range), not mean and SD, for skewed or ordinal data",
+      "State the exact test name and whether exact or asymptotic p was used",
+      "Give sample sizes per group",
+      "Give an effect size and a confidence interval, not only p",
+      "State how ties and zeros were handled",
+      "Mann-Whitney significance means one distribution tends to give larger values; call it a median difference only when shapes are alike {9}",
+      "Wilcoxon signed-rank shows that differences are not centered on zero",
+      "Spearman rho describes monotonic association, not causation; check for ties and range restriction",
+      "Pharmacy examples: pain scores after analgesics, length of stay after an intervention, time to first dose, satisfaction ratings"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "Quick checks when a result appears at a meeting"
+    },
+    {
+     "ul": [
+      "Was the test matched to the design (paired vs independent)?",
+      "Were multiple tests corrected?",
+      "Was the sample size large enough for the p-value shown?",
+      "Is the result clinically meaningful, not only statistically significant?"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "When a p-value arrives at a P&T meeting, ask three things in 30 seconds: paired or independent, how many comparisons, and what is the effect size with its interval."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "Calling Mann-Whitney a test of medians in all cases {9}",
+      "Using Mann-Whitney on paired data, or the signed-rank test on independent groups",
+      "Using many pairwise tests without correction {14}",
+      "Normality tests as a gatekeeper: low power in small n, over-sensitive in large n {11, 16}",
+      "Treating ordinal sums (Likert scales) as continuous: acceptable for multi-item scales, debated for single items {12}",
+      "Using rank tests to rescue a poor design (confounding, pseudoreplication)",
+      "Ignoring ties in small samples (use exact or corrected methods)",
+      "Assuming rank tests are always less powerful: they can be more powerful with skewed data {7, 8}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Licensing-exam rule: ordinal or non-normal data, two independent groups → Mann-Whitney; two paired groups → Wilcoxon signed-rank; three or more independent → Kruskal-Wallis; three or more repeated → Friedman; association → Spearman {13, 17}."
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A researcher reports a significant Mann-Whitney test and concludes that the medians differ. The two groups have very different spreads. Which statement is most accurate?",
+      "options": [
+       "The conclusion is always valid",
+       "The test shows the distributions differ; the median claim is not guaranteed when shapes differ",
+       "A t-test must be used instead",
+       "Mann-Whitney only tests variances",
+       "The p-value is invalid"
+      ],
+      "a": 1,
+      "why": "Mann-Whitney tests whether one distribution tends to produce larger values. If spread or shape differ, the result need not reflect a difference in medians.",
+      "cite": [
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Two independent groups, skewed or ordinal outcome",
+        "Mann-Whitney U"
+       ],
+       [
+        "Same patients before and after, skewed differences",
+        "Wilcoxon signed-rank"
+       ],
+       [
+        "Three independent groups, ordinal outcome",
+        "Kruskal-Wallis, then Dunn post hoc with correction"
+       ],
+       [
+        "Same subjects under three conditions, ordinal outcome",
+        "Friedman"
+       ],
+       [
+        "Two ordinal variables, monotonic relation",
+        "Spearman rho"
+       ],
+       [
+        "Small sample with many ties, association",
+        "Kendall tau"
+       ],
+       [
+        "Paired binary outcome",
+        "McNemar"
+       ],
+       [
+        "Time to event with censoring",
+        "Kaplan-Meier with log-rank"
+       ],
+       [
+        "Large sample, mildly skewed",
+        "t-test is usually fine (central limit theorem)"
+       ],
+       [
+        "Right-skewed positive data (length of stay)",
+        "Log transform or rank test"
+       ],
+       [
+        "Summary for skewed or ordinal data",
+        "Median and IQR"
+       ],
+       [
+        "Smallest possible two-sided p with n = 5 vs 5",
+        "About 0.008"
+       ],
+       [
+        "Kruskal-Wallis significant",
+        "Post hoc pairwise tests with multiplicity correction"
+       ],
+       [
+        "Rank-biserial or probability of superiority",
+        "Effect size for Mann-Whitney"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       5,
+       13,
+       17
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Nonparametric tests use ranks and make few distributional assumptions {13}",
+      "Mann-Whitney = independent two groups; Wilcoxon signed-rank = paired {1, 2}",
+      "Kruskal-Wallis = three or more independent groups; Friedman = three or more related {3, 5}",
+      "Spearman and Kendall measure rank correlation {4, 6}",
+      "Mann-Whitney does not always compare medians {9}",
+      "Do a post hoc test with correction after Kruskal-Wallis {14}",
+      "Large samples: t-test is robust; small skewed samples: use rank tests {7, 16}",
+      "Report median and IQR with nonparametric tests",
+      "Ties get the average rank; zero differences are dropped in signed-rank",
+      "Nonparametric tests lose little power when data are normal {8}"
+     ],
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Mann HB, Whitney DR. On a Test of Whether one of Two Random Variables is Stochastically Larger than the Other. *Ann Math Stat*. 1947;18(1):50-60.",
+   "doi": "10.1214/aoms/1177730491",
+   "title": "Mann-Whitney U test",
+   "source": "Ann. Math. Statist · 1947"
+  },
+  {
+   "text": "Wilcoxon F. Individual Comparisons by Ranking Methods. *Biometrics Bulletin*. 1945;1(6):80–83.",
+   "doi": "10.2307/3001968",
+   "title": "Wilcoxon signed-rank test",
+   "source": "Biometrics Bulletin · 1945"
+  },
+  {
+   "text": "Kruskal WH, Wallis WA. Use of Ranks in One-Criterion Variance Analysis. *J Am Stat Assoc*. 1952;47(260):583-621.",
+   "doi": "10.1080/01621459.1952.10483441",
+   "title": "Kruskal-Wallis test",
+   "source": "Journal of the American Statistical Association · 1952"
+  },
+  {
+   "text": "Spearman C. The Proof and Measurement of Association between Two Things. *Am J Psychol*. 1904;15(1):72–101.",
+   "doi": "10.2307/1412159",
+   "title": "Spearman correlation",
+   "source": "The American Journal of Psychology · 1904"
+  },
+  {
+   "text": "Friedman M. The Use of Ranks to Avoid the Assumption of Normality Implicit in the Analysis of Variance. *J Am Stat Assoc*. 1937;32(200):675-701.",
+   "doi": "10.1080/01621459.1937.10503522",
+   "title": "Friedman test",
+   "source": "Journal of the American Statistical Association · 1937"
+  },
+  {
+   "text": "Kendall MG. A NEW MEASURE OF RANK CORRELATION. *Biometrika*. 1938;30(1-2):81-93.",
+   "doi": "10.1093/biomet/30.1-2.81",
+   "title": "Kendall tau",
+   "source": "Biometrika · 1938"
+  },
+  {
+   "text": "Fagerland MW. t-tests, non-parametric tests, and large studies—a paradox of statistical practice? *BMC Med Res Methodol*. 2012;12:78.",
+   "doi": "10.1186/1471-2288-12-78",
+   "title": "t-tests, non-parametric tests, and large studies",
+   "source": "BMC Med Res Methodol · 2012"
+  },
+  {
+   "text": "Fagerland MW, Sandvik L. The Wilcoxon–Mann–Whitney test under scrutiny. *Statistics in Medicine*. 2009;28(10):1487-1497.",
+   "doi": "10.1002/sim.3561",
+   "title": "Wilcoxon-Mann-Whitney test under scrutiny",
+   "source": "Statistics in Medicine · 2009"
+  },
+  {
+   "text": "Hart A. Mann-Whitney test is not just a test of medians: differences in spread can be important. *BMJ*. 2001;323(7309):391-393.",
+   "doi": "10.1136/bmj.323.7309.391",
+   "title": "Mann-Whitney is not just a test of medians",
+   "source": "BMJ · 2001"
+  },
+  {
+   "text": "Bland JM, Altman DG. Statistics Notes: Transforming data. *BMJ*. 1996;312(7033):770.",
+   "doi": "10.1136/bmj.312.7033.770",
+   "title": "Transforming data",
+   "source": "BMJ · 1996"
+  },
+  {
+   "text": "Ghasemi A, Zahediasl S. Normality Tests for Statistical Analysis: A Guide for Non-Statisticians. *Int J Endocrinol Metab*. 2012;10(2):486-489.",
+   "doi": "10.5812/ijem.3505",
+   "title": "Normality tests guide",
+   "source": "Int J Endocrinol Metab · 2012"
+  },
+  {
+   "text": "Sullivan GM, Artino AR. Analyzing and Interpreting Data From Likert-Type Scales. *J Grad Med Educ*. 2013;5(4):541-542.",
+   "doi": "10.4300/JGME-5-4-18",
+   "title": "Likert-type scales",
+   "source": "Journal of Graduate Medical Education · 2013"
+  },
+  {
+   "text": "Nahm FS. Nonparametric statistical tests for the continuous data: the basic concept and the practical use. *Korean J Anesthesiol*. 2016;69(1):8–17.",
+   "doi": "10.4097/kjae.2016.69.1.8",
+   "title": "Nonparametric tests for continuous data",
+   "source": "Korean J Anesthesiol · 2016"
+  },
+  {
+   "text": "Dunn OJ. Multiple Comparisons Using Rank Sums. *Technometrics*. 1964;6(3):241-252.",
+   "doi": "10.1080/00401706.1964.10490181",
+   "title": "Dunn multiple comparisons",
+   "source": "Technometrics · 1964"
+  },
+  {
+   "text": "Hodges JL, Lehmann EL. Estimates of Location Based on Rank Tests. *Ann Math Stat*. 1963;34(2):598-611.",
+   "doi": "10.1214/aoms/1177704172",
+   "title": "Hodges-Lehmann estimator",
+   "source": "Ann. Math. Statist · 1963"
+  },
+  {
+   "text": "Lumley T, Diehr P, Emerson S, et al. The Importance of the Normality Assumption in Large Public Health Data Sets. *Annu Rev Public Health*. 2002;23(1):151-169.",
+   "doi": "10.1146/annurev.publhealth.23.100901.140546",
+   "title": "Normality assumption in large data sets",
+   "source": "Annu. Rev. Public Health · 2002"
+  },
+  {
+   "text": "Marusteri M, Bacarea V. Comparing groups for statistical differences: how to choose the right statistical test? *Biochem Med*. 2010;20(1):15–32.",
+   "doi": "10.11613/BM.2010.004",
+   "title": "Choosing the right statistical test",
+   "source": "Biochem Med · 2010"
+  }
+ ],
+ "glossary": {
+  "choosing a statistical test": [
+   "Choosing a statistical test",
+   "How to pick a test from data type and design.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "t-tests and analysis of variance": [
+   "t-tests and analysis of variance",
+   "Parametric tests for comparing means.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "hypothesis testing and p-values": [
+   "Hypothesis testing and p-values",
+   "Framework behind every significance test.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "chi-square and fisher exact tests": [
+   "Chi-square and Fisher exact tests",
+   "Tests for categorical data and proportions.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "descriptive statistics for pharmacists": [
+   "Descriptive statistics for pharmacists",
+   "Medians, means, SD and IQR.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "types of data and measurement scales": [
+   "Types of data and measurement scales",
+   "Nominal, ordinal, interval and ratio.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "rank": [
+   "Rank",
+   "Position of a value in sorted order.",
+   "Statistics › Basics"
+  ],
+  "ties": [
+   "Tied values",
+   "Equal values that share an average rank.",
+   "Statistics › Basics"
+  ],
+  "mann-whitney u test": [
+   "Mann-Whitney U test",
+   "Rank test for two independent groups.",
+   "Statistics › Nonparametric tests"
+  ],
+  "wilcoxon signed-rank test": [
+   "Wilcoxon signed-rank test",
+   "Rank test for paired data.",
+   "Statistics › Nonparametric tests"
+  ],
+  "kruskal-wallis test": [
+   "Kruskal-Wallis test",
+   "Rank-based alternative to one-way ANOVA.",
+   "Statistics › Nonparametric tests"
+  ],
+  "friedman test": [
+   "Friedman test",
+   "Rank-based alternative to repeated-measures ANOVA.",
+   "Statistics › Nonparametric tests"
+  ],
+  "spearman correlation": [
+   "Spearman correlation",
+   "Rank correlation for monotonic association.",
+   "Statistics › Nonparametric tests"
+  ],
+  "kendall tau": [
+   "Kendall tau",
+   "Rank correlation based on concordant and discordant pairs.",
+   "Statistics › Nonparametric tests"
+  ],
+  "central limit theorem": [
+   "Central limit theorem",
+   "Means of large samples are about normal regardless of the data shape.",
+   "Statistics › Basics"
+  ],
+  "post hoc test": [
+   "Post hoc test",
+   "Pairwise comparison after a significant omnibus test.",
+   "Statistics › Multiple comparisons"
+  ],
+  "hodges-lehmann estimator": [
+   "Hodges-Lehmann estimator",
+   "Median of pairwise differences; a rank-based shift estimate.",
+   "Statistics › Nonparametric tests"
+  ],
+  "ordinal data": [
+   "Ordinal data",
+   "Ordered categories with unequal or unknown spacing.",
+   "Statistics › Basics"
+  ],
+  "iqr": [
+   "Interquartile range",
+   "Spread between the 25th and 75th percentiles.",
+   "Statistics › Basics"
+  ],
+  "log-rank test": [
+   "Log-rank test",
+   "Rank-based test comparing survival curves.",
+   "Statistics › Survival analysis"
+  ]
+ },
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

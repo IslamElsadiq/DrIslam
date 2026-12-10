@@ -1,0 +1,1383 @@
+{
+ "title": "Anticoagulant medicinal chemistry",
+ "category": [
+  "Pharmacy",
+  "Medicinal chemistry"
+ ],
+ "aliases": [
+  "anticoagulant SAR",
+  "heparin structure",
+  "pentasaccharide",
+  "coumarin SAR",
+  "4-hydroxycoumarin",
+  "xaban",
+  "gatran",
+  "factor Xa inhibitor chemistry",
+  "thrombin inhibitor design",
+  "dabigatran etexilate prodrug",
+  "S1 pocket",
+  "factor XI inhibitors"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Anticoagulants are built around three chemical ideas: a polysulfated sugar that activates the natural inhibitor antithrombin (heparins, fondaparinux), a 4-hydroxycoumarin that blocks vitamin K recycling (warfarin), and small molecules or peptides that sit in the active site of a clotting enzyme (thrombin or factor Xa inhibitors). {1, 2, 4}"
+    },
+    {
+     "p": "The enzyme-binding drugs target serine proteases, whose S1 pocket likes a basic or an aryl-halide group and whose S4 pocket is an aromatic box. A strongly basic group binds tightly but is not absorbed from the gut, which is why dabigatran needs a prodrug and why the xabans use neutral groups. {7, 9, 10}"
+    },
+    {
+     "p": "Structure explains much of what a pharmacist sees: oral or parenteral route, renal or hepatic clearance, P-glycoprotein and CYP3A4 interactions, protein binding, HIT risk and which antidote works. {8, 11, 12, 14}"
+    },
+    {
+     "p": "The clinical pharmacology of each drug is on companion pages such as [[direct thrombin inhibitors and fondaparinux]] and [[warfarin clinical pharmacology and INR management|warfarin clinical pharmacology and inr management]]; this page explains why the molecules look and behave as they do."
+    },
+    {
+     "mindmap": {
+      "root": "Anticoagulant chemistry",
+      "nodes": [
+       {
+        "t": "Targets",
+        "s": "targets",
+        "c": [
+         "Serine protease pockets",
+         "Antithrombin, VKORC1"
+        ]
+       },
+       {
+        "t": "Heparins",
+        "s": "heparins",
+        "c": [
+         "Pentasaccharide, sulfation",
+         "UFH, LMWH, fondaparinux"
+        ]
+       },
+       {
+        "t": "Coumarins",
+        "s": "coumarins",
+        "c": [
+         "4-hydroxycoumarin SAR",
+         "Stereochemistry, vitamin K"
+        ]
+       },
+       {
+        "t": "Thrombin inhibitors",
+        "s": "dti",
+        "c": [
+         "Argatroban, bivalirudin",
+         "Dabigatran prodrug"
+        ]
+       },
+       {
+        "t": "Xabans",
+        "s": "xabans",
+        "c": [
+         "P1 and P4 groups",
+         "Rivaroxaban, apixaban, edoxaban"
+        ]
+       },
+       {
+        "t": "Structure to PK",
+        "s": "pk",
+        "c": [
+         "Absorption, clearance",
+         "Interactions"
+        ]
+       },
+       {
+        "t": "Antidotes",
+        "s": "antidotes",
+        "c": [
+         "Protamine, idarucizumab",
+         "Andexanet alfa"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Reversal by chemistry",
+         "Pitfalls"
+        ]
+       },
+       {
+        "t": "Next generation",
+        "s": "evidence",
+        "c": [
+         "Factor XI inhibitors",
+         "Trials, controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "targets",
+   "title": "Targets and binding sites",
+   "blocks": [
+    {
+     "h": "Where each class acts {1, 4}"
+    },
+    {
+     "table": {
+      "label": "Class",
+      "cols": [
+       "Target",
+       "How it acts"
+      ],
+      "rows": [
+       {
+        "label": "Heparin, LMWH, fondaparinux",
+        "cells": [
+         "Antithrombin (a serpin)",
+         "Bind and change its shape so it inactivates factor Xa (and thrombin for long chains) much faster"
+        ]
+       },
+       {
+        "label": "Vitamin K antagonists",
+        "cells": [
+         "VKORC1 (vitamin K epoxide reductase)",
+         "Block regeneration of reduced vitamin K, so factors II, VII, IX, X and proteins C and S stay under-carboxylated"
+        ]
+       },
+       {
+        "label": "Direct thrombin inhibitors",
+        "cells": [
+         "Thrombin (factor IIa) active site, sometimes exosite 1",
+         "Reversible active-site block"
+        ]
+       },
+       {
+        "label": "Direct factor Xa inhibitors",
+        "cells": [
+         "Factor Xa active site",
+         "Reversible block of free and clot-bound Xa"
+        ]
+       },
+       {
+        "label": "Factor XI inhibitors (in development)",
+        "cells": [
+         "Factor XIa or its zymogen",
+         "Block the amplification loop with less effect on hemostasis (theory)"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       4,
+       19
+      ]
+     }
+    },
+    {
+     "h": "Serine protease binding pockets {7, 9}"
+    },
+    {
+     "ul": [
+      "Thrombin and factor Xa are trypsin-like serine proteases",
+      "**S1 pocket:** deep, with Asp189 at the bottom; natural substrates put an arginine here",
+      [
+       "Basic groups (amidine, guanidine) bind Asp189 by a salt bridge",
+       "Neutral aromatics can also fit, for example chlorothiophene in rivaroxaban"
+      ],
+      "**S4 pocket (factor Xa):** an aromatic box formed by Tyr99, Phe174 and Trp215 that holds a hydrophobic or lipophilic group",
+      "**Thrombin S2 and S3 pockets and exosite 1:** more distal sites used by bivalent drugs such as bivalirudin",
+      "**Selectivity:** the drug must fit factor Xa or thrombin but not trypsin or other proteases"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "A key design problem: the best S1 binder is a strong base, and a strong base is charged in the gut and does not get absorbed. The solution is either a prodrug, a neutral S1 group, or giving the drug parenterally."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heparins",
+   "title": "Heparins, LMWHs and fondaparinux",
+   "blocks": [
+    {
+     "h": "Chemistry of heparin {1, 2}"
+    },
+    {
+     "ul": [
+      "**Heparin:** a polymer of repeating uronic acid and glucosamine disaccharides, heavily sulfated, so strongly negative",
+      "**Size:** unfractionated heparin has a molecular weight of roughly 3,000 to 30,000 Da (mean about 15,000)",
+      "**The active sequence:** a specific pentasaccharide with a rare 3-O-sulfated glucosamine binds antithrombin; only about one third of heparin chains contain it",
+      "**Mechanism:** binding causes a conformational change in antithrombin that speeds inhibition of factor Xa by about a thousandfold",
+      "**Thrombin inhibition needs a bridge:** the chain must also bind thrombin, which requires about 18 saccharide units or more"
+     ]
+    },
+    {
+     "h": "Chain length decides the activity {1}"
+    },
+    {
+     "table": {
+      "label": "Agent",
+      "cols": [
+       "Size",
+       "Activity",
+       "Consequence"
+      ],
+      "rows": [
+       {
+        "label": "Unfractionated heparin",
+        "cells": [
+         "About 15 kDa mean",
+         "Anti-Xa and anti-IIa about equal",
+         "aPTT monitoring, binds many proteins, variable response"
+        ]
+       },
+       {
+        "label": "LMWH (enoxaparin and others)",
+        "cells": [
+         "About 4 to 5 kDa mean",
+         "More anti-Xa than anti-IIa",
+         "Predictable dosing, renal clearance, partial protamine reversal"
+        ]
+       },
+       {
+        "label": "Fondaparinux",
+        "cells": [
+         "1,728 Da; synthetic pentasaccharide",
+         "Anti-Xa only",
+         "Long half-life, renal clearance, not reversed by protamine"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "h": "SAR points for the pentasaccharide {2}"
+    },
+    {
+     "ul": [
+      "Specific sulfate and carboxylate groups form salt bridges with basic residues of antithrombin",
+      "Removing key sulfates abolishes activity",
+      "Fondaparinux is a fully synthetic version of this sequence, made in many chemical steps",
+      "Idraparinux, a longer-acting analogue, was developed but not marketed"
+     ]
+    },
+    {
+     "h": "Heparin-induced thrombocytopenia {3}"
+    },
+    {
+     "ul": [
+      "Platelet factor 4 (PF4) is positive; heparin is negative; long heparin chains form large PF4 complexes that trigger the antibody",
+      "UFH carries a higher HIT risk than LMWH; fondaparinux has a very low risk because it is too short to bridge PF4",
+      "Direct thrombin and factor Xa inhibitors do not bind PF4 and are used in HIT"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Why does fondaparinux inhibit factor Xa but not thrombin?",
+      "options": [
+       "It is a small molecule that binds the thrombin exosite",
+       "It is too short (five saccharides) to bridge antithrombin and thrombin",
+       "It is rapidly degraded by thrombin",
+       "It blocks vitamin K recycling"
+      ],
+      "a": 1,
+      "why": "Inhibition of thrombin needs a chain of about 18 saccharides to bind both antithrombin and thrombin; the pentasaccharide only activates antithrombin against factor Xa {1, 2}.",
+      "cite": [
+       1,
+       2
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coumarins",
+   "title": "Coumarins: warfarin chemistry",
+   "blocks": [
+    {
+     "h": "Structure and SAR {4}"
+    },
+    {
+     "ul": [
+      "**Core:** 4-hydroxycoumarin, which is weakly acidic (the enol has a pKa near 5)",
+      "**3-substituent:** an aromatic side chain at position 3 is needed (phenyl-propyl ketone in warfarin)",
+      "**Warfarin is racemic:** S-warfarin is several times more potent than R-warfarin",
+      "**Relatives:** acenocoumarol and phenprocoumon (phenprocoumon has a much longer half-life); dicoumarol; indanediones such as phenindione",
+      "**Superwarfarins:** brodifacoum and similar rodenticides are far more lipophilic and persist for weeks or months"
+     ]
+    },
+    {
+     "h": "Vitamin K cycle {5, 6}"
+    },
+    {
+     "ul": [
+      "Vitamin K is a naphthoquinone with an isoprenoid side chain (K1 phylloquinone from plants; K2 menaquinones from bacteria)",
+      "Reduced vitamin K (hydroquinone) is the cofactor for gamma-glutamyl carboxylase, which makes gamma-carboxyglutamate (Gla) residues on clotting factors",
+      "The reaction makes vitamin K epoxide, which VKORC1 reduces back to the quinone and then the hydroquinone",
+      "Warfarin blocks VKORC1; structures show coumarins bound in the pocket where the vitamin K quinone sits {6}",
+      "VKORC1 variants change the dose needed; see [[cyp2c9 and vkorc1 pharmacogenomics|cyp2c9 and vkorc1 pharmacogenomics warfarin and nsaid dosing]]"
+     ]
+    },
+    {
+     "h": "How acidity shapes the pharmacokinetics {4}"
+    },
+    {
+     "ul": [
+      "Henderson-Hasselbalch for an acid: ratio of ionized to unionized = 10^(pH − pKa)",
+      "**Worked example (pKa 5.0):** at gastric pH 1.5 it is almost all unionized; at plasma pH 7.4 the ratio is 10^2.4, about 250:1, so about 99.6% is ionized",
+      "Ionization and lipophilicity give high oral bioavailability and about 99% albumin binding",
+      "Warfarin is cleared by metabolism: S-warfarin mainly by CYP2C9, R-warfarin by CYP1A2 and CYP3A4",
+      "Displacement and CYP2C9 inhibition explain many warfarin interactions; see [[warfarin drug and food interactions]]"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "S-warfarin is the potent isomer and CYP2C9 handles it. A drug that inhibits CYP2C9 (for example some azoles) raises the INR quickly; an inhibitor of CYP3A4 or 1A2 acts mainly on the weaker R isomer."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dti",
+   "title": "Direct thrombin inhibitors",
+   "blocks": [
+    {
+     "h": "Design logic {7, 8}"
+    },
+    {
+     "ul": [
+      "Early inhibitors copied the arginine of the substrate: a guanidine or amidine at P1 to bind Asp189",
+      "**Argatroban:** an arginine-derived synthetic small molecule; contains a guanidine, a carboxylic acid on a piperidine ring and a tetrahydroquinoline sulfonamide; IV only, active-site binder, hepatic metabolism",
+      "**Bivalirudin:** a 20-amino-acid peptide analogue of hirudin; the N-terminal D-Phe-Pro-Arg-Pro tetrapeptide binds the active site and the C-terminal part binds exosite 1",
+      "**Thrombin cleaves bivalirudin itself** (at the Arg-Pro bond), so the effect is short and reversible",
+      "**Hirudin, lepirudin and desirudin:** a 65-amino-acid leech protein and its recombinant relatives; bind both sites"
+     ]
+    },
+    {
+     "h": "Dabigatran: a prodrug solution {7, 8}"
+    },
+    {
+     "ul": [
+      "Dabigatran has a benzamidine for the S1 pocket (very strongly basic) and a carboxylic acid; at physiological pH it is a charged zwitterion with almost no oral absorption",
+      "**Dabigatran etexilate** masks both ends: the amidine as a hexyl carbamate and the acid as an ethyl ester",
+      "Esterases (carboxylesterase CES2 in the gut and CES1 in the liver) remove the groups to release dabigatran",
+      "Oral bioavailability is only about 6.5%, so absorption depends on formulation: tartaric acid in the capsule keeps the drug dissolved when stomach pH is higher",
+      "The prodrug is a P-glycoprotein substrate, so inhibitors and inducers change exposure",
+      "The label warns that opening the capsule raises exposure markedly; keep capsules in the original bottle"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Why is dabigatran given as the etexilate prodrug?",
+      "options": [
+       "Dabigatran is too lipophilic to dissolve",
+       "The charged amidine and acid in dabigatran prevent oral absorption; masking them gives an absorbable prodrug",
+       "The prodrug is needed to bind antithrombin",
+       "The prodrug avoids P-glycoprotein"
+      ],
+      "a": 1,
+      "why": "The strongly basic benzamidine and the carboxylic acid make dabigatran a charged zwitterion that is poorly absorbed; the etexilate masks them, and esterases release the active drug {7, 8}.",
+      "cite": [
+       7,
+       8
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xabans",
+   "title": "Direct factor Xa inhibitors (xabans)",
+   "blocks": [
+    {
+     "h": "Design logic {9, 10, 12}"
+    },
+    {
+     "ul": [
+      "Early factor Xa inhibitors used benzamidines and were poorly absorbed",
+      "**Key advance:** neutral or weakly basic P1 groups that still fit the S1 pocket, so the drug is absorbed orally",
+      "**P1 group:** chlorothiophene (rivaroxaban), methoxyphenyl (apixaban), chloropyridine (edoxaban)",
+      "**P4 group:** a lipophilic or basic group in the aromatic box (morpholinone in rivaroxaban, oxopiperidinyl phenyl in apixaban, a bicyclic tetrahydrothiazolopyridine in edoxaban)",
+      "**Shape:** the drugs sit in an L-shaped conformation linking S1 and S4",
+      "**Result:** highly selective, reversible, oral drugs with low nanomolar or better potency"
+     ]
+    },
+    {
+     "h": "Drugs compared"
+    },
+    {
+     "table": {
+      "label": "Drug",
+      "cols": [
+       "Chemistry",
+       "Origin",
+       "Handling by the body"
+      ],
+      "rows": [
+       {
+        "label": "Rivaroxaban",
+        "cells": [
+         "Oxazolidinone core, chlorothiophene P1, morpholinone P4",
+         "Found from an oxazolidinone screening lead {10}",
+         "High bioavailability (food needed for higher doses); CYP3A4/5 and CYP2J2 oxidation; about one third unchanged in urine; P-gp and BCRP substrate {11}"
+        ]
+       },
+       {
+        "label": "Apixaban",
+        "cells": [
+         "Bicyclic pyrazole lactam, methoxyphenyl P1, oxopiperidinyl phenyl P4",
+         "Evolved from earlier benzamidine-type leads {12}",
+         "About 50% bioavailability; CYP3A4 main metabolism; about one quarter renal; P-gp and BCRP substrate {13}"
+        ]
+       },
+       {
+        "label": "Edoxaban",
+        "cells": [
+         "Diamine core, chloropyridine P1, thiazolopyridine P4",
+         "Designed for balanced potency and selectivity",
+         "About 60% bioavailability; mostly unchanged, about half renal; active metabolite by carboxylesterase; P-gp substrate {14}"
+        ]
+       }
+      ],
+      "cite": [
+       10,
+       11,
+       12,
+       13,
+       14
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Chemistry exam rule: DOACs that are neutral (rivaroxaban, apixaban) are better absorbed than dabigatran (charged). The more renally cleared the drug (dabigatran, edoxaban), the more it depends on kidney function."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pk",
+   "title": "From structure to pharmacokinetics",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Predicting the route and handling from structure",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Look at the main binding group"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Strongly basic or charged group?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Poor oral absorption",
+        "items": [
+         "Prodrug (dabigatran etexilate)",
+         "or IV or SC (argatroban)"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Neutral or weak base, aromatic?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Oral xaban likely",
+        "items": [
+         "Rivaroxaban, apixaban, edoxaban",
+         "Check CYP3A4 and P-gp"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Large polyanion or peptide?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Parenteral only",
+        "items": [
+         "Heparins, fondaparinux",
+         "Bivalirudin"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Other chemotype",
+        "items": [
+         "Weak acid such as a coumarin",
+         "Check CYP and protein binding"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       7,
+       8,
+       9
+      ],
+      "caption": "A teaching aid; actual absorption also depends on formulation and transporters."
+     }
+    },
+    {
+     "h": "Summary table {1, 4, 8, 11, 13, 14}"
+    },
+    {
+     "table": {
+      "label": "Drug",
+      "cols": [
+       "Route",
+       "Elimination",
+       "Interaction or handling points"
+      ],
+      "rows": [
+       {
+        "label": "UFH",
+        "cells": [
+         "IV, SC",
+         "Reticuloendothelial uptake and kidney at high dose",
+         "Binds many plasma proteins; reversed by protamine"
+        ]
+       },
+       {
+        "label": "Enoxaparin",
+        "cells": [
+         "SC",
+         "Kidney",
+         "Accumulates in renal failure; partly reversed by protamine"
+        ]
+       },
+       {
+        "label": "Fondaparinux",
+        "cells": [
+         "SC",
+         "Kidney, unchanged",
+         "Long half-life; protamine does not reverse"
+        ]
+       },
+       {
+        "label": "Warfarin",
+        "cells": [
+         "Oral",
+         "CYP2C9 (S) and CYP1A2/3A4 (R)",
+         "Albumin binding; many drug interactions"
+        ]
+       },
+       {
+        "label": "Argatroban",
+        "cells": [
+         "IV",
+         "Liver",
+         "Dose reduction in hepatic impairment"
+        ]
+       },
+       {
+        "label": "Bivalirudin",
+        "cells": [
+         "IV",
+         "Proteolysis and kidney",
+         "Short half-life"
+        ]
+       },
+       {
+        "label": "Dabigatran",
+        "cells": [
+         "Oral prodrug",
+         "Kidney (about 80%)",
+         "P-gp; acidic microenvironment; capsule integrity"
+        ]
+       },
+       {
+        "label": "Rivaroxaban",
+        "cells": [
+         "Oral",
+         "Liver and kidney",
+         "Take 15 and 20 mg with food; CYP3A4 and P-gp"
+        ]
+       },
+       {
+        "label": "Apixaban",
+        "cells": [
+         "Oral",
+         "Liver, kidney about 27%",
+         "CYP3A4 and P-gp"
+        ]
+       },
+       {
+        "label": "Edoxaban",
+        "cells": [
+         "Oral",
+         "Kidney about 50%",
+         "P-gp; avoid at high creatinine clearance in AF"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       4,
+       8,
+       11,
+       13,
+       14
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "When verifying an anticoagulant order, ask two chemistry questions: which organ clears it, and which transporter or enzyme could change its level? That predicts most dose and interaction checks."
+     },
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "antidotes",
+   "title": "Antidotes designed from the chemistry",
+   "blocks": [
+    {
+     "table": {
+      "label": "Antidote",
+      "cols": [
+       "Chemistry",
+       "Works for"
+      ],
+      "rows": [
+       {
+        "label": "Protamine",
+        "cells": [
+         "Arginine-rich cationic peptide that binds anionic heparin by charge",
+         "UFH fully; LMWH partly (anti-IIa fully, anti-Xa partly); not fondaparinux"
+        ]
+       },
+       {
+        "label": "Vitamin K (phytonadione)",
+        "cells": [
+         "Replaces the missing cofactor; slow",
+         "Warfarin"
+        ]
+       },
+       {
+        "label": "Idarucizumab",
+        "cells": [
+         "Humanized antibody Fab fragment that binds dabigatran with about 350 times higher affinity than thrombin {15}",
+         "Dabigatran"
+        ]
+       },
+       {
+        "label": "Andexanet alfa",
+        "cells": [
+         "Recombinant modified factor Xa decoy: catalytic serine mutated and Gla domain removed, so it binds inhibitors but cannot form prothrombinase {16}",
+         "Rivaroxaban, apixaban; also LMWH or fondaparinux effects in studies"
+        ]
+       },
+       {
+        "label": "Prothrombin complex concentrate",
+        "cells": [
+         "Plasma-derived factors II, VII, IX, X (4-factor)",
+         "Replaces missing factors; used for warfarin and off-label for xabans"
+        ]
+       }
+      ],
+      "cite": [
+       15,
+       16,
+       17,
+       18
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Charge pairing (protamine) and shape-specific binding (idarucizumab) are the two main chemical strategies",
+      "A decoy protein (andexanet) keeps the inhibitor away from the real target",
+      "See [[anticoagulant reversal]] for doses and algorithms"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Major bleeding on any anticoagulant",
+      "Intracranial hemorrhage",
+      "New thrombocytopenia on heparin",
+      "Overdose of warfarin or rodenticide",
+      "Anticoagulation in a patient with unknown kidney function"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "Stop the anticoagulant and control the bleeding source",
+      "ABC, two large IV lines, crossmatch",
+      "Identify the drug, dose and time of the last dose",
+      "Send CBC, creatinine, INR, aPTT, anti-Xa or drug-specific assay if available",
+      "Escalate to hematology, ICU and the blood bank"
+     ]
+    },
+    {
+     "h": "Pick the reversal by chemistry"
+    },
+    {
+     "flow": {
+      "title": "Reversal choice for life-threatening bleeding",
+      "cols": 4,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Major bleeding, drug known"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Which agent?"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Heparin or LMWH",
+        "items": [
+         "Protamine, dose by amount and timing"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Dabigatran",
+        "items": [
+         "Idarucizumab 5 g IV"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Factor Xa inhibitor",
+        "items": [
+         "Andexanet alfa if available",
+         "or 4-factor PCC per protocol"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 4,
+        "k": "tx",
+        "t": "Warfarin",
+        "items": [
+         "Vitamin K and 4F-PCC",
+         "Per local protocol"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Heparin"
+       ],
+       [
+        "b",
+        "d",
+        "Dabigatran"
+       ],
+       [
+        "b",
+        "e",
+        "Xaban"
+       ],
+       [
+        "b",
+        "f",
+        "Warfarin"
+       ]
+      ],
+      "cite": [
+       15,
+       16,
+       17,
+       18
+      ],
+      "caption": "Doses and availability depend on the product label and local protocol; confirm with the hospital transfusion or hematology team."
+     }
+    },
+    {
+     "h": "Dose points that come from the label"
+    },
+    {
+     "ul": [
+      "**Idarucizumab:** 5 g IV as two consecutive 2.5 g doses {18}",
+      "**Protamine for UFH:** about 1 mg per 100 units of heparin given in the last few hours, with a maximum single dose of 50 mg; follow the product label",
+      "**Protamine for enoxaparin:** dose depends on the enoxaparin dose and time since the last dose; follow the product label",
+      "**Andexanet alfa:** low-dose or high-dose regimen according to drug, dose and time; check local availability and label {17}",
+      "**4-factor PCC and vitamin K:** per local protocol"
+     ]
+    },
+    {
+     "h": "Common 3 am pitfalls"
+    },
+    {
+     "ul": [
+      "Giving protamine for fondaparinux or dabigatran; it does not work",
+      "Using only vitamin K and expecting an immediate effect",
+      "Forgetting that fondaparinux and dabigatran accumulate in renal failure",
+      "Missing a rodenticide overdose that needs weeks of vitamin K",
+      "Not knowing whether the hospital stocks idarucizumab or andexanet"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Match the antidote to the chemistry: charge pairing for heparin (protamine), a Fab for dabigatran, a decoy for factor Xa inhibitors, cofactor replacement for warfarin. If you cannot name the drug, get the last dose time and a drug-specific level while you stop the bleeding."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient bleeding on enoxaparin 10 hours after the last dose needs reversal. Which statement is correct?",
+      "options": [
+       "Protamine reverses enoxaparin fully",
+       "Protamine reverses the anti-IIa effect and only part of the anti-Xa effect",
+       "Idarucizumab reverses enoxaparin",
+       "Vitamin K reverses enoxaparin"
+      ],
+      "a": 1,
+      "why": "Protamine binds the long chains that carry anti-IIa activity; the short chains that give most anti-Xa activity are only partly neutralized {1}.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence, next generation and controversies",
+   "blocks": [
+    {
+     "h": "Factor XI inhibitors {19, 20}"
+    },
+    {
+     "ul": [
+      "**Rationale:** people with factor XI deficiency have less thrombosis and mild bleeding, so inhibiting factor XI may separate clot prevention from bleeding",
+      "**Modalities:** small molecules (asundexian, milvexian), antibodies (abelacimab, osocimab) and antisense drugs",
+      "**OCEANIC-AF:** asundexian was stopped early because it was less effective than apixaban for stroke and systemic embolism in atrial fibrillation, although major bleeding was lower {20}",
+      "**Other trials:** several phase 3 programs are reporting or ongoing; check current results before advising"
+     ]
+    },
+    {
+     "evidence": {
+      "title": "Selected evidence statements",
+      "system": "GRADE",
+      "items": [
+       {
+        "rec": "Idarucizumab reversed dabigatran anticoagulation rapidly in emergency patients",
+        "strength": "Cohort study",
+        "certainty": "Moderate",
+        "cite": [
+         18
+        ]
+       },
+       {
+        "rec": "Andexanet alfa reduced anti-factor Xa activity in patients with major bleeding on factor Xa inhibitors",
+        "strength": "Cohort study",
+        "certainty": "Moderate",
+        "cite": [
+         17
+        ]
+       },
+       {
+        "rec": "Asundexian was inferior to apixaban for stroke and systemic embolism in atrial fibrillation",
+        "strength": "Randomized trial",
+        "certainty": "High",
+        "cite": [
+         20
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Surrogate versus clinical outcomes for reversal agents:** anti-Xa levels fall, but clinical benefit is still debated {17}",
+      "**Thrombotic risk after reversal:** reported in andexanet studies",
+      "**Dabigatran prodrug limits:** low bioavailability and dyspepsia; P-gp interactions",
+      "**Factor XI inhibitors:** efficacy depends on indication; not all trials succeed {20}",
+      "**Warfarin still used:** low cost, reversibility and use in mechanical valves"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Consultant view: chemistry predicts pharmacokinetics well, but the clinical answer needs trials. A neat binding mode does not guarantee better outcomes, as the factor XI experience shows."
+     },
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Heparin active sequence",
+        "Antithrombin-binding pentasaccharide, about one third of chains"
+       ],
+       [
+        "Thrombin inhibition by heparin",
+        "Needs about 18 or more saccharide units"
+       ],
+       [
+        "Fondaparinux",
+        "Synthetic pentasaccharide, 1,728 Da, anti-Xa only"
+       ],
+       [
+        "LMWH versus UFH",
+        "More anti-Xa than anti-IIa; smaller; kidney clearance"
+       ],
+       [
+        "Protamine",
+        "Cationic; full UFH, partial LMWH, none for fondaparinux"
+       ],
+       [
+        "Warfarin core",
+        "4-hydroxycoumarin, racemic, S more potent"
+       ],
+       [
+        "Warfarin target",
+        "VKORC1 (vitamin K epoxide reductase)"
+       ],
+       [
+        "S-warfarin metabolism",
+        "CYP2C9"
+       ],
+       [
+        "Dabigatran problem",
+        "Charged amidine and acid; prodrug etexilate"
+       ],
+       [
+        "Dabigatran bioavailability",
+        "About 6.5%"
+       ],
+       [
+        "Xaban design",
+        "Neutral or weak-base P1; aromatic P4 box"
+       ],
+       [
+        "Rivaroxaban origin",
+        "Oxazolidinone-based lead"
+       ],
+       [
+        "Idarucizumab",
+        "Fab binding dabigatran, about 350 times thrombin affinity"
+       ],
+       [
+        "Andexanet alfa",
+        "Catalytically dead factor Xa decoy"
+       ],
+       [
+        "OCEANIC-AF",
+        "Asundexian stopped early, less effective than apixaban"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       4,
+       5,
+       7,
+       8,
+       10,
+       15,
+       16,
+       20
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Heparins act through antithrombin; coumarins act on VKORC1; DTIs and xabans bind enzyme active sites",
+      "Only heparin chains of about 18 saccharides or more inhibit thrombin",
+      "Fondaparinux is a synthetic pentasaccharide with anti-Xa activity only",
+      "Protamine neutralizes UFH by charge; partial for LMWH; none for fondaparinux",
+      "Warfarin is a racemic 4-hydroxycoumarin; S isomer is more potent and CYP2C9 handles it",
+      "Warfarin is a weak acid with pKa near 5: mostly ionized in plasma, highly albumin bound",
+      "Dabigatran etexilate is a double prodrug of a charged zwitterion",
+      "Rivaroxaban and apixaban have neutral P1 groups that allow oral absorption",
+      "Edoxaban is about 50% renally cleared; apixaban about 27%",
+      "Bivalirudin is cleaved by thrombin itself, so its effect is short",
+      "Argatroban is an arginine derivative cleared by the liver",
+      "Idarucizumab is a Fab fragment; andexanet is a modified factor Xa decoy",
+      "Factor XI inhibitors aim to reduce bleeding; OCEANIC-AF failed against apixaban"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Hirsh J, Anand SS, Halperin JL, Fuster V. Guide to anticoagulant therapy: heparin. A statement for healthcare professionals from the American Heart Association. *Circulation*. 2001;103:2994-3018.",
+   "doi": "10.1161/01.CIR.103.24.2994",
+   "title": "Guide to anticoagulant therapy: heparin",
+   "source": "Circulation · 2001"
+  },
+  {
+   "text": "Petitou M, van Boeckel CAA. A synthetic antithrombin III binding pentasaccharide is now a drug! What comes next? *Angew Chem Int Ed*. 2004;43:3118-3133.",
+   "doi": "10.1002/anie.200300640",
+   "title": "Synthetic pentasaccharide",
+   "source": "Angew Chem Int Ed · 2004"
+  },
+  {
+   "text": "Greinacher A. Heparin-induced thrombocytopenia. *N Engl J Med*. 2015;373:252-261.",
+   "doi": "10.1056/NEJMcp1411910",
+   "title": "Heparin-induced thrombocytopenia",
+   "source": "N Engl J Med · 2015"
+  },
+  {
+   "text": "Ansell J, Hirsh J, Hylek E, et al. Pharmacology and management of the vitamin K antagonists: American College of Chest Physicians evidence-based clinical practice guidelines (8th edition). *Chest*. 2008;133(6 Suppl):160S-198S.",
+   "doi": "10.1378/chest.08-0670",
+   "title": "Vitamin K antagonists pharmacology",
+   "source": "Chest · 2008"
+  },
+  {
+   "text": "Oldenburg J, Bevans CG, Müller CR, Watzka M. Vitamin K epoxide reductase complex subunit 1 (VKORC1): the key protein of the vitamin K cycle. *Antioxid Redox Signal*. 2006;8:347-353.",
+   "doi": "10.1089/ars.2006.8.347",
+   "title": "VKORC1 and the vitamin K cycle",
+   "source": "Antioxid Redox Signal · 2006"
+  },
+  {
+   "text": "Liu S, Li S, Shen G, et al. Structural basis of antagonizing the vitamin K catalytic cycle for anticoagulation. *Science*. 2021;371:eabc5667.",
+   "doi": "10.1126/science.abc5667",
+   "title": "Structure of VKORC1 with anticoagulants",
+   "source": "Science · 2021"
+  },
+  {
+   "text": "Hauel NH, Nar H, Priepke H, et al. Structure-based design of novel potent nonpeptide thrombin inhibitors. *J Med Chem*. 2002;45:1757-1766.",
+   "doi": "10.1021/jm0109513",
+   "title": "Design of dabigatran-type thrombin inhibitors",
+   "source": "J Med Chem · 2002"
+  },
+  {
+   "text": "Stangier J. Clinical pharmacokinetics and pharmacodynamics of the oral direct thrombin inhibitor dabigatran etexilate. *Clin Pharmacokinet*. 2008;47:285-295.",
+   "doi": "10.2165/00003088-200847050-00001",
+   "title": "Dabigatran etexilate PK/PD",
+   "source": "Clin Pharmacokinet · 2008"
+  },
+  {
+   "text": "Nar H. The role of structural information in the discovery of direct thrombin and factor Xa inhibitors. *Trends Pharmacol Sci*. 2012;33:279-288.",
+   "doi": "10.1016/j.tips.2012.03.004",
+   "title": "Structure and DTI/FXa discovery",
+   "source": "Trends Pharmacol Sci · 2012"
+  },
+  {
+   "text": "Roehrig S, Straub A, Pohlmann J, et al. Discovery of the novel antithrombotic agent 5-chloro-N-({(5S)-2-oxo-3-[4-(3-oxomorpholin-4-yl)phenyl]-1,3-oxazolidin-5-yl}methyl)thiophene-2-carboxamide (BAY 59-7939): an oral, direct factor Xa inhibitor. *J Med Chem*. 2005;48:5900-5908.",
+   "doi": "10.1021/jm050101d",
+   "title": "Discovery of rivaroxaban",
+   "source": "J Med Chem · 2005"
+  },
+  {
+   "text": "Mueck W, Stampfuss J, Kubitza D, Becka M. Clinical pharmacokinetic and pharmacodynamic profile of rivaroxaban. *Clin Pharmacokinet*. 2014;53:1-16.",
+   "doi": "10.1007/s40262-013-0100-7",
+   "title": "Rivaroxaban PK/PD",
+   "source": "Clin Pharmacokinet · 2014"
+  },
+  {
+   "text": "Pinto DJP, Orwat MJ, Koch S, et al. Discovery of 1-(4-methoxyphenyl)-7-oxo-6-(4-(2-oxopiperidin-1-yl)phenyl)-4,5,6,7-tetrahydro-1H-pyrazolo[3,4-c]pyridine-3-carboxamide (apixaban, BMS-562247), a highly potent, selective, efficacious, and orally bioavailable inhibitor of blood coagulation factor Xa. *J Med Chem*. 2007;50:5339-5356.",
+   "doi": "10.1021/jm070245n",
+   "title": "Discovery of apixaban",
+   "source": "J Med Chem · 2007"
+  },
+  {
+   "text": "Byon W, Garonzik S, Boyd RA, Frost CE. Apixaban: a clinical pharmacokinetic and pharmacodynamic review. *Clin Pharmacokinet*. 2019;58:1265-1279.",
+   "doi": "10.1007/s40262-019-00775-z",
+   "title": "Apixaban PK/PD review",
+   "source": "Clin Pharmacokinet · 2019"
+  },
+  {
+   "text": "Parasrampuria DA, Truitt KE. Pharmacokinetics and pharmacodynamics of edoxaban, a non-vitamin K antagonist oral anticoagulant that inhibits clotting factor Xa. *Clin Pharmacokinet*. 2016;55:641-655.",
+   "doi": "10.1007/s40262-015-0342-7",
+   "title": "Edoxaban PK/PD",
+   "source": "Clin Pharmacokinet · 2016"
+  },
+  {
+   "text": "Schiele F, van Ryn J, Canada K, et al. A specific antidote for dabigatran: functional and structural characterization. *Blood*. 2013;121:3554-3562.",
+   "doi": "10.1182/blood-2012-11-468207",
+   "title": "Idarucizumab characterization",
+   "source": "Blood · 2013"
+  },
+  {
+   "text": "Lu G, DeGuzman FR, Hollenbach SJ, et al. A specific antidote for reversal of anticoagulation by direct and indirect inhibitors of coagulation factor Xa. *Nat Med*. 2013;19:446-451.",
+   "doi": "10.1038/nm.3102",
+   "title": "Andexanet alfa design",
+   "source": "Nat Med · 2013"
+  },
+  {
+   "text": "Connolly SJ, Crowther M, Eikelboom JW, et al. Full study report of andexanet alfa for bleeding associated with factor Xa inhibitors. *N Engl J Med*. 2019;380:1326-1335.",
+   "doi": "10.1056/NEJMoa1814051",
+   "title": "ANNEXA-4 full report",
+   "source": "N Engl J Med · 2019"
+  },
+  {
+   "text": "Pollack CV Jr, Reilly PA, Eikelboom J, et al. Idarucizumab for dabigatran reversal. *N Engl J Med*. 2015;373:511-520.",
+   "doi": "10.1056/NEJMoa1502000",
+   "title": "RE-VERSE AD interim",
+   "source": "N Engl J Med · 2015"
+  },
+  {
+   "text": "Weitz JI, Fredenburgh JC. Factors XI and XII as targets for new anticoagulants. *Front Med*. 2017;4:19.",
+   "doi": "10.3389/fmed.2017.00019",
+   "title": "Factor XI and XII as targets",
+   "source": "Front Med · 2017"
+  },
+  {
+   "text": "Piccini JP, Patel MR, Steffel J, et al. Asundexian versus apixaban in patients with atrial fibrillation. *N Engl J Med*. 2025;392:23-32.",
+   "doi": "10.1056/NEJMoa2407105",
+   "title": "OCEANIC-AF",
+   "source": "N Engl J Med · 2025"
+  }
+ ],
+ "glossary": {
+  "antithrombin": [
+   "Antithrombin",
+   "Plasma serpin that inactivates thrombin and factor Xa; activated about a thousandfold by heparin's pentasaccharide.",
+   "Hematology › Coagulation"
+  ],
+  "pentasaccharide": [
+   "Pentasaccharide",
+   "Five-sugar heparin sequence with a 3-O-sulfated glucosamine that binds antithrombin; fondaparinux is its synthetic form.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "serine protease": [
+   "Serine protease",
+   "Enzyme with an active-site serine; thrombin and factor Xa are trypsin-like members.",
+   "Biochemistry › Enzymes"
+  ],
+  "s1 pocket": [
+   "S1 pocket",
+   "Deep specificity pocket of trypsin-like proteases with Asp189 at the bottom that binds arginine or a mimic.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "p1 group": [
+   "P1 group",
+   "Part of an inhibitor that occupies the S1 pocket.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "exosite 1": [
+   "Exosite 1",
+   "Substrate-binding surface on thrombin away from the active site; used by hirudin and bivalirudin.",
+   "Hematology › Coagulation"
+  ],
+  "vkorc1": [
+   "VKORC1",
+   "Vitamin K epoxide reductase complex subunit 1; the target of warfarin.",
+   "Hematology › Coagulation"
+  ],
+  "gamma-carboxylation": [
+   "Gamma-carboxylation",
+   "Vitamin K-dependent addition of a carboxyl group to glutamate residues, needed for factor binding to calcium and phospholipid.",
+   "Biochemistry › Vitamins"
+  ],
+  "4-hydroxycoumarin": [
+   "4-hydroxycoumarin",
+   "Core scaffold of warfarin and related anticoagulants; weakly acidic.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "benzamidine": [
+   "Benzamidine",
+   "Strongly basic S1-binding group that binds Asp189 but is poorly absorbed orally.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "dabigatran etexilate": [
+   "Dabigatran etexilate",
+   "Double prodrug of dabigatran: amidine masked as a carbamate and the acid as an ethyl ester.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "factor xi": [
+   "Factor XI",
+   "Clotting factor in the amplification loop; target of asundexian, milvexian and abelacimab.",
+   "Hematology › Coagulation"
+  ],
+  "protamine": [
+   "Protamine",
+   "Arginine-rich cationic peptide that neutralizes heparin by charge.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ],
+  "idarucizumab": [
+   "Idarucizumab",
+   "Humanized antibody fragment that binds and neutralizes dabigatran.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ],
+  "andexanet alfa": [
+   "Andexanet alfa",
+   "Recombinant catalytically inactive factor Xa decoy that binds factor Xa inhibitors.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ],
+  "direct thrombin inhibitors and fondaparinux": [
+   "Direct thrombin inhibitors and fondaparinux",
+   "Companion pharmacy page on dosing and monitoring.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ],
+  "warfarin clinical pharmacology and inr management": [
+   "Warfarin clinical pharmacology and INR management",
+   "Companion pharmacy page on warfarin dosing and INR.",
+   "Pharmacy › Drug monographs and clinical pharmacology"
+  ],
+  "cyp2c9 and vkorc1 pharmacogenomics warfarin and nsaid dosing": [
+   "CYP2C9 and VKORC1 pharmacogenomics",
+   "Companion page on genetic effects on warfarin dose.",
+   "Pharmacy › Pharmacogenomics"
+  ],
+  "warfarin drug and food interactions": [
+   "Warfarin drug and food interactions",
+   "Companion page on interactions that change the INR.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ],
+  "anticoagulant reversal": [
+   "Anticoagulant reversal",
+   "Companion page on reversing anticoagulants in bleeding and urgent surgery.",
+   "Hematology › Coagulation"
+  ],
+  "prodrugs": [
+   "Prodrugs",
+   "Companion page on inactive precursors designed to improve absorption or delivery.",
+   "Pharmacy › Medicinal chemistry"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

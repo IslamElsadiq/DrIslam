@@ -1,0 +1,1667 @@
+{
+ "title": "Inventory management and purchasing",
+ "category": [
+  "Pharmacy",
+  "Pharmacy practice and management"
+ ],
+ "aliases": [
+  "pharmacy inventory",
+  "drug purchasing",
+  "par levels",
+  "ABC analysis",
+  "VEN analysis",
+  "EOQ",
+  "GPO",
+  "stock control",
+  "reorder point"
+ ],
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Pharmacy inventory management is the work of having the right drug, in the right amount, in the right place and in date, at the lowest total cost that is still safe. Purchasing is the buying half of that job: choosing sources, contracts and order quantities. Both sit under the [[formulary system|formulary]] and the [[Drug Supply Chain Security Act|dscsa]]. {1, 10, 12}"
+    },
+    {
+     "p": "Money is tied up in stock, and stock can expire, be stolen, warm up or run out. Too much stock means waste and carrying cost. Too little means missed doses and emergency buys. The tools are par levels, reorder points, safety stock, ABC and VEN analysis, and turnover metrics. {2, 3, 9}"
+    },
+    {
+     "p": "Buying has rules. Purchase only from licensed, authorized trading partners. Keep tracing records. Use contracts (group purchasing, prime vendor, 340B where eligible) with care. Order controlled substances by the proper federal route. Handle recalls and returns the same day they arrive. {10, 11}"
+    },
+    {
+     "p": "Shortages now shape daily purchasing. A good system detects a shortage early, finds a safe alternative, allocates fairly and tells prescribers. Automation (cabinets, carousels, robots, barcodes) helps only if the data in it are right. {1, 4, 5, 6}"
+    },
+    {
+     "mindmap": {
+      "root": "Inventory management and purchasing",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Par, reorder point, safety stock",
+         "Turnover and days on hand"
+        ]
+       },
+       {
+        "t": "Purchasing",
+        "s": "purchasing",
+        "c": [
+         "Wholesaler, GPO, prime vendor",
+         "Authorized sources only"
+        ]
+       },
+       {
+        "t": "Replenishment",
+        "s": "methods",
+        "c": [
+         "Min-max and par levels",
+         "EOQ and just-in-time"
+        ]
+       },
+       {
+        "t": "Classification",
+        "s": "classification",
+        "c": [
+         "ABC by spend",
+         "VEN by clinical need"
+        ]
+       },
+       {
+        "t": "Metrics",
+        "s": "metrics",
+        "c": [
+         "Turnover, days on hand",
+         "Fill rate, stockouts"
+        ]
+       },
+       {
+        "t": "Storage",
+        "s": "storage",
+        "c": [
+         "FEFO rotation",
+         "Cold chain and LASA"
+        ]
+       },
+       {
+        "t": "Special stock",
+        "s": "special",
+        "c": [
+         "Controlled substances",
+         "Recalls, returns, expiry"
+        ]
+       },
+       {
+        "t": "Shortages",
+        "s": "shortages",
+        "c": [
+         "Detect, assess, act",
+         "Fair allocation"
+        ]
+       },
+       {
+        "t": "Urgent and on-call",
+        "s": "oncall",
+        "c": [
+         "Night stockout",
+         "Fridge alarm"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and goals",
+   "blocks": [
+    {
+     "h": "Core terms"
+    },
+    {
+     "ul": [
+      "**Inventory:** all drug products and supplies held for use",
+      "**Par level:** target quantity to hold in a location",
+      [
+       "Used for cabinets, carts and satellite pharmacies",
+       "Restocked to par on a set schedule"
+      ],
+      "**Reorder point (ROP):** stock level that triggers a new order",
+      "**Safety stock:** buffer held for demand or lead-time surprises",
+      "**Lead time:** days from placing an order to having it on the shelf",
+      "**Min-max system:** order up to max when stock falls to min",
+      "**Perpetual inventory:** running count updated at every receipt and use",
+      "**Periodic inventory:** physical count at set intervals",
+      "**Stockout:** an item is needed and not available",
+      "**Carrying cost:** cost of holding stock",
+      [
+       "Capital tied up",
+       "Storage space and handling",
+       "Expiry, theft and loss"
+      ],
+      "**Ordering cost:** fixed cost of placing and receiving one order",
+      "**FEFO:** first expired, first out (use the shortest dating first)"
+     ]
+    },
+    {
+     "h": "Goals of inventory control"
+    },
+    {
+     "ul": [
+      "Never miss a needed dose because stock is out",
+      "Keep total cost low (purchase price, carrying cost, waste)",
+      "Keep every product within its date and storage limits",
+      "Keep an auditable trail for controlled substances and tracing data",
+      "Protect patients from counterfeit, recalled or mishandled product"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Stock has a price twice: once to buy it and again every day it sits. Good inventory control balances ==carrying cost== against ==stockout risk==."
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "purchasing",
+   "title": "Purchasing and sources",
+   "blocks": [
+    {
+     "h": "Who sells to a pharmacy {10, 11}"
+    },
+    {
+     "table": {
+      "title": "Source",
+      "label": "Source",
+      "cols": [
+       "What it is",
+       "Typical use",
+       "Watch for"
+      ],
+      "rows": [
+       {
+        "label": "Full-line wholesaler",
+        "cells": [
+         "Large distributor holding most products",
+         "Daily orders, next-day delivery",
+         "Must be licensed and DSCSA authorized"
+        ]
+       },
+       {
+        "label": "Prime vendor agreement",
+        "cells": [
+         "Contract with one wholesaler for most purchases",
+         "Lower mark-up for volume commitment",
+         "Contract compliance targets, shortage allocation"
+        ]
+       },
+       {
+        "label": "Direct from manufacturer",
+        "cells": [
+         "Order straight from the company",
+         "Some specialty, high-cost or limited-distribution drugs",
+         "Minimum order sizes, account set-up"
+        ]
+       },
+       {
+        "label": "Group purchasing organization (GPO)",
+        "cells": [
+         "Pools many buyers to win contract prices",
+         "Contract pricing on generics and brands",
+         "Tier or compliance rules; price is not always lowest on every item"
+        ]
+       },
+       {
+        "label": "340B program",
+        "cells": [
+         "Federal program giving discounted outpatient drugs to eligible covered entities",
+         "Eligible hospitals and clinics only",
+         "Strict rules on eligibility, diversion and duplicate discounts"
+        ]
+       },
+       {
+        "label": "Outsourcing facility (503B) or compounder",
+        "cells": [
+         "Registered facility making compounded sterile products",
+         "Ready-to-use syringes and bags, shortage workarounds",
+         "Verify FDA registration and quality; label and beyond-use dating"
+        ]
+       },
+       {
+        "label": "Secondary or gray-market source",
+        "cells": [
+         "Reseller outside the normal chain",
+         "Tempting during shortages",
+         "High risk of counterfeit and bad storage; verify authorization and records first"
+        ]
+       }
+      ],
+      "cite": [
+       10,
+       11
+      ]
+     }
+    },
+    {
+     "h": "Rules that apply to every purchase"
+    },
+    {
+     "ul": [
+      "Buy only from trading partners licensed and authorized under the [[DSCSA|dscsa]]",
+      "Receive and keep transaction information, history and statement with each purchase",
+      [
+       "Keep records for six years under DSCSA"
+      ],
+      "Quarantine any product that looks suspect and follow the suspect-product steps",
+      "Check the invoice, lot, expiry and temperature log at receiving",
+      "Order controlled substances only through the correct DEA route (see Special stock)",
+      "Follow state board licensure rules for wholesalers and nonresident sources"
+     ]
+    },
+    {
+     "h": "Purchasing strategy"
+    },
+    {
+     "ul": [
+      "Match purchases to the formulary; off-formulary buys need a documented reason",
+      "Use contract items first and track contract compliance",
+      "Compare price per unit of use, not per package",
+      "Consider package size against use rate to avoid waste (a 100-count bottle for a 10-per-month drug)",
+      "Review biosimilar and generic availability regularly",
+      "Negotiate with data: volume, trends and compliance rates"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Cheapest per package is not cheapest per dose. Compare ==cost per unit of use== and include the waste from partly used vials and expired stock."
+     },
+     "lv": [
+      "ck",
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Prime vendor and GPO contracts lower acquisition price but do not remove the pharmacy's duty to verify supplier authorization and keep DSCSA records. {10}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "Replenishment methods",
+   "blocks": [
+    {
+     "h": "Choosing how much and when"
+    },
+    {
+     "ul": [
+      "**Par-level restock:** staff or technicians refill a location to par on a schedule",
+      [
+       "Common for floor stock and automated cabinets",
+       "Needs periodic par review against real use"
+      ],
+      "**Min-max (reorder point):** order when stock reaches the minimum, up to the maximum",
+      [
+       "Works for items with steady use",
+       "Needs accurate use data and lead times"
+      ],
+      "**Economic order quantity (EOQ):** quantity that minimizes ordering plus carrying cost",
+      "**Just-in-time (JIT):** small, frequent deliveries to cut stock",
+      [
+       "Low carrying cost",
+       "Fragile during shortages and delivery delays"
+      ],
+      "**Consignment or vendor-managed stock:** supplier holds stock on site until used",
+      "**Periodic review:** review every item on a fixed cycle and order to a target level"
+     ]
+    },
+    {
+     "h": "Formulas"
+    },
+    {
+     "ul": [
+      "**Reorder point** = (average daily use × lead time in days) + safety stock",
+      "**Simple safety stock** = (maximum daily use × maximum lead time) − (average daily use × average lead time)",
+      "**EOQ** = square root of (2 × annual demand × cost per order ÷ annual carrying cost per unit)",
+      "**Order quantity (min-max)** = maximum level − current stock on hand and on order"
+     ]
+    },
+    {
+     "h": "Worked examples"
+    },
+    {
+     "table": {
+      "title": "Example",
+      "label": "Example",
+      "cols": [
+       "Inputs",
+       "Calculation",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Reorder point",
+        "cells": [
+         "Average use 40 units a day; lead time 3 days; safety stock 30",
+         "(40 × 3) + 30",
+         "Reorder at 150 units"
+        ]
+       },
+       {
+        "label": "Safety stock",
+        "cells": [
+         "Average use 40 a day, maximum 60; average lead time 3 days, maximum 5",
+         "(60 × 5) − (40 × 3)",
+         "Safety stock 180 units"
+        ]
+       },
+       {
+        "label": "EOQ",
+        "cells": [
+         "Annual demand 2400 vials; order cost 30 dollars; carrying cost 3 dollars per vial per year",
+         "sqrt(2 × 2400 × 30 ÷ 3) = sqrt(48 000)",
+         "About 219 vials per order"
+        ]
+       },
+       {
+        "label": "Order up to max",
+        "cells": [
+         "Max 200; on hand 60; on order 40",
+         "200 − (60 + 40)",
+         "Order 100 units"
+        ]
+       }
+      ],
+      "cite": [
+       3,
+       9
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "EOQ assumes steady demand and no shortages. Real hospital demand is lumpy, so EOQ is a ==starting point==, not an order."
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    },
+    {
+     "h": "Matching the method to the item"
+    },
+    {
+     "ul": [
+      "Fast-moving, low-cost items: simple par or min-max with larger safety stock",
+      "Expensive or short-dated items (biologics, chemotherapy): order close to need",
+      "Emergency drugs (antidotes, code drugs): fixed stock regardless of use; replace after use or expiry",
+      "Items with single supplier: raise safety stock and watch for shortage signals"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "classification",
+   "title": "ABC and VEN analysis",
+   "blocks": [
+    {
+     "h": "ABC analysis by annual spend {9}"
+    },
+    {
+     "ul": [
+      "Rank all items by annual spend (price × annual quantity)",
+      "Add up the percentage of total spend from the top down",
+      "**A items:** few items, most of the spend",
+      [
+       "Typical split: top 10–20% of items give 70–80% of spend",
+       "Count often, order close to need, negotiate hardest"
+      ],
+      "**B items:** middle group, moderate spend",
+      "**C items:** many items, small spend",
+      [
+       "Typical split: about half the items give under 10% of spend",
+       "Simple rules, larger buffers, less counting"
+      ]
+     ]
+    },
+    {
+     "h": "VEN analysis by clinical need {9}"
+    },
+    {
+     "ul": [
+      "**Vital:** life-saving or withdrawal causes serious harm",
+      [
+       "Examples: epinephrine, insulin, antidotes"
+      ],
+      "**Essential:** treats serious illness but short delay is tolerable",
+      "**Desirable:** minor illness or alternatives are easy"
+     ]
+    },
+    {
+     "h": "Combining the two"
+    },
+    {
+     "table": {
+      "title": "ABC x VEN",
+      "label": "ABC x VEN",
+      "cols": [
+       "Vital",
+       "Essential",
+       "Desirable"
+      ],
+      "rows": [
+       {
+        "label": "A (high spend)",
+        "cells": [
+         "Tight control, never stock out",
+         "Tight control, frequent review",
+         "Order only when needed"
+        ]
+       },
+       {
+        "label": "B (medium spend)",
+        "cells": [
+         "Keep buffer stock",
+         "Standard min-max",
+         "Standard min-max"
+        ]
+       },
+       {
+        "label": "C (low spend)",
+        "cells": [
+         "Large buffer stock",
+         "Simple par",
+         "Simple par; consider removing"
+        ]
+       }
+      ],
+      "cite": [
+       9
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "ABC ranks by ==money==. VEN ranks by ==clinical importance==. A cheap vital drug (C and V) still needs a big buffer even though it barely moves the budget. {9}"
+     },
+     "lv": [
+      "board",
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**FSN analysis:** fast, slow and non-moving items by turnover",
+      [
+       "Non-moving items are candidates for return, transfer or removal"
+      ],
+      "Review the formulary to remove unused duplicates"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metrics",
+   "title": "Metrics and worked calculations",
+   "blocks": [
+    {
+     "h": "Key performance measures"
+    },
+    {
+     "ul": [
+      "**Inventory turnover** = annual drug purchases at cost ÷ average inventory value at cost",
+      "**Days on hand** = 365 ÷ turnover (or inventory value ÷ daily purchases)",
+      "**Fill rate** = lines or units supplied on first request ÷ lines or units requested",
+      "**Stockout rate** = items out of stock ÷ items on the formulary list reviewed",
+      "**Expired or wasted stock** = value written off ÷ total purchases",
+      "**Contract compliance** = spend on contract items ÷ total eligible spend",
+      "**Count accuracy** = items whose count matched the system ÷ items counted"
+     ]
+    },
+    {
+     "h": "Worked example"
+    },
+    {
+     "table": {
+      "title": "Step",
+      "label": "Step",
+      "cols": [
+       "Data",
+       "Calculation",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Turnover",
+        "cells": [
+         "Annual purchases 12 000 000; average inventory 1 000 000",
+         "12 000 000 ÷ 1 000 000",
+         "12 turns a year"
+        ]
+       },
+       {
+        "label": "Days on hand",
+        "cells": [
+         "12 turns",
+         "365 ÷ 12",
+         "About 30 days of stock"
+        ]
+       },
+       {
+        "label": "Waste rate",
+        "cells": [
+         "Write-offs 60 000; purchases 12 000 000",
+         "60 000 ÷ 12 000 000",
+         "0.5 percent"
+        ]
+       }
+      ],
+      "cite": [
+       3
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Turnover too low: excess stock, expiry risk, cash tied up",
+      "Turnover too high: thin buffer, stockout risk, many emergency orders",
+      "Benchmark against your own trend and similar hospitals, not a single national target"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A great turnover number can hide frequent stockouts. Read ==turnover together with fill rate and stockout events==."
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Reorder decision for one item",
+      "cite": [
+       3,
+       9
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Stock check or alert"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "At or below reorder point?",
+        "items": [
+         "Include on-order stock"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "No action"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Item available from contract source?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 1,
+        "k": "warn",
+        "t": "Shortage pathway",
+        "items": [
+         "Find alternative",
+         "Tell prescribers"
+        ],
+        "s": "shortages"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Order up to maximum",
+        "items": [
+         "Max − (on hand + on order)",
+         "Confirm authorized source"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Receive and verify",
+        "items": [
+         "Lot, expiry, temperature",
+         "Tracing records"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Shelve by FEFO"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "d",
+        "g",
+        "Yes"
+       ],
+       [
+        "g",
+        "h"
+       ],
+       [
+        "h",
+        "i"
+       ]
+      ],
+      "caption": "Order quantity brings stock up to the maximum, counting what is already on order."
+     }
+    }
+   ]
+  },
+  {
+   "id": "storage",
+   "title": "Storage, handling and receiving",
+   "blocks": [
+    {
+     "h": "Receiving"
+    },
+    {
+     "ul": [
+      "Check the order against the invoice and the purchase order",
+      "Inspect packaging for damage, tampering and wrong products",
+      "Check temperature indicators on refrigerated and frozen shipments",
+      [
+       "Refrigerate or freeze at once; quarantine if out of range"
+      ],
+      "Check lot and expiry; reject short-dated stock unless agreed",
+      "Capture tracing information and file it for six years",
+      "Receive controlled substances with two people, count and record"
+     ]
+    },
+    {
+     "h": "Storage conditions {12}"
+    },
+    {
+     "table": {
+      "title": "Condition",
+      "label": "Condition",
+      "cols": [
+       "Range",
+       "Notes"
+      ],
+      "rows": [
+       {
+        "label": "Controlled room temperature",
+        "cells": [
+         "20 to 25 °C",
+         "Brief excursions 15 to 30 °C are allowed under USP rules"
+        ]
+       },
+       {
+        "label": "Refrigerator",
+        "cells": [
+         "2 to 8 °C",
+         "Never in the door; no food or drink; use calibrated thermometers"
+        ]
+       },
+       {
+        "label": "Freezer",
+        "cells": [
+         "−25 to −10 °C",
+         "Some products need ultra-cold storage; follow the label"
+        ]
+       },
+       {
+        "label": "Light-protected",
+        "cells": [
+         "Keep in the original carton",
+         "Applies to many injectables"
+        ]
+       },
+       {
+        "label": "Flammables and hazardous drugs",
+        "cells": [
+         "Approved cabinets and separate storage",
+         "Follow USP 800 for hazardous drugs"
+        ]
+       }
+      ],
+      "cite": [
+       12
+      ]
+     }
+    },
+    {
+     "h": "Storage practice"
+    },
+    {
+     "ul": [
+      "Rotate stock by FEFO",
+      "Separate look-alike sound-alike products and use tall-man lettering",
+      "Segregate and label high-alert medications",
+      "Keep concentrated electrolytes out of patient care areas",
+      "Keep refrigerators on continuous monitoring with alarms",
+      "Check expiry dates monthly and pull short-dated items before the date",
+      "Control access: locked, logged and audited areas",
+      "Keep products off the floor and away from heat, damp and direct sun"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "After a power or fridge alarm, ==do not discard or use the stock yet==. Record the temperature, quarantine, and check the manufacturer stability data first."
+     },
+     "lv": [
+      "oncall",
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Controlled substances, recalls, returns and expiry",
+   "blocks": [
+    {
+     "h": "Controlled substances (US federal base) {8}"
+    },
+    {
+     "ul": [
+      "**Schedule II ordering:** DEA Form 222 or the electronic CSOS system",
+      [
+       "Orders are signed by a registrant or someone with power of attorney",
+       "Keep the Form 222 or electronic order record with the invoice"
+      ],
+      "**Schedules III to V ordering:** invoices kept and filed separately from other records",
+      "**Inventory:** complete inventory at least every two years, plus on opening a new registration",
+      [
+       "Schedule II: exact count",
+       "Schedules III to V: estimates may be allowed, except large opened containers need an exact count"
+      ],
+      "**Records:** keep for two years; state rules may require longer",
+      "**Theft or significant loss:** notify the DEA Field Division in writing within one business day, then file DEA Form 106",
+      "Reconcile automated cabinet counts and investigate every discrepancy",
+      "Rules vary by jurisdiction; Saudi (SFDA) and UK (MHRA, GPhC) systems have their own ordering and register rules"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Controlled-substance ordering rules separate Schedule II (Form 222 or CSOS) from III–V (invoice). Two-year inventory is the federal base; state law may be stricter. {8}"
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Recalls"
+    },
+    {
+     "table": {
+      "title": "Class",
+      "label": "Class",
+      "cols": [
+       "Meaning",
+       "Typical action"
+      ],
+      "rows": [
+       {
+        "label": "Class I",
+        "cells": [
+         "Reasonable chance of serious harm or death",
+         "Act at once, check all locations, quarantine, notify prescribers if given"
+        ]
+       },
+       {
+        "label": "Class II",
+        "cells": [
+         "May cause temporary or reversible harm; serious harm is unlikely",
+         "Quarantine and return; assess exposed patients"
+        ]
+       },
+       {
+        "label": "Class III",
+        "cells": [
+         "Unlikely to cause harm",
+         "Quarantine and return per instructions"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Check recall notices daily from FDA, manufacturer and wholesaler",
+      "Match lot numbers across every location, including cabinets and kits",
+      "Document what was found, removed and returned",
+      "Tell prescribers if doses from the lot were given"
+     ]
+    },
+    {
+     "h": "Expired and returned stock"
+    },
+    {
+     "ul": [
+      "Pull expired items to a marked quarantine area",
+      "Return credit-eligible products through the wholesaler or a reverse distributor",
+      "Destroy controlled substances only by an approved method with witnesses and records",
+      "Hazardous waste follows environmental rules (RCRA and state law)",
+      "Never return or reuse a product that left the pharmacy's control without a policy that allows it"
+     ]
+    },
+    {
+     "h": "340B in one view {11}"
+    },
+    {
+     "ul": [
+      "Covered entities buy outpatient drugs at ceiling prices set by law",
+      "Keep 340B stock separate or tracked (physical or virtual inventory) per entity policy",
+      "Avoid diversion to ineligible patients and duplicate discounts with Medicaid",
+      "Audits are expected; documentation is the defense"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Recall or suspect product found in stock",
+      "cite": [
+       8,
+       10
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Recall notice or suspect item"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Check lots in all locations",
+        "items": [
+         "Cabinets, carts, kits"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Affected lot on hand?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "ok",
+        "t": "Document: none found"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Quarantine and label",
+        "items": [
+         "Do not dispense"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Any doses already dispensed?"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "warn",
+        "t": "Notify prescribers",
+        "items": [
+         "Class I: act at once",
+         "Follow policy"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "tx",
+        "t": "Return, destroy or report",
+        "items": [
+         "Record counts",
+         "Notify FDA if illegitimate"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "e",
+        "Yes"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "shortages",
+   "title": "Drug shortages",
+   "blocks": [
+    {
+     "h": "Why shortages matter {2, 3}"
+    },
+    {
+     "ul": [
+      "Cause delays, dose changes and use of less familiar alternatives",
+      "Raise medication-error risk and cost",
+      "Hit generic injectables and sterile products hardest",
+      "Often caused by manufacturing quality problems, few suppliers and low prices"
+     ]
+    },
+    {
+     "h": "A practical response plan {1, 4}"
+    },
+    {
+     "ul": [
+      "**Detect:** wholesaler alerts, FDA and ASHP shortage lists, supplier calls",
+      "**Assess:** days on hand, usage, clinical importance (use VEN)",
+      "**Find supply:** other wholesalers, direct, 503B outsourcing, authorized transfer",
+      "**Choose alternatives:** therapeutic interchange through the P&T committee",
+      "**Conserve:** restrict to key indications, dose rounding, smaller containers",
+      "**Allocate fairly:** use a transparent ethics-informed framework",
+      "**Communicate:** tell prescribers, nursing and informatics; update order sets and cabinets",
+      "**Document:** keep a running log and review when supply returns"
+     ]
+    },
+    {
+     "ul": [
+      "Do not stockpile; hoarding worsens the shortage",
+      "Buy only from authorized sources; gray-market offers during shortages carry high risk",
+      "Hospital-to-hospital transfers for emergency need are treated specially under DSCSA; follow policy"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Responding to a shortage",
+      "cite": [
+       1,
+       4
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Shortage alert"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Vital or high-risk drug?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Escalate now",
+        "items": [
+         "Pharmacy leader and P&T chair",
+         "Pause stockpiling"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Days on hand and use rate"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Authorized source found?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Buy from source",
+        "items": [
+         "Verify authorization",
+         "Keep tracing records"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Conserve and interchange",
+        "items": [
+         "P&T-approved alternative",
+         "Restrict indications"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Communicate and document",
+        "items": [
+         "Prescribers, nursing, informatics"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ],
+      "caption": "When supply cannot be found, conserve and use an approved alternative."
+     }
+    }
+   ]
+  },
+  {
+   "id": "automation",
+   "title": "Automation and technology",
+   "blocks": [
+    {
+     "ul": [
+      "**Automated dispensing cabinets (ADCs):** point-of-care storage with logged access {5, 6, 13}",
+      [
+       "Set par and min-max in the cabinet; review often",
+       "Override lists need limits and review",
+       "Stock refill reports reduce stockouts"
+      ],
+      "**Carousels and robots:** speed picking and reduce stock errors",
+      "**Barcode and scanning:** check NDC at receipt, restock and administration",
+      "**RFID:** tracks kits and trays, flags expiry and recalls",
+      "**Inventory software:** links purchasing, receiving, on-hand and use data",
+      "**Analytics:** forecast demand, flag slow stock, watch controlled-substance variances {7, 8}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Automation moves errors faster if the setup is wrong. Verify ==bar code to product to cabinet pocket== at every restock, and audit overrides."
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "Wrong drug in a pocket is a leading restock error",
+      "Look-alike strengths in adjacent pockets increase risk",
+      "Keep high-alert items in lidded pockets with warnings"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oncall",
+   "title": "Urgent stock problems and on-call",
+   "blocks": [
+    {
+     "h": "At night or on weekends"
+    },
+    {
+     "ul": [
+      "**Item out of stock:** check the cabinet, satellite, crash carts and other units first",
+      "Call the wholesaler emergency line for urgent delivery",
+      "Use an approved therapeutic alternative with prescriber agreement",
+      "Borrow from a nearby licensed pharmacy only under policy; document and send tracing data",
+      "**Fridge or freezer alarm:** read the log, move stock to a working unit, quarantine, check stability data",
+      "**Cabinet count discrepancy (controlled):** resolve per policy and escalate if unresolved",
+      "**Recall at night:** quarantine the lot and tell the manager at once for Class I",
+      "**Possible theft or loss:** secure the area and call the manager and security"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am the stock problem is a patient problem. Tell the prescriber the plan (alternative, delay, route) before you leave the call, and write it down."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls and controversies",
+   "blocks": [
+    {
+     "ul": [
+      "Chasing the lowest unit price and buying from unauthorized sources",
+      "Using par levels that were set years ago and never reviewed",
+      "Ignoring package size, so partly used vials are wasted",
+      "Counting only on-hand stock and forgetting what is on order",
+      "Stockpiling during a shortage",
+      "Treating ABC as the only lens and neglecting VEN (cheap vital items)",
+      "Letting ADC overrides and discrepancies go unreviewed",
+      "GPO and 340B debates: savings versus market effects and how benefits are used {11}",
+      "JIT inventory: lean in good times, brittle in shortages {2, 3}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Formula for reorder point",
+        "(Average daily use × lead time) + safety stock"
+       ],
+       [
+        "EOQ formula",
+        "sqrt(2DS ÷ H): D annual demand, S order cost, H carrying cost per unit per year"
+       ],
+       [
+        "Turnover formula",
+        "Annual purchases at cost ÷ average inventory at cost; days on hand = 365 ÷ turnover"
+       ],
+       [
+        "ABC analysis ranks by",
+        "Annual spend (A highest, C lowest)"
+       ],
+       [
+        "VEN analysis ranks by",
+        "Clinical need: vital, essential, desirable"
+       ],
+       [
+        "Cheap vital drug (C and V)",
+        "Hold a large buffer despite low spend"
+       ],
+       [
+        "FEFO means",
+        "First expired, first out"
+       ],
+       [
+        "Refrigerator range",
+        "2 to 8 °C"
+       ],
+       [
+        "Controlled room temperature",
+        "20 to 25 °C (brief 15 to 30 °C allowed)"
+       ],
+       [
+        "Schedule II order route",
+        "DEA Form 222 or CSOS"
+       ],
+       [
+        "Controlled-substance inventory interval",
+        "At least every two years (federal base)"
+       ],
+       [
+        "Theft or significant loss of controlled substance",
+        "Written notice to DEA Field Division within one business day; DEA Form 106"
+       ],
+       [
+        "Class I recall",
+        "Reasonable chance of serious harm or death; act at once"
+       ],
+       [
+        "Buying from an unauthorized gray-market seller",
+        "Avoid; DSCSA authorized trading partners only"
+       ],
+       [
+        "Stock expired in fridge after power loss",
+        "Quarantine and check stability data before using or discarding"
+       ],
+       [
+        "Shortage response",
+        "Assess, source, interchange, conserve, allocate fairly, communicate"
+       ]
+      ],
+      "cite": [
+       1,
+       10,
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "==Reorder point== = average daily use × lead time + safety stock; know the arithmetic",
+      "==EOQ== balances ordering cost against carrying cost; it assumes steady demand",
+      "==ABC== uses spend; ==VEN== uses clinical need; combine them for control rules",
+      "High turnover is not always good; read it with fill rate and stockouts",
+      "Class I recall: serious harm or death; act immediately",
+      "C-II ordering: Form 222 or CSOS; C-III to V: invoice records",
+      "DSCSA: buy from authorized partners; keep tracing records for six years {10}",
+      "340B: eligible covered entities only; avoid diversion and duplicate discounts {11}",
+      "Shortage plan: do not stockpile; use approved alternatives and fair allocation {1, 4}",
+      "ADC risks: wrong-drug restock, overrides and unresolved discrepancies {5, 7}"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A hospital pharmacy uses an average of 25 vials of an injectable per day. Delivery from the wholesaler takes 4 days. The pharmacy wants a safety stock of 40 vials. At what stock level should it reorder?",
+      "options": [
+       "100 vials",
+       "120 vials",
+       "140 vials",
+       "165 vials",
+       "200 vials"
+      ],
+      "a": 2,
+      "why": "Reorder point = (average daily use × lead time) + safety stock = (25 × 4) + 40 = 140 vials. 100 vials ignores safety stock; 165 would add the safety stock to 25 × 5.",
+      "cite": [
+       3,
+       9
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A pharmacy ranks all items by annual spend and finds that 12 percent of items account for 75 percent of spending. How should these items be managed?",
+      "options": [
+       "As C items with minimal checks",
+       "As A items with close control and frequent review",
+       "As desirable items in a VEN review",
+       "As non-moving items for return",
+       "As items needing no safety stock rule"
+      ],
+      "a": 1,
+      "why": "The small group with most of the spending is the A group in ABC analysis. They deserve close control, frequent counts and strong contract negotiation. VEN classifies clinical need, not spend. {9}",
+      "cite": [
+       9
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A pharmacist needs to order a Schedule II opioid for the vault. Which is the correct federal ordering route?",
+      "options": [
+       "A plain purchase order faxed to the wholesaler",
+       "DEA Form 222 or the electronic CSOS system",
+       "A DEA Form 106",
+       "A prescription from a prescriber",
+       "An invoice kept in the general file"
+      ],
+      "a": 1,
+      "why": "Schedule II products are ordered with DEA Form 222 or CSOS. Form 106 reports theft or significant loss. Invoices alone are for Schedule III to V. {8}",
+      "cite": [
+       8
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "During a shortage of a vital injectable, a seller not known to the pharmacy offers it at three times the usual price. What is the best first step?",
+      "options": [
+       "Buy a large amount to avoid running out",
+       "Verify that the seller is a licensed, DSCSA-authorized trading partner and review product tracing before buying",
+       "Buy and quarantine for later checking",
+       "Ignore the shortage plan and use the product at once",
+       "Ask the seller to ship without records to save time"
+      ],
+      "a": 1,
+      "why": "Gray-market sources carry counterfeit and storage risks. The first step is to confirm the seller is authorized and that transaction information, history and statement come with the product. Stockpiling worsens shortages. {1, 10}",
+      "cite": [
+       1,
+       10
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Fox ER, McLaughlin MM. ASHP guidelines on managing drug product shortages. *Am J Health-Syst Pharm*. 2018;75(21):1742–1750.",
+   "doi": "10.2146/ajhp180441",
+   "title": "ASHP guidelines on managing drug product shortages",
+   "source": "AJHP · 2018"
+  },
+  {
+   "text": "Fox ER, Sweet BV, Jensen V. Drug shortages: a complex health care crisis. *Mayo Clin Proc*. 2014;89(3):361–373.",
+   "doi": "10.1016/j.mayocp.2013.11.014",
+   "title": "Drug shortages: a complex health care crisis",
+   "source": "Mayo Clin Proc · 2014"
+  },
+  {
+   "text": "Kaakeh R, Sweet BV, Reilly C, et al. Impact of drug shortages on U.S. health systems. *Am J Health-Syst Pharm*. 2011;68(19):1811–1819.",
+   "doi": "10.2146/ajhp110210",
+   "title": "Impact of drug shortages on U.S. health systems",
+   "source": "AJHP · 2011"
+  },
+  {
+   "text": "Manolakis ML. Ethical integrity in managing drug shortages. *Am J Health-Syst Pharm*. 2012;69(1):17.",
+   "doi": "10.2146/ajhp110640",
+   "title": "Ethical integrity in managing drug shortages",
+   "source": "AJHP · 2012"
+  },
+  {
+   "text": "ASHP guidelines on the safe use of automated dispensing devices. *Am J Health-Syst Pharm*. 2010;67:483–490.",
+   "doi": "10.2146/sp100004",
+   "title": "ASHP guidelines on automated dispensing devices",
+   "source": "AJHP · 2010"
+  },
+  {
+   "text": "Findlay K, Webb B, Lund M, et al. Implementation of advanced inventory management functionality in automated dispensing cabinets. *Hosp Pharm*. 2015;50(7):603–608.",
+   "doi": "10.1310/hpj5007-603",
+   "title": "Advanced inventory functions in automated dispensing cabinets",
+   "source": "Hosp Pharm · 2015"
+  },
+  {
+   "text": "Rhodes E, McCarthy B, Scott J, et al. Automated dispensing cabinet functionality expansion to reduce controlled substance inventory discrepancies. *Hosp Pharm*. 2022;57(4):526–531.",
+   "doi": "10.1177/00185787211061380",
+   "title": "ADC functionality and controlled substance discrepancies",
+   "source": "Hosp Pharm · 2021"
+  },
+  {
+   "text": "Fortier CR, et al. National hospital and health-system controlled substances drug diversion prevention and surveillance guidelines. *Am J Health-Syst Pharm*. 2024;81(4):137–145.",
+   "doi": "10.1093/ajhp/zxad222",
+   "title": "Controlled substances diversion prevention guidelines",
+   "source": "AJHP · 2023"
+  },
+  {
+   "text": "Nguyen, Dang, Nguyen, et al. Five-year inventory management of drug products using ABC-VEN analysis in the pharmacy store of a specialized hospital. *Pharmacia*. 2022;69:517–525.",
+   "doi": "10.3897/pharmacia.69.e84348",
+   "title": "ABC-VEN analysis of drug inventory",
+   "source": "Pharmacia · 2022"
+  },
+  {
+   "text": "Gjini E, Wertheimer AI. Review of Drug Quality and Security Act of 2013: the Drug Supply Chain Security Act (DSCSA). *Innov Pharm*. 2016;7(3).",
+   "doi": "10.24926/iip.v7i3.462",
+   "title": "Review of the Drug Supply Chain Security Act",
+   "source": "Innov Pharm · 2016"
+  },
+  {
+   "text": "Desai S, McWilliams JM. Consequences of the 340B Drug Pricing Program. *N Engl J Med*. 2018;378:539–548.",
+   "doi": "10.1056/NEJMsa1706475",
+   "title": "Consequences of the 340B Drug Pricing Program",
+   "source": "NEJM · 2018"
+  },
+  {
+   "text": "ASHP statement on the pharmacy and therapeutics committee and the formulary system. *Am J Health-Syst Pharm*. 2008;65:2384–2386.",
+   "doi": "10.2146/ajhp080413",
+   "title": "ASHP statement on the P&T committee and formulary system",
+   "source": "AJHP · 2008"
+  },
+  {
+   "text": "Hawkins B. ASHP guidelines on the safe use of automated dispensing cabinets. *Best Practices in Hospital and Health-System Pharmacy*. ASHP; 2024.",
+   "doi": "10.37573/9781585287048.014",
+   "title": "ASHP guidelines on automated dispensing cabinets",
+   "source": "ASHP · 2024"
+  }
+ ],
+ "glossary": {
+  "formulary": [
+   "Formulary system",
+   "List of drugs a hospital approves for use, managed by the P&T committee.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "formulary system": [
+   "Formulary system",
+   "List of drugs a hospital approves for use, managed by the P&T committee.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "dscsa": [
+   "Drug Supply Chain Security Act",
+   "US law that traces prescription drug packages and sets duties for trading partners.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "drug supply chain security act": [
+   "Drug Supply Chain Security Act",
+   "US law that traces prescription drug packages and sets duties for trading partners.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "par level": [
+   "Par level",
+   "Target quantity of an item to hold in a storage location.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "reorder point": [
+   "Reorder point",
+   "Stock level that triggers a new order.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "safety stock": [
+   "Safety stock",
+   "Extra stock held to cover demand or delivery surprises.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "eoq": [
+   "Economic order quantity",
+   "Order size that minimizes ordering plus carrying cost.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "abc analysis": [
+   "ABC analysis",
+   "Ranking of items by annual spend to set control effort.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "ven analysis": [
+   "VEN analysis",
+   "Ranking of items as vital, essential or desirable by clinical need.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "fefo": [
+   "FEFO",
+   "First expired, first out; use the shortest dating first.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "inventory turnover": [
+   "Inventory turnover",
+   "Annual purchases at cost divided by average inventory at cost.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "group purchasing organization": [
+   "Group purchasing organization",
+   "Entity that pools buyers to win contract prices.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "prime vendor": [
+   "Prime vendor",
+   "Wholesaler contracted to supply most of a pharmacy’s purchases.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "340b": [
+   "340B program",
+   "Federal program giving eligible covered entities discounted outpatient drugs.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "automated dispensing cabinet": [
+   "Automated dispensing cabinet",
+   "Computer-controlled point-of-care storage cabinet with logged access.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "drug shortage": [
+   "Drug shortage",
+   "Period when supply of a drug cannot meet demand.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "form 222": [
+   "DEA Form 222",
+   "Order form (or CSOS equivalent) for Schedule II controlled substances.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "recall": [
+   "Recall",
+   "Removal or correction of a product by the firm, classed I to III by risk.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "outsourcing facility": [
+   "503B outsourcing facility",
+   "FDA-registered facility that compounds sterile products in bulk.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "high-alert medication": [
+   "High-alert medication",
+   "Drug with high risk of serious harm when used in error.",
+   "Pharmacy › Medication safety"
+  ],
+  "beyond-use date": [
+   "Beyond-use date",
+   "Date or time after which a compounded preparation should not be used.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "therapeutic interchange": [
+   "Therapeutic interchange",
+   "Substitution of an approved therapeutic alternative under P&T policy.",
+   "Pharmacy › Pharmacy practice and management"
+  ]
+ }
+}

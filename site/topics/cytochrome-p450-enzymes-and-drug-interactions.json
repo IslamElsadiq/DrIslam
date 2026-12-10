@@ -1,0 +1,1698 @@
+{
+ "title": "Cytochrome P450 enzymes and drug interactions",
+ "category": [
+  "Pharmacy",
+  "Pharmacokinetics and TDM"
+ ],
+ "aliases": [
+  "CYP450",
+  "P450",
+  "CYP3A4",
+  "CYP2D6",
+  "CYP2C9",
+  "CYP2C19",
+  "CYP1A2",
+  "CYP2D6*4",
+  "CYP2C19*2",
+  "CYP2C9*3",
+  "CYP inhibitors",
+  "CYP inducers",
+  "enzyme induction",
+  "enzyme inhibition",
+  "DDI",
+  "drug interactions"
+ ],
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Cytochrome P450 (CYP) enzymes are the liver and gut enzymes that oxidise most drugs. A handful of isoforms (CYP3A4, 2D6, 2C9, 2C19, 1A2, 2B6, 2C8) do most of the work. Knowing which isoform clears a drug explains many drug interactions, genetic differences and surprising doses. {1, 2, 3}"
+    },
+    {
+     "p": "Three things change enzyme activity. A drug can inhibit it (fast, within hours to days), induce it (slow, over 1 to 2 weeks), or the patient's genes, smoking, infection, pregnancy or diet can shift it. The effect depends on how much of the victim drug depends on that enzyme (fm). {1, 4, 7}"
+    },
+    {
+     "p": "This page is an isoform-by-isoform reference for the pharmacist: what each enzyme handles, the drugs that block or induce it, the genes and conditions that shift it, and the safe swaps. General mechanisms of absorption, transporter and renal interactions are on the [[pharmacokinetic drug interaction mechanisms|pharmacokinetic drug interaction mechanisms]] page. {4, 5, 9}"
+    },
+    {
+     "p": "The emergencies are predictable: rhabdomyolysis, bleeding, opioid toxicity, QT prolongation, loss of anticoagulant or antiretroviral effect, and organ rejection. Prodrugs (clopidogrel, codeine, tamoxifen) fail when their activating enzyme is blocked. {9, 10, 11, 13}"
+    },
+    {
+     "mindmap": {
+      "root": "CYP enzymes and interactions",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Heme monooxygenases",
+         "Substrate, inhibitor, inducer"
+        ]
+       },
+       {
+        "t": "Isoform guide",
+        "s": "isoforms",
+        "c": [
+         "3A4, 2D6, 2C9, 2C19",
+         "1A2, 2B6, 2C8, 2E1"
+        ]
+       },
+       {
+        "t": "What shifts activity",
+        "s": "regulation",
+        "c": [
+         "Genes, smoking, diet",
+         "Inflammation, pregnancy"
+        ]
+       },
+       {
+        "t": "Strength and timing",
+        "s": "strength",
+        "c": [
+         "Strong, moderate, weak",
+         "Fast inhibition, slow induction"
+        ]
+       },
+       {
+        "t": "Interaction workflow",
+        "s": "workflow",
+        "c": [
+         "Label first, then fm",
+         "Prodrug check"
+        ]
+       },
+       {
+        "t": "Safer swaps",
+        "s": "swaps",
+        "c": [
+         "Non-CYP alternatives",
+         "Dangerous pairs"
+        ]
+       },
+       {
+        "t": "Special groups",
+        "s": "special",
+        "c": [
+         "Children, older adults",
+         "Pregnancy, liver disease"
+        ]
+       },
+       {
+        "t": "Emergency",
+        "s": "acute",
+        "c": [
+         "Toxicity after an interaction",
+         "Causality score"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Regulatory framework",
+         "Controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and basics",
+   "blocks": [
+    {
+     "ul": [
+      "**What CYP enzymes are**",
+      [
+       "Heme-containing monooxygenases in the smooth endoplasmic reticulum",
+       "Need oxygen, NADPH and a partner reductase",
+       "Add an oxygen atom: hydroxylation, N- or O-dealkylation, S-oxidation, epoxidation {1, 2}",
+       "Most are phase I; glucuronidation follows in phase II; see [[phase I and phase II drug metabolism|phase I and phase II drug metabolism]]"
+      ],
+      "**Where they sit**",
+      [
+       "Liver (hepatocytes) holds the most",
+       "Small intestine (CYP3A4, 3A5) controls first-pass loss of oral drugs; see [[absorption and first-pass metabolism|absorption and first-pass metabolism]]",
+       "Kidney, lung and brain have small amounts"
+      ],
+      "**Naming**",
+      [
+       "CYP + family number + subfamily letter + isoform number (CYP3A4)",
+       "Genetic variants are written as star alleles, for example CYP2D6∗4 {3}"
+      ],
+      "**Roles in an interaction**",
+      [
+       "Victim (object): the drug whose level changes",
+       "Perpetrator (precipitant): the inhibitor or inducer",
+       "Fraction metabolised ([[fm|fm]]): share of victim clearance through that enzyme; see [[drug clearance|drug clearance]]",
+       "[[Prodrugs|prodrugs]] need the enzyme to become active; inhibition lowers effect"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "ul": [
+      "**Why mechanisms matter at the counter**",
+      [
+       "Inhibition raises the victim level (more effect, more toxicity)",
+       "Induction lowers it (less effect, treatment failure)",
+       "For prodrugs the signs are reversed",
+       "Narrow-index victims and high-fm victims are the dangerous ones"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Remember the reversal: ==inhibit the enzyme and the drug goes up; inhibit the enzyme that activates a prodrug and the effect goes down.=="
+     }
+    }
+   ]
+  },
+  {
+   "id": "isoforms",
+   "title": "Isoform guide",
+   "blocks": [
+    {
+     "h": "Main isoforms, substrates, inhibitors and inducers {1, 2, 4, 5}"
+    },
+    {
+     "table": {
+      "title": "Isoform reference",
+      "label": "Isoform",
+      "cols": [
+       "Common substrates",
+       "Inhibitors",
+       "Inducers",
+       "Key points"
+      ],
+      "rows": [
+       {
+        "label": "CYP3A4 and 3A5",
+        "cells": [
+         "Simvastatin, lovastatin, atorvastatin; amlodipine, diltiazem, verapamil; tacrolimus, cyclosporine, sirolimus; midazolam, triazolam; oxycodone, fentanyl; sildenafil; apixaban, rivaroxaban; ticagrelor; quetiapine",
+         "Strong: clarithromycin, itraconazole, ketoconazole, posaconazole, voriconazole, ritonavir, cobicistat, nefazodone. Moderate: diltiazem, verapamil, erythromycin, fluconazole, aprepitant",
+         "Rifampin, carbamazepine, phenytoin, phenobarbital, St John's wort, enzalutamide, mitotane; efavirenz is moderate",
+         "Most drugs; gut and liver; many substrates are also [[P-glycoprotein|P-glycoprotein]] substrates; CYP3A5 genotype matters for tacrolimus"
+        ]
+       },
+       {
+        "label": "CYP2D6",
+        "cells": [
+         "Codeine, tramadol, tamoxifen; metoprolol, carvedilol; paroxetine, fluoxetine, venlafaxine, TCAs; risperidone, aripiprazole, haloperidol; atomoxetine; dextromethorphan; ondansetron",
+         "Strong: paroxetine, fluoxetine, bupropion, quinidine, terbinafine; duloxetine is moderate",
+         "No clinically important inducers",
+         "Highly polymorphic; ultrarapid and poor metabolisers; inhibitors can mimic a poor metaboliser"
+        ]
+       },
+       {
+        "label": "CYP2C9",
+        "cells": [
+         "Warfarin (S-isomer), phenytoin, celecoxib, diclofenac, ibuprofen; glipizide, glimepiride; losartan; fluvastatin",
+         "Fluconazole, amiodarone, sulfamethoxazole, metronidazole, voriconazole",
+         "Rifampin, carbamazepine, phenobarbital, St John's wort",
+         "Variants ∗2 and ∗3 lower activity; narrow-index victims warfarin and phenytoin"
+        ]
+       },
+       {
+        "label": "CYP2C19",
+        "cells": [
+         "Omeprazole, esomeprazole, lansoprazole; clopidogrel (prodrug); citalopram, escitalopram; voriconazole; clobazam, diazepam",
+         "Fluvoxamine, fluconazole, omeprazole, esomeprazole, ticlopidine",
+         "Rifampin, carbamazepine, St John's wort",
+         "Loss-of-function ∗2 and ∗3; gain-of-function ∗17; CPIC guides clopidogrel, PPIs, voriconazole"
+        ]
+       },
+       {
+        "label": "CYP1A2",
+        "cells": [
+         "Caffeine, theophylline, tizanidine, clozapine, olanzapine, duloxetine, ramelteon",
+         "Fluvoxamine, ciprofloxacin",
+         "Tobacco smoke, charcoal-grilled meat, cruciferous vegetables, omeprazole",
+         "Smoking induces it; nicotine products do not; stopping smoking raises clozapine and theophylline levels"
+        ]
+       },
+       {
+        "label": "CYP2B6",
+        "cells": [
+         "Bupropion, efavirenz, methadone (part), cyclophosphamide, ketamine",
+         "Ticlopidine, clopidogrel",
+         "Efavirenz, rifampin, carbamazepine, phenytoin",
+         "Polymorphic; slow variants raise efavirenz levels"
+        ]
+       },
+       {
+        "label": "CYP2C8",
+        "cells": [
+         "Repaglinide, paclitaxel, pioglitazone, rosiglitazone, montelukast",
+         "Gemfibrozil (via its glucuronide), clopidogrel, trimethoprim (weak)",
+         "Rifampin",
+         "Gemfibrozil raises repaglinide and pioglitazone exposure; see the labels"
+        ]
+       },
+       {
+        "label": "CYP2E1",
+        "cells": [
+         "Ethanol, acetaminophen (minor route to NAPQI), isoniazid, volatile anesthetics",
+         "Disulfiram",
+         "Chronic ethanol, isoniazid, obesity and diabetes",
+         "Chronic alcohol use may raise NAPQI formation"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2,
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "h": "Prodrugs and the enzyme that activates them {13, 14, 15}"
+    },
+    {
+     "table": {
+      "title": "Prodrug activation",
+      "label": "Prodrug",
+      "cols": [
+       "Activating enzyme",
+       "Interaction or gene effect",
+       "Link"
+      ],
+      "rows": [
+       {
+        "label": "Clopidogrel",
+        "cells": [
+         "CYP2C19",
+         "Omeprazole, esomeprazole, fluoxetine, fluvoxamine lower activation; loss-of-function alleles raise risk",
+         "[[CYP2C19 pharmacogenomics|cyp2c19 pharmacogenomics]] {15}"
+        ]
+       },
+       {
+        "label": "Codeine, tramadol",
+        "cells": [
+         "CYP2D6",
+         "Strong 2D6 inhibitors cut analgesia; ultrarapid metabolisers have toxicity",
+         "[[CYP2D6 pharmacogenomics|cyp2d6 pharmacogenomics]] {14}"
+        ]
+       },
+       {
+        "label": "Tamoxifen",
+        "cells": [
+         "CYP2D6 (to endoxifen)",
+         "Avoid strong 2D6 inhibitors such as paroxetine and fluoxetine",
+         "Same page {13}"
+        ]
+       },
+       {
+        "label": "Losartan",
+        "cells": [
+         "CYP2C9",
+         "Fluconazole can reduce activation",
+         "Smaller clinical effect"
+        ]
+       },
+       {
+        "label": "Cyclophosphamide",
+        "cells": [
+         "CYP2B6 and 2C19",
+         "Induction raises activation",
+         "Oncology pharmacist review"
+        ]
+       }
+      ],
+      "cite": [
+       13,
+       14,
+       15
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Quick check for CYP3A4 victims: if the drug is a statin, calcium channel blocker, benzodiazepine, immunosuppressant or newer oral anticoagulant, ==ask 'is there a strong CYP3A4 inhibitor or inducer on the list?'== {9, 11}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "regulation",
+   "title": "What shifts enzyme activity",
+   "blocks": [
+    {
+     "ul": [
+      "**Genes**",
+      [
+       "CYP2D6, 2C19, 2C9, 2B6 and 3A5 are polymorphic",
+       "Phenotypes: poor, intermediate, normal, rapid, ultrarapid",
+       "See [[pharmacogenomics fundamentals|pharmacogenomics fundamentals]]",
+       "CYP3A4 shows large variation without common null alleles",
+       "Drug-gene interactions: an inhibitor can convert a normal metaboliser into a phenotypic poor metaboliser (phenoconversion) {1}"
+      ],
+      "**Nuclear receptors that switch enzymes on**",
+      [
+       "PXR: CYP3A4 and some 2C enzymes (rifampin, St John's wort) {17}",
+       "CAR: CYP2B6 and 2C9 (phenobarbital, carbamazepine)",
+       "AhR: CYP1A2 (smoke hydrocarbons, grilled meat)"
+      ],
+      "**Diet and habits**",
+      [
+       "Grapefruit juice blocks intestinal CYP3A4; effect lasts about a day and builds with repeated use {16}",
+       "Cruciferous vegetables and charcoal-grilled meat induce CYP1A2",
+       "Smoking induces CYP1A2 through tar hydrocarbons, not nicotine",
+       "Chronic alcohol induces CYP2E1; acute alcohol can inhibit metabolism"
+      ],
+      "**Illness**",
+      [
+       "Infection and inflammation (IL-6) lower CYP expression; substrate levels can rise during illness {8}",
+       "Heart failure and cirrhosis reduce liver blood flow and activity",
+       "Advanced kidney disease lowers non-renal clearance of some drugs"
+      ],
+      "**Life stage**",
+      [
+       "Fetal CYP3A7 gives way to CYP3A4 after birth",
+       "Pregnancy induces CYP3A4, 2D6 and 2C9, and lowers CYP1A2 and 2C19",
+       "Older adults have less liver mass and flow; effects are modest for most drugs"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "When a patient ==stops smoking, CYP1A2 induction fades over about 1 to 2 weeks==; clozapine, olanzapine and theophylline levels rise. Check levels or reduce the dose, and do the reverse when smoking restarts. {1, 4}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "strength",
+   "title": "Strength and timing of effects",
+   "blocks": [
+    {
+     "h": "FDA strength categories {5}"
+    },
+    {
+     "table": {
+      "title": "Categories",
+      "label": "Class",
+      "cols": [
+       "Inhibitor definition",
+       "Inducer definition"
+      ],
+      "rows": [
+       {
+        "label": "Strong",
+        "cells": [
+         "AUC of a sensitive substrate rises 5-fold or more",
+         "AUC falls by 80% or more"
+        ]
+       },
+       {
+        "label": "Moderate",
+        "cells": [
+         "AUC rises 2-fold to under 5-fold",
+         "AUC falls by 50% to under 80%"
+        ]
+       },
+       {
+        "label": "Weak",
+        "cells": [
+         "AUC rises 1.25-fold to under 2-fold",
+         "AUC falls by 20% to under 50%"
+        ]
+       }
+      ],
+      "cite": [
+       5
+      ]
+     }
+    },
+    {
+     "h": "Predicting the size {7}"
+    },
+    {
+     "ul": [
+      "**Simple model for one blocked pathway:** AUC ratio = 1 ÷ [ fm ÷ (1 + [I]/Ki) + (1 − fm) ]",
+      "**fm** is the fraction of clearance by the blocked enzyme; **[I]/Ki** is inhibitor exposure over potency",
+      "A victim with a large fm gains the most; a victim with many routes is protected"
+     ]
+    },
+    {
+     "table": {
+      "title": "Worked example: same inhibitor, [I]/Ki = 9",
+      "label": "fm of victim",
+      "cols": [
+       "Calculation",
+       "AUC ratio"
+      ],
+      "rows": [
+       {
+        "label": "0.9",
+        "cells": [
+         "1 ÷ (0.9/10 + 0.1) = 1 ÷ 0.19",
+         "About 5.3-fold"
+        ]
+       },
+       {
+        "label": "0.5",
+        "cells": [
+         "1 ÷ (0.5/10 + 0.5) = 1 ÷ 0.55",
+         "About 1.8-fold"
+        ]
+       },
+       {
+        "label": "0.2",
+        "cells": [
+         "1 ÷ (0.2/10 + 0.8) = 1 ÷ 0.82",
+         "About 1.2-fold"
+        ]
+       }
+      ],
+      "cite": [
+       7
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Time course {4, 18}"
+    },
+    {
+     "table": {
+      "title": "Onset and offset",
+      "label": "Type",
+      "cols": [
+       "Onset",
+       "Offset"
+      ],
+      "rows": [
+       {
+        "label": "Reversible inhibition",
+        "cells": [
+         "Hours to days (needs inhibitor at steady state)",
+         "Days; follows the inhibitor half-life (amiodarone: weeks)"
+        ]
+       },
+       {
+        "label": "Mechanism-based inhibition",
+        "cells": [
+         "Within days",
+         "Enzyme must be re-made; effect outlasts the drug (clarithromycin, ritonavir, diltiazem, grapefruit juice)"
+        ]
+       },
+       {
+        "label": "Induction",
+        "cells": [
+         "Builds over days to 2 weeks",
+         "Fades over 1 to 3 weeks after stopping; victim levels rise during that time"
+        ]
+       }
+      ],
+      "cite": [
+       4,
+       18
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Practical rules**",
+      [
+       "Start and stop dates both matter: re-check the victim after either",
+       "A short inhibitor course (5 to 7 days) can still hurt a narrow-index victim",
+       "A new inducer: expect the full effect after 1 to 2 weeks",
+       "Stopping an inducer is as risky as starting an inhibitor"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "workflow",
+   "title": "Interaction workflow",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Working up a CYP interaction alert",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "CYP interaction alert",
+        "items": [
+         "Or unexplained drug effect"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Label contraindicates the pair?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Do not co-administer",
+        "items": [
+         "Call the prescriber",
+         "Choose a non-CYP alternative"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Victim narrow index or high fm?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Avoid, or cap dose and monitor",
+        "items": [
+         "Use the label dose limit",
+         "Level, INR, ECG or CK"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Victim a prodrug?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Expect less effect",
+        "items": [
+         "Prefer a non-CYP active drug"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Counsel and watch",
+        "items": [
+         "Document; recheck in 1 to 2 weeks"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       5,
+       9,
+       10,
+       11
+      ],
+      "caption": "Always check start and stop dates: induction takes weeks to build and fade."
+     }
+    },
+    {
+     "ul": [
+      "**Pharmacist steps**",
+      [
+       "Identify the victim and the perpetrator",
+       "Name the enzyme (and transporter, often P-glycoprotein) involved",
+       "Check the label for a contraindication or dose cap",
+       "Estimate fm and the strength of the perpetrator",
+       "Decide: avoid, swap, adjust the dose, or monitor",
+       "Say what to monitor and when",
+       "Document and tell the patient what symptoms to report"
+      ]
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 62-year-old takes simvastatin 40 mg nightly and is prescribed clarithromycin for pneumonia. What is the best recommendation?",
+      "options": [
+       "Continue both; no interaction",
+       "Use azithromycin if clinically suitable, or hold simvastatin for the course",
+       "Reduce simvastatin to 20 mg and continue clarithromycin",
+       "Add coenzyme Q10",
+       "Switch to simvastatin 80 mg for compensation"
+      ],
+      "a": 1,
+      "why": "Clarithromycin is a strong CYP3A4 inhibitor, and simvastatin is almost fully cleared by CYP3A4. The combination raises simvastatin exposure and rhabdomyolysis risk, and is contraindicated on labels. Azithromycin has little CYP3A4 effect, or simvastatin can be held during the short course.",
+      "cite": [
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "swaps",
+   "title": "Safer swaps and dangerous pairs",
+   "blocks": [
+    {
+     "h": "Choosing an alternative {9, 10, 11, 13}"
+    },
+    {
+     "table": {
+      "title": "Swap table",
+      "label": "Problem pair",
+      "cols": [
+       "Why it fails",
+       "Safer approach"
+      ],
+      "rows": [
+       {
+        "label": "Simvastatin or lovastatin with clarithromycin, itraconazole or ritonavir",
+        "cells": [
+         "Strong CYP3A4 inhibition; rhabdomyolysis",
+         "Azithromycin, or hold the statin; rosuvastatin or pravastatin have little CYP involvement {9}"
+        ]
+       },
+       {
+        "label": "Clopidogrel with omeprazole or esomeprazole",
+        "cells": [
+         "CYP2C19 inhibition lowers activation",
+         "Pantoprazole or an H2 blocker; see label {12}"
+        ]
+       },
+       {
+        "label": "Tamoxifen with paroxetine or fluoxetine",
+        "cells": [
+         "CYP2D6 inhibition lowers endoxifen",
+         "Choose an antidepressant with weak 2D6 effect such as venlafaxine or citalopram {13}"
+        ]
+       },
+       {
+        "label": "Codeine or tramadol with strong 2D6 inhibitors",
+        "cells": [
+         "Prodrug not activated; poor pain relief",
+         "Morphine, hydromorphone or another non-CYP2D6 analgesic {14}"
+        ]
+       },
+       {
+        "label": "Warfarin with fluconazole, metronidazole or sulfamethoxazole",
+        "cells": [
+         "CYP2C9 inhibition; INR rises",
+         "Pick another drug or cut the dose and check INR in 3 to 5 days {19}"
+        ]
+       },
+       {
+        "label": "Apixaban or rivaroxaban with rifampin, carbamazepine, phenytoin or St John's wort",
+        "cells": [
+         "Strong induction lowers anticoagulant exposure",
+         "Avoid the combination {11}"
+        ]
+       },
+       {
+        "label": "Nirmatrelvir-ritonavir with simvastatin, lovastatin, rivaroxaban or tacrolimus",
+        "cells": [
+         "Ritonavir is a strong CYP3A inhibitor",
+         "Check every drug using the dedicated guide {10}"
+        ]
+       },
+       {
+        "label": "Tizanidine with fluvoxamine or ciprofloxacin",
+        "cells": [
+         "CYP1A2 inhibition; hypotension, sedation",
+         "Label contraindicates the pairs"
+        ]
+       },
+       {
+        "label": "Theophylline with ciprofloxacin",
+        "cells": [
+         "CYP1A2 inhibition; theophylline toxicity",
+         "Another quinolone with less 1A2 effect, or a different class"
+        ]
+       },
+       {
+        "label": "Oral contraceptive with enzyme inducers",
+        "cells": [
+         "Lower hormone exposure; contraceptive failure",
+         "Non-oral method or another drug; see the antiseizure interaction page"
+        ]
+       },
+       {
+        "label": "Midazolam, triazolam with azoles",
+        "cells": [
+         "CYP3A4 inhibition; prolonged sedation",
+         "Lorazepam, oxazepam or temazepam (glucuronidated)"
+        ]
+       },
+       {
+        "label": "Colchicine with clarithromycin",
+        "cells": [
+         "CYP3A4 and P-glycoprotein inhibition; toxicity",
+         "Avoid or reduce colchicine per label"
+        ]
+       }
+      ],
+      "cite": [
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       19
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "Related pages"
+    },
+    {
+     "ul": [
+      "[[antiseizure medication interactions|antiseizure medication interactions]]",
+      "[[warfarin drug and food interactions|warfarin drug and food interactions]]",
+      "[[herbal supplements and grapefruit interactions|herbal supplements and grapefruit interactions]]",
+      "[[pharmacodynamic drug interactions|pharmacodynamic drug interactions]]"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient is on clopidogrel after a stent and needs a proton pump inhibitor for gastroprotection. Which is the best choice?",
+      "options": [
+       "Omeprazole 40 mg",
+       "Esomeprazole 40 mg",
+       "Pantoprazole",
+       "Add omeprazole and increase clopidogrel",
+       "No gastroprotection at all"
+      ],
+      "a": 2,
+      "why": "Omeprazole and esomeprazole inhibit CYP2C19, which activates clopidogrel, and labels advise avoiding them. Pantoprazole has less CYP2C19 inhibition. COGENT showed lower GI bleeding with omeprazole and no excess cardiovascular events, but the trial stopped early, so the label advice stays.",
+      "cite": [
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special populations",
+   "blocks": [
+    {
+     "ul": [
+      "**Neonates and children**",
+      [
+       "Enzyme activity is ontogenic: CYP3A7 then CYP3A4; adult levels arrive at different ages",
+       "Use pediatric references, not scaled adult data; see [[pediatric pharmacokinetics|pediatric pharmacokinetics]]"
+      ],
+      "**Older adults**",
+      [
+       "Polypharmacy multiplies interaction risk; see [[polypharmacy|polypharmacy]]",
+       "Use Beers criteria and check strong CYP3A4 and 2D6 drugs on the list"
+      ],
+      "**Pregnancy**",
+      [
+       "CYP3A4, 2D6, 2C9 activity rises; CYP1A2 and 2C19 fall",
+       "Dose changes may be needed for sensitive substrates"
+      ],
+      "**Liver disease**",
+      [
+       "Activity falls unevenly; effects are unpredictable",
+       "Use label guidance and clinical response; prefer drugs not cleared by CYP"
+      ],
+      "**Critical illness**",
+      [
+       "Inflammation lowers CYP activity; many ICU drugs accumulate {8}",
+       "Drugs often inhibit CYP3A4 (azoles, amiodarone, diltiazem); check sedatives and opioids"
+      ],
+      "**Genetic poor metabolisers**",
+      [
+       "Interactions can be worse or absent depending on the pathway",
+       "Pharmacogenomic reports help; see the CYP2D6, CYP2C19 and CYP2C9 pages"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "Palpitations, syncope or QTc above 500 ms after adding a CYP3A4 or 2D6 inhibitor",
+      "Muscle pain or dark urine on a statin plus an inhibitor",
+      "Bleeding or INR above range after antibiotic or antifungal",
+      "Sedation, slow breathing or pinpoint pupils on opioids with an azole or macrolide",
+      "Tremor, nausea and rising creatinine on tacrolimus after a new drug",
+      "Return of seizures or HIV viraemia after an inducer"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Suspected interaction toxicity",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Toxicity after a drug start or stop",
+        "items": [
+         "Check the med list for CYP drugs"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Life-threatening?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Emergency care",
+        "items": [
+         "ABC, ECG, drug level",
+         "Antidote per local protocol"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Can the perpetrator be stopped?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Stop or hold the perpetrator",
+        "items": [
+         "Restart the victim carefully"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Reduce the victim dose",
+        "items": [
+         "Level or INR in days",
+         "Plan a re-check at steady state"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ],
+      "cite": [
+       1,
+       4,
+       9,
+       19
+      ],
+      "caption": "Life-threatening examples: torsades, rhabdomyolysis, severe bleeding, opioid respiratory depression, serotonin toxicity."
+     }
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "**ABC and monitor:** ECG, glucose, vital signs",
+      "**List all drugs** including herbs, grapefruit and recent starts or stops",
+      "**Tests:** drug level (tacrolimus, digoxin, theophylline, phenytoin), INR, CK, creatinine, potassium, magnesium, ECG",
+      "**Stop the perpetrator** if possible; hold the victim when toxic",
+      "**Antidotes per protocol:** vitamin K for warfarin excess; naloxone for opioid toxicity; magnesium and correction of electrolytes for torsades; dialysis or specialist advice for severe toxicity",
+      "**Call:** the on-call pharmacist, toxicology and the specialist for the victim drug"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "3 am pitfalls"
+    },
+    {
+     "ul": [
+      "Stopping an inducer without lowering doses of drugs that were raised to compensate",
+      "Assuming that a missing alert means no interaction",
+      "Forgetting herbal products, grapefruit and smoking status",
+      "Restarting the victim at the full dose while the inhibitor still lingers",
+      "Missing that antifungal or macrolide courses are short but effects last longer"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "Was it the interaction? {20}"
+    },
+    {
+     "calc": {
+      "title": "Naranjo adverse drug reaction probability scale",
+      "items": [
+       {
+        "t": "Previous conclusive reports of this reaction",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Event appeared after the suspected drug was given",
+        "opts": [
+         [
+          "Yes",
+          2
+         ],
+         [
+          "No",
+          -1
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Improved when the drug was stopped or an antagonist given",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Reappeared when the drug was re-given",
+        "opts": [
+         [
+          "Yes",
+          2
+         ],
+         [
+          "No",
+          -1
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Alternative causes could explain it",
+        "opts": [
+         [
+          "Yes",
+          -1
+         ],
+         [
+          "No",
+          2
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Reaction occurred with placebo",
+        "opts": [
+         [
+          "Yes",
+          -1
+         ],
+         [
+          "No",
+          1
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Drug detected in blood at toxic concentration",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Not measured",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Reaction worse with higher dose or milder with lower dose",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Similar reaction to the same or similar drugs before",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Confirmed by objective evidence",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       }
+      ],
+      "bands": [
+       {
+        "max": 0,
+        "t": "Doubtful",
+        "d": "Reaction unlikely to be due to the drug."
+       },
+       {
+        "min": 1,
+        "max": 4,
+        "t": "Possible",
+        "d": "Consider the drug a possible cause."
+       },
+       {
+        "min": 5,
+        "max": 8,
+        "t": "Probable",
+        "d": "Drug is a probable cause; report per local policy."
+       },
+       {
+        "min": 9,
+        "t": "Definite",
+        "d": "Drug is a definite cause; report per local policy."
+       }
+      ],
+      "cite": [
+       20
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "For any unexplained toxicity or treatment failure, ==re-read the medication list for anything started or stopped in the last 3 weeks==; induction and inhibition effects lag behind the dates. {4, 18}"
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient on stable warfarin starts rifampin for tuberculosis. What is the best pharmacist plan?",
+      "options": [
+       "No change; check the INR in 1 month",
+       "Expect the INR to fall; check INR within 3 to 5 days and raise the warfarin dose with close monitoring",
+       "Stop warfarin permanently",
+       "Add vitamin K daily",
+       "Reduce warfarin by 25%"
+      ],
+      "a": 1,
+      "why": "Rifampin induces CYP2C9 and CYP3A4 and lowers warfarin effect, usually building over 1 to 2 weeks. Doses may need to rise a lot, with frequent INR checks, and again fall after rifampin stops. Reducing the dose would worsen anticoagulation.",
+      "cite": [
+       19,
+       18
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence, guidelines and controversies",
+   "blocks": [
+    {
+     "h": "Key sources"
+    },
+    {
+     "table": {
+      "title": "Key sources",
+      "label": "Source",
+      "cols": [
+       "Point"
+      ],
+      "rows": [
+       {
+        "label": "FDA classification {5}",
+        "cells": [
+         "Strong, moderate and weak inhibitors and inducers defined by AUC change; sensitive index substrates used in studies"
+        ]
+       },
+       {
+        "label": "Hakkola review {4}",
+        "cells": [
+         "Update on inhibition and induction of CYP enzymes in humans"
+        ]
+       },
+       {
+        "label": "Tornio review {6}",
+        "cells": [
+         "How to design and interpret clinical drug-drug interaction studies"
+        ]
+       },
+       {
+        "label": "AHA statin interaction statement {9}",
+        "cells": [
+         "Management of statin interactions with cardiovascular drugs; avoids simvastatin and lovastatin with strong CYP3A4 inhibitors"
+        ]
+       },
+       {
+        "label": "Nirmatrelvir-ritonavir recommendations {10}",
+        "cells": [
+         "Practical guide for managing co-medications with ritonavir boosting"
+        ]
+       },
+       {
+        "label": "EHRA DOAC guide {11}",
+        "cells": [
+         "Avoid strong inducers and combined strong CYP3A4 and P-glycoprotein inhibitors with DOACs per agent"
+        ]
+       },
+       {
+        "label": "COGENT {12}",
+        "cells": [
+         "Omeprazole with clopidogrel: fewer GI events, no excess cardiovascular events; trial ended early"
+        ]
+       },
+       {
+        "label": "CPIC guidelines {13, 14, 15}",
+        "cells": [
+         "Gene-based dosing for CYP2D6 (tamoxifen, opioids) and CYP2C19"
+        ]
+       }
+      ],
+      "cite": [
+       4,
+       5,
+       6,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Clinical relevance of weak inhibitors and in vitro inhibitors:** statistics show small effects; patient factors dominate {5, 6}",
+      "**Clopidogrel with omeprazole:** pharmacodynamic effect is clear; outcome data are mixed {12}",
+      "**Phenoconversion and genotype:** whether to dose by genotype alone or by the combined drug-gene picture {1}",
+      "**Alert fatigue:** too many low-value alerts hide the dangerous pairs",
+      "**Grapefruit:** variable effect between products and people; safest to avoid with sensitive substrates {16}",
+      "**Inflammation:** how much critical illness changes CYP activity is hard to predict {8}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Most drugs are cleared by",
+        "CYP3A4 (and 2D6, 2C9, 2C19, 1A2)"
+       ],
+       [
+        "Strong CYP3A4 inhibitors",
+        "Clarithromycin, azoles, ritonavir, cobicistat"
+       ],
+       [
+        "Strong CYP3A4 inducers",
+        "Rifampin, carbamazepine, phenytoin, St John's wort"
+       ],
+       [
+        "Strong CYP2D6 inhibitors",
+        "Paroxetine, fluoxetine, bupropion, quinidine, terbinafine"
+       ],
+       [
+        "CYP1A2 inhibitors",
+        "Fluvoxamine, ciprofloxacin"
+       ],
+       [
+        "CYP1A2 inducer",
+        "Tobacco smoke (not nicotine)"
+       ],
+       [
+        "CYP2C19 inhibitors",
+        "Omeprazole, esomeprazole, fluvoxamine, fluconazole"
+       ],
+       [
+        "CYP2C9 victims",
+        "Warfarin, phenytoin, NSAIDs"
+       ],
+       [
+        "Time course",
+        "Inhibition: hours to days; induction: 1 to 2 weeks; offset 1 to 3 weeks"
+       ],
+       [
+        "Prodrug and inhibitor",
+        "Less effect (clopidogrel, codeine, tamoxifen)"
+       ],
+       [
+        "Smoker quits, on clozapine",
+        "Levels rise; reduce dose"
+       ],
+       [
+        "Simvastatin plus clarithromycin",
+        "Contraindicated; use azithromycin or hold the statin"
+       ],
+       [
+        "Clopidogrel needs a PPI",
+        "Pantoprazole"
+       ],
+       [
+        "FDA strong inhibitor",
+        "5-fold or more rise in AUC"
+       ],
+       [
+        "Naranjo 9 or more",
+        "Definite adverse reaction"
+       ],
+       [
+        "Grapefruit juice acts on",
+        "Intestinal CYP3A4"
+       ]
+      ],
+      "cite": [
+       1,
+       4,
+       5,
+       9,
+       12,
+       20
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**CYP3A4:** the most important isoform for drugs; strong inhibitors and inducers listed above {1, 5}",
+      "**Inhibition is fast; induction is slow** {4, 18}",
+      "**Mechanism-based inhibitors:** macrolides (not azithromycin), diltiazem, verapamil, ritonavir, grapefruit {4}",
+      "**CYP2D6:** polymorphic; not inducible; prodrugs codeine, tramadol, tamoxifen {13, 14}",
+      "**CYP2C19:** clopidogrel activation; PPIs {12, 15}",
+      "**CYP2C9:** warfarin, phenytoin; fluconazole raises INR {19}",
+      "**CYP1A2:** smoking induction; fluvoxamine and ciprofloxacin inhibit",
+      "**St John's wort** induces CYP3A4 and P-glycoprotein {17}",
+      "**FDA classes:** strong, moderate, weak by AUC change {5}",
+      "**Related pages:** [[pharmacokinetic drug interaction mechanisms|pharmacokinetic drug interaction mechanisms]], [[phase I and phase II drug metabolism|phase I and phase II drug metabolism]], [[cytochrome P450 catalytic cycle and metabolic soft-spot blocking|cytochrome P450 catalytic cycle and metabolic soft-spot blocking]]"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Zanger UM, Schwab M. Cytochrome P450 enzymes in drug metabolism: regulation of gene expression, enzyme activities, and impact of genetic variation. *Pharmacol Ther*. 2013;138:103-41.",
+   "doi": "10.1016/j.pharmthera.2012.12.007",
+   "title": "CYP enzymes in drug metabolism",
+   "source": "Pharmacol Ther · 2013"
+  },
+  {
+   "text": "Guengerich FP. Cytochrome P450s and other enzymes in drug metabolism and toxicity. *AAPS J*. 2006;8:E101-11.",
+   "doi": "10.1208/aapsj080112",
+   "title": "CYP enzymes and toxicity",
+   "source": "AAPS J · 2006"
+  },
+  {
+   "text": "Wilkinson GR. Drug metabolism and variability among patients in drug response. *N Engl J Med*. 2005;352:2211-21.",
+   "doi": "10.1056/NEJMra032424",
+   "title": "Drug metabolism and variability",
+   "source": "N Engl J Med · 2005"
+  },
+  {
+   "text": "Hakkola J, Hukkanen J, Turpeinen M, Pelkonen O. Inhibition and induction of CYP enzymes in humans: an update. *Arch Toxicol*. 2020;94:3671-722.",
+   "doi": "10.1007/s00204-020-02936-7",
+   "title": "Inhibition and induction of CYP",
+   "source": "Arch Toxicol · 2020"
+  },
+  {
+   "text": "Huang SM, Strong JM, Zhang L, et al. New era in drug interaction evaluation: US Food and Drug Administration update on CYP enzymes, transporters, and the guidance process. *J Clin Pharmacol*. 2008;48:662-70.",
+   "doi": "10.1177/0091270007312153",
+   "title": "FDA drug interaction update",
+   "source": "J Clin Pharmacol · 2008"
+  },
+  {
+   "text": "Tornio A, Filppula AM, Niemi M, Backman JT. Clinical studies on drug-drug interactions involving metabolism and transport: methodology, pitfalls, and interpretation. *Clin Pharmacol Ther*. 2019;105:1345-61.",
+   "doi": "10.1002/cpt.1435",
+   "title": "Interaction study methodology",
+   "source": "Clin Pharmacol Ther · 2019"
+  },
+  {
+   "text": "Hisaka A, Ohno Y, Yamamoto T, Suzuki H. Prediction of pharmacokinetic drug-drug interaction caused by changes in cytochrome P450 activity using in vivo information. *Pharmacol Ther*. 2010;125:230-48.",
+   "doi": "10.1016/j.pharmthera.2009.10.011",
+   "title": "Predicting CYP interactions",
+   "source": "Pharmacol Ther · 2010"
+  },
+  {
+   "text": "Morgan ET. Impact of infectious and inflammatory disease on cytochrome P450-mediated drug metabolism and pharmacokinetics. *Clin Pharmacol Ther*. 2009;85:434-8.",
+   "doi": "10.1038/clpt.2008.302",
+   "title": "Inflammation and CYP",
+   "source": "Clin Pharmacol Ther · 2009"
+  },
+  {
+   "text": "Wiggins BS, Saseen JJ, Page RL 2nd, et al. Recommendations for management of clinically significant drug-drug interactions with statins and select agents used in patients with cardiovascular disease: a scientific statement from the American Heart Association. *Circulation*. 2016;134:e468-95.",
+   "doi": "10.1161/CIR.0000000000000456",
+   "title": "AHA statin interaction statement",
+   "source": "Circulation · 2016"
+  },
+  {
+   "text": "Marzolini C, Kuritzkes DR, Marra F, et al. Recommendations for the management of drug-drug interactions between the COVID-19 antiviral nirmatrelvir/ritonavir (Paxlovid) and comedications. *Clin Pharmacol Ther*. 2022;112:1191-200.",
+   "doi": "10.1002/cpt.2646",
+   "title": "Nirmatrelvir-ritonavir interactions",
+   "source": "Clin Pharmacol Ther · 2022"
+  },
+  {
+   "text": "Steffel J, Collins R, Antz M, et al. 2021 European Heart Rhythm Association practical guide on the use of non-vitamin K antagonist oral anticoagulants in patients with atrial fibrillation. *Europace*. 2021;23:1612-76.",
+   "doi": "10.1093/europace/euab065",
+   "title": "EHRA DOAC practical guide",
+   "source": "Europace · 2021"
+  },
+  {
+   "text": "Bhatt DL, Cryer BL, Contant CF, et al. Clopidogrel with or without omeprazole in coronary artery disease. *N Engl J Med*. 2010;363:1909-17.",
+   "doi": "10.1056/NEJMoa1007964",
+   "title": "COGENT trial",
+   "source": "N Engl J Med · 2010"
+  },
+  {
+   "text": "Goetz MP, Sangkuhl K, Guchelaar HJ, et al. Clinical Pharmacogenetics Implementation Consortium (CPIC) guideline for CYP2D6 and tamoxifen therapy. *Clin Pharmacol Ther*. 2018;103:770-7.",
+   "doi": "10.1002/cpt.1007",
+   "title": "CPIC CYP2D6 and tamoxifen",
+   "source": "Clin Pharmacol Ther · 2018"
+  },
+  {
+   "text": "Crews KR, Monte AA, Huddart R, et al. Clinical Pharmacogenetics Implementation Consortium guideline for CYP2D6, OPRM1, and COMT genotypes and select opioid therapy. *Clin Pharmacol Ther*. 2021;110:888-96.",
+   "doi": "10.1002/cpt.2149",
+   "title": "CPIC CYP2D6 and opioids",
+   "source": "Clin Pharmacol Ther · 2021"
+  },
+  {
+   "text": "Lee CR, Luzum JA, Sangkuhl K, et al. Clinical Pharmacogenetics Implementation Consortium guideline for CYP2C19 genotype and clopidogrel therapy: 2022 update. *Clin Pharmacol Ther*. 2022;112:959-67.",
+   "doi": "10.1002/cpt.2526",
+   "title": "CPIC CYP2C19 and clopidogrel",
+   "source": "Clin Pharmacol Ther · 2022"
+  },
+  {
+   "text": "Bailey DG, Dresser G, Arnold JMO. Grapefruit-medication interactions: forbidden fruit or avoidable consequences? *CMAJ*. 2013;185:309-16.",
+   "doi": "10.1503/cmaj.120951",
+   "title": "Grapefruit-medication interactions",
+   "source": "CMAJ · 2013"
+  },
+  {
+   "text": "Markowitz JS, Donovan JL, DeVane CL, et al. Effect of St John's wort on drug metabolism by induction of cytochrome P450 3A4 enzyme. *JAMA*. 2003;290:1500-4.",
+   "doi": "10.1001/jama.290.11.1500",
+   "title": "St John's wort and CYP3A4",
+   "source": "JAMA · 2003"
+  },
+  {
+   "text": "Niemi M, Backman JT, Fromm MF, et al. Pharmacokinetic interactions with rifampicin: clinical relevance. *Clin Pharmacokinet*. 2003;42:819-50.",
+   "doi": "10.2165/00003088-200342090-00003",
+   "title": "Rifampicin interactions",
+   "source": "Clin Pharmacokinet · 2003"
+  },
+  {
+   "text": "Holbrook AM, Pereira JA, Labiris R, et al. Systematic overview of warfarin and its drug and food interactions. *Arch Intern Med*. 2005;165:1095-106.",
+   "doi": "10.1001/archinte.165.10.1095",
+   "title": "Warfarin interactions overview",
+   "source": "Arch Intern Med · 2005"
+  },
+  {
+   "text": "Naranjo CA, Busto U, Sellers EM, et al. A method for estimating the probability of adverse drug reactions. *Clin Pharmacol Ther*. 1981;30:239-45.",
+   "doi": "10.1038/clpt.1981.154",
+   "title": "Naranjo scale",
+   "source": "Clin Pharmacol Ther · 1981"
+  }
+ ],
+ "glossary": {
+  "pharmacokinetic drug interaction mechanisms": [
+   "Pharmacokinetic drug interaction mechanisms",
+   "Pharmacy page on absorption, distribution, metabolism, transporter and excretion interactions.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "pharmacodynamic drug interactions": [
+   "Pharmacodynamic drug interactions",
+   "Pharmacy page on additive, synergistic and antagonistic drug effects.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "phase i and phase ii drug metabolism": [
+   "Phase I and phase II drug metabolism",
+   "Pharmacy page on oxidation, conjugation and the main metabolic enzymes.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "cytochrome p450 catalytic cycle and metabolic soft-spot blocking": [
+   "Cytochrome P450 catalytic cycle and metabolic soft-spot blocking",
+   "Pharmacy page on how CYP enzymes oxidise drugs and how chemists block this.",
+   "Pharmacy › Pharmaceutical chemistry and medicinal chemistry"
+  ],
+  "cyp2c19 pharmacogenomics": [
+   "CYP2C19 pharmacogenomics: clopidogrel, PPIs, voriconazole, and SSRIs",
+   "Pharmacy page on CYP2C19 genotype and dosing.",
+   "Pharmacy › Pharmacogenomics and precision medicine"
+  ],
+  "cyp2d6 pharmacogenomics": [
+   "CYP2D6 pharmacogenomics: codeine, tramadol, tamoxifen, and antidepressants",
+   "Pharmacy page on CYP2D6 genotype and dosing.",
+   "Pharmacy › Pharmacogenomics and precision medicine"
+  ],
+  "pharmacogenomics fundamentals": [
+   "Pharmacogenomics fundamentals: star-allele nomenclature and phenotypes",
+   "Pharmacy page on star alleles and metaboliser phenotypes.",
+   "Pharmacy › Pharmacogenomics and precision medicine"
+  ],
+  "antiseizure medication interactions": [
+   "Antiseizure medication interactions",
+   "Pharmacy page on enzyme inducers and inhibitors among antiseizure drugs.",
+   "Pharmacy › Neurology pharmacotherapy"
+  ],
+  "warfarin drug and food interactions": [
+   "Warfarin drug and food interactions",
+   "Pharmacy page on warfarin interactions and INR.",
+   "Pharmacy › Hematology and anticoagulation pharmacy"
+  ],
+  "herbal supplements and grapefruit interactions": [
+   "Herbal supplements, grapefruit–drug interactions, CYP450, and pharmacogenomics nursing",
+   "Nursing page on herbal and grapefruit interactions.",
+   "Nursing › Medication administration and safety"
+  ],
+  "pediatric pharmacokinetics": [
+   "Pediatric pharmacokinetics",
+   "Pharmacy page on age-related changes in drug handling.",
+   "Pharmacy › Pediatric pharmacy"
+  ],
+  "polypharmacy": [
+   "Polypharmacy",
+   "Pharmacy page on managing many medicines at once.",
+   "Pharmacy › Geriatric pharmacy"
+  ],
+  "prodrugs": [
+   "Prodrugs",
+   "Pharmacy page on inactive drugs that need conversion.",
+   "Pharmacy › Medicinal chemistry"
+  ],
+  "absorption and first-pass metabolism": [
+   "Absorption and first-pass metabolism",
+   "Pharmacy page on gut and liver first-pass loss.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "drug clearance": [
+   "Drug clearance",
+   "Pharmacy page on clearance and extraction.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "fm": [
+   "Fraction metabolized (fm)",
+   "Share of a drug cleared through one metabolic pathway; the larger it is, the bigger an inhibitor or inducer effect.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "p-glycoprotein": [
+   "P-glycoprotein",
+   "Efflux transporter in gut, liver, kidney and brain that moves many drugs out of cells; often shares substrates and inhibitors with CYP3A4.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ]
+ }
+}

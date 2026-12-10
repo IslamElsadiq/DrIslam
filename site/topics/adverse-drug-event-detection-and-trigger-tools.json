@@ -1,0 +1,1557 @@
+{
+ "title": "Adverse drug event detection and trigger tools",
+ "aliases": [
+  "ADE",
+  "ADR",
+  "Trigger tool",
+  "Global Trigger Tool",
+  "IHI GTT",
+  "Naranjo",
+  "Pharmacovigilance",
+  "Medication safety surveillance"
+ ],
+ "category": [
+  "Pharmacy",
+  "Medication safety"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "An [[adverse drug event|ade]] (ADE) is harm caused by a medicine, whether or not an error was involved. Most ADEs are never reported. Pharmacists find them by looking for clues in the chart, labs and orders, not by waiting for someone to file a report {1, 2, 3}."
+    },
+    {
+     "p": "A [[trigger|trigger]] is a clue, such as a naloxone order, an INR above 6 or a sudden stop of a drug. A trigger is not an ADE. It tells you which chart to open. The reviewer then decides if harm occurred, how likely the drug was the cause, and whether it was preventable {4, 5}."
+    },
+    {
+     "p": "The IHI [[Global Trigger Tool|global-trigger-tool]] samples a small number of charts and finds many more events than voluntary reporting {6, 7}. The result is a rate per 1,000 patient-days that a hospital can track over time."
+    },
+    {
+     "p": "The pharmacist's tasks: choose and tune triggers, review the hits, assess causality (Naranjo), preventability and harm, report externally when needed, and use the findings to fix the system. Blame is not the goal; see [[just culture|just-culture]] {1, 5}."
+    },
+    {
+     "mindmap": {
+      "root": "ADE detection",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "ADR vs ADE vs error",
+         "Preventable ADE"
+        ]
+       },
+       {
+        "t": "Detection methods",
+        "s": "methods",
+        "c": [
+         "Voluntary reports miss most",
+         "Triggers find more"
+        ]
+       },
+       {
+        "t": "Trigger tools",
+        "s": "triggers",
+        "c": [
+         "Trigger = clue, not proof",
+         "Rate per 1,000 patient-days"
+        ]
+       },
+       {
+        "t": "Assessing a hit",
+        "s": "assess",
+        "c": [
+         "Naranjo causality",
+         "NCC MERP harm E to I"
+        ]
+       },
+       {
+        "t": "Reporting",
+        "s": "reporting",
+        "c": [
+         "Internal event system",
+         "MedWatch, Yellow Card"
+        ]
+       },
+       {
+        "t": "Program design",
+        "s": "program",
+        "c": [
+         "Tune by PPV",
+         "Avoid alert fatigue"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Antidote given",
+         "Serious ADE at 3 am"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Bates, Classen, Landrigan",
+         "Bates 2023"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "table": {
+      "label": "Term",
+      "cols": [
+       "Meaning",
+       "Example"
+      ],
+      "rows": [
+       {
+        "label": "Adverse drug reaction (ADR)",
+        "cells": [
+         "Harmful, unintended response to a drug at normal doses",
+         "Rash after a sulfonamide"
+        ]
+       },
+       {
+        "label": "Adverse drug event (ADE)",
+        "cells": [
+         "Any injury from medication use; includes ADRs and harm from errors",
+         "Bleeding from a warfarin overdose"
+        ]
+       },
+       {
+        "label": "Medication error",
+        "cells": [
+         "Preventable failure in the medication-use process, with or without harm",
+         "Wrong-dose order"
+        ]
+       },
+       {
+        "label": "Potential ADE",
+        "cells": [
+         "Error with the capacity to cause harm that was caught or did not harm",
+         "Ten-fold insulin dose caught by the pharmacist"
+        ]
+       },
+       {
+        "label": "Near miss",
+        "cells": [
+         "Error that did not reach the patient",
+         "Wrong drug pulled, caught at barcode scan"
+        ]
+       },
+       {
+        "label": "Preventable ADE",
+        "cells": [
+         "Harm due to an error",
+         "Opioid overdose after an order for the wrong patient"
+        ]
+       },
+       {
+        "label": "Non-preventable ADE",
+        "cells": [
+         "Harm despite appropriate use",
+         "Anaphylaxis to a first-ever penicillin dose"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       9
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**ADR is a subset of ADE:** every ADR is an ADE, but not every ADE is an ADR {9}",
+      "**Side effect:** an expected, usually minor effect that is not necessarily harmful",
+      "**Causality and preventability are separate questions:** a drug can cause an event that was not preventable",
+      "**Harm is measured separately:** severity scales (such as NCC MERP) grade the outcome"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "If an error injured the patient it is an ADE. If the drug was used correctly and still harmed, it is an ADE and an ADR. Know the nesting."
+     }
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "Detection methods",
+   "blocks": [
+    {
+     "table": {
+      "label": "Method",
+      "cols": [
+       "How it works",
+       "Strength",
+       "Weakness"
+      ],
+      "rows": [
+       {
+        "label": "Voluntary reporting",
+        "cells": [
+         "Staff file reports",
+         "Cheap; captures context and near misses",
+         "Misses most events; reporting bias"
+        ]
+       },
+       {
+        "label": "Chart review of all charts",
+        "cells": [
+         "Read everything",
+         "Thorough",
+         "Time and cost prohibitive"
+        ]
+       },
+       {
+        "label": "Direct observation",
+        "cells": [
+         "Observe administration",
+         "Finds administration errors",
+         "Very resource-heavy; Hawthorne effect"
+        ]
+       },
+       {
+        "label": "Pharmacist rounds and interview",
+        "cells": [
+         "Daily review, patient interview",
+         "Finds ADEs early; clinical context",
+         "Depends on staffing"
+        ]
+       },
+       {
+        "label": "Computer surveillance",
+        "cells": [
+         "Rules on labs, orders, antidotes",
+         "Continuous; high yield {1, 4}",
+         "Needs good data; false alerts"
+        ]
+       },
+       {
+        "label": "Administrative codes",
+        "cells": [
+         "ICD codes for drug harm",
+         "Large populations",
+         "Under-coded; poor detail"
+        ]
+       },
+       {
+        "label": "Trigger tool chart review",
+        "cells": [
+         "Sample of charts, trigger-led review",
+         "Standardised rate; more events than reports {6}",
+         "Needs trained reviewers; retrospective"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       4,
+       6,
+       8
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**No single method is enough:** programs combine voluntary reports, surveillance and a trigger sample {8}",
+      "**Computer monitoring beat voluntary reports early on:** Classen showed much higher yield {1}",
+      "**Outpatient care is also affected:** about one in four patients in one ambulatory study had an ADE {10}",
+      "**Comparisons matter:** the same hospital may look safe by reports and unsafe by trigger review {6}"
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Voluntary reports tell you what staff noticed and chose to write down. Triggers tell you what actually happened."
+     }
+    }
+   ]
+  },
+  {
+   "id": "triggers",
+   "title": "Trigger tools",
+   "blocks": [
+    {
+     "h": "Concept"
+    },
+    {
+     "ul": [
+      "**Trigger:** a flag, found in the record, that suggests an ADE may have occurred {4}",
+      "**Positive predictive value (PPV):** the share of triggers that turn out to be true ADEs",
+      "**A low-PPV trigger wastes review time and creates alert fatigue**",
+      "**Triggers are reviewed by a person:** a trigger alone never counts as an event {5}"
+     ]
+    },
+    {
+     "h": "Typical medication triggers"
+    },
+    {
+     "table": {
+      "label": "Trigger type",
+      "cols": [
+       "Examples",
+       "What to look for"
+      ],
+      "rows": [
+       {
+        "label": "Antidotes and rescue drugs",
+        "cells": [
+         "Naloxone, flumazenil, vitamin K, protamine, glucose 50%",
+         "Overdose, over-sedation, bleeding, hypoglycemia"
+        ]
+       },
+       {
+        "label": "Rescue symptom drugs",
+        "cells": [
+         "Diphenhydramine, epinephrine, antiemetics, antidiarrheals",
+         "Allergy, anaphylaxis, intolerance"
+        ]
+       },
+       {
+        "label": "Lab values",
+        "cells": [
+         "INR above 6, glucose below 50 mg/dL, platelets below 50 x 10^9/L, WBC below 3 x 10^9/L",
+         "Anticoagulant, insulin or marrow toxicity"
+        ]
+       },
+       {
+        "label": "Rising creatinine",
+        "cells": [
+         "Creatinine rising to about twice baseline",
+         "Nephrotoxins, dosing errors in renal impairment"
+        ]
+       },
+       {
+        "label": "Drug levels",
+        "cells": [
+         "Supratherapeutic vancomycin, digoxin, lithium, phenytoin",
+         "Toxicity or incorrect dosing"
+        ]
+       },
+       {
+        "label": "Orders",
+        "cells": [
+         "Abrupt stop of a drug; new antihyperkalemic after a drug start",
+         "Intolerance or toxicity"
+        ]
+       },
+       {
+        "label": "Other",
+        "cells": [
+         "Positive C. difficile test, hypotension with sedatives, fall after new drug",
+         "Antibiotic harm; over-sedation; falls"
+        ]
+       }
+      ],
+      "cite": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Thresholds shown are typical examples; each hospital sets its own and tunes them by PPV {4, 5}**"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "IHI Global Trigger Tool method"
+    },
+    {
+     "ul": [
+      "**Sample:** a small random sample of closed charts per period, in the IHI method about 20 every two weeks {5}",
+      "**Review time:** limited to about 20 minutes per chart {5}",
+      "**Reviewers:** two or three trained reviewers; a physician authenticates events {5}",
+      "**Scope:** modules include medication, care, surgical, ICU, perinatal and ED triggers",
+      "**Harm counted:** events reaching NCC MERP category E to I {5}",
+      "**Output:** events per 1,000 patient-days, events per 100 admissions, percent of admissions with an event"
+     ]
+    },
+    {
+     "table": {
+      "label": "Metric",
+      "cols": [
+       "Formula",
+       "Worked example"
+      ],
+      "rows": [
+       {
+        "label": "Events per 1,000 patient-days",
+        "cells": [
+         "(events / patient-days) x 1,000",
+         "12 events in 800 patient-days = 15.0"
+        ]
+       },
+       {
+        "label": "Events per 100 admissions",
+        "cells": [
+         "(events / admissions) x 100",
+         "12 events in 90 admissions = 13.3"
+        ]
+       },
+       {
+        "label": "Percent of admissions with an event",
+        "cells": [
+         "(admissions with at least 1 event / admissions) x 100",
+         "9 of 90 = 10%"
+        ]
+       },
+       {
+        "label": "Trigger PPV",
+        "cells": [
+         "true ADEs found / triggers reviewed",
+         "6 of 40 = 15%"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "h": "NCC MERP harm index"
+    },
+    {
+     "table": {
+      "label": "Category",
+      "cols": [
+       "Meaning"
+      ],
+      "rows": [
+       {
+        "label": "A",
+        "cells": [
+         "Circumstances could cause an error"
+        ]
+       },
+       {
+        "label": "B",
+        "cells": [
+         "Error did not reach the patient"
+        ]
+       },
+       {
+        "label": "C",
+        "cells": [
+         "Reached the patient, no harm"
+        ]
+       },
+       {
+        "label": "D",
+        "cells": [
+         "Reached the patient, needs monitoring to confirm no harm"
+        ]
+       },
+       {
+        "label": "E",
+        "cells": [
+         "Temporary harm needing intervention"
+        ]
+       },
+       {
+        "label": "F",
+        "cells": [
+         "Temporary harm needing hospitalisation or longer stay"
+        ]
+       },
+       {
+        "label": "G",
+        "cells": [
+         "Permanent harm"
+        ]
+       },
+       {
+        "label": "H",
+        "cells": [
+         "Intervention to sustain life"
+        ]
+       },
+       {
+        "label": "I",
+        "cells": [
+         "Death"
+        ]
+       }
+      ],
+      "cite": [
+       5
+      ]
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "A trigger is a smoke alarm, not a fire. It sends you to look; it does not say there is a fire."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A trigger tool review flags a patient who received naloxone after surgery. What does this prove?",
+      "options": [
+       "An opioid ADE definitely occurred",
+       "A trigger fired and the chart should be reviewed for harm",
+       "The nurse made an error",
+       "A voluntary report is required",
+       "The patient had an opioid allergy"
+      ],
+      "a": 1,
+      "why": "A trigger only identifies a chart for review. The reviewer decides if an event occurred, its cause and its harm category {4, 5}.",
+      "cite": [
+       4,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "assess",
+   "title": "Assessing a suspected ADE",
+   "blocks": [
+    {
+     "flow": {
+      "title": "From trigger to action",
+      "cols": 3,
+      "cite": [
+       4,
+       5,
+       12
+      ],
+      "nodes": [
+       {
+        "id": "s",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Trigger fires"
+       },
+       {
+        "id": "a",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Open the chart",
+        "items": [
+         "Drug, dose, timing",
+         "Labs, vitals, notes"
+        ]
+       },
+       {
+        "id": "q",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Was there patient harm?"
+       },
+       {
+        "id": "ok",
+        "r": 3,
+        "c": 3,
+        "k": "ok",
+        "t": "No event",
+        "items": [
+         "Close; log PPV"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Assess the event",
+        "items": [
+         "Causality: Naranjo score",
+         "Harm: NCC MERP E to I",
+         "Preventability: error or misuse?"
+        ]
+       },
+       {
+        "id": "x",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Act",
+        "items": [
+         "Treat, hold or change drug",
+         "Report internally",
+         "Report to FDA if serious",
+         "Fix the system"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "s",
+        "a"
+       ],
+       [
+        "a",
+        "q"
+       ],
+       [
+        "q",
+        "ok",
+        "No"
+       ],
+       [
+        "q",
+        "h",
+        "Yes"
+       ],
+       [
+        "h",
+        "x"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Naranjo causality scale"
+    },
+    {
+     "calc": {
+      "title": "Naranjo adverse drug reaction probability scale",
+      "cite": [
+       12
+      ],
+      "items": [
+       {
+        "t": "Previous conclusive reports of this reaction?",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Did the event appear after the drug was given?",
+        "opts": [
+         [
+          "Yes",
+          2
+         ],
+         [
+          "No",
+          -1
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Did it improve when the drug was stopped or an antagonist given?",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Did it reappear when the drug was re-given?",
+        "opts": [
+         [
+          "Yes",
+          2
+         ],
+         [
+          "No",
+          -1
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Are there alternative causes that could explain it?",
+        "opts": [
+         [
+          "Yes",
+          -1
+         ],
+         [
+          "No",
+          2
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Did it reappear with a placebo?",
+        "opts": [
+         [
+          "Yes",
+          -1
+         ],
+         [
+          "No",
+          1
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Was the drug detected in blood at toxic concentration?",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Was the reaction more severe with a higher dose or less with a lower dose?",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Did the patient have a similar reaction to the same or similar drug before?",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       },
+       {
+        "t": "Was the event confirmed by objective evidence?",
+        "opts": [
+         [
+          "Yes",
+          1
+         ],
+         [
+          "No",
+          0
+         ],
+         [
+          "Do not know",
+          0
+         ]
+        ]
+       }
+      ],
+      "bands": [
+       {
+        "max": 0,
+        "t": "Doubtful",
+        "d": "Unlikely to be drug-related."
+       },
+       {
+        "min": 1,
+        "max": 4,
+        "t": "Possible"
+       },
+       {
+        "min": 5,
+        "max": 8,
+        "t": "Probable"
+       },
+       {
+        "min": 9,
+        "t": "Definite"
+       }
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Naranjo limits:** it scores likelihood, not preventability or severity {12}",
+      "**Rechallenge** is rarely done when the reaction was serious; score it as 'do not know'",
+      "**Preventability:** a separate review asks about inappropriate drug, dose, route, missed monitoring, known interaction, allergy, toxic level or non-adherence; yes to any means preventable",
+      "**Document:** drug, onset, dose, treatment given, outcome, scores and reviewer"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient develops a rash 3 days after starting a new antibiotic (+2). It resolved after stopping (+1). No rechallenge. No other cause (+2). No prior reports (0) and no objective test, drug level or dose relation (0). Other items unknown. What is the Naranjo category?",
+      "options": [
+       "Doubtful",
+       "Possible",
+       "Probable",
+       "Definite",
+       "Cannot be scored"
+      ],
+      "a": 2,
+      "why": "Total = 2 + 1 + 2 = 5, which is probable (5 to 8). Prior conclusive reports of such rash would add 1 point {12}.",
+      "cite": [
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "reporting",
+   "title": "Reporting and communication",
+   "blocks": [
+    {
+     "ul": [
+      "**Internal event system:** report every ADE and potential ADE; include harm category",
+      "**Disclosure:** the clinical team informs the patient per hospital policy",
+      "**FDA MedWatch (US):** voluntary reporting of serious ADEs, product problems and errors",
+      [
+       "Serious means death, life-threatening, hospitalisation, disability, congenital anomaly or needing intervention",
+       "Vaccine events go to VAERS"
+      ],
+      "**UK:** Yellow Card scheme (MHRA)",
+      "**Saudi Arabia:** SFDA National Pharmacovigilance Centre",
+      "**Feedback loop:** summarise findings for the P&T or medication-safety committee",
+      "**Outpatient and community pharmacy:** report suspected ADRs and product defects through the same national systems"
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "ul": [
+      "**Share quickly:** a hit that shows a systemic fault (for example a missing renal dosing alert) needs a fix, not a name",
+      "**Culture:** use [[just culture|just-culture]] and root-cause methods; see [[root cause analysis of medication errors|rca-page]]",
+      "**Data to include:** drug, dose, route, indication, onset, de-challenge, outcome, other drugs"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "program",
+   "title": "Building a pharmacist trigger program",
+   "blocks": [
+    {
+     "ul": [
+      "**Choose triggers**",
+      [
+       "Start with antidotes and a few labs",
+       "Add triggers for your high-alert drugs (anticoagulants, insulin, opioids)",
+       "Use local drug list and local data"
+      ],
+      "**Tune by PPV**",
+      [
+       "Track hits and true ADEs for each trigger",
+       "Drop or tighten triggers with a very low yield",
+       "Keep ones that find severe harm even if PPV is modest"
+      ],
+      "**Alert design**",
+      [
+       "Send alerts to the pharmacist worklist, not to every prescriber",
+       "Limit alert volume; see [[alert fatigue|alert-fatigue]] {15}"
+      ],
+      "**Workflow**",
+      [
+       "Daily surveillance report",
+       "Review within one shift",
+       "Intervene on active patients, not only retrospectively"
+      ],
+      "**Governance**",
+      [
+       "Report rates to the medication-safety committee",
+       "Repeat the trigger sample every period",
+       "Avoid using rates to rank individuals"
+      ],
+      "**Settings**",
+      [
+       "Hospital ward and ICU {15}",
+       "Ambulatory care {10, 11}",
+       "Long-term care: triggers should reflect frail-patient drugs"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Limits"
+    },
+    {
+     "ul": [
+      "**Records:** harm that was not documented cannot be found",
+      "**Sensitivity:** triggers miss events with no clue in the chart {5, 8}",
+      "**Reviewer variation:** trained reviewers still disagree on some events {5}",
+      "**Rates are for trends:** do not compare hospitals without standardisation {5, 6}",
+      "**Retrospective:** a sample does not catch the patient who needs help now"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A good trigger list is short. Ten triggers with a clear action beat a hundred that nobody answers."
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency and on-call",
+   "blocks": [
+    {
+     "ul": [
+      "**Red flags**",
+      [
+       "Naloxone, flumazenil or glucose given overnight",
+       "INR above 6 or a bleeding patient on anticoagulant",
+       "Potassium above 6.0 mmol/L after a new drug",
+       "Rapid creatinine rise with nephrotoxins on board",
+       "Anaphylaxis after a first dose"
+      ],
+      "**First 10 minutes**",
+      [
+       "Check the patient is being assessed by the team",
+       "Verify the drug, dose, route and time of the last dose",
+       "Stop or hold the suspected drug per the prescriber",
+       "Find the antidote and the dose per local protocol",
+       "Order the confirming lab if missing"
+      ],
+      "**Antidote and rescue checks (verify)**",
+      [
+       "Naloxone: dose and repeat per local protocol; watch for renarcotisation",
+       "Flumazenil: seizure risk in benzodiazepine dependence",
+       "Vitamin K and prothrombin complex: per local anticoagulation protocol",
+       "Dextrose for hypoglycemia: per local protocol"
+      ],
+      "**Then**",
+      [
+       "Record the event in the safety system before end of shift",
+       "Save the order and verification history",
+       "Phone the on-call physician for any serious harm",
+       "Tell the day pharmacist for follow-up and causality review"
+      ],
+      "**Common 3 am pitfalls**",
+      [
+       "Treating the trigger and missing the cause: find why",
+       "Restarting the drug on the next shift without a plan",
+       "Not documenting the dose and time of the antidote",
+       "Reporting later from memory with missing data"
+      ]
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "After an overnight antidote, write down drug, dose, time, who was called and the patient's response before you leave. Day staff cannot rebuild it from memory."
+     }
+    },
+    {
+     "flow": {
+      "title": "Serious suspected ADE overnight",
+      "cols": 3,
+      "cite": [
+       1,
+       15
+      ],
+      "nodes": [
+       {
+        "id": "s",
+        "r": 1,
+        "c": 2,
+        "k": "warn",
+        "t": "Antidote order or critical lab"
+       },
+       {
+        "id": "a",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Check the patient",
+        "items": [
+         "Team at bedside",
+         "Drug, dose, time"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Hold suspect drug",
+        "items": [
+         "Antidote per protocol",
+         "Monitor"
+        ]
+       },
+       {
+        "id": "q",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "Serious harm?"
+       },
+       {
+        "id": "r",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Escalate",
+        "items": [
+         "On-call physician",
+         "Safety report"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 1,
+        "k": "ok",
+        "t": "Document",
+        "items": [
+         "Hand over to day team"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "s",
+        "a"
+       ],
+       [
+        "a",
+        "h"
+       ],
+       [
+        "a",
+        "q"
+       ],
+       [
+        "q",
+        "r",
+        "Yes"
+       ],
+       [
+        "h",
+        "f"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and controversies",
+   "blocks": [
+    {
+     "h": "Key studies"
+    },
+    {
+     "table": {
+      "label": "Study",
+      "cols": [
+       "Finding"
+      ],
+      "rows": [
+       {
+        "label": "Classen 1991 {1}",
+        "cells": [
+         "Computer surveillance found many more ADEs than voluntary reports"
+        ]
+       },
+       {
+        "label": "Bates 1995 {2}",
+        "cells": [
+         "About 6.5 ADEs per 100 admissions; about 28% preventable"
+        ]
+       },
+       {
+        "label": "Classen 1997 {3}",
+        "cells": [
+         "ADEs prolonged hospital stay and raised cost"
+        ]
+       },
+       {
+        "label": "Lazarou 1998 {13}",
+        "cells": [
+         "Serious ADRs in hospitalised patients were common, with a small fatal share"
+        ]
+       },
+       {
+        "label": "Landrigan 2010 {7}",
+        "cells": [
+         "Harm was common in NC hospitals and showed no clear decline over 2002 to 2007"
+        ]
+       },
+       {
+        "label": "Classen 2011 {6}",
+        "cells": [
+         "Global Trigger Tool found far more events than other methods"
+        ]
+       },
+       {
+        "label": "Bates 2023 {14}",
+        "cells": [
+         "Adverse events in about one in four admissions; drug events were the commonest type"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2,
+       3,
+       6,
+       7,
+       13,
+       14
+      ]
+     },
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "evidence": {
+      "title": "Selected positions",
+      "system": "GRADE",
+      "items": [
+       {
+        "rec": "Use more than one detection method; voluntary reporting alone under-detects ADEs.",
+        "strength": "Expert consensus",
+        "cite": [
+         8,
+         6
+        ]
+       },
+       {
+        "rec": "Trigger-led chart review gives a standardised, repeatable rate over time.",
+        "strength": "Observational",
+        "cite": [
+         5,
+         6
+        ]
+       },
+       {
+        "rec": "ICU medication safety needs pharmacist-led surveillance and prevention.",
+        "strength": "Guideline statement",
+        "cite": [
+         15
+        ]
+       }
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Reliability:** trained reviewers still disagree on events {5}",
+      "**Preventability and harm judgments:** subjective; use two reviewers {5}",
+      "**Whether rates improve safety:** measurement alone does not cut harm {7}",
+      "**Automated triggers versus manual review:** machine surveillance scales but may miss context {11, 16}",
+      "**Public reporting:** risk of gaming if rates are used for ranking"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which statement about voluntary event reporting is most accurate?",
+      "options": [
+       "It detects most ADEs",
+       "It is the best method for calculating ADE rates",
+       "It misses most ADEs and cannot give reliable rates",
+       "It replaces trigger review",
+       "It always shows preventability"
+      ],
+      "a": 2,
+      "why": "Voluntary reports capture a small fraction of events and cannot give reliable rates. Trigger and surveillance methods find many more {1, 6}.",
+      "cite": [
+       1,
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Harm from a drug with or without an error",
+        "Adverse drug event (ADE)"
+       ],
+       [
+        "Harmful reaction at normal doses",
+        "Adverse drug reaction (ADR)"
+       ],
+       [
+        "Error that could have harmed but did not",
+        "Potential ADE or near miss"
+       ],
+       [
+        "Clue that sends you to review a chart",
+        "Trigger"
+       ],
+       [
+        "Share of triggers that are real ADEs",
+        "Positive predictive value"
+       ],
+       [
+        "Naranjo 9 or more",
+        "Definite ADR"
+       ],
+       [
+        "Naranjo 5 to 8",
+        "Probable ADR"
+       ],
+       [
+        "Naranjo 1 to 4",
+        "Possible ADR"
+       ],
+       [
+        "Naranjo 0 or less",
+        "Doubtful"
+       ],
+       [
+        "Temporary harm needing intervention",
+        "NCC MERP category E"
+       ],
+       [
+        "Harm categories counted by the IHI trigger tool",
+        "E to I"
+       ],
+       [
+        "Detection method that misses most events",
+        "Voluntary reporting"
+       ],
+       [
+        "US national ADE reporting system",
+        "FDA MedWatch"
+       ]
+      ],
+      "cite": [
+       5,
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "A trigger is a prompt for chart review, not an ADE {4, 5}.",
+      "ADR is a subset of ADE; a medication error that harms is an ADE but not an ADR {9}.",
+      "Naranjo bands: 9 or more definite, 5 to 8 probable, 1 to 4 possible, 0 or less doubtful {12}.",
+      "NCC MERP E to I is harm; GTT counts events in these categories {5}.",
+      "Antidote orders (naloxone, flumazenil, vitamin K) are classic triggers {4}.",
+      "Classen showed computer surveillance beats voluntary reporting {1}.",
+      "In one study the GTT found up to ten times more events than other methods {6}."
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "An ICU pharmacist reviews 40 flagged charts from a hypoglycemia trigger (glucose below 50 mg/dL) and finds 6 true ADEs. What is this trigger's PPV?",
+      "options": [
+       "6%",
+       "15%",
+       "40%",
+       "60%",
+       "Cannot be calculated"
+      ],
+      "a": 1,
+      "why": "PPV = true ADEs / triggers reviewed = 6/40 = 15%. A low PPV means the trigger needs tuning or a different threshold {4, 5}.",
+      "cite": [
+       4,
+       5
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Classen DC, Pestotnik SL, Evans RS, Burke JP. Computerized surveillance of adverse drug events in hospital patients. *JAMA*. 1991;266:2847–2851.",
+   "doi": "10.1001/jama.1991.03470200059035",
+   "title": "Computerized ADE surveillance",
+   "source": "JAMA · 1991"
+  },
+  {
+   "text": "Bates DW, Cullen DJ, Laird N, et al. Incidence of adverse drug events and potential adverse drug events: implications for prevention. *JAMA*. 1995;274:29–34.",
+   "doi": "10.1001/jama.1995.03530010043033",
+   "title": "Incidence of ADEs",
+   "source": "JAMA · 1995"
+  },
+  {
+   "text": "Classen DC, Pestotnik SL, Evans RS, et al. Adverse drug events in hospitalized patients: excess length of stay, extra costs, and attributable mortality. *JAMA*. 1997;277:301–306.",
+   "doi": "10.1001/jama.1997.03540280039031",
+   "title": "ADE excess stay and cost",
+   "source": "JAMA · 1997"
+  },
+  {
+   "text": "Rozich JD, Haraden CR, Resar RK. Adverse drug event trigger tool: a practical methodology for measuring medication related harm. *Qual Saf Health Care*. 2003;12:194–200.",
+   "doi": "10.1136/qhc.12.3.194",
+   "title": "ADE trigger tool methodology",
+   "source": "Qual Saf Health Care · 2003"
+  },
+  {
+   "text": "Naessens JM, O'Byrne TJ, Johnson MG, et al. Measuring hospital adverse events: assessing inter-rater reliability and trigger performance of the Global Trigger Tool. *Int J Qual Health Care*. 2010;22:266–274.",
+   "doi": "10.1093/intqhc/mzq026",
+   "title": "Global Trigger Tool reliability",
+   "source": "Int J Qual Health Care · 2010"
+  },
+  {
+   "text": "Classen DC, Resar R, Griffin F, et al. 'Global Trigger Tool' shows that adverse events in hospitals may be ten times greater than previously measured. *Health Aff*. 2011;30:581–589.",
+   "doi": "10.1377/hlthaff.2011.0190",
+   "title": "Global Trigger Tool and event rates",
+   "source": "Health Aff · 2011"
+  },
+  {
+   "text": "Landrigan CP, Parry GJ, Bones CB, et al. Temporal trends in rates of patient harm resulting from medical care. *N Engl J Med*. 2010;363:2124–2134.",
+   "doi": "10.1056/NEJMsa1004404",
+   "title": "Temporal trends in patient harm",
+   "source": "NEJM · 2010"
+  },
+  {
+   "text": "Murff HJ, Patel VL, Hripcsak G, Bates DW. Detecting adverse events for patient safety research: a review of current methodologies. *J Biomed Inform*. 2003;36:131–143.",
+   "doi": "10.1016/j.jbi.2003.08.003",
+   "title": "Methods to detect adverse events",
+   "source": "J Biomed Inform · 2003"
+  },
+  {
+   "text": "Edwards IR, Aronson JK. Adverse drug reactions: definitions, diagnosis, and management. *Lancet*. 2000;356:1255–1259.",
+   "doi": "10.1016/S0140-6736(00)02799-9",
+   "title": "ADR definitions and management",
+   "source": "Lancet · 2000"
+  },
+  {
+   "text": "Gandhi TK, Weingart SN, Borus J, et al. Adverse drug events in ambulatory care. *N Engl J Med*. 2003;348:1556–1564.",
+   "doi": "10.1056/NEJMsa020703",
+   "title": "ADEs in ambulatory care",
+   "source": "NEJM · 2003"
+  },
+  {
+   "text": "Honigman B, Lee J, Rothschild J, et al. Using computerized data to identify adverse drug events in outpatients. *J Am Med Inform Assoc*. 2001;8:254–266.",
+   "doi": "10.1136/jamia.2001.0080254",
+   "title": "Computerized ADE detection outpatients",
+   "source": "JAMIA · 2001"
+  },
+  {
+   "text": "Naranjo CA, Busto U, Sellers EM, et al. A method for estimating the probability of adverse drug reactions. *Clin Pharmacol Ther*. 1981;30:239–245.",
+   "doi": "10.1038/clpt.1981.154",
+   "title": "Naranjo ADR probability scale",
+   "source": "Clin Pharmacol Ther · 1981"
+  },
+  {
+   "text": "Lazarou J, Pomeranz BH, Corey PN. Incidence of adverse drug reactions in hospitalized patients: a meta-analysis of prospective studies. *JAMA*. 1998;279:1200–1205.",
+   "doi": "10.1001/jama.279.15.1200",
+   "title": "ADR incidence meta-analysis",
+   "source": "JAMA · 1998"
+  },
+  {
+   "text": "Bates DW, Levine DM, Salem A, et al. The safety of inpatient health care. *N Engl J Med*. 2023;388:142–153.",
+   "doi": "10.1056/NEJMsa2206117",
+   "title": "Safety of inpatient health care",
+   "source": "NEJM · 2023"
+  },
+  {
+   "text": "Kane-Gill SL, Dasta JF, Buckley MS, et al. Clinical practice guideline: safe medication use in the ICU. *Crit Care Med*. 2017;45:1530–1540.",
+   "doi": "10.1097/CCM.0000000000002533",
+   "title": "Safe medication use in the ICU",
+   "source": "Crit Care Med · 2017"
+  },
+  {
+   "text": "Kennerly DA, Kudyakov R, da Graca B, et al. Characterization of adverse events detected in a large health care delivery system using an enhanced Global Trigger Tool over a five-year interval. *Health Serv Res*. 2014;49:1407–1425.",
+   "doi": "10.1111/1475-6773.12163",
+   "title": "Enhanced Global Trigger Tool over five years",
+   "source": "Health Serv Res · 2014"
+  }
+ ],
+ "glossary": {
+  "ade": [
+   "Adverse drug event",
+   "Harm caused by a medication, including harm from errors and from reactions at normal doses.",
+   "Pharmacy › Medication safety"
+  ],
+  "adr": [
+   "Adverse drug reaction",
+   "Noxious, unintended response to a drug at doses normally used; a subset of ADEs.",
+   "Pharmacy › Medication safety"
+  ],
+  "trigger": [
+   "Trigger",
+   "A clue in the record (drug, lab, order) that prompts a chart review for an ADE.",
+   "Pharmacy › Medication safety"
+  ],
+  "global-trigger-tool": [
+   "IHI Global Trigger Tool",
+   "Standardised, trigger-led chart review of a small random sample to estimate harm rates.",
+   "Pharmacy › Medication safety"
+  ],
+  "just-culture": [
+   "Just culture",
+   "Safety culture that separates human error, at-risk behaviour and reckless behaviour; see the just culture topic.",
+   "Pharmacy › Medication safety"
+  ],
+  "rca-page": [
+   "Root cause analysis",
+   "Structured review of a serious event to find system causes; see the RCA topic for medication errors.",
+   "Pharmacy › Medication safety"
+  ],
+  "alert-fatigue": [
+   "Alert fatigue",
+   "Ignoring alerts because too many are low value; see the alert fatigue mitigation topic.",
+   "Pharmacy › Medication safety"
+  ],
+  "ppv": [
+   "Positive predictive value",
+   "Share of positive results (here, triggers) that are true events.",
+   "Statistics › Diagnostic accuracy"
+  ],
+  "naranjo": [
+   "Naranjo scale",
+   "Ten-question score estimating the probability that a drug caused a reaction.",
+   "Pharmacy › Medication safety"
+  ],
+  "ncc-merp": [
+   "NCC MERP index",
+   "Nine-category scale (A to I) grading medication error outcomes from no error to death.",
+   "Pharmacy › Medication safety"
+  ],
+  "medwatch": [
+   "FDA MedWatch",
+   "US FDA voluntary system for reporting adverse events and product problems.",
+   "Pharmacy › Medication safety"
+  ],
+  "near-miss": [
+   "Near miss",
+   "Error caught before reaching the patient.",
+   "Pharmacy › Medication safety"
+  ],
+  "high-alert-medication": [
+   "High-alert medication",
+   "Drug with higher risk of serious harm when used in error, such as insulin, opioids, anticoagulants.",
+   "Pharmacy › Medication safety"
+  ],
+  "antidote": [
+   "Antidote",
+   "Agent that reverses or blocks a drug's effect, such as naloxone or vitamin K.",
+   "Pharmacy › Toxicology"
+  ],
+  "preventable-ade": [
+   "Preventable ADE",
+   "ADE caused by an error or inappropriate use.",
+   "Pharmacy › Medication safety"
+  ],
+  "pharmacovigilance": [
+   "Pharmacovigilance",
+   "Detection, assessment and prevention of adverse effects of medicines.",
+   "Pharmacy › Medication safety"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

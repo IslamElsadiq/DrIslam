@@ -1,0 +1,1431 @@
+{
+ "title": "Drug-induced QT prolongation",
+ "category": [
+  "Pharmacy",
+  "Medication safety"
+ ],
+ "aliases": [
+  "QT prolongation",
+  "QTc",
+  "torsades",
+  "TdP",
+  "acquired long QT",
+  "long QT drugs",
+  "QT drugs"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Many drugs block the cardiac potassium channel (hERG, IKr) and lengthen ventricular repolarization, seen on the ECG as a longer **QT interval**. In a minority of patients this triggers **torsades de pointes**, a polymorphic ventricular tachycardia that can cause syncope or sudden death. {1, 2}"
+    },
+    {
+     "p": "Risk comes from the drug, the dose, the patient and the context. Female sex, older age, low potassium, low magnesium, bradycardia, heart disease, kidney or liver disease, congenital long QT and interacting drugs all add up. A single QT drug in a healthy patient is usually safe; three risk factors plus two QT drugs is not. {1, 2, 3, 9}"
+    },
+    {
+     "p": "The pharmacist's tasks are to flag combinations, check electrolytes and baseline QTc, apply dose caps (for example citalopram), arrange ECG monitoring, remove interactions that raise drug levels, and know the first-line response to a QTc above 500 ms. {2, 4, 5, 12}"
+    },
+    {
+     "p": "For the inherited disease see the medical [[long QT syndrome|long qt syndrome]] page. For a nursing view of methadone and QTc see [[methadone and QTc|methadone qtc]]. For the alert-design problem see [[alert fatigue mitigation|alert fatigue mitigation]]."
+    },
+    {
+     "mindmap": {
+      "root": "Drug-induced QT prolongation",
+      "nodes": [
+       {
+        "t": "Mechanism",
+        "s": "mechanism",
+        "c": [
+         "hERG block, early afterdepolarizations",
+         "Torsades de pointes"
+        ]
+       },
+       {
+        "t": "Measuring QTc",
+        "s": "measure",
+        "c": [
+         "Bazett, Fridericia, Framingham",
+         "500 ms or +60 ms"
+        ]
+       },
+       {
+        "t": "Risk factors",
+        "s": "risk",
+        "c": [
+         "Patient and drug factors",
+         "Electrolytes, bradycardia"
+        ]
+       },
+       {
+        "t": "Drugs",
+        "s": "drugs",
+        "c": [
+         "Antiarrhythmics, antipsychotics",
+         "Macrolides, quinolones, SSRIs"
+        ]
+       },
+       {
+        "t": "Approach",
+        "s": "approach",
+        "c": [
+         "Baseline ECG, K, Mg",
+         "Dose caps and alternatives"
+        ]
+       },
+       {
+        "t": "Interactions",
+        "s": "interactions",
+        "c": [
+         "Cytochrome P450 inhibitors",
+         "Additive QT drugs"
+        ]
+       },
+       {
+        "t": "Monitoring",
+        "s": "monitoring",
+        "c": [
+         "ECG timing",
+         "Electrolytes"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "QTc over 500 ms",
+         "Torsades: magnesium, pacing"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "title": "Mechanism and pathophysiology",
+   "blocks": [
+    {
+     "ul": [
+      "**Ventricular repolarization:** Outward potassium current (IKr, hERG channel) ends the action potential {1}",
+      "**Drug effect:** Blocking IKr lengthens the action potential and the QT interval {1}",
+      "**Early afterdepolarizations:** Inward currents reopen during the long plateau and trigger extra beats {1, 9}",
+      "**Torsades de pointes:** Pause-dependent, polymorphic VT; often starts after a long-short sequence {1, 2}",
+      "**Reserve:** Healthy hearts have repolarization reserve; low potassium, low magnesium, female sex and genetic variants reduce it {1, 9}",
+      "**QT is a surrogate:** The QT interval is imperfect; some drugs (amiodarone) prolong QT with low torsades risk {1, 8}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "flow": {
+      "title": "From drug to torsades",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 1,
+        "k": "start",
+        "t": "Drug blocks IKr (hERG)"
+       },
+       {
+        "id": "b",
+        "r": 1,
+        "c": 2,
+        "k": "test",
+        "t": "Action potential and QT lengthen"
+       },
+       {
+        "id": "c",
+        "r": 1,
+        "c": 3,
+        "k": "q",
+        "t": "Reserve low or trigger present?"
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Early afterdepolarizations",
+        "items": [
+         "Pause, bradycardia, low K or Mg"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "dx",
+        "t": "Torsades de pointes",
+        "items": [
+         "Syncope or sudden death"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 2,
+        "c": 2,
+        "k": "ok",
+        "t": "QT long but no arrhythmia"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "f",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ]
+      ],
+      "cite": [
+       1,
+       9
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Prolonged QT is a marker, not the disease. The danger is the arrhythmia that long repolarization allows when reserve is low. {1}"
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "measure",
+   "title": "Measuring and interpreting the QTc",
+   "blocks": [
+    {
+     "h": "Formulas {6, 7}"
+    },
+    {
+     "ul": [
+      "**Bazett:** QTc = QT ÷ √RR (RR in seconds); overcorrects at fast heart rates",
+      "**Fridericia:** QTc = QT ÷ ∛RR; more stable across heart rates",
+      "**Framingham:** QTc = QT + 154 × (1 − RR)",
+      "**Hodges:** QTc = QT + 1.75 × (heart rate − 60)",
+      "**Choose and document one formula;** Fridericia or Framingham perform better than Bazett at extreme rates {6}"
+     ]
+    },
+    {
+     "h": "Worked examples (arithmetic from the formulas)"
+    },
+    {
+     "table": {
+      "cols": [
+       "Bazett (ms)",
+       "Fridericia (ms)",
+       "Framingham (ms)"
+      ],
+      "rows": [
+       {
+        "label": "Heart rate 60, QT 400 ms",
+        "cells": [
+         "400",
+         "400",
+         "400"
+        ]
+       },
+       {
+        "label": "Heart rate 100, QT 340 ms",
+        "cells": [
+         "439",
+         "403",
+         "402"
+        ]
+       },
+       {
+        "label": "Heart rate 50, QT 440 ms",
+        "cells": [
+         "402",
+         "414",
+         "409"
+        ]
+       },
+       {
+        "label": "Heart rate 110, QT 360 ms",
+        "cells": [
+         "487",
+         "441",
+         "430"
+        ]
+       }
+      ],
+      "label": "Case",
+      "cite": [
+       6
+      ]
+     }
+    },
+    {
+     "h": "Interpretation {2, 7}"
+    },
+    {
+     "ul": [
+      "**Typical upper limits:** About 450 ms in men and 460 ms in women (varies by source) {7}",
+      "**QTc above 500 ms, or a rise of more than 60 ms from baseline:** High-risk marker; act at once {2}",
+      "**Wide QRS or bundle branch block:** QTc overestimates repolarization; use JT interval or the specialist's rule {7}",
+      "**Atrial fibrillation:** Average over several beats",
+      "**Technique:** Measure from the start of QRS to the end of the T wave in lead II or V5; use the tangent method {7, 16}",
+      "**Machine values:** Check manually if a drug decision depends on them"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "The QTc number depends on the formula. When a patient is near 500 ms, record the formula and heart rate; Bazett can add 40 or more milliseconds at a fast rate. {6}"
+     },
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "risk",
+   "title": "Risk factors",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Examples",
+       "Why it matters"
+      ],
+      "rows": [
+       {
+        "label": "Female sex",
+        "cells": [
+         "Longer baseline QT; higher torsades risk",
+         "Sex hormones affect repolarization {1}"
+        ]
+       },
+       {
+        "label": "Older age",
+        "cells": [
+         "Reduced reserve; more drugs",
+         "Often with kidney disease {3}"
+        ]
+       },
+       {
+        "label": "Heart disease",
+        "cells": [
+         "Heart failure, myocardial infarction, hypertrophy",
+         "Prolonged repolarization at baseline {2, 3}"
+        ]
+       },
+       {
+        "label": "Bradycardia or pauses",
+        "cells": [
+         "Sinus bradycardia, AV block, post-conversion pause",
+         "Triggers early afterdepolarizations {2}"
+        ]
+       },
+       {
+        "label": "Electrolyte disturbance",
+        "cells": [
+         "Low potassium, magnesium, calcium",
+         "Common with loop diuretics, PPIs, vomiting and diarrhea {2, 3}"
+        ]
+       },
+       {
+        "label": "Congenital long QT or family history",
+        "cells": [
+         "Known mutation, unexplained sudden death",
+         "Avoid all QT drugs {2, 10}"
+        ]
+       },
+       {
+        "label": "Renal or hepatic impairment",
+        "cells": [
+         "Raised drug levels",
+         "Reduce dose of renally or hepatically cleared QT drugs"
+        ]
+       },
+       {
+        "label": "Pharmacokinetic interactions",
+        "cells": [
+         "CYP inhibitors and transport inhibitors",
+         "Raise the QT drug level {1, 8}"
+        ]
+       },
+       {
+        "label": "Rapid IV infusion or high dose",
+        "cells": [
+         "Peak concentration",
+         "Drug-specific rate limits"
+        ]
+       }
+      ],
+      "label": "Risk factor",
+      "cite": [
+       1,
+       2,
+       3,
+       8,
+       10
+      ]
+     }
+    },
+    {
+     "h": "Validated risk score {3}"
+    },
+    {
+     "ul": [
+      "**Tisdale hospital score:** Combines age, sex, diuretics, potassium, admission QTc, myocardial infarction, sepsis, heart failure and number of QT drugs {3}",
+      "**Use:** Risk-stratifies inpatients for monitoring and drug review; check the original paper for point values and cut-offs",
+      "**Clinical decision support** using this score reduced risky QT-drug use in hospital {4}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Count the risk factors, not just the drugs. A patient with low potassium, a loop diuretic and a QT drug carries more risk than a patient on two QT drugs with normal electrolytes. {2, 3}"
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drugs",
+   "title": "Drugs that prolong QT",
+   "blocks": [
+    {
+     "p": "Drug lists change and risk categories are maintained by registries (for example CredibleMeds). Always check a current list; the table below groups common agents by use. Risk differs by drug and dose. {1, 9}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Common examples",
+       "Notes for the pharmacist"
+      ],
+      "rows": [
+       {
+        "label": "Antiarrhythmics (class Ia and III)",
+        "cells": [
+         "Sotalol, dofetilide, ibutilide, quinidine, procainamide, disopyramide, amiodarone",
+         "Hospital initiation; dose by creatinine clearance; amiodarone rarely causes torsades despite long QT {1, 2}"
+        ]
+       },
+       {
+        "label": "Antipsychotics",
+        "cells": [
+         "Haloperidol, thioridazine, pimozide, droperidol, ziprasidone, chlorpromazine, quetiapine",
+         "Dose-related; thioridazine and droperidol carry strong warnings {8}"
+        ]
+       },
+       {
+        "label": "Antidepressants",
+        "cells": [
+         "Citalopram, escitalopram, tricyclics, venlafaxine in overdose",
+         "Citalopram has a labelled dose cap {12}"
+        ]
+       },
+       {
+        "label": "Macrolides and related",
+        "cells": [
+         "Erythromycin, clarithromycin, azithromycin",
+         "Azithromycin: small absolute risk; baseline risk matters {13}"
+        ]
+       },
+       {
+        "label": "Fluoroquinolones",
+        "cells": [
+         "Moxifloxacin, levofloxacin, ciprofloxacin",
+         "Risk differs among agents; avoid in high-risk patients"
+        ]
+       },
+       {
+        "label": "Antifungals and antimalarials",
+        "cells": [
+         "Fluconazole, voriconazole, hydroxychloroquine, quinine",
+         "Interactions often raise levels"
+        ]
+       },
+       {
+        "label": "Antiemetics",
+        "cells": [
+         "Ondansetron, domperidone, droperidol",
+         "Ondansetron IV single dose cap; ECG in high-risk patients"
+        ]
+       },
+       {
+        "label": "Opioids and substitution",
+        "cells": [
+         "Methadone, buprenorphine less",
+         "Methadone needs ECG screening and monitoring {5}"
+        ]
+       },
+       {
+        "label": "Oncology",
+        "cells": [
+         "Arsenic trioxide, vandetanib, nilotinib, many TKIs",
+         "Protocol ECGs and electrolyte targets"
+        ]
+       },
+       {
+        "label": "Others",
+        "cells": [
+         "Donepezil, propofol, sevoflurane, pentamidine, cisapride",
+         "Check context; some are used in anesthesia"
+        ]
+       }
+      ],
+      "label": "Class",
+      "cite": [
+       1,
+       8,
+       12,
+       13,
+       5
+      ]
+     }
+    },
+    {
+     "h": "Practical dose limits (from labels and guidance) {5, 12}"
+    },
+    {
+     "ul": [
+      "**Citalopram:** Maximum 40 mg/day; maximum 20 mg/day in patients over 60 years, with hepatic impairment, CYP2C19 poor metabolizers, or on cimetidine or other CYP2C19 inhibitors {12}",
+      "**Ondansetron IV:** Single dose should not exceed 16 mg; avoid in congenital long QT; ECG in at-risk patients",
+      "**Methadone:** ECG before starting, at about 30 days, and yearly; discuss risk if QTc above 450 ms; consider reducing or changing if above 500 ms {5}",
+      "**Haloperidol IV:** Not approved by the FDA; use per local protocol with ECG monitoring {14}",
+      "**Dofetilide and sotalol:** Start in a monitored facility with ECG; dose by creatinine clearance per label"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Board fact: citalopram maximum is 40 mg/day, but only 20 mg/day over 60 years or with CYP2C19 inhibitors or poor-metabolizer status. {12}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "approach",
+   "title": "Pharmacist approach",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Checking a new QT-prolonging drug",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 1,
+        "k": "start",
+        "t": "New drug with QT risk"
+       },
+       {
+        "id": "b",
+        "r": 1,
+        "c": 2,
+        "k": "q",
+        "t": "Congenital long QT or QTc above 500 ms?"
+       },
+       {
+        "id": "c",
+        "r": 1,
+        "c": 3,
+        "k": "warn",
+        "t": "Avoid; choose a non-QT drug",
+        "items": [
+         "Cardiology or specialist advice"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Check K, Mg, Ca, ECG, risk factors",
+        "items": [
+         "Review interacting drugs"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Correctable risks present?"
+       },
+       {
+        "id": "f",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Correct them; reduce dose or change drug",
+        "items": [
+         "K 4.5 to 5.0, replace Mg"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 2,
+        "k": "ok",
+        "t": "Start with ECG plan",
+        "items": [
+         "Repeat after dose change"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ]
+      ],
+      "cite": [
+       2,
+       3,
+       12
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Step 1:** Is a non-QT alternative equally effective? {2}",
+      "**Step 2:** Check baseline ECG, potassium, magnesium, calcium and kidney function",
+      "**Step 3:** Look for interacting drugs that raise levels or lower electrolytes",
+      "**Step 4:** Apply the label dose cap and the lowest effective dose",
+      "**Step 5:** Set an ECG plan and alert thresholds with the prescriber",
+      "**Step 6:** Counsel on syncope, palpitations and drugs to avoid",
+      "**Step 7:** Document the plan and the QTc formula used"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Target"
+      ],
+      "rows": [
+       {
+        "label": "Potassium",
+        "cells": [
+         "4.5 to 5.0 mmol/L in high-risk patients {2}"
+        ]
+       },
+       {
+        "label": "Magnesium",
+        "cells": [
+         "Above about 2 mg/dL (0.8 mmol/L); replace if low; per local protocol {2}"
+        ]
+       },
+       {
+        "label": "Calcium",
+        "cells": [
+         "Normal; correct low calcium {2}"
+        ]
+       }
+      ],
+      "label": "Electrolyte",
+      "cite": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "interactions",
+   "title": "Interactions that increase risk",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Examples",
+       "Action"
+      ],
+      "rows": [
+       {
+        "label": "Additive QT effect",
+        "cells": [
+         "Two or more QT drugs",
+         "Avoid or monitor; document {2}"
+        ]
+       },
+       {
+        "label": "CYP3A4 inhibition",
+        "cells": [
+         "Clarithromycin, azole antifungals, ritonavir, diltiazem",
+         "Check each QT drug that is a CYP3A4 substrate; lower dose or avoid"
+        ]
+       },
+       {
+        "label": "CYP2D6 inhibition",
+        "cells": [
+         "Fluoxetine, paroxetine, bupropion, cinacalcet",
+         "Raises haloperidol, some antipsychotics and TCAs"
+        ]
+       },
+       {
+        "label": "CYP2C19 inhibition",
+        "cells": [
+         "Omeprazole, cimetidine",
+         "Citalopram dose cap 20 mg/day {12}"
+        ]
+       },
+       {
+        "label": "Electrolyte loss",
+        "cells": [
+         "Loop and thiazide diuretics, amphotericin B, laxatives, PPIs (low Mg)",
+         "Replace K and Mg; review the need {2, 3}"
+        ]
+       },
+       {
+        "label": "Bradycardia",
+        "cells": [
+         "Beta blockers, digoxin, donepezil, dexmedetomidine",
+         "Increases torsades risk"
+        ]
+       },
+       {
+        "label": "Renal clearance block",
+        "cells": [
+         "Trimethoprim, cimetidine with dofetilide",
+         "Contraindicated per label"
+        ]
+       }
+      ],
+      "label": "Type",
+      "cite": [
+       1,
+       2,
+       3,
+       12
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "The most dangerous prescription is the one that changes the level of a QT drug: a CYP inhibitor added to a stable patient. Check the whole list, not the new drug alone. {1, 8}"
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "Monitoring",
+   "blocks": [
+    {
+     "ul": [
+      "**Baseline ECG** before starting high-risk drugs or in a patient with risk factors {2, 5}",
+      "**Repeat ECG** after dose increase, after adding an interacting drug, and when new symptoms occur {2}",
+      "**Methadone:** ECG at baseline, about 30 days and yearly; more often if dose above commonly used ranges or risk factors {5}",
+      "**Telemetry:** Use for IV QT drugs and patients with QTc near 500 ms {15}",
+      "**Electrolytes:** Potassium, magnesium and calcium at baseline and with diuretics or GI losses",
+      "**Symptoms:** Palpitations, syncope, seizures, near-syncope",
+      "**Action threshold:** QTc over 500 ms or rise over 60 ms: review the drug the same day {2}"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "counselling",
+   "title": "Patient counselling",
+   "blocks": [
+    {
+     "ul": [
+      "Tell prescribers and pharmacists about all medicines, including antibiotics and anti-sickness medicines",
+      "Report fainting, near-fainting, seizures or a pounding or irregular heartbeat at once",
+      "Do not skip potassium or magnesium supplements if prescribed",
+      "Report vomiting, diarrhea or poor intake; electrolytes can fall quickly",
+      "Check with the pharmacist before buying any new medicine or supplement",
+      "Keep ECG and blood test appointments",
+      "If there is a family history of sudden death or long QT, tell every clinician"
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special populations",
+   "blocks": [
+    {
+     "ul": [
+      "**Congenital long QT:** Avoid all QT-prolonging drugs; keep a list; beta blocker therapy per specialist {2, 10}",
+      "**Older adults:** Often several QT drugs, low electrolytes and kidney disease; deprescribe where possible {3}",
+      "**Women:** Higher torsades risk; include in risk assessment {1}",
+      "**CKD:** Accumulation of renally cleared QT drugs; adjust per creatinine clearance",
+      "**Liver disease:** Accumulation of hepatically cleared QT drugs; see [[drug dosing in hepatic impairment|drug dosing in hepatic impairment]]",
+      "**Pediatrics:** Use pediatric references; avoid combining QT drugs; check ECG when family history is positive",
+      "**Pregnancy and lactation:** Weigh drug-specific data; avoid adding QT drugs unnecessarily",
+      "**Cancer therapy:** Follow protocol ECG schedules; keep K above 4 and Mg above 2 mg/dL per local protocol"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "QTc above 500 ms or rise over 60 ms from baseline",
+      "Syncope, seizure or palpitations on a QT drug",
+      "New ventricular ectopy, couplets or non-sustained VT on telemetry",
+      "Low potassium or magnesium in a patient on a QT drug",
+      "Overdose of a QT-prolonging drug (antipsychotic, tricyclic, citalopram, methadone)"
+     ]
+    },
+    {
+     "h": "First 10 minutes {2}"
+    },
+    {
+     "ul": [
+      "Stop the suspected drug; stop other QT drugs if possible",
+      "12-lead ECG and continuous monitoring",
+      "Check potassium, magnesium, calcium, glucose and creatinine",
+      "Replace potassium toward 4.5 to 5.0 mmol/L and magnesium toward the high-normal range per local protocol",
+      "Look for bradycardia, hypothyroidism, ischemia and interacting drugs"
+     ]
+    },
+    {
+     "flow": {
+      "title": "QTc above 500 ms on a monitored patient",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 1,
+        "k": "start",
+        "t": "QTc above 500 ms"
+       },
+       {
+        "id": "b",
+        "r": 1,
+        "c": 2,
+        "k": "tx",
+        "t": "Stop QT drugs; fix K and Mg",
+        "items": [
+         "12-lead ECG"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Torsades or syncope?"
+       },
+       {
+        "id": "d",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Magnesium sulfate IV; call for help",
+        "items": [
+         "Defibrillate if pulseless",
+         "Pacing or isoproterenol if pause-dependent"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 2,
+        "k": "ok",
+        "t": "Telemetry; repeat ECG; review plan"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ]
+      ],
+      "cite": [
+       2,
+       11
+      ]
+     }
+    },
+    {
+     "h": "Immediate treatment of torsades {2, 11}"
+    },
+    {
+     "ul": [
+      "**Defibrillation** for pulseless or unstable torsades per ACLS",
+      "**Magnesium sulfate:** 2 g IV (diluted; slower over minutes with a pulse), repeat per local protocol {2}",
+      "**Potassium:** Replace to about 4.5 to 5.0 mmol/L {2}",
+      "**Increase heart rate:** Temporary pacing or isoproterenol for recurrent pause-dependent torsades; specialist advice {2, 10}",
+      "**Avoid:** Further QT drugs; amiodarone and sotalol are harmful in torsades"
+     ]
+    },
+    {
+     "h": "Who to call"
+    },
+    {
+     "ul": [
+      "Cardiology or electrophysiology for recurrent torsades",
+      "The ICU for hemodynamic instability",
+      "Poison control for QT-drug overdose",
+      "The prescriber to change or stop the culprit"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Trusting a machine QTc at a fast heart rate or with bundle branch block",
+      "Giving haloperidol or ondansetron for agitation or nausea to a patient already above 500 ms",
+      "Treating torsades with another antiarrhythmic that prolongs QT",
+      "Forgetting magnesium because the level is 'normal'",
+      "Restarting the culprit drug on discharge without a plan"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "If the QTc is above 500 ms, stop the QT drug and fix potassium and magnesium before debating the alternative. Torsades gets magnesium first. {2}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence, guidelines and controversies",
+   "blocks": [
+    {
+     "h": "Guideline positions"
+    },
+    {
+     "table": {
+      "cols": [
+       "Source"
+      ],
+      "rows": [
+       {
+        "label": "Prevention of torsades in hospitals: assess risk, monitor ECG, correct electrolytes, stop culprits",
+        "cells": [
+         "AHA/ACCF statement 2010 {2}"
+        ]
+       },
+       {
+        "label": "ECG monitoring practice standards in hospital settings",
+        "cells": [
+         "AHA statement 2017 {15}"
+        ]
+       },
+       {
+        "label": "Ventricular arrhythmias: remove cause, magnesium, pacing for torsades",
+        "cells": [
+         "ESC 2015; AHA/ACC/HRS 2017 {10, 11}"
+        ]
+       },
+       {
+        "label": "Methadone QTc screening: ECG baseline, 30 days, annually",
+        "cells": [
+         "Krantz 2009 consensus {5}"
+        ]
+       },
+       {
+        "label": "Citalopram dose cap",
+        "cells": [
+         "FDA safety communication; Zivin 2013 {12}"
+        ]
+       },
+       {
+        "label": "QT formula choice at extremes of heart rate",
+        "cells": [
+         "Vandenberk 2016 {6}"
+        ]
+       }
+      ],
+      "label": "Position",
+      "cite": [
+       2,
+       5,
+       6,
+       10,
+       11,
+       12,
+       15
+      ]
+     },
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "h": "Key studies"
+    },
+    {
+     "ul": [
+      "**Roden 2004:** Mechanisms and clinical importance of drug-induced QT prolongation {1}",
+      "**Tisdale 2013 and 2014:** Hospital risk score and decision support to reduce QT risk {3, 4}",
+      "**Ray 2012:** Azithromycin and cardiovascular death; absolute risk small, higher in high-risk patients {13}",
+      "**Beach 2013 and Trinkley 2013:** Practical reviews of QT and psychotropic drugs {8, 9}",
+      "**Meyer-Massetti 2010:** Institutional response to the IV haloperidol warning {14}",
+      "**Isbister 2013:** How to measure the QT interval {16}"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Which formula and threshold to use for QTc {6, 7}",
+      "Is QT a good surrogate for torsades risk? {1, 8}",
+      "How broad should alerts be, given alert fatigue {4}",
+      "Prophylactic magnesium for QT drugs",
+      "Role of the azithromycin and macrolide signal in low-risk patients {13}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Board exam pearl: QTc above 500 ms or a rise over 60 ms is the usual threshold for a drug change. Torsades first-line therapy is IV magnesium. {2}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "questions",
+   "title": "Practice questions",
+   "blocks": [
+    {
+     "mcq": {
+      "q": "A 72-year-old woman on furosemide has potassium 3.2 mmol/L and a QTc of 480 ms. She is prescribed ondansetron IV for nausea. Which is the best recommendation?",
+      "options": [
+       "Give ondansetron as ordered",
+       "Replace potassium and magnesium, check ECG, and choose an alternative if QTc rises",
+       "Add a second QT drug",
+       "Stop furosemide only",
+       "Increase ondansetron to 32 mg"
+      ],
+      "a": 1,
+      "why": "Low potassium plus a loop diuretic and a QT drug increase risk; correct electrolytes and monitor. {2, 3}",
+      "cite": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A 68-year-old patient taking omeprazole has citalopram 40 mg daily prescribed. What is the best pharmacist action?",
+      "options": [
+       "Approve",
+       "Reduce to a maximum of 20 mg/day because of age and CYP2C19 inhibition",
+       "Increase to 60 mg",
+       "Switch to haloperidol",
+       "Add ondansetron"
+      ],
+      "a": 1,
+      "why": "The label limits citalopram to 20 mg/day in patients over 60 or on CYP2C19 inhibitors such as omeprazole. {12}",
+      "cite": [
+       12
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient with torsades de pointes has a pulse and recurrent runs after a pause. Which is the first-line drug?",
+      "options": [
+       "Amiodarone",
+       "IV magnesium sulfate",
+       "Sotalol",
+       "Procainamide",
+       "Digoxin"
+      ],
+      "a": 1,
+      "why": "IV magnesium is first-line for torsades; avoid QT-prolonging antiarrhythmics. Pacing or isoproterenol can help pause-dependent torsades. {2, 11}",
+      "cite": [
+       2,
+       11
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "An ECG at 110 beats per minute shows QT 360 ms. Bazett gives 487 ms and Fridericia gives 441 ms. Which interpretation is best?",
+      "options": [
+       "Use Bazett and stop all drugs",
+       "Bazett overcorrects at fast rates; use a more stable formula and recheck at slower rate",
+       "QT cannot be measured",
+       "Both are wrong",
+       "Use Hodges only"
+      ],
+      "a": 1,
+      "why": "Bazett overcorrects at fast heart rates; Fridericia or Framingham are preferred at extremes. {6}",
+      "cite": [
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Mechanism",
+        "IKr (hERG) block → long repolarization → early afterdepolarizations {1}"
+       ],
+       [
+        "High-risk threshold",
+        "QTc above 500 ms or rise above 60 ms {2}"
+       ],
+       [
+        "Fridericia versus Bazett",
+        "Fridericia preferred at extreme heart rates {6}"
+       ],
+       [
+        "Risk factors",
+        "Female, older, low K, low Mg, bradycardia, heart disease, interactions {1, 2, 3}"
+       ],
+       [
+        "Citalopram cap",
+        "40 mg/day; 20 mg over 60 years or with CYP2C19 inhibitors {12}"
+       ],
+       [
+        "Ondansetron IV",
+        "Single dose no more than 16 mg"
+       ],
+       [
+        "Methadone",
+        "ECG baseline, 30 days, yearly {5}"
+       ],
+       [
+        "Torsades treatment",
+        "Magnesium, defibrillation, pacing or isoproterenol if pause-dependent {2, 11}"
+       ],
+       [
+        "Electrolyte targets",
+        "K 4.5 to 5.0 mmol/L; replace Mg {2}"
+       ],
+       [
+        "Amiodarone",
+        "Long QT but low torsades risk {1}"
+       ],
+       [
+        "Congenital long QT",
+        "Avoid all QT drugs {2, 10}"
+       ],
+       [
+        "Interaction hazard",
+        "CYP inhibitors raise levels; diuretics lower K and Mg {1, 2}"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "**Threshold:** QTc above 500 ms or increase above 60 ms {2}",
+      "**Mechanism:** hERG potassium channel block {1}",
+      "**Treatment of torsades:** IV magnesium; defibrillate if pulseless {2, 11}",
+      "**Citalopram dose cap** and its modifiers {12}",
+      "**Avoid** drug combinations that add QT effect or raise levels {1, 2}",
+      "**Check K and Mg** before and during QT drugs {2}",
+      "**Amiodarone** prolongs QT but rarely causes torsades {1}",
+      "**Congenital LQTS:** Avoid QT drugs {2, 10}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Exam logic: when two answers both look safe, pick the one that corrects potassium and magnesium or removes the interacting inhibitor. {2}"
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Roden DM. Drug-induced prolongation of the QT interval. *N Engl J Med*. 2004;350:1013-22.",
+   "doi": "10.1056/NEJMra032426",
+   "title": "Drug-induced QT prolongation",
+   "source": "N Engl J Med · 2004"
+  },
+  {
+   "text": "Drew BJ, Ackerman MJ, Funk M, et al. Prevention of torsade de pointes in hospital settings: a scientific statement from the American Heart Association and the American College of Cardiology Foundation. *Circulation*. 2010;121:1047-60.",
+   "doi": "10.1161/CIRCULATIONAHA.109.192704",
+   "title": "Prevention of torsades in hospitals",
+   "source": "Circulation · 2010"
+  },
+  {
+   "text": "Tisdale JE, Jaynes HA, Kingery JR, et al. Development and validation of a risk score to predict QT interval prolongation in hospitalized patients. *Circ Cardiovasc Qual Outcomes*. 2013;6:479-87.",
+   "doi": "10.1161/CIRCOUTCOMES.113.000152",
+   "title": "Hospital QT risk score",
+   "source": "Circ Cardiovasc Qual Outcomes · 2013"
+  },
+  {
+   "text": "Tisdale JE, Jaynes HA, Kingery JR, et al. Effectiveness of a clinical decision support system for reducing the risk of QT interval prolongation in hospitalized patients. *Circ Cardiovasc Qual Outcomes*. 2014;7:381-90.",
+   "doi": "10.1161/CIRCOUTCOMES.113.000651",
+   "title": "QT decision support",
+   "source": "Circ Cardiovasc Qual Outcomes · 2014"
+  },
+  {
+   "text": "Krantz MJ, Lewkowiez L, Hays H, et al. QTc interval screening in methadone treatment. *Ann Intern Med*. 2009;150:387-95.",
+   "doi": "10.7326/0003-4819-150-6-200903170-00103",
+   "title": "Methadone QTc screening",
+   "source": "Ann Intern Med · 2009"
+  },
+  {
+   "text": "Vandenberk B, Vandael E, Robyns T, et al. Which QT correction formulae to use for QT monitoring? *J Am Heart Assoc*. 2016;5:e003264.",
+   "doi": "10.1161/JAHA.116.003264",
+   "title": "QT correction formulae",
+   "source": "J Am Heart Assoc · 2016"
+  },
+  {
+   "text": "Rautaharju PM, Surawicz B, Gettes LS, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: part IV: the ST segment, T and U waves, and the QT interval. *Circulation*. 2009;119:e241-50.",
+   "doi": "10.1161/CIRCULATIONAHA.108.191096",
+   "title": "ECG standardization part IV",
+   "source": "Circulation · 2009"
+  },
+  {
+   "text": "Beach SR, Celano CM, Noseworthy PA, et al. QTc prolongation, torsades de pointes, and psychotropic medications. *Psychosomatics*. 2013;54:1-13.",
+   "doi": "10.1016/j.psym.2012.11.001",
+   "title": "QTc and psychotropics",
+   "source": "Psychosomatics · 2013"
+  },
+  {
+   "text": "Trinkley KE, Page RL 2nd, Lien H, et al. QT interval prolongation and the risk of torsades de pointes: essentials for clinicians. *Curr Med Res Opin*. 2013;29:1719-26.",
+   "doi": "10.1185/03007995.2013.840568",
+   "title": "QT essentials for clinicians",
+   "source": "Curr Med Res Opin · 2013"
+  },
+  {
+   "text": "Priori SG, Blomström-Lundqvist C, Mazzanti A, et al. 2015 ESC guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death. *Eur Heart J*. 2015;36:2793-867.",
+   "doi": "10.1093/eurheartj/ehv316",
+   "title": "ESC ventricular arrhythmia guideline",
+   "source": "Eur Heart J · 2015"
+  },
+  {
+   "text": "Al-Khatib SM, Stevenson WG, Ackerman MJ, et al. 2017 AHA/ACC/HRS guideline for management of patients with ventricular arrhythmias and the prevention of sudden cardiac death. *Circulation*. 2018;138:e272-391.",
+   "doi": "10.1161/CIR.0000000000000549",
+   "title": "AHA/ACC/HRS VA guideline",
+   "source": "Circulation · 2018"
+  },
+  {
+   "text": "Zivin K, Pfeiffer PN, Bohnert AS, et al. Evaluation of the FDA warning against prescribing citalopram at doses exceeding 40 mg. *Am J Psychiatry*. 2013;170:642-50.",
+   "doi": "10.1176/appi.ajp.2013.12030408",
+   "title": "Citalopram 40 mg warning",
+   "source": "Am J Psychiatry · 2013"
+  },
+  {
+   "text": "Ray WA, Murray KT, Hall K, et al. Azithromycin and the risk of cardiovascular death. *N Engl J Med*. 2012;366:1881-90.",
+   "doi": "10.1056/NEJMoa1003833",
+   "title": "Azithromycin and CV death",
+   "source": "N Engl J Med · 2012"
+  },
+  {
+   "text": "Meyer-Massetti C, Cheng CM, Sharpe BA, et al. The FDA extended warning for intravenous haloperidol and torsades de pointes: how should institutions respond? *J Hosp Med*. 2010;5:E8-16.",
+   "doi": "10.1002/jhm.691",
+   "title": "IV haloperidol warning",
+   "source": "J Hosp Med · 2010"
+  },
+  {
+   "text": "Sandau KE, Funk M, Auerbach A, et al. Update to practice standards for electrocardiographic monitoring in hospital settings: a scientific statement from the American Heart Association. *Circulation*. 2017;136:e273-344.",
+   "doi": "10.1161/CIR.0000000000000527",
+   "title": "ECG monitoring practice standards",
+   "source": "Circulation · 2017"
+  },
+  {
+   "text": "Isbister GK, Page CB. Drug induced QT prolongation: the measurement and assessment of the QT interval in clinical practice. *Br J Clin Pharmacol*. 2013;76:48-57.",
+   "doi": "10.1111/bcp.12040",
+   "title": "QT measurement in practice",
+   "source": "Br J Clin Pharmacol · 2013"
+  }
+ ],
+ "glossary": {
+  "long qt syndrome": [
+   "Long QT syndrome",
+   "Medical page on inherited and acquired long QT, genes and treatment.",
+   "Internal medicine › Cardiology and angiology"
+  ],
+  "methadone qtc": [
+   "Methadone and QTc",
+   "Nursing page on methadone safety and QTc screening.",
+   "Nursing › Medication safety"
+  ],
+  "alert fatigue mitigation": [
+   "Alert fatigue mitigation",
+   "Pharmacy page on keeping drug alerts specific and used.",
+   "Pharmacy › Medication safety"
+  ],
+  "drug dosing in hepatic impairment": [
+   "Drug dosing in hepatic impairment",
+   "Pharmacy page on dosing in cirrhosis.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "herg": [
+   "hERG channel",
+   "Potassium channel (IKr) whose block lengthens repolarization.",
+   "Cardiology › Electrophysiology"
+  ],
+  "torsades de pointes": [
+   "Torsades de pointes",
+   "Polymorphic ventricular tachycardia linked to long QT; can degenerate to ventricular fibrillation.",
+   "Cardiology › Arrhythmias"
+  ],
+  "qtc": [
+   "QTc",
+   "Heart-rate corrected QT interval.",
+   "Cardiology › Electrophysiology"
+  ],
+  "bazett": [
+   "Bazett formula",
+   "QTc = QT ÷ √RR; overcorrects at fast rates.",
+   "Cardiology › Electrophysiology"
+  ],
+  "fridericia": [
+   "Fridericia formula",
+   "QTc = QT ÷ cube root of RR; more stable at extreme rates.",
+   "Cardiology › Electrophysiology"
+  ],
+  "early afterdepolarization": [
+   "Early afterdepolarization",
+   "Abnormal depolarization during repolarization that triggers torsades.",
+   "Cardiology › Electrophysiology"
+  ],
+  "repolarization reserve": [
+   "Repolarization reserve",
+   "Redundancy of repolarizing currents that protects against arrhythmia.",
+   "Cardiology › Electrophysiology"
+  ],
+  "credible meds": [
+   "CredibleMeds",
+   "Public list that categorizes drugs by torsades risk.",
+   "Pharmacy › Medication safety"
+  ],
+  "magnesium sulfate": [
+   "Magnesium sulfate",
+   "First-line IV treatment for torsades de pointes.",
+   "Pharmacy › Renal and electrolyte pharmacotherapy"
+  ],
+  "cyp2c19": [
+   "CYP2C19",
+   "Enzyme that metabolizes citalopram; inhibitors and poor-metabolizer status raise exposure.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "congenital long qt": [
+   "Congenital long QT",
+   "Inherited ion channel disorder; avoid QT-prolonging drugs.",
+   "Cardiology › Electrophysiology"
+  ],
+  "overdrive pacing": [
+   "Overdrive pacing",
+   "Pacing faster than the sinus rate to prevent pause-dependent torsades.",
+   "Cardiology › Arrhythmias"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

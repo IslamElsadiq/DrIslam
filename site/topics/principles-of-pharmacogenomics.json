@@ -1,0 +1,1289 @@
+{
+ "title": "Principles of pharmacogenomics",
+ "category": [
+  "Pharmacy",
+  "Pharmacodynamics and pharmacogenomics"
+ ],
+ "aliases": [
+  "PGx",
+  "pharmacogenetics",
+  "genotype-guided dosing",
+  "HLA-B*57:01",
+  "HLA-B*15:02",
+  "HLA-B*58:01",
+  "phenoconversion"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "[[Pharmacogenomics|pharmacogenomics]] explains why the same dose of the same drug gives toxicity in one patient, failure in another and the expected effect in a third. Inherited variants change drug exposure (pharmacokinetic genes) or drug response (pharmacodynamic and immune genes) {1, 2}."
+    },
+    {
+     "p": "A small group of gene-drug pairs has strong evidence and clear actions: HLA alleles and hypersensitivity, DPYD and fluoropyrimidines, CYP2C19 and clopidogrel, CYP2D6 and codeine, TPMT/NUDT15 and thiopurines {1, 9, 10, 11, 12}."
+    },
+    {
+     "p": "Genotypes are turned into phenotype labels (poor to ultrarapid metabolizer) using standard terms. Non-genetic factors such as interacting drugs can change the phenotype (phenoconversion) {3}."
+    },
+    {
+     "p": "Evidence of benefit from routine testing is strongest for avoiding adverse reactions and weaker for dose optimisation. The pharmacist's job is to know which pairs matter, read the report, act on it and counsel {2, 4, 13}. Star-allele nomenclature and gene-specific pages are covered separately: see [[Pharmacogenomics fundamentals|pharmacogenomics fundamentals star allele nomenclature and phenotypes]]."
+    },
+    {
+     "mindmap": {
+      "root": "Pharmacogenomic principles",
+      "nodes": [
+       {
+        "t": "Variation",
+        "s": "variation",
+        "c": [
+         "SNVs, indels, copy number",
+         "Haplotypes and star alleles"
+        ]
+       },
+       {
+        "t": "Pharmacokinetic genes",
+        "s": "pk",
+        "c": [
+         "Activation or clearance",
+         "Transporters"
+        ]
+       },
+       {
+        "t": "Pharmacodynamic genes",
+        "s": "pd",
+        "c": [
+         "Targets and HLA",
+         "G6PD, RYR1"
+        ]
+       },
+       {
+        "t": "Phenotypes",
+        "s": "phenotype",
+        "c": [
+         "Activity score",
+         "Phenoconversion"
+        ]
+       },
+       {
+        "t": "Populations",
+        "s": "population",
+        "c": [
+         "Allele frequencies differ",
+         "Diversity gap"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Avoids adverse reactions",
+         "Dosing trials mixed"
+        ]
+       },
+       {
+        "t": "Testing and use",
+        "s": "testing",
+        "c": [
+         "Reactive or preemptive",
+         "Decision support"
+        ]
+       },
+       {
+        "t": "Urgent cases",
+        "s": "acute",
+        "c": [
+         "HLA reactions",
+         "Malignant hyperthermia"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and core ideas",
+   "blocks": [
+    {
+     "ul": [
+      "**Pharmacogenetics:** effect of one or a few genes on drug response",
+      "**Pharmacogenomics:** the same idea across many genes or the whole genome {1}",
+      "**Germline pharmacogenomics:** inherited variants, tested once in blood or saliva",
+      "**Somatic pharmacogenomics:** tumour variants that select targeted therapy (EGFR, BRAF); see [[Thyroid cancer targeted therapy|thyroid cancer targeted therapy]]",
+      "**Genotype:** the variants a person carries",
+      "**Phenotype:** predicted functional category from the genotype",
+      "**Allele:** one version of a gene; **diplotype:** the pair a person carries",
+      "**Penetrance:** how often a genotype produces the clinical effect; most PGx effects are partial",
+      "**Actionable:** a result for which a guideline gives a specific prescribing change {3}"
+     ]
+    },
+    {
+     "h": "How PGx differs from other tests"
+    },
+    {
+     "ul": [
+      "Pharmacogenomic results are lifelong and can be reused for many drugs",
+      "Most variants shift risk or dose; they rarely explain all variability",
+      "Age, kidney and liver function, interacting drugs and adherence still matter"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Rule of thumb: for a prodrug (clopidogrel, codeine, tamoxifen) loss of enzyme function lowers effect. For an active drug cleared by that enzyme (warfarin, phenytoin, siponimod), loss of function raises exposure and toxicity."
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A normal metabolizer result does not remove the need for monitoring. Genotype adjusts the starting plan; it does not replace INR, drug levels, ECG or clinical review."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "variation",
+   "title": "Types of genetic variation",
+   "blocks": [
+    {
+     "table": {
+      "label": "Type",
+      "cols": [
+       "Description",
+       "Pharmacogenomic example"
+      ],
+      "rows": [
+       {
+        "label": "Single-nucleotide variant",
+        "cells": [
+         "One base changed; may change protein function, splicing or expression",
+         "CYP2C19∗2 (splice defect); DPYD∗2A (splice site); SLCO1B1 c.521T>C"
+        ]
+       },
+       {
+        "label": "Insertion or deletion",
+        "cells": [
+         "Bases added or removed; can shift the reading frame",
+         "CYP2D6∗6 (single-base deletion, frameshift)"
+        ]
+       },
+       {
+        "label": "Gene deletion",
+        "cells": [
+         "Whole gene missing",
+         "CYP2D6∗5"
+        ]
+       },
+       {
+        "label": "Gene duplication",
+        "cells": [
+         "Extra functional copies; more enzyme",
+         "CYP2D6 duplication gives ultrarapid phenotype"
+        ]
+       },
+       {
+        "label": "Regulatory variant",
+        "cells": [
+         "Alters promoter or enhancer activity",
+         "CYP3A5∗3 and CYP2C19∗17 act on expression or splicing; VKORC1 −1639G>A promoter"
+        ]
+       },
+       {
+        "label": "HLA allele",
+        "cells": [
+         "Presents drug-modified peptides to T cells",
+         "HLA-B∗57:01, HLA-B∗15:02, HLA-B∗58:01"
+        ]
+       },
+       {
+        "label": "Repeat or promoter polymorphism",
+        "cells": [
+         "Shorter or longer repeats change expression",
+         "UGT1A1∗28 (TA repeat)"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Haplotype:** variants inherited together on one chromosome; named as a star allele",
+      "**Star allele (∗):** shorthand for a haplotype; ∗1 is usually the reference",
+      "**Diplotype example:** CYP2C19 ∗1/∗2 has one normal and one no-function allele",
+      "**Targeted panels test only listed alleles:** untested rare variants default to ∗1, so a normal result is not absolute {3}"
+     ]
+    },
+    {
+     "h": "Hardy-Weinberg: what fraction of patients carry a variant?"
+    },
+    {
+     "table": {
+      "label": "Quantity",
+      "cols": [
+       "Formula",
+       "Worked example"
+      ],
+      "rows": [
+       {
+        "label": "Allele frequency",
+        "cells": [
+         "p + q = 1",
+         "Variant allele q = 0.20, so p = 0.80"
+        ]
+       },
+       {
+        "label": "Homozygous variant",
+        "cells": [
+         "q²",
+         "0.20² = 0.04, or 4%"
+        ]
+       },
+       {
+        "label": "Heterozygous carriers",
+        "cells": [
+         "2pq",
+         "2 × 0.80 × 0.20 = 0.32, or 32%"
+        ]
+       },
+       {
+        "label": "Any carrier",
+        "cells": [
+         "1 − p²",
+         "1 − 0.64 = 0.36, or 36%"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Hardy-Weinberg uses allele frequency to predict poor-metabolizer prevalence. If 4% are poor metabolizers (q²), then q = 0.2 and 32% are heterozygous carriers."
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pk",
+   "title": "Pharmacokinetic genes: exposure",
+   "blocks": [
+    {
+     "ul": [
+      "**Metabolizing enzymes**",
+      [
+       "CYP2D6, CYP2C19, CYP2C9, CYP3A5",
+       "UGT1A1, TPMT, NUDT15, DPYD",
+       "Variation changes activation or clearance {1}"
+      ],
+      "**Transporters**",
+      [
+       "SLCO1B1 (hepatic uptake of statins)",
+       "ABCG2 (efflux; rosuvastatin)"
+      ],
+      "**Prodrug versus active drug**",
+      [
+       "Prodrug: loss of function lowers effect (clopidogrel, codeine)",
+       "Active drug: loss of function raises exposure (warfarin, phenytoin)"
+      ],
+      "**Gene dose effect:** duplications give ultrarapid metabolism; deletions give no function"
+     ]
+    },
+    {
+     "h": "Examples of PK gene-drug pairs {9, 10, 12, 15, 16}"
+    },
+    {
+     "table": {
+      "label": "Gene",
+      "cols": [
+       "Drug",
+       "Variant effect",
+       "Typical action"
+      ],
+      "rows": [
+       {
+        "label": "CYP2C19",
+        "cells": [
+         "Clopidogrel",
+         "No-function alleles reduce activation",
+         "Avoid clopidogrel in poor and intermediate metabolizers for ACS or PCI; use ticagrelor or prasugrel if suitable {9}"
+        ]
+       },
+       {
+        "label": "CYP2D6",
+        "cells": [
+         "Codeine, tramadol",
+         "Poor: little active drug; ultrarapid: too much morphine",
+         "Avoid codeine and tramadol in poor and ultrarapid metabolizers {10}"
+        ]
+       },
+       {
+        "label": "DPYD",
+        "cells": [
+         "Fluorouracil, capecitabine",
+         "Reduced clearance; severe toxicity",
+         "Reduce start dose in intermediate metabolizers; avoid in poor {12}"
+        ]
+       },
+       {
+        "label": "SLCO1B1",
+        "cells": [
+         "Simvastatin",
+         "Less hepatic uptake; more myopathy",
+         "Lower dose or switch statin {15}"
+        ]
+       },
+       {
+        "label": "CYP3A5",
+        "cells": [
+         "Tacrolimus",
+         "Expressers clear faster",
+         "Higher starting dose, then trough-guided {16}"
+        ]
+       }
+      ],
+      "cite": [
+       9,
+       10,
+       12,
+       15,
+       16
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Drug-drug interactions copy gene effects. A strong CYP2D6 inhibitor can turn a normal metabolizer into a functional poor metabolizer (phenoconversion)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pd",
+   "title": "Pharmacodynamic and immune genes: response",
+   "blocks": [
+    {
+     "ul": [
+      "**Drug target variants**",
+      [
+       "VKORC1 (warfarin sensitivity)",
+       "CFTR gating variants (ivacaftor)",
+       "Receptors and ion channels"
+      ],
+      "**HLA alleles: delayed hypersensitivity**",
+      [
+       "HLA-B∗57:01: abacavir hypersensitivity {5}",
+       "HLA-B∗15:02: carbamazepine and oxcarbazepine SJS/TEN {11}",
+       "HLA-B∗58:01: allopurinol severe cutaneous reactions {19}",
+       "A single copy is enough; test before the first dose"
+      ],
+      "**Enzyme deficiencies that unmask toxicity**",
+      [
+       "G6PD: hemolysis with rasburicase, primaquine {17}",
+       "RYR1 and CACNA1S: malignant hyperthermia with volatile anesthetics and succinylcholine {18}"
+      ],
+      "**Target selection:** treatments chosen by genotype (CFTR, BCR-ABL, EGFR)"
+     ]
+    },
+    {
+     "ul": [
+      "**PREDICT-1:** screening for HLA-B∗57:01 before abacavir removed immunologically confirmed hypersensitivity (0% versus 2.7% without screening) {5}",
+      "**Why one allele is enough:** the drug binds the HLA groove and changes the peptides presented, so T cells react {1, 5}"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient of Han Chinese ancestry is about to start carbamazepine for trigeminal neuralgia. What is the best pharmacogenomic step?",
+      "options": [
+       "Test HLA-B∗15:02 before the first dose",
+       "Test CYP2D6 and adjust the dose",
+       "Test TPMT and use a lower dose",
+       "No testing; monitor liver tests only",
+       "Start and test only if a rash appears"
+      ],
+      "a": 0,
+      "why": "HLA-B∗15:02 predicts carbamazepine SJS/TEN; testing before treatment in at-risk ancestries is recommended and a positive result means choosing another drug {11}.",
+      "cite": [
+       11
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phenotype",
+   "title": "From genotype to phenotype",
+   "blocks": [
+    {
+     "ul": [
+      "**Standard terms** (consensus language) {3}",
+      [
+       "Ultrarapid metabolizer (UM)",
+       "Rapid metabolizer (RM)",
+       "Normal metabolizer (NM)",
+       "Intermediate metabolizer (IM)",
+       "Poor metabolizer (PM)"
+      ],
+      "**Activity score:** each allele has a value (normal 1, decreased 0.5, no function 0); the sum sets the phenotype",
+      [
+       "CYP2D6 ∗1/∗1 = 2.0 → NM",
+       "CYP2D6 ∗1/∗4 = 1.0 + 0 → IM",
+       "CYP2D6 ∗4/∗4 = 0 → PM",
+       "CYP2D6 ∗1/∗1 with a duplicated ∗1 = 3.0 → UM"
+      ],
+      "**Transporters and HLA** use function terms (normal, decreased, poor) or carrier status",
+      "**Phenoconversion:** drug interactions, inflammation, pregnancy, age or liver disease change the actual phenotype {3}",
+      "**Stem-cell transplant:** blood genotype may reflect the donor, not the liver {3}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Activity score is arithmetic: add the alleles. A ∗1/∗4 patient has half the enzyme activity of a ∗1/∗1 patient and falls in the intermediate group."
+     }
+    },
+    {
+     "ul": [
+      "**Report check:** which alleles were tested, whether copy number was assessed, whether the result is phased",
+      "**Interacting drug list:** paroxetine, fluoxetine, bupropion, quinidine (CYP2D6); fluvoxamine, ticlopidine (CYP2C19); rifampin and carbamazepine (induction)",
+      "**Action:** apply the genotype recommendation, then check whether an inhibitor or inducer overrides it"
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "population",
+   "title": "Population differences and equity",
+   "blocks": [
+    {
+     "ul": [
+      "**Allele frequencies vary by ancestry**",
+      [
+       "CYP2C19 no-function alleles: much more common in East and South Asian populations",
+       "CYP2D6 ∗4 (no function): common in Europeans; ∗10 (decreased) in East Asians; ∗17 (decreased) in Africans",
+       "HLA-B∗15:02: mainly Southeast Asian ancestries; HLA-B∗58:01: Han Chinese, Thai, Korean and African ancestries"
+      ],
+      "**Research bias:** most genomic studies enrolled European-ancestry participants {14}",
+      "**Consequence:** reference alleles and algorithms may be less accurate in other groups",
+      "**Race is not a genotype:** test the gene; do not infer it from self-reported race",
+      "**Admixed patients:** ancestry-based assumptions fail; genotype is better"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Use ancestry as a prompt to test, not as a result. Many alleles seen in Asian cohorts also appear in others."
+     }
+    },
+    {
+     "ul": [
+      "**Evidence gap:** variants common in African and Asian populations are underrepresented in trials and databases {14}",
+      "**Warfarin example:** COAG enrolled many Black participants and the genotype group did worse in a subgroup analysis; algorithms may lack variants common in that group {7, 14}",
+      "**Policy question:** broaden test panels or rely on ancestry-aware algorithms {2, 14}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence: does testing improve outcomes?",
+   "blocks": [
+    {
+     "table": {
+      "label": "Trial",
+      "cols": [
+       "Question",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "PREDICT-1 {5}",
+        "cells": [
+         "HLA-B∗57:01 screening before abacavir",
+         "Eliminated immunologically confirmed hypersensitivity (0% versus 2.7%)"
+        ]
+       },
+       {
+        "label": "PREPARE {4}",
+        "cells": [
+         "12-gene panel guiding drug choice in 7 countries",
+         "About 30% lower odds of a clinically relevant adverse reaction (OR 0.70)"
+        ]
+       },
+       {
+        "label": "EU-PACT {8}",
+        "cells": [
+         "Genotype-guided warfarin start versus standard",
+         "Higher time in therapeutic range (67.4% vs 60.3%) in a mostly European-ancestry cohort"
+        ]
+       },
+       {
+        "label": "COAG {7}",
+        "cells": [
+         "Genotype versus clinical algorithm for warfarin",
+         "No difference in time in therapeutic range (45.2% vs 45.4%); included many Black participants"
+        ]
+       },
+       {
+        "label": "TAILOR-PCI {6}",
+        "cells": [
+         "Genotype-guided P2Y12 inhibitor versus clopidogrel after PCI",
+         "Primary endpoint not met; benefit not proven"
+        ]
+       },
+       {
+        "label": "RAPID GENE {20}",
+        "cells": [
+         "Point-of-care CYP2C19 testing in PCI",
+         "Faster result; fewer carriers with high platelet reactivity on treatment"
+        ]
+       }
+      ],
+      "cite": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       20
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Safety pairs** (HLA, DPYD, TPMT, G6PD) have the clearest benefit",
+      "**Dose-optimisation pairs** (warfarin, tacrolimus) show mixed results",
+      "**Preemptive panels:** may prevent adverse events; cost and uptake still limit use {4, 13}",
+      "**Cost-effectiveness:** depends on test price, variant prevalence and drug alternatives {2}"
+     ]
+    },
+    {
+     "ul": [
+      "**Controversy:** treat TAILOR-PCI as neutral for the primary endpoint; guidelines still advise alternatives for CYP2C19 loss-of-function carriers {6, 9}",
+      "**Controversy:** direct-to-consumer and psychiatric panels often include pairs lacking guideline support; limit action to guideline-backed pairs {2}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A trial compares a genotype-guided warfarin algorithm with a clinical algorithm in a population including many Black participants and finds no difference in time in range. What is the best interpretation?",
+      "options": [
+       "The algorithm may lack variants common in that population",
+       "Genotype never affects warfarin dose",
+       "The clinical algorithm is perfect",
+       "The trial proves CYP2C9 is irrelevant",
+       "The study was too short to evaluate INR"
+      ],
+      "a": 0,
+      "why": "COAG found no benefit in a diverse population while EU-PACT found benefit in a mostly European-ancestry population. This highlights the diversity gap in pharmacogenomic algorithms {7, 8, 14}.",
+      "cite": [
+       7,
+       8,
+       14
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "testing",
+   "title": "Testing strategies and limitations",
+   "blocks": [
+    {
+     "table": {
+      "label": "Approach",
+      "cols": [
+       "How it works",
+       "Pros",
+       "Cons"
+      ],
+      "rows": [
+       {
+        "label": "Reactive (single gene)",
+        "cells": [
+         "Test when a drug is chosen",
+         "Cheap; targeted",
+         "Delays therapy; one gene only"
+        ]
+       },
+       {
+        "label": "Preemptive (panel)",
+        "cells": [
+         "Test many genes before need; store results",
+         "Results ready; reusable",
+         "Cost; needs decision support {13}"
+        ]
+       },
+       {
+        "label": "Point-of-care",
+        "cells": [
+         "Rapid single-gene test at bedside",
+         "Result in about an hour",
+         "Few genes and sites {20}"
+        ]
+       },
+       {
+        "label": "Direct-to-consumer",
+        "cells": [
+         "Consumer-ordered panels",
+         "Easy access",
+         "Variable quality; limited actionability"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Specimen:** blood or saliva; one test lasts a lifetime",
+      "**Turnaround:** days; not ideal for first-dose decisions unless preemptive or point-of-care",
+      "**Limits**",
+      [
+       "Panels cover selected alleles; rare variants are missed",
+       "CYP2D6 copy number and hybrid alleles need dedicated assays",
+       "A normal result does not guarantee normal response {3}"
+      ],
+      "**Consent and privacy:** explain lifelong relevance; results may suggest ancestry or incidental findings",
+      "**US law:** GINA covers health insurance and employment, not life, disability or long-term-care insurance"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Document the result as a phenotype in the allergy or alert field so every future prescriber sees it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "implementation",
+   "title": "Implementing PGx in practice",
+   "blocks": [
+    {
+     "ul": [
+      "**Resources**",
+      [
+       "CPIC guidelines: gene-drug recommendations with strength ratings {3}",
+       "DPWG guidelines (Netherlands) and FDA drug-label tables",
+       "PharmGKB and PharmVar for annotations and allele definitions"
+      ],
+      "**Pharmacist roles**",
+      [
+       "Interpret the report with the patient's drug list",
+       "Recommend the drug or dose change",
+       "Counsel the patient",
+       "Build alerts in the record {13}",
+       "Teach prescribers"
+      ],
+      "**Clinical decision support:** alerts at order entry link gene results to the order; good alerts reduce errors",
+      "**Documentation:** gene, diplotype, phenotype, date and lab; add to the problem list or alert field"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Using a pharmacogenomic result",
+      "cite": [
+       3,
+       9
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Drug with possible gene effect"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Guideline or label action exists?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "Do not test",
+        "items": [
+         "No actionable pair"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "t": "Result available?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 1,
+        "k": "test",
+        "t": "Order test or use alternative",
+        "items": [
+         "Urgent: choose unaffected drug"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Check report quality",
+        "items": [
+         "Alleles tested",
+         "Phenoconversion"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Apply recommendation",
+        "items": [
+         "Adjust dose or change drug",
+         "Document phenotype"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "dx",
+        "t": "Monitor and counsel",
+        "items": [
+         "Standard TDM and labs still apply"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ],
+      "caption": "For HLA and DPYD pairs, avoid starting before the result unless an alternative drug is used."
+     }
+    },
+    {
+     "ul": [
+      "**Order check:** is the drug-gene pair on the guideline list, is the phenotype current, is the dose in the guideline range?",
+      "**Escalate:** unclear result, conflicting phenotype, or planned use of a high-risk drug before the result"
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "ul": [
+      "**Red flags**",
+      [
+       "Rash with fever or mucosal lesions after abacavir, carbamazepine or allopurinol",
+       "Severe mucositis, diarrhoea, neutropenia after fluorouracil or capecitabine",
+       "Hyperthermia, rigid muscles, high CO2 after anesthetic",
+       "Dark urine and jaundice after rasburicase, primaquine or dapsone"
+      ],
+      "**First 10 minutes**",
+      [
+       "Stop the suspected drug",
+       "ABCs, IV access, vital signs",
+       "Send CBC, LFTs, creatinine, lactate, CK as relevant",
+       "Call the senior or toxicology; poison center if overdose"
+      ],
+      "**Specific points**",
+      [
+       "Abacavir hypersensitivity: stop and never rechallenge {5}",
+       "DPYD toxicity: urgent oncology; uridine triacetate is the antidote for early severe toxicity per label",
+       "Malignant hyperthermia: stop triggers; give dantrolene; follow local MH protocol {18}",
+       "G6PD hemolysis: stop trigger; monitor hemoglobin, hydration and methemoglobin {17}"
+      ],
+      "**On-call pitfalls**",
+      [
+       "Waiting for a genotype before treating an emergency",
+       "Assuming a normal panel excludes a reaction",
+       "Re-prescribing a drug after a labelled reaction"
+      ],
+      "**Who to call:** clinical pharmacist or pharmacogenomics service, oncology, anesthesia, dermatology as relevant"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Urgent prescribing without a genotype",
+      "cite": [
+       1,
+       3
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Need a drug now; no PGx result"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "t": "Does a high-risk pair apply?",
+        "items": [
+         "HLA, DPYD, G6PD, RYR1"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Treat with standard care",
+        "items": [
+         "Monitor as usual"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "t": "Is a safer alternative available?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Use the alternative"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Use with caution",
+        "items": [
+         "Reduced dose",
+         "Close monitoring",
+         "Send the test"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ]
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "Do not delay time-critical treatment for a genotype. Choose a drug unaffected by the pair, or use the standard dose with close monitoring while the test runs."
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Pharmacogenetics versus pharmacogenomics",
+        "One gene versus many genes or genome {1}"
+       ],
+       [
+        "Prodrug and loss of enzyme function",
+        "Lower effect (clopidogrel, codeine) {9, 10}"
+       ],
+       [
+        "Active drug and loss of enzyme function",
+        "Higher exposure and toxicity (warfarin, phenytoin)"
+       ],
+       [
+        "HLA-B∗57:01",
+        "Abacavir hypersensitivity; test before use {5}"
+       ],
+       [
+        "HLA-B∗15:02",
+        "Carbamazepine SJS/TEN; test at-risk ancestries {11}"
+       ],
+       [
+        "HLA-B∗58:01",
+        "Allopurinol severe reactions {19}"
+       ],
+       [
+        "DPYD",
+        "Fluoropyrimidine toxicity; reduce or avoid {12}"
+       ],
+       [
+        "G6PD deficiency",
+        "Avoid rasburicase and pegloticase; test before primaquine {17}"
+       ],
+       [
+        "RYR1 or CACNA1S variant",
+        "Avoid volatile anesthetics and succinylcholine {18}"
+       ],
+       [
+        "CYP2D6 activity score",
+        "Sum of allele values: ∗1/∗4 is 1.0 (IM)"
+       ],
+       [
+        "Phenoconversion",
+        "Interacting drugs change the phenotype {3}"
+       ],
+       [
+        "Hardy-Weinberg",
+        "Carriers = 2pq; poor metabolizers = q²"
+       ]
+      ],
+      "cite": [
+       1,
+       3,
+       5,
+       9,
+       10,
+       11,
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^Standard terms:^^ UM, RM, NM, IM, PM; use the consensus wording {3}",
+      "^^HLA-B∗57:01^^ before abacavir; ^^HLA-B∗15:02^^ before carbamazepine; ^^HLA-B∗58:01^^ before allopurinol in at-risk ancestries {5, 11, 19}",
+      "^^DPYD^^ variants: reduce the fluoropyrimidine dose or avoid {12}",
+      "^^CYP2D6^^ UM and PM: avoid codeine and tramadol {10}",
+      "^^CYP2C19^^ PM or IM: avoid clopidogrel in ACS or PCI if alternatives exist {9}",
+      "^^Warfarin trials:^^ EU-PACT positive, COAG neutral {7, 8}",
+      "^^Phenoconversion^^ from inhibitors can make a normal metabolizer behave as a poor metabolizer",
+      "^^Targeted panels^^ default untested alleles to ∗1 {3}"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Relling MV, Evans WE. Pharmacogenomics in the clinic. Nature. 2015;526:343-50.",
+   "doi": "10.1038/nature15817",
+   "title": "Pharmacogenomics in the clinic",
+   "source": "Nature · 2015"
+  },
+  {
+   "text": "Roden DM, McLeod HL, Relling MV, et al. Pharmacogenomics. Lancet. 2019;394:521-32.",
+   "doi": "10.1016/S0140-6736(19)31276-0",
+   "title": "Pharmacogenomics",
+   "source": "Lancet · 2019"
+  },
+  {
+   "text": "Caudle KE, Dunnenberger HM, Freimuth RR, et al. Standardizing terms for clinical pharmacogenetic test results: consensus terms from the CPIC. Genet Med. 2017;19:215-23.",
+   "doi": "10.1038/gim.2016.87",
+   "title": "Standardizing terms for clinical pharmacogenetic test results",
+   "source": "Genet Med · 2017"
+  },
+  {
+   "text": "Swen JJ, van der Wouden CH, Manson LE, et al. A 12-gene pharmacogenetic panel to prevent adverse drug reactions: an open-label, multicentre, controlled, cluster-randomised crossover implementation study. Lancet. 2023;401:347-56.",
+   "doi": "10.1016/S0140-6736(22)01841-4",
+   "title": "A 12-gene pharmacogenetic panel to prevent adverse drug reactions (PREPARE)",
+   "source": "Lancet · 2023"
+  },
+  {
+   "text": "Mallal S, Phillips E, Carosi G, et al. HLA-B*5701 screening for hypersensitivity to abacavir. N Engl J Med. 2008;358:568-79.",
+   "doi": "10.1056/NEJMoa0706135",
+   "title": "HLA-B*5701 screening for hypersensitivity to abacavir (PREDICT-1)",
+   "source": "N Engl J Med · 2008"
+  },
+  {
+   "text": "Pereira NL, Farkouh ME, So D, et al. Effect of genotype-guided oral P2Y12 inhibitor selection vs conventional clopidogrel therapy on ischemic outcomes after percutaneous coronary intervention: the TAILOR-PCI randomized clinical trial. JAMA. 2020;324:761-71.",
+   "doi": "10.1001/jama.2020.12443",
+   "title": "Genotype-guided oral P2Y12 inhibitor selection (TAILOR-PCI)",
+   "source": "JAMA · 2020"
+  },
+  {
+   "text": "Kimmel SE, French B, Kasner SE, et al. A pharmacogenetic versus a clinical algorithm for warfarin dosing. N Engl J Med. 2013;369:2283-93.",
+   "doi": "10.1056/NEJMoa1310669",
+   "title": "A pharmacogenetic versus a clinical algorithm for warfarin dosing (COAG)",
+   "source": "N Engl J Med · 2013"
+  },
+  {
+   "text": "Pirmohamed M, Burnside G, Eriksson N, et al. A randomized trial of genotype-guided dosing of warfarin. N Engl J Med. 2013;369:2294-303.",
+   "doi": "10.1056/NEJMoa1311386",
+   "title": "A randomized trial of genotype-guided dosing of warfarin (EU-PACT)",
+   "source": "N Engl J Med · 2013"
+  },
+  {
+   "text": "Lee CR, Luzum JA, Sangkuhl K, et al. CPIC guideline for CYP2C19 genotype and clopidogrel therapy: 2022 update. Clin Pharmacol Ther. 2022;112:959-67.",
+   "doi": "10.1002/cpt.2526",
+   "title": "CPIC guideline for CYP2C19 and clopidogrel: 2022 update",
+   "source": "Clin Pharmacol Ther · 2022"
+  },
+  {
+   "text": "Crews KR, Monte AA, Huddart R, et al. CPIC guideline for CYP2D6, OPRM1, and COMT genotypes and select opioid therapy. Clin Pharmacol Ther. 2021;110:888-96.",
+   "doi": "10.1002/cpt.2149",
+   "title": "CPIC guideline for CYP2D6, OPRM1 and COMT and opioids",
+   "source": "Clin Pharmacol Ther · 2021"
+  },
+  {
+   "text": "Phillips EJ, Sukasem C, Whirl-Carrillo M, et al. CPIC guideline for HLA genotype and use of carbamazepine and oxcarbazepine: 2017 update. Clin Pharmacol Ther. 2018;103:574-81.",
+   "doi": "10.1002/cpt.1004",
+   "title": "CPIC guideline for HLA and carbamazepine/oxcarbazepine",
+   "source": "Clin Pharmacol Ther · 2018"
+  },
+  {
+   "text": "Amstutz U, Henricks LM, Offer SM, et al. CPIC guideline for dihydropyrimidine dehydrogenase genotype and fluoropyrimidine dosing: 2017 update. Clin Pharmacol Ther. 2018;103:210-6.",
+   "doi": "10.1002/cpt.911",
+   "title": "CPIC guideline for DPYD and fluoropyrimidine dosing",
+   "source": "Clin Pharmacol Ther · 2018"
+  },
+  {
+   "text": "Dunnenberger HM, Crews KR, Hoffman JM, et al. Preemptive clinical pharmacogenetics implementation: current programs in five US medical centers. Annu Rev Pharmacol Toxicol. 2015;55:89-106.",
+   "doi": "10.1146/annurev-pharmtox-010814-124835",
+   "title": "Preemptive clinical pharmacogenetics implementation",
+   "source": "Annu Rev Pharmacol Toxicol · 2015"
+  },
+  {
+   "text": "Popejoy AB, Fullerton SM. Genomics is failing on diversity. Nature. 2016;538:161-4.",
+   "doi": "10.1038/538161a",
+   "title": "Genomics is failing on diversity",
+   "source": "Nature · 2016"
+  },
+  {
+   "text": "Cooper-DeHoff RM, Niemi M, Ramsey LB, et al. CPIC guideline for SLCO1B1, ABCG2, and CYP2C9 and statin-associated musculoskeletal symptoms. Clin Pharmacol Ther. 2022;111:1007-21.",
+   "doi": "10.1002/cpt.2557",
+   "title": "CPIC guideline for SLCO1B1, ABCG2, CYP2C9 and statins",
+   "source": "Clin Pharmacol Ther · 2022"
+  },
+  {
+   "text": "Birdwell KA, Decker B, Barbarino JM, et al. CPIC guidelines for CYP3A5 genotype and tacrolimus dosing. Clin Pharmacol Ther. 2015;98:19-24.",
+   "doi": "10.1002/cpt.113",
+   "title": "CPIC guidelines for CYP3A5 and tacrolimus",
+   "source": "Clin Pharmacol Ther · 2015"
+  },
+  {
+   "text": "Relling MV, McDonagh EM, Chang T, et al. CPIC guidelines for rasburicase therapy in the context of G6PD deficiency genotype. Clin Pharmacol Ther. 2014;96:169-74.",
+   "doi": "10.1038/clpt.2014.97",
+   "title": "CPIC guidelines for rasburicase and G6PD deficiency",
+   "source": "Clin Pharmacol Ther · 2014"
+  },
+  {
+   "text": "Gonsalves SG, Dirksen RT, Sangkuhl K, et al. CPIC guideline for potent volatile anesthetic agents and succinylcholine in the context of RYR1 or CACNA1S genotypes. Clin Pharmacol Ther. 2019;105:1338-44.",
+   "doi": "10.1002/cpt.1319",
+   "title": "CPIC guideline for volatile anesthetics, RYR1 and CACNA1S",
+   "source": "Clin Pharmacol Ther · 2019"
+  },
+  {
+   "text": "Saito Y, Stamp LK, Caudle KE, et al. CPIC guidelines for HLA-B genotype and allopurinol dosing: 2015 update. Clin Pharmacol Ther. 2016;99:36-7.",
+   "doi": "10.1002/cpt.161",
+   "title": "CPIC guidelines for HLA-B and allopurinol: 2015 update",
+   "source": "Clin Pharmacol Ther · 2015"
+  },
+  {
+   "text": "Roberts JD, Wells GA, Le May MR, et al. Point-of-care genetic testing for personalisation of antiplatelet treatment (RAPID GENE). Lancet. 2012;379:1705-11.",
+   "doi": "10.1016/S0140-6736(12)60161-5",
+   "title": "Point-of-care genetic testing for antiplatelet treatment (RAPID GENE)",
+   "source": "Lancet · 2012"
+  }
+ ],
+ "glossary": {
+  "pharmacogenomics": [
+   "Pharmacogenomics",
+   "Study of how inherited variation across many genes alters drug response.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "pharmacogenomics fundamentals star allele nomenclature and phenotypes": [
+   "Pharmacogenomics fundamentals",
+   "Star-allele nomenclature, diplotypes and phenotypes; see the dedicated page.",
+   "Pharmacy › Pharmacogenomics and precision medicine"
+  ],
+  "cpic and dpwg clinical pharmacogenetics guideline implementation": [
+   "CPIC and DPWG guideline implementation",
+   "How consortium guidelines are used in practice.",
+   "Pharmacy › Pharmacogenomics and precision medicine"
+  ],
+  "cyp2c19 pharmacogenomics": [
+   "CYP2C19 pharmacogenomics",
+   "Clopidogrel, PPIs, voriconazole and SSRIs; see the dedicated page.",
+   "Pharmacy › Pharmacogenomics and precision medicine"
+  ],
+  "cyp2d6 pharmacogenomics": [
+   "CYP2D6 pharmacogenomics",
+   "Codeine, tramadol, tamoxifen and antidepressants; see the dedicated page.",
+   "Pharmacy › Pharmacogenomics and precision medicine"
+  ],
+  "cyp2c9 and vkorc1 pharmacogenomics": [
+   "CYP2C9 and VKORC1 pharmacogenomics",
+   "Warfarin and NSAID dosing; see the dedicated page.",
+   "Pharmacy › Pharmacogenomics and precision medicine"
+  ],
+  "tpmt and nudt15 pharmacogenomics": [
+   "TPMT and NUDT15 pharmacogenomics",
+   "Thiopurine safety; see the dedicated page.",
+   "Pharmacy › Pharmacogenomics and precision medicine"
+  ],
+  "thyroid cancer targeted therapy": [
+   "Thyroid cancer targeted therapy",
+   "Somatic variants (BRAF, RET, NTRK) select kinase inhibitors; see the pharmacy page.",
+   "Pharmacy › Oncology pharmacy"
+  ],
+  "phenoconversion": [
+   "Phenoconversion",
+   "Change in a patient's real phenotype caused by interacting drugs or disease.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "activity score": [
+   "Activity score",
+   "Sum of allele function values used to assign CYP2D6 and DPYD phenotypes.",
+   "Pharmacy › Pharmacodynamics and pharmacogenomics"
+  ],
+  "hla": [
+   "HLA",
+   "Human leukocyte antigen genes that present peptides to T cells; some alleles predispose to drug hypersensitivity.",
+   "Immunology › Immunopathology"
+  ],
+  "stevens-johnson syndrome": [
+   "Stevens-Johnson syndrome / TEN",
+   "Severe skin reaction with mucosal erosions and detachment.",
+   "Dermatology › Drug reactions"
+  ],
+  "malignant hyperthermia": [
+   "Malignant hyperthermia",
+   "Hypermetabolic crisis from volatile anesthetics or succinylcholine; treated with dantrolene.",
+   "Emergency medicine › Toxicology"
+  ],
+  "g6pd deficiency": [
+   "G6PD deficiency",
+   "X-linked enzyme deficiency causing hemolysis with oxidant drugs.",
+   "Internal medicine › Hematology"
+  ],
+  "hardy-weinberg equilibrium": [
+   "Hardy-Weinberg equilibrium",
+   "Relationship p² + 2pq + q² = 1 linking allele and genotype frequencies.",
+   "Biostatistics › Population genetics"
+  ],
+  "clinical decision support": [
+   "Clinical decision support",
+   "Electronic alerts that link patient data to prescribing guidance.",
+   "Pharmacy › Informatics"
+  ],
+  "pharmvar": [
+   "PharmVar",
+   "Consortium that curates pharmacogene allele definitions.",
+   "Pharmacy › Pharmacogenomics and precision medicine"
+  ],
+  "pharmgkb": [
+   "PharmGKB",
+   "Knowledge base of gene-drug annotations and evidence levels.",
+   "Pharmacy › Pharmacogenomics and precision medicine"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

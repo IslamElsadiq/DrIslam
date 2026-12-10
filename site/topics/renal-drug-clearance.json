@@ -1,0 +1,1703 @@
+{
+ "title": "Renal drug clearance",
+ "category": [
+  "Pharmacy",
+  "Pharmacokinetics and TDM"
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "The kidney removes drugs by glomerular filtration and tubular secretion, and returns some by reabsorption. When kidney function falls, drugs and active metabolites that depend on it build up. {6, 7}"
+    },
+    {
+     "p": "Pharmacists estimate kidney function with creatinine-based equations such as Cockcroft-Gault or CKD-EPI, sometimes with cystatin C. Each estimate has blind spots: muscle mass, body size, acute change and drugs that block creatinine secretion. {1, 2, 4}"
+    },
+    {
+     "p": "Doses are then adjusted by lowering the dose, lengthening the interval, or both, based on how much of the drug is renally cleared. Loading doses are usually kept in full. {5, 6}"
+    },
+    {
+     "p": "The hardest cases are the unstable ones: acute kidney injury, augmented clearance in the ICU, dialysis and the extremes of body weight. {10, 11}"
+    },
+    {
+     "mindmap": {
+      "root": "Renal drug clearance",
+      "nodes": [
+       {
+        "t": "Physiology",
+        "s": "physiology",
+        "c": [
+         "Filtration, secretion",
+         "Reabsorption"
+        ]
+       },
+       {
+        "t": "Pharmacokinetics",
+        "s": "pharmacokinetics",
+        "c": [
+         "fe and half-life",
+         "Active metabolites"
+        ]
+       },
+       {
+        "t": "Estimating function",
+        "s": "estimating",
+        "c": [
+         "Cockcroft-Gault",
+         "CKD-EPI, cystatin C"
+        ]
+       },
+       {
+        "t": "Which estimate",
+        "s": "choice",
+        "c": [
+         "Dose drug vs eGFR",
+         "Body size"
+        ]
+       },
+       {
+        "t": "Adjusting doses",
+        "s": "dosing",
+        "c": [
+         "Dose, interval or both",
+         "Worked examples"
+        ]
+       },
+       {
+        "t": "Drug groups",
+        "s": "drugs",
+        "c": [
+         "Narrow index drugs",
+         "Nephrotoxins"
+        ]
+       },
+       {
+        "t": "Unstable patients",
+        "s": "special",
+        "c": [
+         "AKI, ARC",
+         "Dialysis"
+        ]
+       },
+       {
+        "t": "Monitoring",
+        "s": "monitoring",
+        "c": [
+         "Creatinine trend",
+         "Drug levels"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Toxic accumulation",
+         "Dialyzable drugs"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "physiology",
+   "title": "How the kidney handles drugs",
+   "blocks": [
+    {
+     "h": "Three processes",
+     "cite": [
+      6,
+      7
+     ]
+    },
+    {
+     "ul": [
+      "**Glomerular filtration**",
+      [
+       "Only unbound drug is filtered",
+       "Normal GFR is about 100 to 125 mL/min",
+       "Large or highly protein-bound drugs are filtered little"
+      ],
+      "**Tubular secretion**",
+      [
+       "Active transport into urine by OAT, OCT and P-gp",
+       "Can clear even protein-bound drugs",
+       "Competitors slow it: probenecid blocks penicillin secretion"
+      ],
+      "**Tubular reabsorption**",
+      [
+       "Passive and pH-dependent: lipophilic, un-ionized drug returns to blood",
+       "Alkalinizing urine speeds loss of weak acids such as salicylate"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Renal clearance equation"
+    },
+    {
+     "ul": [
+      "**CLR = (urine concentration × urine flow) ÷ plasma concentration**",
+      "**CLR = filtration + secretion − reabsorption**",
+      "If CLR is above fu × GFR, net secretion is occurring",
+      "If CLR is below fu × GFR, net reabsorption is occurring"
+     ],
+     "lv": [
+      "s1",
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Think of three doors: filtration lets unbound drug through, secretion pushes drug out, reabsorption lets lipophilic drug back in."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pharmacokinetics",
+   "title": "Kinetic principles",
+   "blocks": [
+    {
+     "ul": [
+      "**Fraction excreted unchanged (fe):** share of a dose removed by the kidney as parent drug",
+      [
+       "As a rule of thumb, a large fe means kidney function matters for dosing {6}"
+      ],
+      "**Half-life:** t1/2 = 0.693 × Vd ÷ CL; lower CL lengthens t1/2 and delays steady state",
+      "**Steady state** takes about four to five half-lives; in CKD the wait can be days",
+      "**Loading dose** depends on Vd and is usually not reduced; exceptions include digoxin, where Vd also falls",
+      "**Maintenance dose** scales with clearance",
+      "**Active or toxic metabolites** accumulate even when the parent drug does not",
+      [
+       "Morphine-6-glucuronide",
+       "Normeperidine (from meperidine)",
+       "Oxypurinol (from allopurinol)"
+      ],
+      "**Nonrenal clearance** can fall too: uremia reduces some hepatic and transporter activity {6}"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A drug that is 90% cleared by the liver can still need a renal adjustment if it has an active metabolite cleared by the kidney."
+     }
+    }
+   ]
+  },
+  {
+   "id": "estimating",
+   "title": "Estimating kidney function",
+   "blocks": [
+    {
+     "h": "Cockcroft-Gault",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "ul": [
+      "**Formula:** CrCl (mL/min) = (140 − age) × weight (kg) ÷ (72 × SCr in mg/dL)",
+      "**Women:** multiply the result by 0.85",
+      "**Result is not indexed** to body surface area",
+      "Most drug-label renal cutoffs were developed with this equation",
+      "**Assumes steady-state creatinine,** which fails in AKI"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "CKD-EPI 2021 (creatinine)",
+     "cite": [
+      2
+     ]
+    },
+    {
+     "ul": [
+      "**Formula:** eGFR = 142 × min(SCr/κ, 1)^α × max(SCr/κ, 1)^−1.200 × 0.9938^age × 1.012 (if female)",
+      "**κ:** 0.7 for women, 0.9 for men",
+      "**α:** −0.241 for women, −0.302 for men",
+      "**Units:** mL/min per 1.73 m2; no race term in the 2021 version",
+      "**Combined creatinine-cystatin C equation** is more accurate when creatinine is unreliable {2, 3}"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Bedside Schwartz (children)",
+     "cite": [
+      12
+     ]
+    },
+    {
+     "ul": [
+      "**eGFR = 0.413 × height (cm) ÷ SCr (mg/dL)**"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Worked examples"
+    },
+    {
+     "table": {
+      "cols": [
+       "Calculation",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Man, 70 y, 80 kg, SCr 1.5 mg/dL (Cockcroft-Gault)",
+        "cells": [
+         "(140 − 70) × 80 ÷ (72 × 1.5)",
+         "about 52 mL/min"
+        ]
+       },
+       {
+        "label": "Woman, 82 y, 55 kg, SCr 1.1 mg/dL (Cockcroft-Gault)",
+        "cells": [
+         "(58 × 55) ÷ (72 × 1.1) × 0.85",
+         "about 34 mL/min"
+        ]
+       },
+       {
+        "label": "Man, 60 y, SCr 1.2 mg/dL (CKD-EPI 2021)",
+        "cells": [
+         "142 × (1.2/0.9)^−1.200 × 0.9938^60",
+         "about 69 mL/min/1.73 m2"
+        ]
+       },
+       {
+        "label": "Child, 120 cm, SCr 0.8 mg/dL (bedside Schwartz)",
+        "cells": [
+         "0.413 × 120 ÷ 0.8",
+         "about 62 mL/min/1.73 m2"
+        ]
+       }
+      ],
+      "label": "Case"
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "Weights for Cockcroft-Gault",
+     "cite": [
+      8,
+      9
+     ]
+    },
+    {
+     "ul": [
+      "**Ideal body weight (IBW):** men 50 kg + 2.3 kg per inch above 60 in; women 45.5 kg + 2.3 kg per inch above 60 in",
+      "**Adjusted body weight:** IBW + 0.4 × (actual − IBW)",
+      "**Common convention:** actual weight if below IBW; IBW or actual weight at normal size; adjusted weight if obese",
+      "No single weight is best in every patient; accuracy varies with obesity and creatinine level {8, 9}",
+      "Example: woman, 45 y, 165 cm, 110 kg, SCr 0.9 → IBW 57 kg, adjusted weight about 78 kg, CrCl about 97 mL/min",
+      "**Per local protocol:** many hospitals fix one weight policy"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Always state which weight and which equation produced the number you used. Two pharmacists can differ by 20 mL/min with the same patient."
+     }
+    }
+   ]
+  },
+  {
+   "id": "choice",
+   "title": "Which estimate to use for dosing",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Renal dose check",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Renally cleared drug ordered"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Is kidney function stable?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Unstable: AKI, ARC, dialysis",
+        "items": [
+         "Full first dose if serious infection",
+         "Use the trend and drug level"
+        ],
+        "s": "special"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Estimate function",
+        "items": [
+         "Cockcroft-Gault for CrCl labels",
+         "Cystatin C if creatinine unreliable"
+        ],
+        "s": "estimating"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Extreme size or narrow index drug?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "De-index eGFR and add a level",
+        "items": [
+         "Per KDIGO 2024"
+        ],
+        "s": "choice"
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Apply label or Q adjustment",
+        "items": [
+         "Dose, interval or both"
+        ],
+        "s": "dosing"
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Document and review daily",
+        "items": [
+         "Equation, weight, date"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f",
+        "Yes"
+       ],
+       [
+        "e",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "g"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ],
+      "cite": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "h": "Choosing between CrCl and eGFR",
+     "cite": [
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Preferred approach",
+       "Reason"
+      ],
+      "rows": [
+       {
+        "label": "Drug label gives CrCl cutoffs",
+        "cells": [
+         "Cockcroft-Gault",
+         "Label studies used it"
+        ]
+       },
+       {
+        "label": "Average-sized adult, stable CKD",
+        "cells": [
+         "eGFR (de-indexed) or CrCl",
+         "Agree closely"
+        ]
+       },
+       {
+        "label": "Very large or very small body size",
+        "cells": [
+         "De-index eGFR to mL/min",
+         "Indexed eGFR misleads {4}"
+        ]
+       },
+       {
+        "label": "Narrow therapeutic index drug",
+        "cells": [
+         "De-indexed eGFR, cystatin C, drug level",
+         "Higher stakes {4}"
+        ]
+       },
+       {
+        "label": "Low muscle mass, sarcopenia, amputation, cirrhosis",
+        "cells": [
+         "Add cystatin C",
+         "Creatinine overestimates GFR {3}"
+        ]
+       },
+       {
+        "label": "Children",
+        "cells": [
+         "Bedside Schwartz",
+         "Validated in children {12}"
+        ]
+       },
+       {
+        "label": "AKI or rapidly changing creatinine",
+        "cells": [
+         "Assume lower function if rising; judgement",
+         "Steady-state assumption fails {10}"
+        ]
+       }
+      ],
+      "label": "Situation"
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "**De-index eGFR:** eGFR × (patient BSA ÷ 1.73)",
+      "FDA labels allow either CrCl or eGFR; discrepancies are largest at extremes of size and age",
+      "KDIGO 2024 advises de-indexing eGFR in extremes of body size and for narrow-index drugs {4}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "When creatinine misleads",
+     "cite": [
+      3,
+      10
+     ]
+    },
+    {
+     "ul": [
+      "**Creatinine falsely low (function overestimated):**",
+      [
+       "Low muscle mass, frailty, malnutrition",
+       "Amputation",
+       "Cirrhosis",
+       "Pregnancy"
+      ],
+      "**Creatinine falsely high (function underestimated):**",
+      [
+       "Muscular or high-protein intake",
+       "Cooked meat meal or creatine supplements"
+      ],
+      "**Drugs that block creatinine secretion** (SCr up, true GFR unchanged)",
+      [
+       "Trimethoprim",
+       "Cimetidine",
+       "Dolutegravir",
+       "Cobicistat"
+      ],
+      "**Assay interference:** cefoxitin and ketones can falsely raise creatinine in the Jaffe method"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 82-year-old woman weighs 55 kg and has a serum creatinine of 1.1 mg/dL. Using Cockcroft-Gault, what is her estimated CrCl?",
+      "options": [
+       "About 20 mL/min",
+       "About 34 mL/min",
+       "About 40 mL/min",
+       "About 58 mL/min",
+       "About 79 mL/min"
+      ],
+      "a": 1,
+      "why": "(140 − 82) × 55 ÷ (72 × 1.1) = 40.3; multiplying by 0.85 for a woman gives about 34 mL/min. 40 mL/min omits the sex factor.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A patient starts trimethoprim-sulfamethoxazole and the creatinine rises from 1.0 to 1.3 mg/dL on day 3 with normal urine output. What is the best interpretation?",
+      "options": [
+       "Definite AKI; stop all renally cleared drugs",
+       "Possible blocked creatinine secretion; true GFR may be unchanged, so check cystatin C or recheck the trend",
+       "Dehydration; give large IV fluid boluses",
+       "Liver failure",
+       "Laboratory error; ignore"
+      ],
+      "a": 1,
+      "why": "Trimethoprim inhibits tubular secretion of creatinine, raising the level without lowering GFR. Check the trend, potassium and cystatin C if the decision matters.",
+      "cite": [
+       3,
+       7
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dosing",
+   "title": "Dosing adjustments",
+   "blocks": [
+    {
+     "h": "Approaches",
+     "cite": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "How",
+       "Best for"
+      ],
+      "rows": [
+       {
+        "label": "Reduce the dose, keep the interval",
+        "cells": [
+         "Dose × Q",
+         "Drugs needing steady levels, such as many antibiotics with time-dependent killing"
+        ]
+       },
+       {
+        "label": "Keep the dose, extend the interval",
+        "cells": [
+         "Interval ÷ Q",
+         "Drugs needing peaks, such as aminoglycosides"
+        ]
+       },
+       {
+        "label": "Combine both",
+        "cells": [
+         "Split the adjustment",
+         "Narrow index drugs"
+        ]
+       },
+       {
+        "label": "Dose by level",
+        "cells": [
+         "Therapeutic drug monitoring",
+         "Vancomycin, aminoglycosides, digoxin, lithium"
+        ]
+       }
+      ],
+      "label": "Method"
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Estimating the adjustment factor (Giusti-Hayton)"
+    },
+    {
+     "ul": [
+      "**Q = 1 − fe × (1 − KF),** where KF = patient CrCl ÷ normal CrCl (about 120 mL/min)",
+      "**Adjusted dose = usual dose × Q,** or **adjusted interval = usual interval ÷ Q**",
+      "Assumes the drug's nonrenal clearance is unchanged and the drug follows linear kinetics",
+      "It is a starting point; labels and TDM take priority"
+     ],
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "fe",
+       "Patient CrCl",
+       "Q",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "500 mg every 8 h",
+        "cells": [
+         "0.9",
+         "30 mL/min (KF 0.25)",
+         "1 − 0.9 × 0.75 = 0.325",
+         "about 500 mg every 24 h, or about 160 mg every 8 h"
+        ]
+       },
+       {
+        "label": "100 mg every 12 h",
+        "cells": [
+         "0.3",
+         "30 mL/min (KF 0.25)",
+         "1 − 0.3 × 0.75 = 0.775",
+         "little change needed"
+        ]
+       }
+      ],
+      "label": "Order"
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**First dose:** usually the full dose; do not under-treat serious infection",
+      "**Daily review:** re-dose as kidney function changes",
+      "**Timing:** give dialyzable drugs after hemodialysis on dialysis days",
+      "**Use labelling first** and your protocol; the equation is a check"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A drug has fe 0.9 and the usual dose is 500 mg every 8 hours. The patient has CrCl 30 mL/min (normal 120). Which adjustment is closest to the Giusti-Hayton estimate?",
+      "options": [
+       "500 mg every 8 hours",
+       "250 mg every 8 hours",
+       "500 mg every 24 hours",
+       "125 mg every 12 hours",
+       "1000 mg every 8 hours"
+      ],
+      "a": 2,
+      "why": "Q = 1 − 0.9 × (1 − 30/120) = 0.325. Interval ÷ Q = 8 ÷ 0.325, about 24.6 hours, so about 500 mg every 24 hours, or a dose of about 160 mg every 8 hours.",
+      "cite": [
+       5,
+       6
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drugs",
+   "title": "Drugs that need attention",
+   "blocks": [
+    {
+     "h": "High-risk renally cleared drugs"
+    },
+    {
+     "table": {
+      "cols": [
+       "Kidney issue",
+       "Pharmacist action"
+      ],
+      "rows": [
+       {
+        "label": "Aminoglycosides",
+        "cells": [
+         "Cleared by filtration; nephrotoxic",
+         "Extended interval, levels, avoid combining nephrotoxins"
+        ]
+       },
+       {
+        "label": "Vancomycin",
+        "cells": [
+         "Cleared by filtration",
+         "AUC-guided dosing; levels; renal function trend"
+        ]
+       },
+       {
+        "label": "Digoxin",
+        "cells": [
+         "Renal clearance and falling Vd",
+         "Lower dose; levels; watch potassium"
+        ]
+       },
+       {
+        "label": "Lithium",
+        "cells": [
+         "Reabsorbed with sodium; accumulates",
+         "Levels; avoid NSAIDs, ACE inhibitors and thiazides"
+        ]
+       },
+       {
+        "label": "Enoxaparin",
+        "cells": [
+         "Accumulates when CrCl is below 30 mL/min",
+         "Label reduction; anti-Xa in extremes"
+        ]
+       },
+       {
+        "label": "DOACs",
+        "cells": [
+         "Renal fraction varies; dabigatran highest",
+         "Dose by agent and indication per label"
+        ]
+       },
+       {
+        "label": "Metformin",
+        "cells": [
+         "Accumulation risk with falling eGFR",
+         "Label: contraindicated below eGFR 30; reassess below 45 {13}"
+        ]
+       },
+       {
+        "label": "Gabapentin and pregabalin",
+        "cells": [
+         "Entirely renal; sedation",
+         "Dose by CrCl band per label"
+        ]
+       },
+       {
+        "label": "Baclofen",
+        "cells": [
+         "Renal; encephalopathy",
+         "Avoid or reduce in CKD"
+        ]
+       },
+       {
+        "label": "Opioids",
+        "cells": [
+         "Morphine and meperidine metabolites accumulate",
+         "Prefer agents without active renal metabolites, per local protocol"
+        ]
+       },
+       {
+        "label": "Nitrofurantoin",
+        "cells": [
+         "Low efficacy, more toxicity",
+         "Avoid when CrCl is below 30 mL/min {14}"
+        ]
+       },
+       {
+        "label": "Famotidine",
+        "cells": [
+         "Renal; confusion in older adults",
+         "Reduce dose by label"
+        ]
+       },
+       {
+        "label": "Allopurinol",
+        "cells": [
+         "Oxypurinol accumulates",
+         "Start low, titrate"
+        ]
+       }
+      ],
+      "label": "Drug or class"
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Drugs that harm the kidney",
+     "cite": [
+      7
+     ]
+    },
+    {
+     "ul": [
+      "**NSAIDs:** afferent vasoconstriction",
+      "**ACE inhibitors and ARBs:** efferent dilation; creatinine rise with volume depletion",
+      "**Aminoglycosides, amphotericin, vancomycin with pip-tazo**",
+      "**Contrast media**",
+      "**Calcineurin inhibitors**",
+      "**Diuretic plus ACE inhibitor plus NSAID combination** ('triple whammy')"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Sick-day rule: during vomiting, diarrhea or dehydration, temporarily hold metformin, SGLT2 inhibitors, ACE inhibitors, ARBs and diuretics, and restart when eating and drinking."
+     }
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": "Special populations",
+   "blocks": [
+    {
+     "h": "Acute kidney injury",
+     "cite": [
+      10
+     ]
+    },
+    {
+     "ul": [
+      "Creatinine lags true GFR by 24 to 48 hours; Cockcroft-Gault overstates function when it is rising",
+      "For serious infection, give a full first dose, then reassess daily; early dose cuts can underdose {10}",
+      "Avoid nephrotoxin stacking",
+      "As AKI recovers, re-escalate doses before the patient is underdosed"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Augmented renal clearance",
+     "cite": [
+      11
+     ]
+    },
+    {
+     "ul": [
+      "Seen in young, critically ill patients with trauma, burns or sepsis",
+      "Creatinine can be normal while measured clearance is high",
+      "Consider an 8-hour or 24-hour urine collection for CrCl, or a drug level",
+      "Risks underdosing of beta-lactams, vancomycin and others"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Older adults"
+    },
+    {
+     "ul": [
+      "Low muscle mass can hide poor kidney function",
+      "Beers criteria list drugs to avoid or adjust by CrCl {14}",
+      "Check anticholinergic and sedative loads"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Obesity, pregnancy, children"
+    },
+    {
+     "ul": [
+      "**Obesity:** weight choice changes the estimate; see Estimating kidney function",
+      "**Pregnancy:** GFR rises and creatinine falls; standard equations are not validated",
+      "**Neonates and infants:** immature GFR; use gestational and postnatal age per local protocol",
+      "**Children:** bedside Schwartz {12}"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Dialysis and CRRT"
+    },
+    {
+     "ul": [
+      "**Hemodialysis** removes small, unbound, low-Vd drugs; give them after the session",
+      "**CRRT** clearance depends on filter type and effluent flow; use the unit's protocol",
+      "**Peritoneal dialysis:** drug removal is lower and slower; per local protocol",
+      "**Residual urine output** adds clearance"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "Monitoring",
+   "blocks": [
+    {
+     "ul": [
+      "**Kidney function:** serum creatinine at least daily in acutely ill patients, with the trend as well as the value",
+      "**Urine output:** a drop can signal AKI before creatinine rises",
+      "**Drug levels:** vancomycin, aminoglycosides, digoxin, lithium, anti-Xa",
+      "**Potassium and bicarbonate:** with ACE inhibitors, spironolactone, trimethoprim and metformin",
+      "**Clinical toxicity:** sedation, myoclonus, confusion, hearing, nausea",
+      "**Re-dose when function changes:** add a stop date or review date to the order",
+      "**Document** the estimate, equation and weight used"
+     ],
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "counselling",
+   "title": "Counselling",
+   "blocks": [
+    {
+     "ul": [
+      "Tell patients with CKD to ask a pharmacist before buying any over-the-counter product",
+      "Avoid NSAIDs including ibuprofen and naproxen unless a prescriber agrees",
+      "Hold diuretics, ACE inhibitors, ARBs, metformin and SGLT2 inhibitors on sick days per the plan",
+      "Keep hydrated unless fluid-restricted",
+      "Report decreased urine, swelling, confusion or unusual sleepiness",
+      "Carry a list of your kidney function and drug doses",
+      "Avoid herbal products without checking, as some are nephrotoxic",
+      "Bring all medicines to every kidney clinic visit"
+     ],
+     "lv": [
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags",
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "ul": [
+      "New confusion, myoclonus or seizures in a patient with CKD",
+      "Tremor and ataxia on lithium",
+      "Bradycardia, nausea and vision change on digoxin",
+      "High anion gap acidosis on metformin",
+      "Oliguria with a rising creatinine after a nephrotoxin"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "First 10 minutes",
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "ul": [
+      "**ABC** and monitoring; check glucose",
+      "**Send:** creatinine, potassium, bicarbonate, lactate, drug level",
+      "**Stop** the suspect drug and any nephrotoxin",
+      "**Fluids** only if the patient is hypovolemic",
+      "**Call** nephrology early if the drug is dialyzable and the patient is toxic",
+      "**Poison center or toxicology** for overdose"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Usual treatment",
+       "Dialysis helps?"
+      ],
+      "rows": [
+       {
+        "label": "Lithium",
+        "cells": [
+         "Stop; IV saline; levels; consider hemodialysis for severe toxicity",
+         "Yes"
+        ]
+       },
+       {
+        "label": "Metformin (lactic acidosis)",
+        "cells": [
+         "Supportive care; consider hemodialysis in severe cases",
+         "Yes"
+        ]
+       },
+       {
+        "label": "Digoxin",
+        "cells": [
+         "Digoxin immune Fab; potassium; atropine for bradycardia",
+         "No"
+        ]
+       },
+       {
+        "label": "Baclofen",
+        "cells": [
+         "Supportive; consider hemodialysis in severe cases",
+         "Yes"
+        ]
+       },
+       {
+        "label": "Gabapentin",
+        "cells": [
+         "Supportive; dialysis for severe toxicity",
+         "Yes"
+        ]
+       }
+      ],
+      "label": "Toxic drug"
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Unexpected accumulation in a patient with poor kidney function",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Toxicity suspected",
+        "items": [
+         "Renally cleared drug, falling GFR"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "warn",
+        "t": "Stabilize",
+        "items": [
+         "ABC, glucose, ECG",
+         "Send level, creatinine, K"
+        ],
+        "s": "acute"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Stop or hold the drug",
+        "items": [
+         "Remove other nephrotoxins"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Severe toxicity?",
+        "items": [
+         "Coma, seizure, shock",
+         "Very high level"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Call nephrology",
+        "items": [
+         "Consider dialysis",
+         "Antidote if one exists"
+        ],
+        "s": "acute"
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Supportive care",
+        "items": [
+         "Hydrate if hypovolemic",
+         "Repeat levels"
+        ],
+        "s": "monitoring"
+       },
+       {
+        "id": "g",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Re-dose by new CrCl",
+        "items": [
+         "Restart only when safe"
+        ],
+        "s": "dosing"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       5,
+       7
+      ]
+     }
+    },
+    {
+     "h": "Pitfalls at 3 am",
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "ul": [
+      "Using the admission creatinine for a patient who is now in AKI",
+      "Giving a standard dose of a renally cleared drug after a missed dose in dialysis patients",
+      "Assuming a normal creatinine means normal function in a frail patient",
+      "Forgetting that digoxin and vancomycin are not well removed by conventional hemodialysis"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "In an unstable septic patient with AKI, do not cut the first antibiotic dose. Cut the later doses, not the first {10}."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A septic patient's creatinine has risen from 0.8 to 2.4 mg/dL in 48 hours. Cockcroft-Gault gives 55 mL/min. What is the best approach to antibiotic dosing?",
+      "options": [
+       "Use 55 mL/min and cut every dose",
+       "Give a full first dose, treat the CG value as unreliable, and reassess daily with the trend",
+       "Wait for creatinine to stabilize before dosing",
+       "Avoid beta-lactams",
+       "Use the highest dose permanently"
+      ],
+      "a": 1,
+      "why": "Equations assume steady state; in AKI creatinine lags, so they can mislead in either direction. A full first dose avoids underdosing, then adjust to the trend and clinical course.",
+      "cite": [
+       10,
+       5
+      ]
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Key trials, guidelines and controversies",
+   "blocks": [
+    {
+     "h": "Guideline recommendations",
+     "cite": [
+      4,
+      5
+     ]
+    },
+    {
+     "evidence": {
+      "title": "Kidney function and drug dosing: recommendations",
+      "system": "GRADE",
+      "items": [
+       {
+        "rec": "Use creatinine- and cystatin C-based eGFR when accuracy matters for drug dosing",
+        "strength": "Practice point (KDIGO 2024)",
+        "certainty": "Low",
+        "cite": [
+         4
+        ]
+       },
+       {
+        "rec": "De-index eGFR to mL/min for people with extremes of body size or narrow-index drugs",
+        "strength": "Practice point (KDIGO 2024)",
+        "certainty": "Low",
+        "cite": [
+         4
+        ]
+       },
+       {
+        "rec": "Adjust dose to kidney function for drugs with renal elimination, using drug labelling and TDM",
+        "strength": "Consensus (KDIGO conference)",
+        "certainty": "Expert opinion",
+        "cite": [
+         5
+        ]
+       }
+      ]
+     },
+     "lv": [
+      "cons",
+      "board"
+     ]
+    },
+    {
+     "h": "Key studies",
+     "cite": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "ul": [
+      "**Cockcroft-Gault 1976 {1}:** derived in a small, mostly male cohort",
+      "**CKD-EPI 2009 {15} and 2021 {2}:** removed race in the 2021 refit; accuracy better with cystatin C {2, 3}",
+      "**Winter 2012 {8} and Brown 2013 {9}:** weight choice affects accuracy in obesity and low creatinine",
+      "**Crass 2019 {10}:** early antibiotic dose cuts for AKI may cause underdosing",
+      "**Lazarus 2018 {13}:** metformin-associated lactic acidosis risk rises as eGFR falls"
+     ],
+     "lv": [
+      "cons",
+      "board"
+     ]
+    },
+    {
+     "h": "Controversies",
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "ul": [
+      "Cockcroft-Gault versus eGFR for dosing: neither is the clear winner",
+      "Which weight to use in obesity",
+      "Whether to round a low creatinine up in older adults",
+      "Dosing in AKI when creatinine lags {10}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which statement about the Cockcroft-Gault equation is correct?",
+      "options": [
+       "It is indexed to 1.73 m2 body surface area",
+       "It assumes steady-state creatinine",
+       "It was developed in children",
+       "It includes a race coefficient",
+       "It requires cystatin C"
+      ],
+      "a": 1,
+      "why": "Cockcroft-Gault gives CrCl in mL/min, not indexed, and needs a steady-state creatinine, which fails in AKI.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Cockcroft-Gault",
+        "(140 − age) × kg ÷ (72 × SCr); × 0.85 if female"
+       ],
+       [
+        "Bedside Schwartz",
+        "0.413 × height (cm) ÷ SCr"
+       ],
+       [
+        "CKD-EPI 2021",
+        "Race-free; use cystatin C when creatinine is unreliable"
+       ],
+       [
+        "Adjustment factor",
+        "Q = 1 − fe × (1 − KF)"
+       ],
+       [
+        "Loading dose",
+        "Usually unchanged in kidney disease"
+       ],
+       [
+        "Trimethoprim and cimetidine",
+        "Raise creatinine without changing true GFR"
+       ],
+       [
+        "AKI",
+        "Creatinine lags; full first dose, then reassess"
+       ],
+       [
+        "ARC",
+        "Normal creatinine with high clearance; risk of underdosing"
+       ],
+       [
+        "Hemodialysis",
+        "Dose after dialysis; removes small, unbound drugs"
+       ],
+       [
+        "Metformin",
+        "Stop below eGFR 30; avoid starting at 30 to 45"
+       ],
+       [
+        "Lithium accumulation",
+        "NSAIDs, ACE inhibitors, thiazides, dehydration"
+       ],
+       [
+        "Sick-day rule",
+        "Hold metformin, SGLT2i, ACEi, ARB, diuretic"
+       ],
+       [
+        "Large or small patient",
+        "De-index eGFR; weight choice matters"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Cockcroft-Gault is not indexed, assumes steady state and is the basis of most FDA label cutoffs {1}."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "KDIGO 2024 advises de-indexing eGFR for extremes of body size and narrow-index drugs {4}."
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "In AKI, a full first dose is generally advised for serious infection; adjust subsequent doses {10}."
+     }
+    },
+    {
+     "ul": [
+      "**Q = 1 − fe(1 − KF)** gives the proportion of the usual dose",
+      "**Trimethoprim** raises creatinine by blocking secretion",
+      "**Hemodialysis:** lithium and metformin removed; digoxin not",
+      "**Nitrofurantoin:** avoid when CrCl is below 30 mL/min in older adults per Beers {14}"
+     ],
+     "lv": [
+      "ck",
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. *Nephron*. 1976;16:31-41.",
+   "doi": "10.1159/000180580",
+   "title": "Cockcroft-Gault equation",
+   "source": "Nephron · 1976"
+  },
+  {
+   "text": "Inker LA, Eneanya ND, Coresh J, et al. New creatinine- and cystatin C-based equations to estimate GFR without race. *N Engl J Med*. 2021;385:1737-1749.",
+   "doi": "10.1056/NEJMoa2102953",
+   "title": "CKD-EPI 2021 equations",
+   "source": "N Engl J Med · 2021"
+  },
+  {
+   "text": "Inker LA, Schmid CH, Tighiouart H, et al. Estimating glomerular filtration rate from serum creatinine and cystatin C. *N Engl J Med*. 2012;367:20-29.",
+   "doi": "10.1056/NEJMoa1114248",
+   "title": "Creatinine plus cystatin C eGFR",
+   "source": "N Engl J Med · 2012"
+  },
+  {
+   "text": "Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 clinical practice guideline for the evaluation and management of chronic kidney disease. *Kidney Int*. 2024;105(4S):S117-S314.",
+   "doi": "10.1016/j.kint.2023.10.018",
+   "title": "KDIGO 2024 CKD guideline",
+   "source": "Kidney Int · 2024"
+  },
+  {
+   "text": "Matzke GR, Aronoff GR, Atkinson AJ Jr, et al. Drug dosing consideration in patients with acute and chronic kidney disease: a clinical update from KDIGO. *Kidney Int*. 2011;80:1122-1137.",
+   "doi": "10.1038/ki.2011.322",
+   "title": "KDIGO drug dosing update",
+   "source": "Kidney Int · 2011"
+  },
+  {
+   "text": "Lea-Henry TN, Carland JE, Stocker SL, Sevastos J, Roberts DM. Clinical pharmacokinetics in kidney disease: fundamental principles. *Clin J Am Soc Nephrol*. 2018;13:1085-1095.",
+   "doi": "10.2215/CJN.00340118",
+   "title": "Pharmacokinetics in kidney disease",
+   "source": "Clin J Am Soc Nephrol · 2018"
+  },
+  {
+   "text": "Verbeeck RK, Musuamba FT. Pharmacokinetics and dosage adjustment in patients with renal dysfunction. *Eur J Clin Pharmacol*. 2009;65:757-773.",
+   "doi": "10.1007/s00228-009-0678-8",
+   "title": "Renal dysfunction dose adjustment",
+   "source": "Eur J Clin Pharmacol · 2009"
+  },
+  {
+   "text": "Winter MA, Guhr KN, Berg GM. Impact of various body weights and serum creatinine concentrations on the bias and accuracy of the Cockcroft-Gault equation. *Pharmacotherapy*. 2012;32:604-612.",
+   "doi": "10.1002/j.1875-9114.2012.01098.x",
+   "title": "Body weight choice in Cockcroft-Gault",
+   "source": "Pharmacotherapy · 2012"
+  },
+  {
+   "text": "Brown DL, Masselink AJ, Lalla CD. Functional range of creatinine clearance for renal drug dosing: a practical solution to the controversy of which weight to use in the Cockcroft-Gault equation. *Ann Pharmacother*. 2013;47:1039-1044.",
+   "doi": "10.1345/aph.1S176",
+   "title": "Functional range of CrCl for dosing",
+   "source": "Ann Pharmacother · 2013"
+  },
+  {
+   "text": "Crass RL, Rodvold KA, Mueller BA, Pai MP. Renal dosing of antibiotics: are we jumping the gun? *Clin Infect Dis*. 2019;68:1596-1602.",
+   "doi": "10.1093/cid/ciy790",
+   "title": "Renal dosing of antibiotics",
+   "source": "Clin Infect Dis · 2019"
+  },
+  {
+   "text": "Udy AA, Roberts JA, Lipman J. Implications of augmented renal clearance in critically ill patients. *Nat Rev Nephrol*. 2011;7:539-543.",
+   "doi": "10.1038/nrneph.2011.92",
+   "title": "Augmented renal clearance",
+   "source": "Nat Rev Nephrol · 2011"
+  },
+  {
+   "text": "Schwartz GJ, Munoz A, Schneider MF, et al. New equations to estimate GFR in children with CKD. *J Am Soc Nephrol*. 2009;20:629-637.",
+   "doi": "10.1681/ASN.2008030287",
+   "title": "Bedside Schwartz equation",
+   "source": "J Am Soc Nephrol · 2009"
+  },
+  {
+   "text": "Lazarus B, Wu A, Shin JI, et al. Association of metformin use with risk of lactic acidosis across the range of kidney function. *JAMA Intern Med*. 2018;178:903-910.",
+   "doi": "10.1001/jamainternmed.2018.0292",
+   "title": "Metformin and lactic acidosis by eGFR",
+   "source": "JAMA Intern Med · 2018"
+  },
+  {
+   "text": "2023 American Geriatrics Society Beers Criteria Update Expert Panel. American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults. *J Am Geriatr Soc*. 2023;71:2052-2081.",
+   "doi": "10.1111/jgs.18372",
+   "title": "AGS Beers Criteria 2023",
+   "source": "J Am Geriatr Soc · 2023"
+  },
+  {
+   "text": "Levey AS, Stevens LA, Schmid CH, et al. A new equation to estimate glomerular filtration rate. *Ann Intern Med*. 2009;150:604-612.",
+   "doi": "10.7326/0003-4819-150-9-200905050-00006",
+   "title": "CKD-EPI 2009 equation",
+   "source": "Ann Intern Med · 2009"
+  }
+ ],
+ "glossary": {
+  "glomerular filtration rate": [
+   "Glomerular filtration rate (GFR)",
+   "Volume of plasma filtered by the glomeruli per minute.",
+   "Nephrology › Kidney function"
+  ],
+  "creatinine clearance": [
+   "Creatinine clearance (CrCl)",
+   "Estimated or measured clearance of creatinine; used for drug dosing.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "cockcroft-gault": [
+   "Cockcroft-Gault equation",
+   "Estimates CrCl from age, weight, sex and serum creatinine.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "ckd-epi": [
+   "CKD-EPI equation",
+   "Creatinine- or cystatin-based eGFR equation; the 2021 version has no race term.",
+   "Nephrology › Kidney function"
+  ],
+  "cystatin c": [
+   "Cystatin C",
+   "Protein marker of GFR that is less affected by muscle mass than creatinine.",
+   "Nephrology › Kidney function"
+  ],
+  "tubular secretion": [
+   "Tubular secretion",
+   "Active transport of drugs from blood into urine by OAT, OCT and P-gp transporters.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "fraction excreted unchanged": [
+   "Fraction excreted unchanged (fe)",
+   "Share of a dose removed by the kidney as unchanged drug.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "narrow therapeutic index": [
+   "Narrow therapeutic index",
+   "Small gap between effective and toxic doses.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "acute kidney injury": [
+   "Acute kidney injury (AKI)",
+   "Rapid fall in kidney function; creatinine lags behind true GFR.",
+   "Nephrology › Acute kidney injury"
+  ],
+  "chronic kidney disease": [
+   "Chronic kidney disease (CKD)",
+   "Persistent reduction in GFR or markers of kidney damage for 3 months or more.",
+   "Nephrology › Chronic kidney disease"
+  ],
+  "chronic kidney disease pharmacotherapy": [
+   "Chronic kidney disease pharmacotherapy",
+   "Pharmacy page on drug choice and dosing in CKD.",
+   "Pharmacy › Renal pharmacotherapy"
+  ],
+  "augmented renal clearance": [
+   "Augmented renal clearance (ARC)",
+   "High measured clearance in a critically ill patient that can lead to underdosing.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "hemodialysis": [
+   "Hemodialysis",
+   "Intermittent dialysis that removes small, unbound, low-Vd drugs.",
+   "Nephrology › Renal replacement"
+  ],
+  "crrt": [
+   "Continuous renal replacement therapy (CRRT)",
+   "Slow ICU dialysis that clears many drugs.",
+   "Nephrology › Renal replacement"
+  ],
+  "ideal body weight": [
+   "Ideal body weight (IBW)",
+   "Estimated lean weight from height and sex.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "adjusted body weight": [
+   "Adjusted body weight",
+   "IBW plus a fraction of excess weight; used in obesity.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "lithium toxicity": [
+   "Lithium toxicity",
+   "Tremor, ataxia and confusion from accumulated lithium; renal clearance is key.",
+   "Pharmacy › Toxicology"
+  ],
+  "metformin-associated lactic acidosis": [
+   "Metformin-associated lactic acidosis",
+   "Rare severe acidosis when metformin accumulates, mostly in acute kidney injury.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "organic anion transporter": [
+   "Organic anion transporter (OAT)",
+   "Renal transporter that secretes acidic drugs such as penicillins; probenecid blocks it.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "half-life": [
+   "Half-life",
+   "Time for the plasma concentration to fall by half; t1/2 = 0.693 × Vd / CL.",
+   "Pharmacy › Pharmacokinetics and TDM"
+  ],
+  "nephrotoxicity": [
+   "Nephrotoxicity",
+   "Kidney injury caused by a drug.",
+   "Nephrology › Acute kidney injury"
+  ],
+  "beers criteria": [
+   "AGS Beers Criteria",
+   "Consensus list of potentially inappropriate drugs for older adults, with kidney-function cutoffs.",
+   "Pharmacy › Geriatric pharmacy"
+  ]
+ },
+ "aliases": [
+  "renal dosing",
+  "renal dose adjustment",
+  "CrCl",
+  "creatinine clearance",
+  "Cockcroft-Gault",
+  "eGFR dosing",
+  "renal impairment dosing",
+  "kidney function and drug dosing"
+ ],
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

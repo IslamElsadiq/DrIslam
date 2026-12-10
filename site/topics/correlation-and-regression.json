@@ -1,0 +1,1619 @@
+{
+ "title": "Correlation and regression",
+ "aliases": [
+  "correlation",
+  "regression",
+  "Pearson",
+  "Spearman",
+  "linear regression",
+  "logistic regression",
+  "r squared",
+  "R2",
+  "coefficient of determination",
+  "least squares",
+  "line of best fit"
+ ],
+ "category": [
+  "Pharmacy",
+  "Biostatistics and pharmacoeconomics"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Correlation measures how strongly two variables move together. Regression goes further: it fits an equation that predicts one variable from another and can adjust for other factors {1, 11}."
+    },
+    {
+     "p": "Pearson r describes a straight-line relation between two continuous variables. Spearman rho describes a rank (monotonic) relation. The slope of a regression line tells you how much the outcome changes for each unit of the predictor {1}."
+    },
+    {
+     "p": "Pharmacists meet these tools in assay calibration curves, dose-proportionality studies, creatinine clearance equations, risk models and cohort studies. The main mistakes are trusting r without a plot, extrapolating beyond the data and reading association as cause {5, 6, 10}."
+    },
+    {
+     "p": "This page covers the method and its pitfalls. For descriptive summaries see [[descriptive statistics|descriptive-statistics-for-pharmacists]], for picking a test see [[choosing a statistical test|choosing-a-statistical-test]], and for p-values and confidence intervals see [[the p-value and confidence interval page|biostatistics-for-pharmacists-p-values-confidence-intervals-and-power]]."
+    },
+    {
+     "mindmap": {
+      "root": "Correlation and regression",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Predictor and outcome",
+         "Association is not cause"
+        ]
+       },
+       {
+        "t": "Correlation",
+        "s": "correlation",
+        "c": [
+         "Pearson r, Spearman rho",
+         "r squared"
+        ]
+       },
+       {
+        "t": "Simple regression",
+        "s": "regression",
+        "c": [
+         "Slope and intercept",
+         "Residuals, assumptions"
+        ]
+       },
+       {
+        "t": "Worked example",
+        "s": "worked",
+        "c": [
+         "Dose and concentration",
+         "Step-by-step values"
+        ]
+       },
+       {
+        "t": "Multiple models",
+        "s": "multiple",
+        "c": [
+         "Adjustment, confounding",
+         "Logistic, Cox"
+        ]
+       },
+       {
+        "t": "Choosing a method",
+        "s": "method",
+        "c": [
+         "Outcome type",
+         "Decision flow"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Outliers, extrapolation",
+         "Simpson, regression to mean"
+        ]
+       },
+       {
+        "t": "Pharmacy uses",
+        "s": "pharmacy",
+        "c": [
+         "Calibration, dose proportionality",
+         "CrCl equations"
+        ]
+       },
+       {
+        "t": "Quick appraisal",
+        "s": "appraise",
+        "c": [
+         "Check a claim fast",
+         "Red flags"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Guidance and debates"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "h": "Variables and questions {1, 11}"
+    },
+    {
+     "ul": [
+      "**Predictor (X):** the variable used to explain or predict, also called exposure or independent variable",
+      "**Outcome (Y):** the variable being explained, also called response or dependent variable",
+      "**Types of variable**",
+      [
+       "Continuous: dose, serum level, blood pressure",
+       "Ordinal: pain score, stage",
+       "Binary: event yes or no",
+       "Time to event: survival with censoring"
+      ],
+      "**Three different questions**",
+      [
+       "Association: do X and Y move together?",
+       "Prediction: what is the expected Y at a given X?",
+       "Causation: does changing X change Y?"
+      ],
+      "**Always plot first:** a scatterplot shows shape, outliers and groups before any number is computed {5}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Correlation versus regression"
+    },
+    {
+     "table": {
+      "cols": [
+       "Correlation",
+       "Regression"
+      ],
+      "rows": [
+       {
+        "label": "Purpose",
+        "cells": [
+         "Strength and direction of a relationship",
+         "Equation to predict Y from X"
+        ]
+       },
+       {
+        "label": "Symmetry",
+        "cells": [
+         "X and Y are interchangeable",
+         "X predicts Y; roles matter"
+        ]
+       },
+       {
+        "label": "Output",
+        "cells": [
+         "r, between −1 and +1, no units",
+         "Slope and intercept, with units"
+        ]
+       },
+       {
+        "label": "Prediction",
+        "cells": [
+         "No",
+         "Yes, within the data range"
+        ]
+       },
+       {
+        "label": "Several predictors",
+        "cells": [
+         "Not directly",
+         "Yes (multiple regression)"
+        ]
+       },
+       {
+        "label": "Typical statement",
+        "cells": [
+         "The two are strongly related",
+         "Each 50 mg more dose raised the level by about 0.95 mg/L"
+        ]
+       }
+      ],
+      "label": "Feature",
+      "title": "Correlation compared with regression",
+      "cite": [
+       1,
+       11
+      ]
+     },
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Correlation describes; regression predicts. Neither proves cause."
+     }
+    }
+   ]
+  },
+  {
+   "id": "correlation",
+   "title": "Correlation",
+   "blocks": [
+    {
+     "h": "Pearson correlation coefficient {1}"
+    },
+    {
+     "ul": [
+      "**Formula:** r = Σ(x − x̄)(y − ȳ) ÷ √[Σ(x − x̄)² × Σ(y − ȳ)²]",
+      [
+       "Short form: r = Sxy ÷ √(Sxx × Syy)",
+       "x̄ and ȳ are the sample means"
+      ],
+      "**Range:** −1 (perfect negative line) to +1 (perfect positive line); 0 means no linear relation",
+      "**Properties**",
+      [
+       "No units",
+       "Unchanged if X or Y is rescaled (for example mg to g)",
+       "Measures straight-line relation only",
+       "Sensitive to outliers",
+       "Symmetric in X and Y"
+      ],
+      "**Coefficient of determination:** r² is the share of variance in Y accounted for by the linear relation with X in the sample",
+      [
+       "r = 0.7 gives r² = 0.49",
+       "Not the same as the share of patients explained"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Spearman and Kendall {1}"
+    },
+    {
+     "ul": [
+      "**Spearman rho:** Pearson correlation applied to ranks",
+      [
+       "For ordinal data, skewed data or monotonic non-linear relations",
+       "Less affected by outliers"
+      ],
+      "**Kendall tau:** based on concordant and discordant pairs",
+      [
+       "Useful in small samples with many ties"
+      ],
+      "**Same direction:** both run from −1 to +1"
+     ]
+    },
+    {
+     "h": "Testing and intervals {10, 11}"
+    },
+    {
+     "ul": [
+      "**Null hypothesis:** the population correlation is zero",
+      "**Test statistic:** t = r × √(n − 2) ÷ √(1 − r²), with n − 2 degrees of freedom",
+      "**Confidence interval:** use Fisher's z transformation; report it with r",
+      "**P-value depends on sample size:** a very small r can be significant in a large sample",
+      "**Statistical significance is not strength:** report r and its interval {10}"
+     ]
+    },
+    {
+     "h": "Reading the size of r {1}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Verbal description"
+      ],
+      "rows": [
+       {
+        "label": "0.00 to 0.10",
+        "cells": [
+         "Negligible"
+        ]
+       },
+       {
+        "label": "0.10 to 0.39",
+        "cells": [
+         "Weak"
+        ]
+       },
+       {
+        "label": "0.40 to 0.69",
+        "cells": [
+         "Moderate"
+        ]
+       },
+       {
+        "label": "0.70 to 0.89",
+        "cells": [
+         "Strong"
+        ]
+       },
+       {
+        "label": "0.90 to 1.00",
+        "cells": [
+         "Very strong"
+        ]
+       }
+      ],
+      "label": "Absolute r",
+      "title": "One published rule of thumb (same for negative r)",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "ul": [
+      "**Thresholds vary by field.** An r of 0.5 may be excellent for a behavioural outcome and poor for an assay {1}",
+      "**Clinical meaning needs context:** a strong r in a sample can hide wide scatter for the individual patient"
+     ]
+    },
+    {
+     "h": "Correlation is not agreement {2, 3}"
+    },
+    {
+     "ul": [
+      "**Two methods can correlate perfectly and still disagree** (for example one always reads 20% higher)",
+      "**Method comparison:** use a Bland–Altman plot of differences against the mean {2, 3}",
+      "**Report:** mean difference (bias) and limits of agreement",
+      "**Decide:** whether the limits are acceptable for clinical use"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A high r between two assays does not show they are interchangeable. Look for bias and the limits of agreement."
+     }
+    }
+   ]
+  },
+  {
+   "id": "regression",
+   "title": "Simple linear regression",
+   "blocks": [
+    {
+     "h": "The model {1, 11}"
+    },
+    {
+     "ul": [
+      "**Population model:** Y = β0 + β1 X + ε",
+      "**Fitted line:** ŷ = b0 + b1 x",
+      "**Least squares:** the line that makes the sum of squared residuals as small as possible",
+      [
+       "Residual e = observed y − fitted ŷ"
+      ],
+      "**Slope:** b1 = Sxy ÷ Sxx = r × (sy ÷ sx)",
+      "**Intercept:** b0 = ȳ − b1 x̄",
+      "**Line passes through** the point (x̄, ȳ)"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Interpreting the coefficients"
+    },
+    {
+     "ul": [
+      "**Slope:** the average change in Y for a one-unit rise in X",
+      [
+       "Keep the units: mg/L per mg/day",
+       "The slope has a confidence interval; zero inside it means no clear linear effect"
+      ],
+      "**Intercept:** the fitted Y at X = 0",
+      [
+       "May be outside the data range and meaningless",
+       "In linear pharmacokinetics the line should pass near the origin"
+      ],
+      "**R²:** in simple regression equals r²",
+      "**Standard error of the estimate:** s = √[SSE ÷ (n − 2)], the typical vertical scatter"
+     ]
+    },
+    {
+     "h": "Assumptions (check with residual plots) {5}"
+    },
+    {
+     "ul": [
+      "**Linearity:** the mean of Y changes in a straight line with X",
+      "**Independence:** each observation comes from a different, unrelated unit",
+      "**Normal residuals:** needed mainly for small samples and for intervals",
+      "**Equal variance (homoscedasticity):** scatter does not fan out as X rises",
+      "**What to look at**",
+      [
+       "Residuals against fitted values: no curve, no funnel",
+       "Normal quantile plot of residuals",
+       "Influential points that change the line a lot"
+      ],
+      "**If violated:** transform (for example log), use weighted least squares, use a non-linear or non-parametric method, or model clusters"
+     ]
+    },
+    {
+     "h": "Prediction and extrapolation {5}"
+    },
+    {
+     "ul": [
+      "**Interpolation:** predict inside the observed range of X",
+      "**Extrapolation:** predicting outside it is unreliable; the relation may change",
+      "**Mean response interval:** narrow, for the average patient at X",
+      "**Prediction interval:** wider, for one new patient at X",
+      "**Regression to the mean:** extreme first measurements tend to be less extreme next time, with no treatment effect needed {4}",
+      [
+       "Use a control group or adjust for the baseline value in before-and-after studies"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "Check LINE before you trust the line: Linear, Independent, Normal residuals, Equal variance."
+     }
+    }
+   ]
+  },
+  {
+   "id": "worked",
+   "title": "Worked example",
+   "blocks": [
+    {
+     "h": "Dose and steady-state concentration (teaching data)"
+    },
+    {
+     "p": "These six values are made up to show the arithmetic. They are not patient data."
+    },
+    {
+     "table": {
+      "cols": [
+       "Dose x (mg/day)",
+       "Css y (mg/L)",
+       "Fitted ŷ",
+       "Residual e"
+      ],
+      "rows": [
+       {
+        "label": "Patient 1",
+        "cells": [
+         "50",
+         "1.2",
+         "1.25",
+         "−0.05"
+        ]
+       },
+       {
+        "label": "Patient 2",
+        "cells": [
+         "100",
+         "2.1",
+         "2.20",
+         "−0.10"
+        ]
+       },
+       {
+        "label": "Patient 3",
+        "cells": [
+         "150",
+         "3.4",
+         "3.14",
+         "+0.26"
+        ]
+       },
+       {
+        "label": "Patient 4",
+        "cells": [
+         "200",
+         "3.9",
+         "4.09",
+         "−0.19"
+        ]
+       },
+       {
+        "label": "Patient 5",
+        "cells": [
+         "250",
+         "5.3",
+         "5.04",
+         "+0.27"
+        ]
+       },
+       {
+        "label": "Patient 6",
+        "cells": [
+         "300",
+         "5.8",
+         "5.98",
+         "−0.18"
+        ]
+       }
+      ],
+      "label": "Patient",
+      "title": "Data and fitted values"
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "h": "Steps and results"
+    },
+    {
+     "table": {
+      "cols": [
+       "Value",
+       "How it is found"
+      ],
+      "rows": [
+       {
+        "label": "Means",
+        "cells": [
+         "x̄ = 175 mg/day; ȳ = 3.62 mg/L",
+         "Sum divided by n = 6"
+        ]
+       },
+       {
+        "label": "Sxx",
+        "cells": [
+         "43 750",
+         "Σ(x − x̄)²"
+        ]
+       },
+       {
+        "label": "Syy",
+        "cells": [
+         "15.87",
+         "Σ(y − ȳ)²"
+        ]
+       },
+       {
+        "label": "Sxy",
+        "cells": [
+         "827.5",
+         "Σ(x − x̄)(y − ȳ)"
+        ]
+       },
+       {
+        "label": "r",
+        "cells": [
+         "0.993",
+         "Sxy ÷ √(Sxx × Syy)"
+        ]
+       },
+       {
+        "label": "r²",
+        "cells": [
+         "0.986",
+         "Square of r"
+        ]
+       },
+       {
+        "label": "Slope b1",
+        "cells": [
+         "0.0189 mg/L per mg/day",
+         "Sxy ÷ Sxx"
+        ]
+       },
+       {
+        "label": "Intercept b0",
+        "cells": [
+         "0.31 mg/L",
+         "ȳ − b1 x̄"
+        ]
+       },
+       {
+        "label": "Residual SSE and s",
+        "cells": [
+         "0.217; s = 0.233 mg/L",
+         "Sum of squared residuals; √[SSE ÷ 4]"
+        ]
+       },
+       {
+        "label": "t for r",
+        "cells": [
+         "about 17.0 on 4 degrees of freedom",
+         "r × √(n − 2) ÷ √(1 − r²)"
+        ]
+       }
+      ],
+      "label": "Quantity",
+      "title": "Calculations"
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "ul": [
+      "**Equation:** Css = 0.31 + 0.0189 × dose",
+      "**Reading the slope:** each extra 50 mg/day raises the mean steady-state level by about 0.95 mg/L",
+      "**Prediction at 175 mg/day:** 3.62 mg/L (the mean point)",
+      "**Pharmacokinetic link:** with Css = dose rate ÷ clearance, the slope is about 1 ÷ CL, so CL is about 53 L/day if F is 1",
+      "**Caution:** n = 6, one drug and no clinical covariates; do not extrapolate to 600 mg/day",
+      "**r² = 0.986:** in this sample 98.6% of the variation in Css lines up with dose"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "In a dose–response data set, the correlation between dose and effect is r = 0.80. Which statement is correct?",
+      "options": [
+       "80% of patients responded to the dose",
+       "64% of the variance in effect is accounted for by the linear relation with dose",
+       "The dose causes 80% of the effect",
+       "The slope is 0.80",
+       "A dose change of 1 unit changes effect by 0.80 units"
+      ],
+      "a": 1,
+      "why": "r² = 0.64, so 64% of the variance in the outcome is accounted for by the linear relation in this sample. r is unitless and is not the slope, and it does not show causation.",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multiple",
+   "title": "Multiple regression, logistic and Cox models",
+   "blocks": [
+    {
+     "h": "Multiple linear regression {1, 11}"
+    },
+    {
+     "ul": [
+      "**Model:** Y = β0 + β1 X1 + β2 X2 + … + ε",
+      "**Each coefficient** is the effect of that variable with the others held constant (adjusted)",
+      "**Categorical predictors:** coded as dummy variables against a reference group",
+      "**Interaction:** a product term lets the effect of one variable depend on another",
+      "**Confounder:** linked to both exposure and outcome and not on the causal pathway; adjust for it {6}",
+      "**Multicollinearity:** correlated predictors inflate standard errors; look at variance inflation factors",
+      "**Overfitting:** too many predictors for the sample gives a model that fails in new data",
+      [
+       "Rule of thumb for logistic models: about 10 events per variable {7}"
+      ],
+      "**Judging fit:** adjusted R², residual plots, validation in new data"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Models by outcome type {11, 12}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Model",
+       "Effect measure",
+       "Reading"
+      ],
+      "rows": [
+       {
+        "label": "Continuous outcome",
+        "cells": [
+         "Linear regression",
+         "Mean difference per unit of X",
+         "Slope 0.5 means 0.5 units more Y per unit X"
+        ]
+       },
+       {
+        "label": "Binary outcome",
+        "cells": [
+         "Logistic regression",
+         "Odds ratio = e to the power of the coefficient",
+         "OR above 1: higher odds; CI containing 1: not significant"
+        ]
+       },
+       {
+        "label": "Time to event with censoring",
+        "cells": [
+         "Cox proportional hazards",
+         "Hazard ratio",
+         "HR 0.75 means a 25% lower instantaneous event rate"
+        ]
+       },
+       {
+        "label": "Count or rate",
+        "cells": [
+         "Poisson or negative binomial",
+         "Rate ratio",
+         "Per person-time"
+        ]
+       }
+      ],
+      "label": "Outcome",
+      "title": "Choosing the regression family",
+      "cite": [
+       11,
+       12
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "ul": [
+      "**Odds ratio versus risk ratio:** the OR overstates the RR when the outcome is common {12}",
+      "**Logistic model performance:** discrimination (area under the ROC curve) and calibration {11, 12}",
+      "**Cox assumption:** hazards are proportional over time; check it",
+      "**Adjusted versus unadjusted estimates** can differ because of confounding; report both when useful"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "method",
+   "title": "Choosing a method",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Which analysis for two or more variables",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Relationship between variables",
+        "items": [
+         "Plot the data first"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Describe or predict?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Correlation",
+        "items": [
+         "Pearson if linear and well behaved",
+         "Spearman if ordinal, skewed or outliers"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Outcome type?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Linear regression",
+        "items": [
+         "Continuous outcome"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Logistic regression",
+        "items": [
+         "Binary outcome; odds ratio"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Cox regression",
+        "items": [
+         "Time to event; hazard ratio"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Check and report",
+        "items": [
+         "Residuals, outliers, confounders",
+         "Estimate with confidence interval"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Describe"
+       ],
+       [
+        "b",
+        "d",
+        "Predict"
+       ],
+       [
+        "d",
+        "e",
+        "Continuous"
+       ],
+       [
+        "d",
+        "f",
+        "Binary"
+       ],
+       [
+        "d",
+        "g",
+        "Time to event"
+       ],
+       [
+        "e",
+        "h"
+       ],
+       [
+        "f",
+        "h"
+       ],
+       [
+        "g",
+        "h"
+       ]
+      ],
+      "cite": [
+       1,
+       11,
+       12
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Method comparison:** Bland–Altman, not correlation {2, 3}",
+      "**Repeated measures on the same patient:** use a model that handles clustering",
+      "**Many predictors and few events:** reduce the model or use penalised methods"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A researcher wants to estimate the odds of bleeding (yes or no) while adjusting for age, renal function and aspirin use. Which method is best?",
+      "options": [
+       "Pearson correlation",
+       "Simple linear regression",
+       "Logistic regression",
+       "Spearman correlation",
+       "Bland–Altman analysis"
+      ],
+      "a": 2,
+      "why": "A binary outcome with several predictors calls for logistic regression, which gives adjusted odds ratios. Correlation and simple linear regression do not handle a binary outcome with adjustment.",
+      "cite": [
+       11,
+       12
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls",
+   "blocks": [
+    {
+     "h": "Common errors {2, 5, 6, 10}"
+    },
+    {
+     "table": {
+      "cols": [
+       "What goes wrong",
+       "Remedy"
+      ],
+      "rows": [
+       {
+        "label": "Outliers and high-leverage points",
+        "cells": [
+         "One point can create or erase a correlation",
+         "Plot, investigate, report with and without"
+        ]
+       },
+       {
+        "label": "Non-linear relation",
+        "cells": [
+         "Anscombe showed identical r with very different shapes {5}",
+         "Plot; use a curve or Spearman"
+        ]
+       },
+       {
+        "label": "Restricted range",
+        "cells": [
+         "r shrinks when only part of the X range is studied",
+         "Note the sampled range"
+        ]
+       },
+       {
+        "label": "Mixed subgroups (Simpson's paradox)",
+        "cells": [
+         "Trend reverses after splitting by a third factor {6}",
+         "Stratify or adjust"
+        ]
+       },
+       {
+        "label": "Ecological fallacy",
+        "cells": [
+         "Group-level correlation does not apply to individuals",
+         "State the unit of analysis"
+        ]
+       },
+       {
+        "label": "Repeated measures pooled as independent",
+        "cells": [
+         "Inflates the sample size",
+         "Use a mixed or clustered model"
+        ]
+       },
+       {
+        "label": "Extrapolation",
+        "cells": [
+         "The line may not hold outside the data",
+         "Stay within range"
+        ]
+       },
+       {
+        "label": "Causal language for association",
+        "cells": [
+         "Confounding and reverse causation",
+         "Use design and adjustment; say association {6}"
+        ]
+       },
+       {
+        "label": "Many correlations tested",
+        "cells": [
+         "Some will be significant by chance {10}",
+         "Pre-specify or adjust for multiplicity"
+        ]
+       },
+       {
+        "label": "Regression to the mean",
+        "cells": [
+         "Apparent improvement after selecting extreme values {4}",
+         "Use a control group"
+        ]
+       },
+       {
+        "label": "Correlation used for agreement",
+        "cells": [
+         "Misses bias {2, 3}",
+         "Use Bland–Altman"
+        ]
+       },
+       {
+        "label": "Dichotomising a continuous predictor",
+        "cells": [
+         "Loses information and power",
+         "Keep it continuous"
+        ]
+       }
+      ],
+      "label": "Pitfall",
+      "title": "Pitfalls and remedies",
+      "cite": [
+       2,
+       4,
+       5,
+       6,
+       10
+      ]
+     },
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Two data sets can share the same r, slope and R² yet look completely different. The plot decides."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pharmacy",
+   "title": "Applications in pharmacy",
+   "blocks": [
+    {
+     "h": "Where regression appears {7, 8, 9}"
+    },
+    {
+     "table": {
+      "cols": [
+       "How it is used",
+       "Watch for"
+      ],
+      "rows": [
+       {
+        "label": "Assay calibration curve",
+        "cells": [
+         "Instrument response against known concentrations; unknowns are read from the line",
+         "R² alone is not enough; check residuals and weighting when variance rises with concentration"
+        ]
+       },
+       {
+        "label": "Beer–Lambert law",
+        "cells": [
+         "Absorbance rises in proportion to concentration within a range",
+         "Linear only within the validated range"
+        ]
+       },
+       {
+        "label": "Dose proportionality",
+        "cells": [
+         "Regress log(exposure) on log(dose); slope near 1 means proportional",
+         "Report the slope with its confidence interval"
+        ]
+       },
+       {
+        "label": "Creatinine clearance equations",
+        "cells": [
+         "Cockcroft–Gault was derived by regression from serum creatinine, age, weight {8}",
+         "Accuracy varies at extremes of age and body size"
+        ]
+       },
+       {
+        "label": "eGFR equations",
+        "cells": [
+         "CKD-EPI equations were developed by regression on measured GFR {9}",
+         "Check which equation your laboratory reports"
+        ]
+       },
+       {
+        "label": "Therapeutic drug monitoring",
+        "cells": [
+         "Concentration against dose or against covariates",
+         "Individual variation is large; use a level, not only a line"
+        ]
+       },
+       {
+        "label": "Population pharmacokinetics",
+        "cells": [
+         "Covariate models link clearance to weight, age or renal function",
+         "Predictions are for typical patients"
+        ]
+       },
+       {
+        "label": "Outcomes and economics",
+        "cells": [
+         "Cost or length of stay against patient factors",
+         "Skewed data need transformation or suitable models"
+        ]
+       },
+       {
+        "label": "Cohort studies",
+        "cells": [
+         "Adjusted odds or hazard ratios for adverse events",
+         "Confounding by indication"
+        ]
+       }
+      ],
+      "label": "Use",
+      "title": "Regression in pharmacy practice",
+      "cite": [
+       8,
+       9
+      ]
+     },
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "h": "Calculation reminders"
+    },
+    {
+     "ul": [
+      "**Predicted Css (linear PK):** Css = dose rate ÷ clearance, so Css is proportional to dose when clearance is constant",
+      "**Dose-proportionality slope:** a slope of 1 on the log-log plot means exposure doubles when dose doubles",
+      "**Interpolation only:** read unknowns from the middle of the calibration range"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "appraise",
+   "title": "Quick appraisal of a correlation claim",
+   "blocks": [
+    {
+     "h": "A 60-second check for on-call drug information questions {5, 6, 10}"
+    },
+    {
+     "ul": [
+      "**Look at the plot** if there is one",
+      "**Check the sample:** n, how patients were chosen, whether repeated measures were used",
+      "**Check the number:** r with a confidence interval, not only a p-value",
+      "**Check the outcome:** association, not an intervention effect",
+      "**Check for a third factor** that could explain both variables",
+      "**Check the size:** is the effect clinically useful for one patient?"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Can I rely on this correlation claim?",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Study reports a correlation",
+        "items": [
+         "Variables, n, r"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Plot roughly linear, no outliers?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Do not trust r yet",
+        "items": [
+         "Use Spearman or a model",
+         "Ask for the scatterplot"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "CI and sample size reported?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Precision unknown",
+        "items": [
+         "Ask for CI or raw data"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Confounding or reverse cause plausible?"
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Treat as association only",
+        "items": [
+         "Look for adjusted analysis"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Reasonable to use",
+        "items": [
+         "Judge clinical size and context"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "Yes"
+       ],
+       [
+        "f",
+        "h",
+        "No"
+       ]
+      ],
+      "cite": [
+       5,
+       6,
+       10
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "When a caller quotes a correlation, ask two questions: how many patients, and could something else explain both? Then say association, not cause."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A manuscript states that two creatinine assays are equivalent because r = 0.99. Which response is best?",
+      "options": [
+       "Accept: r above 0.95 proves equivalence",
+       "Request a Bland–Altman analysis of bias and limits of agreement",
+       "Request a Spearman correlation instead",
+       "Request a larger p-value",
+       "Request a chi-square test"
+      ],
+      "a": 1,
+      "why": "Correlation measures linear association, not agreement. A method can read consistently higher and still give r near 1. A Bland–Altman analysis shows bias and limits of agreement.",
+      "cite": [
+       2,
+       3
+      ]
+     },
+     "lv": [
+      "oncall",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and debates",
+   "blocks": [
+    {
+     "h": "What guidance says {1, 2, 3, 5, 6, 7, 10}"
+    },
+    {
+     "ul": [
+      "**Interpretation of r** depends on context; published cut-offs are only conventions {1}",
+      "**Method comparison:** Bland and Altman showed that correlation is the wrong tool and proposed limits of agreement {2, 3}",
+      "**Graphs matter:** four data sets with identical summary statistics look very different {5}",
+      "**Simpson's paradox** and confounding can reverse an apparent relation {6}",
+      "**Events per variable:** simulation work supported about 10 events per variable for logistic models {7}",
+      "**P-values and CIs** are often misinterpreted and should be reported with effect sizes {10}",
+      "**Primers on logistic regression** explain odds ratios and model fit {11, 12}"
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Whether the 10 events-per-variable rule is too simple for modern prediction models {7}",
+      "Stepwise variable selection versus pre-specified models",
+      "Prediction versus causal aims: a good predictive model is not a causal model",
+      "Default use of Pearson versus Spearman",
+      "Whether R² is an adequate measure of model usefulness {1}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Pearson r",
+        "Linear association; −1 to +1; no units"
+       ],
+       [
+        "r²",
+        "Variance in Y accounted for by the linear relation with X"
+       ],
+       [
+        "Spearman rho",
+        "Rank correlation; for ordinal, skewed or outlier-prone data"
+       ],
+       [
+        "Slope",
+        "b1 = Sxy ÷ Sxx = r × sy ÷ sx"
+       ],
+       [
+        "Intercept",
+        "b0 = ȳ − b1 x̄"
+       ],
+       [
+        "Residual",
+        "Observed − fitted"
+       ],
+       [
+        "LINE",
+        "Linearity, independence, normal residuals, equal variance"
+       ],
+       [
+        "Extrapolation",
+        "Unreliable outside the observed range"
+       ],
+       [
+        "Correlation versus agreement",
+        "High r does not mean agreement; use Bland–Altman"
+       ],
+       [
+        "Logistic regression",
+        "Binary outcome; odds ratio = e^β"
+       ],
+       [
+        "Cox regression",
+        "Time to event; hazard ratio"
+       ],
+       [
+        "Confounder",
+        "Linked to exposure and outcome, not on the pathway"
+       ],
+       [
+        "Regression to the mean",
+        "Extreme values move toward the average on remeasurement"
+       ],
+       [
+        "Anscombe's quartet",
+        "Same r, different data shapes: always plot"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       4,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^r is unitless, between −1 and +1, and measures linear association only^^ {1}",
+      "^^r² is the proportion of variance in Y accounted for by the linear relation with X^^ {1}",
+      "^^Spearman is for ordinal, skewed or non-linear monotonic data^^ {1}",
+      "^^Slope = r × (sy ÷ sx); the line passes through (x̄, ȳ)^^",
+      "^^Do not extrapolate beyond the data range^^ {5}",
+      "^^Correlation does not show agreement; use Bland–Altman plots^^ {2, 3}",
+      "^^Odds ratio from logistic regression; hazard ratio from Cox regression^^ {11, 12}",
+      "^^Confounding and Simpson's paradox can reverse apparent relations^^ {6}"
+     ],
+     "lv": [
+      "board"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Schober P, Boer C, Schwarte LA. Correlation coefficients: appropriate use and interpretation. *Anesth Analg*. 2018;126:1763–1768.",
+   "doi": "10.1213/ANE.0000000000002864",
+   "title": "Correlation coefficients: use and interpretation",
+   "source": "Anesth Analg · 2018"
+  },
+  {
+   "text": "Bland JM, Altman DG. Statistical methods for assessing agreement between two methods of clinical measurement. *Lancet*. 1986;1:307–310.",
+   "doi": "10.1016/S0140-6736(86)90837-8",
+   "title": "Agreement between two methods",
+   "source": "Lancet · 1986"
+  },
+  {
+   "text": "Bland JM, Altman DG. Measuring agreement in method comparison studies. *Stat Methods Med Res*. 1999;8:135–160.",
+   "doi": "10.1177/096228029900800204",
+   "title": "Measuring agreement",
+   "source": "Stat Methods Med Res · 1999"
+  },
+  {
+   "text": "Bland JM, Altman DG. Statistics notes: regression towards the mean. *BMJ*. 1994;308:1499.",
+   "doi": "10.1136/bmj.308.6942.1499",
+   "title": "Regression towards the mean",
+   "source": "BMJ · 1994"
+  },
+  {
+   "text": "Anscombe FJ. Graphs in statistical analysis. *Am Stat*. 1973;27:17–21.",
+   "doi": "10.1080/00031305.1973.10478966",
+   "title": "Graphs in statistical analysis",
+   "source": "Am Stat · 1973"
+  },
+  {
+   "text": "Julious SA, Mullee MA. Confounding and Simpson's paradox. *BMJ*. 1994;309:1480–1481.",
+   "doi": "10.1136/bmj.309.6967.1480",
+   "title": "Confounding and Simpson's paradox",
+   "source": "BMJ · 1994"
+  },
+  {
+   "text": "Peduzzi P, Concato J, Kemper E, Holford TR, Feinstein AR. A simulation study of the number of events per variable in logistic regression analysis. *J Clin Epidemiol*. 1996;49:1373–1379.",
+   "doi": "10.1016/S0895-4356(96)00236-3",
+   "title": "Events per variable in logistic regression",
+   "source": "J Clin Epidemiol · 1996"
+  },
+  {
+   "text": "Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. *Nephron*. 1976;16:31–41.",
+   "doi": "10.1159/000180580",
+   "title": "Cockcroft–Gault equation",
+   "source": "Nephron · 1976"
+  },
+  {
+   "text": "Inker LA, Eneanya ND, Coresh J, et al. New creatinine- and cystatin C-based equations to estimate GFR without race. *N Engl J Med*. 2021;385:1737–1749.",
+   "doi": "10.1056/NEJMoa2102953",
+   "title": "CKD-EPI 2021 equations",
+   "source": "NEJM · 2021"
+  },
+  {
+   "text": "Greenland S, Senn SJ, Rothman KJ, et al. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. *Eur J Epidemiol*. 2016;31:337–350.",
+   "doi": "10.1007/s10654-016-0149-3",
+   "title": "Guide to misinterpretations",
+   "source": "Eur J Epidemiol · 2016"
+  },
+  {
+   "text": "Stoltzfus JC. Logistic regression: a brief primer. *Acad Emerg Med*. 2011;18:1099–1104.",
+   "doi": "10.1111/j.1553-2712.2011.01185.x",
+   "title": "Logistic regression primer",
+   "source": "Acad Emerg Med · 2011"
+  },
+  {
+   "text": "Sperandei S. Understanding logistic regression analysis. *Biochem Med (Zagreb)*. 2014;24:12–18.",
+   "doi": "10.11613/BM.2014.003",
+   "title": "Understanding logistic regression",
+   "source": "Biochem Med · 2014"
+  }
+ ],
+ "glossary": {
+  "descriptive-statistics-for-pharmacists": [
+   "Descriptive statistics for pharmacists",
+   "Companion page on means, medians, spread and plots.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "choosing-a-statistical-test": [
+   "Choosing a statistical test",
+   "Companion page on selecting a test by data type and design.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "biostatistics-for-pharmacists-p-values-confidence-intervals-and-power": [
+   "P-values, confidence intervals and power",
+   "Companion page on inference and appraisal.",
+   "Pharmacy › Pharmacy practice, ethics and evidence appraisal"
+  ],
+  "nonparametric-statistical-tests": [
+   "Nonparametric tests",
+   "Companion page on rank-based tests used when assumptions fail.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "pearson correlation": [
+   "Pearson correlation coefficient",
+   "Measure of linear association between two continuous variables, from −1 to +1.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "spearman correlation": [
+   "Spearman correlation",
+   "Rank-based correlation for ordinal or non-linear monotonic relations.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "r-squared": [
+   "Coefficient of determination (R²)",
+   "Share of variance in the outcome accounted for by the model in the sample.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "least squares": [
+   "Least squares",
+   "Fitting method that minimises the sum of squared residuals.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "residual": [
+   "Residual",
+   "Observed value minus fitted value.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "homoscedasticity": [
+   "Homoscedasticity",
+   "Constant spread of residuals across the range of fitted values.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "multicollinearity": [
+   "Multicollinearity",
+   "Strong correlation between predictors that inflates standard errors.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "confounder": [
+   "Confounder",
+   "Variable linked to exposure and outcome, not on the causal pathway.",
+   "Public health › Epidemiology"
+  ],
+  "overfitting": [
+   "Overfitting",
+   "A model that fits noise in the sample and fails in new data.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "odds ratio": [
+   "Odds ratio",
+   "Ratio of odds between groups; the effect measure of logistic regression.",
+   "Public health › Epidemiology"
+  ],
+  "hazard ratio": [
+   "Hazard ratio",
+   "Ratio of instantaneous event rates; the effect measure of Cox regression.",
+   "Public health › Epidemiology"
+  ],
+  "bland-altman plot": [
+   "Bland–Altman plot",
+   "Plot of differences against means to show bias and limits of agreement.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "regression to the mean": [
+   "Regression to the mean",
+   "Extreme values tend to be closer to the average when measured again.",
+   "Public health › Epidemiology"
+  ],
+  "simpson's paradox": [
+   "Simpson's paradox",
+   "A trend seen in pooled data reverses within subgroups.",
+   "Public health › Epidemiology"
+  ],
+  "calibration curve": [
+   "Calibration curve",
+   "Plot of instrument response against known concentrations used to read unknowns.",
+   "Pharmacy › Pharmaceutical analysis"
+  ],
+  "prediction interval": [
+   "Prediction interval",
+   "Range expected to contain a new individual observation at a given X.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "creatinine clearance": [
+   "Creatinine clearance",
+   "Estimate of kidney function; Cockcroft–Gault is a regression-derived equation.",
+   "Nephrology › Kidney function"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

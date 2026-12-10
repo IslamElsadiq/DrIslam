@@ -1,0 +1,1335 @@
+{
+ "title": "Beyond-use dating",
+ "category": [
+  "Pharmacy",
+  "Compounding and sterile products"
+ ],
+ "aliases": [
+  "BUD",
+  "Beyond use date",
+  "BUD dating",
+  "Expiration date",
+  "Compounding BUD",
+  "Discard date"
+ ],
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A **beyond-use date (BUD)** is the date and time after which a compounded preparation must not be used. It is set by the compounder, not by a manufacturer's stability program. {1, 2}"
+    },
+    {
+     "p": "It exists because compounded products are less tested than manufactured ones: drug can degrade, microbes can grow, and the container may not protect the product. The BUD limits all three risks. {1, 3, 15}"
+    },
+    {
+     "p": "The BUD is the **shortest** of: the default maximum for the preparation type, the expiration of every component, and any shorter limit shown by stability data. A longer BUD needs a stability study of that exact formulation. {1, 2, 3}"
+    },
+    {
+     "p": "Nonsterile BUDs follow USP <795> and depend on [[water activity]] and preservation. Sterile BUDs follow USP <797> and depend on the category ([[Category 1|category 1 csp]], [[Category 2|category 2 csp]] or 3), starting components, sterility testing and storage. {1, 2}"
+    },
+    {
+     "mindmap": {
+      "root": "Beyond-use dating",
+      "nodes": [
+       {
+        "t": "Concepts",
+        "s": "definitions",
+        "c": [
+         "BUD vs expiration date",
+         "Shortest date governs"
+        ]
+       },
+       {
+        "t": "Nonsterile (USP 795)",
+        "s": "nonsterile",
+        "c": [
+         "Water activity, preservative",
+         "14, 35, 90, 180 days"
+        ]
+       },
+       {
+        "t": "Sterile (USP 797)",
+        "s": "sterile",
+        "c": [
+         "Category 1, 2, 3",
+         "Room, fridge, freezer"
+        ]
+       },
+       {
+        "t": "Extending a BUD",
+        "s": "extension",
+        "c": [
+         "Stability study needed",
+         "Stability-indicating method"
+        ]
+       },
+       {
+        "t": "In-use dating",
+        "s": "inuse",
+        "c": [
+         "Vials, reconstituted products",
+         "Label or policy"
+        ]
+       },
+       {
+        "t": "Labelling and storage",
+        "s": "practice",
+        "c": [
+         "Date and time, conditions",
+         "Records"
+        ]
+       },
+       {
+        "t": "Algorithm",
+        "s": "algorithm",
+        "c": [
+         "Assign a BUD step by step",
+         "Worked examples"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Immediate-use 4 hours",
+         "Expired or contaminated CSP"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Outbreaks, studies",
+         "Controversies"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and principles",
+   "blocks": [
+    {
+     "ul": [
+      "**Beyond-use date (BUD):** date and time after which a compounded preparation must not be used {1, 2}",
+      "**Expiration date:** set by the manufacturer from stability studies of the commercial product; applies to the product in its original container",
+      "**In-use date:** time limit after opening, reconstitution or first puncture, from labelling or policy",
+      "**Shelf life:** period over which a product stays within its quality limits",
+      "**Stability:** chemical, physical, microbiological, therapeutic and toxicological properties stay within limits {3}",
+      "**Water activity (aw):** a 0 to 1 measure of free water; higher values support microbial growth {1}",
+      "**Preservative effectiveness:** shown by testing such as USP <51> {4}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "h": "Rules that apply to every BUD {1, 2, 3}"
+    },
+    {
+     "ul": [
+      "**The shortest date governs.** The BUD cannot exceed",
+      [
+       "The default maximum for the preparation type",
+       "The earliest expiration date of any component",
+       "Any shorter period set by stability data"
+      ],
+      "**Count from** the date and time of compounding",
+      "**Conditions matter.** A BUD applies only when the preparation is stored as labelled",
+      "**Potency limit:** stability data should show drug content stays within the accepted range of label strength (commonly at least 90%) {3}",
+      "**Beyond-use is a ceiling, not a target.** Use the shortest time that fits the clinical need",
+      "**Preparations made exactly as the manufacturer's label directs** (for example reconstituting a powder) use the manufacturer's dating"
+     ],
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Expiration date = the manufacturer's promise. Beyond-use date = the compounder's limit. The BUD never goes past the shortest component expiry."
+     }
+    }
+   ]
+  },
+  {
+   "id": "nonsterile",
+   "title": "Nonsterile preparations (USP <795>)",
+   "blocks": [
+    {
+     "h": "Default maximum BUDs without stability data {1}"
+    },
+    {
+     "table": {
+      "title": "Type",
+      "label": "Type",
+      "cols": [
+       "Water activity",
+       "Maximum BUD",
+       "Storage"
+      ],
+      "rows": [
+       {
+        "label": "Nonpreserved aqueous",
+        "cells": [
+         "aw 0.60 or more",
+         "14 days",
+         "Refrigerator (2–8 °C)"
+        ]
+       },
+       {
+        "label": "Preserved aqueous",
+        "cells": [
+         "aw 0.60 or more",
+         "35 days",
+         "Room temperature or refrigerator"
+        ]
+       },
+       {
+        "label": "Nonaqueous oral liquid",
+        "cells": [
+         "aw below 0.60",
+         "90 days",
+         "Room temperature or refrigerator"
+        ]
+       },
+       {
+        "label": "Other nonaqueous forms",
+        "cells": [
+         "aw below 0.60",
+         "180 days",
+         "Room temperature or refrigerator"
+        ]
+       },
+       {
+        "label": "Solid dosage forms",
+        "cells": [
+         "aw below 0.60",
+         "180 days",
+         "Room temperature or refrigerator"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "ul": [
+      "These are the maximums in the absence of stability data; the shortest date governs",
+      "The 35-day limit for preserved aqueous products needs a preservative shown effective {4}",
+      "Water activity can be measured or estimated from the formulation; ask the compounding policy",
+      "Always count from the compounding date and time",
+      "Hazardous drug preparations follow the same dating but must be handled as hazardous {6}"
+     ],
+     "lv": [
+      "ck",
+      "intern",
+      "board"
+     ]
+    },
+    {
+     "h": "Worked examples {1}"
+    },
+    {
+     "table": {
+      "title": "Preparation",
+      "label": "Preparation",
+      "cols": [
+       "Compounded",
+       "Default maximum BUD",
+       "BUD date"
+      ],
+      "rows": [
+       {
+        "label": "Preserved aqueous oral suspension, 100 mL",
+        "cells": [
+         "1 March",
+         "35 days",
+         "5 April"
+        ]
+       },
+       {
+        "label": "Nonpreserved aqueous oral solution",
+        "cells": [
+         "1 March",
+         "14 days, refrigerated",
+         "15 March"
+        ]
+       },
+       {
+        "label": "Petrolatum ointment (nonaqueous)",
+        "cells": [
+         "1 January (non-leap year)",
+         "180 days",
+         "30 June"
+        ]
+       },
+       {
+        "label": "Capsules from tablets, one component expiring in 60 days from 1 March",
+        "cells": [
+         "1 March",
+         "180 days by default; component limit",
+         "Not later than the component expiry"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     }
+    },
+    {
+     "flow": {
+      "title": "Assign a BUD to a nonsterile preparation",
+      "cite": [
+       1,
+       3,
+       4
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Nonsterile preparation"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Made exactly as the label directs?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Use the manufacturer's dating"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Stability data for this formulation?",
+        "items": [
+         "Same container, storage",
+         "Stability-indicating method"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Use the studied BUD",
+        "items": [
+         "Not past component expiry"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Contains water?",
+        "items": [
+         "aw 0.60 or more"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Nonaqueous or solid",
+        "items": [
+         "Oral liquid 90 days",
+         "Others 180 days"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Preservative shown effective?"
+       },
+       {
+        "id": "i",
+        "r": 5,
+        "c": 3,
+        "k": "tx",
+        "t": "35 days",
+        "items": [
+         "Room temperature or refrigerated"
+        ]
+       },
+       {
+        "id": "j",
+        "r": 6,
+        "c": 2,
+        "k": "tx",
+        "t": "14 days",
+        "items": [
+         "Refrigerate 2–8 °C"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ],
+       [
+        "h",
+        "i",
+        "Yes"
+       ],
+       [
+        "h",
+        "j",
+        "No"
+       ]
+      ],
+      "caption": "After assigning, check that no component expires sooner."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A pharmacist compounds an aqueous oral solution with no preservative and no stability data. What BUD and storage are appropriate?",
+      "options": [
+       "35 days at room temperature",
+       "14 days in the refrigerator",
+       "90 days at room temperature",
+       "180 days in the refrigerator",
+       "6 months at room temperature"
+      ],
+      "a": 1,
+      "why": "Nonpreserved aqueous preparations (aw 0.60 or more) carry a 14-day default maximum BUD, with refrigerated storage. {1}",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sterile",
+   "title": "Sterile preparations (USP <797>)",
+   "blocks": [
+    {
+     "h": "Default maximum BUDs by category {2}"
+    },
+    {
+     "table": {
+      "title": "Category and preparation",
+      "label": "Category and preparation",
+      "cols": [
+       "Room temperature",
+       "Refrigerator",
+       "Freezer"
+      ],
+      "rows": [
+       {
+        "label": "Category 1 (segregated compounding area)",
+        "cells": [
+         "12 hours or less",
+         "24 hours or less",
+         "Not applicable"
+        ]
+       },
+       {
+        "label": "Category 2: aseptic, sterile starting components, no sterility test",
+        "cells": [
+         "4 days",
+         "10 days",
+         "45 days"
+        ]
+       },
+       {
+        "label": "Category 2: aseptic, nonsterile starting component, no sterility test",
+        "cells": [
+         "1 day",
+         "4 days",
+         "45 days"
+        ]
+       },
+       {
+        "label": "Category 2: terminally sterilized, no sterility test",
+        "cells": [
+         "14 days",
+         "28 days",
+         "45 days"
+        ]
+       },
+       {
+        "label": "Category 2: aseptic, sterility test passed",
+        "cells": [
+         "30 days",
+         "45 days",
+         "60 days"
+        ]
+       },
+       {
+        "label": "Category 2: terminally sterilized, sterility test passed",
+        "cells": [
+         "45 days",
+         "60 days",
+         "90 days"
+        ]
+       },
+       {
+        "label": "Category 3: aseptic, sterility test and stability data",
+        "cells": [
+         "60 days",
+         "90 days",
+         "120 days"
+        ]
+       },
+       {
+        "label": "Category 3: terminally sterilized, sterility test and stability data",
+        "cells": [
+         "90 days",
+         "120 days",
+         "180 days"
+        ]
+       }
+      ],
+      "cite": [
+       2
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Categories are set by the facility, personnel, quality and testing used, not by the drug alone {2}",
+      "**Room temperature** 20–25 °C; **refrigerator** 2–8 °C; **freezer** −25 to −10 °C",
+      "The category ceiling is the maximum; stability or component expiry may set a shorter BUD {2, 3}",
+      "**Immediate-use CSPs** are not given a BUD but must start within 4 hours of the start of preparation, with strict limits on the number of products and entries {2}",
+      "**Single-dose vials** entered in ISO Class 5 air: use within 12 hours {2}",
+      "**Multiple-dose vials:** 28 days after first puncture unless the manufacturer states otherwise {2}",
+      "Check the exact current text of USP <797> for the container and entry conditions you use {2}"
+     ],
+     "lv": [
+      "ck",
+      "intern",
+      "board"
+     ]
+    },
+    {
+     "h": "Worked examples {2}"
+    },
+    {
+     "table": {
+      "title": "Preparation",
+      "label": "Preparation",
+      "cols": [
+       "Prepared",
+       "BUD"
+      ],
+      "rows": [
+       {
+        "label": "IV admixture from sterile components in a Category 2 cleanroom suite, no sterility test, stored at room temperature",
+        "cells": [
+         "Monday 08:00",
+         "Friday 08:00 (4 days)"
+        ]
+       },
+       {
+        "label": "Same preparation stored in the refrigerator",
+        "cells": [
+         "Monday 08:00",
+         "10 days later at 08:00"
+        ]
+       },
+       {
+        "label": "Same preparation but one nonsterile ingredient",
+        "cells": [
+         "Monday 08:00",
+         "Tuesday 08:00 at room temperature (1 day)"
+        ]
+       },
+       {
+        "label": "Category 1 syringe in a segregated area, room temperature",
+        "cells": [
+         "09:00",
+         "21:00 the same day (12 hours)"
+        ]
+       }
+      ],
+      "cite": [
+       2
+      ]
+     }
+    },
+    {
+     "flow": {
+      "title": "Assign a BUD to a sterile compounded preparation",
+      "cite": [
+       2,
+       7,
+       12
+      ],
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Sterile compounded preparation"
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Needed immediately and meets immediate-use rules?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "tx",
+        "t": "Immediate-use CSP",
+        "items": [
+         "Start within 4 hours",
+         "No hazardous drugs"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Meets Category 2 facility and controls?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Category 1",
+        "items": [
+         "12 hours at room temperature",
+         "24 hours refrigerated"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Sterility tested? Aseptic or terminal?",
+        "items": [
+         "Choose row in the table",
+         "Sterile or nonsterile starting components"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Use the shortest of the category limit, stability data and component expiry"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "b",
+        "d",
+        "No"
+       ],
+       [
+        "d",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "f",
+        "Yes"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "caption": "Facility and testing capability decide which category applies."
+     }
+    },
+    {
+     "mcq": {
+      "q": "An IV admixture is made aseptically in a Category 2 cleanroom suite from sterile components. No sterility test is performed. The bag will be refrigerated. What is the default maximum BUD?",
+      "options": [
+       "24 hours",
+       "4 days",
+       "10 days",
+       "28 days",
+       "45 days"
+      ],
+      "a": 2,
+      "why": "For Category 2 aseptic preparations from sterile components without sterility testing, the maximums are 4 days at room temperature, 10 days refrigerated and 45 days frozen. {2}",
+      "cite": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "extension",
+   "title": "Extending or shortening a BUD",
+   "blocks": [
+    {
+     "ul": [
+      "**A longer BUD than the default needs stability evidence** for that formulation, container and storage {1, 3, 12}",
+      [
+       "Same drug, concentration, vehicle and container",
+       "Stability-indicating method that detects degradants {13}",
+       "Evidence for the stated temperature and light conditions",
+       "Microbial control still needs to be addressed"
+      ],
+      "**Sources:** peer-reviewed stability papers, manufacturer data and reference compendia; judge them for the match to your product {3, 14}",
+      "**Sterile BUDs cannot go above the category ceiling** even when chemical stability is longer {2}",
+      "**Stability data do not replace sterility assurance** for CSPs {2}",
+      "**Shorten the BUD** when the drug is unstable, light-sensitive, adsorbs to containers, or the vehicle is not validated",
+      "**Extemporaneous pediatric liquids** often lack data; published stability varies widely {14}",
+      "**Using expired components** is not allowed for compounding; the BUD cannot outlast them {1}"
+     ],
+     "lv": [
+      "res",
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Why drugs fail early {13, 15}"
+    },
+    {
+     "ul": [
+      "**Hydrolysis:** water-containing preparations",
+      "**Oxidation:** exposure to air, metal ions, light",
+      "**Photolysis:** clear containers",
+      "**Precipitation or pH shift** in admixtures",
+      "**Adsorption** to plastics (for example some proteins, lipophilic drugs)",
+      "**Microbial growth** in aqueous or contaminated products"
+     ],
+     "lv": [
+      "s1",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inuse",
+   "title": "In-use and opened-container dating",
+   "blocks": [
+    {
+     "table": {
+      "title": "Situation",
+      "label": "Situation",
+      "cols": [
+       "Rule of thumb",
+       "Source"
+      ],
+      "rows": [
+       {
+        "label": "Multiple-dose vial after first puncture",
+        "cells": [
+         "28 days unless the manufacturer states otherwise",
+         "USP <797> {2}"
+        ]
+       },
+       {
+        "label": "Single-dose vial after puncture in ISO Class 5",
+        "cells": [
+         "12 hours",
+         "USP <797> {2}"
+        ]
+       },
+       {
+        "label": "Reconstituted oral antibiotic suspension",
+        "cells": [
+         "Time on the product label (often 7 to 14 days, usually refrigerated)",
+         "Product label"
+        ]
+       },
+       {
+        "label": "Insulin vial in use",
+        "cells": [
+         "Per label (commonly 28 days)",
+         "Product label"
+        ]
+       },
+       {
+        "label": "Multi-dose eye drops after opening",
+        "cells": [
+         "Per label or local policy",
+         "Policy"
+        ]
+       }
+      ],
+      "cite": [
+       2,
+       16
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Reused or shared single-dose vials have caused outbreaks {16}",
+      "Write the open date on multi-dose containers and teach patients to do the same",
+      "When the label gives no in-use date, use policy, not guesswork"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Labelling, storage and records",
+   "blocks": [
+    {
+     "ul": [
+      "**Label** with the BUD (date, and time when it is less than a day) and storage conditions",
+      "**Keep records** of the formulation, components, lots and expiries, the assigned BUD and the reason",
+      "**Check component expiry** at compounding; the earliest date governs",
+      "**Store** at the labelled temperature; monitor refrigerator and freezer temperatures",
+      "**Protect from light** when the drug is photolabile",
+      "**Remove expired stock** and do not dispense after the BUD",
+      "**Counsel the patient:** where to store it, shake the bottle if labelled, and when to discard",
+      "**Hazardous drugs:** label and handle per USP <800> {6}"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "h": "Common errors"
+    },
+    {
+     "ul": [
+      "Using the manufacturer's expiry for a compounded product",
+      "Adding a BUD longer than the earliest component expiry",
+      "Giving a preserved-aqueous BUD to a nonpreserved product",
+      "Ignoring refrigeration requirements",
+      "Extending a BUD by refrigerating a product with no stability data",
+      "Using a stability paper for a different concentration or container",
+      "Writing only the date when a same-day BUD needs a time"
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Ask three questions for any BUD: what is the type, what is the earliest component expiry, and is there stability data for this exact product?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "algorithm",
+   "title": "Putting it together",
+   "blocks": [
+    {
+     "ul": [
+      "Identify the preparation: sterile or nonsterile",
+      "Check whether it is made exactly as labelled; if yes, use the label",
+      "Find the category (sterile) or aw and preservation (nonsterile)",
+      "Read the default maximum from the table",
+      "Check the earliest component expiry",
+      "Look for stability data; if absent, keep the default or shorter",
+      "Set storage conditions",
+      "Write the BUD on the label and record the reasoning"
+     ],
+     "lv": [
+      "intern",
+      "res"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A pharmacist compounds capsules on 1 March. Default BUD for solid dosage forms is 180 days, but one starting ingredient expires on 15 April. What is the BUD?",
+      "options": [
+       "180 days from 1 March",
+       "No later than 15 April",
+       "6 months from 1 March",
+       "The manufacturer's expiry of the final capsules",
+       "90 days from 1 March"
+      ],
+      "a": 1,
+      "why": "The BUD cannot exceed the earliest expiration date of any component, here 15 April. {1}",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "A syringe or bag has no BUD, or the BUD has passed",
+      "A CSP is cloudy, has particles or has a leaking container",
+      "A patient receives a CSP past its BUD",
+      "Several patients get infections after the same compounded product"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "Stop use and quarantine the product; keep the container",
+      "Check the BUD, storage and preparation record",
+      "Assess any patient who received it; escalate clinical concerns",
+      "For suspected contamination, notify infection control, the pharmacy manager and the supplier",
+      "Report per local policy and regulation; keep lot and patient lists",
+      "Replace the dose from a verified source"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "Emergency preparation outside the pharmacy {2}"
+    },
+    {
+     "ul": [
+      "Immediate-use CSPs: administration begins within 4 hours of the start of preparation",
+      "Limits: few sterile products and few entries per container; not for hazardous drugs",
+      "Label if not given at once by the preparer",
+      "Code, anesthesia and bedside preparations fall under this rule"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "Drawing up syringes \"for later\" outside a PEC and storing them",
+      "Reusing a punctured single-dose vial for a second patient {16}",
+      "Mislabelling BUD for time-sensitive products",
+      "Assuming a refrigerated bag is good for days without checking the category"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "If you cannot prove the BUD, do not use the preparation. A replacement dose is cheaper than a contaminated one."
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and controversies",
+   "blocks": [
+    {
+     "h": "Key papers"
+    },
+    {
+     "ul": [
+      "**NECC outbreak:** contaminated methylprednisolone injections caused fungal meningitis and joint infections, driving the tightening of compounding standards {8, 9}",
+      "**Thomas 2005:** IV admixture contamination rates are lower in a cleanroom than in traditional practice sites {11}",
+      "**Lyon 2006:** many drug products remain stable beyond labelled expiry, but this does not apply to compounded products without data {15}",
+      "**Engel and Lazar 2016:** guidelines for BUDs of sterile admixtures {12}",
+      "**Belayneh 2021:** published stability of pediatric extemporaneous liquids varies {14}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Are the default BUDs conservative, adequate or too short for some formulations?",
+      "How to handle BUD for 503B outsourcing preparations (manufacturer-like batch dating) versus pharmacy BUD",
+      "Use of expired products during shortages and emergencies",
+      "Water-activity based dating for oral liquids",
+      "Gaps in stability data for pediatric and low-resource settings {14}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "BUD versus expiration date",
+        "BUD set by the compounder; expiry set by the manufacturer"
+       ],
+       [
+        "Rule when several limits apply",
+        "The shortest date governs"
+       ],
+       [
+        "Nonpreserved aqueous product (USP 795)",
+        "14 days refrigerated"
+       ],
+       [
+        "Preserved aqueous product",
+        "35 days"
+       ],
+       [
+        "Nonaqueous oral liquid",
+        "90 days"
+       ],
+       [
+        "Solid or other nonaqueous form",
+        "180 days"
+       ],
+       [
+        "Category 1 CSP",
+        "12 hours room temperature; 24 hours refrigerated"
+       ],
+       [
+        "Category 2 aseptic, sterile components, no sterility test",
+        "4 days room temp; 10 days fridge; 45 days frozen"
+       ],
+       [
+        "Immediate-use CSP",
+        "Administration begins within 4 hours"
+       ],
+       [
+        "Multiple-dose vial after puncture",
+        "28 days unless the manufacturer says otherwise"
+       ],
+       [
+        "Single-dose vial entered in ISO 5",
+        "12 hours"
+       ],
+       [
+        "Longer BUD than default",
+        "Needs stability data for the exact formulation"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "BUD is counted from preparation and is limited by the earliest component expiry {1}",
+      "USP <795>: aw 0.60 or more is aqueous; 14 days nonpreserved, 35 days preserved {1}",
+      "USP <797>: Category 1 12 h/24 h; Category 2 and 3 are longer and need more controls {2}",
+      "Stability data must match the exact formulation and storage {3}",
+      "Immediate-use CSPs: start within 4 hours {2}"
+     ],
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A hospital pharmacy prepares a syringe in a segregated compounding area (Category 1 CSP). The syringe will be stored at room temperature. What is the maximum default BUD?",
+      "options": [
+       "12 hours",
+       "24 hours",
+       "4 days",
+       "7 days",
+       "30 days"
+      ],
+      "a": 0,
+      "why": "Category 1 CSPs have a maximum BUD of 12 hours at controlled room temperature or 24 hours refrigerated. {2}",
+      "cite": [
+       2
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "United States Pharmacopeia. <795> Pharmaceutical compounding: nonsterile preparations. *USP–NF*. Rockville, MD: USP.",
+   "doi": "10.31003/uspnf_m99595_06_01",
+   "title": "USP <795>",
+   "source": "USP-NF"
+  },
+  {
+   "text": "United States Pharmacopeia. <797> Pharmaceutical compounding: sterile preparations. *USP–NF*. Rockville, MD: USP.",
+   "doi": "10.31003/uspnf_m99925_08_01",
+   "title": "USP <797>",
+   "source": "USP-NF"
+  },
+  {
+   "text": "United States Pharmacopeia. <1191> Stability considerations in dispensing practice. *USP–NF*. Rockville, MD: USP.",
+   "doi": "10.31003/uspnf_m99910_03_01",
+   "title": "USP <1191>",
+   "source": "USP-NF"
+  },
+  {
+   "text": "United States Pharmacopeia. <51> Antimicrobial effectiveness testing. *USP–NF*. Rockville, MD: USP.",
+   "doi": "10.31003/uspnf_m98790_04_01",
+   "title": "USP <51>",
+   "source": "USP-NF"
+  },
+  {
+   "text": "United States Pharmacopeia. <1163> Quality assurance in pharmaceutical compounding. *USP–NF*. Rockville, MD: USP.",
+   "doi": "10.31003/uspnf_m1373_05_01",
+   "title": "USP <1163>",
+   "source": "USP-NF"
+  },
+  {
+   "text": "United States Pharmacopeia. <800> Hazardous drugs: handling in healthcare settings. *USP–NF*. Rockville, MD: USP.",
+   "doi": "10.31003/uspnf_m7808_07_01",
+   "title": "USP <800>",
+   "source": "USP-NF"
+  },
+  {
+   "text": "American Society of Health-System Pharmacists. ASHP guidelines on compounding sterile preparations. *Am J Health-Syst Pharm*. 2014;71(2):145–166.",
+   "doi": "10.2146/sp140001",
+   "title": "ASHP sterile compounding guidelines",
+   "source": "Am J Health-Syst Pharm · 2014"
+  },
+  {
+   "text": "Smith RM, Schaefer MK, Kainer MA, et al. Fungal infections associated with contaminated methylprednisolone injections. *N Engl J Med*. 2013;369(17):1598–1609.",
+   "doi": "10.1056/NEJMoa1213978",
+   "title": "Fungal infections from contaminated methylprednisolone",
+   "source": "N Engl J Med · 2013"
+  },
+  {
+   "text": "Outterson K. Regulating compounding pharmacies after NECC. *N Engl J Med*. 2012;367(21):1969–1972.",
+   "doi": "10.1056/NEJMp1212667",
+   "title": "Regulating compounding pharmacies after NECC",
+   "source": "N Engl J Med · 2012"
+  },
+  {
+   "text": "Gudeman J, Jozwiakowski M, Chollet J, Randell M. Potential risks of pharmacy compounding. *Drugs R D*. 2013;13(1):1–8.",
+   "doi": "10.1007/s40268-013-0005-9",
+   "title": "Potential risks of pharmacy compounding",
+   "source": "Drugs R D · 2013"
+  },
+  {
+   "text": "Thomas M, Sanborn MD, Couldry R. I.V. admixture contamination rates: traditional practice site versus a class 1000 cleanroom. *Am J Health-Syst Pharm*. 2005;62(22):2386–2392.",
+   "doi": "10.2146/ajhp050078",
+   "title": "IV admixture contamination rates",
+   "source": "Am J Health-Syst Pharm · 2005"
+  },
+  {
+   "text": "Engel A, Lazar D. Guidelines for the establishment of appropriate beyond-use dating of sterile compounded admixtures. *Hosp Pharm*. 2016;51(8):654–703.",
+   "doi": "10.1310/hpj5108-654",
+   "title": "BUD of sterile compounded admixtures",
+   "source": "Hosp Pharm · 2016"
+  },
+  {
+   "text": "Blessy M, Patel RD, Prajapati PN, Agrawal YK. Development of forced degradation and stability indicating studies of drugs: a review. *J Pharm Anal*. 2014;4(3):159–165.",
+   "doi": "10.1016/j.jpha.2013.09.003",
+   "title": "Forced degradation and stability-indicating studies",
+   "source": "J Pharm Anal · 2014"
+  },
+  {
+   "text": "Belayneh A, Tessema Z. A systematic review of the stability of extemporaneous pediatric oral formulations. *Sci World J*. 2021;2021:8523091.",
+   "doi": "10.1155/2021/8523091",
+   "title": "Stability of extemporaneous pediatric oral formulations",
+   "source": "Sci World J · 2021"
+  },
+  {
+   "text": "Lyon RC, Taylor JS, Porter DA, Prasanna HR, Hussain AS. Stability profiles of drug products extended beyond labeled expiration dates. *J Pharm Sci*. 2006;95(7):1549–1560.",
+   "doi": "10.1002/jps.20636",
+   "title": "Stability beyond labelled expiry",
+   "source": "J Pharm Sci · 2006"
+  },
+  {
+   "text": "Dolan SA, Arias KM, Felizardo G, et al. APIC position paper: safe injection, infusion, and medication vial practices in health care. *Am J Infect Control*. 2016;44(7):750–757.",
+   "doi": "10.1016/j.ajic.2016.02.033",
+   "title": "APIC position paper on vial practices",
+   "source": "Am J Infect Control · 2016"
+  }
+ ],
+ "glossary": {
+  "beyond-use date": [
+   "Beyond-use date",
+   "Date and time after which a compounded preparation must not be used.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "expiration date": [
+   "Expiration date",
+   "Date set by the manufacturer from stability studies, for the product in its original container.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "shelf life": [
+   "Shelf life",
+   "Period over which a product stays within its quality limits.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "water activity": [
+   "Water activity",
+   "Measure of free water in a preparation (0 to 1); aw 0.60 or more supports microbial growth.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "usp <795>": [
+   "USP <795>",
+   "USP chapter on nonsterile compounding.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "usp <797>": [
+   "USP <797>",
+   "USP chapter on sterile compounding.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "usp <800>": [
+   "USP <800>",
+   "USP chapter on handling hazardous drugs.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "category 1 csp": [
+   "Category 1 CSP",
+   "Compounded sterile preparation made in a segregated compounding area with the shortest BUDs.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "category 2 csp": [
+   "Category 2 CSP",
+   "Compounded sterile preparation made in a cleanroom suite with longer BUDs.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "immediate-use csp": [
+   "Immediate-use CSP",
+   "Emergency or bedside sterile preparation to be given within 4 hours of start.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "stability-indicating method": [
+   "Stability-indicating method",
+   "Analytical method that measures the drug and its degradants so decay can be detected.",
+   "Pharmacy › Pharmaceutics"
+  ],
+  "preservative effectiveness": [
+   "Preservative effectiveness",
+   "Ability of a preservative system to kill or limit microbes, tested by USP <51>.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "sterility test": [
+   "Sterility test",
+   "USP <71> test to show a sterile product is free of viable microbes.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "compounded sterile preparation": [
+   "Compounded sterile preparation",
+   "Sterile product made in a pharmacy rather than by a manufacturer.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "hazardous drug": [
+   "Hazardous drug",
+   "Drug that can harm workers or carers on exposure; NIOSH list.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "multiple-dose vial": [
+   "Multiple-dose vial",
+   "Vial with a preservative that may be entered more than once; typically 28 days after first puncture.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "necc outbreak": [
+   "NECC outbreak",
+   "2012 outbreak of fungal infections from contaminated compounded steroid injections.",
+   "Infectious diseases › Fungal infections"
+  ],
+  "refrigerator storage": [
+   "Refrigerator storage",
+   "Storage at 2–8 °C.",
+   "Pharmacy › Compounding and sterile products"
+  ]
+ }
+}

@@ -1,0 +1,1542 @@
+{
+ "title": "Pharmacy automation and dispensing systems",
+ "category": [
+  "Pharmacy",
+  "Pharmacy practice and management"
+ ],
+ "aliases": [
+  "ADC",
+  "automated dispensing cabinet",
+  "Pyxis",
+  "Omnicell",
+  "pharmacy robot",
+  "IV compounding robot",
+  "dispensing automation",
+  "carousel",
+  "tech-check-tech"
+ ],
+ "updated": "2026-12-09",
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Pharmacy automation uses machines and software to store, pick, count, package, compound and track medicines. The main types are automated dispensing cabinets on units, central robots and carousels, IV compounding robots, packaging machines and tablet counters. {1, 2, 3}"
+    },
+    {
+     "p": "The goals are fewer dispensing errors, better inventory control, full traceability and more pharmacist time for patient care. Automation does not remove errors: it moves them to stocking, setup, overrides and workarounds. {3, 4, 13, 14}"
+    },
+    {
+     "p": "Safe use needs a closed loop. A pharmacist verifies the order, the machine dispenses from barcoded stock, a trained person restocks with barcode checks, and the nurse scans at the bedside. Overrides must be limited and reviewed, and controlled substances need a discrepancy process. {1, 2, 12}"
+    },
+    {
+     "p": "Pharmacists lead selection, risk analysis, configuration, restocking rules, metrics and downtime plans. Related pages: [[BCMA and closed-loop verification|barcode medication administration (bcma) and closed-loop verification]], [[smart infusion pumps|smart infusion pumps and dose error reduction]] and [[inventory management|inventory management and purchasing]]."
+    },
+    {
+     "mindmap": {
+      "root": "Pharmacy automation",
+      "nodes": [
+       {
+        "t": "Definitions and goals",
+        "s": "definitions",
+        "c": [
+         "Accuracy, speed, traceability",
+         "Closed loop"
+        ]
+       },
+       {
+        "t": "Types of systems",
+        "s": "types",
+        "c": [
+         "ADC, carousel, robot",
+         "IV robot, packager, locker"
+        ]
+       },
+       {
+        "t": "How it works",
+        "s": "process",
+        "c": [
+         "Verify, dispense, stock, scan",
+         "Interfaces to CPOE and BCMA"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "Fewer dispensing errors",
+         "Mostly before-after studies"
+        ]
+       },
+       {
+        "t": "Risks and safeguards",
+        "s": "risks",
+        "c": [
+         "Stocking and pocket errors",
+         "Workarounds"
+        ]
+       },
+       {
+        "t": "Overrides and controlled drugs",
+        "s": "overrides",
+        "c": [
+         "Short override list",
+         "Discrepancy resolution"
+        ]
+       },
+       {
+        "t": "Implementation and metrics",
+        "s": "implementation",
+        "c": [
+         "FMEA, pilot, training",
+         "Par, override rate, accuracy"
+        ]
+       },
+       {
+        "t": "Downtime",
+        "s": "downtime",
+        "c": [
+         "Backup plan",
+         "3 am failure"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions and goals",
+   "blocks": [
+    {
+     "ul": [
+      "**Automation:** a machine does part of the storage, selection, counting, packaging or compounding work",
+      "**[[Automated dispensing cabinet (ADC)|automated dispensing cabinet]]:** unit-based locked cabinet that logs each removal by user and patient {1}",
+      "**Carousel:** central rotating storage that brings the drug location to the technician",
+      "**Robot (picking):** machine that selects and delivers packages for orders",
+      "**IV compounding robot:** machine that prepares IV doses from vials or syringes with gravimetric or volumetric checks {10, 11}",
+      "**Packager:** machine that places oral solids into barcoded unit-dose or multi-dose pouches",
+      "**[[Closed-loop system|closed-loop medication system]]:** electronic chain from order to administration with barcode checks {12}",
+      "**Goals of automation**",
+      [
+       "Fewer dispensing and stocking errors",
+       "Faster, more consistent workflow",
+       "Accurate inventory and charge capture",
+       "Traceability for every dose",
+       "Release of pharmacist and technician time for clinical work {3, 8}"
+      ],
+      "**Limits**",
+      [
+       "High cost and training needs",
+       "New failure modes (setup, interface, override)",
+       "Needs backup procedures when it fails"
+      ]
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Automation changes where errors occur but does not remove them. A robot picks the wrong drug only if the wrong drug was loaded or the barcode was wrong."
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "types",
+   "title": "Types of systems",
+   "blocks": [
+    {
+     "h": "Main system types"
+    },
+    {
+     "table": {
+      "title": "Main system types",
+      "label": "System",
+      "cols": [
+       "Where used",
+       "What it does",
+       "Main risks"
+      ],
+      "rows": [
+       {
+        "label": "Automated dispensing cabinet (ADC)",
+        "cells": [
+         "Nursing units, ED, OR, ICU",
+         "Stores and releases unit doses; logs access and counts controlled drugs",
+         "Stocking errors, overrides, look-alike pockets, workarounds {1, 13, 14}"
+        ]
+       },
+       {
+        "label": "Central carousel or picking robot",
+        "cells": [
+         "Inpatient pharmacy",
+         "Selects and delivers unit-dose or bulk packages to the technician",
+         "Wrong barcode or loading, jams, interface errors {5, 6}"
+        ]
+       },
+       {
+        "label": "Outpatient or community robot",
+        "cells": [
+         "Retail and outpatient hospital pharmacy",
+         "Counts and fills vials, stores and retrieves packages",
+         "Wrong NDC loading, tablet counting errors, staff skill loss {9}"
+        ]
+       },
+       {
+        "label": "IV compounding robot",
+        "cells": [
+         "Central IV room",
+         "Prepares IV doses with barcode scanning and weight or volume checks",
+         "Wrong vial loading, setup errors, maintenance, sterility {10, 11}"
+        ]
+       },
+       {
+        "label": "Packaging machine",
+        "cells": [
+         "Long-term care, hospital unit dose",
+         "Fills barcoded blisters or pouches",
+         "Canister errors, split-tablet issues"
+        ]
+       },
+       {
+        "label": "Tablet counter",
+        "cells": [
+         "Community pharmacy",
+         "Counts oral solids to the prescribed quantity",
+         "Wrong canister, cross-contamination"
+        ]
+       },
+       {
+        "label": "Pneumatic tube",
+        "cells": [
+         "Hospital",
+         "Moves medicines between pharmacy and units",
+         "Delay, damage, wrong delivery"
+        ]
+       },
+       {
+        "label": "Smart lockers or kiosks",
+        "cells": [
+         "Hospital discharge, outpatient",
+         "After-hours pick-up with secure access",
+         "Wrong patient access, loading errors"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       5,
+       6,
+       9,
+       10,
+       11,
+       13,
+       14
+      ]
+     },
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "Centralized versus decentralized"
+    },
+    {
+     "ul": [
+      "**Centralized:** pharmacy picks and delivers; best for control and verification",
+      "**Decentralized (ADC on the unit):** faster access; needs strong restocking and override rules",
+      "**Hybrid:** ADCs for stock and PRN items, central robots for scheduled unit doses",
+      "**Choose by** acuity, unit layout, drug mix and staffing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "process",
+   "title": "How it works: the medication path",
+   "blocks": [
+    {
+     "flow": {
+      "title": "Medication path through automation",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Prescriber orders (CPOE)",
+        "items": [
+         "Order reaches pharmacy queue"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "tx",
+        "t": "Pharmacist verifies order",
+        "items": [
+         "Dose, allergy, interaction, renal"
+        ],
+        "s": "process"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Urgent and no time to verify?"
+       },
+       {
+        "id": "c2",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Override list only",
+        "items": [
+         "Limited drugs, reason recorded",
+         "Retrospective pharmacist review"
+        ],
+        "s": "overrides"
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Profile releases drug",
+        "items": [
+         "ADC drawer opens or robot picks",
+         "Dose logged to the patient"
+        ],
+        "s": "types"
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Barcode scan at bedside",
+        "items": [
+         "Patient + drug + dose + time"
+        ],
+        "s": "risks"
+       },
+       {
+        "id": "f",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Administration documented",
+        "items": [
+         "Inventory and charge updated"
+        ],
+        "s": "implementation"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "c2",
+        "Yes"
+       ],
+       [
+        "c",
+        "d",
+        "No"
+       ],
+       [
+        "c2",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       12
+      ],
+      "caption": "The loop only works if stocking is accurate; a wrong barcode in a pocket defeats every later check."
+     }
+    },
+    {
+     "h": "Interfaces"
+    },
+    {
+     "ul": [
+      "**CPOE and pharmacy system** send verified orders to the machine",
+      "**ADT feed** updates patient location and admission status",
+      "**ADC to EHR and BCMA** share drug, patient and administration data",
+      "**Inventory system** tracks par levels and triggers restocking",
+      "**Interface failures** cause missing orders or wrong patient lists; test and monitor them {1, 2}"
+     ]
+    },
+    {
+     "h": "Pharmacist verification and exceptions"
+    },
+    {
+     "ul": [
+      "**Standard rule:** pharmacist reviews the order before the dose is available",
+      "**Exceptions:** emergency, ICU, OR, ED; defined by the P&T committee {1}",
+      "**After an override:** the pharmacist reviews the removal and the order",
+      "**Controlled substances:** record counts, witness waste and resolve discrepancies"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Check how many drugs can be removed without verification. A long override list turns the cabinet into an open storeroom. {1, 13}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence and benefits",
+   "blocks": [
+    {
+     "h": "What the evidence shows"
+    },
+    {
+     "ul": [
+      "**Systematic review:** automation of hospital dispensing generally reduces dispensing errors and improves efficiency, but most studies are single-site before-and-after designs {3}",
+      "**Carousel systems:** reported lower dispensing error rates and productivity gains after implementation {5, 6}",
+      "**ICU ADC:** automated dispensing reduced medication errors in an ICU study {7}",
+      "**Closed-loop e-prescribing and automated dispensing:** changed ward pharmacist activities and workload {8}",
+      "**Outpatient hospital pharmacy robot:** improved safety, inventory management and staff satisfaction {9}",
+      "**IV robots:** can improve preparation accuracy and shift staff time; need strict setup and oversight {10, 11}",
+      "**Controlled substance systems:** ADC, BCMA and closed-loop systems affect workflow and safety; features can reduce discrepancies {12, 16}",
+      "**Dispensing error review:** errors cluster at selection and labeling steps, where automation helps {4}"
+     ]
+    },
+    {
+     "h": "Evidence-graded summary"
+    },
+    {
+     "evidence": {
+      "title": "Evidence-graded summary (page grading of the cited sources)",
+      "system": "GRADE",
+      "items": [
+       {
+        "rec": "Use barcode verification when stocking ADCs and robots",
+        "strength": "Strong",
+        "certainty": "Moderate (B)",
+        "cite": [
+         1,
+         2,
+         14
+        ]
+       },
+       {
+        "rec": "Limit ADC override to a defined emergency list with retrospective review",
+        "strength": "Strong",
+        "certainty": "Moderate (B)",
+        "cite": [
+         1,
+         13
+        ]
+       },
+       {
+        "rec": "Perform prospective risk analysis (FMEA) before go-live",
+        "strength": "Strong",
+        "certainty": "Low (C)",
+        "cite": [
+         1,
+         2
+        ]
+       },
+       {
+        "rec": "Automation reduces dispensing errors",
+        "strength": "Conditional",
+        "certainty": "Moderate (B)",
+        "cite": [
+         3,
+         5,
+         7
+        ]
+       },
+       {
+        "rec": "IV compounding robots can improve accuracy when properly set up",
+        "strength": "Conditional",
+        "certainty": "Low (C)",
+        "cite": [
+         10,
+         11
+        ]
+       },
+       {
+        "rec": "Tech-check-tech may be safe with automation and barcode checks, subject to state law",
+        "strength": "Conditional",
+        "certainty": "Low (C)",
+        "cite": [
+         17
+        ]
+       }
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "Evidence is mostly low-quality before-and-after studies {3}",
+      "Whether automation reduces harm or only dispensing errors",
+      "Cost-effectiveness varies by site size and workflow",
+      "Risk of skill loss and over-reliance on machines",
+      "Optimal override policy by unit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "risks",
+   "title": "Risks, failure modes and safeguards",
+   "blocks": [
+    {
+     "h": "Common failure modes"
+    },
+    {
+     "table": {
+      "title": "Common failure modes",
+      "label": "Failure mode",
+      "cols": [
+       "How it happens",
+       "Safeguard"
+      ],
+      "rows": [
+       {
+        "label": "Wrong drug loaded into a pocket",
+        "cells": [
+         "Look-alike names or packages; restocking rush",
+         "Barcode scan at loading; separate look-alike drugs; lidded pockets {13, 14}"
+        ]
+       },
+       {
+        "label": "Wrong strength or concentration",
+        "cells": [
+         "Several strengths stored together",
+         "Tall-man lettering, one strength per pocket, alerts; see [[Look-alike sound-alike drugs|look-alike sound-alike drugs]]"
+        ]
+       },
+       {
+        "label": "Override of a high-alert drug",
+        "cells": [
+         "Alphabetical search finds a similar name",
+         "Restrict overrides; remove neuromuscular blockers from override; pharmacist review {1, 15}"
+        ]
+       },
+       {
+        "label": "Open or matrixed pocket with several drugs",
+        "cells": [
+         "Easy access to the wrong drug",
+         "Use lidded individual pockets for high-alert and look-alike drugs"
+        ]
+       },
+       {
+        "label": "Barcode workaround",
+        "cells": [
+         "Staff scan a copied barcode or skip scanning",
+         "Audit scans; fix workflow; just culture"
+        ]
+       },
+       {
+        "label": "Interface failure",
+        "cells": [
+         "Orders do not reach the machine or the wrong patient appears",
+         "Interface monitoring, downtime plan, test after updates"
+        ]
+       },
+       {
+        "label": "Expired or recalled product",
+        "cells": [
+         "Missed expiry check in decentralized stock",
+         "Barcode lot and expiry tracking, expiry reports"
+        ]
+       },
+       {
+        "label": "Controlled substance diversion",
+        "cells": [
+         "Weak count or waste process",
+         "Blind counts, witnessed waste, discrepancy resolution, analytics {16}"
+        ]
+       },
+       {
+        "label": "Robot setup error in IV room",
+        "cells": [
+         "Wrong vial or diluent loaded",
+         "Two-person setup check, barcode and gravimetric verification, regular accuracy audits {10, 11}"
+        ]
+       }
+      ],
+      "cite": [
+       1,
+       2,
+       13,
+       14,
+       15
+      ]
+     },
+     "lv": [
+      "res",
+      "intern"
+     ]
+    },
+    {
+     "h": "Principles of safer design"
+    },
+    {
+     "ul": [
+      "**Minimize access:** profile drugs to patients; limit override",
+      "**Separate look-alike drugs** in the cabinet and in the robot",
+      "**Use barcode checks at every transfer:** loading, picking, scanning",
+      "**Review high-alert drugs and neuromuscular blockers** in particular; see [[High-alert medications|high-alert medications]]",
+      "**Use failure mode and effects analysis** before go-live [[(FMEA)|failure mode and effects analysis]] {1, 2}",
+      "**Act on near misses** with root cause analysis [[(RCA)|root cause analysis of medication errors]] and just culture"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "At 3 am a nurse may search for a drug by the first letters of its name and pick a look-alike. A restricted override list and a pocket with no similar drug nearby prevent a fatal mistake. {15}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A nurse withdraws a neuromuscular blocker by override from a unit ADC, thinking it was a sedative, and the patient is harmed. Which change most directly prevents recurrence?",
+      "options": [
+       "Give the nurse extra training only",
+       "Remove high-alert paralytics from the override list, store them in lidded, separately labeled pockets with warnings, and require pharmacist verification",
+       "Move all drugs to a central pharmacy",
+       "Increase par levels",
+       "Add more alerts to every drug"
+      ],
+      "a": 1,
+      "why": "Fatal ADC errors have involved overrides and look-alike names. The strongest safeguards are structural: restrict overrides, remove neuromuscular blockers from open access, use lidded pockets and require pharmacist review. Education alone and generic alert increases are weak. {1, 13, 15}",
+      "cite": [
+       1,
+       13,
+       15
+      ]
+     },
+     "lv": [
+      "ck",
+      "res",
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overrides",
+   "title": "Overrides and controlled substances",
+   "blocks": [
+    {
+     "h": "Override management"
+    },
+    {
+     "ul": [
+      "**Allowed only for a short list** chosen by P&T for emergencies and critical areas {1}",
+      "**Reason required:** record why the override was used",
+      "**Pharmacist review** of each override against the order, as soon as possible {13}",
+      "**Review trends** by unit, drug and user; reduce unnecessary overrides by fixing profile delays",
+      "**Common root causes:** slow order verification, missing orders, ED and OR needs, poor profiling",
+      "**Do not penalize** safe urgent use; fix the process (just culture)"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Reviewing an ADC override",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Override removal logged",
+        "items": [
+         "User, drug, patient, reason"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Drug on the approved override list?"
+       },
+       {
+        "id": "b2",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Policy breach or glitch",
+        "items": [
+         "Investigate; correct access"
+        ],
+        "s": "risks"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Order exists and matches?"
+       },
+       {
+        "id": "c2",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Possible error",
+        "items": [
+         "Contact the nurse and prescriber",
+         "Check patient safety"
+        ],
+        "s": "risks"
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "ok",
+        "t": "Close the review",
+        "items": [
+         "Trend by unit and drug"
+        ],
+        "s": "implementation"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "b2",
+        "No"
+       ],
+       [
+        "b",
+        "c",
+        "Yes"
+       ],
+       [
+        "c",
+        "c2",
+        "No"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ]
+      ],
+      "cite": [
+       1,
+       13
+      ]
+     }
+    },
+    {
+     "h": "Controlled substances in ADCs"
+    },
+    {
+     "ul": [
+      "**Access:** biometric or unique ID; user-specific",
+      "**Counts:** blind count on restock and as policy requires",
+      "**Waste:** witnessed, electronic documentation",
+      "**Discrepancies:** resolve before the end of shift; escalate to pharmacy and nursing leaders",
+      "**Analytics:** flag unusual withdrawal patterns for diversion review {16}",
+      "**Reporting:** theft or significant loss in the US is reported to the DEA (Form 106); see [[DEA registration and controlled substance ordering|DEA registration and controlled substance ordering]]",
+      "**Jurisdiction:** rules differ by state, country and regulator; confirm local law"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "The pharmacy reviews ADC override data and finds that 22 percent of removals on the surgical unit are overrides, mostly for scheduled antibiotics and analgesics. What is the best first action?",
+      "options": [
+       "Disable all overrides on the unit",
+       "Find why verification is slow, fix order verification and profiling, and shorten the override list to emergency drugs",
+       "Add more drugs to the override list",
+       "Ignore it because overrides are normal",
+       "Remove the ADC"
+      ],
+      "a": 1,
+      "why": "High override rates usually reflect process delays such as slow verification or missing profiles. Fix the workflow, keep a short emergency list and review overrides retrospectively. Disabling overrides entirely may delay urgent care. {1, 13}",
+      "cite": [
+       1,
+       13
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "implementation",
+   "title": "Implementation, metrics and calculations",
+   "blocks": [
+    {
+     "h": "Implementation steps"
+    },
+    {
+     "flow": {
+      "title": "Selecting and implementing automation",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Define the problem",
+        "items": [
+         "Errors, delays, inventory, space, staffing"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Needs and cost analysis",
+        "items": [
+         "Volume, drug mix, interfaces, payback"
+        ],
+        "s": "implementation"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "test",
+        "t": "Risk analysis (FMEA)",
+        "items": [
+         "Map steps; rank failure modes",
+         "Plan safeguards"
+        ],
+        "s": "risks"
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Configure and test",
+        "items": [
+         "Profiles, override list, interfaces",
+         "Barcode and downtime tests"
+        ],
+        "s": "process"
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Train and pilot",
+        "items": [
+         "Pharmacy, nursing, IT",
+         "One unit first"
+        ],
+        "s": "implementation"
+       },
+       {
+        "id": "f",
+        "r": 6,
+        "c": 2,
+        "k": "ok",
+        "t": "Go live, measure, improve",
+        "items": [
+         "Track metrics; review incidents"
+        ],
+        "s": "implementation"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "cite": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "h": "Formulas and worked examples"
+    },
+    {
+     "table": {
+      "title": "Useful formulas",
+      "label": "Measure",
+      "cols": [
+       "Formula",
+       "Worked example"
+      ],
+      "rows": [
+       {
+        "label": "Par level",
+        "cells": [
+         "Average daily use x (days between restocks + safety days)",
+         "12 vials per day x (2 + 1) = 36 vials"
+        ]
+       },
+       {
+        "label": "Override rate",
+        "cells": [
+         "Overrides / total removals x 100",
+         "150 / 3,000 x 100 = 5 percent"
+        ]
+       },
+       {
+        "label": "Dispensing error rate",
+        "cells": [
+         "Errors / opportunities for error x 100",
+         "3 / 1,500 x 100 = 0.2 percent"
+        ]
+       },
+       {
+        "label": "Inventory turns",
+        "cells": [
+         "Annual drug cost / average inventory value",
+         "$6.0 million / $0.5 million = 12 turns"
+        ]
+       },
+       {
+        "label": "Payback period",
+        "cells": [
+         "Capital cost / annual net savings",
+         "$600,000 / $200,000 per year = 3 years"
+        ]
+       },
+       {
+        "label": "Restock frequency to fit a pocket",
+        "cells": [
+         "Pocket capacity / daily use",
+         "60 units / 20 per day = 3 days between fills"
+        ]
+       }
+      ],
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "h": "Metrics to track"
+    },
+    {
+     "ul": [
+      "**Dispensing accuracy** by audit (percent correct)",
+      "**Override rate** by unit and drug",
+      "**Stock-out and expired-drug counts**",
+      "**Controlled substance discrepancy rate and time to resolve**",
+      "**Turnaround time** from order to availability",
+      "**Barcode scan compliance and workaround counts**",
+      "**Downtime events** and recovery time",
+      "**Staff and user feedback**"
+     ]
+    },
+    {
+     "h": "Regulation and standards"
+    },
+    {
+     "ul": [
+      "**Rules vary by jurisdiction:** US state boards of pharmacy set requirements for automation, remote dispensing and technician roles",
+      "**US federal law is the base:** controlled-substance security, records and loss reporting; see [[the Controlled Substances Act page|controlled substances act and drug schedules]] (MPJE content)",
+      "**Sterile compounding:** robots follow [[USP 797|sterile compounding: usp 797]] and [[USP 800|hazardous drug handling: usp 800]] for hazardous drugs",
+      "**Accreditation (for example Joint Commission):** expects prospective pharmacist review with defined exceptions",
+      "**Professional guidance:** ASHP guidelines on automated dispensing devices and cabinets {1, 2}",
+      "**Technician roles:** some states allow tech-check-tech with barcode safeguards; confirm local law {17}",
+      "**UK and Saudi Arabia:** national regulators (for example GPhC/MHRA, SFDA) set equivalent rules; check the current regulator guidance"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Count the safeguards, not the machines: barcode at loading, barcode at the bedside, limited override and a working downtime plan."
+     },
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A pharmacy restocks an ADC pocket that holds 60 tablets. Average use is 20 tablets per day and the pharmacy restocks every 2 days with a safety margin of 1 day. What is the par level?",
+      "options": [
+       "40",
+       "60",
+       "80",
+       "20",
+       "100"
+      ],
+      "a": 1,
+      "why": "Par level equals average daily use times restock interval plus safety days: 20 x (2 + 1) = 60 tablets, matching the pocket capacity. Setting par above capacity is not possible; setting it below invites stock-outs. {1}",
+      "cite": [
+       1
+      ]
+     },
+     "lv": [
+      "board",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "downtime",
+   "title": "Downtime, failures and on-call",
+   "blocks": [
+    {
+     "h": "Red flags"
+    },
+    {
+     "ul": [
+      "ADC drawers will not open or the cabinet is offline",
+      "Interface not sending orders",
+      "Robot stopped, jammed or showing an error",
+      "Barcode scanners failing at the bedside",
+      "Controlled substance count discrepancy at shift change",
+      "Recall or wrong drug found in a pocket"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "First 10 minutes"
+    },
+    {
+     "ul": [
+      "Confirm the problem scope and the patients affected; tell nursing supervisor and pharmacy leader",
+      "Start the downtime procedure (paper orders, manual dispensing, emergency override of cabinets per policy)",
+      "For critical drugs, pharmacist hand-delivers or opens the cabinet with a manager key",
+      "Quarantine any suspect product",
+      "Call IT and the vendor service line",
+      "Document every manual removal for reconciliation"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "ADC or interface downtime",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "System down or order feed lost",
+        "items": [
+         "Notify pharmacy lead and nursing supervisor"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Urgent drugs needed now?"
+       },
+       {
+        "id": "b2",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Emergency access",
+        "items": [
+         "Pharmacist verifies, hand-delivers",
+         "Keys or override per policy",
+         "Record every removal"
+        ],
+        "s": "overrides"
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "tx",
+        "t": "Run downtime procedure",
+        "items": [
+         "Paper orders, manual checks",
+         "Call IT and vendor"
+        ],
+        "s": "process"
+       },
+       {
+        "id": "d",
+        "r": 4,
+        "c": 2,
+        "k": "test",
+        "t": "Restore and reconcile",
+        "items": [
+         "Compare logs, counts, orders",
+         "Controlled substances first"
+        ],
+        "s": "overrides"
+       },
+       {
+        "id": "e",
+        "r": 5,
+        "c": 2,
+        "k": "ok",
+        "t": "Review the event",
+        "items": [
+         "Incident report, root cause, update plan"
+        ],
+        "s": "implementation"
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "b2",
+        "Yes"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b2",
+        "c"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "d",
+        "e"
+       ]
+      ],
+      "cite": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "h": "Pitfalls at 3 am"
+    },
+    {
+     "ul": [
+      "**Overriding more drugs** than the list allows because the cabinet is offline",
+      "**Restocking by memory** without barcode scan",
+      "**Not reconciling** manual removals after recovery",
+      "**Ignoring a recall** found on the unit",
+      "**Loading a robot** after a jam without checking the barcode and expiry",
+      "**Skipping notification** of the nursing supervisor"
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "During downtime, a pharmacist verifies and hands over the high-alert drugs. Do not leave the cabinet open and unmonitored. {1}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "During an ADC outage at 3 am, a patient on the medical unit needs an urgent first dose of an IV antibiotic. What is the best action?",
+      "options": [
+       "Wait for the vendor to repair the system",
+       "Use the written downtime procedure: pharmacist verifies the order, supplies the dose by hand or opens the cabinet by policy, and every removal is documented for later reconciliation",
+       "Let the nurse take any drug from the cabinet without a record",
+       "Postpone the antibiotic until morning",
+       "Ask the patient to bring medicines from home"
+      ],
+      "a": 1,
+      "why": "Downtime procedures keep patient care safe: pharmacist verification, controlled emergency access and full documentation so inventory and counts can be reconciled. Unrecorded removals risk errors and diversion. {1, 2}",
+      "cite": [
+       1,
+       2
+      ]
+     },
+     "lv": [
+      "oncall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Goal of pharmacy automation",
+        "Fewer dispensing errors, traceability, efficiency, more clinical time"
+       ],
+       [
+        "ADC",
+        "Unit-based locked cabinet that logs every removal"
+       ],
+       [
+        "Override",
+        "Removal before verification; keep to a short emergency list with later pharmacist review"
+       ],
+       [
+        "Most common ADC risk",
+        "Stocking errors and look-alike pockets; use barcode at loading"
+       ],
+       [
+        "Closed loop",
+        "Order, verification, dispensing, barcode administration, documentation"
+       ],
+       [
+        "Par level formula",
+        "Average daily use x (restock interval + safety days)"
+       ],
+       [
+        "Override rate",
+        "Overrides / total removals x 100"
+       ],
+       [
+        "Neuromuscular blockers",
+        "Keep out of override and in lidded, flagged pockets"
+       ],
+       [
+        "IV robot safeguards",
+        "Barcode, gravimetric check, two-person setup, audits"
+       ],
+       [
+        "Controlled substance discrepancy",
+        "Resolve before shift end; escalate; analytics for diversion"
+       ],
+       [
+        "Before go-live",
+        "FMEA, interface testing, training, pilot, downtime plan"
+       ],
+       [
+        "Downtime",
+        "Paper procedure, pharmacist-controlled access, reconcile afterward"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       13,
+       15
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "ASHP guidance: limit ADC overrides to emergencies, review them retrospectively, scan barcodes when stocking, and separate look-alike drugs. {1, 2}"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Automation moves errors to stocking and setup; a wrong drug in the pocket beats every later check. {13, 14}"
+     }
+    },
+    {
+     "ul": [
+      "Know ADC, carousel, robot, packager, IV robot",
+      "Pharmacist verification before dispensing, with defined exceptions",
+      "Controlled substances: counts, witnessed waste, discrepancy resolution",
+      "Par level and override rate formulas",
+      "Law varies by jurisdiction; US federal base, state boards of pharmacy",
+      "Downtime procedures and reconciliation"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "ASHP Council on Pharmacy Practice. ASHP Guidelines on the Safe Use of Automated Dispensing Devices. *Am J Health-Syst Pharm*. 2010;67:483-490.",
+   "doi": "10.2146/sp100004",
+   "title": "ASHP automated dispensing devices guideline",
+   "source": "AJHP · 2010"
+  },
+  {
+   "text": "ASHP Guidelines on the Safe Use of Automated Dispensing Cabinets. In: *Best Practices for Hospital and Health-System Pharmacy*. ASHP; 2024.",
+   "doi": "10.37573/9781585287048.014",
+   "title": "ASHP automated dispensing cabinets guideline",
+   "source": "ASHP · 2024"
+  },
+  {
+   "text": "Batson S, Herranz A, Rohrbach N, et al. Automation of in-hospital pharmacy dispensing: a systematic review. *Eur J Hosp Pharm*. 2021;28:58-64.",
+   "doi": "10.1136/ejhpharm-2019-002081",
+   "title": "Systematic review of hospital pharmacy automation",
+   "source": "Eur J Hosp Pharm · 2020"
+  },
+  {
+   "text": "Aldhwaihi K, Umaru N, Pezzolesi C, Schifano F. A systematic review of the nature of dispensing errors in hospital pharmacies. *Integr Pharm Res Pract*. 2016;5:1-10.",
+   "doi": "10.2147/iprp.s95733",
+   "title": "Nature of dispensing errors in hospital pharmacies",
+   "source": "IPRP · 2016"
+  },
+  {
+   "text": "Oswald S, Caldwell R. Dispensing error rate after implementation of an automated pharmacy carousel system. *Am J Health-Syst Pharm*. 2007;64:1427-1431.",
+   "doi": "10.2146/ajhp060313",
+   "title": "Carousel dispensing error rate",
+   "source": "AJHP · 2007"
+  },
+  {
+   "text": "Temple J, Ludwig B. Implementation and evaluation of carousel dispensing technology in a university medical center pharmacy. *Am J Health-Syst Pharm*. 2010;67:821-829.",
+   "doi": "10.2146/ajhp090307",
+   "title": "Carousel implementation",
+   "source": "AJHP · 2010"
+  },
+  {
+   "text": "Chapuis C, Roustit M, Bal G, et al. Automated drug dispensing system reduces medication errors in an intensive care setting. *Crit Care Med*. 2010;38:2275-2281.",
+   "doi": "10.1097/CCM.0b013e3181f8569b",
+   "title": "Automated dispensing in ICU",
+   "source": "Crit Care Med · 2010"
+  },
+  {
+   "text": "Franklin BD, O'Grady K, Donyai P, Jacklin A, Barber N. The impact of a closed-loop electronic prescribing and automated dispensing system on the ward pharmacist's time and activities. *Int J Pharm Pract*. 2007;15:133-139.",
+   "doi": "10.1211/ijpp.15.2.0009",
+   "title": "Closed-loop e-prescribing and automated dispensing",
+   "source": "Int J Pharm Pract · 2007"
+  },
+  {
+   "text": "Rodriguez-Gonzalez CG, Herranz-Alonso A, Escudero-Vilaplana V, et al. Robotic dispensing improves patient safety, inventory management, and staff satisfaction in an outpatient hospital pharmacy. *J Eval Clin Pract*. 2019;25:28-35.",
+   "doi": "10.1111/jep.13014",
+   "title": "Robotic dispensing in an outpatient hospital pharmacy",
+   "source": "J Eval Clin Pract · 2018"
+  },
+  {
+   "text": "Seger AC, Churchill WW, Keohane CA, et al. Impact of robotic antineoplastic preparation on safety, workflow, and costs. *J Oncol Pract*. 2012;8:344-349.",
+   "doi": "10.1200/JOP.2012.000600",
+   "title": "Robotic antineoplastic preparation",
+   "source": "J Oncol Pract · 2012"
+  },
+  {
+   "text": "Geersing TH, Klous S, Franssen EJF, van den Heuvel ER, Crul M. Robotic compounding versus manual compounding of chemotherapy: comparing dosing accuracy and precision. *Eur J Pharm Sci*. 2020;155:105536.",
+   "doi": "10.1016/j.ejps.2020.105536",
+   "title": "Robotic versus manual compounding accuracy",
+   "source": "Eur J Pharm Sci · 2020"
+  },
+  {
+   "text": "Zheng WY, Lichtner V, Van Dort BA, Baysari MT. The impact of introducing automated dispensing cabinets, barcode medication administration, and closed-loop electronic medication management systems on work processes and safety of controlled medications in hospitals: a systematic review. *Res Social Adm Pharm*. 2021;17:832-841.",
+   "doi": "10.1016/j.sapharm.2020.08.001",
+   "title": "ADC, BCMA and closed-loop systems: systematic review",
+   "source": "Res Social Adm Pharm · 2021"
+  },
+  {
+   "text": "Kester K, Baxter J, Freudenthal K. Errors associated with medications removed from automated dispensing machines using override function. *Hosp Pharm*. 2006;41:535-537.",
+   "doi": "10.1310/hpj4106-532",
+   "title": "Errors with ADC override",
+   "source": "Hosp Pharm · 2006"
+  },
+  {
+   "text": "Cohen MR. Look-alike names and packages are at the root of most stocking errors in automated dispensing cabinets. Use caution when stocking ADCs. *Hosp Pharm*. 2003;38:312-313",
+   "doi": "10.1177/001857870303800402",
+   "title": "Stocking errors in ADCs",
+   "source": "Hosp Pharm · 2003"
+  },
+  {
+   "text": "Bowdle A, Jelacic S, Webster CS, Merry AF. Take action now to prevent medication errors: lessons from a fatal error involving an automated dispensing cabinet. *Br J Anaesth*. 2023;130:14-16.",
+   "doi": "10.1016/j.bja.2022.09.017",
+   "title": "Lessons from a fatal ADC error",
+   "source": "Br J Anaesth · 2023"
+  },
+  {
+   "text": "Rhodes A, McCarthy K, Scott J. Automated Dispensing Cabinet Functionality Expansion to Reduce Controlled Substance Inventory Discrepancies. *Hosp Pharm*. 2022;57:526-531.",
+   "doi": "10.1177/00185787211061380",
+   "title": "ADC functions and controlled substance discrepancies",
+   "source": "Hosp Pharm · 2021"
+  },
+  {
+   "text": "Gabay M. Tech-check-tech: an overview. *Hosp Pharm*. 2012;47:444-445.",
+   "doi": "10.1310/hpj4706-444",
+   "title": "Tech-check-tech overview",
+   "source": "Hosp Pharm · 2012"
+  }
+ ],
+ "glossary": {
+  "automated dispensing cabinet": [
+   "Automated dispensing cabinet (ADC)",
+   "Computer-controlled, lockable cabinet on a patient unit that stores medicines and records every removal by user and patient.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "override": [
+   "Override (ADC)",
+   "Removing a drug from an ADC before pharmacist verification of the order; allowed only for a short, defined list in urgent settings.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "closed-loop medication system": [
+   "Closed-loop medication system",
+   "Order, verification, dispensing, administration and documentation linked electronically with barcode checks at each step.",
+   "Pharmacy › Medication safety and pharmacovigilance"
+  ],
+  "barcode medication administration (bcma) and closed-loop verification": [
+   "Barcode medication administration (BCMA) and closed-loop verification",
+   "Sibling page on bedside scanning of patient and drug; ADCs and robots feed it with barcoded stock.",
+   "Pharmacy › Medication safety and pharmacovigilance"
+  ],
+  "smart infusion pumps and dose error reduction": [
+   "Smart infusion pumps and dose error reduction",
+   "Sibling page on pumps with drug libraries that complete the automation chain at the bedside.",
+   "Pharmacy › Medication safety"
+  ],
+  "high-alert medications": [
+   "High-alert medications",
+   "Sibling page on drugs with high harm potential; ADCs need extra safeguards for them.",
+   "Pharmacy › Medication safety"
+  ],
+  "failure mode and effects analysis": [
+   "Failure mode and effects analysis",
+   "Sibling page on prospective risk analysis used before go-live of automation.",
+   "Pharmacy › Medication safety"
+  ],
+  "computerized provider order entry (cpoe) and clinical decision support alerts": [
+   "Computerized provider order entry (CPOE) and clinical decision support alerts",
+   "Sibling page on electronic ordering and alerts that feed pharmacist verification and ADC profiles.",
+   "Pharmacy › Medication safety and pharmacovigilance"
+  ],
+  "inventory management and purchasing": [
+   "Inventory management and purchasing",
+   "Sibling page on par levels, turns and purchasing; ADC and robot restocking follow these principles.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "look-alike sound-alike drugs": [
+   "Look-alike sound-alike drugs",
+   "Sibling page on name and package confusion; central to ADC stocking and pocket layout.",
+   "Pharmacy › Medication safety"
+  ],
+  "dea registration and controlled substance ordering": [
+   "DEA registration and controlled substance ordering",
+   "Sibling page on registration, ordering and record rules for controlled substances.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "medication errors: types and causes": [
+   "Medication errors: types and causes",
+   "Sibling page on error types; dispensing errors are one stage.",
+   "Pharmacy › Medication safety"
+  ],
+  "sterile compounding: usp 797": [
+   "Sterile compounding: USP 797",
+   "Sibling page on compounding standards that apply to IV compounding robots.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "hazardous drug handling: usp 800": [
+   "Hazardous drug handling: USP 800",
+   "Sibling page on safe handling of hazardous drugs; robots can reduce but do not remove exposure.",
+   "Pharmacy › Compounding and sterile products"
+  ],
+  "root cause analysis of medication errors": [
+   "Root cause analysis of medication errors",
+   "Sibling page on investigating errors after they happen.",
+   "Pharmacy › Medication safety"
+  ],
+  "controlled substances act and drug schedules": [
+   "Controlled Substances Act and drug schedules",
+   "Sibling page on federal law that governs controlled drug storage, records and loss reporting.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "pocket": [
+   "ADC pocket",
+   "Compartment inside an ADC drawer that holds a single drug or strength; lidded, matrixed or open types differ in risk.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "pyxis": [
+   "Brand names of ADCs",
+   "Pyxis and Omnicell are common brand names; the principles apply to any ADC.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "par level": [
+   "Par level",
+   "Target quantity of a drug stocked in a location; restocking raises the stock back to par.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "workaround": [
+   "Workaround",
+   "A way staff bypass a safety step to save time, such as scanning a copied barcode; a sign of poor workflow design.",
+   "Pharmacy › Medication safety"
+  ]
+ }
+}

@@ -1,0 +1,1223 @@
+{
+ "title": "Insulin pumps and automated insulin delivery",
+ "aliases": [
+  "CSII",
+  "Insulin pump",
+  "AID",
+  "Hybrid closed loop",
+  "Artificial pancreas",
+  "Closed loop insulin",
+  "Control-IQ",
+  "Omnipod",
+  "MiniMed"
+ ],
+ "category": [
+  "Pharmacy",
+  "Endocrine pharmacotherapy"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "An [[insulin pump|insulin-pump]] gives rapid-acting insulin under the skin through a cannula. It delivers a steady basal rate plus mealtime and correction boluses. There is no long-acting insulin in the body, so a pump stoppage can cause [[diabetic ketoacidosis|dka]] within hours {1, 12, 13}."
+    },
+    {
+     "p": "[[Automated insulin delivery|aid]] (AID, or hybrid closed loop) links a pump, a [[continuous glucose monitor|cgm]] and a control algorithm. The algorithm adjusts basal insulin every few minutes. The user still announces meals. In trials AID raised time in range by roughly 10 percentage points over standard therapy {3, 5, 6, 8}."
+    },
+    {
+     "p": "The pharmacist's tasks: confirm the insulin type and concentration, check the settings (basal, carb ratio, correction factor), manage supplies and storage, plan hospital stays and imaging, review interactions with sensors, and teach rescue steps for pump failure and hypoglycemia {1, 2, 12}."
+    },
+    {
+     "p": "Regimen choice and insulin types are on the [[insulin regimens and titration|insulin-regimens]] and [[insulin types|insulin-types]] pages; nursing care is on the [[insulin pump nursing|pump-nursing]] page."
+    },
+    {
+     "mindmap": {
+      "root": "Insulin pumps and AID",
+      "nodes": [
+       {
+        "t": "How it works",
+        "s": "mechanism",
+        "c": [
+         "Basal rate plus boluses",
+         "AID adjusts basal by CGM"
+        ]
+       },
+       {
+        "t": "Insulin and supplies",
+        "s": "supplies",
+        "c": [
+         "U-100 rapid-acting only",
+         "Change set every 2 to 3 days"
+        ]
+       },
+       {
+        "t": "Candidates",
+        "s": "candidates",
+        "c": [
+         "T1D first",
+         "Needs training and checks"
+        ]
+       },
+       {
+        "t": "Settings",
+        "s": "settings",
+        "c": [
+         "Basal, ICR, correction factor",
+         "Worked examples"
+        ]
+       },
+       {
+        "t": "Problems",
+        "s": "problems",
+        "c": [
+         "Occlusion and set failure",
+         "DKA within hours"
+        ]
+       },
+       {
+        "t": "Hospital",
+        "s": "hospital",
+        "c": [
+         "Continue if able",
+         "Remove for MRI"
+        ]
+       },
+       {
+        "t": "Counselling",
+        "s": "counselling",
+        "c": [
+         "Always carry backup insulin",
+         "Check ketones when high"
+        ]
+       },
+       {
+        "t": "Emergencies",
+        "s": "acute",
+        "c": [
+         "Pump failure",
+         "Severe hypoglycemia"
+        ]
+       },
+       {
+        "t": "Evidence",
+        "s": "evidence",
+        "c": [
+         "iDCL, STAR 3, OpT2mise",
+         "ADA Standards"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "title": "How pumps and AID work",
+   "blocks": [
+    {
+     "h": "Pump basics"
+    },
+    {
+     "ul": [
+      "**Insulin:** only rapid-acting analogs (lispro, aspart, glulisine) in U-100 strength, unless the device and prescriber specify otherwise {1, 12}",
+      "**Basal rate:** a continuous microdose, programmed in several time blocks across the day",
+      "**Meal bolus:** insulin-to-carbohydrate ratio (ICR) times grams of carbohydrate",
+      "**Correction bolus:** (glucose minus target) divided by the correction factor (insulin sensitivity factor, ISF)",
+      "**Insulin on board (active insulin):** the pump subtracts recent bolus insulin to avoid stacking",
+      "**Bolus shapes:** standard, extended and combination, for slow-digesting meals",
+      "**Temporary basal:** a time-limited change for exercise or illness",
+      "**Cannula and set:** changed every 2 to 3 days, or per the device label"
+     ]
+    },
+    {
+     "h": "Types"
+    },
+    {
+     "table": {
+      "label": "Type",
+      "cols": [
+       "Description",
+       "Note"
+      ],
+      "rows": [
+       {
+        "label": "Tubed pump",
+        "cells": [
+         "Cannula connected by tubing to a worn pump",
+         "Disconnect for showers; most common"
+        ]
+       },
+       {
+        "label": "Patch pump",
+        "cells": [
+         "Pod or patch stuck on the skin, with a handheld controller",
+         "No tubing"
+        ]
+       },
+       {
+        "label": "Sensor-augmented pump",
+        "cells": [
+         "Pump shows CGM values; user adjusts",
+         "No automatic dosing"
+        ]
+       },
+       {
+        "label": "Predictive low glucose suspend",
+        "cells": [
+         "Pump suspends basal when CGM predicts a low",
+         "Reduces hypoglycemia"
+        ]
+       },
+       {
+        "label": "Hybrid closed loop (AID)",
+        "cells": [
+         "Algorithm changes basal and sometimes gives auto-corrections",
+         "User still gives meal boluses"
+        ]
+       },
+       {
+        "label": "Fully closed loop (emerging)",
+        "cells": [
+         "Meal doses also automated",
+         "Not widely available"
+        ]
+       }
+      ],
+      "cite": [
+       3,
+       12
+      ]
+     }
+    },
+    {
+     "h": "AID algorithms"
+    },
+    {
+     "ul": [
+      "**Inputs:** CGM glucose and trend, insulin on board, user target and settings",
+      "**Outputs:** basal rate changes up to suspension; some systems also give automatic correction boluses",
+      "**User still must:** announce meals, change set and sensor, respond to alarms",
+      "**Settings are adjustable:** glucose target, insulin action time, exercise modes",
+      "**Failure mode:** when the sensor is lost the system falls back to a manual basal profile {3}"
+     ],
+     "lv": [
+      "s1"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "An AID is not an artificial pancreas yet. The loop adjusts basal insulin; the person still carries the meal decisions."
+     }
+    }
+   ]
+  },
+  {
+   "id": "supplies",
+   "title": "Insulin and supplies",
+   "blocks": [
+    {
+     "ul": [
+      "**Insulin to dispense:** a rapid-acting analog vial or the pump-specific cartridge, per the device",
+      "**Backup insulin:** pen or syringe with rapid-acting insulin at all times, plus a long-acting insulin for pump failure plans per the prescriber",
+      "**Storage:** unopened insulin refrigerated; reservoir insulin kept at body or room temperature; follow the product label for time in the pump",
+      "**Reservoir:** fill from a room-temperature vial, remove air bubbles, replace the reservoir with each set change",
+      "**Do not mix insulins** or add other drugs to the reservoir",
+      "**Concentrated insulin (U-200, U-300, U-500):** not for standard pumps; see [[concentrated insulins|concentrated-insulins]] and the device label",
+      "**Consumables:** infusion sets, reservoirs, adhesive, CGM sensors, ketone strips, batteries or charger",
+      "**Prescription checks:** device supplies, insurance rules and quantity for the change interval"
+     ],
+     "lv": [
+      "intern"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Pump supplies run out on schedule. Early refill requests are normal; deny them and the patient may stretch set use and invite infusion failure."
+     }
+    }
+   ]
+  },
+  {
+   "id": "candidates",
+   "title": "Who is a candidate",
+   "blocks": [
+    {
+     "ul": [
+      "**Type 1 diabetes:** the main group; AID can be offered to adults and children {1, 3}",
+      "**Type 2 diabetes on multiple daily injections:** pumps can lower A1c and doses in selected patients {11}",
+      "**Pregnancy with type 1 diabetes:** AID is supported by expert consensus; see [[gestational and pregestational diabetes insulin|dm-preg]]",
+      "**Frequent hypoglycemia or hypoglycemia unawareness:** predictive suspend and AID help",
+      "**Wide variability and dawn phenomenon:** time-block basal rates help",
+      "**Needs:** willing to check glucose or use CGM, attend training, carry backup insulin",
+      "**Cautions**",
+      [
+       "Cannot or will not follow up",
+       "Unaddressed psychiatric illness or eating disorder",
+       "Cognitive impairment without a caregiver",
+       "Skin conditions at infusion sites"
+      ]
+     ],
+     "lv": [
+      "ck"
+     ]
+    },
+    {
+     "h": "CGM targets used to judge success"
+    },
+    {
+     "table": {
+      "label": "Metric",
+      "cols": [
+       "Typical adult T1D/T2D target"
+      ],
+      "rows": [
+       {
+        "label": "Time in range 70 to 180 mg/dL",
+        "cells": [
+         "Above 70%"
+        ]
+       },
+       {
+        "label": "Time below 70 mg/dL",
+        "cells": [
+         "Below 4%"
+        ]
+       },
+       {
+        "label": "Time below 54 mg/dL",
+        "cells": [
+         "Below 1%"
+        ]
+       },
+       {
+        "label": "Time above 250 mg/dL",
+        "cells": [
+         "Below 5%"
+        ]
+       },
+       {
+        "label": "Older or high-risk adults",
+        "cells": [
+         "Time in range above 50%; time below 70 below 1%"
+        ]
+       }
+      ],
+      "cite": [
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "settings",
+   "title": "Settings and worked examples",
+   "blocks": [
+    {
+     "h": "Rules of thumb (starting points only)"
+    },
+    {
+     "ul": [
+      "**Total daily dose (TDD):** all basal plus all bolus insulin over 24 hours",
+      "**ICR (grams per unit):** about 500 divided by TDD",
+      "**Correction factor (mg/dL per unit):** about 1800 divided by TDD for rapid-acting insulin",
+      "**Basal share:** about 40 to 50% of TDD in many patients",
+      "**Conversion from injections:** the starting pump TDD is often set lower than the injection TDD; use the endocrinology protocol",
+      "**These are starting points:** refine with CGM data and the diabetes team {12}"
+     ]
+    },
+    {
+     "table": {
+      "label": "Example",
+      "cols": [
+       "Calculation",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "ICR with TDD 50 units",
+        "cells": [
+         "500 / 50",
+         "1 unit per 10 g carbohydrate"
+        ]
+       },
+       {
+        "label": "Correction factor with TDD 50 units",
+        "cells": [
+         "1800 / 50",
+         "1 unit lowers glucose about 36 mg/dL"
+        ]
+       },
+       {
+        "label": "Meal bolus, 60 g carbohydrate, ICR 10",
+        "cells": [
+         "60 / 10",
+         "6 units"
+        ]
+       },
+       {
+        "label": "Correction, glucose 216, target 108, factor 36",
+        "cells": [
+         "(216 - 108) / 36",
+         "3 units"
+        ]
+       },
+       {
+        "label": "Total bolus for the above meal at that glucose",
+        "cells": [
+         "6 + 3",
+         "9 units, minus insulin on board"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "The 500 and 1800 rules are approximations based on TDD, not label values. Verify against the patient's own CGM data."
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient with a total daily insulin dose of 45 units uses the 500 rule. About what insulin-to-carbohydrate ratio does it predict?",
+      "options": [
+       "1 unit per 5 g",
+       "1 unit per 11 g",
+       "1 unit per 25 g",
+       "1 unit per 40 g",
+       "1 unit per 100 g"
+      ],
+      "a": 1,
+      "why": "500 / 45 is about 11, so 1 unit per about 11 g carbohydrate. The ratio is a starting estimate that is refined with data {12}.",
+      "cite": [
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "problems",
+   "title": "Problems and troubleshooting",
+   "blocks": [
+    {
+     "ul": [
+      "**Hyperglycemia without cause**",
+      [
+       "Check set and site for leak, kink, blood or occlusion alarm",
+       "Check ketones if glucose stays high",
+       "Replace set and reservoir; give a correction by syringe or pen",
+       "Check insulin expiry and temperature exposure"
+      ],
+      "**Diabetic ketoacidosis from pump interruption**",
+      [
+       "Only rapid-acting insulin is in the body",
+       "Can develop within hours of failure {12, 13}",
+       "Symptoms: nausea, vomiting, abdominal pain, fast breathing"
+      ],
+      "**Hypoglycemia**",
+      [
+       "Wrong settings, stacked boluses, exercise, missed meals",
+       "Suspend pump; treat with fast carbohydrate",
+       "Review insulin on board and ICR"
+      ],
+      "**Skin and site**",
+      [
+       "Infusion site infection or irritation",
+       "Lipohypertrophy with repeated sites: rotate",
+       "Adhesive allergy: change patch or adhesive"
+      ],
+      "**Technical**",
+      [
+       "Alarms: occlusion, low reservoir, battery",
+       "Sensor errors or signal loss",
+       "Cybersecurity and software updates per manufacturer"
+      ],
+      "**Interactions with sensors**",
+      [
+       "Some CGM sensors read falsely high with certain drugs; check the device label (for example acetaminophen on some models, ascorbic acid, hydroxyurea on some sensors)",
+       "Steroids and illness raise insulin needs; increase temporary basal per team plan"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "A pump user with unexplained hyperglycemia is a set failure until proven otherwise. Give insulin by injection first, then troubleshoot the pump."
+     }
+    }
+   ]
+  },
+  {
+   "id": "hospital",
+   "title": "Hospital care and procedures",
+   "blocks": [
+    {
+     "ul": [
+      "**Admission:** document pump make, settings, insulin and last set change; keep device with the patient only if policy allows {2}",
+      "**Continue the pump if**",
+      [
+       "Patient is alert, able to self-manage and has supplies",
+       "Policy and a signed agreement are in place",
+       "Diabetes team has reviewed the settings"
+      ],
+      "**Convert to injections if**",
+      [
+       "Reduced consciousness, sedation or vomiting",
+       "Critical illness or ICU stay",
+       "Imaging, surgery or procedures that require removal"
+      ],
+      "**Transition off the pump**",
+      [
+       "Give a long-acting basal insulin before stopping the pump, typically 1 to 2 hours earlier (per local protocol)",
+       "Then stop the pump and continue with the basal-bolus plan"
+      ],
+      "**Imaging**",
+      [
+       "Remove pump and CGM for MRI, per the manufacturer",
+       "CT and X-ray: follow device instructions"
+      ],
+      "**Surgery**",
+      [
+       "Plan with anesthesia; keep glucose in the hospital target range",
+       "Do not leave a disconnected pump without alternative insulin"
+      ],
+      "**Restart on discharge**",
+      [
+       "Confirm the settings are unchanged or updated",
+       "Give a written plan and backup insulin supplies"
+      ]
+     ],
+     "lv": [
+      "res"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Pump user admitted to hospital",
+      "cols": 3,
+      "cite": [
+       2
+      ],
+      "nodes": [
+       {
+        "id": "s",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Admitted on insulin pump"
+       },
+       {
+        "id": "q",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Alert, able to self-manage, policy met?"
+       },
+       {
+        "id": "y",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Continue pump",
+        "items": [
+         "Document settings",
+         "Check glucose often",
+         "Team reviews daily"
+        ]
+       },
+       {
+        "id": "n",
+        "r": 3,
+        "c": 3,
+        "k": "tx",
+        "t": "Switch to injections",
+        "items": [
+         "Long-acting basal first",
+         "Then basal-bolus",
+         "Remove pump"
+        ]
+       },
+       {
+        "id": "p",
+        "r": 4,
+        "c": 3,
+        "k": "test",
+        "t": "Before discharge",
+        "items": [
+         "Restore settings",
+         "Supplies check"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "s",
+        "q"
+       ],
+       [
+        "q",
+        "y",
+        "Yes"
+       ],
+       [
+        "q",
+        "n",
+        "No"
+       ],
+       [
+        "n",
+        "p"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "counselling",
+   "title": "Patient counselling",
+   "blocks": [
+    {
+     "ul": [
+      "Always carry a pen or syringe and rapid-acting insulin.",
+      "If glucose is high and will not come down, check ketones.",
+      "If ketones are present or the pump may be failing, inject insulin and change the set.",
+      "Change infusion set and reservoir on schedule, and with any leak or site pain.",
+      "Count carbohydrate and announce every meal to the pump.",
+      "Use temporary basal or exercise mode before sport.",
+      "Do not stack boluses; check insulin on board.",
+      "Treat lows with fast carbohydrate and suspend the pump if instructed.",
+      "Keep glucagon at home and teach family how to give it.",
+      "Remove the pump and sensor for MRI and tell staff before imaging.",
+      "Tell every clinician you wear a pump; show the settings sheet.",
+      "Wear a medical ID.",
+      "Report skin redness, infection or repeated site failure."
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Teach-back works best for rescue steps: ask the patient to say what they will do for a high glucose with ketones."
+     }
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Emergency, ICU and on-call",
+   "blocks": [
+    {
+     "ul": [
+      "**Red flags**",
+      [
+       "Nausea, vomiting, abdominal pain with high glucose",
+       "Fast, deep breathing or confusion",
+       "Pump alarm with no insulin delivery",
+       "Unresponsive patient wearing a pump",
+       "Glucose below 54 mg/dL not improving"
+      ],
+      "**First 10 minutes (suspected pump failure with hyperglycemia)**",
+      [
+       "Check glucose and ketones, venous gas and chemistry if unwell",
+       "Give rapid-acting insulin by injection, dose per the patient's correction factor or local protocol",
+       "Remove and replace the set and reservoir",
+       "Reassess glucose and ketones within a short interval, per protocol"
+      ],
+      "**Severe hypoglycemia (cannot swallow)**",
+      [
+       "Suspend or disconnect the pump",
+       "Glucagon per label or IV dextrose per local protocol",
+       "Call emergency services if not recovering",
+       "Check cause: bolus errors, insulin on board, exercise"
+      ],
+      "**DKA**",
+      [
+       "Treat per the DKA protocol: fluids, insulin infusion, potassium",
+       "Stop the pump once the IV insulin infusion is established",
+       "See [[DKA insulin potassium and fluid protocol|dka-protocol]]"
+      ],
+      "**Unconscious patient with a pump**",
+      [
+       "Remove the pump or stop delivery; consider the pump as a source of insulin",
+       "Treat hypoglycemia first if glucose is low"
+      ],
+      "**Who to call**",
+      [
+       "Diabetes team or endocrinology on call",
+       "Pump manufacturer help line for device failure"
+      ],
+      "**3 am pitfalls**",
+      [
+       "Leaving the pump attached to a vomiting patient without insulin plan",
+       "Mixing home pump settings with inpatient insulin orders",
+       "Giving a correction by pump while the set is failing",
+       "Forgetting that a disconnected pump means no basal insulin"
+      ]
+     ],
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Pump user with unexplained high glucose",
+      "cols": 3,
+      "cite": [
+       12,
+       13
+      ],
+      "nodes": [
+       {
+        "id": "s",
+        "r": 1,
+        "c": 2,
+        "k": "warn",
+        "t": "High glucose, unexplained"
+       },
+       {
+        "id": "k",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "Check ketones and symptoms"
+       },
+       {
+        "id": "a",
+        "r": 3,
+        "c": 1,
+        "k": "tx",
+        "t": "Injection and new set",
+        "items": [
+         "Rapid-acting insulin by pen",
+         "Replace set, reservoir",
+         "Recheck in short interval"
+        ]
+       },
+       {
+        "id": "q",
+        "r": 3,
+        "c": 3,
+        "k": "q",
+        "t": "Vomiting, ketones high, or unwell?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Emergency care",
+        "items": [
+         "Possible DKA",
+         "Treat per DKA protocol"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "s",
+        "k"
+       ],
+       [
+        "k",
+        "a"
+       ],
+       [
+        "k",
+        "q"
+       ],
+       [
+        "q",
+        "e",
+        "Yes"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence, guidelines and controversies",
+   "blocks": [
+    {
+     "h": "Key trials"
+    },
+    {
+     "table": {
+      "label": "Trial",
+      "cols": [
+       "Population and comparison",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "STAR 3 {9}",
+        "cells": [
+         "Sensor-augmented pump vs injections in T1D",
+         "Greater A1c fall with the pump"
+        ]
+       },
+       {
+        "label": "Pickup meta-analysis {10}",
+        "cells": [
+         "Pump vs injections in T1D",
+         "Lower A1c with the pump"
+        ]
+       },
+       {
+        "label": "OpT2mise {11}",
+        "cells": [
+         "Pump vs injections in T2D",
+         "Lower A1c with a lower daily insulin dose"
+        ]
+       },
+       {
+        "label": "Tauschmann {8}",
+        "cells": [
+         "Closed loop vs sensor-augmented pump, 12 weeks, T1D",
+         "About 11 percentage points more time in range"
+        ]
+       },
+       {
+        "label": "iDCL {5}",
+        "cells": [
+         "Closed loop vs sensor-augmented pump, 6 months, T1D",
+         "About 11 percentage points more time in range"
+        ]
+       },
+       {
+        "label": "Breton {6}",
+        "cells": [
+         "Children 6 to 13 years with T1D",
+         "Higher time in range with closed loop"
+        ]
+       },
+       {
+        "label": "Wadwa {7}",
+        "cells": [
+         "Young children with T1D",
+         "Closed loop improved glycemia"
+        ]
+       },
+       {
+        "label": "Bekiari meta-analysis {15}",
+        "cells": [
+         "Artificial pancreas systems in outpatients",
+         "Improved time in range and less hypoglycemia"
+        ]
+       }
+      ],
+      "cite": [
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       15
+      ]
+     },
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "evidence": {
+      "title": "Selected recommendations",
+      "system": "GRADE",
+      "items": [
+       {
+        "rec": "Offer AID systems to adults and youth with type 1 diabetes when able to use them safely.",
+        "strength": "ADA Standards of Care",
+        "cite": [
+         1
+        ]
+       },
+       {
+        "rec": "Insulin pump therapy is an option in selected adults with type 2 diabetes on multiple injections.",
+        "strength": "ADA Standards of Care",
+        "cite": [
+         1,
+         11
+        ]
+       },
+       {
+        "rec": "Use CGM metrics, including time in range, to guide pump and AID adjustments.",
+        "strength": "International consensus",
+        "cite": [
+         4
+        ]
+       },
+       {
+        "rec": "Hospital policy should support continued pump use only in patients able to self-manage.",
+        "strength": "ADA Standards of Care",
+        "cite": [
+         2
+        ]
+       },
+       {
+        "rec": "Endocrine Society guideline on CSII and CGM in adults.",
+        "strength": "Guideline",
+        "cite": [
+         12
+        ]
+       }
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    },
+    {
+     "h": "Controversies"
+    },
+    {
+     "ul": [
+      "**Access and cost:** supplies and devices are costly; equity gaps persist {3}",
+      "**Type 2 diabetes:** evidence is growing but less robust than for type 1 {11}",
+      "**Pump safety reporting:** device recalls and adverse events need better reporting {13}",
+      "**Do-it-yourself systems:** off-label open-source loops; counsel on risks and local rules",
+      "**Younger children:** closed loop is promising but dosing details need team support {7, 14}"
+     ],
+     "lv": [
+      "cons"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 34-year-old pump user phones with glucose 380 mg/dL for 4 hours despite two pump boluses, nausea and a positive ketone test. What is the best advice?",
+      "options": [
+       "Give another pump bolus and wait",
+       "Inject rapid-acting insulin by pen, change the set and seek care if vomiting or not improving",
+       "Stop all insulin and drink water",
+       "Switch to long-acting insulin only",
+       "Wait until morning"
+      ],
+      "a": 1,
+      "why": "Pump failure with ketones needs insulin by injection, a new set, and urgent care if symptoms persist. Pump boluses may not be delivered {12, 13}.",
+      "cite": [
+       12,
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Insulin used in a standard pump",
+        "U-100 rapid-acting analog"
+       ],
+       [
+        "Why DKA can develop within hours of pump failure",
+        "No long-acting insulin on board"
+       ],
+       [
+        "Meal bolus formula",
+        "Carbohydrate grams / ICR"
+       ],
+       [
+        "Correction bolus formula",
+        "(Glucose minus target) / correction factor"
+       ],
+       [
+        "Rule for ICR",
+        "500 / TDD"
+       ],
+       [
+        "Rule for correction factor (rapid-acting)",
+        "1800 / TDD"
+       ],
+       [
+        "Pump set change interval",
+        "Every 2 to 3 days, or per label"
+       ],
+       [
+        "Pump on MRI",
+        "Remove pump and CGM"
+       ],
+       [
+        "Hybrid closed loop does what?",
+        "Adjusts basal; user announces meals"
+       ],
+       [
+        "First step in pump failure with ketones",
+        "Inject rapid-acting insulin, change set"
+       ],
+       [
+        "CGM time-in-range goal (adults)",
+        "Above 70% in 70 to 180 mg/dL"
+       ],
+       [
+        "Time below 70 mg/dL target",
+        "Below 4%"
+       ],
+       [
+        "Transition off pump in hospital",
+        "Give basal insulin 1 to 2 h before stopping (per protocol)"
+       ]
+      ],
+      "cite": [
+       1,
+       2,
+       4,
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "Pumps use rapid-acting insulin only; no depot insulin {1, 12}.",
+      "Pump failure leads to DKA within hours {12, 13}.",
+      "Hybrid closed loop adjusts basal; user still boluses for meals {3}.",
+      "TIR above 70%, TBR below 4% (<70) and below 1% (<54) {4}.",
+      "Hospital: continue pump only if the patient can self-manage; otherwise convert {2}.",
+      "Give long-acting basal before stopping the pump {2}.",
+      "Remove pump and CGM for MRI per the manufacturer {2}."
+     ],
+     "lv": [
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A 42-year-old pump user is going to the operating room under general anesthesia. Which action is best before the pump is removed?",
+      "options": [
+       "Stop the pump and give no insulin",
+       "Give a long-acting basal insulin per local protocol before disconnecting",
+       "Increase the pump basal by 50%",
+       "Switch to oral agents",
+       "Continue the pump unattended in the OR"
+      ],
+      "a": 1,
+      "why": "Without a pump there is no basal insulin. Basal insulin is started before removal, per hospital protocol, to avoid ketoacidosis {2}.",
+      "cite": [
+       2
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 7. Diabetes technology: Standards of Care in Diabetes—2026. *Diabetes Care*. 2026.",
+   "doi": "10.2337/dc26-S007",
+   "title": "ADA Standards 2026: Diabetes technology",
+   "source": "Diabetes Care · 2026"
+  },
+  {
+   "text": "American Diabetes Association Professional Practice Committee. 16. Diabetes care in the hospital: Standards of Care in Diabetes—2026. *Diabetes Care*. 2026.",
+   "doi": "10.2337/dc26-S016",
+   "title": "ADA Standards 2026: Hospital care",
+   "source": "Diabetes Care · 2026"
+  },
+  {
+   "text": "Phillip M, Nimri R, Bergenstal RM, et al. Consensus recommendations for the use of automated insulin delivery technologies in clinical practice. *Endocr Rev*. 2023;44:254–280.",
+   "doi": "10.1210/endrev/bnac022",
+   "title": "Consensus on automated insulin delivery",
+   "source": "Endocr Rev · 2023"
+  },
+  {
+   "text": "Battelino T, Danne T, Bergenstal RM, et al. Clinical targets for continuous glucose monitoring data interpretation: recommendations from the International Consensus on Time in Range. *Diabetes Care*. 2019;42:1593–1603.",
+   "doi": "10.2337/dci19-0028",
+   "title": "International consensus on time in range",
+   "source": "Diabetes Care · 2019"
+  },
+  {
+   "text": "Brown SA, Kovatchev BP, Raghinaru D, et al. Six-month randomized, multicenter trial of closed-loop control in type 1 diabetes. *N Engl J Med*. 2019;381:1707–1717.",
+   "doi": "10.1056/NEJMoa1907863",
+   "title": "iDCL closed-loop trial",
+   "source": "NEJM · 2019"
+  },
+  {
+   "text": "Breton MD, Kanapka LG, Beck RW, et al. A randomized trial of closed-loop control in children with type 1 diabetes. *N Engl J Med*. 2020;383:836–845.",
+   "doi": "10.1056/NEJMoa2004736",
+   "title": "Closed loop in children",
+   "source": "NEJM · 2020"
+  },
+  {
+   "text": "Wadwa RP, Reed ZW, Buckingham BA, et al. Trial of hybrid closed-loop control in young children with type 1 diabetes. *N Engl J Med*. 2023;388:991–1001.",
+   "doi": "10.1056/NEJMoa2210834",
+   "title": "Hybrid closed loop in young children",
+   "source": "NEJM · 2023"
+  },
+  {
+   "text": "Tauschmann M, Thabit H, Bally L, et al. Closed-loop insulin delivery in suboptimally controlled type 1 diabetes: a multicentre, 12-week randomised trial. *Lancet*. 2018;392:1321–1329.",
+   "doi": "10.1016/S0140-6736(18)31947-0",
+   "title": "12-week closed-loop trial",
+   "source": "Lancet · 2018"
+  },
+  {
+   "text": "Bergenstal RM, Tamborlane WV, Ahmann A, et al. Effectiveness of sensor-augmented insulin-pump therapy in type 1 diabetes (STAR 3). *N Engl J Med*. 2010;363:311–320.",
+   "doi": "10.1056/NEJMoa1002853",
+   "title": "STAR 3",
+   "source": "NEJM · 2010"
+  },
+  {
+   "text": "Pickup J, Mattock M, Kerry S. Glycaemic control with continuous subcutaneous insulin infusion compared with intensive insulin injections in patients with type 1 diabetes: meta-analysis of randomised controlled trials. *BMJ*. 2002;324:705.",
+   "doi": "10.1136/bmj.324.7339.705",
+   "title": "CSII vs injections meta-analysis",
+   "source": "BMJ · 2002"
+  },
+  {
+   "text": "Reznik Y, Cohen O, Aronson R, et al. Insulin pump treatment compared with multiple daily injections for treatment of type 2 diabetes (OpT2mise). *Lancet*. 2014;384:1265–1272.",
+   "doi": "10.1016/S0140-6736(14)61037-0",
+   "title": "OpT2mise",
+   "source": "Lancet · 2014"
+  },
+  {
+   "text": "Peters AL, Ahmann AJ, Battelino T, et al. Diabetes technology: continuous subcutaneous insulin infusion therapy and continuous glucose monitoring in adults. *J Clin Endocrinol Metab*. 2016;101:3922–3937.",
+   "doi": "10.1210/jc.2016-2534",
+   "title": "Endocrine Society CSII and CGM guideline",
+   "source": "JCEM · 2016"
+  },
+  {
+   "text": "Heinemann L, Fleming GA, Petrie JR, et al. Insulin pump risks and benefits: a clinical appraisal of pump safety standards, adverse event reporting, and research needs. *Diabetes Care*. 2015;38:716–722.",
+   "doi": "10.2337/dc15-0168",
+   "title": "Insulin pump risks and benefits",
+   "source": "Diabetes Care · 2015"
+  },
+  {
+   "text": "Sherr JL, Schoelwer M, Dos Santos TJ, et al. ISPAD Clinical Practice Consensus Guidelines 2022: Diabetes technologies: insulin delivery. *Pediatr Diabetes*. 2022;23:1406–1431.",
+   "doi": "10.1111/pedi.13421",
+   "title": "ISPAD 2022 diabetes technologies",
+   "source": "Pediatr Diabetes · 2022"
+  },
+  {
+   "text": "Bekiari E, Kitsios K, Thabit H, et al. Artificial pancreas treatment for outpatients with type 1 diabetes: systematic review and meta-analysis. *BMJ*. 2018;361:k1310.",
+   "doi": "10.1136/bmj.k1310",
+   "title": "Artificial pancreas meta-analysis",
+   "source": "BMJ · 2018"
+  },
+  {
+   "text": "Garg SK, Weinzimer SA, Tamborlane WV, et al. Glucose outcomes with the in-home use of a hybrid closed-loop insulin delivery system in adolescents and adults with type 1 diabetes. *Diabetes Technol Ther*. 2017;19:155–163.",
+   "doi": "10.1089/dia.2016.0421",
+   "title": "Hybrid closed loop in-home use",
+   "source": "Diabetes Technol Ther · 2017"
+  }
+ ],
+ "glossary": {
+  "insulin-pump": [
+   "Insulin pump",
+   "Device that gives rapid-acting insulin continuously under the skin (CSII).",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "aid": [
+   "Automated insulin delivery",
+   "System linking an insulin pump, CGM and algorithm that adjusts basal insulin automatically.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "cgm": [
+   "Continuous glucose monitor",
+   "Sensor that measures interstitial glucose every few minutes.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "dka": [
+   "Diabetic ketoacidosis",
+   "Life-threatening insulin deficiency with hyperglycemia, ketosis and acidosis.",
+   "Endocrinology › Diabetes complications"
+  ],
+  "icr": [
+   "Insulin-to-carbohydrate ratio",
+   "Grams of carbohydrate covered by one unit of insulin.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "isf": [
+   "Correction factor",
+   "How far one unit of insulin lowers glucose (insulin sensitivity factor).",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "iob": [
+   "Insulin on board",
+   "Estimated insulin still active from recent boluses, used to prevent stacking.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "tir": [
+   "Time in range",
+   "Percent of CGM readings between 70 and 180 mg/dL.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "hybrid-closed-loop": [
+   "Hybrid closed loop",
+   "AID system where the algorithm adjusts basal and the user announces meals.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "temp-basal": [
+   "Temporary basal rate",
+   "Short-term change in the pump basal rate for exercise or illness.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "lipohypertrophy": [
+   "Lipohypertrophy",
+   "Fatty lumps from repeated insulin infusion or injection at the same site.",
+   "Endocrinology › Diabetes complications"
+  ],
+  "insulin-regimens": [
+   "Insulin regimens and dose titration",
+   "Companion Pharmacy page on basal-bolus and other regimens.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "insulin-types": [
+   "Insulin types and administration",
+   "Companion page on insulin products, onset and storage.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "concentrated-insulins": [
+   "Concentrated insulins",
+   "U-200, U-300 and U-500 insulins and their safety issues; see the dedicated page.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "pump-nursing": [
+   "Insulin pump and CGM nursing care",
+   "Nursing page on pump care and monitoring.",
+   "Nursing › Endocrine and metabolic nursing"
+  ],
+  "dm-preg": [
+   "Insulin management in pregnancy",
+   "Companion page on pregestational and gestational diabetes insulin therapy.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "dka-protocol": [
+   "DKA protocol",
+   "Companion page on IV insulin, potassium and fluid management in DKA.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ],
+  "glucagon": [
+   "Glucagon",
+   "Hormone given by injection or nasal route to treat severe hypoglycemia.",
+   "Pharmacy › Endocrine pharmacotherapy"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

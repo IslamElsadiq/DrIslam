@@ -1,0 +1,1489 @@
+{
+ "title": "Prescription processing and dispensing",
+ "aliases": [
+  "Rx processing",
+  "dispensing",
+  "prescription verification",
+  "DAW",
+  "days supply",
+  "DEA number check"
+ ],
+ "category": [
+  "Pharmacy",
+  "Pharmacy practice and management"
+ ],
+ "updated": "2026-12-09",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Prescription processing is the sequence that turns a prescriber's order into a safe, legal, correctly labelled medicine in the patient's hands: intake, validity check, clinical review, claim, fill, final check, counselling and records."
+    },
+    {
+     "p": "Law sets the base. US federal law defines what a controlled-substance prescription must contain and how it may be filled; states add rules for everything else. Rules vary by jurisdiction, so always check your board of pharmacy {10}."
+    },
+    {
+     "p": "Safety rests on layers: two patient identifiers, barcode scanning, a pharmacist's final check, and a protected space for clinical thinking. Prospective drug utilization review catches the clinical problems; alerts must be tuned to avoid fatigue {1, 2, 5}."
+    },
+    {
+     "p": "The pharmacist is responsible for the clinical and legal soundness of what is dispensed, including refusing a prescription that is not for a legitimate medical purpose."
+    },
+    {
+     "mindmap": {
+      "root": "Prescription processing",
+      "nodes": [
+       {
+        "t": "Process",
+        "s": "process",
+        "c": [
+         "Intake to dispense",
+         "Two patient identifiers"
+        ]
+       },
+       {
+        "t": "Valid prescription",
+        "s": "validity",
+        "c": [
+         "Required elements",
+         "DEA number check digit"
+        ]
+       },
+       {
+        "t": "Controlled substances",
+        "s": "controlled",
+        "c": [
+         "Schedule rules",
+         "Corresponding responsibility"
+        ]
+       },
+       {
+        "t": "Clinical review",
+        "s": "dur",
+        "c": [
+         "Prospective DUR",
+         "Alerts and overrides"
+        ]
+       },
+       {
+        "t": "Dispensing",
+        "s": "dispensing",
+        "c": [
+         "Quantity and days' supply",
+         "DAW and substitution"
+        ]
+       },
+       {
+        "t": "Claims",
+        "s": "claims",
+        "c": [
+         "Rejection codes",
+         "Prior authorization"
+        ]
+       },
+       {
+        "t": "Counselling",
+        "s": "counselling",
+        "c": [
+         "Offer to counsel",
+         "Label clarity"
+        ]
+       },
+       {
+        "t": "Errors",
+        "s": "errors",
+        "c": [
+         "Barcode scanning",
+         "Interruptions"
+        ]
+       },
+       {
+        "t": "Urgent cases",
+        "s": "acute",
+        "c": [
+         "Emergency supply",
+         "Error found after dispensing"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Prescription:** an order for a drug for a named patient from an authorised prescriber",
+      "**Dispensing:** preparing, labelling and delivering a drug to or for a patient",
+      "**Legitimate medical purpose:** treatment given in the usual course of professional practice {10}",
+      "**[[Corresponding responsibility|corresponding-responsibility]]:** the pharmacist shares responsibility with the prescriber for a controlled-substance prescription {10}",
+      "**Prospective DUR:** review before dispensing for problems such as interactions, duplication, dose and allergy",
+      "**[[Adjudication|adjudication]]:** the insurer's electronic response to a claim, accepted or rejected",
+      "**[[DAW|daw]]:** dispense as written; a code for brand or substitution status",
+      "**[[Days' supply|days-supply]]:** how many days the quantity lasts at the directed dose",
+      "**Refill:** a repeat fill authorised on the original prescription",
+      "**Transfer:** moving a prescription to another pharmacy for filling"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "A pharmacist does not just fill what is written. Every fill is a checked decision about the right patient, drug, dose, route, time and reason."
+     },
+     "lv": [
+      "s1",
+      "ck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "process",
+   "title": "The processing workflow",
+   "blocks": [
+    {
+     "flow": {
+      "title": "From prescription to patient",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Prescription received",
+        "items": [
+         "Confirm patient with 2 identifiers"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Valid and complete?",
+        "items": [
+         "Prescriber, date, drug, quantity",
+         "Signature or e-authentication"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Clarify or refuse",
+        "items": [
+         "Call prescriber",
+         "Never guess missing items"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Controlled substance?"
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "test",
+        "t": "Extra checks",
+        "items": [
+         "DEA number, PDMP",
+         "Red flags, quantity, refills"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Clinical review clear?",
+        "items": [
+         "Allergy, dose, interactions",
+         "Renal function, duplication"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Intervene",
+        "items": [
+         "Contact prescriber",
+         "Document the outcome"
+        ]
+       },
+       {
+        "id": "h",
+        "r": 5,
+        "c": 2,
+        "k": "tx",
+        "t": "Fill, scan and label",
+        "items": [
+         "Barcode match to NDC",
+         "Days' supply, DAW, label"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 6,
+        "c": 2,
+        "k": "test",
+        "t": "Pharmacist final check",
+        "items": [
+         "Right patient, drug, strength",
+         "Right directions and label"
+        ]
+       },
+       {
+        "id": "j",
+        "r": 7,
+        "c": 2,
+        "k": "dx",
+        "t": "Counsel and dispense",
+        "items": [
+         "Offer counselling",
+         "Record and retain"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ],
+       [
+        "g",
+        "h"
+       ],
+       [
+        "h",
+        "i"
+       ],
+       [
+        "i",
+        "j"
+       ]
+      ],
+      "cite": [
+       1,
+       11
+      ]
+     }
+    },
+    {
+     "h": "Steps in words"
+    },
+    {
+     "ul": [
+      "**Intake:** receive, confirm patient identity, check for allergies and profile",
+      "**Data entry:** transcribe drug, strength, directions, quantity, refills",
+      "**Validity check:** legal elements, authenticity, dates and prescriber authority",
+      "**Clinical review:** prospective DUR and clarifications",
+      "**Adjudication:** bill the plan; resolve rejections",
+      "**Fill:** count or measure, scan the product barcode",
+      "**Label and package:** correct label, auxiliary warnings, child-resistant closure",
+      "**Final verification:** pharmacist compares the product, label and original order",
+      "**Counselling and hand-off:** offer counselling; confirm the right patient",
+      "**Records:** keep prescription and dispensing records for the legal period"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Check the patient's name, date of birth and drug at pickup. Wrong-patient bags are a common and preventable error."
+     },
+     "lv": [
+      "intern",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "validity",
+   "title": "What makes a prescription valid",
+   "blocks": [
+    {
+     "h": "Core elements (check state law for more)"
+    },
+    {
+     "ul": [
+      "**Patient:** full name; many states also require address or date of birth",
+      "**Date:** date written or issued",
+      "**Drug:** name, strength and dosage form",
+      "**Quantity:** amount to dispense",
+      "**Directions:** dose, route, frequency, indication where required",
+      "**Refills:** number authorised",
+      "**Prescriber:** name, address, contact, credentials",
+      "**Authentication:** signature, or secure electronic signature",
+      "**Authority:** prescriber licensed and permitted to prescribe that drug"
+     ]
+    },
+    {
+     "h": "Controlled-substance prescriptions (US federal) {10}"
+    },
+    {
+     "ul": [
+      "Date of issue and patient full name and address",
+      "Prescriber full name, address and [[DEA registration number|dea-number]]",
+      "Drug name, strength, dosage form, quantity and directions",
+      "Number of refills, where allowed",
+      "Manual signature in ink, or an electronic signature that meets DEA rules",
+      "Pharmacy label for controlled drugs includes the federal transfer-prohibited caution"
+     ]
+    },
+    {
+     "h": "DEA number check-digit test"
+    },
+    {
+     "ul": [
+      "**Format:** two letters followed by seven digits",
+      "**First letter:** registrant type, such as A or B for many prescribers",
+      "**Second letter:** first letter of the prescriber's last name, or of the business name",
+      "**Check digit:** add digits 1, 3 and 5; add digits 2, 4 and 6 and double that sum; add the two results; the last digit of the total must equal digit 7",
+      "A pass shows only that the number is plausible; confirm authority through the registration lookup"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Calculation",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "AS1234563",
+        "cells": [
+         "(1+3+5) = 9; 2 × (2+4+6) = 24; total 33",
+         "Last digit 3 matches digit 7: passes"
+        ]
+       },
+       {
+        "label": "AP4281759 (Dr. Patel)",
+        "cells": [
+         "(4+8+7) = 19; 2 × (2+1+5) = 16; total 35",
+         "Last digit 5 does not match 9: fails"
+        ]
+       }
+      ],
+      "label": "Number"
+     }
+    },
+    {
+     "mcq": {
+      "q": "A prescription for oxycodone is written by Dr. Patel with DEA number AP4281759. Which action is most appropriate?",
+      "options": [
+       "Fill it because the format looks right",
+       "Recognise that the check digit fails and contact the prescriber or verify the registration before filling",
+       "Fill half and ask the patient to return",
+       "Change the DEA number to a valid one yourself",
+       "Fill it and report later"
+      ],
+      "a": 1,
+      "why": "Add digits 1, 3, 5: 4 + 8 + 7 = 19. Add digits 2, 4, 6: 2 + 1 + 5 = 8, doubled 16. Total 35, so the check digit should be 5, but the number ends in 9. The prescription is unverified; call the prescriber and verify before dispensing {10}.",
+      "cite": [
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "controlled",
+   "title": "Controlled-substance rules",
+   "blocks": [
+    {
+     "h": "Schedule-based federal rules {10}"
+    },
+    {
+     "table": {
+      "cols": [
+       "Fill rules"
+      ],
+      "rows": [
+       {
+        "label": "II",
+        "cells": [
+         "No refills; written, electronic or limited oral emergency; no federal expiry date (states often set one)"
+        ]
+       },
+       {
+        "label": "III and IV",
+        "cells": [
+         "Written, oral, faxed or electronic; up to 5 refills within 6 months of the date written"
+        ]
+       },
+       {
+        "label": "V",
+        "cells": [
+         "As authorised by the prescriber and state law; some are sold without prescription where state law allows"
+        ]
+       }
+      ],
+      "label": "Schedule",
+      "cite": [
+       10
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Emergency oral schedule II:** limited to the emergency amount; written or electronic follow-up due within 7 days",
+      "**Partial fills (schedule II):** allowed at the request of the patient or prescriber; the rest must be filled within 30 days of the date written",
+      "**Multiple schedule II prescriptions:** a prescriber may issue several, to cover up to 90 days, with do-not-fill-before dates",
+      "**Faxed schedule II:** only in limited cases such as hospice, long-term care and home infusion",
+      "**Transfers:** schedule III to V prescriptions can be transferred once; check current DEA rules for electronic transfers",
+      "**Ordering schedule II stock:** DEA Form 222 or the electronic equivalent",
+      "**Records:** keep at least 2 years under federal law; states may require longer",
+      "**Corrections:** per DEA policy a pharmacist may add missing items such as patient address or strength after contacting the prescriber and documenting; never change patient name, drug, date or signature",
+      "**Pseudoephedrine:** behind the counter; limits of 3.6 g per day and 9 g per 30 days, with ID and logbook"
+     ]
+    },
+    {
+     "h": "Red flags for a prescription that may not be legitimate {9, 10}"
+    },
+    {
+     "ul": [
+      "Early refills or repeated 'lost' prescriptions",
+      "Several prescribers or several pharmacies in a short period",
+      "High-dose opioid with a benzodiazepine and no clear indication",
+      "Cash payment, out-of-area prescribers, pressure to fill quickly",
+      "Altered, photocopied or unusual-looking prescriptions",
+      "PDMP shows overlapping fills"
+     ]
+    },
+    {
+     "ul": [
+      "Check the state PDMP; see [[prescription drug monitoring programs|pdmp]]",
+      "Talk to the prescriber and the patient",
+      "Decline and document if concerns remain",
+      "See [[controlled substance prescription requirements|cs-requirements]] for more detail"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Controlled-substance prescription: red-flag decision",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Controlled-drug prescription",
+        "items": [
+         "Check elements and DEA number"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Elements valid?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "warn",
+        "t": "Do not fill yet",
+        "items": [
+         "Call prescriber",
+         "Verify registration"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Red flags present?",
+        "items": [
+         "Early fill, overlap, high dose"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 3,
+        "c": 3,
+        "k": "test",
+        "t": "Check PDMP and call",
+        "items": [
+         "Review fills",
+         "Ask the prescriber"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "q",
+        "t": "Concerns resolved?"
+       },
+       {
+        "id": "h",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Fill within legal limits",
+        "items": [
+         "Counsel, document, retain"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 3,
+        "k": "stop",
+        "t": "Decline and document",
+        "items": [
+         "Consider reporting per local rules"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Yes"
+       ],
+       [
+        "d",
+        "h",
+        "No"
+       ],
+       [
+        "e",
+        "f"
+       ],
+       [
+        "f",
+        "h",
+        "Yes"
+       ],
+       [
+        "f",
+        "g",
+        "No"
+       ]
+      ],
+      "cite": [
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A patient presents a schedule IV alprazolam prescription written 7 months ago with 3 refills remaining and asks for a refill. What is the correct action?",
+      "options": [
+       "Fill it; refills remain",
+       "Do not fill; schedule III to V prescriptions expire 6 months after the date written; a new prescription is needed",
+       "Fill and write a new prescription yourself",
+       "Fill half the quantity",
+       "Transfer it to another pharmacy"
+      ],
+      "a": 1,
+      "why": "Under US federal rules, schedule III and IV prescriptions may be refilled up to 5 times within 6 months of the date written. After 6 months, the prescription cannot be refilled and a new prescription is required {10}.",
+      "cite": [
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "dur",
+   "title": "Clinical review and prospective DUR",
+   "blocks": [
+    {
+     "h": "What to check"
+    },
+    {
+     "ul": [
+      "**Patient factors:** age, weight, pregnancy, renal and hepatic function",
+      "**Allergy and intolerance:** match with profile; confirm reaction type",
+      "**Dose:** within range for age, weight and organ function",
+      "**Interactions:** drug, food, supplements",
+      "**Duplication:** same drug or class from another prescriber",
+      "**Indication:** is the drug appropriate; does a diagnosis appear missing",
+      "**Duration and quantity:** reasonable for the condition",
+      "**Adherence:** refill history and gaps"
+     ]
+    },
+    {
+     "h": "Alerts and clarification {4, 5}"
+    },
+    {
+     "ul": [
+      "Most computer alerts are overridden by prescribers; many are low value {4}",
+      "Retrospective DUR flags were often not followed by clinical events, which supports focusing on high-risk alerts {5}",
+      "Keep the high-severity alerts and tune the rest",
+      "Document each intervention: who you spoke to, what changed, date and time",
+      "Do not change the prescription unless law and policy allow it; call the prescriber"
+     ]
+    },
+    {
+     "ul": [
+      "See [[drug utilization review|dur]] and [[alert fatigue|alert-fatigue]]"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "First action"
+      ],
+      "rows": [
+       {
+        "label": "Dose too high for renal function",
+        "cells": [
+         "Call prescriber with eGFR and suggested dose"
+        ]
+       },
+       {
+        "label": "Duplicate therapy",
+        "cells": [
+         "Confirm with patient and prescriber; hold new fill if unsafe"
+        ]
+       },
+       {
+        "label": "Serious interaction",
+        "cells": [
+         "Call prescriber; suggest alternative or monitoring"
+        ]
+       },
+       {
+        "label": "Allergy match",
+        "cells": [
+         "Do not dispense; clarify reaction history"
+        ]
+       },
+       {
+        "label": "Illegible or ambiguous directions",
+        "cells": [
+         "Clarify before filling; never guess"
+        ]
+       }
+      ],
+      "label": "Problem"
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "Write the outcome of each clarification in the profile note. The next pharmacist will not repeat the call."
+     },
+     "lv": [
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dispensing",
+   "title": "Dispensing calculations, substitution and labelling",
+   "blocks": [
+    {
+     "h": "Quantity and days' supply"
+    },
+    {
+     "ul": [
+      "**Quantity** = amount per dose × doses per day × days",
+      "**Days' supply** = total quantity ÷ amount used per day",
+      "For liquids convert dose in mg to mL using the concentration",
+      "For insulin pens include priming units per the product label",
+      "Round to whole packages only where the plan and law allow"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Calculation",
+       "Result"
+      ],
+      "rows": [
+       {
+        "label": "Amoxicillin 500 mg capsule, 1 TID × 10 days",
+        "cells": [
+         "1 × 3 × 10",
+         "30 capsules"
+        ]
+       },
+       {
+        "label": "Amoxicillin 250 mg/5 mL, 500 mg BID × 10 days",
+        "cells": [
+         "500 ÷ 250 × 5 mL = 10 mL; 10 × 2 × 10",
+         "200 mL"
+        ]
+       },
+       {
+        "label": "Metoprolol 50 mg, 1 BID, quantity 90",
+        "cells": [
+         "90 ÷ 2",
+         "45 days"
+        ]
+       },
+       {
+        "label": "Albuterol HFA 200 actuations, 2 puffs QID",
+        "cells": [
+         "200 ÷ 8",
+         "25 days"
+        ]
+       },
+       {
+        "label": "Prednisone 10 mg: 4 tabs × 3 d, 3 × 3 d, 2 × 3 d, 1 × 3 d",
+        "cells": [
+         "(4+3+2+1) × 3",
+         "30 tablets for 12 days"
+        ]
+       }
+      ],
+      "label": "Example"
+     }
+    },
+    {
+     "h": "DAW codes (NCPDP)"
+    },
+    {
+     "table": {
+      "cols": [
+       "Meaning"
+      ],
+      "rows": [
+       {
+        "label": "0",
+        "cells": [
+         "No product selection indicated"
+        ]
+       },
+       {
+        "label": "1",
+        "cells": [
+         "Substitution not allowed by the prescriber"
+        ]
+       },
+       {
+        "label": "2",
+        "cells": [
+         "Substitution allowed; patient requested the brand"
+        ]
+       },
+       {
+        "label": "3",
+        "cells": [
+         "Substitution allowed; pharmacist selected the product"
+        ]
+       },
+       {
+        "label": "7",
+        "cells": [
+         "Brand mandated by law"
+        ]
+       }
+      ],
+      "label": "DAW"
+     }
+    },
+    {
+     "ul": [
+      "Generic substitution uses therapeutic equivalence ratings; see [[Orange Book and therapeutic equivalence|orange-book]]",
+      "State law and the prescriber's instruction decide whether substitution is allowed",
+      "Narrow therapeutic index drugs: follow state rules and clinical judgment"
+     ]
+    },
+    {
+     "h": "Labels and packaging"
+    },
+    {
+     "ul": [
+      "Label shows patient name, drug and strength, directions, prescriber, pharmacy, date, Rx number, quantity, refills and expiry per state law",
+      "Use plain directions with a clear purpose; standardised instructions improved comprehension {7}",
+      "Low-literacy patients often misunderstand warning labels; use pictograms and [[teach-back|teach-back]] {6}",
+      "Child-resistant closures are required for most oral prescriptions; see [[Poison Prevention Packaging Act|ppp-act]]",
+      "Use tall-man lettering and shelf separation for look-alike names",
+      "Privacy of protected health information: see [[HIPAA and privacy in pharmacy|hipaa]]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "claims",
+   "title": "Claims and rejections",
+   "blocks": [
+    {
+     "ul": [
+      "Claims are sent electronically to the plan or pharmacy benefit manager",
+      "The response is accepted, partially accepted or rejected",
+      "Rejections often have a reason code and a message",
+      "Do not substitute a different drug just to get a claim paid"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Meaning",
+       "Usual action"
+      ],
+      "rows": [
+       {
+        "label": "70",
+        "cells": [
+         "Product or service not covered",
+         "Suggest covered alternative; call prescriber"
+        ]
+       },
+       {
+        "label": "75",
+        "cells": [
+         "Prior authorization required",
+         "Start PA with prescriber; offer short supply if policy allows"
+        ]
+       },
+       {
+        "label": "76",
+        "cells": [
+         "Plan limitations exceeded",
+         "Check quantity limits; adjust days' supply or request exception"
+        ]
+       },
+       {
+        "label": "79",
+        "cells": [
+         "Refill too soon",
+         "Check if early fill is valid (dose change, lost); wait or override with reason"
+        ]
+       },
+       {
+        "label": "88",
+        "cells": [
+         "DUR reject",
+         "Resolve the clinical issue; use correct DUR codes"
+        ]
+       }
+      ],
+      "label": "Code"
+     }
+    },
+    {
+     "ul": [
+      "Refill-too-soon rules are plan-specific; many plans allow a refill after about 75 to 80% of the days' supply",
+      "Use professional service and result codes only when the service was really done",
+      "Document the call or PA request"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "counselling",
+   "title": "Counselling and patient communication",
+   "blocks": [
+    {
+     "ul": [
+      "**Federal Medicaid rule ([[OBRA 1990|obra-90]]):** prospective DUR and an offer to counsel; most states apply it to all patients",
+      "Counsel on new prescriptions and when directions change; offer on refills per state law",
+      "Use open questions and teach-back; see [[patient counselling techniques|counselling]]",
+      "Cover: name and purpose, how and when to take, expected effects, key adverse effects, what to avoid",
+      "Cover: storage, missed dose, refill plan, when to call",
+      "Ask about allergies, other drugs and supplements",
+      "Document that counselling was offered, accepted or refused",
+      "Adherence interventions are complex; education alone gives modest benefit {8}",
+      "Pharmacists have an expanding role in patient care and responsibility for outcomes {12}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Counsel with questions: 'What did your doctor tell you this medicine is for?' Then fill the gaps."
+     }
+    }
+   ]
+  },
+  {
+   "id": "errors",
+   "title": "Safety, errors and evidence",
+   "blocks": [
+    {
+     "h": "Common dispensing errors {2, 3}"
+    },
+    {
+     "ul": [
+      "Wrong drug (look-alike or sound-alike names)",
+      "Wrong strength",
+      "Wrong directions or label",
+      "Wrong patient",
+      "Wrong quantity or days' supply",
+      "Wrong dosage form"
+     ]
+    },
+    {
+     "h": "Safeguards"
+    },
+    {
+     "ul": [
+      "Two patient identifiers at intake and pickup",
+      "Barcode scanning of the product against the order; this reduced dispensing errors {1}",
+      "Pharmacist final check by a person not doing the fill",
+      "Protected time for clinical review; limit interruptions",
+      "Independent double-check for high-alert drugs; see [[medication errors types and causes|med-errors]]",
+      "Clear storage: separate look-alike products, label shelves, tall-man lettering",
+      "Hospital settings follow ASHP guidance on preventing medication errors {11}"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Main finding"
+      ],
+      "rows": [
+       {
+        "label": "Poon 2006",
+        "cells": [
+         "Barcode technology in the pharmacy reduced dispensing errors and potential adverse drug events {1}"
+        ]
+       },
+       {
+        "label": "Flynn 2003",
+        "cells": [
+         "A national observational study measured the dispensing error rate in 50 pharmacies and found errors were common enough to need system fixes {2}"
+        ]
+       },
+       {
+        "label": "Aldhwaihi 2016",
+        "cells": [
+         "Systematic review of hospital dispensing errors: wrong drug, strength and label are frequent {3}"
+        ]
+       },
+       {
+        "label": "Weingart 2003",
+        "cells": [
+         "Computerised alerts were commonly overridden {4}"
+        ]
+       },
+       {
+        "label": "Wolf 2006, 2011",
+        "cells": [
+         "Low literacy impairs label comprehension; patient-centred labels improve it {6, 7}"
+        ]
+       }
+      ],
+      "label": "Study",
+      "cite": [
+       1,
+       2,
+       3,
+       4,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "h": "Controversies {5, 9}"
+    },
+    {
+     "ul": [
+      "How strict corresponding-responsibility checks should be without blocking legitimate pain care",
+      "Alert design: how many alerts are too many",
+      "Pharmacist workload and error risk in busy community settings",
+      "Use of the CDC opioid guideline to refuse fills instead of guiding prescribers {9}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Board questions often combine a DEA number, a refill rule or an expiry rule with a calculation. Learn the check digit, the 6-month and 5-refill rule, and the 7-day emergency rule."
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acute",
+   "title": "Urgent situations and error response",
+   "blocks": [
+    {
+     "h": "When urgent"
+    },
+    {
+     "ul": [
+      "**Emergency refill without authorisation:** many states let the pharmacist give a limited supply; limits differ by state",
+      "**Emergency oral schedule II:** only for immediate need, limited quantity, written follow-up within 7 days",
+      "**Disaster or shortage:** follow the state board and DEA announcements",
+      "**Unclear urgent order at 3 am:** call the prescriber; do not guess",
+      "**Wrong drug found after dispensing:** contact the patient at once"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Dispensing error found after the patient left",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Error discovered",
+        "items": [
+         "Wrong drug, strength or directions"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "warn",
+        "t": "Contact the patient now",
+        "items": [
+         "Stop use",
+         "Arrange return and replacement"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Any harm or exposure?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Urgent assessment",
+        "items": [
+         "Notify prescriber",
+         "Poison center or emergency care"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "tx",
+        "t": "Document and disclose",
+        "items": [
+         "Complete incident report",
+         "Report per local policy"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 5,
+        "c": 2,
+        "k": "test",
+        "t": "Find the cause",
+        "items": [
+         "Review workflow",
+         "Fix the system"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "Yes"
+       ],
+       [
+        "c",
+        "e",
+        "No"
+       ],
+       [
+        "d",
+        "e"
+       ],
+       [
+        "e",
+        "f"
+       ]
+      ],
+      "cite": [
+       11
+      ]
+     }
+    },
+    {
+     "ul": [
+      "Disclose honestly to the patient and prescriber",
+      "Record all steps, times and outcomes",
+      "Report internally; consider an external error-reporting program",
+      "Use root-cause analysis; see [[medication errors types and causes|med-errors]]"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "If a wrong drug has already gone home, call before you do paperwork. Delay raises harm."
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "Which statement about a pharmacist's responsibility for a controlled-substance prescription is correct?",
+      "options": [
+       "Only the prescriber is responsible for legitimacy",
+       "The pharmacist shares corresponding responsibility and must refuse a prescription that is not for a legitimate medical purpose",
+       "The pharmacist is responsible only for counting tablets",
+       "Responsibility ends once the claim is paid",
+       "Pharmacists may fill any prescription with a valid DEA number"
+      ],
+      "a": 1,
+      "why": "Under US federal rules, the prescriber is primarily responsible for issuing it for a legitimate medical purpose, but the pharmacist who fills it shares corresponding responsibility. A prescription not issued for a legitimate purpose is not valid {10}.",
+      "cite": [
+       10
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A prescriber writes prednisone 10 mg tablets: 4 tablets daily for 3 days, then 3 daily for 3 days, then 2 daily for 3 days, then 1 daily for 3 days. What quantity and days' supply should be entered?",
+      "options": [
+       "12 tablets, 12 days",
+       "24 tablets, 12 days",
+       "30 tablets, 12 days",
+       "40 tablets, 12 days",
+       "30 tablets, 10 days"
+      ],
+      "a": 2,
+      "why": "Tablets per step: 4 × 3 = 12, 3 × 3 = 9, 2 × 3 = 6 and 1 × 3 = 3. Total 30 tablets. Days: 4 steps × 3 days = 12 (arithmetic from the prescription as written).",
+      "cite": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Elements of a controlled prescription (federal)",
+        "Date, patient name and address, prescriber name, address and DEA number, drug, strength, form, quantity, directions, refills, signature {10}"
+       ],
+       [
+        "Schedule II refills",
+        "None; no federal expiry; limited oral emergency {10}"
+       ],
+       [
+        "Schedule III and IV refills",
+        "Up to 5 within 6 months {10}"
+       ],
+       [
+        "Emergency oral C-II follow-up",
+        "Written or electronic prescription within 7 days {10}"
+       ],
+       [
+        "DEA number check",
+        "(d1+d3+d5) + 2 × (d2+d4+d6); last digit equals d7 {10}"
+       ],
+       [
+        "C-II partial fill (patient or prescriber request)",
+        "Remainder within 30 days of date written {10}"
+       ],
+       [
+        "Corresponding responsibility",
+        "Pharmacist and prescriber share it {10}"
+       ],
+       [
+        "Federal Medicaid counselling rule",
+        "Prospective DUR and offer to counsel (OBRA 1990)"
+       ],
+       [
+        "DAW 1",
+        "Prescriber does not allow substitution"
+       ],
+       [
+        "Reject 75",
+        "Prior authorization required"
+       ],
+       [
+        "Reject 79",
+        "Refill too soon"
+       ],
+       [
+        "Quantity formula",
+        "Dose × frequency × days"
+       ],
+       [
+        "Barcode scanning",
+        "Reduces dispensing errors {1}"
+       ],
+       [
+        "Pseudoephedrine limits",
+        "3.6 g per day, 9 g per 30 days"
+       ]
+      ],
+      "cite": [
+       1,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "The federal law defines controlled-substance elements; states define most others",
+      "Schedule II: no refills; schedule III and IV: 5 refills in 6 months",
+      "Pharmacist's corresponding responsibility is the core of controlled-drug legality",
+      "DEA number: second letter matches the prescriber's last name; check digit rule",
+      "Child-resistant packaging is the default for oral prescriptions",
+      "Offer to counsel for Medicaid patients under OBRA 1990",
+      "Barcode checks and independent verification reduce dispensing errors",
+      "Never guess ambiguous orders; clarify and document",
+      "UK differences: controlled-drug prescriptions for schedules 2, 3 and 4 are valid for 28 days; Saudi: SFDA and the Ministry of Health rules apply, so check current local rules"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "mnemonic",
+      "text": "DEA check: 'odd sum plus double the even sum ends in the seventh digit'."
+     }
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Poon EG, Cina JL, Churchill W, et al. Medication dispensing errors and potential adverse drug events before and after implementing bar code technology in the pharmacy. *Ann Intern Med*. 2006;145(6):426–434.",
+   "doi": "10.7326/0003-4819-145-6-200609190-00006",
+   "title": "Barcode technology in the pharmacy",
+   "source": "Ann Intern Med · 2006"
+  },
+  {
+   "text": "Flynn EA, Barker KN, Carnahan BJ. National observational study of prescription dispensing accuracy and safety in 50 pharmacies. *J Am Pharm Assoc*. 2003;43(2):191–200.",
+   "doi": "10.1331/108658003321480731",
+   "title": "Dispensing accuracy in 50 pharmacies",
+   "source": "J Am Pharm Assoc · 2003"
+  },
+  {
+   "text": "Aldhwaihi K, Schifano F, Pezzolesi C, Umaru N. A systematic review of the nature of dispensing errors in hospital pharmacies. *Integr Pharm Res Pract*. 2016;5:1–10.",
+   "doi": "10.2147/iprp.s95733",
+   "title": "Dispensing errors in hospital pharmacies",
+   "source": "Integr Pharm Res Pract · 2016"
+  },
+  {
+   "text": "Weingart SN, Toth M, Sands DZ, Aronson MD, Davis RB, Phillips RS. Physicians' decisions to override computerized drug alerts in primary care. *Arch Intern Med*. 2003;163(21):2625–2631.",
+   "doi": "10.1001/archinte.163.21.2625",
+   "title": "Overriding drug alerts",
+   "source": "Arch Intern Med · 2003"
+  },
+  {
+   "text": "Hennessy S, Bilker WB, Zhou L, et al. Retrospective drug utilization review, prescribing errors, and clinical outcomes. *JAMA*. 2003;290(11):1494–1499.",
+   "doi": "10.1001/jama.290.11.1494",
+   "title": "Retrospective DUR",
+   "source": "JAMA · 2003"
+  },
+  {
+   "text": "Wolf MS, Davis TC, Tilson HH, Bass PF 3rd, Parker RM. Misunderstanding of prescription drug warning labels among patients with low literacy. *Am J Health Syst Pharm*. 2006;63(11):1048–1055.",
+   "doi": "10.2146/ajhp050469",
+   "title": "Warning labels and low literacy",
+   "source": "Am J Health Syst Pharm · 2006"
+  },
+  {
+   "text": "Wolf MS, Davis TC, Curtis LM, et al. Effect of standardized, patient-centered label instructions to improve comprehension of prescription drug use. *Med Care*. 2011;49(1):96–100.",
+   "doi": "10.1097/mlr.0b013e3181f38174",
+   "title": "Patient-centered label instructions",
+   "source": "Med Care · 2011"
+  },
+  {
+   "text": "Kripalani S, Yao X, Haynes RB. Interventions to enhance medication adherence in chronic medical conditions: a systematic review. *Arch Intern Med*. 2007;167(6):540–550.",
+   "doi": "10.1001/archinte.167.6.540",
+   "title": "Adherence interventions",
+   "source": "Arch Intern Med · 2007"
+  },
+  {
+   "text": "Dowell D, Ragan KR, Jones CM, Baldwin GT, Chou R. CDC clinical practice guideline for prescribing opioids for pain: United States, 2022. *MMWR Recomm Rep*. 2022;71(3):1–95.",
+   "doi": "10.15585/mmwr.rr7103a1",
+   "title": "CDC opioid guideline 2022",
+   "source": "MMWR · 2022"
+  },
+  {
+   "text": "Gabay M. Federal Controlled Substances Act: controlled substances prescriptions. *Hosp Pharm*. 2013;48(8):644–645.",
+   "doi": "10.1310/hpj4808-644",
+   "title": "Controlled substances prescriptions",
+   "source": "Hosp Pharm · 2013"
+  },
+  {
+   "text": "Billstein-Leber M, Carrillo CJD, Cassano AT, Moline K, Robertson JJ. ASHP guidelines on preventing medication errors in hospitals. *Am J Health Syst Pharm*. 2018;75(19):1493–1517.",
+   "doi": "10.2146/ajhp170811",
+   "title": "ASHP medication error guidelines",
+   "source": "Am J Health Syst Pharm · 2018"
+  },
+  {
+   "text": "Hepler CD, Strand LM. Opportunities and responsibilities in pharmaceutical care. *Am J Hosp Pharm*. 1990;47(3):533–543.",
+   "doi": "10.1093/ajhp/47.3.533",
+   "title": "Pharmaceutical care",
+   "source": "Am J Hosp Pharm · 1990"
+  }
+ ],
+ "glossary": {
+  "pdmp": [
+   "Prescription drug monitoring program",
+   "State database of controlled-substance dispensing used before filling.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "cs-requirements": [
+   "Controlled substance prescription requirements",
+   "Companion page on controlled-drug prescribing rules.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "dur": [
+   "Drug utilization review",
+   "Structured review of drug use before or after dispensing.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "alert-fatigue": [
+   "Alert fatigue",
+   "Ignoring or overriding warnings when too many are low value.",
+   "Pharmacy › Medication safety"
+  ],
+  "orange-book": [
+   "Orange Book and therapeutic equivalence",
+   "FDA list of approved drugs with therapeutic equivalence codes.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "ppp-act": [
+   "Poison Prevention Packaging Act",
+   "Federal law requiring child-resistant packaging for most oral prescriptions.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "hipaa": [
+   "HIPAA and privacy in pharmacy",
+   "Companion page on protecting health information.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "counselling": [
+   "Patient counselling techniques",
+   "Companion page on counselling methods and teach-back.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "med-errors": [
+   "Medication errors: types and causes",
+   "Companion page on error categories and root causes.",
+   "Pharmacy › Medication safety"
+  ],
+  "daw": [
+   "Dispense as written (DAW)",
+   "Code showing prescriber or patient choice on substitution.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "adjudication": [
+   "Claim adjudication",
+   "Insurer's electronic response to a pharmacy claim.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "corresponding-responsibility": [
+   "Corresponding responsibility",
+   "Pharmacist's shared duty to fill only prescriptions for legitimate medical purposes.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "obra-90": [
+   "OBRA 1990",
+   "US law requiring prospective DUR and an offer to counsel for Medicaid patients.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "dea-number": [
+   "DEA registration number",
+   "Two letters and seven digits identifying a registrant, with a check digit.",
+   "Pharmacy › Pharmacy law and ethics"
+  ],
+  "days-supply": [
+   "Days' supply",
+   "How long a dispensed quantity lasts at the directed dose.",
+   "Pharmacy › Pharmacy practice and management"
+  ],
+  "teach-back": [
+   "Teach-back",
+   "Asking patients to explain instructions in their own words.",
+   "Pharmacy › Pharmacy practice and management"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-09",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ]
+}

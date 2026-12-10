@@ -1,0 +1,1235 @@
+{
+ "title": "Composite endpoints and competing risks",
+ "category": [
+  "Pharmacy",
+  "Biostatistics and pharmacoeconomics"
+ ],
+ "updated": "2026-12-10",
+ "sections": [
+  {
+   "id": "summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "A **composite endpoint** counts a patient as an event if any one of several outcomes happens, such as death, myocardial infarction or stroke. It gives more events and so a smaller, cheaper trial. {5, 3}"
+    },
+    {
+     "p": "The price is interpretation. The result can be driven by the least important component, and the parts may not move together. {4, 14}"
+    },
+    {
+     "p": "A **competing risk** is an event that prevents the event of interest from ever happening, most often death. Treating it as ordinary censoring makes Kaplan-Meier curves overstate the risk. {1, 11}"
+    },
+    {
+     "p": "The pharmacist reads the component table, asks which events drive the total, and prefers cumulative incidence and absolute risk. The statistics of the hazard ratio itself are on the pages linked from [[relative risk, odds ratio and hazard ratio]] and [[NNT, NNH, ARR and RRR]]."
+    },
+    {
+     "mindmap": {
+      "root": "Composite endpoints and competing risks",
+      "nodes": [
+       {
+        "t": "Definitions",
+        "s": "definitions",
+        "c": [
+         "Composite endpoint",
+         "Competing risk"
+        ]
+       },
+       {
+        "t": "Why use composites",
+        "s": "composites",
+        "c": [
+         "More events",
+         "Smaller trials"
+        ]
+       },
+       {
+        "t": "Pitfalls",
+        "s": "pitfalls",
+        "c": [
+         "Soft events drive result",
+         "Mixed effects"
+        ]
+       },
+       {
+        "t": "Competing risks",
+        "s": "competing",
+        "c": [
+         "Death precludes the event",
+         "1-KM overestimates"
+        ]
+       },
+       {
+        "t": "Methods",
+        "s": "methods",
+        "c": [
+         "Cumulative incidence",
+         "Cause-specific vs Fine-Gray"
+        ]
+       },
+       {
+        "t": "Win ratio",
+        "s": "winratio",
+        "c": [
+         "Hierarchy of outcomes",
+         "Wins over losses"
+        ]
+       },
+       {
+        "t": "Appraisal",
+        "s": "appraisal",
+        "c": [
+         "Flowcharts",
+         "Reporting checklist"
+        ]
+       },
+       {
+        "t": "Review",
+        "s": "rapid",
+        "c": [
+         "Rapid review",
+         "Exam points"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "title": "Definitions",
+   "blocks": [
+    {
+     "ul": [
+      "**Composite endpoint:** one outcome built from two or more events {4}",
+      [
+       "Patient counts once, at the first component event",
+       "Example: death, MI or stroke (a three-component composite)",
+       "Also called a combined or multicomponent endpoint"
+      ],
+      "**Component:** a single event inside the composite",
+      "**Competing event:** an event that makes the event of interest impossible or changes its chance {1}",
+      [
+       "Death before the fracture, stroke or transplant of interest",
+       "Not the same as a loss to follow-up"
+      ],
+      "**Censoring:** follow-up ends without the event being seen",
+      [
+       "Independent censoring: the censored patient has the same future risk as those still followed",
+       "Death is not independent censoring for a non-fatal event"
+      ],
+      "**Cumulative incidence function (CIF):** probability of the event by time t, with competing events counted as such {16}",
+      "**Cause-specific hazard:** rate of the event among patients still free of every event {8}",
+      "**Subdistribution hazard:** rate among those still event-free plus those who already had a competing event {2}",
+      "**Win ratio:** compares patients in pairs on a ranked list of outcomes {7}",
+      "**Hard vs soft component:** death or stroke (hard) versus hospitalisation or revascularisation (soft, more subjective)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "composites",
+   "title": "Why composites are used",
+   "blocks": [
+    {
+     "h": "Reasons"
+    },
+    {
+     "ul": [
+      "**More events** → more statistical power for the same sample size {5}",
+      "**Shorter trials** when single events are rare",
+      "**One primary test** limits multiplicity",
+      "**Captures net clinical benefit** when a drug can shift one event into another",
+      [
+       "Example: an antithrombotic that lowers stroke but raises bleeding"
+      ]
+     ]
+    },
+    {
+     "h": "Conditions for a good composite {4, 13}"
+    },
+    {
+     "table": {
+      "title": "Features of a trustworthy composite",
+      "cols": [
+       "Reassuring answer"
+      ],
+      "rows": [
+       {
+        "label": "Are components of similar importance to patients?",
+        "cells": [
+         "Yes; death and stroke, not death and a lab value"
+        ]
+       },
+       {
+        "label": "Do components occur at similar frequency?",
+        "cells": [
+         "Yes; no single component supplies most events"
+        ]
+       },
+       {
+        "label": "Is the biology shared?",
+        "cells": [
+         "Same mechanism plausibly affects all parts"
+        ]
+       },
+       {
+        "label": "Are the components reported separately?",
+        "cells": [
+         "Yes, with counts and effect estimates per component"
+        ]
+       },
+       {
+        "label": "Is the direction of effect the same?",
+        "cells": [
+         "Yes, no part moves the opposite way"
+        ]
+       }
+      ],
+      "label": "Question",
+      "cite": [
+       4,
+       13
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Typical pharmacy example:** the major adverse cardiovascular event (MACE) composite in cardiovascular outcome trials of glucose-lowering drugs",
+      [
+       "Usually 3-point (CV death, MI, stroke) or 4-point (adds unstable angina or hospitalisation)",
+       "Always read which version was used before comparing two drugs"
+      ]
+     ],
+     "lv": [
+      "ck",
+      "res"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pitfalls",
+   "title": "Pitfalls and interpretation",
+   "blocks": [
+    {
+     "h": "Common problems {3, 14}"
+    },
+    {
+     "ul": [
+      "**Soft events drive the result**",
+      [
+       "Components that matter less (for example revascularisation) are often the most frequent and show the largest effect",
+       "Overall result is then read as if mortality fell"
+      ],
+      "**Components of unequal importance** are counted equally",
+      [
+       "A hospitalisation weighs the same as a death in a simple composite"
+      ],
+      "**Opposite directions** in the components",
+      [
+       "A neutral composite can hide benefit on one part and harm on another"
+      ],
+      "**Changing definitions** between trials",
+      [
+       "Same label, different events, so results are not comparable"
+      ],
+      "**Components reported poorly**",
+      [
+       "Authors give the composite only; the components must be asked for"
+      ],
+      "**Death is not an event** if it is not included",
+      [
+       "Then deaths act as competing events and bias the non-fatal outcomes"
+      ]
+     ]
+    },
+    {
+     "table": {
+      "title": "Reading a component table",
+      "cols": [
+       "Why"
+      ],
+      "rows": [
+       {
+        "label": "Event counts per component",
+        "cells": [
+         "Shows which parts drive the total"
+        ]
+       },
+       {
+        "label": "Hazard ratio and confidence interval per component",
+        "cells": [
+         "Checks that direction is consistent"
+        ]
+       },
+       {
+        "label": "All-cause death shown separately",
+        "cells": [
+         "Hard outcome; also the commonest competing event"
+        ]
+       },
+       {
+        "label": "Absolute risk difference and NNT",
+        "cells": [
+         "Puts the effect in patient terms; see [[NNT, NNH, ARR and RRR]]"
+        ]
+       }
+      ],
+      "label": "Look at",
+      "cite": [
+       4
+      ]
+     }
+    },
+    {
+     "flow": {
+      "title": "Appraising a composite endpoint",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Trial reports a composite",
+        "items": [
+         "Primary endpoint = A or B or C"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "test",
+        "t": "List components and counts",
+        "items": [
+         "Which events drive the total?"
+        ]
+       },
+       {
+        "id": "c",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Similar importance to patients?"
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 3,
+        "k": "warn",
+        "t": "Soft component dominates",
+        "items": [
+         "Weigh hard outcomes alone",
+         "Do not claim mortality benefit"
+        ]
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 2,
+        "k": "q",
+        "t": "Effects consistent across parts?"
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "warn",
+        "t": "Heterogeneous",
+        "items": [
+         "Do not generalise to each part",
+         "Check death separately"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "q",
+        "t": "Death in the composite?"
+       },
+       {
+        "id": "h",
+        "r": 6,
+        "c": 2,
+        "k": "dx",
+        "t": "Apply to practice",
+        "items": [
+         "Use absolute risk and NNT",
+         "Components reported in full"
+        ]
+       },
+       {
+        "id": "i",
+        "r": 5,
+        "c": 3,
+        "k": "test",
+        "t": "Check competing-risk handling",
+        "items": [
+         "Cumulative incidence, not 1-KM"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "d",
+        "No"
+       ],
+       [
+        "c",
+        "e",
+        "Yes"
+       ],
+       [
+        "e",
+        "f",
+        "No"
+       ],
+       [
+        "e",
+        "g",
+        "Yes"
+       ],
+       [
+        "g",
+        "h",
+        "Yes"
+       ],
+       [
+        "g",
+        "i",
+        "No"
+       ],
+       [
+        "i",
+        "h"
+       ]
+      ],
+      "cite": [
+       4,
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "pearl": {
+      "kind": "clinical",
+      "text": "A drug that lowers a composite by 20% has not shown a 20% drop in each part. Ask for the component with the most events and the death count before you quote the result. {4}"
+     },
+     "lv": [
+      "res",
+      "intern"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A cardiovascular outcome trial reports a 15% lower hazard of its primary composite (CV death, MI, stroke, urgent revascularisation). Revascularisation accounts for most events and CV death is unchanged. What is the best conclusion?",
+      "options": [
+       "The drug reduces cardiovascular mortality",
+       "The composite benefit is driven by revascularisation; no benefit on death is shown",
+       "The trial is invalid because it used a composite",
+       "The result applies equally to each component",
+       "Hazard ratios cannot be used with composites"
+      ],
+      "a": 1,
+      "why": "A composite can be driven by its most frequent, least severe component. Death must be read separately. A composite is not invalid, but its effect cannot be transferred to each part. {4, 3}",
+      "cite": [
+       4,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "competing",
+   "title": "Competing risks",
+   "blocks": [
+    {
+     "h": "The problem {1}"
+    },
+    {
+     "ul": [
+      "**Event of interest** can only occur if the patient is alive and still at risk",
+      [
+       "Fracture, stroke, dementia, transplant, relapse"
+      ],
+      "**Competing event** removes the patient from risk",
+      [
+       "Death from another cause is the usual one"
+      ],
+      "**1 - Kaplan-Meier** treats competing deaths as censored",
+      "It assumes those patients would still have the same event rate later",
+      [
+       "Result: the cumulative incidence is overestimated",
+       "The bias grows with a high rate of competing deaths, as in older or cancer populations {11}"
+      ]
+     ]
+    },
+    {
+     "h": "Illustration (extreme case, invented numbers)"
+    },
+    {
+     "table": {
+      "title": "Why 1-KM overestimates",
+      "cols": [
+       "Value"
+      ],
+      "rows": [
+       {
+        "label": "Patients, no one lost to follow-up",
+        "cells": [
+         "100"
+        ]
+       },
+       {
+        "label": "Fracture",
+        "cells": [
+         "20"
+        ]
+       },
+       {
+        "label": "Death before any fracture",
+        "cells": [
+         "40"
+        ]
+       },
+       {
+        "label": "Alive and fracture-free at end",
+        "cells": [
+         "40"
+        ]
+       },
+       {
+        "label": "True cumulative incidence of fracture (CIF)",
+        "cells": [
+         "20 / 100 = 20%"
+        ]
+       },
+       {
+        "label": "1 - KM if all 40 deaths come first and are censored",
+        "cells": [
+         "20 / 60 = 33%"
+        ]
+       }
+      ],
+      "label": "Quantity"
+     }
+    },
+    {
+     "p": "The 33% assumes every death happened before the first fracture, which is the largest possible bias. Real data fall between 20% and 33%. The numbers are made up to show the direction of bias."
+    },
+    {
+     "h": "When competing risks matter"
+    },
+    {
+     "ul": [
+      "Older adults, advanced cancer, dialysis, heart failure",
+      "Long follow-up",
+      "Non-fatal outcomes such as fracture, dementia, readmission",
+      "Death is not already a component of the endpoint {12}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "student",
+      "text": "Censoring says 'we lost sight of this person, assume they were like the others'. Death is not like the others, so it should not be censored for a non-fatal event. {1}"
+     },
+     "lv": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "Methods and what to report",
+   "blocks": [
+    {
+     "h": "Estimating risk"
+    },
+    {
+     "ul": [
+      "**Cumulative incidence function:** the right estimate of absolute risk with competing events {16}",
+      [
+       "Each event type has its own CIF",
+       "The CIFs of all event types add up to one minus the event-free fraction"
+      ],
+      "**Kaplan-Meier:** valid for time to the first of all events (a composite including death), not for one cause among competing ones"
+     ]
+    },
+    {
+     "h": "Regression: two hazards {8, 9}"
+    },
+    {
+     "table": {
+      "title": "Cause-specific hazard vs subdistribution hazard",
+      "cols": [
+       "Cause-specific hazard",
+       "Subdistribution (Fine-Gray)"
+      ],
+      "rows": [
+       {
+        "label": "Risk set",
+        "cells": [
+         "Only patients still free of all events",
+         "Also keeps those who had a competing event"
+        ]
+       },
+       {
+        "label": "Competing events",
+        "cells": [
+         "Censored",
+         "Kept in the risk set as non-events forever"
+        ]
+       },
+       {
+        "label": "Question answered",
+        "cells": [
+         "What does the drug do to the biology of this event?",
+         "What is the patient's absolute risk of this event?"
+        ]
+       },
+       {
+        "label": "Best for",
+        "cells": [
+         "Etiology, mechanism, treatment effect",
+         "Prediction, risk scores, absolute risk"
+        ]
+       },
+       {
+        "label": "Link to CIF",
+        "cells": [
+         "Indirect; depends on all cause-specific hazards",
+         "Direct; one model, one CIF"
+        ]
+       },
+       {
+        "label": "Caution",
+        "cells": [
+         "Not the same as absolute risk",
+         "Can mislead on biology; effect on the competing event also matters"
+        ]
+       }
+      ],
+      "label": "Feature",
+      "cite": [
+       8,
+       9,
+       2
+      ]
+     }
+    },
+    {
+     "ul": [
+      "**Report both** when possible, plus the CIF plot {8}",
+      "**Also show the competing event** (its own CIF or hazard ratio) so that the full picture is visible {10}"
+     ]
+    },
+    {
+     "flow": {
+      "title": "Choosing a competing-risks analysis",
+      "cols": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "r": 1,
+        "c": 2,
+        "k": "start",
+        "t": "Event of interest and other terminal events",
+        "items": [
+         "Death, transplant, other causes"
+        ]
+       },
+       {
+        "id": "b",
+        "r": 2,
+        "c": 2,
+        "k": "q",
+        "t": "Can the other event stop the first one?"
+       },
+       {
+        "id": "c",
+        "r": 2,
+        "c": 3,
+        "k": "ok",
+        "t": "Ordinary Kaplan-Meier and Cox",
+        "items": [
+         "Censoring is then reasonable"
+        ]
+       },
+       {
+        "id": "d",
+        "r": 3,
+        "c": 2,
+        "k": "q",
+        "t": "Aim?"
+       },
+       {
+        "id": "e",
+        "r": 4,
+        "c": 1,
+        "k": "tx",
+        "t": "Cause-specific hazard",
+        "items": [
+         "Etiology, biology, drug effect",
+         "Cox with competing events censored"
+        ]
+       },
+       {
+        "id": "f",
+        "r": 4,
+        "c": 3,
+        "k": "tx",
+        "t": "Fine-Gray subdistribution hazard",
+        "items": [
+         "Prediction, absolute risk",
+         "Competing deaths stay in risk set"
+        ]
+       },
+       {
+        "id": "g",
+        "r": 5,
+        "c": 2,
+        "k": "dx",
+        "t": "Report cumulative incidence",
+        "items": [
+         "Plus both hazard ratios when feasible"
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c",
+        "No"
+       ],
+       [
+        "b",
+        "d",
+        "Yes"
+       ],
+       [
+        "d",
+        "e",
+        "Cause"
+       ],
+       [
+        "d",
+        "f",
+        "Risk"
+       ],
+       [
+        "e",
+        "g"
+       ],
+       [
+        "f",
+        "g"
+       ]
+      ],
+      "cite": [
+       8,
+       9,
+       1
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "In a cohort of older adults, researchers estimate 5-year risk of hip fracture by Kaplan-Meier with death censored. Mortality is high. What is the main problem?",
+      "options": [
+       "Fracture risk is underestimated",
+       "Fracture risk is overestimated because competing deaths are treated as censored",
+       "Kaplan-Meier cannot handle more than 5 years",
+       "Censoring causes no bias in this setting",
+       "The log-rank test would be invalid for any outcome"
+      ],
+      "a": 1,
+      "why": "Death precludes fracture. Treating death as censoring removes those patients from the risk set as if they could still fracture later, which inflates the estimate. The cumulative incidence function accounts for death. {1, 11}",
+      "cite": [
+       1,
+       11
+      ]
+     },
+     "lv": [
+      "res",
+      "board"
+     ]
+    },
+    {
+     "mcq": {
+      "q": "A guideline panel wants to know how a drug changes the biology of heart failure hospitalisation, with death as a competing event. Which hazard should be emphasised?",
+      "options": [
+       "Cause-specific hazard",
+       "Subdistribution hazard only",
+       "Odds ratio",
+       "Absolute risk difference only",
+       "Hazard of the composite alone"
+      ],
+      "a": 0,
+      "why": "Cause-specific hazards describe the effect on the event rate among those still at risk, suited to etiology and mechanism. Fine-Gray hazards suit prediction and absolute risk, and both should be reported when possible. {8, 9}",
+      "cite": [
+       8,
+       9
+      ]
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "winratio",
+   "title": "Hierarchical composites and the win ratio",
+   "blocks": [
+    {
+     "ul": [
+      "**Idea:** rank outcomes by clinical importance, for example death, then hospitalisation, then a symptom score {7}",
+      "**Method**",
+      [
+       "Pair every treated patient with every control patient",
+       "Compare each pair on the top outcome; if tied, go to the next",
+       "The pair is a win, a loss or a tie"
+      ],
+      "**Formula:** win ratio = wins ÷ losses",
+      "**Example (invented):** 400 wins and 250 losses → win ratio 1.6",
+      "**Advantages**",
+      [
+       "Uses death first, so it respects clinical priorities",
+       "Allows different types of outcome (time-to-event, continuous)"
+      ],
+      "**Limits**",
+      [
+       "Needs a pre-agreed hierarchy",
+       "Effect is not a risk or a rate, so no direct NNT",
+       "Result depends on follow-up and on the pairing rules"
+      ]
+     ]
+    },
+    {
+     "p": "The win ratio extends the analysis of composites by weighting events by importance. It does not remove the need to look at each component. {7, 6}",
+     "lv": [
+      "cons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "appraisal",
+   "title": "Applying it in practice",
+   "blocks": [
+    {
+     "h": "Reporting checklist for the appraiser"
+    },
+    {
+     "ul": [
+      "Composite and all components defined in the protocol",
+      "Component counts and effect estimates provided",
+      "Death reported separately",
+      "Same event definitions used in other trials you compare",
+      "Competing events handled: CIF or both hazards",
+      "Absolute risk, not only relative effect"
+     ]
+    },
+    {
+     "h": "On-call and consult situations"
+    },
+    {
+     "ul": [
+      "**P&T asks tonight:** 'is the composite benefit real?'",
+      [
+       "Open the supplement component table",
+       "State which component carries the effect",
+       "Give the death result in one line"
+      ],
+      "**Prescriber quotes 'reduces CV events'**",
+      [
+       "Ask whether death, stroke or only revascularisation fell"
+      ]
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "oncall",
+      "text": "When you have 5 minutes before a formulary meeting, read three things: component counts, death, and absolute difference. They answer most composite questions. {4}"
+     },
+     "lv": [
+      "oncall"
+     ]
+    },
+    {
+     "h": "Key papers and controversies"
+    },
+    {
+     "ul": [
+      "**Systematic reviews of trials** show components of very different importance and weak reporting {3, 4, 14}",
+      "**Statistical argument:** composites raise power but widen uncertainty about what the effect means {5, 6}",
+      "**Competing risks:** an analysis plan should state the method before unblinding {9, 10}",
+      "**Debate:** whether weighting components (win ratio) or ranking them is better than an unweighted count {7}"
+     ]
+    },
+    {
+     "evidence": {
+      "title": "Practical recommendations from the literature",
+      "system": "GRADE",
+      "items": [
+       {
+        "rec": "Report every component of a composite endpoint with its own effect estimate",
+        "strength": "Strong",
+        "certainty": "Expert consensus",
+        "cite": [
+         4,
+         13
+        ]
+       },
+       {
+        "rec": "Use cumulative incidence rather than 1 minus Kaplan-Meier when competing events are common",
+        "strength": "Strong",
+        "certainty": "Methodological consensus",
+        "cite": [
+         1,
+         9
+        ]
+       },
+       {
+        "rec": "Report cause-specific hazards and cumulative incidence functions together",
+        "strength": "Strong",
+        "certainty": "Methodological consensus",
+        "cite": [
+         8
+        ]
+       },
+       {
+        "rec": "State the competing-risks method and its estimand before analysis",
+        "strength": "Conditional",
+        "certainty": "Expert opinion",
+        "cite": [
+         10
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "mcq": {
+      "q": "A trial lists a composite of death, MI, stroke and hospitalisation for heart failure. Hazard ratio 0.85 (95% CI 0.75 to 0.97). Events: 600 in total, 400 hospitalisations, 60 deaths. What should the pharmacist do first?",
+      "options": [
+       "Report that the drug saves lives",
+       "Obtain the component results, particularly death and hospitalisation",
+       "Reject the trial",
+       "Convert the hazard ratio to an odds ratio",
+       "Prefer the p-value to the confidence interval"
+      ],
+      "a": 1,
+      "why": "Hospitalisations supply most events, so the result probably reflects them. The death result and the other components decide how the benefit should be described. {4, 3}",
+      "cite": [
+       4,
+       3
+      ]
+     },
+     "lv": [
+      "ck",
+      "intern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "title": "Rapid review",
+   "blocks": [
+    {
+     "rapid": {
+      "rows": [
+       [
+        "Composite endpoint",
+        "Single outcome counting any one of several events"
+       ],
+       [
+        "Main advantage",
+        "More events, higher power, smaller trial"
+       ],
+       [
+        "Main risk",
+        "Least important component drives the result"
+       ],
+       [
+        "First check when reading a composite",
+        "Component counts and death reported separately"
+       ],
+       [
+        "Competing risk",
+        "Event that prevents the event of interest, usually death"
+       ],
+       [
+        "1 - Kaplan-Meier with competing deaths",
+        "Overestimates cumulative incidence"
+       ],
+       [
+        "Correct absolute risk estimate with competing events",
+        "Cumulative incidence function"
+       ],
+       [
+        "Cause-specific hazard answers",
+        "Etiology and drug effect on the event rate"
+       ],
+       [
+        "Fine-Gray model answers",
+        "Prediction and absolute risk"
+       ],
+       [
+        "Win ratio formula",
+        "Wins ÷ losses over all patient pairs"
+       ],
+       [
+        "Does death belong in the composite?",
+        "Often yes, which avoids it acting as a competing event"
+       ],
+       [
+        "3-point MACE",
+        "CV death, MI, stroke"
+       ]
+      ],
+      "cite": [
+       4,
+       1,
+       8,
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "title": "High-yield exam points",
+   "blocks": [
+    {
+     "ul": [
+      "^^A composite hazard ratio is not the effect on each component.^^ {4}",
+      "^^1 - KM overestimates risk when competing events are common.^^ {1}",
+      "==Cause-specific hazard for etiology; subdistribution hazard for prediction.== {8, 9}",
+      "Composite endpoints need components of similar importance, frequency and direction of effect. {4, 13}",
+      "The win ratio ranks outcomes by priority and divides wins by losses. {7}",
+      "Censoring assumes the patient is like those still followed; death breaks that assumption for non-fatal events. {1}",
+      "Absolute risk and NNT follow from cumulative incidence, not from the hazard ratio. {16}"
+     ]
+    },
+    {
+     "pearl": {
+      "kind": "board",
+      "text": "Fine-Gray keeps patients who died in the risk set, so a drug that raises competing deaths can lower the subdistribution hazard for the event of interest without any biological benefit. Always show both. {8, 2}"
+     },
+     "lv": [
+      "board",
+      "cons"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Austin PC, Lee DS, Fine JP. Introduction to the analysis of survival data in the presence of competing risks. *Circulation*. 2016;133(6):601-609.",
+   "doi": "10.1161/CIRCULATIONAHA.115.017719",
+   "title": "Competing risks introduction",
+   "source": "Circulation · 2016"
+  },
+  {
+   "text": "Fine JP, Gray RJ. A proportional hazards model for the subdistribution of a competing risk. *J Am Stat Assoc*. 1999;94(446):496-509.",
+   "doi": "10.1080/01621459.1999.10474144",
+   "title": "Fine-Gray model",
+   "source": "JASA · 1999"
+  },
+  {
+   "text": "Ferreira-González I, Busse JW, Heels-Ansdell D, et al. Problems with use of composite end points in cardiovascular trials: systematic review of randomised controlled trials. *BMJ*. 2007;334:786.",
+   "doi": "10.1136/bmj.39136.682083.AE",
+   "title": "Problems with composite end points",
+   "source": "BMJ · 2007"
+  },
+  {
+   "text": "Cordoba G, Schwartz L, Woloshin S, Bae H, Gøtzsche PC. Definition, reporting, and interpretation of composite outcomes in clinical trials: systematic review. *BMJ*. 2010;341:c3920.",
+   "doi": "10.1136/bmj.c3920",
+   "title": "Composite outcomes review",
+   "source": "BMJ · 2010"
+  },
+  {
+   "text": "Freemantle N, Calvert M, Wood J, Eastaugh J, Griffin C. Composite outcomes in randomized trials: greater precision but with greater uncertainty? *JAMA*. 2003;289(19):2554-2559.",
+   "doi": "10.1001/jama.289.19.2554",
+   "title": "Composite outcomes in trials",
+   "source": "JAMA · 2003"
+  },
+  {
+   "text": "Lauer MS, Topol EJ. Clinical trials: multiple treatments, multiple end points, and multiple lessons. *JAMA*. 2003;289(19):2575-2577.",
+   "doi": "10.1001/jama.289.19.2575",
+   "title": "Multiple end points",
+   "source": "JAMA · 2003"
+  },
+  {
+   "text": "Pocock SJ, Ariti CA, Collier TJ, Wang D. The win ratio: a new approach to the analysis of composite endpoints in clinical trials based on clinical priorities. *Eur Heart J*. 2012;33(2):176-182.",
+   "doi": "10.1093/eurheartj/ehr352",
+   "title": "Win ratio",
+   "source": "Eur Heart J · 2012"
+  },
+  {
+   "text": "Latouche A, Allignol A, Beyersmann J, Labopin M, Fine JP. A competing risks analysis should report results on all cause-specific hazards and cumulative incidence functions. *J Clin Epidemiol*. 2013;66(6):648-653.",
+   "doi": "10.1016/j.jclinepi.2012.09.017",
+   "title": "Report all cause-specific hazards and CIFs",
+   "source": "J Clin Epidemiol · 2013"
+  },
+  {
+   "text": "Wolbers M, Koller MT, Stel VS, et al. Competing risks analyses: objectives and approaches. *Eur Heart J*. 2014;35(42):2936-2941.",
+   "doi": "10.1093/eurheartj/ehu131",
+   "title": "Competing risks objectives",
+   "source": "Eur Heart J · 2014"
+  },
+  {
+   "text": "Austin PC, Fine JP. Practical recommendations for reporting Fine-Gray model analyses for competing risk data. *Stat Med*. 2017;36(27):4391-4400.",
+   "doi": "10.1002/sim.7501",
+   "title": "Reporting Fine-Gray analyses",
+   "source": "Stat Med · 2017"
+  },
+  {
+   "text": "Berry SD, Ngo L, Samelson EJ, Kiel DP. Competing risk of death: an important consideration in studies of older adults. *J Am Geriatr Soc*. 2010;58(4):783-787.",
+   "doi": "10.1111/j.1532-5415.2010.02767.x",
+   "title": "Competing risk of death in older adults",
+   "source": "J Am Geriatr Soc · 2010"
+  },
+  {
+   "text": "Satagopan JM, Ben-Porat L, Berwick M, et al. A note on competing risks in survival data analysis. *Br J Cancer*. 2004;91(7):1229-1235.",
+   "doi": "10.1038/sj.bjc.6602102",
+   "title": "Note on competing risks",
+   "source": "Br J Cancer · 2004"
+  },
+  {
+   "text": "Ross S. Composite outcomes in randomized clinical trials: arguments for and against. *Am J Obstet Gynecol*. 2007;196(2):119.e1-119.e6.",
+   "doi": "10.1016/j.ajog.2006.10.903",
+   "title": "Composite outcomes for and against",
+   "source": "Am J Obstet Gynecol · 2007"
+  },
+  {
+   "text": "Lim E, Brown A, Helmy A, Mussa S, Altman DG. Composite outcomes in cardiovascular research: a survey of randomized trials. *Ann Intern Med*. 2008;149(9):612-617.",
+   "doi": "10.7326/0003-4819-149-9-200811040-00004",
+   "title": "Composite outcomes survey",
+   "source": "Ann Intern Med · 2008"
+  },
+  {
+   "text": "Lau B, Cole SR, Gange SJ. Competing risk regression models for epidemiologic data. *Am J Epidemiol*. 2009;170(2):244-256.",
+   "doi": "10.1093/aje/kwp107",
+   "title": "Competing risk regression",
+   "source": "Am J Epidemiol · 2009"
+  },
+  {
+   "text": "Kim HT. Cumulative incidence in competing risks data and competing risks regression analysis. *Clin Cancer Res*. 2007;13(2):559-565.",
+   "doi": "10.1158/1078-0432.CCR-06-1210",
+   "title": "Cumulative incidence",
+   "source": "Clin Cancer Res · 2007"
+  }
+ ],
+ "glossary": {
+  "relative risk, odds ratio and hazard ratio": [
+   "Relative risk, odds ratio and hazard ratio",
+   "Ratio measures of effect; see the page on relative risk, odds ratio and hazard ratio.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "nnt, nnh, arr and rrr": [
+   "NNT, NNH, ARR and RRR",
+   "Absolute and relative effect measures and number needed to treat; see the page on clinical significance.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "kaplan-meier": [
+   "Kaplan-Meier estimator",
+   "Step estimate of the probability of being event-free over time; see the survival analysis page.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "censoring": [
+   "Censoring",
+   "Follow-up ends before the event is seen; assumed non-informative.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "cumulative incidence function": [
+   "Cumulative incidence function",
+   "Probability of a given event by time t when competing events exist.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "cause-specific hazard": [
+   "Cause-specific hazard",
+   "Instantaneous rate of one event among patients free of all events.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "subdistribution hazard": [
+   "Subdistribution hazard",
+   "Hazard of one event in a risk set that keeps those who had a competing event (Fine-Gray).",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "win ratio": [
+   "Win ratio",
+   "Pairwise comparison on ranked outcomes; wins divided by losses.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "mace": [
+   "Major adverse cardiovascular events",
+   "Composite, usually cardiovascular death, myocardial infarction and stroke.",
+   "Cardiology › Outcome measures"
+  ],
+  "multiplicity": [
+   "Multiplicity",
+   "More tests or endpoints raise the chance of a false positive result.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "intention to treat": [
+   "Intention to treat",
+   "Analysis by assigned group regardless of adherence; see the page on critical appraisal of randomized trials.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "estimand": [
+   "Estimand",
+   "The precise quantity a trial aims to estimate, including how intercurrent events are handled.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "surrogate endpoint": [
+   "Surrogate endpoint",
+   "A lab or imaging measure used instead of a clinical outcome.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ],
+  "hard endpoint": [
+   "Hard endpoint",
+   "Objective clinical event such as death or stroke.",
+   "Pharmacy › Biostatistics and pharmacoeconomics"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-10",
+   "text": "First version: one fact per line, flowcharts, calculators and practice questions"
+  }
+ ],
+ "aliases": [
+  "Composite outcome",
+  "Competing risk",
+  "Fine-Gray",
+  "Win ratio",
+  "MACE",
+  "Cumulative incidence",
+  "CIF"
+ ]
+}
