@@ -1007,7 +1007,7 @@
      context picks the right one when the same sentence appears twice. */
   var HL = (function () {
     var PREFIX = 'dk:hl:';
-    var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 4.5 19.5 8.5 10 18H6v-4z"/><path d="M4 21h11"/></svg>';
+    var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h8"/><path d="m15 5 4 4"/><path d="M19.51 3.51a2.12 2.12 0 0 1 3 3L12 17l-4 1 1-4Z"/></svg>';
     /* charts are drawn from measured pixel positions and figures are images,
        so words inside them are never highlighted: wrapping them would break
        the drawing and the highlight could not be anchored again */
