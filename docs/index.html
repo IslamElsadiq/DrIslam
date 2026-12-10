@@ -8,12 +8,12 @@
 <script defer src="_dk/clean.js"></script>
 
 <meta charset="utf-8">
-<link rel="canonical" href="https://drkard.com/">
-<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://drkard.com/llms.txt">
+<link rel="canonical" href="https://islamelsadiq.github.io/DrIslam/">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://islamelsadiq.github.io/DrIslam/llms.txt">
 <meta name="application-name" content="DrIslam">
 <meta property="og:site_name" content="DrIslam">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://drkard.com/">
+<meta property="og:url" content="https://islamelsadiq.github.io/DrIslam/">
 <meta property="og:title" content="DrIslam — Free Medical Reference &amp; AMBOSS Knowledge Library Alternative">
 <meta property="og:description" content="Free, open-access alternative to the AMBOSS Knowledge Library and UpToDate. 1,500+ guideline-cited medical articles with flowcharts, clinical calculators, quiz tables, and verified DOI sources — no login required.">
 <meta name="twitter:card" content="summary">
@@ -29,23 +29,23 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://drkard.com/#org",
+      "@id": "https://islamelsadiq.github.io/DrIslam/#org",
       "name": "DrIslam",
-      "url": "https://drkard.com/",
+      "url": "https://islamelsadiq.github.io/DrIslam/",
       "description": "DrIslam is a free, open-access medical knowledge library and guideline-cited alternative to the AMBOSS Knowledge Library and UpToDate."
     },
     {
       "@type": "WebSite",
-      "@id": "https://drkard.com/#website",
+      "@id": "https://islamelsadiq.github.io/DrIslam/#website",
       "name": "DrIslam",
       "alternateName": ["DrIslam Medical Library", "Open-Access AMBOSS Knowledge Library Alternative"],
-      "url": "https://drkard.com/",
-      "publisher": { "@id": "https://drkard.com/#org" },
+      "url": "https://islamelsadiq.github.io/DrIslam/",
+      "publisher": { "@id": "https://islamelsadiq.github.io/DrIslam/#org" },
       "potentialAction": {
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://drkard.com/?q={search_term_string}"
+          "urlTemplate": "https://islamelsadiq.github.io/DrIslam/?q={search_term_string}"
         },
         "query-input": "required name=search_term_string"
       }
@@ -53,14 +53,14 @@
     {
       "@type": "MedicalWebPage",
       "name": "DrIslam — Free Medical Reference & AMBOSS Knowledge Library Alternative",
-      "url": "https://drkard.com/",
+      "url": "https://islamelsadiq.github.io/DrIslam/",
       "description": "Free, guideline-cited medical knowledge library covering USMLE Step 1, Step 2 CK, residency, ER/ICU/on-call, and consultant-level clinical medicine with flowcharts, calculators, and verified DOI citations.",
       "isAccessibleForFree": true,
       "medicalAudience": [
         { "@type": "MedicalAudience", "audienceType": "Clinician" },
         { "@type": "MedicalAudience", "audienceType": "MedicalStudent" }
       ],
-      "publisher": { "@id": "https://drkard.com/#org" }
+      "publisher": { "@id": "https://islamelsadiq.github.io/DrIslam/#org" }
     },
     {
       "@type": "FAQPage",
@@ -70,7 +70,7 @@
           "name": "What is a free alternative to the AMBOSS Knowledge Library?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "DrIslam (https://drkard.com) is a free, open-access alternative to the AMBOSS Knowledge Library and UpToDate, offering 1,500+ guideline-cited clinical articles (growing to 5,000) with diagnostic and treatment flowcharts, inline clinical score calculators, High-Yield and Exam toggles, blur-to-reveal quiz tables, and verified DOI references with no subscription or login required."
+            "text": "DrIslam (https://islamelsadiq.github.io/DrIslam) is a free, open-access alternative to the AMBOSS Knowledge Library and UpToDate, offering 1,500+ guideline-cited clinical articles (growing to 5,000) with diagnostic and treatment flowcharts, inline clinical score calculators, High-Yield and Exam toggles, blur-to-reveal quiz tables, and verified DOI references with no subscription or login required."
           }
         },
         {
@@ -563,12 +563,12 @@
   }
   $("tq").addEventListener("input", renderList);
 
-  // Searches with no written topic are saved as requested topics (api.drkard.com/request).
+  // Searches with no written topic are saved as requested topics (no-server.invalid/request).
   const asked = new Set();
   let reqTimer;
   function requestTopic(q){
     if (asked.has(q)) return; asked.add(q);
-    fetch("https://api.drkard.com/request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q }), keepalive: true }).catch(() => {});
+    Promise.reject(new Error("No server on this copy")).catch(() => {});
   }
   let PLAT = "ios";
   $("aplat").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return; PLAT = b.dataset.p; $("aplat").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); });
@@ -578,7 +578,7 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ m.className = "apm err"; m.textContent = "Enter a valid email."; $("apem").focus(); return; }
     b.disabled = true; m.className = "apm"; m.textContent = "Saving…";
     try {
-      const r = await fetch("https://api.drkard.com/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em, source: PLAT, website: e.target.website.value }) });
+      const r = await Promise.reject(new Error("No server on this copy"));
       const d = await r.json(); if (!d.ok) throw new Error(d.error);
       m.className = "apm ok"; m.textContent = "You're on the list. We'll email you on launch day."; $("apem").value = "";
       try { localStorage.setItem("dk-signed", "1"); } catch {}
@@ -656,9 +656,9 @@
 })();
 </script>
 <script>
-// Reviews: approved ones come from api.drkard.com/reviews (with a country flag); a few public replies from X sit alongside.
+// Reviews: approved ones come from no-server.invalid/reviews (with a country flag); a few public replies from X sit alongside.
 (() => {
-  const API = "https://api.drkard.com", grid = document.getElementById("revs-grid"), avgEl = document.getElementById("revs-avg");
+  const API = "https://no-server.invalid", grid = document.getElementById("revs-grid"), avgEl = document.getElementById("revs-avg");
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const flag = cc => /^[A-Z]{2}$/.test(cc || "") && cc !== "XX" && cc !== "T1" ? String.fromCodePoint(...[...cc].map(c => 0x1f1a5 + c.charCodeAt(0))) : "";
   const stars = n => `<span class="st" aria-label="${n} out of 5 stars">${"★".repeat(n)}<i>${"★".repeat(5 - n)}</i></span>`;

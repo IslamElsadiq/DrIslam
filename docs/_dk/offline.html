@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>/* nothing leaves this copy */
+(function(){var O=location.origin;function off(u){try{return new URL(u,location.href).origin!==O}catch(e){return false}}var f=window.fetch;window.fetch=function(i,n){var u=typeof i==="string"?i:(i&&i.url)||"";if(off(u))return Promise.reject(new Error("blocked: off-origin request"));return f.apply(this,arguments)};var o=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){this.__off=off(u);if(!this.__off)return o.apply(this,arguments)};var s=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.send=function(){if(this.__off)return;return s.apply(this,arguments)};if(navigator.sendBeacon){var b=navigator.sendBeacon.bind(navigator);navigator.sendBeacon=function(u,d){return off(u)?false:b(u,d)}}})();</script>
+<link rel="stylesheet" href="_dk/fonts.css">
+<link rel="stylesheet" href="_dk/clean.css">
+<script defer src="_dk/clean.js"></script>
+
 <link rel="icon" href="../icons/icon-192.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

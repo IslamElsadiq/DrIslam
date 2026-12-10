@@ -67,10 +67,12 @@ def copy_asset(src, dst):
     name consistent and survives every later sync; everything else is copied
     byte for byte.
     """
-    if src.endswith(".js"):
+    if src.endswith((".js", ".xml", ".txt")):
         with open(src, encoding="utf-8", errors="surrogateescape") as fh:
             text = fh.read()
-        new = rebrand(text)
+        # the sitemap, llms.txt and robots.txt list this site's own pages, so
+        # their addresses point here too
+        new = own_hosts(rebrand(text))
         if new != text:
             with open(dst, "w", encoding="utf-8", errors="surrogateescape") as fh:
                 fh.write(new)
@@ -134,20 +136,143 @@ def _drop_link(m):
     return tag
 
 
+# ---------------------------------------------------------------- own addresses
+# The copy is its own site: every address it carries for itself (canonical,
+# og:url, the structured data, the sitemap) points here, not at the original.
+# Otherwise a crawler is told these pages are duplicates of drkard.com.
+OWN = "https://islamelsadiq.github.io/DrIslam"
+OWN_RE = re.compile(r"https://drkard\.com(?=[/\"'<\s)])")
+BACKEND_HOSTS = ("api.drkard.com", "e.drkard.com")
+BACKEND_CONST = re.compile(r'["\']https://(?:api|e)\.drkard\.com["\']')
+NO_SERVER = 'Promise.reject(new Error("No server on this copy"))'
+SCRIPT_BLOCK = re.compile(r"<script\b[^>]*>([\s\S]*?)</script>", re.I)
+WAITLIST_FORM = re.compile(r'<form\b[^>]*\bid="nf"', re.I)
+WAITLIST_PICKER = re.compile(r'<div\b[^>]*\bclass="plat"', re.I)
+
+
+def own_hosts(text):
+    """Point every self-referencing address at this copy."""
+    return OWN_RE.sub(OWN, text)
+
+
+def _js_string_end(s, i):
+    q = s[i]
+    i += 1
+    while i < len(s):
+        if s[i] == "\\":
+            i += 2
+            continue
+        if s[i] == q:
+            return i + 1
+        i += 1
+    return i
+
+
+def _js_call_end(s, i):
+    """i points at '('; return the index just past its matching ')'."""
+    depth = 0
+    while i < len(s):
+        c = s[i]
+        if c in "\"'`":
+            i = _js_string_end(s, i)
+            continue
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    return -1
+
+
+def drop_backend_calls(text):
+    """Take the backend call sites out of inline scripts, address included.
+
+    The guard in the head already stops these requests, but the address has no
+    business in the file either. Each call that names a backend host becomes a
+    rejected promise, so the surrounding code keeps working the way it does
+    when the request fails.
+    """
+    out = []
+    i = 0
+    while True:
+        j = text.find("fetch(", i)
+        if j < 0:
+            out.append(text[i:])
+            break
+        end = _js_call_end(text, j + len("fetch(") - 1)
+        if end < 0:
+            out.append(text[i:])
+            break
+        call = text[j:end]
+        out.append(text[i:j])
+        out.append(NO_SERVER if any(h in call for h in BACKEND_HOSTS) else call)
+        i = end
+    text = "".join(out)
+    # a backend address kept anywhere else (a constant, a comment) goes too; the
+    # reserved .invalid name can never reach a server even if something calls it
+    for host in BACKEND_HOSTS:
+        text = text.replace("https://" + host, "https://no-server.invalid")
+        text = text.replace("//" + host, "//no-server.invalid")
+        text = text.replace(host, "no-server.invalid")
+    return text
+
+
+def _drop_element(text, pattern):
+    """Remove an element and everything nested inside it."""
+    m = pattern.search(text)
+    if not m:
+        return text
+    tag = re.match(r"<([a-zA-Z0-9]+)", text[m.start():]).group(1)
+    depth = 0
+    i = m.start()
+    open_re = re.compile(r"<%s\b" % tag, re.I)
+    close_re = re.compile(r"</%s\s*>" % tag, re.I)
+    while i < len(text):
+        o = open_re.search(text, i)
+        c = close_re.search(text, i)
+        if not c:
+            return text
+        if o and o.start() < c.start():
+            depth += 1
+            i = o.end()
+        else:
+            depth -= 1
+            i = c.end()
+            if depth == 0:
+                return text[:m.start()] + text[i:]
+    return text
+
+
 def strip_offsite(text, prefix):
     """Remove everything on a page that would talk to another server. Idempotent."""
-    if "_dk/clean.js" in text:
-        return text
-    text = GTAG.sub("", text)
-    text = OFFSITE_SCRIPT.sub("", text)
-    text = BACKEND_SCRIPT.sub("", text)
-    text = LINK_TAG.sub(_drop_link, text)
-    # a few articles point their photos at the live site by absolute URL
-    text = ABS_SRC.sub(lambda m: m.group(1) + prefix, text)
-    m = HEAD_TAG.search(text)
-    if m:
-        text = text[:m.end()] + "\n" + GUARD + LOCAL_HEAD.format(p=prefix) + text[m.end():]
-    return text
+    if "nothing leaves this copy" not in text:
+        text = GTAG.sub("", text)
+        text = OFFSITE_SCRIPT.sub("", text)
+        text = BACKEND_SCRIPT.sub("", text)
+        text = LINK_TAG.sub(_drop_link, text)
+        # a few articles point their photos at the live site by absolute URL
+        text = ABS_SRC.sub(lambda m: m.group(1) + prefix, text)
+        m = HEAD_TAG.search(text)
+        if m:
+            text = text[:m.end()] + "\n" + GUARD + LOCAL_HEAD.format(p=prefix) + text[m.end():]
+    had_backend = any(h in text for h in BACKEND_HOSTS)
+    if had_backend and WAITLIST_FORM.search(text):
+        # the app page's inline script is a client for the waitlist backend and
+        # nothing else, so with the backend gone the script goes with it
+        text = SCRIPT_BLOCK.sub(
+            lambda m: "" if any(h in m.group(1) for h in BACKEND_HOSTS) else m.group(0), text)
+    text = drop_backend_calls(text)
+    if had_backend:
+        # the app page's notify form and platform picker exist only to post to
+        # the backend; with the backend gone they would be a form that lies
+        text = _drop_element(text, WAITLIST_FORM)
+        text = _drop_element(text, WAITLIST_PICKER)
+        text = re.sub(r"One email on launch day\. No spam, unsubscribe any time\.\s*·\s*", "", text)
+    # the site's own name in copy, where it is written as the bare domain
+    text = text.replace(">drkard.com<", ">DrIslam<")
+    return own_hosts(text)
 
 
 # ---------------------------------------------------------------- assets
