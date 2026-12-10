@@ -388,6 +388,239 @@
   }
 
   /* ---------- print / PDF ---------- */
+  /* The sheet is A4 with 14 mm top and bottom margins, so a page holds 269 mm
+     of text. main is pinned to the 186 mm text column while the print class is
+     on, which is the same box Chrome lays out for paper, so what is measured
+     here is what paginates there. */
+  var PAGE_PX = Math.floor(267 * 96 / 25.4);
+  var SLACK = 10;                          /* absorb print/measure rounding */
+
+  function skipBlock(el) {
+    if (!el || el.nodeType !== 1) return true;
+    var tag = el.tagName;
+    if (tag === 'STYLE' || tag === 'SCRIPT' || tag === 'LINK' || tag === 'NAV' || tag === 'TEMPLATE') return true;
+    if (el.classList.contains('appbar') || el.classList.contains('dk-noprint')) return true;
+    if (el.classList.contains('dk-printhead') || el.classList.contains('dk-pghdr')) return true;
+    var r = el.getBoundingClientRect();
+    return r.width === 0 && r.height === 0;
+  }
+
+  /* Leaf blocks in reading order: the children of each section body, plus the
+     section header, the summary block and the print head. */
+  function printBlocks(main) {
+    var out = [];
+    /* A wrapper that holds a chart or a figure next to text has to be measured
+       as two blocks: the browser will not break inside the chart, so the room
+       it needs is the room the chart needs, not the wrapper's height. */
+    function push(el) {
+      if (skipBlock(el)) return;
+      if (!isAtomic(el) && el.children.length > 1) {
+        for (var i = 0; i < el.children.length; i++) {
+          if (isAtomic(el.children[i])) {
+            for (var j = 0; j < el.children.length; j++) push(el.children[j]);
+            return;
+          }
+        }
+      }
+      out.push(el);
+    }
+    function walkBody(body) { for (var i = 0; i < body.children.length; i++) push(body.children[i]); }
+    function walkSec(sec) {
+      for (var i = 0; i < sec.children.length; i++) {
+        var c = sec.children[i];
+        if (c.classList.contains('body')) walkBody(c); else push(c);
+      }
+    }
+    for (var i = 0; i < main.children.length; i++) {
+      var el = main.children[i];
+      if (el.id === 'secs') {
+        for (var j = 0; j < el.children.length; j++) {
+          if (el.children[j].classList.contains('sec')) walkSec(el.children[j]);
+          else push(el.children[j]);
+        }
+      } else push(el);
+    }
+    return out;
+  }
+
+  /* A list or table that will not fit the space left can be cut at an item
+     boundary, so a page fills instead of stopping short. Ordered lists keep
+     their numbering through the start attribute. */
+  function splitBlock(el, room) {
+    var tbl = el.tagName === 'TABLE' ? el : el.querySelector('table');
+    if (tbl && el.querySelectorAll('table').length === 1) {
+      if (!tbl.tBodies.length) return null;
+      var body = tbl.tBodies[0];
+      if (body.rows.length < 2) return null;
+      var twTop = el.getBoundingClientRect().top;
+      var rows = Array.prototype.slice.call(body.rows), cut = 0;
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i].getBoundingClientRect().bottom - twTop + 4 <= room) cut = i + 1; else break;
+      }
+      if (cut < 1 || cut >= rows.length) return null;
+      var rest = el.cloneNode(true);
+      var rbody = (rest.tagName === 'TABLE' ? rest : rest.querySelector('table')).tBodies[0];
+      var rrows = Array.prototype.slice.call(rbody.rows);
+      for (var j = 0; j < cut; j++) rbody.removeChild(rrows[j]);
+      for (var j = rows.length - 1; j >= cut; j--) body.removeChild(rows[j]);
+      el.parentNode.insertBefore(rest, el.nextSibling);
+      return rest;
+    }
+    if (tbl) return null;
+    if (el.tagName !== 'UL' && el.tagName !== 'OL') return null;
+    if (el.parentElement && el.parentElement.closest('.orders')) return null;  /* CSS counters restart */
+    var items = Array.prototype.slice.call(el.children);
+    if (items.length < 2) return null;
+    var top = el.getBoundingClientRect().top, cut = 0;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].getBoundingClientRect().bottom - top + 2 <= room) cut = i + 1; else break;
+    }
+    if (cut < 1 || cut >= items.length) return null;
+    var tail = el.cloneNode(false);
+    if (el.tagName === 'OL') {
+      var st = parseInt(el.getAttribute('start') || '1', 10);
+      tail.setAttribute('start', String(st + cut));
+    }
+    for (var k = cut; k < items.length; k++) tail.appendChild(items[k]);
+    el.parentNode.insertBefore(tail, el.nextSibling);
+    return tail;
+  }
+
+  /* Chrome 131+, Edge 131+ and Safari 18.2+ put the running header and the
+     page number in the paper margin with @page margin boxes, which keeps the
+     browser's own pagination (it fills pages better than any packer). Older
+     browsers drop the margin box rules when they parse them, so the same test
+     tells us whether to fall back to laying the pages out by hand. */
+  function hasMarginBoxes() {
+    try {
+      var st = document.createElement('style');
+      st.textContent = '@page { @top-left { content: "x" } }';
+      (document.head || document.documentElement).appendChild(st);
+      var sheet = st.sheet, ok = false;
+      if (sheet && sheet.cssRules && sheet.cssRules.length) ok = /@top-left/.test(sheet.cssRules[0].cssText);
+      if (st.parentNode) st.parentNode.removeChild(st);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* With the browser paginating, a chart taller than the space left is pushed
+     to the next page and leaves the gap the reader sees. Shrink those to fill
+     the room, never past 0.85: a chart that stays readable beats a full page. */
+  var ATOMIC = ['flow', 'mm', 'mmroot', 'fig', 'pearl', 'calc'];
+  var ZOOMABLE = ['flow', 'mm', 'mmroot', 'fig'];
+  function hasClass(el, list) {
+    for (var i = 0; i < list.length; i++) if (el.classList.contains(list[i])) return true;
+    return false;
+  }
+  function isAtomic(el) { return hasClass(el, ATOMIC); }
+  function canZoom(el) { return hasClass(el, ZOOMABLE); }
+  function fitCharts(head, scaled) {
+    var main = document.querySelector('main');
+    if (!main || !head) return null;
+    var queue = printBlocks(main);
+    if (!queue.length) return null;
+    var base = main.getBoundingClientRect().top + window.pageYOffset;
+    var hm = getComputedStyle(head);
+    var used = head.getBoundingClientRect().bottom + window.pageYOffset + parseFloat(hm.marginBottom || 0) - base;
+    var prevBottom = base + used, zoomed = 0;
+    for (var i = 0; i < queue.length; i++) {
+      var el = queue[i], r = el.getBoundingClientRect(), h = r.height;
+      var top = r.top + window.pageYOffset;
+      var gap = Math.max(0, top - prevBottom);
+      var room = PAGE_PX - SLACK - used - gap;
+      if (h > room && canZoom(el) && room > 120) {
+        var k = room / h;
+        if (k >= 0.85 && k < 1) { el.style.zoom = k; scaled.push(el); h = h * k; zoomed += 1; room = PAGE_PX - SLACK - used - gap; }
+      }
+      var act = 'fits';
+      if (h > room) {
+        if (isAtomic(el)) { used = h; act = 'pushed'; }   /* it moves to a fresh page */
+        else { used = (h - room) % PAGE_PX; act = 'flowed'; }  /* text fills the page and runs on */
+      } else used += gap + h;
+      prevBottom = top + h;
+    }
+    return { pages: 0, margin: true, zoomed: zoomed, scaled: scaled.length };
+  }
+
+  /* Pack the blocks into pages: cut a list or table that will not fit, shrink a
+     chart that nearly fits, otherwise start a new page. A running header goes
+     on every page after the first. Returns null when it cannot measure, and the
+     caller then leaves the browser's own pagination alone. */
+  function paginate(title, head, scaled) {
+    var main = document.querySelector('main');
+    if (!main || !head) return null;
+    var queue = printBlocks(main);
+    if (!queue.length) return null;
+    var base = main.getBoundingClientRect().top + window.pageYOffset;
+    var hm = getComputedStyle(head);
+    var headBottom = head.getBoundingClientRect().bottom + window.pageYOffset + parseFloat(hm.marginBottom || 0);
+    /* measure the running header rather than assume it */
+    var probe = document.createElement('div');
+    probe.className = 'dk-pghdr';
+    probe.innerHTML = '<span class="t">' + esc(title) + '</span><span class="n">1 / 1</span>';
+    queue[0].parentNode.insertBefore(probe, queue[0]);
+    var ps = getComputedStyle(probe);
+    var HEADER_H = probe.offsetHeight + parseFloat(ps.marginTop || 0) + parseFloat(ps.marginBottom || 0);
+    probe.parentNode.removeChild(probe);
+    var used = headBottom - base, prevBottom = headBottom, fresh = false;
+    var pages = 1, starts = [], guard = 0, waste = [], errs = [], splits = 0;
+    while (queue.length && guard++ < 4000) {
+      var el = queue.shift(), r = el.getBoundingClientRect();
+      var top = r.top + window.pageYOffset, h = r.height;
+      var gap = fresh ? 0 : Math.max(0, top - prevBottom);
+      var room = PAGE_PX - SLACK - used - gap;
+      /* a heading must not be left alone at the foot of a page */
+      var orphan = false;
+      if (h <= room && queue.length) {
+        var nb = queue[0];
+        if (el.classList.contains('sh') || el.tagName === 'H3' || el.tagName === 'H4') {
+          var nr = nb.getBoundingClientRect();
+          var nGap = Math.max(0, nr.top + window.pageYOffset - (top + h));
+          var pair = HEADER_H + h + nGap + nr.height;
+          orphan = pair <= (PAGE_PX - SLACK) && (used + gap + h + nGap + nr.height) > (PAGE_PX - SLACK);
+        }
+      }
+      if (h > room || orphan) {
+        var rest = null;
+        if (used > HEADER_H + 2) {
+          try { rest = splitBlock(el, room); } catch (e) { rest = null; errs.push(String(e && e.message || e)); }
+        }
+        if (rest) {
+          splits += 1;
+          prevBottom = top + h;
+          pages += 1; starts.push(rest);
+          used = HEADER_H; fresh = true; prevBottom = 0;
+          queue.unshift(rest);
+          continue;
+        }
+        if (used > HEADER_H + 2) {
+          var k = 0;
+          if (el.classList.contains('flow') || el.classList.contains('mm') || el.classList.contains('tw') ||
+              el.classList.contains('lead') || el.classList.contains('vsum') || el.classList.contains('rapid') || el.classList.contains('tbl')) {
+            var want = room / h;
+            if (want >= 0.85 && want < 1) k = want;   /* never shrink past legibility */
+          }
+          if (k) { el.style.zoom = k; scaled.push(el); h = h * k; }
+          else {
+            waste.push(Math.round(PAGE_PX - SLACK - used));
+            pages += 1; starts.push(el); used = HEADER_H; gap = 0; fresh = true;
+          }
+        }
+      }
+      used += gap + h;
+      prevBottom = top + r.height;
+      fresh = false;
+    }
+    for (var n = 0; n < starts.length; n++) {
+      var d = document.createElement('div');
+      d.className = 'dk-pghdr';
+      d.innerHTML = '<span class="t">' + esc(title) + '</span><span class="n">' +
+        (n + 2) + ' / ' + pages + '</span>';
+      starts[n].parentNode.insertBefore(d, starts[n]);
+    }
+    return { pages: pages, scaled: scaled.length, cuts: starts.length, waste: waste, splits: splits, errs: errs.slice(0,5), broke: waste.length };
+  }
+
   function preparePrint() {
     var html = document.documentElement;
     var reopened = [];
@@ -401,22 +634,73 @@
     });
     var tt = $('#tt');
     var title = (tt && tt.textContent.trim()) || document.title;
-    var cat = $('#crumb') ? $('#crumb').textContent.replace(/\s+/g, ' ').trim() : '';
+    var cat = $('#crumb') ? $('#crumb').textContent.replace(/\s+/g, ' ').replace(/\s*›\s*/g, ' \u203a ').trim() : '';
+    var canon = document.querySelector('link[rel="canonical"]');
+    var url = (canon && canon.getAttribute('href')) || (location.origin + location.pathname);
+    var grade = '';
+    var evb = $('#evbar .evb');
+    if (evb) {
+      var g = evb.cloneNode(true);
+      var sm = g.querySelector('small');
+      if (sm) sm.parentNode.removeChild(sm);
+      var pre = getComputedStyle(g.querySelector('b') || g, '::before').content;
+      pre = pre && pre !== 'none' ? pre.replace(/^["']|["']$/g, '') : '';
+      grade = (pre + g.textContent).replace(/\s+/g, ' ').trim();
+    }
     var head = document.createElement('div');
     head.className = 'dk-printhead';
-    head.innerHTML = '<div class="t">' + esc(title) + '</div><div class="m">' +
-      (cat ? esc(cat) + ' \u00b7 ' : '') + esc(location.origin + location.pathname) + ' \u00b7 ' +
-      new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) + '</div>';
+    head.innerHTML = '<div class="t">' + esc(title) +
+      (grade ? '<span class="g">' + esc(grade) + '</span>' : '') + '</div><div class="m">' +
+      (cat ? esc(cat) + ' \u00b7 ' : '') + esc(url) + ' \u00b7 ' +
+      new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) +
+      '<span class="pg"></span></div>';
     var host = document.querySelector('main') || document.body;
     host.insertBefore(head, host.firstChild);
+    /* the running header text lives in the paper margin, so it has to be in the
+       stylesheet: @page margin boxes take generated content, not DOM text */
+    var runStyle = document.createElement('style');
+    runStyle.id = 'dk-runstyle';
+    runStyle.textContent = '@media print{@page{@top-left{content:"' +
+      String(title).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"}}}';
+    document.head.appendChild(runStyle);
+    /* every link that survives to paper says where it goes */
+    var linked = [];
+    $$('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return;
+      var out = null;
+      if (/^https?:/i.test(h)) {
+        out = h.replace(/^https?:\/\/(www\.)?/i, '');
+        if (/^(drkard\.com|islamelsadiq\.github\.io)\//i.test(out)) out = out.replace(/^[^/]+\//, 'drkard.com/');
+      } else {
+        var m = h.match(/(?:\.\.\/)*topic\/([^\/?#]+)/);
+        if (m) out = 'drkard.com/topic/' + m[1] + '/';
+      }
+      if (out) { a.setAttribute('data-dkurl', out); linked.push(a); }
+    });
     html.classList.add('dk-printprep');
     window.dispatchEvent(new Event('resize'));
+    var scaled = [];
+    var plan = null;
+    try { plan = hasMarginBoxes() ? fitCharts(head, scaled) : paginate(title, head, scaled); } catch (e) { plan = null; }
+    if (plan && !plan.margin) {
+      html.classList.add('dk-paginated');
+      var pg = head.querySelector('.pg');
+      if (pg) pg.textContent = ' \u00b7 page 1 of ' + plan.pages;
+    }
+    window.__dkplan = plan;
     var cleaned = false;
     function clean() {
       if (cleaned) return;
       cleaned = true;
       html.classList.remove('dk-printprep');
+      html.classList.remove('dk-paginated');
       head.remove();
+      $$('.dk-pghdr').forEach(function (d) { d.remove(); });
+      var rs = $('#dk-runstyle');
+      if (rs) rs.remove();
+      linked.forEach(function (a) { a.removeAttribute('data-dkurl'); });
+      scaled.forEach(function (el) { el.style.zoom = ''; });
       reopened.forEach(function (s) {
         s.classList.remove('open');
         var b = s.querySelector('h2 .tg');
